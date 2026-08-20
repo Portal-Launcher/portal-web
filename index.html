@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Portal Launcher | The Minecraft launcher that keeps modpacks in sync</title>
+  <meta name="description" content="A free, open source Minecraft launcher that keeps your friend group's modpack in sync. One person updates the pack, everyone else just presses Play. Modrinth and CurseForge support, built on Prism Launcher.">
+  <link rel="canonical" href="https://portallauncher.com/">
+  <meta name="theme-color" content="#08060d">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Portal Launcher">
+  <meta property="og:title" content="Portal Launcher | Minecraft modpacks that stay in sync">
+  <meta property="og:description" content="One person updates the modpack. Everyone else just presses Play. Free, open source, no ads, no telemetry.">
+  <meta property="og:url" content="https://portallauncher.com/">
+  <meta property="og:image" content="https://portallauncher.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portal Launcher logo and wordmark: One person updates the modpack. Everyone else just presses Play.">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Portal Launcher | Minecraft modpacks that stay in sync">
+  <meta name="twitter:description" content="One person updates the modpack. Everyone else just presses Play. Free, open source, no ads, no telemetry.">
+  <meta name="twitter:image" content="https://portallauncher.com/assets/og-image.png">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/logo-16.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/logo-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/logo-180.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- tier detection before first paint so the loader can cover it -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var m = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var s = navigator.connection && navigator.connection.saveData;
+        var lo = (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2;
+        d.classList.add((!m && !s && !lo) ? "fx" : "lite");
+      } catch (e) { d.classList.add("lite"); }
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/logo-512.png"
+        imagesrcset="assets/logo-256.png 256w, assets/logo-512.png 512w"
+        imagesizes="(max-width: 900px) 190px, 350px" fetchpriority="high">
+  <link rel="stylesheet" href="css/site.css">
+
+  <!-- animation + 3D stack (pinned versions) -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Portal Launcher",
+    "url": "https://portallauncher.com/",
+    "image": "https://portallauncher.com/assets/logo-512.png",
+    "description": "A free, open source Minecraft launcher built around playing modpacks with friends. The host shares an instance and pushes updates; everyone else's copy syncs automatically before they play. Built on Prism Launcher with Modrinth Shared Instances, a friends list, and Modrinth and CurseForge modpack support.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows",
+    "softwareVersion": "1.0.5",
+    "downloadUrl": "https://github.com/Portal-Launcher/PortalLauncher/releases/latest",
+    "installUrl": "https://github.com/Portal-Launcher/PortalLauncher/releases/latest",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Tinsley Devers", "url": "https://github.com/TinsleyDevers" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Portal Launcher free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Portal Launcher is free and open source under the GPL-3.0 license. There are no ads, no telemetry, and no paid tiers. The only account it uses is the Microsoft account you already sign into Minecraft with, plus an optional Modrinth sign-in for sharing features." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do my friends need Portal Launcher to join my modpack?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Portal uses Modrinth's official Shared Instances service, so your friends can join your pack from the official Modrinth App without installing anything new. Only the pack host needs Portal." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Portal Launcher safe to download?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The full source code is public on GitHub, releases are built by GitHub Actions, and every release ships sha256 checksums, with build provenance attestations you can verify using the GitHub CLI from release 1.0.6 onwards. Sign-in uses Microsoft's official OAuth flow for Minecraft and Modrinth's browser OAuth for sharing, so Portal never sees a password. Windows SmartScreen may still warn on new releases until code signing reputation builds up." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Portal Launcher work with CurseForge modpacks?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Portal can browse and install both Modrinth and CurseForge modpacks and mods. When sharing a pack, mods hosted on Modrinth sync by reference instantly, while files from other sources are re-uploaded on each push, which is the same constraint the official Modrinth App has." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I switch from Prism Launcher without losing my instances?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Portal Launcher reads the same data folder as Prism Launcher, so your existing instances, accounts, and settings carry over automatically. Installing Portal does not break your Prism install." }
+      },
+      {
+        "@type": "Question",
+        "name": "What platforms does Portal Launcher support?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Windows is available today as an installer and a portable zip. Linux and macOS builds already compile in CI and will ship with an upcoming release; until then both platforms can build from source." }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Portal Launcher different from the Modrinth App?",
+        "acceptedAnswer": { "@type": "Answer", "text": "They use the same sharing service underneath, deliberately, so they interoperate. The difference is Prism-grade instance management, CurseForge pack support, and a long list of quality of life features. If you are already happy in the Modrinth App, it will keep working with your friends who use Portal." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to buy Minecraft to use Portal Launcher?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Portal requires a genuine Minecraft account and signs in through Microsoft's official login. It has no offline or alternative authentication support." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- loader (fx tier only) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img src="assets/logo-96.png" alt="" width="64" height="64">
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+      <div class="loader-row">
+        <span id="loader-status">generating world&hellip;</span>
+        <span id="loader-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- persistent WebGL world -->
+  <canvas class="world" id="world" aria-hidden="true"></canvas>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><i><s></s></i></div>
+
+  <!-- F3-style debug readout, ticks down as you descend -->
+  <div class="hud hud-l mono" aria-hidden="true">
+    <span id="hud-dim">DIM: OVERWORLD</span>
+    <span id="hud-y">Y: 320</span>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top" aria-label="Portal Launcher home">
+        <img src="assets/logo-48.png" alt="" width="30" height="30">
+        <span>PORTAL</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Site">
+        <a href="#sharing">Sharing</a>
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-gh" href="https://github.com/Portal-Launcher/PortalLauncher" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span id="gh-stars">GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-nav" href="#download"><span>Download</span></a>
+      </nav>
+      <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ CHAPTER 00: THE SURFACE ============ -->
+    <section class="hero window" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="display hero-h1" id="hero-h1">
+            <span class="hl">ONE PERSON</span>
+            <span class="hl">UPDATES THE PACK.</span>
+            <span class="hl hl-accent">EVERYONE JUST PLAYS.</span>
+          </h1>
+          <p class="hero-sub">
+            Portal keeps your whole friend group's modpack in sync. Share an instance, push an
+            update, and every copy reconciles before launch: mods, configs, even loader versions.
+            Built on Prism Launcher, powered by Modrinth Shared Instances.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-big" id="dl-primary" href="https://github.com/Portal-Launcher/PortalLauncher/releases/latest" rel="noopener">
+              <span id="dl-primary-label">Download for Windows</span>
+              <small id="dl-primary-meta">v<span data-version>1.0.5</span> &middot; free</small>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Portal-Launcher/PortalLauncher" rel="noopener"><span>View the source</span></a>
+          </div>
+          <p class="hero-note">Free and open source under GPL-3.0. No ads, no telemetry.
+             And your friends can keep using the Modrinth App.</p>
+        </div>
+        <div class="hero-side" aria-hidden="false">
+          <img class="hero-logo" src="assets/logo-512.png"
+               srcset="assets/logo-256.png 256w, assets/logo-512.png 512w"
+               sizes="(max-width: 900px) 190px, 350px"
+               alt="Portal Launcher logo: a cracked obsidian hexagon with a glowing purple vortex inside"
+               width="350" height="350" fetchpriority="high">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ CHAPTER 01: THE DESCENT ============ -->
+    <section class="gate window" id="gate" aria-label="The problem Portal solves">
+      <div class="gate-stage">
+        <div class="gate-beats">
+          <p class="beat" data-range="0.02,0.20">EVERY SHARED PACK<br>DIES THE SAME WAY.<span class="beat-sub mono">the group chat, 9:47 pm</span></p>
+          <p class="beat beat-quote" data-range="0.20,0.36">&ldquo;IT SAYS MY VERSION<br>DOESN&rsquo;T MATCH.&rdquo;</p>
+          <p class="beat beat-quote" data-range="0.36,0.52">&ldquo;DID YOU GET<br>THE NEW ZIP?&rdquo;</p>
+          <p class="beat" data-range="0.52,0.70">TWENTY MINUTES OF FIXING.<br>ZERO MINUTES OF PLAYING.</p>
+          <p class="beat beat-final" data-range="0.70,0.92">THERE&rsquo;S A WAY THROUGH.<span class="beat-sub mono">keep scrolling</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 02: THE OTHER SIDE ============ -->
+    <section class="section sharing" id="sharing">
+      <div class="wrap">
+        <h2 class="display h2" data-r>SHARE ONCE.<br><span class="acc">STAY IN SYNC FOREVER.</span></h2>
+        <p class="lead" data-r>
+          Portal builds Modrinth&rsquo;s Shared Instances service directly into the launcher.
+          You host the pack. Everyone else&rsquo;s copy quietly keeps up.
+        </p>
+      </div>
+
+      <div class="steps wrap" id="steps">
+        <div class="steps-text">
+          <article class="step" data-step="1">
+            <h3 class="display">SHARE</h3>
+            <p>Turn any instance into a shared pack from its Sharing page. Invite friends
+               by link or by Modrinth username. Pending invites show up right inside the launcher.</p>
+          </article>
+          <article class="step" data-step="2">
+            <h3 class="display">PUSH</h3>
+            <p>Add mods, tweak configs, bump the Minecraft or loader version. When it plays the way
+               you want, push the update once. Modrinth-hosted mods sync by reference, so pushes are fast.</p>
+          </article>
+          <article class="step" data-step="3">
+            <h3 class="display">PLAY</h3>
+            <p>Friends just press Play. Their copy syncs first, and they see a changelog of exactly
+               what changed before the game starts. Mods they added themselves are never touched.</p>
+          </article>
+        </div>
+
+        <div class="steps-visual" aria-hidden="true">
+          <div class="mockwin" id="mockwin" data-state="1">
+            <div class="mock-chrome">
+              <img src="assets/logo-32.png" alt="" width="14" height="14">
+              <span class="mock-title">Portal Launcher</span>
+              <span class="win-caps" aria-hidden="true"><i class="c-min"></i><i class="c-max"></i><i class="c-close"></i></span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-state ms1">
+                <div class="mock-h">Sharing <span class="tgl"><i></i></span><span class="chip chip-on">Shared</span></div>
+                <div class="mock-field mono">
+                  <span class="mock-link">modrinth.com/share/kX92bq4</span>
+                  <span class="mock-copy">Copy</span>
+                </div>
+                <div class="mock-row">
+                  <span class="fr-av av1 sm">K</span><span class="fr-av av2 sm">M</span><span class="fr-av av3 sm">T</span>
+                  <span class="mock-note">3 members synced</span>
+                </div>
+              </div>
+              <div class="mock-state ms2">
+                <div class="mock-h">Push update <span class="chip">4 changes</span></div>
+                <ul class="mock-diff mono">
+                  <li class="add">+ Create 6.2.1</li>
+                  <li class="add">+ JEI 19.5.0</li>
+                  <li class="mod">~ config/create-common.toml</li>
+                  <li class="up">&uarr; Fabric 0.16.10</li>
+                </ul>
+                <div class="mock-progress"><span></span></div>
+              </div>
+              <div class="mock-state ms3">
+                <div class="mock-inst">
+                  <img src="assets/logo-48.png" alt="" width="34" height="34">
+                  <span class="mi-id"><b>Craftventures 3</b><small>Fabric 1.21.4 &middot; shared by Kaz</small></span>
+                  <span class="chip">Friend&rsquo;s launcher</span>
+                </div>
+                <div class="mock-changelog">
+                  <strong>Pack updated</strong>
+                  <span class="mono">+2 mods, 1 config change, Fabric 0.16.10</span>
+                </div>
+                <div class="mock-actions">
+                  <span class="mock-play">Play</span>
+                  <span class="mock-sync"><i></i>Synced just now</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 03: INTEROP (paper) ============ -->
+    <section class="section paper" id="interop">
+      <div class="wrap">
+        <h2 class="display paper-display" id="interop-title">YOUR FRIENDS DON&rsquo;T NEED PORTAL.</h2>
+        <p class="lead paper-lead" data-r>
+          Portal talks to Modrinth&rsquo;s real Shared Instances service, so it is fully interoperable:
+          friends can join your pack from the official Modrinth App without installing anything new.
+          You install Portal. Nobody else has to do anything.
+        </p>
+        <div class="interop-diagram" data-r aria-hidden="true">
+          <div class="io-node">
+            <img src="assets/logo-96.png" alt="" width="46" height="46">
+            <div class="io-txt">
+              <strong>You</strong>
+              <span class="mono">Portal Launcher</span>
+            </div>
+          </div>
+          <div class="io-wire">
+            <span class="io-wire-label mono">Shared Instances</span>
+            <span class="io-pk pk1"></span><span class="io-pk pk2"></span>
+          </div>
+          <div class="io-node">
+            <img src="assets/modrinth-96.png" alt="" width="46" height="46">
+            <div class="io-txt">
+              <strong>Your friends</strong>
+              <span class="mono">Modrinth App</span>
+            </div>
+          </div>
+        </div>
+        <p class="paper-note mono" data-r>Same service, same packs. Your friends never have to think about it.</p>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 04: THE ARSENAL ============ -->
+    <section class="section features" id="features">
+      <div class="wrap feat-head">
+        <h2 class="display h2" data-r>OVERLY POLISHED.<br><span class="acc">ON PURPOSE.</span></h2>
+        <p class="lead" data-r>
+          Portal inherits everything great about Prism Launcher, then fixes the hundred small
+          things you notice every day.
+        </p>
+      </div>
+      <div class="feat-wrap" id="feat-wrap">
+        <div class="feat-track" id="feat-track">
+          <article class="slab">
+            <svg class="slab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.4c2.6.2 4.4 1.7 5 4.6"/></svg>
+            <h3 class="display">FRIENDS,<br>BUILT IN</h3>
+            <p>See who&rsquo;s online and what they&rsquo;re playing. Join a friend&rsquo;s pack in one
+               click, send invites by username, get notified inside the launcher.</p>
+            <div class="slab-art panel" aria-hidden="true">
+              <div class="pnl-top"><i></i>Friends &middot; 2 online</div>
+              <div class="fr">
+                <span class="fr-av av1">K</span>
+                <span class="fr-id"><b>Kaz</b><small>Playing Craftventures 3</small></span>
+                <span class="fr-join">Join</span>
+              </div>
+              <div class="fr">
+                <span class="fr-av av2">M</span>
+                <span class="fr-id"><b>Mia</b><small>Online</small></span>
+                <span class="fr-on"></span>
+              </div>
+              <div class="fr fr-off">
+                <span class="fr-av av3">T</span>
+                <span class="fr-id"><b>Theo</b><small>Offline</small></span>
+              </div>
+            </div>
+          </article>
+          <article class="slab">
+            <svg class="slab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9 13l3.5 3 3-2.5 4.5 4"/></svg>
+            <h3 class="display">MOD PAGES<br>WORTH READING</h3>
+            <p>Galleries, download stats, and changelogs right in the mod browser. Know what
+               you&rsquo;re installing before you install it.</p>
+            <div class="slab-art panel" aria-hidden="true">
+              <div class="pnl-top"><i></i>Create &middot; mod page</div>
+              <div class="pnl-gallery"><span></span><span></span><span></span></div>
+              <div class="pnl-meta"><span>128M downloads</span><span>updated 2d ago</span></div>
+            </div>
+          </article>
+          <article class="slab">
+            <svg class="slab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5h9a5 5 0 1 1 0 10H8"/><path d="M8 5.5 4.5 9.5 8 13.5"/></svg>
+            <h3 class="display">ONE-CLICK<br>ROLLBACK</h3>
+            <p>Bad mod update? <strong>Revert Last Mod Update</strong> restores the previous
+               versions from an automatic snapshot. No re-downloading, no guessing.</p>
+            <div class="slab-art panel" aria-hidden="true">
+              <div class="pnl-top"><i></i>Snapshot</div>
+              <div class="pnl-lines">
+                <span>create 6.2.1 &rarr; 6.2.0</span>
+                <span>jei 19.5.1 &rarr; 19.5.0</span>
+                <span class="ok">&#10003; restored in 0.4s</span>
+              </div>
+            </div>
+          </article>
+          <article class="slab">
+            <svg class="slab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="13.5" width="15" height="6.5" rx="1.5"/><path d="M12 3.5v6.5"/><path d="M8.8 7 12 10.2 15.2 7"/></svg>
+            <h3 class="display">PACKS SHIP<br>43% SMALLER</h3>
+            <p>Resource and data packs are losslessly optimized on push. Measured on real packs.
+               Identical in game, faster for everyone.</p>
+            <div class="slab-art panel" aria-hidden="true">
+              <div class="pnl-top"><i></i>Push size</div>
+              <div class="pnl-bars">
+                <div class="pb"><span>Before</span><i class="pb1"></i><em>14.1 MB</em></div>
+                <div class="pb"><span>After</span><i class="pb2"></i><em>7.9 MB</em></div>
+              </div>
+            </div>
+          </article>
+          <article class="slab">
+            <svg class="slab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="6.5" rx="1.5"/><rect x="4" y="13" width="16" height="6.5" rx="1.5"/><circle cx="8" cy="7.75" r="0.9" fill="currentColor" stroke="none"/><circle cx="8" cy="16.25" r="0.9" fill="currentColor" stroke="none"/></svg>
+            <h3 class="display">SERVERS<br>AT A GLANCE</h3>
+            <p>The Servers page shows live ping, MOTD, and player counts without booting the game.</p>
+            <div class="slab-art panel" aria-hidden="true">
+              <div class="pnl-top"><i></i>Servers</div>
+              <div class="sv">
+                <span class="sv-dot"></span>
+                <span class="sv-id"><b>play.example.net</b><small>14/40 online</small></span>
+                <span class="sv-ping">23ms</span>
+              </div>
+              <div class="sv">
+                <span class="sv-dot"></span>
+                <span class="sv-id"><b>smp.friends.gg</b><small>3/10 online</small></span>
+                <span class="sv-ping">41ms</span>
+              </div>
+            </div>
+          </article>
+          <article class="slab">
+            <svg class="slab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.5H11L9.8 21l7.7-10.5H12L13 3z"/></svg>
+            <h3 class="display">FAST WHERE<br>IT COUNTS</h3>
+            <p>A content-addressed cache means files you already have never download twice.
+               Parallel uploads and an optimized Java GC preset out of the box.</p>
+            <div class="slab-art panel" aria-hidden="true">
+              <div class="pnl-top"><i></i>Content cache</div>
+              <div class="pnl-lines">
+                <span>214 files already cached</span>
+                <span>downloading 3 new</span>
+                <span class="ok">&#10003; ready in 6s</span>
+              </div>
+            </div>
+          </article>
+          <article class="slab">
+            <svg class="slab-ico" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/></svg>
+            <h3 class="display">AND THE<br>REST</h3>
+            <p>The small stuff adds up.</p>
+            <div class="slab-chips" aria-hidden="true">
+              <span>Modrinth + CurseForge</span><span>Discord presence</span><span>Duplicate finder</span>
+              <span>Ctrl+F search</span><span>Update badges</span><span>Prism import</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 05: PROOF ============ -->
+    <section class="section security" id="security">
+      <div class="wrap">
+        <h2 class="display h2" data-r>DON&rsquo;T TRUST IT.<br><span class="acc">VERIFY IT.</span></h2>
+        <p class="lead" data-r>
+          The Minecraft launcher category is full of malware, and you should be suspicious of every
+          exe on the internet, including this one. So Portal is built to be checked, not believed.
+        </p>
+
+        <div class="term" data-r>
+          <div class="term-bar"><span class="term-title">Verify a release</span><span class="win-caps" aria-hidden="true"><i class="c-min"></i><i class="c-max"></i><i class="c-close"></i></span></div>
+          <div class="term-body">
+            <pre class="term-code"><span id="verify-code"><span class="term-prompt">$</span> gh attestation verify PortalLauncher-Setup-<span data-version>1.0.5</span>.exe \
+      --repo Portal-Launcher/PortalLauncher</span>
+<span class="term-ok">&#10003; Verification succeeded!</span>
+
+<span class="term-comment"># prefer checksums? every release ships those too</span>
+<span class="term-prompt">$</span> sha256sum -c PortalLauncher-Setup-<span data-version>1.0.5</span>.exe.sha256</pre>
+            <button class="copy-btn" id="copy-verify" aria-label="Copy verify command">Copy</button>
+          </div>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card" data-r>
+            <h3 class="display">BUILT IN PUBLIC</h3>
+            <p>Every line of source is on GitHub under GPL-3.0. The binaries are built from it
+               by GitHub Actions, not on someone&rsquo;s laptop.</p>
+          </div>
+          <div class="trust-card" data-r>
+            <h3 class="display">PROVABLE BUILDS</h3>
+            <p>Every release ships sha256 checksums. From 1.0.6 onwards, releases carry GitHub
+               build provenance attestations tying each file to its source commit.</p>
+          </div>
+          <div class="trust-card" data-r>
+            <h3 class="display">YOUR PASSWORD STAYS YOURS</h3>
+            <p>Minecraft sign-in is Microsoft&rsquo;s official OAuth. Modrinth sign-in is Modrinth&rsquo;s
+               browser OAuth. Portal never sees or stores a password.</p>
+          </div>
+          <div class="trust-card" data-r>
+            <h3 class="display">NOTHING PHONES HOME</h3>
+            <p>No telemetry, no analytics, no ads. The launcher talks to Microsoft, Modrinth,
+               and CurseForge. That&rsquo;s it.</p>
+          </div>
+        </div>
+
+        <p class="sec-note" data-r>Honest note: Windows SmartScreen may warn on new releases until code signing
+           reputation builds. That&rsquo;s exactly why the attestations exist.</p>
+      </div>
+    </section>
+
+    <!-- ============ PRISM ============ -->
+    <aside class="prism-strip">
+      <div class="wrap" data-r>
+        <h3 class="display">STANDING ON THE SHOULDERS OF PRISM.</h3>
+        <p>
+          Portal is a fork of <a href="https://prismlauncher.org" rel="noopener">Prism Launcher</a>,
+          one of the best pieces of software in this community, and it tracks upstream releases so you
+          keep getting Prism&rsquo;s improvements. It is an independent project: not endorsed by or
+          affiliated with Prism Launcher, and Portal bugs belong on
+          <a href="https://github.com/Portal-Launcher/PortalLauncher/issues" rel="noopener">Portal&rsquo;s tracker</a>, not theirs.
+        </p>
+      </div>
+    </aside>
+
+    <!-- ============ CHAPTER 06: STEP THROUGH ============ -->
+    <section class="section download window" id="download">
+      <div class="wrap">
+        <h2 class="display dl-display" data-r>STEP<br>THROUGH.</h2>
+        <p class="lead dl-lead" data-r>Version <span data-version>1.0.5</span>. Free forever. Your Prism instances carry over automatically.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card dl-win" id="dl-card-win" data-r>
+            <h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3V5.5zm0 13 7.5 1.1v-7H3v5.9zM11.5 4.2 21 3v8.5h-9.5V4.2zm0 15.6L21 21v-8.5h-9.5v7.3z"/></svg> Windows</h3>
+            <a class="btn btn-primary" id="dl-win-exe" href="https://github.com/Portal-Launcher/PortalLauncher/releases/latest" rel="noopener"><span>Download installer</span><small id="dl-win-exe-meta">.exe &middot; 27 MB</small></a>
+            <a class="dl-alt" id="dl-win-zip" href="https://github.com/Portal-Launcher/PortalLauncher/releases/latest" rel="noopener">Portable .zip instead</a>
+          </div>
+          <div class="dl-card" id="dl-card-linux" data-r>
+            <h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2c-2 0-3.5 1.6-3.5 3.7 0 1.3.3 2.2-.4 3.6C7 11.4 5 13.5 5 16.2c0 1.3.4 2.4 1.2 3.2-.4.5-.7 1.2-.4 1.9.3.7 1.1.7 1.8.7h8.8c.7 0 1.5 0 1.8-.7.3-.7 0-1.4-.4-1.9.8-.8 1.2-1.9 1.2-3.2 0-2.7-2-4.8-3.1-6.9-.7-1.4-.4-2.3-.4-3.6C15.5 3.6 14 2 12 2z"/></svg> Linux</h3>
+            <p class="dl-soon">Builds compile in CI today and ship with an upcoming release.</p>
+            <a class="dl-alt" href="https://github.com/Portal-Launcher/PortalLauncher#building" rel="noopener">Build from source</a>
+          </div>
+          <div class="dl-card" id="dl-card-mac" data-r>
+            <h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.5 12.6c0-2 1.6-3 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.6.6 2.6.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3.1zM14.4 6c.5-.7.9-1.6.8-2.5-.8 0-1.7.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z"/></svg> macOS</h3>
+            <p class="dl-soon">Universal builds compile in CI today and ship with an upcoming release.</p>
+            <a class="dl-alt" href="https://github.com/Portal-Launcher/PortalLauncher#building" rel="noopener">Build from source</a>
+          </div>
+        </div>
+
+        <p class="dl-fineprint" data-r>
+          Every download has a .sha256 checksum next to it on the
+          <a href="https://github.com/Portal-Launcher/PortalLauncher/releases" rel="noopener">releases page</a>.
+          Requires a genuine Minecraft account.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 07: FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="wrap wrap-narrow">
+        <h2 class="display h2" data-r>QUESTIONS,<br><span class="acc">ANSWERED HONESTLY.</span></h2>
+
+        <details class="faq-item" data-r>
+          <summary>Is Portal Launcher free?</summary>
+          <p>Yes. Free and open source under GPL-3.0. No ads, no telemetry, no paid tiers. The only
+             account it uses is the Microsoft account you already sign into Minecraft with, plus an
+             optional Modrinth sign-in for sharing features.</p>
+        </details>
+        <details class="faq-item" data-r>
+          <summary>Do my friends need Portal to join my modpack?</summary>
+          <p>No. Portal uses Modrinth&rsquo;s official Shared Instances service, so friends can join
+             from the official Modrinth App without installing anything new. Only the host needs Portal.</p>
+        </details>
+        <details class="faq-item" data-r>
+          <summary>Is it safe to download?</summary>
+          <p>The source is public, releases are built by GitHub Actions, and every release ships sha256
+             checksums, with build provenance attestations from 1.0.6 onwards that you can verify with
+             the GitHub CLI. Sign-in is Microsoft&rsquo;s official OAuth, so Portal never sees your password.
+             SmartScreen may still warn on new releases until signing reputation builds; verify the
+             attestation instead of trusting the popup either way.</p>
+        </details>
+        <details class="faq-item" data-r>
+          <summary>Does it work with CurseForge modpacks?</summary>
+          <p>Yes, Portal browses and installs both Modrinth and CurseForge content. One caveat when
+             sharing: mods hosted on Modrinth sync by reference instantly, while files from other
+             sources re-upload on each push. The official Modrinth App has the same constraint.</p>
+        </details>
+        <details class="faq-item" data-r>
+          <summary>Can I switch from Prism Launcher without losing anything?</summary>
+          <p>Yes. Portal reads the same data folder as Prism, so instances, accounts, and settings
+             carry over automatically the first time you open it. Your Prism install keeps working too.</p>
+        </details>
+        <details class="faq-item" data-r>
+          <summary>How is this different from the Modrinth App?</summary>
+          <p>Same sharing service underneath, deliberately, so they interoperate. The difference is
+             Prism-grade instance management, CurseForge support, and the quality of life features.
+             If you&rsquo;re already happy in the Modrinth App, honestly, stay there. Your friends on
+             Portal can still share packs with you.</p>
+        </details>
+        <details class="faq-item" data-r>
+          <summary>Do I need to own Minecraft?</summary>
+          <p>Yes. Portal requires a genuine Minecraft account through Microsoft&rsquo;s official login.
+             There is no offline or alternative authentication, by design.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer window">
+    <p class="foot-word display" aria-hidden="true">PORTAL</p>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-96.png" alt="Portal Launcher logo" width="44" height="44">
+        <p class="footer-name">Portal Launcher</p>
+        <p class="footer-tag">One person updates the modpack.<br>Everyone else just presses Play.</p>
+      </div>
+      <nav class="footer-col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="#download">Download</a>
+        <a href="https://github.com/Portal-Launcher/PortalLauncher/releases" rel="noopener">Release notes</a>
+        <a href="https://github.com/Portal-Launcher/PortalLauncher" rel="noopener">Source code</a>
+        <a href="https://github.com/Portal-Launcher/PortalLauncher/blob/main/LICENSE" rel="noopener">License (GPL-3.0)</a>
+      </nav>
+      <nav class="footer-col" aria-label="Community">
+        <h4>Community</h4>
+        <a href="https://github.com/Portal-Launcher/PortalLauncher/issues" rel="noopener">Report a bug</a>
+        <a href="https://github.com/Portal-Launcher/PortalLauncher/discussions" rel="noopener">Discussions</a>
+        <a href="https://modrinth.com/news/article/shared-instances/" rel="noopener">About Shared Instances</a>
+        <a href="https://prismlauncher.org" rel="noopener">Prism Launcher</a>
+      </nav>
+    </div>
+    <div class="wrap footer-legal">
+      <p>&copy; <span id="year">2026</span> Tinsley Devers. Released under GPL-3.0.</p>
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+         Portal Launcher is a fork of Prism Launcher and is not endorsed by the Prism Launcher project.
+         Modrinth and CurseForge are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>
