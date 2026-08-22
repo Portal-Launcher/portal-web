@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Launcher docs</title>
+  <meta name="description" content="How Portal Launcher's shared instances work, what the launcher sends where, how to move your instances over from another launcher, and how to get help.">
+  <link rel="canonical" href="https://portallauncher.com/docs">
+  <meta name="theme-color" content="#08060d">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Portal Launcher">
+  <meta property="og:title" content="Portal Launcher docs">
+  <meta property="og:description" content="Sharing a pack, moving from another launcher, and what Portal sends where.">
+  <meta property="og:url" content="https://portallauncher.com/docs">
+  <meta property="og:image" content="https://portallauncher.com/assets/og-image.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/logo-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #08060d; --panel: #0d0a15; --card: #0f0b18; --raised: #1b1526;
+      --hair: rgba(190, 164, 255, 0.14); --hair-strong: rgba(190, 164, 255, 0.32);
+      --text: #f1ecfa; --muted: #a99cc6; --dim: #7d6fa3;
+      --accent: #b46cff; --deep: #7c3aed; --green: #1bd96a;
+      --font-display: "Anton", "Arial Narrow", system-ui, sans-serif;
+      --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { background: var(--ink); color: var(--text); font-family: var(--font-body); font-size: 1.04rem; line-height: 1.65; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #ff4fd8; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    ::selection { background: var(--deep); color: #fff; }
+    code { font-family: var(--font-mono); font-size: 0.86em; background: var(--raised); padding: 2px 6px; border: 1px solid var(--hair); }
+    pre { font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.7; background: var(--card); border: 1px solid var(--hair); padding: 16px 18px; overflow-x: auto; margin: 18px 0; }
+    .mono { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .nav { position: sticky; top: 0; z-index: 10; background: var(--ink); border-bottom: 1px solid var(--hair); }
+    .nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav nav { margin-left: auto; display: flex; gap: 22px; }
+    .nav nav a { color: var(--muted); }
+    .nav nav a:hover { color: var(--text); }
+
+    .wrap { max-width: 1100px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding: 64px 0 120px; }
+    .toc { position: sticky; top: 88px; align-self: start; display: flex; flex-direction: column; gap: 10px; border-left: 1px solid var(--hair); padding-left: 18px; }
+    .toc a { color: var(--dim); font-size: 0.92rem; }
+    .toc a:hover { color: var(--text); }
+    .toc .mono { color: var(--dim); margin-bottom: 6px; }
+
+    .display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 0.94; letter-spacing: 0.012em; }
+    h1.display { font-size: clamp(3rem, 7vw, 5.6rem); margin-bottom: 18px; }
+    .lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin-bottom: 56px; }
+    h2.display { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin: 72px 0 18px; padding-top: 18px; border-top: 1px solid var(--hair-strong); }
+    h2.display:first-of-type { margin-top: 0; border-top: 0; padding-top: 0; }
+    h3 { font-size: 1.05rem; font-weight: 600; margin: 30px 0 8px; }
+    p, li { color: var(--muted); max-width: 68ch; }
+    p strong { color: var(--text); font-weight: 600; }
+    p { margin-bottom: 14px; }
+    ol, ul { padding-left: 22px; margin: 8px 0 18px; }
+    li { margin-bottom: 8px; }
+    li::marker { color: var(--dim); }
+    .note { border: 1px solid var(--hair-strong); background: var(--card); padding: 16px 20px; margin: 20px 0; max-width: 72ch; }
+    .note p { margin: 0; }
+    .note .mono { color: var(--accent); display: block; margin-bottom: 6px; }
+    table { border-collapse: collapse; width: 100%; max-width: 760px; margin: 12px 0 22px; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--muted); }
+    th { color: var(--text); font-weight: 600; }
+    td code { white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+
+    .footer { border-top: 1px solid var(--hair); padding: 36px 0; color: var(--dim); font-size: 0.9rem; }
+    .footer p { max-width: none; margin: 0 0 6px; color: var(--dim); }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+      .toc { position: static; border-left: 0; padding-left: 0; flex-direction: row; flex-wrap: wrap; gap: 8px 18px; }
+      .toc .mono { display: none; }
+      .nav nav { gap: 14px; font-size: 0.92rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo-96.png" alt="" width="30" height="30"><span>Portal</span></a>
+      <nav class="mono" aria-label="Site">
+        <a href="../#download">Download</a>
+        <a href="https://github.com/Portal-Launcher/PortalLauncher" rel="noopener">GitHub</a>
+        <a href="https://github.com/Portal-Launcher/PortalLauncher/issues" rel="noopener">Report a bug</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <a href="#sharing">Sharing a pack</a>
+      <a href="#joining">Joining a pack</a>
+      <a href="#switching">Moving from another launcher</a>
+      <a href="#disk">Disk space</a>
+      <a href="#groups">Mod groups</a>
+      <a href="#privacy">What Portal sends where</a>
+      <a href="#updating">Updating and verifying</a>
+      <a href="#help">Getting help</a>
+    </aside>
+
+    <article>
+      <h1 class="display">Docs</h1>
+      <p class="lead">Everything here is about the parts Portal adds on top of Prism Launcher. For the Prism side (instances, Java, accounts, logs) the <a href="https://prismlauncher.org/wiki/" rel="noopener">Prism wiki</a> still applies, since Portal is built on it.</p>
+
+      <h2 class="display" id="sharing">Sharing a pack</h2>
+      <p>Sharing runs on Modrinth's shared instances service, the same one the Modrinth App uses. Portal does not host anything itself, which is also why your friends do not need Portal to receive a pack.</p>
+      <ol>
+        <li>Open the instance and go to its <strong>Sharing</strong> page. The first time, sign in with your Modrinth account: the sign-in page opens in your browser and Portal never sees your password.</li>
+        <li>Press <strong>Share</strong>. Portal uploads the pack definition: mods from Modrinth are referenced, not uploaded, and anything else (hand-added jars, resource packs, configs you chose to include) is uploaded once.</li>
+        <li>Copy the invite link, or invite people directly by Modrinth username. Links last 7 days and 10 uses; you can mint a new one any time.</li>
+        <li>When you change the pack, press <strong>Push</strong> on the Sharing page, or turn on <strong>push before launching</strong> and forget about it. Portal warns you when you have changes you have not pushed.</li>
+      </ol>
+      <h3>What goes across</h3>
+      <p>Mods, the config files you picked (none, all, or a list of folders), the pack icon, and the Minecraft and loader versions. Disabled mods are left out on purpose. Resource packs and data packs are shrunk losslessly before upload, so repeat pushes stay small.</p>
+      <h3>Optional mods</h3>
+      <p>As the owner you can mark mods as optional from the Sharing page. Friends can turn those off (client-side shaders, minimaps, that sort of thing) and still stay in sync with everything else. An update to an optional mod a friend turned off arrives disabled, so it never switches itself back on.</p>
+
+      <h2 class="display" id="joining">Joining a pack</h2>
+      <p>From a link: <strong>File &gt; Join Shared Pack</strong>, or paste the <code>modrinth.com/share/...</code> link into Add Instance &gt; Import. Invites sent to your Modrinth account also show up in the Friends panel, where one click joins.</p>
+      <p>After that there is nothing to do. Each time you press Play, Portal checks the pack, applies whatever changed, shows you the list of changes, and launches. If an update adds files the owner uploaded themselves (not from Modrinth), Portal asks before applying, because those are files you have not seen before.</p>
+      <div class="note">
+        <span class="mono">Using the Modrinth App instead?</span>
+        <p>Same link, same flow. A pack shared from Portal opens in the Modrinth App and the other way round. Nobody in the group has to switch launchers.</p>
+      </div>
+
+      <h2 class="display" id="switching">Moving from another launcher</h2>
+      <p><strong>Add Instance &gt; Other Launchers</strong> looks in the usual places for instances you already have and lists them with their game version and loader. Pick one, optionally rename it, press OK, and Portal copies it over. The other launcher keeps its copy untouched.</p>
+      <div class="table-wrap">
+      <table>
+        <tr><th>Launcher</th><th>What Portal reads</th></tr>
+        <tr><td>Minecraft Launcher</td><td>Your launcher profiles. Each custom profile becomes an instance; worlds, mods, resource packs and options are copied, the versions and libraries folders are not, because Portal rebuilds those.</td></tr>
+        <tr><td>CurseForge</td><td>Every instance in the CurseForge app's Instances folder, with its loader.</td></tr>
+        <tr><td>Modrinth App</td><td>Your profiles, read from the app's own database.</td></tr>
+        <tr><td>MultiMC, PolyMC, Prism Launcher</td><td>Instances are copied whole, settings and all.</td></tr>
+        <tr><td>GDLauncher, ATLauncher, XMCL</td><td>Instances from each app's data folder, with loader and version.</td></tr>
+      </table>
+      </div>
+      <p>If a launcher lives somewhere unusual (a portable MultiMC on another drive, say), use the folder button on that page to point Portal at it. It works out whether you picked the launcher's data folder, its instances folder, or a single instance.</p>
+      <p>If you already use <strong>Prism Launcher</strong> in its normal location, you do not need any of this: Portal reads the same data folder, so your instances and accounts are simply there.</p>
+
+      <h2 class="display" id="disk">Disk space</h2>
+      <p>Portal stores each distinct mod, resource pack and shader pack <strong>once</strong>, however many instances use it. Installing a mod that another instance already has links the same bytes instead of downloading or copying them. Every instance still has its own file at its own path, so nothing else changes: you can enable, disable, update and delete per instance exactly as before.</p>
+      <p>For the instances you had before this existed, <strong>Help &gt; Reclaim Disk Space</strong> finds the duplicates across all of them, tells you how many files and how much space that is, and only links them once you say yes. Files a running game has open are skipped, so run it when nothing is playing.</p>
+
+      <h2 class="display" id="groups">Mod groups</h2>
+      <p>On an instance's Mods page, select mods and use the <strong>Group</strong> button (or the right-click menu) to file them under a name: Performance, Optional, Library, whatever helps. A Group column and a filter next to the search box let you work on one slice of a 300-mod pack at a time. Groups follow a mod through updates, since they are keyed on the mod's project, not its file name.</p>
+
+      <h2 class="display" id="privacy">What Portal sends where</h2>
+      <p>There is no telemetry, no analytics and no ads, and therefore nothing to opt out of. The complete list of places the launcher talks to:</p>
+      <div class="table-wrap">
+      <table>
+        <tr><th>Who</th><th>Why</th></tr>
+        <tr><td>Microsoft and Mojang</td><td>Signing in to Minecraft (through Microsoft's own sign-in page, Portal never sees your password) and downloading the game.</td></tr>
+        <tr><td>Modrinth</td><td>Browsing and installing mods; sharing, joining and syncing packs; the friends list. Your Modrinth session token is stored in <code>prismlauncher.cfg</code> in the launcher data folder and is only ever sent to <code>*.modrinth.com</code>.</td></tr>
+        <tr><td>CurseForge</td><td>Browsing and installing mods and packs, when you use them.</td></tr>
+        <tr><td>GitHub</td><td>Checking for launcher updates and downloading them.</td></tr>
+        <tr><td>Prism Launcher's metadata server</td><td>Minecraft, loader and Java version lists.</td></tr>
+        <tr><td>Discord (on your PC)</td><td>Only if you turn on Rich Presence in settings, and only to the Discord client running on the same machine.</td></tr>
+      </table>
+      </div>
+
+      <h2 class="display" id="updating">Updating and verifying</h2>
+      <p>Portal checks for updates once a day and on <strong>Help &gt; Update</strong>, and installs them in place. Settings, instances and accounts carry over. If an update ever fails halfway, the previous version is put back.</p>
+      <p>Every release from 1.0.6 onwards is built in public by GitHub Actions from a specific commit, and each file carries a build provenance attestation you can check with the GitHub CLI:</p>
+      <pre>gh attestation verify PortalLauncher-Setup-1.0.6.exe \
+   --repo Portal-Launcher/PortalLauncher</pre>
+      <p>Every download also has a <code>.sha256</code> next to it. Windows SmartScreen may still warn, because the build is not code signed yet: that warning is about the missing certificate, not the file, and the attestation is the stronger check anyway.</p>
+
+      <h2 class="display" id="help">Getting help</h2>
+      <ul>
+        <li>Something broke: <a href="https://github.com/Portal-Launcher/PortalLauncher/issues" rel="noopener">open an issue</a>. Help &gt; View logs and the instance's Minecraft log are what make it fixable.</li>
+        <li>Questions and ideas: <a href="https://github.com/Portal-Launcher/PortalLauncher/discussions" rel="noopener">GitHub Discussions</a>.</li>
+        <li>Anything about instances, Java or accounts that Prism also has: the <a href="https://prismlauncher.org/wiki/" rel="noopener">Prism Launcher wiki</a>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>&copy; 2026 Tinsley Devers. Released under GPL-3.0. <a href="../">portallauncher.com</a></p>
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Portal Launcher is a fork of Prism Launcher and is not endorsed by the Prism Launcher project.</p>
+    </div>
+  </footer>
+</body>
+</html>
