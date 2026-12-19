@@ -3,7 +3,7 @@ section: Help and safety
 description: Every place the launcher talks to, what each one is told, what your friends can see, and how to turn the optional parts off.
 keywords: privacy, telemetry, tracking, analytics, data collection, network, hosts, firewall, servers contacted, spyware, presence, what friends see, token, password, cloudflare, open source
 ---
-Portal has no telemetry, no analytics and no ads. Nothing counts what you click or reports it to Portal's makers.
+Portal has no ads and no third-party analytics.{{^accounts}} Nothing counts what you click or reports it to Portal's makers.{{/accounts}}{{#accounts}} Without a [Portal account](/help/portal-account), nothing counts what you do or reports it to Portal's makers. With one, your play statistics are kept with it until you turn them off: [The Portal account service](#the-portal-account-service) says what that means.{{/accounts}}
 
 Portal does talk to other computers to do its job, and one thing is shared with other people without a separate question: once you sign in to Modrinth, your Modrinth friends can see that Portal is open and the name of the instance you are playing. [What your friends can see](#what-your-friends-can-see) says how to turn that off.
 
@@ -58,9 +58,11 @@ This applies once you are signed in to Modrinth. Without a Modrinth sign-in, nob
 
 To not be seen at all, sign out of Modrinth, on the Friends page or in **Settings**, under **Accounts**.
 
-## Other players in your game
+## What Portal adds to the game
 
-When you play, Portal attaches a small helper of its own to Minecraft. It reads the list of players in a multiplayer game, so the Friends page can show people you met. It reads this on your PC only and opens no connection of its own.
+When you play, Portal attaches a small helper of its own to Minecraft. It reads the list of players in a multiplayer game, so the Friends page can show people you met. It reads this on your PC only and opens no connection of its own.{{#accounts}}
+
+While your play statistics are on, a second helper asks the server you are playing on for your statistics, the same way the game's Statistics screen does, about a minute after you join and every 2 hours after that. It talks to nothing but that server. See [Your year](/help/your-year#on-servers).{{/accounts}}
 
 ## Your Microsoft account
 
@@ -89,11 +91,11 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | An open world | That a world is open and who is joining it, only while it is open. Portal holds no address for it, and the game itself does not pass through Portal. |
 | What you sync | The settings and lists you choose to keep in step between PCs. |
 | Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. |
-| Play statistics | Nothing, unless you turn them on. See [Your year](/help/your-year). |
+| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
 
 Friends who join each other's world connect directly, so they can see each other's IP address. If a direct connection is not possible, the launcher may use a relay run by Cloudflare.
 
-Portal has one admin, the person who makes it. The admin can see names, who is online, what is being played and which worlds are open. Looking at who is online, looking at open worlds and searching for a person are each written to a log.
+Portal has one admin, the person who makes it. The admin can see names, who is online, what is being played, which worlds are open and each player's statistics. Looking at who is online, looking at open worlds and searching for a person are each written to a log.
 
 You can see all of it, download it and delete it. See [Download or delete your account data](/help/account-data).
 {{/accounts}}

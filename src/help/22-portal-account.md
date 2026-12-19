@@ -4,7 +4,7 @@ description: What a Portal account is, how to sign in to the website from the la
 keywords: portal account, website sign in, login to website, sign in code, sign-in link, privacy, friend requests, show what I am doing, signed in devices, sessions, sign out everywhere, modrinth connect, password, email
 needs: accounts
 ---
-Your Portal account is your Minecraft account. There is nothing to sign up for, no password to choose and no email address to give. The account keeps your friends, the things you choose to sync and, if you turn them on, your play statistics.
+Your Portal account is your Minecraft account. There is nothing to sign up for, no password to choose and no email address to give. The account keeps your friends, the things you choose to sync and your play statistics, which you can turn off.
 
 Your Microsoft and Minecraft sign-in never goes to Portal. It stays between your PC, Microsoft and Mojang.
 
@@ -41,7 +41,7 @@ If a link ran out, the page offers **Get a code** instead.
 |---|---|---|
 | **Friend requests** | Anybody who knows your name can ask to be your friend. | Requests are held out of sight, and the sender is not told. They appear if you turn this back on. |
 | **Show friends what I'm doing** | Friends see when you are online and what you are playing. | Friends do not see that. |
-| **Play statistics** | Portal keeps a record of when and what you play, for your year in review. | Nothing is recorded. This is how it starts. |
+| **Play statistics** | Portal keeps a record of when and what you play, for your year in review. This is how a new account starts. | Nothing is recorded. |
 
 Turning **Play statistics** off stops the recording. What was gathered so far is kept until you delete it. See [Your year](/help/your-year).
 
