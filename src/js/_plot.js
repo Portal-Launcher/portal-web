@@ -210,6 +210,40 @@ export function line(box, rows, { unit = "", height = 160 } = {}) {
     ),
   );
 }
+// Columns, one per row, each with its own tooltip. rows: [{label, value, text}], where text is what the value reads as.
+export function columns(box, rows, { caption = "", height = 150 } = {}) {
+  const W = 640,
+    H = height,
+    pad = { l: 4, r: 4, t: 8, b: 20 },
+    top = Math.max(1, ...rows.map((r) => r.value)),
+    step = (W - pad.l - pad.r) / Math.max(1, rows.length),
+    w = Math.max(4, step - 6);
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": caption });
+  s.append(svg("line", { class: "grid", x1: pad.l, x2: W - pad.r, y1: H - pad.b, y2: H - pad.b }));
+  const marks = rows.map((r, i) => {
+    const x = pad.l + i * step + (step - w) / 2,
+      bh = r.value ? Math.max(3, (r.value / top) * (H - pad.t - pad.b)) : 0,
+      g = svg("g", {});
+    // the hit area is the whole column's height, so a short one is as easy to point at as a tall one
+    g.append(
+      svg("rect", { class: "hit", x: x - 3, y: pad.t, width: w + 6, height: H - pad.t - pad.b }),
+      svg("rect", { class: r.value ? "col" : "col col--0", x, y: H - pad.b - bh, width: w, height: bh || 0, rx: 3 }),
+      svg("text", { x: x + w / 2, y: H - 4, "text-anchor": "middle" }, r.label),
+    );
+    s.append(g);
+    tip(box, g, () => [r.text, r.long ?? r.label]);
+    return g;
+  });
+  rove(s, marks);
+  box.replaceChildren(
+    s,
+    table(
+      caption,
+      ["", caption],
+      rows.map((r) => [r.long ?? r.label, r.text]),
+    ),
+  );
+}
 function niceMax(v) {
   const p = Math.pow(10, Math.floor(Math.log10(v))),
     n = v / p;

@@ -23,6 +23,7 @@ needs: accounts
 <div data-body>
 <div class="tabs" role="tablist" aria-label="Admin">
 <button type="button" role="tab" id="a-overview" aria-controls="p-overview" aria-selected="true" data-tab="overview">{{icon activity}}Overview</button>
+<button type="button" role="tab" id="a-stats" aria-controls="p-stats" aria-selected="false" data-tab="stats">{{icon bar-chart-3}}Stats</button>
 <button type="button" role="tab" id="a-online" aria-controls="p-online" aria-selected="false" data-tab="online">{{icon users}}Online</button>
 <button type="button" role="tab" id="a-worlds" aria-controls="p-worlds" aria-selected="false" data-tab="worlds">{{icon globe}}Open worlds</button>
 <button type="button" role="tab" id="a-people" aria-controls="p-people" aria-selected="false" data-tab="people">{{icon search}}People</button>
@@ -40,6 +41,33 @@ needs: accounts
 </div>
 </section>
 
+<section id="p-stats" role="tabpanel" aria-labelledby="a-stats" data-panel="stats" hidden>
+<div class="span-bar"><div class="yeartabs" role="group" aria-label="How far back" data-span>
+<button type="button" aria-pressed="false" data-days="7">7 days</button><button type="button" aria-pressed="true" data-days="30">30 days</button><button type="button" aria-pressed="false" data-days="90">90 days</button><button type="button" aria-pressed="false" data-days="year">This year</button>
+</div><p class="muted" data-span-note></p></div>
+<dl class="tiles" data-stat-tiles></dl>
+<div class="stat-grid">
+<section class="card wide"><h2>Players each day</h2><p>Accounts that played or opened the launcher that day.</p><div class="plot" data-plot="s-active"></div></section>
+<section class="card"><h2>Hours played each day</h2><p>Every player who keeps statistics, together.</p><div class="plot" data-plot="s-hours"></div></section>
+<section class="card"><h2>New accounts each day</h2><p>First sign-ins.</p><div class="plot" data-plot="s-new"></div></section>
+<section class="card wide"><h2>Coming back</h2><p>Of the people who first signed in that week, how many played again after a day, a week, a month and three months.</p><div class="scroll-x" data-retention></div></section>
+<section class="card"><h2>Packs</h2><p>By hours played. Packs made by hand in the launcher are left out.</p><div class="ranks" data-s-ranks="pack"></div></section>
+<section class="card"><h2>Mods</h2><p>Players who had it loaded, on an average day.</p><div class="ranks" data-s-ranks="mod"></div></section>
+<section class="card"><h2>Minecraft versions</h2><p>By sessions, with how often one crashed.</p><div class="ranks" data-s-ranks="version"></div></section>
+<section class="card"><h2>Mod loaders</h2><p>By sessions, with how often one crashed.</p><div class="ranks" data-s-ranks="loader"></div></section>
+<section class="card"><h2>What crashes</h2><p>The mod a crash report blamed, when Portal could tell.</p><div class="ranks" data-s-ranks="crashCause"></div></section>
+<section class="card"><h2>Launch time</h2><p>From pressing Play to the game's window.</p><div class="ranks" data-s-ranks="launch"></div></section>
+<section class="card"><h2>Servers</h2><p>Sessions that joined a public server.</p><div class="ranks" data-s-ranks="host"></div></section>
+<section class="card"><h2>What people use</h2><p>Times used, across everybody.</p><div class="ranks" data-s-ranks="use"></div></section>
+<section class="card"><h2>Countries</h2><p>Where people sign in from, by player days.</p><div class="ranks" data-s-ranks="country"></div></section>
+<section class="card"><h2>Launcher versions</h2><p>By player days.</p><div class="ranks" data-s-ranks="launcher"></div></section>
+<section class="card"><h2>Windows</h2><div class="ranks" data-s-ranks="os"></div></section>
+<section class="card"><h2>Memory in the PC</h2><div class="ranks" data-s-ranks="ram"></div></section>
+<section class="card"><h2>Graphics</h2><div class="ranks" data-s-ranks="gpu"></div></section>
+<section class="card"><h2>Java</h2><div class="ranks" data-s-ranks="java"></div></section>
+</div>
+</section>
+
 <section id="p-online" role="tabpanel" aria-labelledby="a-online" data-panel="online" hidden>
 <div class="card"><div class="card__bar"><h2>Online now <small data-count="online"></small></h2></div><div class="scroll-x" data-table="online"></div></div>
 </section>
@@ -51,6 +79,25 @@ needs: accounts
 <section id="p-people" role="tabpanel" aria-labelledby="a-people" data-panel="people" hidden>
 <div class="card"><form class="card__bar" data-search><h2>People</h2><input class="field" name="q" type="search" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Name or Minecraft ID" aria-label="Search by name or Minecraft ID"><button class="btn btn--sm">Search</button></form>
 <div class="scroll-x" data-table="people"></div><div class="card__go"><button class="btn btn--sm" type="button" data-older hidden>Show more</button></div></div>
+<section class="player" data-player hidden aria-labelledby="player-name">
+<header class="app__head player__head">
+<div><h2 class="display display--s" id="player-name" tabindex="-1" data-p-name></h2><p data-p-note></p></div>
+<div class="app__tools"><div class="yeartabs" data-p-years></div><button class="btn" type="button" data-p-close>{{icon x}}Close</button></div>
+</header>
+<p class="note-line" data-p-wait role="status"></p>
+<div data-p-body hidden>
+<dl class="tiles" data-p-tiles></dl>
+<div class="stat-grid">
+<section class="card wide"><h2>Each month</h2><p>Hours played.</p><div class="plot" data-plot="p-months"></div></section>
+<section class="card"><h2>Packs</h2><div class="ranks" data-p-ranks="packs"></div></section>
+<section class="card"><h2>Minecraft versions</h2><div class="ranks" data-p-ranks="versions"></div></section>
+<section class="card"><h2>Their PC</h2><dl class="facts facts--2" data-p-setup></dl></section>
+<section class="card"><h2>What they use</h2><div class="ranks" data-p-ranks="uses"></div></section>
+<section class="card wide"><h2>Instances</h2><div class="scroll-x" data-table="p-instances"></div></section>
+<section class="card wide"><h2>Crashes</h2><p>The last 20.</p><div class="scroll-x" data-table="p-crashes"></div></section>
+</div>
+</div>
+</section>
 </section>
 
 <section id="p-log" role="tabpanel" aria-labelledby="a-log" data-panel="log" hidden>

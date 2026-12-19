@@ -2,8 +2,8 @@
 // the HTML shows, and nothing here changes it unless the service itself says this person is an admin.
 // The service checks every request again; hiding the page is courtesy, not the lock.
 import { api, guard, hinted, me, shaped, signOut } from "./_api.js";
-import { $, $$, ago, ask, clock, count, h, hold, leave, loader, tabKeys } from "./_dom.js";
-import { line } from "./_plot.js";
+import { $, $$, ago, ask, clock, count, h, hold, leave, loader, span, tabKeys } from "./_dom.js";
+import { columns, line } from "./_plot.js";
 
 const note = (text = "") => {
   $("[data-note]").textContent = text;
@@ -127,7 +127,311 @@ async function days() {
   }
 }
 
-const NAMES = { online: "People online now", worlds: "Open worlds", people: "Accounts", log: "What admins did" };
+// ---- the player base: daily rollups the service counts once a night, never one player at a time ----
+const short = (iso) => new Date(iso + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" });
+const pct = (part, all) => (all ? `${((part / all) * 100).toFixed(part / all < 0.1 ? 1 : 0)}%` : "None");
+const hours = (s) => `${count(s / 3600)} h`;
+const SITE = {
+  modrinth: (id) => `https://modrinth.com/project/${id}`,
+  curseforge: (id) => `https://www.curseforge.com/projects/${id}`,
+};
+const USE = {
+  "discover.open": "Opened Discover",
+  "discover.install": "Installed from Discover",
+  "pack.install": "Installed a modpack",
+  "pack.update": "Updated a modpack",
+  "mod.update": "Updated a mod",
+  "wardrobe.skin": "Changed skin",
+  "wardrobe.cape": "Changed cape",
+  "friends.add": "Added a friend",
+  "friends.join": "Joined a friend",
+  "share.pack": "Shared a pack",
+  "import.done": "Imported from another launcher",
+  "fix.run": "Used Fix it",
+  "sync.on": "Turned on sync",
+  "search.used": "Searched",
+  "theme.light": "Light theme",
+};
+const GPU = { nvidia: "NVIDIA", amd: "AMD", intel: "Intel", other: "Other" };
+const region = (code) => {
+  try {
+    return new Intl.DisplayNames(undefined, { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+};
+const named = {
+  use: (k) => USE[k] ?? (k.startsWith("accent.") ? `Accent: ${k.slice(7)}` : k),
+  country: region,
+  os: (k) => k.replace(/^windows/, "Windows"),
+  ram: (k) => `${k} GB`,
+  gpu: (k) => GPU[k] ?? k,
+  java: (k) => `Java ${k}`,
+  loader: (k) => loader(k),
+};
+// one ranked list: a name, what it counts, and a bar against the biggest
+function ranks(box, list, { name = (r) => r.title || r.key, value, empty = "Nothing counted yet.", link } = {}) {
+  const max = Math.max(1, ...list.map((r) => r.n));
+  box.replaceChildren(
+    ...(list.length
+      ? list.slice(0, 10).map((r) => {
+          const label = name(r),
+            href = link?.(r);
+          return h(
+            "div",
+            { class: "rank" },
+            h("strong", { title: label }, href ? h("a", { href, target: "_blank", rel: "noopener" }, label) : label),
+            h("span", {}, value ? value(r) : count(r.n)),
+            h("i", {}, h("b", { style: `width:${(r.n / max) * 100}%` })),
+          );
+        })
+      : [h("p", { class: "empty" }, empty)]),
+  );
+}
+const sinceYear = () => Math.ceil((Date.now() - Date.UTC(new Date().getUTCFullYear(), 0, 1)) / 864e5);
+let span_ = 30;
+async function stats() {
+  const days = span_ === "year" ? sinceYear() : span_;
+  const s = shaped(await call(`/admin/stats?days=${days}`), "days:list");
+  const { now, sum, top } = s,
+    n = s.days.length;
+  $("[data-span-note]").textContent = `${short(s.from)} to ${short(s.to)}. Counted once a night, from the players who keep statistics.`;
+  const tiles = [
+    ["Players today", count(now.activeDay)],
+    ["This week", count(now.activeWeek)],
+    ["This month", count(now.activeMonth)],
+    ["Accounts", count(now.accounts)],
+    ["Keep statistics", pct(now.statsOn, now.accounts)],
+    ["Hours played", count(sum.seconds / 3600)],
+    ["Sessions", count(sum.plays)],
+    ["Average session", span(sum.seconds / Math.max(1, sum.plays))],
+    ["Crashed", pct(sum.crashes, sum.plays)],
+    ["Fix it worked", pct(sum.fixed, sum.fixTried)],
+    ["Launch, median", `${(sum.launch.p50 / 1000).toFixed(1)} s`],
+  ];
+  $("[data-stat-tiles]").replaceChildren(...tiles.map(([k, v]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v))));
+  line(
+    $('[data-plot="s-active"]'),
+    s.days.map((d) => ({ label: short(d.day), value: d.active })),
+    { unit: "players" },
+  );
+  line(
+    $('[data-plot="s-hours"]'),
+    s.days.map((d) => ({ label: short(d.day), value: Math.round(d.seconds / 3600) })),
+    { unit: "hours" },
+  );
+  line(
+    $('[data-plot="s-new"]'),
+    s.days.map((d) => ({ label: short(d.day), value: d.new })),
+    { unit: "new" },
+  );
+  const link = (r) => {
+    const [site, id] = r.key.split(":");
+    return SITE[site]?.(id);
+  };
+  const rate = (r) => `${count(r.n)} · ${pct(r.crashes, r.n)} crashed`;
+  ranks($('[data-s-ranks="pack"]'), top.pack, { value: (r) => hours(r.seconds), link });
+  ranks($('[data-s-ranks="mod"]'), top.mod, { value: (r) => count(r.n / n), link });
+  ranks($('[data-s-ranks="version"]'), top.version, { value: rate });
+  ranks($('[data-s-ranks="loader"]'), top.loader, { name: (r) => loader(r.key), value: rate });
+  ranks($('[data-s-ranks="crashCause"]'), top.crashCause, {
+    value: (r) => `${count(r.n)} · ${pct(r.n, sum.crashes)}`,
+    link,
+    empty: "No crashes.",
+  });
+  ranks($('[data-s-ranks="host"]'), top.host, { empty: "Nobody joined a public server." });
+  for (const k of ["use", "country", "launcher", "os", "ram", "gpu", "java"])
+    ranks($(`[data-s-ranks="${k}"]`), top[k] ?? [], { name: (r) => (named[k] ?? String)(r.key) });
+  // the launch buckets in their own order, not by size
+  const all = s.launch.reduce((t, b) => t + b.n, 0);
+  ranks(
+    $('[data-s-ranks="launch"]'),
+    s.launch.map((b, i) => ({ key: i ? `${s.launch[i - 1].ms / 1000} to ${b.ms / 1000} s` : `Under ${b.ms / 1000} s`, n: b.n })),
+    { value: (r) => pct(r.n, all) },
+  );
+  retention().catch(() => {});
+}
+async function retention() {
+  const { cohorts } = shaped(await call("/admin/stats/retention"), "cohorts:list");
+  const cell = (kept, size) =>
+    kept == null ? h("td", { class: "num dim" }, "Not yet") : h("td", { class: "num heat", style: `--k:${kept / size}` }, pct(kept, size));
+  $("[data-retention]").replaceChildren(
+    cohorts.length
+      ? h(
+          "table",
+          { class: "grid-t", "aria-label": "Coming back, by the week people first signed in" },
+          h(
+            "thead",
+            {},
+            h(
+              "tr",
+              {},
+              ["Week of", "Joined", "After a day", "A week", "A month", "Three months"].map((t, i) =>
+                h("th", { scope: "col", class: i ? "num" : null }, t),
+              ),
+            ),
+          ),
+          h(
+            "tbody",
+            {},
+            cohorts
+              .slice()
+              .reverse()
+              .map((c) =>
+                h(
+                  "tr",
+                  {},
+                  h("td", {}, short(c.week)),
+                  h("td", { class: "num" }, count(c.size)),
+                  ...[1, 7, 30, 90].map((d) => cell(c.kept[d], c.size)),
+                ),
+              ),
+          ),
+        )
+      : h("p", { class: "empty" }, "Nobody has signed in yet."),
+  );
+}
+$("[data-span]").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-days]");
+  if (!b || b.getAttribute("aria-pressed") === "true") return;
+  for (const o of $$("[data-span] button")) o.setAttribute("aria-pressed", String(o === b));
+  span_ = b.dataset.days === "year" ? "year" : Number(b.dataset.days);
+  stats().then(stamp, () => {});
+});
+
+// ---- one player's statistics: the same year they see, and what only an admin sees. Each look is logged ----
+let viewing = null;
+async function player(u, year) {
+  viewing = { u, year };
+  const box = $("[data-player]"),
+    body = $("[data-p-body]"),
+    wait = $("[data-p-wait]");
+  box.hidden = false;
+  $("[data-p-name]").textContent = u.name;
+  $("[data-p-note]").textContent = "Their statistics as they see them, and their setup. Opening this was written to the log.";
+  const first = new Date(u.created).getFullYear(),
+    years = Array.from({ length: new Date().getFullYear() - first + 1 }, (_, i) => first + i).reverse();
+  $("[data-p-years]").replaceChildren(
+    ...years.map((y) =>
+      h("button", { type: "button", "aria-pressed": String(y === year), onclick: () => y !== viewing.year && player(u, y) }, String(y)),
+    ),
+  );
+  wait.textContent = "Counting";
+  $("[data-p-name]").focus();
+  box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  let y;
+  try {
+    y = shaped(await call(`/admin/users/${u.id}/stats/${year}`), "days:list");
+  } catch (e) {
+    wait.textContent = e.status === 404 || e.code === "stats_off" ? `${u.name} keeps no statistics.` : e.message;
+    body.hidden = true;
+    return;
+  }
+  if (viewing.u !== u || viewing.year !== year) return;
+  seen.delete("log");
+  if (!y.plays) {
+    wait.textContent = `Nothing played in ${year}.`;
+    body.hidden = true;
+    return;
+  }
+  wait.textContent = "";
+  body.hidden = false;
+  const a = y.admin ?? {},
+    crashes = a.crashes ?? [];
+  const tiles = [
+    ["Time played", hours(y.seconds)],
+    ["Sessions", count(y.plays)],
+    ["Longest sitting", span(y.longest)],
+    ["Longest streak", `${y.streak?.days ?? 0} days`],
+    ["Crashed", pct(y.crashes, y.plays)],
+    ["Fix it worked", crashes.length ? pct(crashes.filter((c) => c.fixed).length, crashes.length) : "No crashes"],
+  ];
+  $("[data-p-tiles]").replaceChildren(...tiles.map(([k, v]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v))));
+  const months = y.months ?? [];
+  columns(
+    $('[data-plot="p-months"]'),
+    months.map((m, i) => {
+      const d = new Date(year, i, 1);
+      return {
+        label: d.toLocaleDateString(undefined, { month: "narrow" }),
+        long: d.toLocaleDateString(undefined, { month: "long" }),
+        value: m.seconds,
+        text: `${span(m.seconds)}, ${m.plays} ${m.plays === 1 ? "session" : "sessions"}`,
+      };
+    }),
+    { caption: `Hours played each month of ${year}` },
+  );
+  const asRank = (list) => list.map((x) => ({ key: x.name, n: x.seconds }));
+  ranks($('[data-p-ranks="packs"]'), asRank(y.packs ?? []), { value: (r) => span(r.n) });
+  ranks($('[data-p-ranks="versions"]'), asRank(y.versions ?? []), { value: (r) => span(r.n) });
+  ranks(
+    $('[data-p-ranks="uses"]'),
+    Object.entries(a.uses ?? {})
+      .map(([key, n]) => ({ key, n }))
+      .sort((p, q) => q.n - p.n),
+    { name: (r) => named.use(r.key) },
+  );
+  const st = a.setup ?? {};
+  const facts = [
+    ["Launcher", st.launcher],
+    ["Windows", st.osBuild],
+    ["Memory", st.ramGb && `${st.ramGb} GB`],
+    ["Processor", st.cores && `${st.cores} cores`],
+    ["Graphics", GPU[st.gpu] ?? st.gpu],
+    ["Java", st.java],
+    ["Screens", st.displays && `${st.displays} at ${Math.round((st.scale ?? 1) * 100)}%`],
+    ["Country", a.country && region(a.country)],
+  ];
+  $("[data-p-setup]").replaceChildren(
+    ...facts.map(([k, v]) => h("div", { class: "fact" }, h("dt", {}, k), h("dd", { class: "note" }, v ? String(v) : "Not sent"))),
+  );
+  const from = (i) =>
+    i.site && SITE[i.site]
+      ? h("a", { href: SITE[i.site](i.project), target: "_blank", rel: "noopener" }, i.title || i.project)
+      : "Made in Portal";
+  const date = (ms) => new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  table(
+    "p-instances",
+    ["Name", "From", "Minecraft", "Loader", "Mods", "Shader", "Made", "Changed"],
+    (a.instances ?? []).map((i) => [
+      i.pack,
+      from(i),
+      i.minecraft,
+      [loader(i.loader), i.loaderVersion].filter(Boolean).join(" "),
+      count(i.mods),
+      i.shader || "None",
+      date(i.created),
+      ago(i.updated),
+    ]),
+    "No instances sent.",
+  );
+  table(
+    "p-crashes",
+    ["When", "Pack", "Minecraft", "Blamed", "Exit code", "Fixed"],
+    crashes.map((c) => [
+      clock(c.start),
+      c.pack,
+      [c.minecraft, loader(c.loader)].filter(Boolean).join(" · "),
+      c.causeTitle || "Not known",
+      h("span", { class: "mono" }, String(c.code)),
+      c.fixed ? "Yes" : "No",
+    ]),
+    "No crashes.",
+  );
+}
+$("[data-p-close]").addEventListener("click", () => {
+  $("[data-player]").hidden = true;
+  viewing = null;
+});
+
+const NAMES = {
+  online: "People online now",
+  worlds: "Open worlds",
+  people: "Accounts",
+  log: "What admins did",
+  "p-instances": "Their instances",
+  "p-crashes": "Their crashes",
+};
 function table(key, heads, rows, empty) {
   const box = $(`[data-table="${key}"]`);
   if (!rows.length) return box.replaceChildren(h("p", { class: "empty" }, empty));
@@ -163,6 +467,7 @@ const id = (s) => h("span", { class: "mono", title: s }, s);
 const STATE = { playing: ["In game", "tag tag--live"], idle: ["Online", "tag"], open: ["Online", "tag"] };
 
 const load = {
+  stats: () => stats(),
   async overview() {
     overview(await call("/admin/overview"));
     await days();
@@ -208,6 +513,9 @@ const load = {
       worlds: "Looked at open worlds",
       list: "Looked at the list of accounts",
       search: "Searched for",
+      stats: "Looked at the player base",
+      retention: "Looked at who comes back",
+      "stats.view": "Looked at the statistics of",
       suspend: "Suspended",
       unsuspend: "Lifted the suspension of",
     };
@@ -230,13 +538,16 @@ const press = (b, run) => {
 function drawPeople() {
   table(
     "people",
-    ["Name", "Status", "Last seen", "Joined", "Minecraft ID", "Action"],
+    ["Name", "Status", "Last seen", "Joined", "Minecraft ID", "Statistics", "Action"],
     people.map((u) => [
       u.name,
       u.suspended ? h("span", { class: "tag tag--bad" }, "Suspended") : "",
       ago(u.seen),
       new Date(u.created).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }),
       id(u.id),
+      press(h("button", { class: "btn btn--sm", type: "button", "aria-label": `Statistics of ${u.name}` }, "Open"), () =>
+        player(u, new Date().getFullYear()),
+      ),
       u.id === mine
         ? h("span", { class: "tag" }, "You")
         : press(

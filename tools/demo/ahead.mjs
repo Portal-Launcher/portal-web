@@ -1,0 +1,350 @@
+// Answers for service routes the demo service does not have yet, in the shape portal-stats-plan.md gives them.
+// Only `node build.mjs --serve --demo` asks this; nothing here reaches dist.
+// The numbers are made up but hang together: every day, top list and player is drawn from one seeded roll.
+
+const DAY = 864e5;
+const iso = (t) => new Date(t).toISOString().slice(0, 10);
+function rng(seed) {
+  let s = seed >>> 0 || 1;
+  return () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32;
+}
+const hash = (str) => [...str].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const pick = (r, list) => list[Math.floor(r() * list.length)];
+const weighted = (r, list) => {
+  const all = list.reduce((s, x) => s + x[1], 0);
+  let at = r() * all;
+  for (const x of list) if ((at -= x[1]) < 0) return x[0];
+  return list.at(-1)[0];
+};
+
+const PACKS = [
+  ["modrinth:1KVo5zza", "Fabulously Optimized", 30],
+  ["modrinth:Jkb29YJU", "Cobblemon Official Modpack", 18],
+  ["curseforge:715572", "All the Mods 9", 14],
+  ["modrinth:shFhR8Vx", "Better MC [FABRIC]", 11],
+  ["curseforge:466901", "Prominence II", 7],
+  ["modrinth:BYfVnHa7", "Simply Optimized", 9],
+  ["curseforge:520914", "Create: Above and Beyond", 5],
+  ["curseforge:711537", "Vault Hunters 3rd Edition", 4],
+  ["modrinth:lz3ryGPQ", "Additive", 6],
+  ["curseforge:285109", "RLCraft", 3],
+  ["", "", 40],
+];
+const MODS = [
+  ["modrinth:AANobbMI", "Sodium", 62],
+  ["modrinth:P7dR8mSH", "Fabric API", 60],
+  ["modrinth:YL57xq9U", "Iris Shaders", 48],
+  ["modrinth:gvQqBUqZ", "Lithium", 44],
+  ["modrinth:mOgUt4GM", "Mod Menu", 40],
+  ["modrinth:NNAgCjsB", "Entity Culling", 33],
+  ["modrinth:uXXizFIs", "FerriteCore", 31],
+  ["modrinth:1bokaNcj", "Xaero's Minimap", 27],
+  ["curseforge:238222", "Just Enough Items", 26],
+  ["modrinth:nvQzSEkH", "Jade", 22],
+  ["modrinth:LNytGWDc", "Create", 19],
+  ["modrinth:EsAfCjCV", "AppleSkin", 18],
+  ["modrinth:uCdwusMi", "Distant Horizons", 15],
+  ["modrinth:9eGKb6K1", "Simple Voice Chat", 14],
+  ["modrinth:MPCX6s5C", "Cobblemon", 12],
+  ["modrinth:R2OftAxM", "Farmer's Delight", 10],
+];
+const VERSIONS = [
+  ["1.21.11", 26],
+  ["1.21.10", 12],
+  ["1.21.1", 22],
+  ["1.20.1", 24],
+  ["1.21.4", 8],
+  ["1.19.2", 4],
+  ["1.16.5", 3],
+  ["1.12.2", 3],
+  ["1.8.9", 2],
+];
+const LOADERS = [
+  ["fabric", 46],
+  ["neoforge", 17],
+  ["forge", 19],
+  ["quilt", 3],
+  ["", 15],
+];
+const HOSTS = [
+  ["mc.hypixel.net", 30],
+  ["play.cubecraft.net", 9],
+  ["2b2t.org", 3],
+  ["play.wynncraft.com", 6],
+  ["mc.complex.gg", 5],
+  ["", 47],
+];
+const USES = [
+  ["discover.open", 90],
+  ["pack.install", 30],
+  ["mod.update", 55],
+  ["discover.install", 40],
+  ["wardrobe.skin", 22],
+  ["friends.join", 14],
+  ["friends.add", 9],
+  ["import.done", 7],
+  ["share.pack", 6],
+  ["fix.run", 8],
+  ["sync.on", 5],
+  ["search.used", 60],
+  ["theme.light", 4],
+  ["accent.cherry", 3],
+];
+const CAUSES = [
+  ["modrinth:uCdwusMi", "Distant Horizons", 9],
+  ["modrinth:YL57xq9U", "Iris Shaders", 7],
+  ["curseforge:238222", "Just Enough Items", 3],
+  ["modrinth:LNytGWDc", "Create", 4],
+  ["", "", 14],
+];
+const COUNTRIES = [
+  ["US", 34],
+  ["GB", 9],
+  ["DE", 8],
+  ["BR", 7],
+  ["CA", 5],
+  ["FR", 5],
+  ["PL", 4],
+  ["AU", 3],
+  ["NL", 3],
+  ["SE", 2],
+];
+const SETUP = {
+  launcher: [
+    ["2.0.2", 52],
+    ["2.0.1", 30],
+    ["2.0.0", 12],
+    ["1.9.4", 6],
+  ],
+  os: [
+    ["windows 11", 71],
+    ["windows 10", 29],
+  ],
+  ram: [
+    ["8", 18],
+    ["16", 46],
+    ["32", 27],
+    ["64", 6],
+    ["4", 3],
+  ],
+  gpu: [
+    ["nvidia", 58],
+    ["amd", 21],
+    ["intel", 20],
+    ["other", 1],
+  ],
+  java: [
+    ["21", 64],
+    ["17", 27],
+    ["8", 9],
+  ],
+};
+
+function admin(days) {
+  const to = Date.now() - (Date.now() % DAY),
+    r = rng(7 + days),
+    rows = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const t = to - i * DAY,
+      wd = new Date(t).getUTCDay(),
+      growth = 1 + (days - i) / (days * 4),
+      weekend = wd === 0 || wd === 6 ? 1.35 : 1,
+      active = Math.round((300 + r() * 60) * growth * weekend),
+      plays = Math.round(active * (1.6 + r() * 0.5));
+    rows.push({
+      day: iso(t),
+      active,
+      new: Math.round((14 + r() * 10) * growth * (wd === 6 ? 1.5 : 1)),
+      plays,
+      seconds: Math.round(plays * (3400 + r() * 1400)),
+      crashes: Math.round(plays * (0.028 + r() * 0.02)),
+    });
+  }
+  const sum = (k) => rows.reduce((s, d) => s + d[k], 0),
+    plays = sum("plays"),
+    seconds = sum("seconds"),
+    crashes = sum("crashes"),
+    share = (list, total, extra = () => ({})) => {
+      const all = list.reduce((s, x) => s + x.at(-1), 0);
+      return list
+        .filter((x) => x[0])
+        .map((x) => ({ key: x[0], ...(x.length > 2 ? { title: x[1] } : {}), n: Math.round((total * x.at(-1)) / all), ...extra(x) }))
+        .sort((a, b) => b.n - a.n);
+    };
+  const playerDays = sum("active");
+  const fixTried = Math.round(crashes * 0.41);
+  return {
+    from: rows[0].day,
+    to: rows.at(-1).day,
+    now: { accounts: 4127, statsOn: 3391, activeDay: rows.at(-1).active, activeWeek: 1384, activeMonth: 2462 },
+    days: rows,
+    sum: {
+      seconds,
+      plays,
+      crashes,
+      fixTried,
+      fixed: Math.round(fixTried * 0.78),
+      newAccounts: sum("new"),
+      playerDays,
+      launch: { p50: 11800, p90: 31400 },
+    },
+    top: {
+      pack: share(PACKS, plays, (x) => ({ seconds: Math.round((seconds * x[2]) / 147) })),
+      mod: share(MODS, playerDays * 2.2),
+      version: share(VERSIONS, plays, (x) => ({ crashes: Math.round(((plays * x[1]) / 104) * (x[0] < "1.17" ? 0.06 : 0.032)) })),
+      loader: share(LOADERS, plays, (x) => ({ crashes: Math.round(((plays * x[1]) / 100) * (x[0] === "forge" ? 0.055 : 0.03)) })),
+      crashCause: share(CAUSES, crashes),
+      host: share(HOSTS, Math.round(plays * 0.31)),
+      use: share(USES, playerDays * 1.9),
+      country: share(COUNTRIES, playerDays),
+      ...Object.fromEntries(Object.entries(SETUP).map(([k, list]) => [k, share(list, playerDays)])),
+    },
+    launch: [4, 8, 12, 16, 20, 30, 45, 60, 90].map((s, i) => ({
+      ms: s * 1000,
+      n: Math.round(plays * [0.04, 0.17, 0.27, 0.19, 0.11, 0.11, 0.06, 0.03, 0.02][i]),
+    })),
+  };
+}
+
+function retention() {
+  const r = rng(11),
+    now = Date.now(),
+    monday = now - (((new Date(now).getUTCDay() + 6) % 7) * DAY + (now % DAY));
+  return {
+    cohorts: Array.from({ length: 12 }, (_, i) => {
+      const week = monday - (11 - i) * 7 * DAY,
+        size = Math.round(95 + r() * 60 + i * 9),
+        age = (now - week) / DAY,
+        kept = (d, base) => (age >= d + 7 ? Math.round(size * (base + r() * 0.06)) : null);
+      return { week: iso(week), size, kept: { 1: kept(1, 0.62), 7: kept(7, 0.41), 30: kept(30, 0.29), 90: kept(90, 0.21) } };
+    }),
+  };
+}
+
+function player(id, year) {
+  const r = rng(hash(id) + year),
+    start = Date.UTC(year, 0, 1),
+    last = Math.min(Date.now(), Date.UTC(year + 1, 0, 1)),
+    days = [],
+    hours = Array.from({ length: 7 }, () => Array(24).fill(0)),
+    months = Array.from({ length: 12 }, () => ({ seconds: 0, plays: 0 })),
+    packs = new Map(),
+    versions = new Map(),
+    loaders = new Map(),
+    crashes = [];
+  const mine = [0, 1, 2].map(() => PACKS[Math.floor(r() * 8)]);
+  let plays = 0,
+    seconds = 0,
+    longest = 0,
+    first = null,
+    lastPlay = null;
+  for (let t = start; t < last; t += DAY) {
+    if (r() > 0.55) continue;
+    const n = r() > 0.8 ? 2 : 1;
+    let daySec = 0;
+    for (let k = 0; k < n; k++) {
+      const s = Math.round(900 + r() * 9000),
+        p = pick(r, mine),
+        v = weighted(r, VERSIONS),
+        l = weighted(r, LOADERS),
+        hr = 15 + Math.floor(r() * 9),
+        at = t + hr * 36e5,
+        wd = (new Date(at).getUTCDay() + 6) % 7,
+        m = new Date(at).getUTCMonth();
+      plays++;
+      seconds += s;
+      daySec += s;
+      longest = Math.max(longest, s);
+      hours[wd][hr % 24] += s;
+      months[m].seconds += s;
+      months[m].plays++;
+      const name = p[1] || "My world";
+      first ??= { start: at, pack: name, minecraft: v };
+      lastPlay = { start: at, pack: name, minecraft: v };
+      for (const [map, key] of [
+        [packs, name],
+        [versions, v],
+        [loaders, l],
+      ]) {
+        const e = map.get(key) ?? { name: key, seconds: 0, plays: 0 };
+        e.seconds += s;
+        e.plays++;
+        map.set(key, e);
+      }
+      if (r() < 0.04) {
+        const c = weighted(
+          r,
+          CAUSES.map((x) => [x, x[2]]),
+        );
+        crashes.push({
+          start: at,
+          pack: name,
+          minecraft: v,
+          loader: l,
+          code: pick(r, [1, -1, -805306369]),
+          cause: c[0],
+          causeTitle: c[1],
+          fixed: r() < 0.7,
+        });
+      }
+    }
+    days.push({ day: Math.round((t - start) / DAY) + 1, seconds: daySec, plays: n });
+  }
+  const top = (m) => [...m.values()].sort((a, b) => b.seconds - a.seconds);
+  return {
+    year,
+    plays,
+    seconds,
+    crashes: crashes.length,
+    longest,
+    first,
+    last: lastPlay,
+    streak: { days: 6, from: iso(start + 40 * DAY), to: iso(start + 45 * DAY) },
+    days,
+    hours,
+    months,
+    packs: top(packs),
+    versions: top(versions),
+    loaders: top(loaders),
+    admin: {
+      country: weighted(r, COUNTRIES),
+      setup: {
+        launcher: weighted(r, SETUP.launcher),
+        osBuild: pick(r, ["Windows 11 24H2", "Windows 11 25H2", "Windows 10 22H2"]),
+        ramGb: Number(weighted(r, SETUP.ram)),
+        cores: pick(r, [6, 8, 12, 16]),
+        gpu: weighted(r, SETUP.gpu),
+        java: Number(weighted(r, SETUP.java)),
+        displays: pick(r, [1, 1, 2]),
+        scale: pick(r, [1, 1.25, 1.5]),
+      },
+      instances: mine.map((p, i) => ({
+        instance: (hash(id + i) >>> 0).toString(16).padStart(8, "0"),
+        pack: p[1] || "My world",
+        title: p[1] || "",
+        site: p[0].split(":")[0] || "",
+        project: p[0].split(":")[1] || "",
+        minecraft: weighted(r, VERSIONS),
+        loader: weighted(r, LOADERS),
+        loaderVersion: "0.16.10",
+        mods: Math.round(10 + r() * 240),
+        shader: r() > 0.5 ? "Complementary Reimagined" : "",
+        created: start + Math.round(r() * 200) * DAY,
+        updated: last - Math.round(r() * 30) * DAY,
+      })),
+      uses: Object.fromEntries(USES.map(([k, w]) => [k, Math.round(w * r() * 2)]).filter(([, n]) => n)),
+      crashes: crashes.slice(-20).reverse(),
+    },
+  };
+}
+
+// method and path after /api; the answer as [status, body], or null to ask the demo service
+export function ahead(method, path) {
+  if (method !== "GET") return null;
+  const u = new URL(path, "http://x");
+  if (u.pathname === "/admin/stats") return [200, admin(Math.min(366, Math.max(7, Number(u.searchParams.get("days")) || 30)))];
+  if (u.pathname === "/admin/stats/retention") return [200, retention()];
+  const m = u.pathname.match(/^\/admin\/users\/([\w-]+)\/stats\/(\d{4})$/);
+  if (m) return [200, player(m[1], Number(m[2]))];
+  return null;
+}

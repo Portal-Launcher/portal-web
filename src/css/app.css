@@ -177,3 +177,21 @@ html:not(.js) .app__wait { display: none; }
 /* while it waits, the card is about as tall as the code that comes next, so nothing jumps */
 .gate__card [data-state="wait"] { min-height: 490px; display: grid; align-content: center; justify-items: center; }
 @media (max-width: 520px) { .gate__card [data-state="wait"] { min-height: 520px; } }
+/* admin statistics */
+.span-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+.span-bar p { font-size: 14px; }
+#p-stats .tiles { margin-bottom: 0; }
+.grid-t td.heat { background: color-mix(in srgb, var(--accent) calc(var(--k) * 46%), transparent); font-variant-numeric: tabular-nums; }
+.grid-t td.dim { color: var(--dim); }
+.rank strong a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.rank strong a:hover { text-decoration-color: currentColor; }
+.player { margin-top: clamp(28px, 5vh, 48px); scroll-margin-top: calc(var(--bar) + 16px); }
+.player__head { margin-bottom: 18px; }
+.player__head h2 { outline: 0; text-transform: uppercase; }
+.facts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.facts--2 .fact:nth-child(3) { border-top: 1px solid var(--line); }
+.facts--2 .fact dd.note { color: var(--text); font-size: 15px; }
+.plot .col { fill: var(--mark); } .plot .col--0 { fill: var(--raised); }
+.plot g:focus-visible { outline: 0; } .plot g:focus-visible .col, .plot g.is-on .col { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (forced-colors: active) { .grid-t td.heat { forced-color-adjust: none; background: Canvas; } .plot .col { fill: Highlight; } }
+@media (max-width: 520px) { .tile dd { font-size: 30px; } }

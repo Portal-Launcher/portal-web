@@ -1,17 +1,18 @@
 // Builds the site: src/ in, dist/ out. No framework; every page is plain HTML.
 //   node build.mjs            build once
-//   node build.mjs --serve    build, serve on :3000 and rebuild on change
+//   node build.mjs --serve    build, serve on :3000 and rebuild on change (PORT=, OUT= to run a second one)
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, extname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { build as bundle } from "esbuild";
 import { Marked } from "marked";
 
 const root = dirname(fileURLToPath(import.meta.url)),
   src = join(root, "src"),
-  dist = join(root, "dist");
+  // OUT=<folder> builds somewhere else, so a second dev server or a production check leaves the running one alone
+  dist = join(root, process.env.OUT ?? "dist");
 const serve = process.argv.includes("--serve");
 // --demo: build with accounts on, and pass /api on to the demo service (portal-api: npm run demo)
 const demo = process.argv.includes("--demo") ? (process.env.PORTAL_DEMO ?? "http://127.0.0.1:8791/v1") : "";
@@ -321,6 +322,8 @@ async function code() {
       ACCOUNTS: String(config.accounts),
       REPO: JSON.stringify(config.repo),
       FILES: JSON.stringify(stamps()),
+      // true only in a --demo build, so code meant for the demo is left out of the real site
+      DEMO: String(!!demo),
     },
     loader: { ".glsl": "text", ".svg": "text" },
   });
@@ -706,8 +709,17 @@ if (serve) {
       return;
     }
     if (demo && p.startsWith("/api/")) {
+      // routes the demo service does not have yet answer from tools/demo/ahead.mjs, read fresh each time
+      const early = import(pathToFileURL(join(root, "tools/demo/ahead.mjs")).href + "?" + Date.now())
+        .then((m) => m.ahead(q.method, q.url.slice(4)))
+        .catch(() => null);
       const body = [];
       q.on("data", (d) => body.push(d)).on("end", async () => {
+        const known = await early;
+        if (known) {
+          s.writeHead(known[0], { "content-type": "application/json" }).end(JSON.stringify(known[1]));
+          return;
+        }
         try {
           const headers = { ...q.headers };
           delete headers.host;
@@ -734,6 +746,9 @@ if (serve) {
       });
       return;
     }
+    // the rewrites vercel.json gives the real site (one page for many addresses), so those addresses work here too
+    for (const r of JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")).rewrites ?? [])
+      if (new RegExp("^" + r.source.replace(/:\w+\(([^)]*)\)/g, "($1)") + "$").test(p)) p = r.destination;
     let f = join(dist, p === "/" ? "index.html" : p),
       code = 200;
     if (!existsSync(f) || statSync(f).isDirectory()) f = join(dist, p.replace(/\/$/, "") + ".html");

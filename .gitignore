@@ -1,6 +1,7 @@
 # installed and built
 node_modules/
 dist/
+dist-*/
 
 # local to one machine
 .env
