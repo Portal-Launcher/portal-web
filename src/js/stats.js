@@ -7,9 +7,11 @@ import skull from "../icons/skull.svg";
 import feet from "../icons/footprints.svg";
 import send from "../icons/send.svg";
 import up from "../icons/arrow-up.svg";
+import { face } from "./_face.js";
 
 const app = $("[data-app]"),
   who = await me(true).catch(stuck);
+$("[data-face]").replaceWith(face(who, "", { eager: true }));
 const show = (name) => {
   for (const v of $$("[data-view]")) v.hidden = v.dataset.view !== name;
   app.removeAttribute("aria-busy");

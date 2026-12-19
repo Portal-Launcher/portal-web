@@ -8,17 +8,17 @@ import ban from "../icons/ban.svg";
 import laptop from "../icons/laptop.svg";
 import globe from "../icons/globe.svg";
 import unlink from "../icons/unlink.svg";
+import { face } from "./_face.js";
 
 const app = $("[data-app]");
 const who = await me(true).catch(stuck);
-const face = (name, small) => h("div", { class: `face${small ? " face--s" : ""}`, "aria-hidden": "true" }, (name || "?")[0]);
 const note = (el, text, kind = "") => {
   if (!el) return;
   el.textContent = text;
   el.className = `note-line${kind ? " is-" + kind : ""}`;
 };
 
-$("[data-face]").textContent = who.name[0];
+$("[data-face]").replaceWith(face(who, "", { eager: true }));
 $("[data-name]").textContent = who.name;
 $("[data-admin]").hidden = !who.admin;
 $("[data-out]").addEventListener("click", () => leave(signOut));
@@ -66,7 +66,7 @@ function row(person, lines, actions, state) {
     h(
       "div",
       { class: "face-wrap" },
-      face(person.name, true),
+      face(person, "s"),
       state ? h("span", { class: `dot dot--${["playing", "idle", "open"].includes(state) ? state : "offline"}` }) : null,
     ),
     h(
@@ -447,26 +447,39 @@ async function sessions() {
 }
 
 // ---- delete ----
-$("[data-delete]").addEventListener("click", async () => {
-  const sure = await ask({
-    title: "Delete your Portal account?",
-    body: [
-      "This removes your friends, your synced settings and your statistics, everywhere, at once. It cannot be undone. Your Minecraft account and your instances are not touched.",
-      h("p", {}, "Type ", h("strong", {}, who.name), " to confirm."),
-    ],
-    yes: "Delete everything",
-    danger: true,
-    type: who.name,
-  });
-  if (!sure) return;
-  try {
-    await api("/me", { method: "DELETE", body: { name: who.name } });
-    hint(false);
-    location.replace("/");
-  } catch (e) {
-    note($("[data-data-note]"), e.message, "bad");
-  }
-});
+// Quiet on the page, and slow on purpose: the dialog says what goes, and the button wakes only once the
+// player has typed their own Minecraft name. The dialog stays open until the service says it is done.
+const del = $("[data-delete]");
+del.addEventListener(
+  "click",
+  hold(del, () =>
+    ask({
+      title: "Delete your Portal account?",
+      body: [
+        "This deletes, at once and on every PC:",
+        h(
+          "ul",
+          { class: "ask__list" },
+          h("li", {}, "Your friends, friend requests and blocks"),
+          h("li", {}, "Your play statistics, for every year"),
+          h("li", {}, "Everything you sync between PCs"),
+          h("li", {}, "Your sign-ins, and the rest of the account"),
+        ),
+        h("p", {}, h("strong", {}, "It can't be undone."), " Your Minecraft account, your worlds and your instances stay as they are."),
+      ],
+      type: who.name,
+      yes: "Delete my account",
+      busy: "Deleting",
+      danger: true,
+      back: del,
+      act: () => api("/me", { method: "DELETE", body: { name: who.name } }),
+    }).then((gone) => {
+      if (!gone) return;
+      hint(false);
+      location.replace("/");
+    }),
+  ),
+);
 
 await Promise.allSettled([load(), sessions()]);
 app.removeAttribute("aria-busy");

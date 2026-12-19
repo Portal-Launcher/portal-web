@@ -15,10 +15,14 @@
 .bar__nav a[aria-current="page"] { color: var(--text); }
 .bar__end { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .bar__tool .icon { width: 17px; height: 17px; }
+/* signed in: the bar shows the player's own head (src/js/_face.js), pixel for pixel, with the letter of their name under it */
+.bar__tool .face { position: relative; overflow: hidden; width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center; flex: none; background: var(--accent-wash); color: var(--accent-text); font: 600 10px/1 var(--sans); }
+.bar__tool .face img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; }
+.bar__tool .face.is-head img { opacity: 1; } .bar__tool .face.is-head .face__letter { visibility: hidden; }
 .bar__tool .on { display: none; } [aria-pressed="true"] > .on { display: block; } [aria-pressed="true"] > .off { display: none; }
 .bar .btn { margin-left: 8px; }
 @media (max-width: 760px) {
-  .bar__nav a:not(.keep), .bar__tool span { display: none; }
+  .bar__nav a:not(.keep), .bar__tool > span:not(.face) { display: none; }
   .brand { margin-right: 4px; } .bar__nav a { padding: 0 9px; } .bar__tool { width: 38px; justify-content: center; padding: 0; height: 38px; }
   .bar .btn { margin-left: 4px; }
 }

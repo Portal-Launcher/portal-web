@@ -27,6 +27,11 @@
 .ask h2 { font-size: 21px; }
 .ask p { color: var(--muted); }
 .ask__go { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.ask__body { display: grid; gap: 10px; }
+.ask__list { list-style: disc; padding-left: 1.25em; display: grid; gap: 4px; color: var(--muted); } .ask__list li::marker { color: var(--dim); }
+.ask__body strong { color: var(--text); font-weight: 600; }
+.ask__label { margin-top: 8px; font-size: 14.5px; color: var(--muted); } .ask__label strong { color: var(--text); font-weight: 600; }
+.ask__note { margin-top: 0; } .ask__note:empty { display: none; }
 
 .app { padding-top: calc(var(--bar) + clamp(28px, 6vh, 64px)); padding-bottom: clamp(80px, 12vh, 140px); }
 .app[aria-busy="true"] > :not(.app__wait) { display: none; }
@@ -34,10 +39,16 @@
 .app:not([aria-busy="true"]) > .app__wait { display: none; }
 .app__head { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 22px; margin-bottom: clamp(28px, 5vh, 48px); }
 .app__head h1 { font: 400 clamp(34px, 4.4vw, 56px)/1 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+/* a Minecraft name is shown the way its player writes it, in every heading too */
+.as-written, .app__head h1.as-written, .display.as-written { text-transform: none; }
 .app__head p { color: var(--muted); margin-top: 6px; }
-.app__head .app__tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
-.face { width: 72px; height: 72px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--accent-wash); color: var(--accent-text); font: 400 38px/1 var(--display); flex: none; text-transform: uppercase; }
+.app__head .app__tools { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.face { position: relative; overflow: hidden; width: 72px; height: 72px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--accent-wash); color: var(--accent-text); font: 400 38px/1 var(--display); flex: none; }
 .face--s { width: 40px; height: 40px; border-radius: var(--r); font-size: 21px; }
+.face--xs { width: 24px; height: 24px; border-radius: 5px; font-size: 13px; }
+/* the head, pixel for pixel; it covers the letter once it has arrived, and if it never does the letter stays */
+.face img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; transition: opacity var(--fast) var(--ease); }
+.face.is-head { background: var(--raised); } .face.is-head img { opacity: 1; } .face.is-head .face__letter { visibility: hidden; }
 .app__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .app__col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .card { background: var(--surface); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); padding: 24px; }
@@ -48,6 +59,10 @@
 .card__go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .note-line { min-height: 1.5em; margin-top: 10px; font-size: 14.5px; color: var(--muted); }
 .note-line.is-bad { color: var(--danger); } .note-line.is-good { color: var(--positive); }
+/* the end of the account page: what is rare and final sits here, quiet, out of the way of everything else */
+.app__end { margin-top: clamp(48px, 8vh, 88px); padding-top: 22px; border-top: 1px solid var(--line); }
+.quiet { font-size: 14px; color: var(--dim); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; border-radius: var(--r-sm); transition: color var(--fast) var(--ease), text-decoration-color var(--fast) var(--ease); }
+.quiet:hover { color: var(--danger); text-decoration-color: currentColor; }
 .empty { color: var(--dim); padding: 14px 0 4px; font-size: 15px; }
 
 .rows { margin: 10px -10px -8px; }
@@ -140,6 +155,21 @@
 .card__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .card__bar h2 { font-size: 19px; margin-right: auto; } .card__bar .field { width: min(300px, 100%); height: 36px; }
 .stamp { color: var(--dim); font-size: 13px; }
+/* a person in a table: head and name */
+.who { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; vertical-align: middle; }
+.who > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.who--go { color: inherit; font: inherit; font-weight: 500; border-radius: var(--r-sm); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--fast) var(--ease); }
+.who--go:hover { text-decoration-color: var(--line-strong); }
+.who--go .mono { font-size: 12px; color: var(--muted); }
+.acts { display: inline-flex; gap: 6px; }
+.log__bar { row-gap: 12px; }
+.log__find { display: flex; gap: 8px; }
+.card__bar .log__find .field { width: min(260px, 100%); }
+.log__only { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; padding: 8px 8px 8px 14px; border-radius: var(--r); background: var(--accent-wash); font-size: 14.5px; }
+.log__only[hidden] { display: none; }
+.log__only > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: 1; min-width: 0; }
+.log__only .mono { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 520px) { .log__find { width: 100%; } .card__bar .log__find .field { flex: 1; width: auto; } }
 
 @media (max-width: 980px) { .app__grid, .stat-grid { grid-template-columns: minmax(0, 1fr); } .heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact:nth-child(3) { border-top: 1px solid var(--line); } }
 @media (max-width: 520px) { .row { flex-wrap: wrap; } .row__main { flex: 1 1 140px; } .row__go { margin-left: auto; } .card { padding: 20px 18px; } .heroes { gap: 10px; } .hero-n { padding: 16px 16px 18px; } .app__head .app__tools { margin-left: 0; width: 100%; } .facts { grid-template-columns: 1fr; } .fact:nth-child(2) { border-top: 1px solid var(--line); } }
@@ -187,7 +217,7 @@ html:not(.js) .app__wait { display: none; }
 .rank strong a:hover { text-decoration-color: currentColor; }
 .player { margin-top: clamp(28px, 5vh, 48px); scroll-margin-top: calc(var(--bar) + 16px); }
 .player__head { margin-bottom: 18px; }
-.player__head h2 { outline: 0; text-transform: uppercase; }
+.player__head h2 { outline: 0; }
 .facts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .facts--2 .fact:nth-child(3) { border-top: 1px solid var(--line); }
 .facts--2 .fact dd.note { color: var(--text); font-size: 15px; }

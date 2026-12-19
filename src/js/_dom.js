@@ -76,37 +76,84 @@ export function tabKeys(tabs, pick) {
   );
 }
 
-// A question in a dialog. Answers true or false. With `type`, the button only works once that text is typed.
+// A question in a dialog. Answers true or false. Escape, Cancel or a press outside it answer false.
+// With `type`, the button only works once that text is typed (any case), under a label that says what to type.
+// With `act`, saying yes runs it while the dialog stays open: the button says `busy`, and a failure is shown in
+// the dialog, so it can be tried again or cancelled. The answer is true only once `act` has gone through.
 // When it closes, the keyboard goes back to `back`, or to whatever had it, if that can still be seen.
-export function ask({ title, body, yes, no = "Cancel", danger = false, type = "", back = null }) {
+let asked = 0;
+export function ask({ title, body, yes, no = "Cancel", danger = false, type = "", back = null, act = null, busy = "" }) {
   return new Promise((done) => {
-    const from = document.activeElement;
+    const from = document.activeElement,
+      n = ++asked;
     const field = type
-      ? h("input", { type: "text", class: "field", autocomplete: "off", spellcheck: "false", "aria-label": `Type ${type} to confirm` })
+      ? h("input", { type: "text", class: "field", id: `ask-type-${n}`, autocomplete: "off", spellcheck: "false", autocapitalize: "off" })
       : null;
     const go = h("button", { class: `btn ${danger ? "btn--danger" : "btn--primary"}`, value: "yes", disabled: !!type }, yes);
+    const stop = h("button", { class: "btn", type: "button", onclick: () => box.close("no") }, no);
+    const said = h("p", { class: "note-line is-bad ask__note", role: "alert" });
     const box = h(
       "dialog",
-      { class: "ask", "aria-labelledby": "ask-title" },
+      { class: "ask", "aria-labelledby": `ask-title-${n}`, "aria-describedby": `ask-body-${n}` },
       h(
         "form",
         { method: "dialog" },
-        h("h2", { id: "ask-title" }, title),
-        ...[body].flat().map((b) => (typeof b === "string" ? h("p", {}, b) : b)),
+        h("h2", { id: `ask-title-${n}` }, title),
+        h("div", { class: "ask__body", id: `ask-body-${n}` }, ...[body].flat().map((b) => (typeof b === "string" ? h("p", {}, b) : b))),
+        field && h("label", { class: "ask__label", for: field.id }, "Type ", h("strong", { class: "as-written" }, type), " to confirm"),
         field,
-        h("div", { class: "ask__go" }, h("button", { class: "btn", type: "button", onclick: () => box.close("no") }, no), go),
+        act && said,
+        h("div", { class: "ask__go" }, stop, go),
       ),
     );
     field?.addEventListener("input", () => {
       go.disabled = field.value.trim().toLowerCase() !== type.toLowerCase();
+      said.textContent = "";
     });
+    let working = false;
+    if (act)
+      box.querySelector("form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (working || go.disabled) return;
+        working = true;
+        go.setAttribute("aria-disabled", "true");
+        stop.disabled = true;
+        if (busy) go.textContent = busy;
+        said.textContent = "";
+        try {
+          await act();
+          box.close("yes");
+        } catch (err) {
+          said.textContent = err?.message || "That did not work. Try again.";
+          go.textContent = yes;
+          go.removeAttribute("aria-disabled");
+          stop.disabled = false;
+          working = false;
+        }
+      });
+    // the keyboard stays inside: past the last control it comes round to the first, and back
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && working) e.preventDefault();
+      if (e.key !== "Tab") return;
+      const all = $$("input, button, a[href]", box).filter((x) => !x.disabled && x.getClientRects().length);
+      const first = all[0],
+        last = all.at(-1);
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    box.addEventListener("cancel", (e) => working && e.preventDefault());
     box.addEventListener("close", () => {
       box.remove();
       const to = [back, from].find((e) => e?.isConnected && e.getClientRects().length);
       to?.focus({ preventScroll: true });
       done(box.returnValue === "yes");
     });
-    box.addEventListener("click", (e) => e.target === box && box.close("no"));
+    box.addEventListener("click", (e) => e.target === box && !working && box.close("no"));
     document.body.append(box);
     box.showModal();
   });

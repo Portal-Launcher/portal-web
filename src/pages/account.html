@@ -10,7 +10,7 @@ needs: accounts
 
 <header class="app__head">
 <div class="face" data-face aria-hidden="true"></div>
-<div><h1 data-name></h1><p>Your Portal account is your Minecraft account.</p></div>
+<div><h1 class="as-written" data-name></h1><p>Your Portal account is your Minecraft account.</p></div>
 <div class="app__tools"><a class="btn" href="/stats">{{icon bar-chart-3}}Your year</a><a class="btn" href="/admin" data-admin hidden>{{icon shield}}Admin</a><button class="btn" type="button" data-out>{{icon log-out}}Sign out</button></div>
 </header>
 
@@ -52,10 +52,10 @@ needs: accounts
 <section class="card" aria-labelledby="h-data">
 <h2 id="h-data">Your data</h2>
 <p>Everything Portal stores about you, in one file. <a class="link" href="/privacy">What is stored</a></p>
-<div class="card__go"><a class="btn" data-export download>{{icon download}}Download my data</a><button class="btn btn--danger" type="button" data-delete>{{icon trash-2}}Delete my account</button></div>
-<p class="note-line" data-data-note role="status"></p>
+<div class="card__go"><a class="btn" data-export download>{{icon download}}Download my data</a></div>
 </section>
 </div>
 </div>
+<footer class="app__end"><button class="quiet" type="button" data-delete>Delete my account</button></footer>
 </div>
 <noscript><div class="wrap"><p class="muted">This page needs JavaScript turned on.</p></div></noscript>

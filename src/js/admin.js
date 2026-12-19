@@ -4,6 +4,7 @@
 import { api, guard, hinted, me, shaped, signOut } from "./_api.js";
 import { $, $$, ago, ask, clock, count, h, hold, leave, loader, span, tabKeys } from "./_dom.js";
 import { columns, line } from "./_plot.js";
+import { face } from "./_face.js";
 
 const note = (text = "") => {
   $("[data-note]").textContent = text;
@@ -307,8 +308,11 @@ async function player(u, year) {
     body = $("[data-p-body]"),
     wait = $("[data-p-wait]");
   box.hidden = false;
+  const head = face(u, "", { eager: true });
+  head.dataset.pFace = "";
+  $("[data-p-face]").replaceWith(head);
   $("[data-p-name]").textContent = u.name;
-  $("[data-p-note]").textContent = "Their statistics as they see them, and their setup. Opening this was written to the log.";
+  $("[data-p-note]").textContent = "Their statistics as they see them, and their setup. Looking is written to the log, once an hour.";
   const first = new Date(u.created).getFullYear(),
     years = Array.from({ length: new Date().getFullYear() - first + 1 }, (_, i) => first + i).reverse();
   $("[data-p-years]").replaceChildren(
@@ -465,6 +469,35 @@ function table(key, heads, rows, empty) {
 const playing = (g) => (g ? [g.name || "Minecraft", [g.minecraft, loader(g.loader)].filter(Boolean).join(" · ")] : ["", ""]);
 const id = (s) => h("span", { class: "mono", title: s }, s);
 const STATE = { playing: ["In game", "tag tag--live"], idle: ["Online", "tag"], open: ["Online", "tag"] };
+// The names this page has been told, by Minecraft ID, so the log can say whom an entry is about without asking
+// the service (asking would be a search, and a search is written down).
+const known = new Map();
+const meet = (list, key = "id") => {
+  for (const p of list) if (p?.[key] && p.name) known.set(p[key], p.name);
+};
+// A person in a table: their head and their name, as they write it.
+const who = (p) => h("span", { class: "who" }, face(p, "xs"), h("span", { class: "as-written" }, p.name || "No name"));
+
+// What each line of the log means. A change is always written down; a look at one person once an hour.
+const ACTIONS = {
+  suspend: "Suspended",
+  unsuspend: "Lifted the suspension of",
+  close_lines: "Closed everybody's live connections",
+  relay_on: "Turned the relay on",
+  relay_off: "Turned the relay off",
+  agent_on: "Turned the stats agent on",
+  agent_off: "Turned the stats agent off",
+  search: "Searched for",
+  inspect: "Looked into the account of",
+  "stats.view": "Looked at the statistics of",
+  // written down before December 2026, when opening a page was a look too
+  online: "Looked at who is online",
+  worlds: "Looked at open worlds",
+  list: "Looked at the list of accounts",
+  stats: "Looked at the player base",
+  retention: "Looked at who comes back",
+};
+const ACCOUNT_ACTIONS = new Set(["suspend", "unsuspend", "inspect", "stats.view"]);
 
 const load = {
   stats: () => stats(),
@@ -474,6 +507,7 @@ const load = {
   },
   async online() {
     const { online } = shaped(await call("/admin/online"), "online:list");
+    meet(online);
     $('[data-count="online"]').textContent = online.length;
     table(
       "online",
@@ -481,7 +515,7 @@ const load = {
       online
         .sort((a, b) => (a.state === "playing" ? 0 : 1) - (b.state === "playing" ? 0 : 1) || a.name.localeCompare(b.name))
         .map((p) => [
-          p.name,
+          who(p),
           h("span", { class: STATE[p.state]?.[1] ?? "tag" }, STATE[p.state]?.[0] ?? p.state),
           playing(p.game)[0],
           playing(p.game)[1],
@@ -493,12 +527,20 @@ const load = {
   },
   async worlds() {
     const { worlds } = shaped(await call("/admin/worlds"), "worlds:list");
+    meet(worlds, "host");
     $('[data-count="worlds"]').textContent = worlds.length;
     const to = { friends: "Friends", ask: "Friends, asks first", list: "Chosen friends" };
     table(
       "worlds",
       ["Host", "Playing", "Version", "Open to", "Opened", "Minecraft ID"],
-      worlds.map((w) => [w.name, playing(w.game)[0], playing(w.game)[1], to[w.audience] ?? w.audience, ago(w.opened), id(w.host)]),
+      worlds.map((w) => [
+        who({ id: w.host, name: w.name }),
+        playing(w.game)[0],
+        playing(w.game)[1],
+        to[w.audience] ?? w.audience,
+        ago(w.opened),
+        id(w.host),
+      ]),
       "No world is open.",
     );
   },
@@ -506,27 +548,118 @@ const load = {
     people = [];
     await more();
   },
-  async log() {
-    const { audit } = shaped(await call("/admin/audit"), "audit:list");
-    const what = {
-      online: "Looked at who is online",
-      worlds: "Looked at open worlds",
-      list: "Looked at the list of accounts",
-      search: "Searched for",
-      stats: "Looked at the player base",
-      retention: "Looked at who comes back",
-      "stats.view": "Looked at the statistics of",
-      suspend: "Suspended",
-      unsuspend: "Lifted the suspension of",
-    };
-    table(
-      "log",
-      ["When", "Admin", "What", "About"],
-      audit.map((a) => [clock(a.at), a.name ?? a.admin, what[a.action] ?? a.action, a.target ? id(a.target) : ""]),
-      "Nothing yet.",
-    );
-  },
+  log: () => logPage(true),
 };
+
+// ---- the log: all of it, only changes or only looks, and everything about one account ----
+const filter = { kind: "", target: "" };
+let entries = [],
+  next = null,
+  asking = 0,
+  // the names of the accounts seen most lately, once: the plain list is not written down, so asking costs nothing
+  names = null;
+async function logPage(fresh) {
+  const t = ++asking,
+    q = new URLSearchParams();
+  if (filter.kind) q.set("kind", filter.kind);
+  if (filter.target) q.set("target", filter.target);
+  if (!fresh && next) q.set("before", next);
+  names ??= call("/admin/users?q=").then(
+    (r) => meet(r.users ?? []),
+    () => {},
+  );
+  const [got] = await Promise.all([shaped(await call(`/admin/audit${q.size ? "?" + q : ""}`), "audit:list"), names]);
+  if (t !== asking) return;
+  for (const a of got.audit) if (a.name) known.set(a.admin, a.name);
+  entries = fresh ? got.audit : [...entries, ...got.audit];
+  next = got.next ?? null;
+  $("[data-log-more]").hidden = !next;
+  drawLog();
+}
+function about(a) {
+  if (!a.target) return "";
+  if (a.action === "search") return h("span", { class: "as-written" }, `“${a.target}”`);
+  if (!ACCOUNT_ACTIONS.has(a.action) && !/^[0-9a-f]{32}$/.test(a.target)) return a.target;
+  // an account: by name where this page knows it, and a press shows everything about it
+  const name = known.get(a.target),
+    b = h(
+      "button",
+      { class: "who who--go", type: "button", title: a.target, "aria-label": `Only entries about ${name ?? a.target}` },
+      face({ id: a.target, name: name ?? "?" }, "xs"),
+      name ? h("span", { class: "as-written" }, name) : h("span", { class: "mono" }, a.target),
+    );
+  b.addEventListener("click", () => only(a.target));
+  return b;
+}
+function drawLog() {
+  const kinds = { "": "Nothing written down yet.", changes: "No changes yet.", looks: "No looks at one person yet." };
+  table(
+    "log",
+    ["When", "Admin", "What", "About"],
+    entries.map((a) => [clock(a.at), a.name ? who({ id: a.admin, name: a.name }) : id(a.admin), ACTIONS[a.action] ?? a.action, about(a)]),
+    filter.target ? "Nothing about this account." : kinds[filter.kind],
+  );
+  const by = $("[data-log-only]");
+  by.hidden = !filter.target;
+  if (filter.target) {
+    const name = known.get(filter.target);
+    $("[data-log-who]").replaceChildren(
+      "Only entries about ",
+      h(
+        "span",
+        { class: "who" },
+        face({ id: filter.target, name: name ?? "?" }, "xs"),
+        name ? h("strong", { class: "as-written" }, name) : null,
+      ),
+      h("span", { class: "mono" }, filter.target),
+    );
+  }
+}
+// everything about one account, from its row in People, from a line of the log, or typed
+function only(target) {
+  filter.target = target;
+  // all of it: what was changed and who looked
+  filter.kind = "";
+  for (const o of $$("[data-log-kind] button")) o.setAttribute("aria-pressed", String(o.dataset.kind === ""));
+  $("[data-log-find]").elements.target.value = target;
+  if (at !== "log") {
+    seen.add("log");
+    go("log");
+  }
+  logPage(true).then(stamp, () => {});
+  $("#a-log").focus({ preventScroll: true });
+}
+$("[data-log-kind]").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-kind]");
+  if (!b || b.getAttribute("aria-pressed") === "true") return;
+  for (const o of $$("[data-log-kind] button")) o.setAttribute("aria-pressed", String(o === b));
+  filter.kind = b.dataset.kind;
+  logPage(true).then(stamp, () => {});
+});
+$("[data-log-find]").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const typed = e.target.elements.target.value.trim(),
+    plain = typed.replaceAll("-", "").toLowerCase(),
+    // a name this page has already seen counts too; any other has to be the ID
+    byName = [...known].find(([, n]) => n.toLowerCase() === typed.toLowerCase())?.[0];
+  if (typed && !/^[0-9a-f]{32}$/.test(plain) && !byName) {
+    note("Type a Minecraft ID, or open someone's log from People.");
+    return;
+  }
+  note();
+  filter.target = typed ? (byName ?? plain) : "";
+  logPage(true).then(stamp, () => {});
+});
+$("[data-log-all]").addEventListener("click", () => {
+  filter.target = "";
+  $("[data-log-find]").elements.target.value = "";
+  logPage(true).then(stamp, () => {});
+  $("[data-log-find]").elements.target.focus();
+});
+$("[data-log-more]").addEventListener(
+  "click",
+  hold($("[data-log-more]"), () => logPage(false).catch(() => {})),
+);
 
 // ---- people ----
 let people = [],
@@ -538,30 +671,35 @@ const press = (b, run) => {
 function drawPeople() {
   table(
     "people",
-    ["Name", "Status", "Last seen", "Joined", "Minecraft ID", "Statistics", "Action"],
+    ["Name", "Status", "Last seen", "Joined", "Minecraft ID", "Actions"],
     people.map((u) => [
-      u.name,
+      who(u),
       u.suspended ? h("span", { class: "tag tag--bad" }, "Suspended") : "",
       ago(u.seen),
       new Date(u.created).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }),
       id(u.id),
-      press(h("button", { class: "btn btn--sm", type: "button", "aria-label": `Statistics of ${u.name}` }, "Open"), () =>
-        player(u, new Date().getFullYear()),
-      ),
-      u.id === mine
-        ? h("span", { class: "tag" }, "You")
-        : press(
-            h(
-              "button",
-              {
-                class: "btn btn--sm btn--quiet",
-                type: "button",
-                "aria-label": u.suspended ? `Lift the suspension of ${u.name}` : `Suspend ${u.name}`,
-              },
-              u.suspended ? "Lift" : "Suspend",
+      h(
+        "span",
+        { class: "acts" },
+        press(h("button", { class: "btn btn--sm", type: "button", "aria-label": `Statistics of ${u.name}` }, "Statistics"), () =>
+          player(u, new Date().getFullYear()),
+        ),
+        press(h("button", { class: "btn btn--sm", type: "button", "aria-label": `Log entries about ${u.name}` }, "Log"), () => only(u.id)),
+        u.id === mine
+          ? h("span", { class: "tag" }, "You")
+          : press(
+              h(
+                "button",
+                {
+                  class: "btn btn--sm btn--quiet",
+                  type: "button",
+                  "aria-label": u.suspended ? `Lift the suspension of ${u.name}` : `Suspend ${u.name}`,
+                },
+                u.suspended ? "Lift" : "Suspend",
+              ),
+              () => suspend(u),
             ),
-            () => suspend(u),
-          ),
+      ),
     ]),
     query ? "Nobody by that name or ID." : "No accounts yet.",
   );
@@ -572,6 +710,7 @@ async function more() {
     before = people.at(-1)?.seen,
     { users } = shaped(await call(`/admin/users?q=${encodeURIComponent(query)}${before ? `&before=${before}` : ""}`), "users:list");
   if (t !== turn) return;
+  meet(users);
   people = [...people, ...users];
   $("[data-older]").hidden = users.length < 50;
   drawPeople();
@@ -606,10 +745,20 @@ $("[data-older]").addEventListener(
   hold($("[data-older]"), () => more().catch(() => {})),
 );
 
-// ---- tabs: each loads when opened, and again only when asked, because looking is logged ----
+// ---- tabs: each loads once when first opened, and again when Refresh is pressed. Only who is online and
+// which worlds are open change by the minute: those two look again every 30 seconds while the page is in front ----
 const tabs = $$("[data-tab]"),
-  seen = new Set(["overview"]);
-let at = "overview";
+  seen = new Set(["overview"]),
+  LIVE = new Set(["online", "worlds"]),
+  EVERY = 30_000,
+  loaded = {};
+let at = "overview",
+  timer = 0;
+// loads a tab and notes when, so a live one is not asked again sooner than it needs to be
+function fetchTab(name) {
+  loaded[name] = Date.now();
+  return load[name]().then(stamp, () => {});
+}
 function go(name) {
   at = name;
   for (const t of tabs) {
@@ -618,21 +767,38 @@ function go(name) {
     t.tabIndex = on ? 0 : -1;
   }
   for (const p of $$("[data-panel]")) p.hidden = p.dataset.panel !== name;
-  if (!seen.has(name)) {
+  if (!seen.has(name) || (LIVE.has(name) && Date.now() - (loaded[name] ?? 0) >= EVERY)) {
     seen.add(name);
-    load[name]().then(stamp, () => {});
+    fetchTab(name);
   }
+  live();
 }
+// the next look at a live tab: only while it is the tab in front, the page can be seen and no question is open
+function live() {
+  clearTimeout(timer);
+  if (!open || !LIVE.has(at) || document.visibilityState !== "visible") return;
+  timer = setTimeout(
+    async () => {
+      if (LIVE.has(at) && document.visibilityState === "visible" && !$("dialog[open]")) await fetchTab(at);
+      live();
+    },
+    Math.max(0, (loaded[at] ?? 0) + EVERY - Date.now()),
+  );
+}
+document.addEventListener("visibilitychange", live);
 tabs.forEach((t, i) => {
   t.tabIndex = i ? -1 : 0;
   t.addEventListener("click", () => go(t.dataset.tab));
 });
-// the arrow keys only move along the tabs; Enter or Space opens one, because opening one is logged
+// the arrow keys only move along the tabs; Enter or Space opens one
 tabKeys(tabs);
 $("[data-refresh]").addEventListener(
   "click",
   hold($("[data-refresh]"), async () => {
-    if (open) await load[at]().then(stamp, () => {});
+    if (!open) return;
+    if (at === "log") await logPage(true).then(stamp, () => {});
+    else await fetchTab(at);
+    live();
   }),
 );
 begin();

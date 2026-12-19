@@ -17,7 +17,7 @@ needs: accounts
 <li>Whether a session ended in a crash.</li>
 <li>The counters Minecraft keeps for each world: blocks mined, distance walked, and the rest.</li>
 </ul>
-<p class="muted gap">Only you can see them. Turn them off again at any time, and delete what was gathered.</p>
+<p class="muted gap">You and Portal's admin can see them, and the admin's looks are written to a log. Turn them off again at any time, and delete what was gathered.</p>
 <div class="card__go"><button class="btn btn--primary btn--lg" type="button" data-on>Turn statistics on</button><a class="btn btn--lg" href="/account">Back to your account</a></div>
 <p class="note-line" data-off-note role="status"></p>
 </section>
@@ -30,7 +30,8 @@ needs: accounts
 
 <div data-view="year" hidden>
 <header class="app__head">
-<div><h1><span data-who></span> <span data-year></span></h1><p data-first></p></div>
+<div class="face" data-face aria-hidden="true"></div>
+<div><h1 class="as-written"><span data-who></span> <span data-year></span></h1><p data-first></p></div>
 <div class="app__tools"><div class="yeartabs" data-years hidden></div><a class="btn" href="/account">{{icon user}}Account</a></div>
 </header>
 
@@ -52,7 +53,7 @@ needs: accounts
 
 <section class="card gap" aria-labelledby="h-keep">
 <h2 id="h-keep">Statistics are on</h2>
-<p>Only you can see this page. Turning them off stops the counting. Deleting removes everything gathered so far, for every year.</p>
+<p>You and Portal's admin can see this page, and the admin's looks are written to a log. Turning them off stops the counting. Deleting removes everything gathered so far, for every year.</p>
 <div class="card__go"><button class="btn" type="button" data-stop>Turn statistics off</button><button class="btn btn--danger" type="button" data-wipe>{{icon trash-2}}Delete my statistics</button></div>
 <p class="note-line" data-keep-note role="status"></p>
 </section>
