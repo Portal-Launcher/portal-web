@@ -50,8 +50,6 @@
 .p-friends-light{background-color:#ece8f0}
 .p-settings-light{background-color:#e7e4ec}
 .p-setup-light{background-color:#d2cbe1}
-.p-import{background-color:#0e0c14}
-.p-import-light{background-color:#ebe7f3}
 .p-create-light{background-color:#aaa1ab}
 .p-crash-light{background-color:#c6bdc3}
 .p-p-crash-light{background-color:#f8f7f9}
@@ -60,5 +58,7 @@
 .p-p-share-light{background-color:#faf8fc}
 .p-p-palette-light{background-color:#faf9fb}
 .p-p-friends-light{background-color:#e8e2e9}
+.p-import{background-color:#0e0c14}
+.p-import-light{background-color:#eae7f3}
 .p-p-import{background-color:#120f18}
-.p-p-import-light{background-color:#ebe8f3}
+.p-p-import-light{background-color:#ebe8f2}

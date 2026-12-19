@@ -16,6 +16,10 @@ writeFileSync(join(qml, "p.tar"), tar);
 execFileSync("tar", ["-xf", "p.tar", "--strip-components=2"], { cwd: qml });
 const root = join(qml, "Portal");
 cpSync(join(here, "stage"), join(root, "stage"), { recursive: true });
+// Each other launcher's own icon. The launcher reads it from that launcher's program, which the
+// made-up PC beside the fixture does not have, so the picture would show the stand-in folder tile.
+// These are the same icons (marks/README.md says where each came from).
+cpSync(join(here, "marks"), join(root, "stage", "marks"), { recursive: true });
 const walk = (d) =>
   readdirSync(d).flatMap((f) => {
     const p = join(d, f);
@@ -85,6 +89,14 @@ for (const file of walk(root).sort()) {
       const next = text.replace(find, put);
       if (next !== text) hidden.add(String(find));
       else if (only) console.log("key hint rule did not apply:", rel, String(find));
+      text = next;
+    }
+    if (rel === "onboarding/ImportPanel.qml") {
+      const next = text.replace(
+        "source: row.launcher.mark",
+        'source: row.launcher.mark.toString() !== "" ? row.launcher.mark : "../stage/marks/" + row.launcher.launcherId + ".png"',
+      );
+      if (next === text) console.log("launcher icon rule did not apply:", rel);
       text = next;
     }
     if (text !== was) writeFileSync(file, text);
