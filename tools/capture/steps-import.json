@@ -1,0 +1,13 @@
+[
+  { "size": [1440, 900], "wait": 2500 },
+  { "lab": { "cmd": "motion", "on": false }, "wait": 300 },
+  { "lab": { "cmd": "theme", "dark": true, "accent": "#b46cff" }, "wait": 900 },
+  { "lab": { "cmd": "onboarding", "variant": "fresh" }, "wait": 5000 },
+  { "lab": { "cmd": "onboarding", "step": "import" }, "wait": 3000 },
+  { "shot": "import" },
+  { "lab": { "cmd": "theme", "dark": false, "accent": "#b46cff" }, "wait": 1500 },
+  { "lab": { "cmd": "onboarding", "variant": "fresh" }, "wait": 5000 },
+  { "lab": { "cmd": "onboarding", "step": "import" }, "wait": 3000 },
+  { "shot": "import-light" },
+  { "lab": { "cmd": "theme", "dark": true, "accent": "#b46cff" }, "wait": 800 }
+]

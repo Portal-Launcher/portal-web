@@ -1,0 +1,50 @@
+title: Download or delete your account data
+section: Help and safety
+description: Get everything Portal stores about your account in one file, delete only your statistics, or delete the whole account.
+keywords: delete account, close account, remove my data, erase, download my data, export my data, data request, gdpr, right to be forgotten, delete statistics, what is stored
+needs: accounts
+---
+Everything here is on [your account page](/account), under **Your data**. You need to be signed in to the website: see [Your Portal account](/help/portal-account#sign-in-to-the-website).
+
+## See what is stored
+
+The [privacy page](/privacy) lists what the account service keeps, and [What Portal sends, and to whom](/help/what-is-sent#the-portal-account-service) has the same list beside everything else the launcher talks to.
+
+## Download your data
+
+Press **Download my data**. Your browser saves one file with everything Portal stores about you.
+
+Nothing changes when you do this. You can download it as often as you like.
+
+## Delete only your statistics
+
+If the record of your play is what you want gone, you do not have to delete the account.
+
+1. Open [your year](/stats).
+2. Press **Delete my statistics** at the bottom.
+
+Every year gathered so far is removed, and this cannot be undone. To stop new ones being recorded as well, press **Turn statistics off**. See [Your year](/help/your-year).
+
+## Delete your account
+
+1. On your account page, under **Your data**, press **Delete my account**.
+2. Read what it says. Type your Minecraft name to confirm.
+3. Press **Delete everything**.
+
+This removes your friends, your synced settings and your statistics, everywhere, at once. It cannot be undone.
+
+## What deleting does not touch
+
+- **Your Minecraft account.** It belongs to Microsoft and Mojang, and Portal cannot change it.
+- **Your instances and worlds.** They are files on your PC. See [Update or remove Portal](/help/update-or-remove) if you want those gone too.
+- **Your Modrinth account.** Friends and shared packs on Modrinth are kept by Modrinth. Disconnecting Modrinth on your account page makes Portal forget your Modrinth ID and name, and changes nothing on Modrinth itself.
+
+## Smaller steps
+
+You may not need to delete anything:
+
+- To stop being seen by friends, turn off **Show friends what I'm doing**.
+- To stop requests, turn off **Friend requests**.
+- To end a sign-in on a PC you no longer use, use **Where you're signed in**.
+
+All three are on your account page. [Your Portal account](/help/portal-account) describes them.

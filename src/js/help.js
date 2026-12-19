@@ -1,0 +1,60 @@
+import { own } from "./_dom.js";
+import copy from "../icons/copy.svg";
+import check from "../icons/check.svg";
+const ico = (s) => s.replace("<svg", '<svg class="icon" aria-hidden="true"');
+// On a phone the list of articles starts folded away.
+const fold = document.querySelector("[data-fold]");
+if (fold) {
+  const narrow = matchMedia("(max-width: 820px)"),
+    set = () => {
+      fold.open = !narrow.matches;
+      fold.dataset.ready = "";
+    };
+  set();
+  narrow.addEventListener("change", set);
+}
+for (const pre of document.querySelectorAll(".prose pre")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "copy";
+  const what = pre.querySelector("code").textContent.trim().split("\n")[0].slice(0, 60);
+  b.setAttribute("aria-label", `Copy: ${what}`);
+  b.title = "Copy";
+  b.innerHTML = own(ico(copy));
+  pre.append(b);
+  b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(pre.querySelector("code").textContent.trim());
+    } catch {
+      return;
+    }
+    b.innerHTML = own(ico(check));
+    b.classList.add("is-done");
+    b.setAttribute("aria-label", "Copied");
+    setTimeout(() => {
+      b.innerHTML = own(ico(copy));
+      b.classList.remove("is-done");
+      b.setAttribute("aria-label", "Copy");
+    }, 1600);
+  });
+}
+// The heading you are reading is marked in "On this page".
+const links = [...document.querySelectorAll(".toc a")];
+if (links.length) {
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const mark = () => {
+    let at = 0;
+    heads.forEach((h, i) => {
+      if (h.getBoundingClientRect().top < 140) at = i;
+    });
+    links.forEach((a, i) => a.classList.toggle("is-here", i === at));
+  };
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+}
+
+// a picture opens at full size; in the light theme, the light picture
+for (const a of document.querySelectorAll("a.helpshot[data-light]"))
+  a.addEventListener("click", () => {
+    if (document.documentElement.dataset.theme === "light") a.href = a.dataset.light;
+  });

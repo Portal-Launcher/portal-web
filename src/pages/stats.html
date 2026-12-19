@@ -1,0 +1,61 @@
+title: Your year
+description: Your year in Minecraft: when you played, what you played, and what you did there.
+css: app
+js: stats
+index: no
+needs: accounts
+---
+<div class="wrap app" data-app aria-busy="true">
+<p class="app__wait gate__busy"><span class="spin" aria-hidden="true"></span>Counting</p>
+
+<section class="off" data-view="off" hidden>
+<h1 class="display display--m">Your year in Minecraft</h1>
+<p class="lead gap">Statistics are off, and nothing is being recorded. Turn them on and Portal keeps count of your play, so it can show you your year.</p>
+<ul>
+<li>When you played and for how long, in which pack, Minecraft version and mod loader.</li>
+<li>How far your PC's clock is from UTC, so a late night counts as night where you are.</li>
+<li>Whether a session ended in a crash.</li>
+<li>The counters Minecraft keeps for each world: blocks mined, distance walked, and the rest.</li>
+</ul>
+<p class="muted gap">Only you can see them. Turn them off again at any time, and delete what was gathered.</p>
+<div class="card__go"><button class="btn btn--primary btn--lg" type="button" data-on>Turn statistics on</button><a class="btn btn--lg" href="/account">Back to your account</a></div>
+<p class="note-line" data-off-note role="status"></p>
+</section>
+
+<section class="off" data-view="none" hidden>
+<h1 class="display display--m">Nothing to show yet</h1>
+<p class="lead gap">Statistics are on. Play something from Portal, and your year starts filling in here.</p>
+<div class="card__go"><a class="btn btn--lg" href="/account">Back to your account</a><button class="btn btn--lg" type="button" data-stop>Turn statistics off</button></div>
+</section>
+
+<div data-view="year" hidden>
+<header class="app__head">
+<div><h1><span data-who></span> <span data-year></span></h1><p data-first></p></div>
+<div class="app__tools"><div class="yeartabs" data-years hidden></div><a class="btn" href="/account">{{icon user}}Account</a></div>
+</header>
+
+<dl class="heroes">
+<div class="hero-n"><dt>{{icon clock}}Time played</dt><dd data-n="hours"></dd><dd class="note" data-n="hours-note"></dd></div>
+<div class="hero-n"><dt>{{icon play}}Sessions</dt><dd data-n="plays"></dd><dd class="note" data-n="plays-note"></dd></div>
+<div class="hero-n"><dt>{{icon timer}}Longest sitting</dt><dd data-n="longest"></dd><dd class="note" data-n="longest-note"></dd></div>
+<div class="hero-n"><dt>{{icon flame}}Longest streak</dt><dd data-n="streak"></dd><dd class="note" data-n="streak-note"></dd></div>
+</dl>
+
+<div class="stat-grid">
+<section class="card wide" aria-labelledby="h-days"><h2 id="h-days">Through the year</h2><p class="say" data-say="days"></p><div class="plot" data-plot="days"></div><p class="scale">Less<i></i><i class="o1"></i><i class="o2"></i><i class="o3"></i><i></i>More</p></section>
+<section class="card" aria-labelledby="h-hours"><h2 id="h-hours">When you play</h2><p class="say" data-say="hours"></p><div class="plot" data-plot="hours"></div></section>
+<section class="card" aria-labelledby="h-packs"><h2 id="h-packs">What you played</h2><div class="ranks" data-ranks="packs"></div></section>
+<section class="card" aria-labelledby="h-versions"><h2 id="h-versions">Minecraft versions</h2><div class="ranks" data-ranks="versions"></div></section>
+<section class="card" aria-labelledby="h-loaders"><h2 id="h-loaders">Mod loaders</h2><div class="ranks" data-ranks="loaders"></div></section>
+<section class="card wide" aria-labelledby="h-game" data-game><h2 id="h-game">In the game</h2><p>Added up from the worlds you played this year.</p><dl class="facts" data-facts></dl></section>
+</div>
+
+<section class="card gap" aria-labelledby="h-keep">
+<h2 id="h-keep">Statistics are on</h2>
+<p>Only you can see this page. Turning them off stops the counting. Deleting removes everything gathered so far, for every year.</p>
+<div class="card__go"><button class="btn" type="button" data-stop>Turn statistics off</button><button class="btn btn--danger" type="button" data-wipe>{{icon trash-2}}Delete my statistics</button></div>
+<p class="note-line" data-keep-note role="status"></p>
+</section>
+</div>
+</div>
+<noscript><div class="wrap"><p class="muted">This page needs JavaScript turned on.</p></div></noscript>

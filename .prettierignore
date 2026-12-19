@@ -1,0 +1,5 @@
+dist
+node_modules
+src/static/first.js
+src/release*.json
+src/images.json

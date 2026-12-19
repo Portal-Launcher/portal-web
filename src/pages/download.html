@@ -1,0 +1,44 @@
+title: Download
+seo: Download Portal Launcher for Windows
+keywords: installer, setup, exe, zip, portable, size, how big, checksum, sha256, older versions, latest version
+description: Download Portal Launcher for Windows 10 and 11. Free and open source, with every file built in public and verifiable.
+css: pages
+---
+<div class="wrap page-head dl">
+<div class="dl__main">
+<h1 class="display display--m">Download Portal</h1>
+<p class="lead"><span class="for-win">For Windows 10 and Windows 11, 64-bit. Free and open source. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-phone">Portal is for Windows PCs. Open this page on your PC to get it, or download it here to copy across.</span><span class="for-other">Portal is for Windows 10 and Windows 11. This doesn't look like a Windows PC, but the download is here if you want it.</span></p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.setup.url}}">{{icon download}}Download the installer</a></div>
+<p class="dl__meta">Version {{release.version}} · {{release.day}} · {{release.setupSize}} · <a class="link" href="/changelog">What's new</a></p>
+</div>
+<ol class="dl__steps">
+<li><strong>Open the file.</strong> Portal installs for you alone. If your PC is missing Microsoft's Visual C++ runtime, the installer fetches it, and that part may ask for an administrator.</li>
+<li><strong>Windows may warn you.</strong> Press <em>More info</em>, then <em>Run anyway</em>. The installer is not code signed yet. <a class="link" href="/help/check-your-download">Check it yourself</a></li>
+<li><strong>Sign in to Minecraft.</strong> On Microsoft's own page. Portal then offers to bring your instances over from other launchers.</li>
+</ol>
+</div>
+<div class="wrap dl__rest">
+<section class="panel dl__card">
+<h2>Other ways to get it</h2>
+<ul class="dl__files">
+{{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Zip file</strong><span>Unzip anywhere and run portallauncher.exe. Your instances still live in your user folder. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
+<li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>Older versions</strong><span>Every release, with its notes.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Source code</strong><span>GPL-3.0. Build it yourself.</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>
+<section class="panel dl__card">
+<h2>Check the file</h2>
+<p class="muted">Every release is built in public from a commit you can read. The SHA-256 of the installer:</p>
+<p class="dl__hash"><code>{{release.sum}}</code></p>
+<p class="muted">In PowerShell, <code>Get-FileHash {{release.setup.name}}</code> should give the same. <a class="link" href="/help/check-your-download">A stronger check</a></p>
+</section>
+<section class="panel dl__card">
+<h2>Mac and Linux</h2>
+<p class="muted">Portal is Windows only for now. It is built on <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, which runs on both, and packs shared from Portal open in the <a class="link" href="https://modrinth.com/app">Modrinth App</a>, so friends on other systems can still join you.</p>
+<ul class="dl__files dl__files--after">
+<li><a href="/help/not-on-windows">{{icon laptop}}<span><strong>Not on Windows</strong><span>What works today, and how to play together.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>What you need</strong><span>Windows, Java and how much room.</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>
+</div>
+<div class="wrap dl__shot"><div class="shot">{{img library sizes="(max-width: 1500px) 92vw, 1360px" alt="Portal Launcher's library: instances in groups, each with its picture, Minecraft version and mod loader."}}</div></div>

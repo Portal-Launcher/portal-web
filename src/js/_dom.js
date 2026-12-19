@@ -1,0 +1,147 @@
+// Small helpers for the pages that are built in the browser. Text from other people is always
+// set as text (textContent), never as HTML.
+export const $ = (s, r = document) => r.querySelector(s),
+  $$ = (s, r = document) => [...r.querySelectorAll(s)];
+export function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  e.append(...kids.flat().filter((x) => x != null && x !== false));
+  return e;
+}
+// Markup is only ever this site's own (its icons, the search box), never text from somebody else, and it
+// goes in through this one named policy. The site's Content-Security-Policy refuses any other way in.
+const policy = globalThis.trustedTypes?.createPolicy("portal", { createHTML: (s) => s });
+export const own = (s) => (policy ? policy.createHTML(s) : s);
+// An icon from src/icons, which the build puts into the script as text.
+export function icon(svg, cls = "") {
+  const t = document.createElement("template");
+  t.innerHTML = own(svg.replace("<svg", `<svg class="icon ${cls}" aria-hidden="true"`));
+  return t.content.firstChild;
+}
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+export function ago(ms, now = Date.now()) {
+  const s = Math.max(0, (now - ms) / 1000);
+  if (s < 90) return "just now";
+  if (s < 3600) return plural(Math.round(s / 60), "minute") + " ago";
+  if (s < 86400 * 1.5) return plural(Math.round(s / 3600), "hour") + " ago";
+  if (s < 86400 * 30) return plural(Math.round(s / 86400), "day") + " ago";
+  return day(ms);
+}
+export const day = (ms) => new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+export const clock = (ms) => new Date(ms).toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+export const count = (n) => Math.round(n).toLocaleString();
+// 5400 -> "1 h 30 min"
+export function span(seconds) {
+  const m = Math.round(seconds / 60);
+  if (m < 60) return `${m} min`;
+  const hrs = Math.floor(m / 60),
+    rest = m % 60;
+  return rest && hrs < 10 ? `${hrs} h ${rest} min` : `${count(hrs)} h`;
+}
+export const LOADERS = { fabric: "Fabric", forge: "Forge", neoforge: "NeoForge", quilt: "Quilt", "": "Vanilla", vanilla: "Vanilla" };
+export const loader = (l) => (Object.hasOwn(LOADERS, l ?? "") ? LOADERS[l] : l);
+
+// While `run` is at work for a press on `el`, further presses do nothing: no request goes out twice.
+export const hold =
+  (el, run) =>
+  async (...a) => {
+    if (el.dataset.busy) return;
+    el.dataset.busy = "1";
+    el.setAttribute("aria-disabled", "true");
+    try {
+      return await run(...a);
+    } finally {
+      delete el.dataset.busy;
+      el.removeAttribute("aria-disabled");
+    }
+  };
+// Arrow keys, Home and End along a row of tabs. With `pick`, moving also selects; without it, a tab
+// is only selected by its own press (Enter or Space), which matters where looking is written down.
+export function tabKeys(tabs, pick) {
+  tabs.forEach((t, i) =>
+    t.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      next.focus();
+      pick?.(next);
+    }),
+  );
+}
+
+// A question in a dialog. Answers true or false. With `type`, the button only works once that text is typed.
+// When it closes, the keyboard goes back to `back`, or to whatever had it, if that can still be seen.
+export function ask({ title, body, yes, no = "Cancel", danger = false, type = "", back = null }) {
+  return new Promise((done) => {
+    const from = document.activeElement;
+    const field = type
+      ? h("input", { type: "text", class: "field", autocomplete: "off", spellcheck: "false", "aria-label": `Type ${type} to confirm` })
+      : null;
+    const go = h("button", { class: `btn ${danger ? "btn--danger" : "btn--primary"}`, value: "yes", disabled: !!type }, yes);
+    const box = h(
+      "dialog",
+      { class: "ask", "aria-labelledby": "ask-title" },
+      h(
+        "form",
+        { method: "dialog" },
+        h("h2", { id: "ask-title" }, title),
+        ...[body].flat().map((b) => (typeof b === "string" ? h("p", {}, b) : b)),
+        field,
+        h("div", { class: "ask__go" }, h("button", { class: "btn", type: "button", onclick: () => box.close("no") }, no), go),
+      ),
+    );
+    field?.addEventListener("input", () => {
+      go.disabled = field.value.trim().toLowerCase() !== type.toLowerCase();
+    });
+    box.addEventListener("close", () => {
+      box.remove();
+      const to = [back, from].find((e) => e?.isConnected && e.getClientRects().length);
+      to?.focus({ preventScroll: true });
+      done(box.returnValue === "yes");
+    });
+    box.addEventListener("click", (e) => e.target === box && box.close("no"));
+    document.body.append(box);
+    box.showModal();
+  });
+}
+
+// A page that cannot load at all says so and offers to try again. The promise never settles, so the page's script stops there.
+export function stuck(e) {
+  const title = h("h1", { class: "display display--m", tabindex: "-1" }, "Couldn't reach Portal");
+  queueMicrotask(() => title.focus({ preventScroll: true }));
+  $("main").replaceChildren(
+    h(
+      "div",
+      { class: "wrap stuck", role: "alert" },
+      title,
+      h("p", { class: "lead" }, e?.message || "Something went wrong. Try again."),
+      h("p", {}, h("button", { class: "btn btn--primary btn--lg", type: "button", onclick: () => location.reload() }, "Try again")),
+    ),
+  );
+  return new Promise(() => {});
+}
+// A box whose contents could not be fetched: the reason, and a button that fetches again.
+export const failed = (e, again) =>
+  h("p", { class: "empty", role: "alert" }, e.message, " ", h("button", { class: "link", type: "button", onclick: again }, "Try again"));
+
+// The Sign out button. Leaves only when the service confirms; otherwise says so, and offers to try again.
+export async function leave(signOut) {
+  while (!(await signOut()))
+    if (
+      !(await ask({
+        title: "You are still signed in",
+        body: "Portal couldn't be reached, so this browser was not signed out. Check your connection and try again.",
+        yes: "Try again",
+        no: "Stay signed in",
+      }))
+    )
+      return;
+  location.href = "/";
+}

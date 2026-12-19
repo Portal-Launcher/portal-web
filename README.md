@@ -1,0 +1,102 @@
+<p align="center">
+  <a href="https://portallauncher.com"><img src="src/static/og.jpg" alt="Portal Launcher. Step through." width="720"></a>
+</p>
+
+<h1 align="center">portallauncher.com</h1>
+
+<p align="center">
+  The home of <a href="https://github.com/Portal-Launcher/PortalLauncher">Portal Launcher</a>: a free, open-source Minecraft launcher for Windows, made for playing with friends.
+</p>
+
+<p align="center">
+  <a href="https://portallauncher.com">Website</a> ·
+  <a href="https://portallauncher.com/download">Download</a> ·
+  <a href="https://portallauncher.com/help">Help</a> ·
+  <a href="https://github.com/Portal-Launcher/PortalLauncher/releases">Releases</a>
+</p>
+
+---
+
+The site is made to feel like the launcher itself. It uses the launcher's colors, fonts and seven accents, has a light theme as well as the dark one, and steps through a portal on the way in. Every picture of the launcher is a real capture of the launcher running, never a mockup.
+
+It is plain HTML, CSS and a little JavaScript, with no framework. Pages are small, quick on a phone, and still work with motion turned down, scripts turned off, or no graphics card to draw the portal.
+
+## Run it
+
+```
+npm ci
+npm run dev
+```
+
+The site is then at http://localhost:3000, and it rebuilds when you save a file.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Serves the site and rebuilds on every change |
+| `npm run build` | Builds the site into `dist/`, and stops on a broken link or a missing picture |
+| `npm test` | Checks contrast for every accent in both themes, the site search, and the built pages |
+| `npm run format` | Lays out the scripts the way the rest of them are |
+| `npm run demo` | The site with accounts on, against a copy of the accounts service on your own PC |
+
+## Where things are
+
+| Folder | What is in it |
+|---|---|
+| `src/pages` | One file per page. The lines above `---` set its title, description, and the CSS and JS it loads. |
+| `src/help` | Help articles in Markdown |
+| `src/partials` | The header, footer and page shell, used with `{{> name}}` |
+| `src/css`, `src/js` | Styles and scripts. A file that starts with `_` is a shared part. |
+| `src/img`, `src/fonts`, `src/sound` | Made by the scripts in `tools/`. Not edited by hand. |
+| `tools` | The scripts that capture the launcher and make the pictures, fonts and sounds |
+| `test` | The checks `npm test` runs |
+
+## A new help article
+
+Add a Markdown file to `src/help`. The number at the front sets its place and is left out of its address, so `06-add-mods.md` becomes `/help/add-mods`.
+
+```
+---
+title: Add mods
+description: One sentence on what the article covers.
+section: Mods
+---
+```
+
+On the next build it is in the help index, the sidebar, the search and the sitemap.
+
+## Pictures
+
+The launcher pictures are taken from the launcher itself with sample data, by the scripts in `tools/capture`. The capture hides keyboard hints and shows the other launchers' own icons in setup's Import step, so each picture looks like the launcher on a real PC.
+
+```
+node tools/capture/run.mjs <launcher repo> <fixture> tools/capture/steps.json <out>
+node tools/images.mjs <captures> <world art>
+node tools/placeholders.mjs
+```
+
+`images.mjs` crops each capture and writes it at the sizes the pages ask for. A page names a picture, `{{img home sizes="100vw" alt="..."}}`, so pages stay the same when the pictures are taken again. `placeholders.mjs` gives each picture its average color to show while it loads.
+
+The world scenes behind the home page are made with AI image generation, and the credits page says so. `tools/og.html` is the picture shown when the site is shared: open it at 1200 by 630 and save it as `src/static/og.jpg`.
+
+## A new release of Portal
+
+The build asks GitHub for the latest release and puts its version, size and checksum on the pages, falling back to `src/release.json` when GitHub cannot be reached. Redeploy after a release to pick it up.
+
+## Accounts
+
+The sign-in, account, year in Portal and admin pages talk to the accounts service in `portal-api`. They are only built when accounts are on:
+
+| Variable | What it does |
+|---|---|
+| `PORTAL_ACCOUNTS=1` | Builds the account pages and shows Sign in in the header |
+| `PORTAL_API` | Where the service is. The default is `https://api.portallauncher.com/v1`. |
+
+Set both in the Vercel project once a launcher release that can sign in is out. Until then, accounts stay off and none of their code is published.
+
+## Deploy
+
+Vercel builds every push to `main`. `vercel.json` holds the build command, the redirects from old addresses, and the security and cache headers, including a strict content security policy. If the accounts service moves, add its new address to `connect-src` there. GitHub Actions builds and tests every push as well.
+
+## License
+
+GPL-3.0, the same as the launcher. See [LICENSE](LICENSE).

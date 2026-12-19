@@ -1,0 +1,25 @@
+title: Not on Windows
+section: Start here
+description: Portal is made for Windows only. Here is what that means for Mac, Linux, Bedrock and consoles, and how to play with friends who use them.
+keywords: mac, macos, apple, linux, steam deck, chromebook, android, ios, phone, bedrock, console, xbox, playstation, switch, windows 10 edition, other platforms
+---
+Since version 2.0, Portal Launcher is released for Windows 10 and Windows 11 only. The old 1.0 builds for Mac and Linux get no updates, and the [download page](/download) does not offer them.
+
+## Mac and Linux
+
+Portal is built on [Prism Launcher](https://prismlauncher.org), which has Mac and Linux versions. It is a separate project with its own help, and it can open an instance you export from Portal.
+
+## Bedrock, consoles and phones
+
+Portal starts Minecraft: Java Edition. It does not start Bedrock Edition, which is the Minecraft on consoles, phones and tablets, and the one called Minecraft for Windows. Mods and modpacks from Modrinth and CurseForge are made for Java Edition.
+
+Your Microsoft account has to own Java Edition. See [Minecraft accounts](/help/minecraft-accounts).
+
+## Playing with friends who are not on Windows
+
+A friend on a Mac or on Linux can still have your pack, as long as they play Java Edition.
+
+- **Share it.** A pack you share from Portal uses Modrinth's Shared Instances service, and the same invite link opens in the Modrinth App. See [Share a pack](/help/share-a-pack).
+- **Send a file.** Export the instance as a **Modrinth pack**, a `.mrpack` file that Modrinth and other launchers can open, or as a **Portal zip**, which Prism Launcher and MultiMC can import. See [Export and import a pack](/help/export-and-import).
+
+Minecraft itself does not mind which launcher started it. Friends on any of them can join the same server, when they run the same Minecraft version and the same mods.

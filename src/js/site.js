@@ -1,0 +1,133 @@
+import * as sound from "./_sound.js";
+import { $, $$ } from "./_dom.js";
+
+// tells the first script that this one arrived; without it, that script shows everything it had hidden for arrivals
+document.documentElement.classList.add("go");
+// the bar turns solid once the page is under it
+const bar = $("[data-bar]"),
+  solid = () => bar.classList.toggle("is-solid", scrollY > 12);
+addEventListener("scroll", solid, { passive: true });
+requestAnimationFrame(solid);
+for (const a of $$("[data-nav]")) {
+  const p = location.pathname;
+  if (p === a.getAttribute("href") || p.startsWith(a.getAttribute("href") + "/")) a.setAttribute("aria-current", "page");
+}
+
+// arrivals
+const seen = new IntersectionObserver(
+  (es) =>
+    es.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("is-here");
+        seen.unobserve(e.target);
+      }
+    }),
+  { rootMargin: "0px 0px -8% 0px" },
+);
+$$(".arrive").forEach((e) => seen.observe(e));
+
+// sound
+const show = () => {
+  for (const b of $$("[data-sound]")) {
+    b.setAttribute("aria-pressed", sound.isOn());
+    b.title = sound.isOn() ? "Sound is on" : "Sound is off";
+  }
+};
+// the button says so at once; the sound itself follows as soon as the browser has it ready
+for (const b of $$("[data-sound]"))
+  b.addEventListener("click", async () => {
+    const going = sound.turn(!sound.isOn());
+    show();
+    await going;
+    if (sound.isOn()) sound.hit("chime", 0.6);
+  });
+show();
+// Remembered, but browsers only allow sound after a press: the first one on this page brings it back.
+let kept;
+try {
+  kept = localStorage.getItem("portal-sound") === "1";
+} catch {}
+// A key counts as a press too, so somebody who never touches a mouse gets it back as well.
+if (kept) {
+  const back = (e) => {
+    if (e.type === "keydown" && ["Tab", "Shift", "Control", "Alt", "Meta", "Escape"].includes(e.key)) return;
+    removeEventListener("pointerdown", back, true);
+    removeEventListener("keydown", back, true);
+    if (!e.target.closest?.("[data-sound]") && !sound.isOn()) sound.turn(true).then(show);
+  };
+  addEventListener("pointerdown", back, true);
+  addEventListener("keydown", back, true);
+}
+const pressable = "a, button, .pal__row, label";
+addEventListener(
+  "pointerdown",
+  (e) => {
+    if (sound.isOn() && e.target.closest?.(pressable) && !e.target.closest("[data-sound]"))
+      sound.hit("tap", 0.8, 0.96 + Math.random() * 0.08);
+  },
+  { passive: true },
+);
+let over;
+if (matchMedia("(hover: hover)").matches)
+  addEventListener(
+    "pointerover",
+    (e) => {
+      if (!sound.isOn()) return;
+      const t = e.target.closest?.(pressable);
+      if (t && t !== over) sound.hit("tick", 0.35, 0.95 + Math.random() * 0.12);
+      over = t;
+    },
+    { passive: true },
+  );
+// Each part of a page names its ambience in data-bed; the one across the middle of the window plays.
+const zones = $$("[data-bed]");
+if (zones.length) {
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (e.isIntersecting) sound.bed(e.target.dataset.bed);
+      }),
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  zones.forEach((z) => io.observe(z));
+} else sound.bed("still");
+
+// Ctrl K
+let palette;
+const summon = async () => {
+  palette ??= (await import("./_palette.js")).default;
+  palette();
+};
+for (const b of $$("[data-palette]")) {
+  b.addEventListener("click", summon);
+  b.addEventListener("pointerenter", () => import("./_palette.js").then((m) => m.warm()).catch(() => {}), { once: true });
+}
+addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    summon();
+  }
+});
+
+// Not on Windows: the download says so and leads to the page that explains.
+const ua = navigator.userAgent,
+  windows = /Windows NT/.test(ua) && !/Xbox/.test(ua);
+if (!windows) for (const a of $$("[data-download]")) a.href = "/download";
+
+// The bar names the account only for a browser that has signed in before; any other fetches nothing for it,
+// unless somebody signs in in another tab while this page is open.
+if (ACCOUNTS) {
+  const meet = () => import("./_me.js").then((m) => m.default()).catch(() => {});
+  let had = null;
+  try {
+    had = localStorage.getItem("portal-in");
+  } catch {}
+  if (had) meet();
+  else
+    addEventListener("storage", function once(e) {
+      if (e.key === "portal-in" && e.newValue) {
+        removeEventListener("storage", once);
+        meet();
+      }
+    });
+}

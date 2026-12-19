@@ -1,0 +1,28 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # the scripts keep one layout (npm run format puts them back in it)
+      - run: npm run format:check
+      # a build fails on a broken link, a picture that is missing, or release data that is not what it should be
+      - run: node build.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # contrast for every accent in both themes, the search box, and the built pages
+      - run: npm test
+      - run: npm audit --omit=dev

@@ -1,0 +1,18 @@
+# installed and built
+node_modules/
+dist/
+
+# local to one machine
+.env
+.env.*
+.vercel/
+.claude/
+*.log
+npm-debug.log*
+
+# editors and the OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

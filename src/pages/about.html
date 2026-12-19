@@ -1,0 +1,44 @@
+title: About Portal
+keywords: who made, who makes, author, developer, creator, maker, zambied, contact, email, open source, free, donate, donation, company, discord
+description: Who makes Portal Launcher, why it exists, how to reach the project, and where its code and licenses are.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">About Portal</h1>
+<p class="lead">Portal is a free, open-source Minecraft launcher for Windows, made by one person as a hobby.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Who makes it</h2>
+<p>I am Tinsley Devers. Online I go by ZambieD, and I make Portal on my own. It is a hobby project. There is no company behind it, no ads in it, no paid tier, nothing to buy, and no donation link.</p>
+<p>Portal is open source under the GPL-3.0 license, so you do not have to take my word for what it does. <a class="link" href="https://github.com/{{config.repo}}">Read the source code</a></p>
+
+<p>I also make Minecraft mods. They are on <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> and <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
+
+<h2>Why it exists</h2>
+<p>Prism Launcher is a great launcher. But playing the same modpack with friends still meant sending zips around, or everybody updating by hand and hoping the versions matched.</p>
+<p>Modrinth built a service for shared packs for its own app. Portal brings that same service to a launcher built on Prism, with a friends list and the tools that keep a shared pack running. One of you updates the pack, and everybody else has it the next time they press Play. <a class="link" href="/help/share-a-pack">How sharing works</a></p>
+
+<h2>What it is built on</h2>
+<p>Portal is a fork of <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, which descends from PolyMC and MultiMC. It is a separate project, and it is not endorsed by or affiliated with the Prism Launcher project. <a class="link" href="/credits">Credits and licenses</a></p>
+
+<h2 id="contact">How to reach me</h2>
+<ul>
+<li><strong>Questions, bugs and ideas.</strong> Open an <a class="link" href="https://github.com/{{config.repo}}/issues">issue on GitHub</a>. Issues are public, so leave private details out. <a class="link" href="/help/get-help">What to send</a></li>
+<li><strong>Anything private.</strong> Write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>: a question about your data, a problem with your account, or anything else you would not put in a public issue.</li>
+<li><strong>Security problems.</strong> Report them privately, through GitHub's <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> page, or write to the address above. Please do not put them in a public issue.</li>
+</ul>
+<p>Portal has no Discord server. Please do not ask the Prism Launcher community for help with Portal: if something here is broken, that is Portal's fault, and they cannot fix it.</p>
+
+<h2 id="signing">Code signing</h2>
+<p>Portal's installer is not code signed yet. That is why Windows SmartScreen warns you when you run it. The release build already has a signing step in it, and that step is skipped until the project has a certificate.</p>
+<p>Until then, this is what you can check. Every release since 1.0.6 is built in public by GitHub Actions from a commit you can read, and each file carries a signed record of that, called a build provenance attestation. Releases up to 1.0.5 were built on my own PC and have none. <a class="link" href="/help/check-your-download">Check your download</a></p>
+
+<h2>More</h2>
+<ul>
+<li><a class="link" href="/credits">Credits and licenses</a></li>
+<li><a class="link" href="/privacy">Privacy</a></li>
+{{#accounts}}<li><a class="link" href="/rules">Account rules</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}">Source code</a></li>
+<li><a class="link" href="https://github.com/{{config.repo}}/releases">Every release</a></li>
+</ul>
+</div></div>

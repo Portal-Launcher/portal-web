@@ -1,0 +1,16 @@
+<header class="bar" data-bar>
+<div class="bar__in">
+<a class="brand" href="/" aria-label="Portal Launcher, home"><img src="/static/logo-72.webp" width="30" height="30" alt=""><span>PORTAL</span></a>
+<nav class="bar__nav" aria-label="Site">
+<a href="/download" data-nav>Download</a>
+<a class="keep" href="/help" data-nav>Help</a>
+<a href="https://github.com/{{config.repo}}">GitHub</a>
+</nav>
+<div class="bar__end">
+<button class="bar__tool" type="button" data-palette aria-label="Search" aria-keyshortcuts="Control+K">{{icon search}}</button>
+<button class="bar__tool" type="button" data-sound aria-pressed="false" aria-label="Sound">{{icon volume-x class="off"}}{{icon volume-2 class="on"}}</button>
+{{#accounts}}<a class="bar__tool" href="/signin" data-me aria-label="Sign in">{{icon log-in}}<span>Sign in</span></a>{{/accounts}}
+<a class="btn btn--primary btn--sm" href="{{release.setup.url}}" data-download aria-label="Download Portal">{{icon download}}<span>Download</span></a>
+</div>
+</div>
+</header>

@@ -1,0 +1,107 @@
+title: What Portal sends, and to whom
+section: Help and safety
+description: Every place the launcher talks to, what each one is told, what your friends can see, and how to turn the optional parts off.
+keywords: privacy, telemetry, tracking, analytics, data collection, network, hosts, firewall, servers contacted, spyware, presence, what friends see, token, password, cloudflare, open source
+---
+Portal has no telemetry, no analytics and no ads. Nothing counts what you click or reports it to Portal's makers.
+
+Portal does talk to other computers to do its job, and one thing is shared with other people without a separate question: once you sign in to Modrinth, your Modrinth friends can see that Portal is open and the name of the instance you are playing. [What your friends can see](#what-your-friends-can-see) says how to turn that off.
+
+The tables below are everything the launcher contacts, as of version 2.0.2.
+
+## Whenever Portal is open
+
+| Who | Address | What for |
+|---|---|---|
+| Prism Launcher's servers | `meta.prismlauncher.org` | The lists of Minecraft, mod loader and Java versions. |
+| Prism Launcher's servers | `i18n.prismlauncher.org` | The list of translations, each time Portal starts. |
+| GitHub | `api.github.com`, `github.com` | Checking for a new version of Portal, and downloading it. |
+| Modrinth | `api.modrinth.com`, `cdn.modrinth.com` | Searching and downloading mods and packs, and asking which of your mods have updates. |
+| CurseForge | `api.curseforge.com`, `edge.forgecdn.net`, `mediafilez.forgecdn.net` | The same, for CurseForge. |
+| Whoever hosts a project's pictures | Any address | A project's page in Discover shows the description its author wrote. Pictures in it load from wherever the author put them, and videos from YouTube or Vimeo. |
+
+Asking about updates means telling Modrinth and CurseForge which mod files you have. You can turn off the check at start in **Settings**, under **Mods and packs**, and Portal's own update check under **General**.
+
+## When you sign in and play
+
+| Who | Address | What for |
+|---|---|---|
+| Microsoft | `login.microsoftonline.com`, `user.auth.xboxlive.com`, `xsts.auth.xboxlive.com` | Signing you in. You type the code on `microsoft.com/link` in your browser. |
+| Mojang | `api.minecraftservices.com`, `sessionserver.mojang.com`, `textures.minecraft.net` | Checking that the account owns the game, your player name, and your skins and capes. |
+| Mojang | `piston-meta.mojang.com`, `resources.download.minecraft.net`, `libraries.minecraft.net`, `s3.amazonaws.com` | Downloading the game and the Java it needs. The last address holds the sound and language files of very old versions. |
+| Download servers named in the version lists | Various | Mod loaders are fetched from their makers' own servers. So is a Java you pick yourself from Eclipse Temurin or Azul Zulu. |
+| Prism Launcher's servers | `files.prismlauncher.org` | Old Forge libraries, only for Minecraft 1.5.2 and older. |
+| The servers on your server list | Their own addresses | To show whether they are up, as the game itself does. |
+
+Once Minecraft is running, the game and its mods make their own connections, for example to the server you join. Those are not Portal's.
+
+## Only when you use the feature
+
+| Who | Address | When |
+|---|---|---|
+| Modrinth | `api.modrinth.com`, `shared-instances.modrinth.com` | If you sign in to Modrinth: your friends list, a live connection that carries who is online, and shared packs. |
+| The addresses a pack file lists | Usually `cdn.modrinth.com` | A `.mrpack` file names where each of its files is downloaded from. A pack file that did not come from Modrinth can name other addresses. |
+| A log sharing site | `api.mclo.gs`, unless you chose another | Only when you press **Upload** on a log, and after Portal asks. **Settings**, under **Network**, can switch this to 0x0.st, hst.sh or paste.gg. |
+| An address you give | That address | When you add a skin from a link, or make an instance from a link. |
+| Modrinth | `api.modrinth.com` | If [Runtime boost](/help/runtime-boost) is on for an instance: asking which performance mods fit, and downloading them. |
+| Discord, on your own PC | No address | Only if you turn on **Show on Discord that I am playing**. Portal talks to the Discord app on your PC, not to Discord's servers. |
+| Microsoft | `aka.ms` | During setup, if **Visual Studio Runtime** is selected: the installer downloads Microsoft's Visual C++ runtime. |
+
+The [classic window](/help/find-your-way#the-classic-window) has a few features the main window does not. If you use them there, Portal also contacts Imgur (`api.imgur.com`) to upload a screenshot, and Feed The Beast, ATLauncher and Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`) to browse and install their packs.
+
+## What your friends can see
+
+This applies once you are signed in to Modrinth. Without a Modrinth sign-in, nobody sees anything.
+
+- **That Portal is open.** Always, while you are signed in.
+- **The name of the instance you are playing.** On by default. Turn off **What I am playing** in **Settings**, under **Sharing and privacy**. Friends then only see that you are online.
+
+To not be seen at all, sign out of Modrinth, on the Friends page or in **Settings**, under **Accounts**.
+
+## Other players in your game
+
+When you play, Portal attaches a small helper of its own to Minecraft. It reads the list of players in a multiplayer game, so the Friends page can show people you met. It reads this on your PC only and opens no connection of its own.
+
+## Your Microsoft account
+
+Portal never sees your password. You sign in on Microsoft's own page in your browser, and Microsoft hands Portal a token. The token is kept on your PC, in your launcher data folder.
+
+## Your Modrinth account
+
+Also signed in to in your browser. The token is kept in `portallauncher.cfg` in the data folder, and is only ever sent to Modrinth's own servers.
+
+## Changing where Portal goes
+
+**Settings**, under **Network**, has a proxy setting, and lets you change the version list server, the game assets server and where logs are uploaded. Leave the server addresses alone unless you know why you are changing them.
+{{#accounts}}
+
+## The Portal account service
+
+Your [Portal account](/help/portal-account) lives on a service of Portal's own at `api.portallauncher.com`. It runs on Cloudflare. This is what it is told and what it keeps.
+
+| What | In detail |
+|---|---|
+| Who you are | Your Minecraft ID and name. No password and no email address. Your Microsoft and Minecraft sign-in never goes to Portal. |
+| A daily check-in | Once a day the launcher says which operating system and which Portal version it is. Portal keeps daily totals from this with no names on them: active and new accounts, operating systems and launcher versions. |
+| Signed-in devices | The name the launcher gave each one and when it was last used. Sign-in tokens are stored only as a hash. No IP addresses are stored. |
+| Friends | Your friends, requests and blocks. Invites are kept for 30 minutes, and invites to a pack for 7 days. |
+| What friends see | Whether you are online and what you are playing, unless you turn off **Show friends what I'm doing**. |
+| An open world | That a world is open and who is joining it, only while it is open. Portal holds no address for it, and the game itself does not pass through Portal. |
+| What you sync | The settings and lists you choose to keep in step between PCs. |
+| Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. |
+| Play statistics | Nothing, unless you turn them on. See [Your year](/help/your-year). |
+
+Friends who join each other's world connect directly, so they can see each other's IP address. If a direct connection is not possible, the launcher may use a relay run by Cloudflare.
+
+Portal has one admin, the person who makes it. The admin can see names, who is online, what is being played and which worlds are open. Looking at who is online, looking at open worlds and searching for a person are each written to a log.
+
+You can see all of it, download it and delete it. See [Download or delete your account data](/help/account-data).
+{{/accounts}}
+
+## This website
+
+The website runs no trackers. Its fonts, pictures and sounds come from the site itself. The color and theme you pick are remembered in your own browser, and nowhere else.{{#accounts}} If you sign in to the website, it keeps one cookie for that sign-in, which the page's own scripts cannot read.{{/accounts}}{{^accounts}} It keeps no cookies.{{/accounts}} More on the [privacy page](/privacy).
+
+## Reading the code
+
+Portal is open source under GPL-3.0. Everything above can be checked in the [source code](https://github.com/{{config.repo}}).
