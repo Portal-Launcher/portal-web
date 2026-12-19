@@ -42,3 +42,5 @@ The **Members** tab shows who has the pack. Open a member's menu there and choos
 ## Friends on the Modrinth App
 
 The same link works there. A pack shared from Portal opens in the Modrinth App and the other way around, because it is the same service underneath.
+
+New to this? [Play modpacks with friends](/play-modpacks-with-friends) puts the whole idea on one page.
