@@ -2,7 +2,7 @@
 // Nothing here goes over the network.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { key, payload } from "../tools/indexnow.mjs";
 
 const source = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8").replace(/\r/g, "");
@@ -51,4 +51,21 @@ test("IndexNow is sent the host, the key, where the key is, and the pages", () =
   });
   const recent = payload(xml, { origin: "https://portallauncher.com", key: "k", since: "2026-12-01" });
   assert.deepEqual(recent.urlList, ["https://portallauncher.com/"]);
+});
+
+const dist = new URL("../dist/", import.meta.url),
+  built = existsSync(new URL("index.html", dist));
+const opt = { skip: built ? false : "no build in dist/" };
+
+test("the build serves llms.txt, filled in, with the current version", opt, () => {
+  const llms = readFileSync(new URL("llms.txt", dist), "utf8"),
+    rel = JSON.parse(source("release.json"));
+  assert.doesNotMatch(llms, /\{\{|\}\}/);
+  assert.match(llms, /^# Portal Launcher\n\n> Portal Launcher is a free, open-source launcher for Minecraft: Java Edition/);
+  assert.ok(llms.includes(`Current version: ${rel.version},`), "the version");
+  assert.doesNotMatch(llms, /—|!/, "no em dashes or exclamation marks");
+  for (const [, url] of llms.matchAll(/\]\((https:\/\/portallauncher\.com[^)]*)\)/g)) {
+    const path = new URL(url).pathname;
+    assert.ok(path === "/" || existsSync(new URL(path.slice(1) + ".html", dist)), `llms.txt links to ${path}, which was not built`);
+  }
 });
