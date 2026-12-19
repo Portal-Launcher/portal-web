@@ -93,7 +93,6 @@ for (const L of ["", "-light"]) {
   await emit("friends" + L, shot("friends" + L), W);
   await emit("settings" + L, shot("settings-appearance" + L), [1600, 960]);
   await emit("setup" + L, shot("setup-1" + L), [1600, 960]);
-  await emit("import" + L, shot("import" + L), [1600, 960]);
   await emit("create" + L, shot("create" + L), [1600, 960]);
   await emit("crash" + L, shot("crash" + L), [1600, 960]);
 }
@@ -111,7 +110,7 @@ for (const L of ["", "-light"]) {
   await emit("p-import" + L, shot("import" + L, [196, 168, 1048, 720]), [1600, 1048, 700]);
 }
 const W2 = [1672, 1120, 720];
-for (const key of ["cherry", "copper", "nether", "winter", "end", "ocean", "castle", "sky", "jungle", "cave", "portal"])
+for (const key of ["cherry", "copper", "nether", "winter", "end", "castle", "portal"])
   await emit("w-" + key, sharp(join(worlds, key + ".png")), W2, { q: 50 });
 writeFileSync(join(here, "../src/images.json"), JSON.stringify(sizes, null, 1) + "\n");
 console.log("avif total", (total >> 20) + " MB");
