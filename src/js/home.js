@@ -370,7 +370,8 @@ const nearLook = new IntersectionObserver(
   },
   { rootMargin: "1200px" },
 );
-nearLook.observe(frame);
+// the picture element has no box of its own (display: contents), so it is the image that is watched
+nearLook.observe($("img", frame));
 
 // ---- the wardrobe, only once it is near ----
 const near = new IntersectionObserver(
