@@ -180,6 +180,7 @@
 @media (min-width: 641px) { .grid-t--log th:nth-child(-n+2), .grid-t--log td:nth-child(-n+2) { width: 1%; padding-right: 32px; } }
 .said { display: inline-flex; align-items: center; gap: 0 .3em; flex-wrap: wrap; }
 .said .who--go { margin-left: .1em; }
+.said__end { display: inline-flex; align-items: center; gap: 0 .3em; white-space: nowrap; }
 @media (max-width: 640px) {
   .grid-t--log thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .grid-t--log, .grid-t--log tbody { display: block; }

@@ -594,7 +594,16 @@ function said(a) {
   const what = ACTIONS[a.action] ?? a.action;
   if (!a.target) return what;
   if (a.action === "search") return h("span", { class: "said" }, what, h("span", { class: "as-written" }, `“${a.target}”`));
-  if (ACCOUNT_ACTIONS.has(a.action) || /^[0-9a-f]{32}$/.test(a.target)) return h("span", { class: "said" }, what, account(a.target));
+  if (ACCOUNT_ACTIONS.has(a.action) || /^[0-9a-f]{32}$/.test(a.target)) {
+    // the last word stays with the head and name, so a narrow screen never leaves the name alone on a line
+    const cut = what.lastIndexOf(" ");
+    return h(
+      "span",
+      { class: "said" },
+      cut > 0 ? what.slice(0, cut) : null,
+      h("span", { class: "said__end" }, what.slice(cut + 1), account(a.target)),
+    );
+  }
   return h("span", { class: "said" }, what, h("span", {}, a.target));
 }
 function drawLog() {
@@ -613,8 +622,11 @@ function drawLog() {
   );
   const n = entries.length,
     which = { "": "", changes: n === 1 ? " change" : " changes", looks: n === 1 ? " look" : " looks" }[filter.kind];
-  $("[data-log-said]").textContent =
-    `${n}${next ? " or more" : ""}${which || (n === 1 ? " entry" : " entries")}${filter.target ? ` about ${name}` : ""}`;
+  // emptied first, so the same count is said again after each new filter
+  const status = $("[data-log-said]"),
+    words = `${n}${next ? " or more" : ""}${which || (n === 1 ? " entry" : " entries")}${filter.target ? ` about ${name}` : ""}`;
+  status.textContent = "";
+  requestAnimationFrame(() => (status.textContent = words));
   $("[data-log-only]").hidden = !filter.target;
   if (filter.target)
     $("[data-log-who]").replaceChildren(
