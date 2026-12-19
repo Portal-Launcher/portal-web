@@ -1,6 +1,7 @@
 // Builds the site: src/ in, dist/ out. No framework; every page is plain HTML.
 //   node build.mjs            build once
 //   node build.mjs --serve    build, serve on :3000 and rebuild on change (PORT=, OUT= to run a second one)
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -170,6 +171,23 @@ async function history() {
     )
     .join("\n");
 }
+// The day each page's source last changed, from git, in one call. A file git has no commit for (a shallow
+// clone, or one not committed yet) gets no date rather than a wrong one.
+function lastChanged() {
+  const seen = {};
+  try {
+    let day;
+    for (const l of execFileSync("git", ["log", "--format=@%cs", "--name-only", "--", "src/pages", "src/help"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      maxBuffer: 64e6,
+    }).split("\n"))
+      if (l.startsWith("@")) day = l.slice(1);
+      else if (l.trim()) seen[l.trim()] ??= day;
+  } catch {}
+  return seen;
+}
 // Markdown that did not come from this repository's own pages: no raw HTML, and links only to https.
 function safe() {
   const m = new Marked();
@@ -298,6 +316,8 @@ const assets = {
     }));
   },
 };
+// The help articles that also go out as step-by-step guides (schema.org HowTo)
+const HOWTO = ["install", "share-a-pack", "fix-a-crash"];
 const ACCOUNT_ONLY = ["css/app.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
 // A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
 // With it in the address, those files can be kept by browsers for a year and still change.
@@ -423,6 +443,8 @@ export async function run() {
     changed = {};
   const text = (h) =>
     h
+      // words inside a line keep their place; a tag that breaks the line becomes a space
+      .replace(/<\/?(?:strong|em|b|i|a|code|span|kbd|small)\b[^>]*>/g, "")
       .replace(/<[^>]+>/g, " ")
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'")
@@ -431,6 +453,58 @@ export async function run() {
       .replace(/&amp;/g, "&")
       .replace(/\s+/g, " ")
       .trim();
+  const dates = lastChanged();
+  // A share picture per page, made by tools/og.mjs. A page without one shares the site's own.
+  const share = (path) => {
+    const p = `static/og/${path.replace(/\//g, "-")}.jpg`;
+    return existsSync(join(src, p)) ? stamp(p) : "/static/og.jpg";
+  };
+  // Structured data a page can ask for with "ld:". The version and systems come from the release, so they keep up by themselves.
+  const maker = {
+    "@type": "Person",
+    "@id": `${config.origin}/about#maker`,
+    name: "Tinsley Devers",
+    alternateName: "ZambieD",
+    url: `${config.origin}/about`,
+    sameAs: [
+      "https://github.com/TinsleyDevers",
+      "https://modrinth.com/user/ZambieD",
+      "https://www.curseforge.com/members/zambied/projects",
+    ],
+  };
+  const app = {
+    "@type": "SoftwareApplication",
+    "@id": `${config.origin}/#app`,
+    name: "Portal Launcher",
+    alternateName: "Portal",
+    description: `A free, open-source Minecraft: Java Edition launcher for ${base.os.names}, made for playing modpacks with friends.`,
+    url: `${config.origin}/`,
+    applicationCategory: "GameApplication",
+    applicationSubCategory: "Minecraft launcher",
+    operatingSystem: base.os.schema,
+    softwareVersion: rel.version,
+    dateModified: rel.date,
+    downloadUrl: `${config.origin}/download`,
+    softwareRequirements: "Minecraft: Java Edition, on a Microsoft account that owns it",
+    image: `${config.origin}/static/logo-512.png`,
+    ...(existsSync(join(src, "img/home.webp")) ? { screenshot: config.origin + stamp("img/home.webp") } : {}),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    isAccessibleForFree: true,
+    license: "https://www.gnu.org/licenses/gpl-3.0.html",
+    isBasedOn: "https://prismlauncher.org",
+    author: { "@id": maker["@id"] },
+    sameAs: [`https://github.com/${config.repo}`],
+    keywords:
+      "Minecraft launcher, Minecraft: Java Edition, modpacks, play modpacks with friends, shared modpacks, Modrinth, CurseForge, Fabric, Forge, NeoForge, Quilt, Prism Launcher",
+  };
+  const site = {
+    "@type": "WebSite",
+    "@id": `${config.origin}/#site`,
+    name: "Portal Launcher",
+    alternateName: "Portal",
+    url: `${config.origin}/`,
+  };
+  const facts = { app: [site, app, maker], person: [maker] };
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
   const write = (path, meta, body, extra = {}) => {
     const css = ["css/site.css", ...(meta.css ? meta.css.split(" ").map((c) => `css/${c}.css`) : [])],
@@ -448,8 +522,10 @@ export async function run() {
       scripts:
         [...new Set(js.flatMap((f) => preload[f] ?? []))].map((u) => `<link rel="modulepreload" href="${u}">`).join("") +
         js.map((f) => `<script type="module" src="${asset[f]}"></script>`).join(""),
-      titleFull: meta.seo ?? (path === "index" ? meta.title : `${meta.title} · Portal Launcher`),
-      og: meta.og ?? "/static/og.jpg",
+      // "Portal" alone is also a game, so every title says what this Portal is
+      titleFull: path === "index" ? meta.title : `${meta.seo ?? meta.title} · Portal Launcher, a Minecraft launcher`,
+      og: meta.og ?? share(path),
+      ogAlt: esc(path === "index" ? "Portal Launcher: its pixel portal and the words Step through." : `Portal Launcher: ${meta.title}`),
     };
     data.titleFull = esc(data.titleFull);
     data.description = esc(meta.description ?? "");
@@ -482,6 +558,11 @@ export async function run() {
           acceptedAnswer: { "@type": "Answer", text: text(m[2]) },
         })),
       });
+    for (const kind of (meta.ld ?? "").split(" ").filter((k) => k && k !== "faq")) {
+      if (!facts[kind]) throw new Error(`${path} asks for structured data called ${kind}`);
+      data.head += ld({ "@context": "https://schema.org", "@graph": facts[kind] });
+    }
+    for (const o of extra.ld ?? []) data.head += ld({ "@context": "https://schema.org", ...o });
     if (extra.crumbs)
       data.head += ld({
         "@context": "https://schema.org",
@@ -494,11 +575,37 @@ export async function run() {
     writeFileSync(to, html);
     if (meta.index !== "no") {
       urls.push(data.canonical);
-      if (meta.changed ?? extra.changed) changed[data.canonical] = meta.changed ?? extra.changed;
+      // the newest of: what the page says, the release it shows, and its source's last commit
+      const day = [meta.changed, extra.changed, dates[extra.source]].filter(Boolean).sort().at(-1);
+      if (day) changed[data.canonical] = day;
     }
     return data.content;
   };
 
+  // A guide as steps for search engines: its first numbered list, or else what it says before its first heading
+  // and the first paragraph under each heading that starts with one.
+  const howto = (a) => {
+    const url = `${config.origin}/help/${a.slug}`,
+      ol = a.html.match(/<ol>([^]*?)<\/ol>/);
+    const plain = (h) => !/helpshot/.test(h) && text(h);
+    let step = ol ? [...ol[1].matchAll(/<li>([^]*?)<\/li>/g)].map((m) => ({ text: text(m[1]) })) : [];
+    if (!step.length) {
+      const intro = (a.html.split(/<h2[\s>]/)[0].match(/<p>[^]*?<\/p>/g) ?? []).filter(plain).map(text).join(" ");
+      step = [
+        ...(intro ? [{ name: text(intro.split(/(?<=\.) /)[0]), text: intro }] : []),
+        ...[...a.html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>\s*<p>(.*?)<\/p>/g)]
+          .filter((m) => plain(m[3]))
+          .map((m) => ({ name: text(m[2]), text: text(m[3]), url: `${url}#${m[1]}` })),
+      ];
+    }
+    return {
+      "@type": "HowTo",
+      name: a.meta.title,
+      description: a.meta.description,
+      url,
+      step: step.map((s, i) => ({ "@type": "HowToStep", position: i + 1, ...s })),
+    };
+  };
   // help articles: src/help/NN-slug.md, grouped by their "section" line
   const articles = existsSync(join(src, "help"))
     ? readdirSync(join(src, "help"))
@@ -508,7 +615,7 @@ export async function run() {
           const [meta, body] = parts(render(read(`help/${f}`), base)),
             slug = f.replace(/^\d+-/, "").replace(/\.md$/, ""),
             heads = [];
-          return { meta, body, slug, heads };
+          return { meta, body, slug, heads, file: f };
         })
         .filter((a) => a.meta.needs !== "accounts" || config.accounts)
     : [];
@@ -568,6 +675,8 @@ export async function run() {
     const prev = articles[i - 1],
       next = articles[i + 1];
     write(`help/${a.slug}`, { css: "help", js: "help", ...a.meta }, read("partials/article.html"), {
+      source: `src/help/${a.file}`,
+      ld: HOWTO.includes(a.slug) ? [howto(a)] : [],
       crumbs: [
         ["Help", "/help"],
         [a.meta.title, `/help/${a.slug}`],
@@ -608,6 +717,7 @@ export async function run() {
       name = f.replace(/\.html$/, "");
     if (meta.needs === "accounts" && !config.accounts) continue;
     const html = write(name, meta, body, {
+      source: `src/pages/${f}`,
       helpIndex: index,
       changelog: notes,
       changed: ["index", "download", "changelog"].includes(name) ? rel.date : undefined,
