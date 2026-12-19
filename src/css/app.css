@@ -32,6 +32,9 @@
 .ask__body strong { color: var(--text); font-weight: 600; }
 .ask__label { margin-top: 8px; font-size: 14.5px; color: var(--muted); } .ask__label strong { color: var(--text); font-weight: 600; }
 .ask__note { margin-top: 0; } .ask__note:empty { display: none; }
+/* a danger button that is waiting for something reads as waiting, not as a red that failed to load */
+.btn--danger[disabled] { color: var(--muted); }
+@media (max-width: 520px) { .ask form { padding: 24px 20px 20px; } .ask__go { flex-direction: column-reverse; } .ask__go .btn { width: 100%; } }
 
 .app { padding-top: calc(var(--bar) + clamp(28px, 6vh, 64px)); padding-bottom: clamp(80px, 12vh, 140px); }
 .app[aria-busy="true"] > :not(.app__wait) { display: none; }
@@ -43,9 +46,9 @@
 .as-written, .app__head h1.as-written, .display.as-written { text-transform: none; }
 .app__head p { color: var(--muted); margin-top: 6px; }
 .app__head .app__tools { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.face { position: relative; overflow: hidden; width: 72px; height: 72px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--accent-wash); color: var(--accent-text); font: 400 38px/1 var(--display); flex: none; }
-.face--s { width: 40px; height: 40px; border-radius: var(--r); font-size: 21px; }
-.face--xs { width: 24px; height: 24px; border-radius: 5px; font-size: 13px; }
+.face { position: relative; overflow: hidden; width: 72px; height: 72px; border-radius: var(--r); display: grid; place-items: center; background: var(--accent-wash); color: var(--accent-text); font: 400 38px/1 var(--display); flex: none; }
+.face--s { width: 40px; height: 40px; border-radius: 5px; font-size: 21px; }
+.face--xs { width: 24px; height: 24px; border-radius: 3px; font-size: 13px; }
 /* the head, pixel for pixel; it covers the letter once it has arrived, and if it never does the letter stays */
 .face img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; transition: opacity var(--fast) var(--ease); }
 .face.is-head { background: var(--raised); } .face.is-head img { opacity: 1; } .face.is-head .face__letter { visibility: hidden; }
@@ -60,7 +63,7 @@
 .note-line { min-height: 1.5em; margin-top: 10px; font-size: 14.5px; color: var(--muted); }
 .note-line.is-bad { color: var(--danger); } .note-line.is-good { color: var(--positive); }
 /* the end of the account page: what is rare and final sits here, quiet, out of the way of everything else */
-.app__end { margin-top: clamp(48px, 8vh, 88px); padding-top: 22px; border-top: 1px solid var(--line); }
+.app__end { margin-top: clamp(32px, 5vh, 56px); padding-top: 22px; border-top: 1px solid var(--line); }
 .quiet { font-size: 14px; color: var(--dim); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; border-radius: var(--r-sm); transition: color var(--fast) var(--ease), text-decoration-color var(--fast) var(--ease); }
 .quiet:hover { color: var(--danger); text-decoration-color: currentColor; }
 .empty { color: var(--dim); padding: 14px 0 4px; font-size: 15px; }
@@ -158,10 +161,12 @@
 /* a person in a table: head and name */
 .who { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; vertical-align: middle; }
 .who > span:last-child { overflow: hidden; text-overflow: ellipsis; }
-.who--go { color: inherit; font: inherit; font-weight: 500; border-radius: var(--r-sm); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--fast) var(--ease); }
-.who--go:hover { text-decoration-color: var(--line-strong); }
+/* a name in the log that narrows it to that person: underlined faintly, fully under the pointer */
+.who--go { color: inherit; font: inherit; font-weight: 500; border-radius: var(--r-sm); }
+.who--go > span:last-child { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: text-decoration-color var(--fast) var(--ease); }
+.who--go:hover > span:last-child { text-decoration-color: currentColor; }
 .who--go .mono { font-size: 12px; color: var(--muted); }
-.acts { display: inline-flex; gap: 6px; }
+.acts { display: inline-flex; align-items: center; gap: 6px; }
 .log__bar { row-gap: 12px; }
 .log__find { display: flex; gap: 8px; }
 .card__bar .log__find .field { width: min(260px, 100%); }
@@ -169,6 +174,18 @@
 .log__only[hidden] { display: none; }
 .log__only > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: 1; min-width: 0; }
 .log__only .mono { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+/* the log: when is quiet, the sentence is what is read */
+.grid-t--log td:first-child { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.said { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .grid-t--log thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .grid-t--log, .grid-t--log tbody { display: block; }
+  .grid-t--log tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .grid-t--log td { border-top: 0; padding: 0; max-width: none; white-space: normal; }
+  .grid-t--log td:first-child { grid-column: 2; grid-row: 1; font-size: 13px; }
+  .grid-t--log td:nth-child(2) { grid-column: 1; grid-row: 1; font-weight: 500; }
+  .grid-t--log td:nth-child(3) { grid-column: 1 / -1; }
+}
 @media (max-width: 520px) { .log__find { width: 100%; } .card__bar .log__find .field { flex: 1; width: auto; } }
 
 @media (max-width: 980px) { .app__grid, .stat-grid { grid-template-columns: minmax(0, 1fr); } .heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact:nth-child(3) { border-top: 1px solid var(--line); } }

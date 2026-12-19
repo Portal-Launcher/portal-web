@@ -105,10 +105,11 @@ needs: accounts
 <div class="card">
 <div class="card__bar log__bar"><h2>What admins did</h2>
 <div class="yeartabs" role="group" aria-label="Which entries" data-log-kind><button type="button" aria-pressed="true" data-kind="">All</button><button type="button" aria-pressed="false" data-kind="changes">Changes</button><button type="button" aria-pressed="false" data-kind="looks">Looks</button></div>
-<form class="log__find" data-log-find role="search"><input class="field" name="target" type="search" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Minecraft ID" aria-label="Only entries about one account, by its Minecraft ID"><button class="btn btn--sm">Filter</button></form>
+<form class="log__find" data-log-find role="search"><input class="field" name="target" type="search" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Name or Minecraft ID" aria-label="Only entries about one account, by Minecraft name or ID"><button class="btn btn--sm">Filter</button></form>
 </div>
 <p class="muted fine" data-log-about>Changes are always written down. A search or a look at one person is written down once an hour for each admin and person. Entries are kept for a year, and nobody can remove one.</p>
-<p class="log__only" data-log-only hidden><span data-log-who></span><button class="btn btn--sm btn--ghost" type="button" data-log-all>{{icon x}}Everyone</button></p>
+<p class="log__only" data-log-only hidden><span data-log-who></span><button class="btn btn--sm btn--ghost" type="button" data-log-all>{{icon x}}Show everyone</button></p>
+<p class="sr" role="status" data-log-said></p>
 <div class="scroll-x" data-table="log"></div>
 <div class="card__go"><button class="btn btn--sm" type="button" data-log-more hidden>Show older</button></div>
 </div>

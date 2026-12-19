@@ -456,14 +456,14 @@ del.addEventListener(
     ask({
       title: "Delete your Portal account?",
       body: [
-        "This deletes, at once and on every PC:",
+        "This removes, on every PC:",
         h(
           "ul",
           { class: "ask__list" },
           h("li", {}, "Your friends, friend requests and blocks"),
           h("li", {}, "Your play statistics, for every year"),
           h("li", {}, "Everything you sync between PCs"),
-          h("li", {}, "Your sign-ins, and the rest of the account"),
+          h("li", {}, "Where you're signed in, and the account itself"),
         ),
         h("p", {}, h("strong", {}, "It can't be undone."), " Your Minecraft account, your worlds and your instances stay as they are."),
       ],

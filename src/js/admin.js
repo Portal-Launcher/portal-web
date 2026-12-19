@@ -436,13 +436,13 @@ const NAMES = {
   "p-instances": "Their instances",
   "p-crashes": "Their crashes",
 };
-function table(key, heads, rows, empty) {
+function table(key, heads, rows, empty, cls = "") {
   const box = $(`[data-table="${key}"]`);
   if (!rows.length) return box.replaceChildren(h("p", { class: "empty" }, empty));
   box.replaceChildren(
     h(
       "table",
-      { class: "grid-t", "aria-label": NAMES[key] },
+      { class: `grid-t ${cls}`.trim(), "aria-label": NAMES[key] },
       h(
         "thead",
         {},
@@ -576,44 +576,56 @@ async function logPage(fresh) {
   $("[data-log-more]").hidden = !next;
   drawLog();
 }
-function about(a) {
-  if (!a.target) return "";
-  if (a.action === "search") return h("span", { class: "as-written" }, `“${a.target}”`);
-  if (!ACCOUNT_ACTIONS.has(a.action) && !/^[0-9a-f]{32}$/.test(a.target)) return a.target;
-  // an account: by name where this page knows it, and a press shows everything about it
-  const name = known.get(a.target),
+// an account in a line of the log: by name where this page knows it, and a press shows everything about it
+function account(target) {
+  const name = known.get(target),
     b = h(
       "button",
-      { class: "who who--go", type: "button", title: a.target, "aria-label": `Only entries about ${name ?? a.target}` },
-      face({ id: a.target, name: name ?? "?" }, "xs"),
-      name ? h("span", { class: "as-written" }, name) : h("span", { class: "mono" }, a.target),
+      { class: "who who--go", type: "button", title: target, "aria-label": `${name ?? target}: only entries about this account` },
+      face({ id: target, name: name ?? "?" }, "xs"),
+      name ? h("span", { class: "as-written" }, name) : h("span", { class: "mono" }, brief(target)),
     );
-  b.addEventListener("click", () => only(a.target));
+  b.addEventListener("click", () => only(target));
   return b;
+}
+const brief = (target) => `${target.slice(0, 8)}…`;
+// one line of the log as one sentence: what was done, and to whom or to what (the gap between them is the space)
+function said(a) {
+  const what = ACTIONS[a.action] ?? a.action;
+  if (!a.target) return what;
+  if (a.action === "search") return h("span", { class: "said" }, what, h("span", { class: "as-written" }, `“${a.target}”`));
+  if (ACCOUNT_ACTIONS.has(a.action) || /^[0-9a-f]{32}$/.test(a.target)) return h("span", { class: "said" }, what, account(a.target));
+  return h("span", { class: "said" }, what, h("span", {}, a.target));
 }
 function drawLog() {
   const kinds = { "": "Nothing written down yet.", changes: "No changes yet.", looks: "No looks at one person yet." };
+  const name = filter.target ? (known.get(filter.target) ?? brief(filter.target)) : "";
   table(
     "log",
-    ["When", "Admin", "What", "About"],
-    entries.map((a) => [clock(a.at), a.name ? who({ id: a.admin, name: a.name }) : id(a.admin), ACTIONS[a.action] ?? a.action, about(a)]),
+    ["When", "Admin", "What"],
+    entries.map((a) => [
+      h("time", { datetime: new Date(a.at).toISOString() }, clock(a.at)),
+      a.name ? who({ id: a.admin, name: a.name }) : id(a.admin),
+      said(a),
+    ]),
     filter.target ? "Nothing about this account." : kinds[filter.kind],
+    "grid-t--log",
   );
-  const by = $("[data-log-only]");
-  by.hidden = !filter.target;
-  if (filter.target) {
-    const name = known.get(filter.target);
+  const n = entries.length,
+    which = { "": "", changes: n === 1 ? " change" : " changes", looks: n === 1 ? " look" : " looks" }[filter.kind];
+  $("[data-log-said]").textContent =
+    `${n}${next ? " or more" : ""}${which || (n === 1 ? " entry" : " entries")}${filter.target ? ` about ${name}` : ""}`;
+  $("[data-log-only]").hidden = !filter.target;
+  if (filter.target)
     $("[data-log-who]").replaceChildren(
       "Only entries about ",
       h(
         "span",
-        { class: "who" },
-        face({ id: filter.target, name: name ?? "?" }, "xs"),
-        name ? h("strong", { class: "as-written" }, name) : null,
+        { class: "who", title: filter.target },
+        face({ id: filter.target, name: known.get(filter.target) ?? "?" }, "xs"),
+        known.has(filter.target) ? h("strong", { class: "as-written" }, name) : h("span", { class: "mono" }, name),
       ),
-      h("span", { class: "mono" }, filter.target),
     );
-  }
 }
 // everything about one account, from its row in People, from a line of the log, or typed
 function only(target) {
@@ -621,7 +633,7 @@ function only(target) {
   // all of it: what was changed and who looked
   filter.kind = "";
   for (const o of $$("[data-log-kind] button")) o.setAttribute("aria-pressed", String(o.dataset.kind === ""));
-  $("[data-log-find]").elements.target.value = target;
+  find.elements.target.value = known.get(target) ?? target;
   if (at !== "log") {
     seen.add("log");
     go("log");
@@ -636,25 +648,35 @@ $("[data-log-kind]").addEventListener("click", (e) => {
   filter.kind = b.dataset.kind;
   logPage(true).then(stamp, () => {});
 });
-$("[data-log-find]").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const typed = e.target.elements.target.value.trim(),
+const find = $("[data-log-find]");
+// A Minecraft ID is used as it is, and so is a name this page has seen. Any other name is looked up: that is a
+// search, and like every search it is written to the log.
+const hunt = hold($("button", find), async () => {
+  const typed = find.elements.target.value.trim(),
     plain = typed.replaceAll("-", "").toLowerCase(),
-    // a name this page has already seen counts too; any other has to be the ID
-    byName = [...known].find(([, n]) => n.toLowerCase() === typed.toLowerCase())?.[0];
-  if (typed && !/^[0-9a-f]{32}$/.test(plain) && !byName) {
-    note("Type a Minecraft ID, or open someone's log from People.");
-    return;
+    same = (n) => n.toLowerCase() === typed.toLowerCase();
+  let target = !typed ? "" : /^[0-9a-f]{32}$/.test(plain) ? plain : [...known].find(([, n]) => same(n))?.[0];
+  if (target === undefined) {
+    if (!/^[A-Za-z0-9_]{1,16}$/.test(typed)) return note("Type a Minecraft name or ID.");
+    const found = await call(`/admin/users?q=${encodeURIComponent(typed)}`).catch(() => null);
+    if (!found) return;
+    meet(found.users ?? []);
+    target = (found.users ?? []).find((u) => same(u.name))?.id;
+    if (!target) return note(`Nobody called ${typed} has a Portal account.`);
   }
   note();
-  filter.target = typed ? (byName ?? plain) : "";
-  logPage(true).then(stamp, () => {});
+  filter.target = target;
+  await logPage(true).then(stamp, () => {});
+});
+find.addEventListener("submit", (e) => {
+  e.preventDefault();
+  hunt();
 });
 $("[data-log-all]").addEventListener("click", () => {
   filter.target = "";
-  $("[data-log-find]").elements.target.value = "";
+  find.elements.target.value = "";
   logPage(true).then(stamp, () => {});
-  $("[data-log-find]").elements.target.focus();
+  find.elements.target.focus();
 });
 $("[data-log-more]").addEventListener(
   "click",
