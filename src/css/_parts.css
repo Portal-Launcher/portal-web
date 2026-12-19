@@ -1,0 +1,85 @@
+.bar { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--bar); transition: background-color var(--page) var(--ease), box-shadow var(--page) var(--ease); }
+.bar__in { height: 100%; display: flex; align-items: center; gap: 6px; max-width: var(--wrap); margin-inline: auto; padding-inline: max(12px, calc(var(--gutter) - 8px)); }
+.bar.is-solid { background: var(--window); box-shadow: 0 1px 0 var(--line); }
+.bar.is-solid.is-clear { background: transparent; box-shadow: none; }
+.bar::before { content: ""; position: absolute; inset: 0 0 -50px; z-index: -1; background: linear-gradient(rgb(7 5 12 / .62), transparent); opacity: 0; transition: opacity var(--page) var(--ease); pointer-events: none; }
+.bar.is-solid.is-clear::before { opacity: 1; }
+.bar-clear .bar, .bar.is-clear { --muted: #d8cfe8; --hover: rgb(20 14 32 / .6); }
+.bar-clear .bar::before { opacity: 1; }
+.brand { display: flex; align-items: center; gap: 11px; margin-right: 14px; font: 400 21px/1 var(--display); letter-spacing: .012em; border-radius: var(--r); padding: 6px 8px 6px 4px; }
+.brand img { width: 30px; height: 30px; }
+.brand span { padding-top: 1px; }
+.bar__nav { display: flex; gap: 2px; }
+.bar__nav a, .bar__tool { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: var(--r); color: var(--muted); font-weight: 500; font-size: 14px; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.bar__nav a:hover, .bar__tool:hover { color: var(--text); background: var(--hover); }
+.bar__nav a[aria-current="page"] { color: var(--text); }
+.bar__end { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.bar__tool .icon { width: 17px; height: 17px; }
+.bar__tool .on { display: none; } [aria-pressed="true"] > .on { display: block; } [aria-pressed="true"] > .off { display: none; }
+.bar .btn { margin-left: 8px; }
+@media (max-width: 760px) {
+  .bar__nav a:not(.keep), .bar__tool span { display: none; }
+  .brand { margin-right: 4px; } .bar__nav a { padding: 0 9px; } .bar__tool { width: 38px; justify-content: center; padding: 0; height: 38px; }
+  .bar .btn { margin-left: 4px; }
+}
+/* with the three tools at a size a thumb can hit, the wordmark gives way first */
+@media (max-width: 540px) { .brand span { display: none; } }
+
+.foot { margin-top: auto; border-top: 1px solid var(--line); background: var(--sunken); color: var(--muted); font-size: 14px; }
+.foot__in { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; padding-block: 64px 28px; }
+.foot h2 { font-size: 14px; color: var(--text); margin-bottom: 12px; }
+.foot li a { display: inline-block; padding: 5px 0; transition: color var(--fast) var(--ease); }
+.foot li a:hover { color: var(--text); }
+.foot__brand p { max-width: 30em; margin-top: 14px; }
+.foot__brand .brand { margin: 0; padding-left: 0; color: var(--text); display: inline-flex; }
+.foot__end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; border-top: 1px solid var(--line); padding-block: 20px 28px; color: var(--dim); font-size: 13px; }
+@media (max-width: 900px) { .foot__in { grid-template-columns: 1fr 1fr; } .foot__brand { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .foot__in { gap: 32px 20px; } }
+
+/* A world behind a section. Its edges come apart in the same ordered dither the portal is drawn with. */
+.world { position: relative; isolation: isolate; }
+.world__art { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--obsidian);
+  --edge: 168px;
+  --top: url(/static/dither-top.png) top / 48px var(--edge) repeat-x; --bot: url(/static/dither-bottom.png) bottom / 48px var(--edge) repeat-x;
+  mask: var(--top), var(--bot), linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--edge) + 1px) no-repeat; }
+.world__art img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+.world__art::after { content: ""; position: absolute; inset: 0; background: var(--scrim, linear-gradient(90deg, rgb(7 5 12 / .9) 0%, rgb(7 5 12 / .72) 34%, rgb(7 5 12 / .12) 72%, transparent)); }
+
+/* Ctrl K */
+.pal { width: min(620px, calc(100vw - 24px)); max-height: min(640px, calc(100svh - 48px)); margin: clamp(24px, 12vh, 120px) auto auto; padding: 0; border: 0; color: var(--text); background: var(--surface); border-radius: var(--r-lg); box-shadow: 0 0 0 1px var(--line-strong), var(--shade); overflow: hidden; }
+.pal[open] { display: flex; flex-direction: column; }
+.pal::backdrop { background: rgb(4 2 8 / .66); }
+.pal__head { display: flex; align-items: center; gap: 14px; padding: 0 20px; height: 62px; border-bottom: 1px solid var(--line); color: var(--dim); flex: none; }
+.pal__head input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; font-size: 18px; color: var(--text); }
+.pal__head input::placeholder { color: var(--dim); }
+.pal__list { overflow: auto; padding: 8px; flex: 1; overscroll-behavior: contain; scrollbar-width: thin; }
+.pal__list h3 { font-size: 13px; font-weight: 500; color: var(--dim); padding: 12px 12px 6px; }
+.pal__row { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 6px 12px; border-radius: var(--r); color: var(--text); width: 100%; }
+.pal__row .icon { color: var(--muted); } .pal__row strong { font-weight: 500; white-space: nowrap; }
+.pal__row span { color: var(--dim); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.pal__row[aria-selected="true"] { background: var(--hover); outline: 2px solid var(--mark); outline-offset: -2px; }
+.pal__none { padding: 28px 12px 34px; color: var(--muted); text-align: center; }
+
+.page-head { padding-top: calc(var(--bar) + clamp(48px, 9vh, 110px)); padding-bottom: clamp(28px, 5vh, 56px); }
+.page-head .lead { margin-top: 18px; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 6px 20px; } .foot__links a:hover { color: var(--text); }
+/* On a light page a dark world dithered into white reads as a hard checker. There it fades where it
+   meets the page, and keeps the dither (over a dark strip) where one world meets the next. */
+:root[data-theme="light"] .world__art { --top: linear-gradient(transparent, rgb(0 0 0 / .4) 45%, #000) top / 100% var(--edge) no-repeat; --bot: linear-gradient(#000, rgb(0 0 0 / .4) 55%, transparent) bottom / 100% var(--edge) no-repeat; }
+:root[data-theme="light"] .world + .world .world__art { --top: url(/static/dither-top.png) top / 48px var(--edge) repeat-x; }
+:root[data-theme="light"] .world:has(+ .world) .world__art { --bot: url(/static/dither-bottom.png) bottom / 48px var(--edge) repeat-x; }
+:root[data-theme="light"] .world + .world::before, :root[data-theme="light"] .world:has(+ .world)::after { content: ""; position: absolute; left: 0; right: 0; height: 200px; z-index: -2; background: var(--obsidian); }
+:root[data-theme="light"] .world + .world::before { top: 0; } :root[data-theme="light"] .world:has(+ .world)::after { bottom: 0; }
+/* narrow phones: the logo keeps its size, and Download becomes its icon */
+.brand img { flex: none; }
+@media (max-width: 400px) { .bar .btn { width: 34px; padding: 0; } .bar .btn span { display: none; } .bar__nav a { padding: 0 7px; } }
+@media (max-width: 340px) { .bar__tool { width: 34px; } }
+.foot li a { padding: 7px 0; } .foot__links a { padding: 6px 0; }
+/* the footer's rule is as wide as what is in the footer */
+.foot__end { border-top: 0; position: relative; align-items: baseline; }
+.foot__end::before { content: ""; position: absolute; inset: 0 var(--gutter) auto; height: 1px; background: var(--line); }
+
+/* a finger gets 44 pixels */
+@media (max-width: 760px) and (min-width: 400px) { .bar__tool { width: 44px; height: 44px; } }
+@media (pointer: coarse) { .foot a { min-height: 44px; } }
+.foot { content-visibility: auto; contain-intrinsic-size: auto 420px; }

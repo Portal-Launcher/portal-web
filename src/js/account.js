@@ -1,0 +1,477 @@
+import { api, hint, me, shaped, signOut } from "./_api.js";
+import { $, $$, ago, ask, failed, h, hold, icon, leave, loader, stuck } from "./_dom.js";
+import more from "../icons/ellipsis.svg";
+import check from "../icons/check.svg";
+import x from "../icons/x.svg";
+import minus from "../icons/user-minus.svg";
+import ban from "../icons/ban.svg";
+import laptop from "../icons/laptop.svg";
+import globe from "../icons/globe.svg";
+import unlink from "../icons/unlink.svg";
+
+const app = $("[data-app]");
+const who = await me(true).catch(stuck);
+const face = (name, small) => h("div", { class: `face${small ? " face--s" : ""}`, "aria-hidden": "true" }, (name || "?")[0]);
+const note = (el, text, kind = "") => {
+  if (!el) return;
+  el.textContent = text;
+  el.className = `note-line${kind ? " is-" + kind : ""}`;
+};
+
+$("[data-face]").textContent = who.name[0];
+$("[data-name]").textContent = who.name;
+$("[data-admin]").hidden = !who.admin;
+$("[data-out]").addEventListener("click", () => leave(signOut));
+$("[data-export]").href = API + "/me/export";
+document.title = `${who.name} · Portal Launcher`;
+
+// ---- friends ----
+const say = (f) => {
+  if (f.state === "playing")
+    return [
+      `Playing ${f.game?.name || "Minecraft"}`,
+      [
+        f.game?.minecraft,
+        f.game ? loader(f.game.loader) : "",
+        f.join === "open" ? "World open to friends" : f.join === "ask" ? "World open, asks first" : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    ];
+  if (f.state === "idle" || f.state === "open") return ["Online", ""];
+  return ["Offline", ""];
+};
+const order = { playing: 0, idle: 1, open: 1, offline: 2 };
+function act(label, svg, run, cls = "btn btn--sm", whose = "") {
+  const b = h("button", { class: cls, type: "button", "aria-label": whose ? `${label} ${whose}` : null }, icon(svg), label);
+  b.addEventListener("click", hold(b, run));
+  return b;
+}
+const LISTS = "[data-requests], [data-friends], [data-outgoing], [data-imported], [data-blocked]";
+const group = (title, items) => (items.length ? [h("h3", {}, title), h("div", { class: "rows" }, items)] : []);
+let friends;
+
+async function change(run) {
+  try {
+    await run();
+    await load();
+  } catch (e) {
+    note($("[data-add-note]"), e.message, "bad");
+  }
+}
+function row(person, lines, actions, state) {
+  return h(
+    "div",
+    { class: "row", "data-k": person.id ?? person.remote ?? person.name },
+    h(
+      "div",
+      { class: "face-wrap" },
+      face(person.name, true),
+      state ? h("span", { class: `dot dot--${["playing", "idle", "open"].includes(state) ? state : "offline"}` }) : null,
+    ),
+    h(
+      "div",
+      { class: "row__main" },
+      h("strong", {}, person.name),
+      lines[0] ? h("span", {}, lines[0]) : null,
+      lines[1] ? h("span", { class: "mono" }, lines[1]) : null,
+    ),
+    h("div", { class: "row__go" }, actions),
+  );
+}
+function menu(f) {
+  const back = h("summary", { class: "btn btn--ghost btn--sm btn--icon", "aria-label": `More for ${f.name}` }, icon(more));
+  const box = h(
+    "details",
+    { class: "more" },
+    back,
+    h(
+      "div",
+      { class: "more__menu" },
+      act(
+        "Remove friend",
+        minus,
+        async () => {
+          if (
+            await ask({
+              title: `Remove ${f.name}?`,
+              body: "You stop seeing each other online. You can add them again later.",
+              yes: "Remove",
+              danger: true,
+              back,
+            })
+          )
+            await change(() => api(`/friends/${f.id}`, { method: "DELETE" }));
+        },
+        "",
+      ),
+      act(
+        "Block",
+        ban,
+        async () => {
+          if (
+            await ask({
+              title: `Block ${f.name}?`,
+              body: "They are removed from your friends and can't send you requests or invites. They are not told.",
+              yes: "Block",
+              danger: true,
+              back,
+            })
+          )
+            await change(() => api(`/blocks/${f.id}`, { method: "PUT" }));
+        },
+        "",
+      ),
+    ),
+  );
+  return box;
+}
+function draw() {
+  const f = friends;
+  // a redraw replaces every row; whoever had the keyboard's place in one gets it back, or the nearest thing to it
+  const every = () => $$(LISTS).flatMap((b) => $$(".row", b));
+  const was = document.activeElement?.closest?.(LISTS) ? document.activeElement : null,
+    k = was?.closest(".row")?.dataset.k,
+    text = was?.textContent,
+    place = was ? every().indexOf(was.closest(".row")) : -1;
+  $('[data-n="friends"]').textContent = f.friends.length || "";
+  $("[data-requests]").replaceChildren(
+    ...group(
+      "Wants to be your friend",
+      f.incoming.map((r) =>
+        row(
+          r,
+          [`Asked ${ago(r.created)}`],
+          [
+            act(
+              "Accept",
+              check,
+              () => change(() => api(`/friends/requests/${r.id}/accept`, { method: "POST" })),
+              "btn btn--primary btn--sm",
+              r.name,
+            ),
+            act("Decline", x, () => change(() => api(`/friends/requests/${r.id}`, { method: "DELETE" })), undefined, r.name),
+          ],
+        ),
+      ),
+    ),
+  );
+  const list = [...f.friends].sort((a, b) => order[a.state] - order[b.state] || a.name.localeCompare(b.name));
+  $("[data-friends]").replaceChildren(
+    ...(list.length
+      ? list.map((p) => row(p, say(p), menu(p), p.state))
+      : [h("p", { class: "empty" }, "Nobody yet. Add a friend by their Minecraft name.")]),
+  );
+  $("[data-outgoing]").replaceChildren(
+    ...group(
+      "Waiting for an answer",
+      f.outgoing.map((r) =>
+        row(
+          r,
+          [`Asked ${ago(r.created)}`],
+          act(
+            "Cancel",
+            x,
+            () => change(() => api(`/friends/requests/${r.id}`, { method: "DELETE" })),
+            undefined,
+            `the request to ${r.name}`,
+          ),
+        ),
+      ),
+    ),
+  );
+  $("[data-imported]").replaceChildren(
+    ...group(
+      "From Modrinth, not on Portal yet",
+      f.imported.map((r) =>
+        row(
+          r,
+          ["You become friends here once they connect Modrinth too"],
+          act(
+            "Forget",
+            x,
+            () =>
+              change(() =>
+                api(`/friends/imported/${encodeURIComponent(r.provider)}/${encodeURIComponent(r.remote)}`, { method: "DELETE" }),
+              ),
+            undefined,
+            r.name,
+          ),
+        ),
+      ),
+    ),
+  );
+  $("[data-blocked]").replaceChildren(
+    ...group(
+      "Blocked",
+      f.blocked.map((r) =>
+        row(
+          r,
+          [],
+          act("Unblock", check, () => change(() => api(`/blocks/${r.id}`, { method: "DELETE" })), undefined, r.name),
+        ),
+      ),
+    ),
+  );
+  if (was && !was.isConnected) {
+    // the same row if it is still there; if it is gone (removed, blocked, answered), the row that moved into its place
+    const rows = every(),
+      same = k != null && rows.find((r) => r.dataset.k === k),
+      near = rows[Math.min(place, rows.length - 1)];
+    (
+      (same && $$("button, summary", same).find((b) => b.textContent === text)) ||
+      (same && $("button, summary", same)) ||
+      (near && $("button, summary", near)) ||
+      $("[data-add] input")
+    )?.focus({ preventScroll: true });
+  }
+}
+let seen = "",
+  asked = 0;
+// `quiet` is a refresh nobody asked for.
+async function load(quiet = false) {
+  const mine = ++asked;
+  let next;
+  try {
+    next = shaped(await api("/friends"), "friends:list", "incoming:list", "outgoing:list", "imported:list", "blocked:list");
+  } catch (e) {
+    if (mine === asked && !friends) $("[data-friends]").replaceChildren(failed(e, () => load().catch(() => {})));
+    throw e;
+  }
+  // somebody asked again while this answer was on its way: that later answer is the one to show
+  if (mine !== asked) return;
+  const now = JSON.stringify(next);
+  if (now === seen) return;
+  // a refresh in the background never moves rows out from under a pointer or the keyboard:
+  // it waits until neither is in the lists, so a press lands on the person it was aimed at
+  if (quiet && friends && $$(LISTS).some((b) => b.matches(":hover") || b.contains(document.activeElement))) return;
+  seen = now;
+  friends = next;
+  draw();
+}
+$("[data-add]").addEventListener("submit", (e) => {
+  e.preventDefault();
+  add(e.target);
+});
+const add = hold($("[data-add] button") ?? $("[data-add]"), async (form) => {
+  const input = form.elements.name,
+    name = input.value.trim();
+  if (!name) return;
+  if (!/^[A-Za-z0-9_]{1,16}$/.test(name))
+    return note($("[data-add-note]"), "A Minecraft name is up to 16 letters, numbers and underscores.", "bad");
+  try {
+    const r = await api("/friends/requests", { method: "POST", body: { name } });
+    input.value = "";
+    input.removeAttribute("aria-invalid");
+    await load().catch(() => {});
+    note(
+      $("[data-add-note]"),
+      r.status === "friends" ? `You and ${name} are friends now.` : `Request sent. If ${name} isn't on Portal yet, it waits for them.`,
+      "good",
+    );
+  } catch (err) {
+    input.setAttribute("aria-invalid", "true");
+    note($("[data-add-note]"), err.message, "bad");
+  }
+});
+{
+  const n = $("[data-add-note]");
+  n.id ||= "add-note";
+  $("[data-add]").elements.name.setAttribute("aria-describedby", n.id);
+}
+// a menu closes when you press elsewhere, press Escape, or move on with the keyboard
+addEventListener("click", (e) => {
+  for (const d of $$("details.more[open]")) if (!d.contains(e.target)) d.open = false;
+});
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  for (const d of $$("details.more[open]")) {
+    d.open = false;
+    $("summary", d).focus();
+  }
+});
+addEventListener("focusout", (e) => {
+  const d = e.target.closest?.("details.more[open]");
+  if (d && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
+});
+
+// ---- privacy ----
+for (const s of $$("[data-pref]")) {
+  const key = s.dataset.pref,
+    on = s.dataset.on ?? true,
+    off = s.dataset.off ?? false;
+  const set = (v) => s.setAttribute("aria-checked", v === on);
+  set(who.prefs[key]);
+  s.addEventListener("click", async () => {
+    const next = s.getAttribute("aria-checked") === "true" ? off : on;
+    if (
+      key === "stats" &&
+      next === false &&
+      !(await ask({
+        title: "Turn statistics off?",
+        body: "Portal stops recording when and what you play. What was gathered so far is kept until you delete it on the statistics page.",
+        yes: "Turn off",
+      }))
+    )
+      return;
+    if (s.dataset.busy) return;
+    set(next);
+    s.dataset.busy = "1";
+    s.setAttribute("aria-disabled", "true");
+    try {
+      await api("/me", { method: "PATCH", body: { [key]: next } });
+      who.prefs[key] = next;
+      note($("[data-pref-note]"), "Saved.", "good");
+    } catch (e) {
+      set(who.prefs[key]);
+      note($("[data-pref-note]"), e.message, "bad");
+    }
+    delete s.dataset.busy;
+    s.removeAttribute("aria-disabled");
+  });
+}
+
+// ---- Modrinth ----
+function links() {
+  const m = who.links.find((l) => l.provider === "modrinth"),
+    box = $("[data-links]");
+  if (!m)
+    return box.replaceChildren(
+      h(
+        "p",
+        { class: "empty" },
+        "Not connected. Portal works without it. Connect it in the launcher if you want to share packs through Modrinth or bring your Modrinth friends over.",
+      ),
+    );
+  box.replaceChildren(
+    h(
+      "div",
+      { class: "rows" },
+      row(
+        { name: m.name },
+        [`Connected ${ago(m.created)}`],
+        act("Disconnect", unlink, async () => {
+          if (
+            !(await ask({
+              title: "Disconnect Modrinth?",
+              body: "Portal forgets your Modrinth ID and name. Your friends here stay. Nothing changes on Modrinth itself.",
+              yes: "Disconnect",
+            }))
+          )
+            return;
+          try {
+            await api("/links/modrinth", { method: "DELETE" });
+            who.links = who.links.filter((l) => l !== m);
+            links();
+          } catch (e) {
+            box.append(h("p", { class: "note-line is-bad" }, e.message));
+          }
+        }),
+      ),
+    ),
+  );
+}
+links();
+
+// ---- devices ----
+async function sessions() {
+  let got;
+  try {
+    got = shaped(await api("/me/sessions"), "sessions:list");
+  } catch (e) {
+    $("[data-sessions]").replaceChildren(failed(e, () => sessions().catch(() => {})));
+    throw e;
+  }
+  const list = got.sessions,
+    others = list.filter((s) => !s.current);
+  const all = $("[data-everywhere]");
+  all.hidden = !others.length;
+  all.onclick = async () => {
+    if (
+      !(await ask({
+        title: "Sign out everywhere else?",
+        body: `This ends ${others.length === 1 ? "the one other sign-in" : `all ${others.length} other sign-ins`}: launchers and browsers. This browser stays signed in.`,
+        yes: "Sign out the others",
+        danger: true,
+      }))
+    )
+      return;
+    const failed = (
+      await Promise.allSettled(others.map((s) => api(`/me/sessions/${encodeURIComponent(s.id)}`, { method: "DELETE" })))
+    ).filter((r) => r.status === "rejected").length;
+    note(
+      $("[data-sessions-note]"),
+      failed ? `${failed} could not be signed out. Try again.` : "Signed out everywhere else.",
+      failed ? "bad" : "",
+    );
+    sessions().catch(() => {});
+  };
+  $("[data-sessions]").replaceChildren(
+    ...list
+      .sort((a, b) => b.current - a.current || b.used - a.used)
+      .map((s) =>
+        h(
+          "div",
+          { class: "row" },
+          h("div", { class: "face face--s", "aria-hidden": "true" }, icon(s.kind === "web" ? globe : laptop)),
+          h(
+            "div",
+            { class: "row__main" },
+            h("strong", {}, s.current ? "This browser" : s.device || (s.kind === "web" ? "A browser" : "A PC")),
+            h("span", {}, `${s.kind === "web" ? "Website" : "Launcher"} · used ${ago(s.used)}`),
+          ),
+          h(
+            "div",
+            { class: "row__go" },
+            s.current
+              ? h("span", { class: "tag" }, "Here")
+              : act(
+                  "Sign out",
+                  x,
+                  async () => {
+                    try {
+                      await api(`/me/sessions/${encodeURIComponent(s.id)}`, { method: "DELETE" });
+                      note($("[data-sessions-note]"), "");
+                    } catch (e) {
+                      note($("[data-sessions-note]"), e.message, "bad");
+                    }
+                    sessions().catch(() => {});
+                  },
+                  undefined,
+                  s.device || (s.kind === "web" ? "a browser" : "a PC"),
+                ),
+          ),
+        ),
+      ),
+  );
+}
+
+// ---- delete ----
+$("[data-delete]").addEventListener("click", async () => {
+  const sure = await ask({
+    title: "Delete your Portal account?",
+    body: [
+      "This removes your friends, your synced settings and your statistics, everywhere, at once. It cannot be undone. Your Minecraft account and your instances are not touched.",
+      h("p", {}, "Type ", h("strong", {}, who.name), " to confirm."),
+    ],
+    yes: "Delete everything",
+    danger: true,
+    type: who.name,
+  });
+  if (!sure) return;
+  try {
+    await api("/me", { method: "DELETE", body: { name: who.name } });
+    hint(false);
+    location.replace("/");
+  } catch (e) {
+    note($("[data-data-note]"), e.message, "bad");
+  }
+});
+
+await Promise.allSettled([load(), sessions()]);
+app.removeAttribute("aria-busy");
+// who is online changes; look again now and then while the page is in front
+setInterval(() => {
+  if (document.hidden || $("dialog[open]") || $("details.more[open]")) return;
+  load(true).catch(() => {});
+}, 20000);

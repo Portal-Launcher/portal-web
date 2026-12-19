@@ -1,0 +1,167 @@
+// Calls to Portal's account service. The sign-in is a cookie that scripts cannot read; nothing
+// about it is ever put in storage. The only note kept is "this browser has signed in before",
+// so that other pages know whether asking who you are is worth a request.
+export class Problem extends Error {
+  constructor(status, code, message) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+const unread = () => new Problem(502, "bad_answer", "Portal gave an answer this page can't read. Try again in a moment.");
+// Checks that an answer has what the page is about to use: "name" (anything), "name:list", "name:text", "name:number".
+export function shaped(o, ...keys) {
+  for (const k of keys) {
+    const [name, kind] = k.split(":"),
+      v = o?.[name];
+    if (kind === "list" ? !Array.isArray(v) : kind === "text" ? typeof v !== "string" : kind === "number" ? !Number.isFinite(v) : v == null)
+      throw unread();
+  }
+  return o;
+}
+const HINT = "portal-in";
+export const hinted = () => {
+  try {
+    return !!localStorage.getItem(HINT);
+  } catch {
+    return false;
+  }
+};
+// The note is a new value at every sign-in ("new"), so that other tabs hear that the account
+// behind the cookie may no longer be the one they are showing. It says nothing about who signed in.
+export const hint = (on) => {
+  try {
+    if (!on) localStorage.removeItem(HINT);
+    else if (on === "new" || !localStorage.getItem(HINT))
+      localStorage.setItem(HINT, Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+  } catch {}
+};
+
+// The account a guarded page loaded. Every change it sends is checked against it first: the cookie
+// belongs to the browser, not the tab, so somebody signing in elsewhere must not turn this page's
+// buttons into buttons on their account.
+let bound = null;
+const moved = () => {
+  location.reload();
+  return new Promise(() => {});
+};
+export async function api(path, opts = {}) {
+  if (bound && (opts.method ?? "GET") !== "GET") {
+    const now = await call("/me");
+    if (now.id !== bound) return moved();
+  }
+  return call(path, opts);
+}
+async function call(path, { method = "GET", body } = {}) {
+  let r;
+  // a call that gets no answer in twelve seconds counts as not reached, so no page waits forever
+  try {
+    r = await fetch(API + path, {
+      method,
+      credentials: "include",
+      signal: AbortSignal.timeout(12000),
+      headers: body === undefined ? {} : { "content-type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new Problem(0, "offline", "Portal can't be reached right now. Check your connection and try again.");
+  }
+  // An answer that is not the service's own (a sign-in page from a hotel's network, a host's error page)
+  // is a failure, however cheerful its status.
+  let data = null;
+  const text = await r.text().catch(() => "");
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = undefined;
+    }
+  }
+  if (r.ok && (data === undefined || (data !== null && (typeof data !== "object" || Array.isArray(data))))) throw unread();
+  if (!r.ok) {
+    if (r.status === 401 && data?.error !== "sign_in_again") {
+      hint(false);
+      dispatchEvent(new Event("portal-out"));
+    }
+    throw new Problem(r.status, data?.error ?? "error", data?.message ?? "Something went wrong. Try again.");
+  }
+  return Object.assign(data ?? {}, { waiting: r.status === 202 });
+}
+// Who is signed in, or null. Sends people who are not to /signin when `must` is set.
+let asked;
+export function me(must = false, fresh = false) {
+  if (fresh) asked = undefined;
+  asked ??= api("/me").then((who) => {
+    shaped(who, "id:text", "name:text", "prefs", "links:list");
+    hint(true);
+    dispatchEvent(new CustomEvent("portal-me", { detail: who }));
+    return who;
+  });
+  if (must) {
+    guard(() => location.replace("/signin"));
+    asked.then(
+      (who) => {
+        bound = who.id;
+      },
+      () => {},
+    );
+  }
+  return asked.catch((e) => {
+    if (e.status === 401 && must) {
+      location.replace("/signin");
+      return new Promise(() => {});
+    }
+    if (e.status === 401) return null;
+    throw e;
+  });
+}
+// A page that shows somebody's account must stop showing it the moment they are signed out:
+// by any call that answers "signed out", by signing out in another tab, or when the browser
+// brings the page back from its memory of an earlier visit.
+let guarded = false;
+export function guard(leave) {
+  if (guarded) return;
+  guarded = true;
+  const out = () => {
+    document.querySelector("main")?.replaceChildren();
+    leave();
+  };
+  addEventListener("portal-out", out);
+  addEventListener("storage", (e) => {
+    if (e.key !== HINT) return;
+    if (e.newValue === null) out();
+    else if (e.newValue !== e.oldValue) location.reload();
+  });
+  // and it asks again whose sign-in this is whenever it is looked at, and every few minutes while it is
+  let last = Date.now();
+  const check = async () => {
+    if (document.hidden || !bound || Date.now() - last < 5000) return;
+    last = Date.now();
+    try {
+      if ((await call("/me")).id !== bound) location.reload();
+    } catch {}
+  };
+  addEventListener("focus", check);
+  document.addEventListener("visibilitychange", check);
+  setInterval(check, 180000);
+  addEventListener("pageshow", (e) => {
+    if (e.persisted) location.reload();
+  });
+}
+// Ends this browser's sign-in. False when the service could not be told, in which case the
+// browser is still signed in and must not pretend otherwise.
+export async function signOut() {
+  for (let i = 0; i < 2; i++) {
+    try {
+      await api("/me/sessions/current", { method: "DELETE" });
+      hint(false);
+      return true;
+    } catch (e) {
+      if (e.status === 401) {
+        hint(false);
+        return true;
+      }
+    }
+  }
+  return false;
+}

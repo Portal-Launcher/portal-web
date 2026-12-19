@@ -1,0 +1,72 @@
+title: Credits and licenses
+keywords: open source, license, gpl, third party, attribution, prism launcher, multimc, fonts, icons, qt
+description: The projects Portal Launcher is built on, the libraries that ship with it, and the licenses they are under.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Credits and licenses</h1>
+<p class="lead">Portal stands on a lot of other people's work. This is who made what, and under which license.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Portal Launcher</h2>
+<p>Portal Launcher is free software under the GNU General Public License, version 3. You may use it, study it, change it and share it under that license. <a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/LICENSE">Read the license</a> or <a class="link" href="https://github.com/{{config.repo}}">read the source code</a>.</p>
+<p>The Portal name, logo and banner belong to this project and are not covered by that license.</p>
+
+<h2>Where it comes from</h2>
+<p>Portal is a fork of <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, and most of what it can do is Prism's work. Prism Launcher is a fork of <a class="link" href="https://polymc.org">PolyMC</a>, which is a fork of <a class="link" href="https://multimc.org">MultiMC</a>, where this family of launchers began.</p>
+<div class="table"><table>
+<thead><tr><th>Project</th><th>License</th></tr></thead>
+<tbody>
+<tr><td>Prism Launcher</td><td>GPL-3.0. Copyright 2022 to 2026, Prism Launcher Contributors.</td></tr>
+<tr><td>PolyMC</td><td>GPL-3.0. Copyright 2021 to 2022, PolyMC Contributors.</td></tr>
+<tr><td>MultiMC</td><td>Apache License 2.0. Copyright 2013 to 2021, MultiMC Contributors.</td></tr>
+</tbody></table></div>
+<p>All of their copyright notices are kept in Portal's source. Portal also uses Prism Launcher's metadata server for its lists of Minecraft, mod loader and Java versions.</p>
+<p>Portal is not endorsed by or affiliated with the Prism Launcher project. If something in Portal is broken, that is Portal's fault and not theirs.</p>
+<p>The people who wrote Prism Launcher and MultiMC are listed by name inside the launcher: open Settings, then About.</p>
+
+<h2>What ships with the launcher</h2>
+<p>These are in the Windows download of version {{release.version}}.</p>
+<div class="table"><table>
+<thead><tr><th>Part</th><th>License</th></tr></thead>
+<tbody>
+<tr><td>Qt 6.11.2, with Qt WebEngine</td><td>LGPL-3.0. Qt WebEngine is built on Chromium, which has licenses of its own.</td></tr>
+<tr><td>libnbt++</td><td>LGPL-3.0 or later.</td></tr>
+<tr><td>rainbow, from KDE's KGuiAddons</td><td>LGPL-2.0 or later.</td></tr>
+<tr><td>libqrencode</td><td>LGPL-2.1 or later.</td></tr>
+<tr><td>qdcss, from NilLoader</td><td>LGPL-3.0.</td></tr>
+<tr><td>cmark</td><td>BSD 2-Clause.</td></tr>
+<tr><td>libarchive</td><td>BSD 2-Clause. It is built with bzip2, LZ4, liblzma, LZO and Zstandard, each under its own license.</td></tr>
+<tr><td>zlib</td><td>zlib license.</td></tr>
+<tr><td>tomlplusplus</td><td>MIT.</td></tr>
+<tr><td>lionshead</td><td>MIT.</td></tr>
+<tr><td>LocalPeer, from QtSingleApplication</td><td>BSD.</td></tr>
+<tr><td>murmur2</td><td>Public domain.</td></tr>
+<tr><td>ASM 9.10.1, inside Portal's Java agent</td><td>BSD 3-Clause.</td></tr>
+<tr><td>The Java launcher part, from PolyMC and MultiMC</td><td>GPL-3.0 with a linking exception.</td></tr>
+<tr><td>PackSquash 0.4.1</td><td>AGPL-3.0. A separate program that sits next to the launcher and shrinks resource packs before you share them.</td></tr>
+<tr><td>Anton, Inter and JetBrains Mono fonts</td><td>SIL Open Font License 1.1.</td></tr>
+<tr><td>Lucide icons</td><td>ISC.</td></tr>
+<tr><td>Breeze and Oxygen icons</td><td>LGPL-3.0 or later.</td></tr>
+<tr><td>Material Design Icons</td><td>SIL Open Font License 1.1.</td></tr>
+<tr><td>Batch icon set</td><td>Its own license: free to use, not to resell.</td></tr>
+</tbody></table></div>
+<p>Most of the notices are in <a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/COPYING.md">COPYING.md</a> in the source. The rest sit beside each library in the source. <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a> keeps its own license because Portal only runs it as a separate program.</p>
+<p>Microsoft's Visual C++ runtime does not ship with Portal. The installer downloads it from Microsoft.</p>
+
+<h2>This website</h2>
+<ul>
+<li><strong>Fonts.</strong> <a class="link" href="https://github.com/googlefonts/AntonFont">Anton</a>, <a class="link" href="https://rsms.me/inter/">Inter</a> and <a class="link" href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a>, each under the <a class="link" href="https://openfontlicense.org">SIL Open Font License 1.1</a>. Copyright 2020 The Anton Project Authors, 2016 The Inter Project Authors, and 2020 The JetBrains Mono Project Authors. The site serves cut-down copies with only the letters it uses.</li>
+<li><strong>Icons.</strong> <a class="link" href="https://lucide.dev">Lucide</a>, under the ISC license. The GitHub mark is GitHub's.</li>
+<li><strong>Built with.</strong> <a class="link" href="https://esbuild.github.io">esbuild</a> and <a class="link" href="https://marked.js.org">marked</a>, both under the MIT license.</li>
+<li><strong>Pictures of the launcher.</strong> Real captures of Portal, taken with sample data.</li>
+<li><strong>The scenery.</strong> The landscapes behind the pages were made for this site with an AI image generator. They are not captures of the game.</li>
+<li><strong>The sounds.</strong> Made for this site with an AI sound generator. They are off until you turn them on.</li>
+<li><strong>The site's own code.</strong> GPL-3.0, in <a class="link" href="https://github.com/Portal-Launcher/portal-web">its own repository</a>.</li>
+</ul>
+
+<h2>Minecraft</h2>
+<p>The nine player skins you can try on the home page (Steve, Alex, Ari, Efe, Kai, Makena, Noor, Sunny and Zuri) are Minecraft's default skins, and they belong to Mojang.</p>
+<p>Minecraft is a trademark of Mojang. Other names on this site, such as Modrinth, CurseForge, Microsoft and GitHub, belong to their owners.</p>
+<p><strong>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</strong></p>
+</div></div>

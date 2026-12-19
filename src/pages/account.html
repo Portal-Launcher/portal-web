@@ -1,0 +1,61 @@
+title: Your account
+description: Your Portal account: friends, privacy, signed-in devices and your data.
+css: app
+js: account
+index: no
+needs: accounts
+---
+<div class="wrap app" data-app aria-busy="true">
+<p class="app__wait gate__busy"><span class="spin" aria-hidden="true"></span>Getting your account</p>
+
+<header class="app__head">
+<div class="face" data-face aria-hidden="true"></div>
+<div><h1 data-name></h1><p>Your Portal account is your Minecraft account.</p></div>
+<div class="app__tools"><a class="btn" href="/stats">{{icon bar-chart-3}}Your year</a><a class="btn" href="/admin" data-admin hidden>{{icon shield}}Admin</a><button class="btn" type="button" data-out>{{icon log-out}}Sign out</button></div>
+</header>
+
+<div class="app__grid">
+<div class="app__col">
+<section class="card" aria-labelledby="h-friends">
+<h2 id="h-friends">Friends <small data-n="friends"></small></h2>
+<div data-requests></div>
+<div class="rows" data-friends></div>
+<form class="add" data-add><input class="field" name="name" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Minecraft name" aria-label="Add a friend by Minecraft name" required><button class="btn btn--primary">{{icon user-plus}}Add</button></form>
+<p class="note-line" data-add-note role="status"></p>
+<div data-outgoing></div>
+<div data-imported></div>
+<div data-blocked></div>
+</section>
+</div>
+
+<div class="app__col">
+<section class="card" aria-labelledby="h-privacy">
+<h2 id="h-privacy">Privacy</h2>
+<div class="opt"><div><strong id="o-requests">Friend requests</strong><span>Let anybody who knows your name ask to be your friend.</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-requests" data-pref="requests" data-on="everyone" data-off="nobody"></button></div>
+<div class="opt"><div><strong id="o-presence">Show friends what I'm doing</strong><span>Friends see when you're online and what you're playing.</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-presence" data-pref="presence" data-on="friends" data-off="nobody"></button></div>
+<div class="opt"><div><strong id="o-stats">Play statistics</strong><span>Keep a record of when and what you play, for your year in review. <a class="link" href="/stats">See it</a></span></div><button class="switch" type="button" role="switch" aria-labelledby="o-stats" data-pref="stats"></button></div>
+<p class="note-line" data-pref-note role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="h-links">
+<h2 id="h-links">Modrinth</h2>
+<div data-links></div>
+</section>
+
+<section class="card" aria-labelledby="h-devices">
+<h2 id="h-devices">Where you're signed in</h2>
+<div class="rows" data-sessions></div>
+<div class="card__go"><button class="btn btn--sm" type="button" data-everywhere hidden>Sign out everywhere else</button></div>
+<p class="note-line" data-sessions-note role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="h-data">
+<h2 id="h-data">Your data</h2>
+<p>Everything Portal stores about you, in one file. <a class="link" href="/privacy">What is stored</a></p>
+<div class="card__go"><a class="btn" data-export download>{{icon download}}Download my data</a><button class="btn btn--danger" type="button" data-delete>{{icon trash-2}}Delete my account</button></div>
+<p class="note-line" data-data-note role="status"></p>
+</section>
+</div>
+</div>
+</div>
+<noscript><div class="wrap"><p class="muted">This page needs JavaScript turned on.</p></div></noscript>

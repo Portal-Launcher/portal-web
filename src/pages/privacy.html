@@ -1,0 +1,127 @@
+title: Privacy
+changed: 2026-12-18
+keywords: cookies, tracking, telemetry, analytics, data, personal data, gdpr, delete my data, export, ip address, who can see
+description: What Portal Launcher and this website store about you, why, and how to remove it.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Privacy</h1>
+<p class="lead">What is stored about you, why, and how to get rid of it. In plain words, and all of it.</p>
+<p class="legal__date">Last changed December 18, 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Every change to this page</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>The short version</h2>
+<ul>
+<li>No ads, no trackers, and nothing is sold or shared with advertisers.</li>
+{{^accounts}}<li>The launcher has no telemetry. It does not report what you do.</li>
+<li>This website sets no cookies and runs no analytics.</li>{{/accounts}}
+{{#accounts}}<li>The launcher works without a Portal account. With one, Portal stores only what the features you use need, listed below.</li>
+<li>Play statistics are off until you turn them on.</li>
+<li>You can download what is stored about you, or delete your account, from <a class="link" href="/account">your account</a>.</li>{{/accounts}}
+</ul>
+
+<h2>Who runs Portal</h2>
+<p>Portal is made and run by one person, Tinsley Devers, who goes by ZambieD. It is a hobby project, not a company. <a class="link" href="/about">About Portal</a></p>
+<p>To ask about anything on this page, or about what is stored about you, write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. To report a security problem, write to the same address or use GitHub's private <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> page.</p>
+
+<h2>This website</h2>
+<p>The site is plain pages. Its fonts, pictures and sounds are served from the site itself, so nobody but its host learns that you were here. It runs no analytics.</p>
+<p>Your browser can keep a few small notes for the site, on your own device:</p>
+<ul>
+<li><code>portal-look</code>: the color and theme you chose.</li>
+<li><code>portal-sound</code>: whether you turned sound on.</li>
+{{#accounts}}<li><code>portal-in</code>: only the fact that this browser has signed in to Portal before, so that pages know whether to ask who you are. It is removed when you sign out, when you delete your account, or when the service says your sign-in has ended. If signing out fails because the service cannot be reached, you are still signed in and the note stays.</li>{{/accounts}}
+</ul>
+<p>They are never sent anywhere. Clearing the site's data in your browser removes them.</p>
+{{#accounts}}<p>If you sign in, one cookie keeps you signed in. It is set by the account service, page scripts cannot read it, and it is removed when you sign out. If you do not sign out, it ends 30 days after you signed in.</p>{{/accounts}}
+<p>The site is hosted by Vercel, which, like any web host, sees the IP address a request comes from in order to answer it. What Vercel does with it is in <a class="link" href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>.</p>
+{{#accounts}}<p>The account service runs on Cloudflare (Workers, Durable Objects and a D1 database) at api.portallauncher.com. Cloudflare sees your IP address in the same way, each time the launcher or this site talks to the service. The service uses that address to limit how often one address may call it, and does not write it to its database or its log. The site only talks to the service in a browser that has signed in, or on the sign-in and account pages. <a class="link" href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a></p>{{/accounts}}
+
+<h2>The launcher</h2>
+<p>The launcher talks to the services it needs in order to work: Microsoft and Mojang to sign you in and download the game, Modrinth and CurseForge for mods, GitHub for its own updates, and Prism Launcher's metadata server for version lists. <a class="link" href="/help/what-is-sent">The full list, and what each is told</a></p>
+<p>Your Microsoft password is never typed into Portal. Sign-in tokens are kept on your own PC.</p>
+<p>If you sign in to Modrinth in the launcher, your Modrinth friends can see when Portal is open and the name of the instance you are playing. That is on from the start. Turn off <strong>What I am playing</strong> in Settings, under Sharing and privacy, to hide the name, or sign out of Modrinth to not be seen at all.</p>
+<p>The installer also downloads Microsoft's Visual C++ runtime from Microsoft, unless you clear that option.</p>
+
+{{#accounts}}
+<h2>Your Portal account</h2>
+<p>A Portal account is your Minecraft account: there is no password and no email address. Signing in proves to Portal that you own the Minecraft account, without your Microsoft or Minecraft sign-in ever being sent to Portal.</p>
+<div class="table"><table>
+<thead><tr><th>What is stored</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Your Minecraft ID and name</td><td>So friends can find you, and so the account is yours on every PC.</td></tr>
+<tr><td>When the account was made and last used</td><td>To count how many accounts are in use. Portal does not remove accounts for being unused.</td></tr>
+<tr><td>A daily check-in</td><td>Once a day the launcher says which operating system and which Portal version it runs. Portal adds that to the day's totals, which have no names in them.</td></tr>
+<tr><td>Whether the account is suspended</td><td>To keep a suspended account out.</td></tr>
+<tr><td>Your privacy choices</td><td>To follow them.</td></tr>
+<tr><td>Signed-in devices</td><td>The name of each PC or browser, when it signed in and when it was last used, so you can sign one out. Sign-in tokens are kept only in scrambled form. No IP addresses are stored.</td></tr>
+<tr><td>Friends, requests and blocks</td><td>The friends list. Each holds the other player's Minecraft ID and, where Portal knows it, their name.</td></tr>
+<tr><td>Invites</td><td>For 30 minutes. An invite to a pack: 7 days. An invite to a server holds that server's address.</td></tr>
+<tr><td>An open world, and who is joining it</td><td>Only while it is open. Portal never holds the address of your world.</td></tr>
+<tr><td>What you choose to sync</td><td>Six lists the launcher keeps the same on your PCs (settings, look, favorites, people, packs and hosting), and small config files your packs need, up to 8 MB.</td></tr>
+<tr><td>A connected Modrinth account</td><td>Only if you connect one: its ID and name. Your Modrinth sign-in is used once, to ask Modrinth whose it is, and is not kept. If you bring your Modrinth friends over, the launcher sends it once more and Portal reads that list from Modrinth once.</td></tr>
+<tr><td>Play statistics</td><td>Only if you turned them on. See below.</td></tr>
+</tbody></table></div>
+<p>An account can hold up to 500 friends, 200 waiting requests, 500 blocks and 10 sign-ins of each kind.</p>
+
+<h2>Playing with friends</h2>
+<p>Your friends can see when you are online and what you are playing, unless you turn that off in your account.</p>
+<p>When a friend joins your world, your two PCs connect to each other directly. As in any game played without a server in between, each can then see the other's IP address. The launcher says so before the first time. To find a way to each other, the launchers may ask a Cloudflare server which address they have on the internet, and they pass connection details to each other through Portal. Portal carries those details and does not read or keep them. The game itself never passes through Portal.</p>
+<p>Some networks allow no direct connection. The launchers can then connect through a relay run by Cloudflare. The game's data passes through that relay, encrypted between your two PCs, so Cloudflare cannot read it. Cloudflare sees both IP addresses and how much is sent. Portal keeps a count of how many times a day the relay was handed out, in all and for each account. The count for each account is dropped the night after.</p>
+
+<h2>Statistics</h2>
+<p>Off unless you turn them on. When on, the launcher sends when you played, for how long, how far your clock is from UTC, in which pack, Minecraft version and mod loader, whether the game crashed, and the counters Minecraft itself keeps for a world, so Portal can show you your year. Turn them off at any time, and delete what was gathered, from <a class="link" href="/stats">your statistics</a>.</p>
+
+<h2>What the admin can see</h2>
+<p>Portal has one admin: me. I can see totals with no names in them: how many accounts there are, how many were active or new, which operating systems and launcher versions are in use, how many friendships and waiting requests there are, and how often the relay was used.</p>
+<p>On the admin page I can also see each account's Minecraft ID and name, when it was made and last used, and whether it is suspended. I can see who is online and what they are playing, and which worlds are open and to whom: all friends, chosen friends, or friends who ask. That view also shows people who chose not to be shown to their friends, marked as hidden. This exists to deal with abuse.</p>
+<p>Each look at who is online, at open worlds or at the list of accounts, each search, and each suspension or lifting of one is written to a log that is kept for 365 days.</p>
+<p>The admin page does not show your friends, what you sync, your statistics or your devices, and nobody can see into your game, your worlds or the files on your PC. Outside the admin page, the service's data sits in a Cloudflare account that I control, so I am able to read what is stored there, and that is not written to the log.</p>
+
+<h2>How long things are kept</h2>
+<div class="table"><table>
+<thead><tr><th>What</th><th>How long</th></tr></thead>
+<tbody>
+<tr><td>A sign-in, from a launcher or a browser</td><td>30 days from the moment it was made, or until you sign that PC or browser out. Using it does not make it last longer.</td></tr>
+<tr><td>A link or code that signs a browser in</td><td>One minute for a link, five minutes for a code.</td></tr>
+<tr><td>Invites</td><td>30 minutes. An invite to a pack: 7 days.</td></tr>
+<tr><td>Asking to join a world</td><td>Two minutes.</td></tr>
+<tr><td>A friend request to a player who has no account</td><td>90 days.</td></tr>
+<tr><td>The admin log</td><td>365 days.</td></tr>
+<tr><td>Friends, requests, blocks and what you sync</td><td>Until you remove them or delete your account.</td></tr>
+<tr><td>Play statistics</td><td>Until you delete them or delete your account.</td></tr>
+<tr><td>The account itself</td><td>Until you delete it.</td></tr>
+<tr><td>Daily totals</td><td>Kept. They are counts, with no names in them.</td></tr>
+<tr><td>The service's error log</td><td>Up to 7 days, at Cloudflare. A line says what failed and carries a request number. It is meant to hold no name, account ID or IP address. Cloudflare's own record of every request, which would hold your IP address, is turned off.</td></tr>
+</tbody></table></div>
+<p>Sign-ins that have run out stop working at once and are cleared every night. Invites and requests to join that have run out stop working at once, and are cleared within minutes while launchers are connected.</p>
+
+<h2>People who have no account</h2>
+<p>Portal can hold a little about a player who never made an account:</p>
+<ul>
+<li>When somebody sends a friend request to a Minecraft name that is not on Portal, Portal checks the name against Mojang's records and keeps that player's Minecraft ID and name with the request, so that it is waiting if they ever join. The sender is never told whether the player uses Portal.</li>
+<li>When somebody brings over the friends they have in Minecraft itself, each one becomes a request in the same way, but only the friend's Minecraft ID is kept, with no name.</li>
+<li>When somebody brings their Modrinth friends over, Portal keeps the Modrinth ID and name of each friend who has not done the same, on that person's waiting list.</li>
+<li>If you delete your account and somebody had blocked you, your Minecraft ID stays on their block list, without your name, so the block keeps working.</li>
+</ul>
+<p>A request to a player with no account goes when its sender cancels it or deletes their account, and after 90 days at the latest. Every night, Portal removes what it holds about any player with no account whom no request and no block point at any more. A name on somebody's Modrinth waiting list goes when they remove it, disconnect Modrinth or delete their account.</p>
+<p>A Minecraft ID and name are public, and anybody can look them up with Mojang. If you want yours taken out sooner, write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>.</p>
+
+<h2>Removing it</h2>
+<p>In <a class="link" href="/account">your account</a>: download what is stored about you as one file, sign out any device, or delete the account. The file holds your account, your signed-in devices, a connected Modrinth account, your friends, requests and blocks, the lists you sync and your statistics. Synced config files are listed in it by fingerprint and size, not included.</p>
+<p>Deleting removes the account, its sign-ins, friends, requests, what you sync and your statistics at once, and cannot be undone. Four things stay: your Minecraft ID, without your name, on the block list of anybody who blocked you, your Modrinth ID and name on the list of a friend who brought their Modrinth friends over, until they disconnect Modrinth, lines in the admin log that hold your ID or a search for your name, until they are 365 days old, and the daily totals, which have no names in them.</p>
+<p>A suspended account cannot sign in, so it cannot download or delete its data by itself. Write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a> and it is done for you.</p>
+{{/accounts}}
+
+{{#accounts}}<h2>Your rights</h2>
+<p>Wherever you live, you can see what is stored about you, download it, and have it deleted. All three are in <a class="link" href="/account">your account</a>. Your Minecraft name follows Mojang's records, so a wrong name is corrected the next time you sign in. For anything else, or if you cannot sign in, write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. If an answer does not settle it, you can complain to the data protection authority where you live.</p>
+
+<h2>If Portal accounts ever close</h2>
+<p>This page will say so beforehand, and what is stored about accounts will be deleted when the service closes. The launcher keeps working without it.</p>
+
+{{/accounts}}<h2>Children</h2>
+<p>Portal asks for no age, no real name, no email address and no home address: nothing beyond the Minecraft account a player already has. It shows no ads to anybody. Microsoft sets the rules for who may have a Minecraft account, including for children.</p>
+
+<h2>Questions</h2>
+<p>Write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. If this page changes, the change is in the <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">site's public history</a>, and the date at the top changes with it.</p>
+</div></div>

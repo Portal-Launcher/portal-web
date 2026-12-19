@@ -1,0 +1,12 @@
+// Facts the pages are built from.
+export default {
+  origin: "https://portallauncher.com",
+  repo: "Portal-Launcher/PortalLauncher",
+  // For anything that should not be said in a public issue.
+  contact: "help@tinsley.dev",
+  // Where the account pages send their requests.
+  api: process.env.PORTAL_API ?? "https://api.portallauncher.com/v1",
+  // Portal accounts are built but not open yet. Turn this on in the same deploy that the
+  // launcher release with accounts goes out: it shows Sign in, and changes what /privacy says.
+  accounts: process.env.PORTAL_ACCOUNTS ? process.env.PORTAL_ACCOUNTS === "1" : false,
+};

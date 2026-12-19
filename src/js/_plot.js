@@ -1,0 +1,217 @@
+// What the charts share: SVG elements, and one tooltip per plot that follows the pointer or keyboard focus.
+const NS = "http://www.w3.org/2000/svg";
+export function svg(tag, attrs = {}, ...kids) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  e.append(...kids);
+  return e;
+}
+
+// One tab stop for a whole chart. Tab reaches the chart; the arrow keys, Home and End move from mark to mark.
+// `across` and `down` say how many marks along the list one press of an arrow key goes.
+export function rove(chart, marks, { across = 1, down = 0 } = {}) {
+  if (!marks.length) return;
+  let cur = 0;
+  const hold = (i) => {
+    marks[cur].setAttribute("tabindex", "-1");
+    cur = i;
+    marks[cur].setAttribute("tabindex", "0");
+  };
+  for (const m of marks) m.setAttribute("tabindex", "-1");
+  hold(0);
+  chart.addEventListener("keydown", (e) => {
+    const to = {
+      ArrowRight: cur + across,
+      ArrowLeft: cur - across,
+      ArrowDown: cur + down,
+      ArrowUp: cur - down,
+      Home: 0,
+      End: marks.length - 1,
+    }[e.key];
+    if (to === undefined || (!down && (e.key === "ArrowDown" || e.key === "ArrowUp"))) return;
+    e.preventDefault();
+    if (to < 0 || to >= marks.length || to === cur) return;
+    hold(to);
+    marks[cur].focus();
+  });
+  marks.forEach((m, i) => m.addEventListener("pointerdown", () => hold(i)));
+}
+
+// Shows [title, detail] above `mark` while it is hovered or focused. `box` is the positioned .plot it sits in.
+// The same two lines are the mark's name, for a screen reader moving through the chart.
+export function tip(box, mark, text) {
+  mark.setAttribute("role", "img");
+  mark.setAttribute("aria-label", text().filter(Boolean).join(": "));
+  const on = () => {
+    let t = box.querySelector(".tip");
+    if (!t) {
+      t = document.createElement("div");
+      t.className = "tip";
+      t.setAttribute("role", "status");
+      box.append(t);
+    }
+    const [title, detail] = text(),
+      b = document.createElement("b"),
+      s = document.createElement("span");
+    b.textContent = title;
+    s.textContent = detail ?? "";
+    t.replaceChildren(b, s);
+    const m = mark.getBoundingClientRect(),
+      r = box.getBoundingClientRect(),
+      half = t.offsetWidth / 2;
+    t.style.left = Math.min(r.width - half, Math.max(half, m.left + m.width / 2 - r.left)) + "px";
+    t.style.top = m.top - r.top + "px";
+    t.hidden = false;
+    mark.classList.add("is-on");
+  };
+  const off = () => {
+    const t = box.querySelector(".tip");
+    if (t) t.hidden = true;
+    mark.classList.remove("is-on");
+  };
+  mark.addEventListener("pointerenter", on);
+  mark.addEventListener("pointerleave", off);
+  mark.addEventListener("focus", on);
+  mark.addEventListener("blur", off);
+}
+
+// The same numbers as a table. A screen reader, which cannot read a drawing, always has it;
+// anybody else gets it with the button under the chart.
+export function table(caption, heads, rows) {
+  const el = (tag, text, attrs = {}) => {
+    const e = document.createElement(tag);
+    e.textContent = text;
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    return e;
+  };
+  const t = document.createElement("table"),
+    head = document.createElement("tr"),
+    body = document.createElement("tbody");
+  t.append(el("caption", caption));
+  head.append(...heads.map((x) => el("th", x, { scope: "col" })));
+  t.createTHead().append(head);
+  for (const r of rows) {
+    const tr = document.createElement("tr");
+    tr.append(el("th", r[0], { scope: "row" }), ...r.slice(1).map((c) => el("td", c)));
+    body.append(tr);
+  }
+  t.append(body);
+  // hidden by its wrapper, not by itself: some browsers stop treating a table as one when its own display changes
+  const wrap = document.createElement("div"),
+    b = document.createElement("button"),
+    all = document.createDocumentFragment();
+  wrap.className = "sr";
+  wrap.append(t);
+  b.type = "button";
+  b.className = "link plot__as";
+  b.textContent = "Show as a table";
+  b.setAttribute("aria-expanded", "false");
+  b.addEventListener("click", () => {
+    const shown = wrap.classList.toggle("plot__table");
+    wrap.classList.toggle("sr", !shown);
+    b.setAttribute("aria-expanded", String(shown));
+    b.textContent = shown ? "Hide the table" : "Show as a table";
+  });
+  all.append(b, wrap);
+  return all;
+}
+
+// A line over days with a crosshair. rows: [{label, value}]. One measure, one axis.
+export function line(box, rows, { unit = "", height = 160 } = {}) {
+  const W = 640,
+    H = height,
+    pad = { l: 34, r: 8, t: 10, b: 20 },
+    max = Math.max(1, ...rows.map((r) => r.value)),
+    top = niceMax(max);
+  const x = (i) => pad.l + (rows.length > 1 ? (i / (rows.length - 1)) * (W - pad.l - pad.r) : (W - pad.l - pad.r) / 2),
+    y = (v) => pad.t + (1 - v / top) * (H - pad.t - pad.b);
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": `${unit} by day. Latest: ${rows.at(-1)?.value ?? 0}.` });
+  for (const g of [0, top / 2, top]) {
+    s.append(
+      svg("line", { class: "grid", x1: pad.l, x2: W - pad.r, y1: y(g), y2: y(g) }),
+      svg("text", { x: pad.l - 6, y: y(g) + 3, "text-anchor": "end" }, String(Math.round(g))),
+    );
+  }
+  if (rows.length) {
+    const d = rows.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(r.value).toFixed(1)}`).join("");
+    s.append(svg("path", { class: "area", d: `${d}L${x(rows.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z` }), svg("path", { class: "line", d }));
+    s.append(
+      svg("text", { x: x(0), y: H - 4 }, rows[0].label),
+      svg("text", { x: x(rows.length - 1), y: H - 4, "text-anchor": "end" }, rows.at(-1).label),
+    );
+    const cross = svg("line", { class: "cross", y1: pad.t, y2: H - pad.b, visibility: "hidden" }),
+      pt = svg("circle", { class: "pt", r: 4, visibility: "hidden" });
+    s.append(cross, pt);
+    let t;
+    const at = (i) => {
+      t ??= box.appendChild(Object.assign(document.createElement("div"), { className: "tip" }));
+      const b = document.createElement("b"),
+        sp = document.createElement("span");
+      b.textContent = `${rows[i].value.toLocaleString()} ${unit}`;
+      sp.textContent = rows[i].label;
+      t.replaceChildren(b, sp);
+      for (const e of [cross, pt]) e.setAttribute("visibility", "visible");
+      cross.setAttribute("x1", x(i));
+      cross.setAttribute("x2", x(i));
+      pt.setAttribute("cx", x(i));
+      pt.setAttribute("cy", y(rows[i].value));
+      const k = box.clientWidth / W,
+        half = t.offsetWidth / 2;
+      t.style.left = Math.min(box.clientWidth - half, Math.max(half, x(i) * k)) + "px";
+      t.style.top = y(rows[i].value) * k + "px";
+      t.hidden = false;
+      hit.setAttribute("aria-valuenow", i);
+      hit.setAttribute("aria-valuetext", `${rows[i].label}: ${rows[i].value.toLocaleString()} ${unit}`);
+    };
+    const hit = svg("rect", {
+      class: "hit",
+      x: pad.l,
+      y: 0,
+      width: W - pad.l - pad.r,
+      height: H,
+      tabindex: 0,
+      role: "slider",
+      "aria-orientation": "horizontal",
+      "aria-valuemin": 0,
+      "aria-valuemax": rows.length - 1,
+      "aria-valuenow": rows.length - 1,
+      "aria-valuetext": `${rows.at(-1).label}: ${rows.at(-1).value.toLocaleString()} ${unit}`,
+      "aria-label": `${unit} by day`,
+    });
+    let cur = rows.length - 1;
+    hit.addEventListener("pointermove", (e) => {
+      const r = s.getBoundingClientRect(),
+        px = ((e.clientX - r.left) / r.width) * W;
+      cur = Math.max(0, Math.min(rows.length - 1, Math.round(((px - pad.l) / (W - pad.l - pad.r)) * (rows.length - 1))));
+      at(cur);
+    });
+    const off = () => {
+      for (const e of [cross, pt]) e.setAttribute("visibility", "hidden");
+      if (t) t.hidden = true;
+    };
+    hit.addEventListener("pointerleave", off);
+    hit.addEventListener("blur", off);
+    hit.addEventListener("focus", () => at(cur));
+    hit.addEventListener("keydown", (e) => {
+      const to = { ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: rows.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      cur = Math.max(0, Math.min(rows.length - 1, to));
+      at(cur);
+    });
+    s.append(hit);
+  }
+  box.replaceChildren(
+    s,
+    table(
+      `${unit} by day`,
+      ["Day", unit],
+      rows.map((r) => [r.label, r.value.toLocaleString()]),
+    ),
+  );
+}
+function niceMax(v) {
+  const p = Math.pow(10, Math.floor(Math.log10(v))),
+    n = v / p;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
+}

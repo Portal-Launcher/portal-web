@@ -1,0 +1,52 @@
+title: What you need
+seo: System requirements · Portal Launcher
+keywords: requirements, system requirements, specs, minimum, recommended, ram, memory, arm, arm64, snapdragon, 32-bit, windows 7, windows 8, size, how big, disk space, internet
+description: What Portal Launcher needs to run: Windows 10 or 11 on a 64-bit PC, an internet connection, and a Microsoft account that owns Minecraft: Java Edition.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">What you need</h1>
+<p class="lead">Portal asks for little. The game, and the mods you add to it, ask for more.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>The short list</h2>
+<div class="table"><table>
+<thead><tr><th>What</th><th>What Portal needs</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>Windows 10 or Windows 11.</td></tr>
+<tr><td>Processor</td><td>64-bit, Intel or AMD. There is no 32-bit build and no ARM build.</td></tr>
+<tr><td>Download</td><td>{{release.setupSize}} for the installer.</td></tr>
+<tr><td>Java</td><td>Nothing to install. Portal downloads the right Java for each Minecraft version.</td></tr>
+<tr><td>Memory</td><td>Portal picks a starting amount for the game from what your PC has. More below.</td></tr>
+<tr><td>Graphics</td><td>Nothing extra for the launcher. Its window is drawn with Direct3D 11, which is part of Windows.</td></tr>
+<tr><td>Internet</td><td>To sign in, and to download the game, Java and mods.</td></tr>
+<tr><td>Account</td><td>A Microsoft account that owns Minecraft: Java Edition.</td></tr>
+</tbody></table></div>
+
+<h2 id="windows">Windows</h2>
+<p>Portal is built for Windows 10 and Windows 11 on 64-bit Intel and AMD processors. Older versions of Windows are not supported, and there is no Portal for Mac or Linux. <a class="link" href="/faq#mac-linux">What to use there</a></p>
+<p>The installer puts Portal in your own user folder, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, so Portal itself needs no administrator. <a class="link" href="/help/install">Install Portal</a></p>
+<p>Portal also needs Microsoft's Visual C++ runtime, which many Windows programs share. The installer downloads it from Microsoft and runs it, unless you clear <strong>Visual Studio Runtime</strong>. That part is Microsoft's own installer, and it may ask for an administrator. The zip does not fetch it: if Windows says a file such as <code>vcruntime140.dll</code> is missing when you start Portal from the zip, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">get the runtime from Microsoft</a>.</p>
+
+<h2 id="disk">Disk space</h2>
+<p>The installer is a {{release.setupSize}} download. Minecraft, Java and your mods come on top of that, and are downloaded when an instance first needs them. Your instances and worlds are kept in <code>%APPDATA%\PortalLauncher</code>.</p>
+<p>Portal keeps one copy of each mod file however many instances use it, so ten packs with the same mod take the room of one. <a class="link" href="/help/disk-space">Disk space</a></p>
+
+<h2 id="java">Java</h2>
+<p>You do not install Java. Different Minecraft versions need different versions of Java, and Portal downloads the right one the first time you play an instance that needs it. If you would rather look after Java yourself, the first start asks, and you can change it later in Settings.</p>
+
+<h2 id="memory">Memory</h2>
+<p>On its first start, Portal looks at how much memory your PC has and sets how much the game may use: 3 GB on a PC with 8 GB or 16 GB, and 6 GB on a PC with 32 GB. It never chooses more than three quarters of what the PC has, and it shows you the number so you can change it.</p>
+<p>Most modpacks will not start with less than 2 GB for the game, and a big modpack can want more than the starting amount. Change it in Settings, or for one instance in that instance's Settings tab. If the game runs out of memory, Portal says so after the crash and offers to give the instance more. <a class="link" href="/help/fix-a-crash">Fix a crash</a></p>
+
+<h2 id="graphics">Graphics</h2>
+<p>The launcher's window is drawn with Direct3D 11, which is part of Windows 10 and 11. If the new window cannot be drawn on your PC, Portal opens its classic window instead.</p>
+<p>What the game needs from your graphics card is up to Minecraft and the mods you add, not to Portal.</p>
+
+<h2 id="internet">Internet</h2>
+<p>You need a connection to sign in, and to download the game, Java, mods and updates. Once you have signed in and an instance is downloaded, it still starts when Microsoft cannot be reached, in offline mode. <a class="link" href="/help/what-is-sent">What Portal sends, and to whom</a></p>
+
+<h2 id="account">A Minecraft account</h2>
+<p>You need a Microsoft account that owns Minecraft: Java Edition. You sign in on Microsoft's own page in your browser, and Portal never sees your password. Portal does not sell the game, and will not start the full game for an account that does not own it. <a class="link" href="/faq#own-minecraft">More about accounts</a></p>
+<p>{{^accounts}}A free Modrinth account is only needed to share packs and to use the friends list.{{/accounts}}{{#accounts}}A free Modrinth account is only needed to share packs. A Portal account is optional too.{{/accounts}} <a class="link" href="/faq#modrinth-account">Do I need one?</a></p>
+</div></div>

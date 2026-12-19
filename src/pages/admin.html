@@ -1,0 +1,60 @@
+title: Page not found
+description: There is no page here.
+css: pages app
+js: admin
+index: no
+body: bar-clear
+needs: accounts
+---
+<div data-lost>{{> lost}}</div>
+
+<div class="wrap app" data-app hidden>
+<header class="app__head">
+<div><h1>Admin</h1><p>Portal's accounts and what is happening now. What you look at here is written to the log.</p></div>
+<div class="app__tools"><span class="stamp" data-stamp role="status"></span><button class="btn" type="button" data-refresh>{{icon refresh-cw}}Refresh</button></div>
+</header>
+
+<div class="card off" data-again hidden>
+<h2>Sign in again</h2>
+<p>The admin page only opens within 12 hours of signing in. Sign out, then sign in from the launcher again.</p>
+<div class="card__go"><button class="btn btn--primary" type="button" data-out>Sign out</button></div>
+</div>
+
+<div data-body>
+<div class="tabs" role="tablist" aria-label="Admin">
+<button type="button" role="tab" id="a-overview" aria-controls="p-overview" aria-selected="true" data-tab="overview">{{icon activity}}Overview</button>
+<button type="button" role="tab" id="a-online" aria-controls="p-online" aria-selected="false" data-tab="online">{{icon users}}Online</button>
+<button type="button" role="tab" id="a-worlds" aria-controls="p-worlds" aria-selected="false" data-tab="worlds">{{icon globe}}Open worlds</button>
+<button type="button" role="tab" id="a-people" aria-controls="p-people" aria-selected="false" data-tab="people">{{icon search}}People</button>
+<button type="button" role="tab" id="a-log" aria-controls="p-log" aria-selected="false" data-tab="log">{{icon history}}Log</button>
+</div>
+<p class="note-line is-bad" data-note role="alert"></p>
+
+<section id="p-overview" role="tabpanel" aria-labelledby="a-overview" data-panel="overview">
+<dl class="tiles" data-tiles></dl>
+<div class="stat-grid">
+<section class="card"><h2>Active each day</h2><p>Accounts that opened the launcher that day.</p><div class="plot" data-plot="active"></div></section>
+<section class="card"><h2>New each day</h2><p>Accounts made that day.</p><div class="plot" data-plot="new"></div></section>
+<section class="card"><h2>Launcher versions <small data-day="version"></small></h2><div class="ranks" data-ranks="version"></div></section>
+<section class="card"><h2>Operating systems <small data-day="os"></small></h2><div class="ranks" data-ranks="os"></div></section>
+</div>
+</section>
+
+<section id="p-online" role="tabpanel" aria-labelledby="a-online" data-panel="online" hidden>
+<div class="card"><div class="card__bar"><h2>Online now <small data-count="online"></small></h2></div><div class="scroll-x" data-table="online"></div></div>
+</section>
+
+<section id="p-worlds" role="tabpanel" aria-labelledby="a-worlds" data-panel="worlds" hidden>
+<div class="card"><div class="card__bar"><h2>Open worlds <small data-count="worlds"></small></h2></div><p class="muted fine">Portal holds no address of anybody's world, so there is none to see here.</p><div class="scroll-x" data-table="worlds"></div></div>
+</section>
+
+<section id="p-people" role="tabpanel" aria-labelledby="a-people" data-panel="people" hidden>
+<div class="card"><form class="card__bar" data-search><h2>People</h2><input class="field" name="q" type="search" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Name or Minecraft ID" aria-label="Search by name or Minecraft ID"><button class="btn btn--sm">Search</button></form>
+<div class="scroll-x" data-table="people"></div><div class="card__go"><button class="btn btn--sm" type="button" data-older hidden>Show more</button></div></div>
+</section>
+
+<section id="p-log" role="tabpanel" aria-labelledby="a-log" data-panel="log" hidden>
+<div class="card"><div class="card__bar"><h2>What admins did</h2></div><p class="muted fine">The last 200 entries. Nobody can remove one.</p><div class="scroll-x" data-table="log"></div></div>
+</section>
+</div>
+</div>

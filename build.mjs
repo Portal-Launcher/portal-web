@@ -1,0 +1,780 @@
+// Builds the site: src/ in, dist/ out. No framework; every page is plain HTML.
+//   node build.mjs            build once
+//   node build.mjs --serve    build, serve on :3000 and rebuild on change
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { dirname, extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build as bundle } from "esbuild";
+import { Marked } from "marked";
+
+const root = dirname(fileURLToPath(import.meta.url)),
+  src = join(root, "src"),
+  dist = join(root, "dist");
+const serve = process.argv.includes("--serve");
+// --demo: build with accounts on, and pass /api on to the demo service (portal-api: npm run demo)
+const demo = process.argv.includes("--demo") ? (process.env.PORTAL_DEMO ?? "http://127.0.0.1:8791/v1") : "";
+if (demo) {
+  process.env.PORTAL_API = "/api";
+  process.env.PORTAL_ACCOUNTS = "1";
+}
+const { default: config } = await import("./site.config.mjs");
+const read = (p) => readFileSync(join(src, p), "utf8");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const hash = (b) => createHash("sha256").update(b).digest("hex").slice(0, 8);
+
+// What the pages say about a release goes into links people download from, so nothing is taken on trust:
+// a version is numbers, a file comes from this project's own releases, and a checksum is a checksum.
+function sound(r) {
+  const bad = (what) => {
+    throw new Error(`the release's ${what} is not what a release looks like`);
+  };
+  if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(r.version)) bad("version");
+  if (!/^\d{4}-\d\d-\d\d$/.test(r.date)) bad("date");
+  const tag = r.tag ?? r.version;
+  if (tag !== r.version && tag !== "v" + r.version) bad("tag");
+  // Addresses are put together here from the checked parts and never copied from the record, so a
+  // record cannot point a Download button anywhere but this project's own release of that version.
+  const file = (f, shape) => {
+    if (!/^[\w+-][\w.+-]*$/.test(f.name) || f.name.includes("..") || !shape.test(f.name) || !f.name.includes(r.version)) bad("file");
+    if (!Number.isInteger(f.size) || f.size <= 0) bad("size");
+    if (!/^sha256:[0-9a-f]{64}$/.test(f.digest ?? "")) bad("checksum");
+    return { name: f.name, url: `https://github.com/${config.repo}/releases/download/${tag}/${f.name}`, size: f.size, digest: f.digest };
+  };
+  if (!r.setup) bad("installer");
+  return {
+    version: r.version,
+    tag,
+    date: r.date,
+    url: `https://github.com/${config.repo}/releases/tag/${tag}`,
+    setup: file(r.setup, /Setup.*\.exe$/i),
+    zip: r.zip ? file(r.zip, /\.zip$/i) : null,
+  };
+}
+// The newest release, asked for at build time. The copy in the repository is used when GitHub cannot be reached.
+let release;
+async function latest() {
+  if (release) return release;
+  const saved = JSON.parse(read("release.json"));
+  try {
+    const r = await fetch(`https://api.github.com/repos/${config.repo}/releases/latest`, {
+      headers: {
+        accept: "application/vnd.github+json",
+        ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+      },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(),
+      find = (re) => j.assets.find((a) => re.test(a.name));
+    const setup = find(/Setup.*\.exe$/i),
+      zip = find(/Windows.*\.zip$/i);
+    if (!setup) throw new Error("no installer in the release");
+    const pick = (a) => a && { name: a.name, url: a.browser_download_url, size: a.size, digest: a.digest ?? "" };
+    release = sound({
+      version: j.tag_name.replace(/^v/, ""),
+      tag: j.tag_name,
+      date: j.published_at.slice(0, 10),
+      url: j.html_url,
+      setup: pick(setup),
+      zip: pick(zip),
+    });
+    keep("release.json", release);
+  } catch (e) {
+    release = sound(saved);
+    console.log(`release: using the saved ${saved.version} (${e.message ?? e})`);
+    // A build that goes live may use the saved copy only while it is still the newest release.
+    // GitHub's own "latest" address says which that is, without the limits its API has.
+    if (process.env.VERCEL_ENV === "production") {
+      const now = (
+        await fetch(`https://github.com/${config.repo}/releases/latest`, { redirect: "manual", signal: AbortSignal.timeout(8000) }).catch(
+          () => null,
+        )
+      )?.headers
+        .get("location")
+        ?.split("/tag/")[1];
+      if (now !== release.tag)
+        throw new Error(
+          `GitHub could not be asked about the newest release, and the saved copy (${release.tag}) ${now ? `is not it (${now})` : "could not be confirmed"}. Build again.`,
+        );
+    }
+  }
+  return release;
+}
+
+// Every release and its notes, for /changelog. Kept in the repository too, for when GitHub cannot be reached.
+async function history() {
+  let list = JSON.parse(read("releases.json"));
+  try {
+    const r = await fetch(`https://api.github.com/repos/${config.repo}/releases?per_page=40`, {
+      headers: { accept: "application/vnd.github+json" },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) throw new Error(r.status);
+    const got = (await r.json())
+      .filter((x) => !x.draft && !x.prerelease && /^v?\d+\.\d+\.\d+$/.test(x.tag_name))
+      .map((x) => ({
+        version: x.tag_name.replace(/^v/, ""),
+        tag: x.tag_name,
+        date: (x.published_at ?? "").slice(0, 10),
+        notes: String(x.body ?? "").slice(0, 20000),
+      }));
+    if (got.length) {
+      list = got;
+      keep("releases.json", list);
+    }
+  } catch (e) {
+    console.log(`changelog: using the saved list (${e.message ?? e})`);
+  }
+  // a release's notes without the parts every release repeats: how to download, install and update
+  const own = (notes) =>
+    notes
+      .replace(/\r/g, "")
+      .replace(/<!--[^]*?-->/g, "")
+      .split(/^(?=## )/m)
+      .filter((s) => !/^## (Download and install|Checking for updates|Updating from an older build)\b/.test(s))
+      .join("")
+      .replace(/^## What's new[ \t]*\n/m, "");
+  const m = safe(),
+    day = longDay;
+  return list
+    .filter((x) => /^\d+\.\d+\.\d+$/.test(x.version) && /^\d{4}-\d\d-\d\d$/.test(x.date))
+    .map(
+      (x) =>
+        `<article class="rel" id="v${x.version}"><header><h2><a href="#v${x.version}">${x.version}</a></h2><time datetime="${x.date}">${day(x.date)}</time></header><div class="legal rel__notes">${m.read(own(x.notes)) || "<p>No notes.</p>"}<p class="rel__get"><a href="https://github.com/${config.repo}/releases/tag/${/^v?\d+\.\d+\.\d+$/.test(x.tag ?? "") ? x.tag : x.version}">Files and install notes for ${x.version}</a></p></div></article>`,
+    )
+    .join("\n");
+}
+// Markdown that did not come from this repository's own pages: no raw HTML, and links only to https.
+function safe() {
+  const m = new Marked();
+  m.use({
+    renderer: {
+      html({ text }) {
+        return esc(text);
+      },
+      image({ text }) {
+        return esc(text);
+      },
+      link({ href, tokens }) {
+        const text = this.parser.parseInline(tokens);
+        return /^https:\/\//.test(href) && !/["<>\s]/.test(href) ? `<a href="${href}" rel="noopener">${text}</a>` : text;
+      },
+      heading({ tokens, depth }) {
+        const d = Math.min(6, Math.max(3, depth - m.top + 3));
+        return `<h${d}>${this.parser.parseInline(tokens)}</h${d}>\n`;
+      },
+    },
+  });
+  // the shallowest heading in a text; set before each parse
+  m.top = 1;
+  m.read = (text) => {
+    m.top = Math.min(6, ...[...text.matchAll(/^(#{1,6}) /gm)].map((x) => x[1].length));
+    return m.parse(text);
+  };
+  return m;
+}
+
+// The saved copies of what GitHub said, which a build falls back on when GitHub cannot be reached.
+// They live with the source on purpose, and are only written when what they say has changed.
+function keep(name, data) {
+  const p = join(src, name),
+    next = JSON.stringify(data, null, 2) + "\n";
+  if (!existsSync(p) || readFileSync(p, "utf8").replace(/\r/g, "") !== next) writeFileSync(p, next);
+}
+// The pictures, and what each build used of them. Read again by every build, so a new picture shows without a restart.
+const images = {},
+  imgVer = {},
+  usedImg = new Set();
+function pictures() {
+  for (const o of [images, imgVer]) for (const k of Object.keys(o)) delete o[k];
+  usedImg.clear();
+  if (existsSync(join(src, "images.json"))) Object.assign(images, JSON.parse(read("images.json")));
+}
+const longDay = (iso) =>
+  new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const stamp = (p) => {
+  imgVer[p] ??= hash(readFileSync(join(src, p)));
+  return `/${p}?v=${imgVer[p]}`;
+};
+// A launcher picture that also exists in the launcher's light theme (name-light) is put on the page
+// twice, and the page's own theme decides which shows. The hidden one is never downloaded.
+function picture(name, a = {}) {
+  if (!images[name]) throw new Error(`no picture called ${name}`);
+  if (!images[name + "-light"]) return one(name, a);
+  return (
+    one(name, { ...a, class: [a.class, "only-dark"].filter(Boolean).join(" ") }) +
+    one(name + "-light", { ...a, eager: undefined, class: [a.class, "only-light"].filter(Boolean).join(" ") })
+  );
+}
+function one(name, a = {}) {
+  const im = images[name];
+  usedImg.add(name);
+  const file = (w) => stamp(`img/${name}-${w}.avif`);
+  const set = im.widths.map((w) => `${file(w)} ${w}w`).join(", "),
+    sizes = a.sizes ?? "100vw";
+  const fall = existsSync(join(src, `img/${name}.webp`)) ? stamp(`img/${name}.webp`) : file(im.widths.at(-1));
+  const load = a.eager !== undefined ? 'fetchpriority="high"' : 'loading="lazy"';
+  return `<picture${a.class ? ` class="${a.class}"` : ""}><source type="image/avif" srcset="${set}" sizes="${sizes}"><img class="p-${name}" src="${fall}" width="${im.w}" height="${im.h}" alt="${esc(a.alt ?? "")}" ${load} decoding="async"></picture>`;
+}
+const icon = (name, a = {}) =>
+  read(`icons/${name}.svg`)
+    .trim()
+    .replace("<svg", `<svg class="icon${a.class ? " " + a.class : ""}" aria-hidden="true"`);
+const attrs = (s) => Object.fromEntries([...s.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? ""]));
+const megabytes = (n) => Math.round(n / 1e6) + " MB";
+
+// {{name}} a value, {{> file}} a partial, {{img name …}}, {{icon name}}, {{#flag}}…{{/flag}}, {{^flag}}…{{/flag}}
+function render(text, data) {
+  text = text.replace(/\{\{([#^])([\w.]+)\}\}([^]*?)\{\{\/\2\}\}/g, (_, k, key, body) =>
+    !!value(key, data) === (k === "#") ? render(body, data) : "",
+  );
+  return text.replace(/\{\{\s*(>|img|icon)?\s*([\w./-]+)([^}]*)\}\}/g, (_, kind, name, rest) => {
+    if (kind === ">") return render(read(`partials/${name}.html`), { ...data, ...attrs(rest) });
+    if (kind === "img") return picture(name, attrs(rest));
+    if (kind === "icon") return icon(name, attrs(rest));
+    const v = value(name, data);
+    if (v === undefined) throw new Error(`nothing called ${name}`);
+    return v;
+  });
+}
+const value = (key, data) => key.split(".").reduce((o, k) => o?.[k], data);
+// The first lines of a page or article: "key: value" until a line of dashes.
+function parts(text) {
+  const [head, ...rest] = text.replace(/\r/g, "").split(/\n---\n/);
+  return [
+    Object.fromEntries(
+      head
+        .split("\n")
+        .filter(Boolean)
+        .map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]),
+    ),
+    rest.join("\n---\n"),
+  ];
+}
+
+// Fonts are kept for a year by browsers, so their address has to change when they do.
+const preload = {};
+const font = (f) => `/fonts/${f}?v=${hash(readFileSync(join(src, "fonts", f)))}`;
+const assets = {
+  name: "assets",
+  setup(b) {
+    b.onResolve({ filter: /^\/fonts\// }, (a) => ({ path: font(a.path.slice(7)), external: true }));
+    // the shader goes out without its comments and indentation
+    b.onLoad({ filter: /\.glsl$/ }, (a) => ({
+      loader: "text",
+      contents: readFileSync(a.path, "utf8")
+        .replace(/\/\*[^]*?\*\//g, "")
+        .replace(/\/\/[^\n]*/g, "")
+        .split("\n")
+        .map((l) => l.trim().replace(/\s+/g, " "))
+        .filter(Boolean)
+        .join("\n"),
+    }));
+  },
+};
+const ACCOUNT_ONLY = ["css/app.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
+// A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
+// With it in the address, those files can be kept by browsers for a year and still change.
+function stamps() {
+  const of = (dir, keep = () => true) =>
+    existsSync(join(src, dir))
+      ? Object.fromEntries(
+          readdirSync(join(src, dir))
+            .filter(keep)
+            .map((f) => [f, hash(readFileSync(join(src, dir, f)))]),
+        )
+      : {};
+  return { sound: of("sound"), skins: of("skins"), look: of("img", (f) => f.startsWith("look-")) };
+}
+async function code() {
+  const outdir = join(dist, "a");
+  const r = await bundle({
+    // without accounts, their pages are not built, so neither is their code
+    entryPoints: [
+      ...readdirSync(join(src, "css"))
+        .filter((f) => !f.startsWith("_"))
+        .map((f) => `css/${f}`),
+      ...readdirSync(join(src, "js"))
+        .filter((f) => f.endsWith(".js") && !f.startsWith("_"))
+        .map((f) => `js/${f}`),
+    ]
+      .filter((f) => config.accounts || !ACCOUNT_ONLY.includes(f))
+      .map((f) => join(src, f)),
+    outdir,
+    outbase: src,
+    absWorkingDir: root,
+    bundle: true,
+    minify: !serve,
+    format: "esm",
+    splitting: true,
+    metafile: true,
+    target: ["es2022", "chrome111", "safari16.2", "firefox121"],
+    entryNames: "[name]-[hash]",
+    chunkNames: "chunk-[hash]",
+    external: ["/img/*", "/static/*"],
+    logLevel: "warning",
+    plugins: [assets],
+    define: {
+      API: JSON.stringify(config.api),
+      ACCOUNTS: String(config.accounts),
+      REPO: JSON.stringify(config.repo),
+      FILES: JSON.stringify(stamps()),
+    },
+    loader: { ".glsl": "text", ".svg": "text" },
+  });
+  const map = {},
+    name = (file) => "/a/" + file.replace(/\\/g, "/").split("/").pop();
+  // what an entry imports straight away, however deep, so the page can ask for all of it at once
+  const needs = (file, seen = new Set()) => {
+    for (const i of r.metafile.outputs[file]?.imports ?? [])
+      if (i.kind === "import-statement" && !seen.has(i.path)) {
+        seen.add(i.path);
+        needs(i.path, seen);
+      }
+    return seen;
+  };
+  for (const [file, o] of Object.entries(r.metafile.outputs))
+    if (o.entryPoint) {
+      const key = o.entryPoint.replace(/^src\//, "").replace(/\\/g, "/");
+      map[key] = name(file);
+      preload[key] = [...needs(file)].map(name);
+    }
+  return map;
+}
+
+let built = false;
+export async function run() {
+  const t0 = Date.now(),
+    rel = await latest();
+  pictures();
+  // while serving, a rebuild writes over the last one, so there is never a moment with no site
+  if (!built) rmSync(dist, { recursive: true, force: true, maxRetries: 8, retryDelay: 120 });
+  mkdirSync(dist, { recursive: true });
+  built = serve;
+  for (const d of ["fonts", "sound", "skins", "static"])
+    if (existsSync(join(src, d))) cpSync(join(src, d), join(dist, d), { recursive: true });
+  if (existsSync(join(src, "root"))) cpSync(join(src, "root"), dist, { recursive: true });
+  const asset = await code();
+  // the account pages may only call the service the policy names: a build where the two differ would ship pages that cannot sign in
+  const policy = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"))
+    .headers.flatMap((h) => h.headers)
+    .find((h) => h.key === "Content-Security-Policy").value;
+  if (
+    /^https:/.test(config.api) &&
+    !policy
+      .split(";")
+      .find((d) => d.trim().startsWith("connect-src"))
+      ?.split(/\s+/)
+      .includes(new URL(config.api).origin)
+  ) {
+    const m = `vercel.json's connect-src does not allow ${new URL(config.api).origin}, where the account pages send their requests`;
+    if (serve) console.warn(m);
+    else throw new Error(m);
+  }
+  const base = {
+    config,
+    accounts: config.accounts,
+    first: "/static/first.js?v=" + hash(readFileSync(join(src, "static", "first.js"))),
+    font: { display: font("Anton-Regular.woff2"), text: font("Inter.woff2") },
+    release: {
+      ...rel,
+      setupSize: megabytes(rel.setup.size),
+      zipSize: rel.zip ? megabytes(rel.zip.size) : "",
+      day: longDay(rel.date),
+      sum: (rel.setup.digest ?? "").replace(/^sha256:/, ""),
+    },
+  };
+  const layout = read("partials/layout.html"),
+    urls = [],
+    changed = {};
+  const text = (h) =>
+    h
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ")
+      .trim();
+  const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+  const write = (path, meta, body, extra = {}) => {
+    const css = ["css/site.css", ...(meta.css ? meta.css.split(" ").map((c) => `css/${c}.css`) : [])],
+      js = ["js/site.js", ...(meta.js ? meta.js.split(" ").map((c) => `js/${c}.js`) : [])];
+    for (const f of [...css, ...js]) if (!asset[f]) throw new Error(`${path} asks for ${f}`);
+    const data = {
+      ...base,
+      ...extra,
+      ...meta,
+      path: path === "index" ? "/" : "/" + path,
+      canonical: config.origin + (path === "index" ? "/" : "/" + path),
+      robots: meta.index === "no" ? '<meta name="robots" content="noindex">' : "",
+      bodyClass: meta.body ?? "",
+      styles: css.map((f) => `<link rel="stylesheet" href="${asset[f]}">`).join(""),
+      scripts:
+        [...new Set(js.flatMap((f) => preload[f] ?? []))].map((u) => `<link rel="modulepreload" href="${u}">`).join("") +
+        js.map((f) => `<script type="module" src="${asset[f]}"></script>`).join(""),
+      titleFull: meta.seo ?? (path === "index" ? meta.title : `${meta.title} · Portal Launcher`),
+      og: meta.og ?? "/static/og.jpg",
+    };
+    data.titleFull = esc(data.titleFull);
+    data.description = esc(meta.description ?? "");
+    data.head = meta.head ? render(read(`partials/${meta.head}.html`), data) : "";
+    // every plain heading can be linked to, and searched for
+    data.content = render(body, data).replace(
+      /<h2>(.*?)<\/h2>/g,
+      (m, t) =>
+        `<h2 id="${t
+          .replace(/<[^>]+>|&\w+;/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "")}">${t}</h2>`,
+    );
+    // a long page of plain text gets a list of its headings beside it
+    const heads = [...data.content.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
+    if (heads.length > 3 && data.content.includes('<div class="wrap"><div class="legal">'))
+      data.content = data.content.replace(
+        '<div class="wrap"><div class="legal">',
+        () =>
+          `<div class="wrap legal-wrap"><nav class="toc" aria-label="On this page"><p class="toc__h">On this page</p>${heads.map((m) => `<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, "")}</a>`).join("")}</nav><div class="legal">`,
+      );
+    if (meta.ld === "faq")
+      data.head += ld({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [...data.content.matchAll(/<h2 id="[^"]+">(.*?)<\/h2>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
+          "@type": "Question",
+          name: text(m[1]),
+          acceptedAnswer: { "@type": "Answer", text: text(m[2]) },
+        })),
+      });
+    if (extra.crumbs)
+      data.head += ld({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: extra.crumbs.map(([name, at], i) => ({ "@type": "ListItem", position: i + 1, name, item: config.origin + at })),
+      });
+    const html = render(layout, data).replace(/\n\s*\n+/g, "\n"),
+      to = join(dist, path + ".html");
+    mkdirSync(dirname(to), { recursive: true });
+    writeFileSync(to, html);
+    if (meta.index !== "no") {
+      urls.push(data.canonical);
+      if (meta.changed ?? extra.changed) changed[data.canonical] = meta.changed ?? extra.changed;
+    }
+    return data.content;
+  };
+
+  // help articles: src/help/NN-slug.md, grouped by their "section" line
+  const articles = existsSync(join(src, "help"))
+    ? readdirSync(join(src, "help"))
+        .filter((f) => f.endsWith(".md"))
+        .sort()
+        .map((f) => {
+          const [meta, body] = parts(render(read(`help/${f}`), base)),
+            slug = f.replace(/^\d+-/, "").replace(/\.md$/, ""),
+            heads = [];
+          return { meta, body, slug, heads };
+        })
+        .filter((a) => a.meta.needs !== "accounts" || config.accounts)
+    : [];
+  for (const a of articles) {
+    const m = new Marked(),
+      seen = {};
+    m.use({
+      renderer: {
+        html({ text }) {
+          return esc(text);
+        },
+        image({ href, text }) {
+          if (!images[href]) throw new Error(`${a.slug} asks for a picture called ${href}`);
+          return `<a class="shot helpshot" href="/img/${href}.webp"${images[href + "-light"] ? ` data-light="/img/${href}-light.webp"` : ""} aria-label="Open the picture at full size">${picture(href, { alt: text, sizes: "(max-width: 900px) 92vw, 720px" })}</a>`;
+        },
+        link({ href, tokens }) {
+          const text = this.parser.parseInline(tokens);
+          return /^(\/|#|https:\/\/|mailto:[\w.+-]+@[\w.-]+$)/.test(href) && !/["<>\s]/.test(href) ? `<a href="${href}">${text}</a>` : text;
+        },
+        heading({ tokens, depth }) {
+          const html = this.parser.parseInline(tokens),
+            text = html.replace(/<[^>]+>/g, "");
+          let id = text
+            .toLowerCase()
+            .replace(/&\w+;/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+          if (seen[id]) id += "-" + ++seen[id];
+          else seen[id] = 1;
+          if (depth === 2) a.heads.push({ id, text });
+          return `<h${depth} id="${id}">${html}</h${depth}>\n`;
+        },
+        blockquote({ tokens }) {
+          return `<aside class="note">${this.parser.parse(tokens)}</aside>\n`;
+        },
+        table(t) {
+          return `<div class="table"><table><thead><tr>${t.header.map((c) => `<th>${this.parser.parseInline(c.tokens)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n`;
+        },
+      },
+    });
+    a.html = m.parse(a.body);
+  }
+  const sections = [];
+  for (const a of articles) {
+    let s = sections.find((x) => x.name === a.meta.section);
+    if (!s) sections.push((s = { name: a.meta.section, items: [] }));
+    s.items.push(a);
+  }
+  const nav = (on) =>
+    sections
+      .map(
+        (s) =>
+          `<div class="helpnav__group"><p class="helpnav__h">${esc(s.name)}</p>${s.items.map((a) => `<a href="/help/${a.slug}"${a.slug === on ? ' aria-current="page"' : ""}>${esc(a.meta.title)}</a>`).join("")}</div>`,
+      )
+      .join("");
+  articles.forEach((a, i) => {
+    const prev = articles[i - 1],
+      next = articles[i + 1];
+    write(`help/${a.slug}`, { css: "help", js: "help", ...a.meta }, read("partials/article.html"), {
+      crumbs: [
+        ["Help", "/help"],
+        [a.meta.title, `/help/${a.slug}`],
+      ],
+      nav: nav(a.slug),
+      article: a.html,
+      section: esc(a.meta.section),
+      heading: esc(a.meta.title),
+      lead: esc(a.meta.description),
+      toc:
+        a.heads.length > 1
+          ? `<nav class="toc" aria-label="On this page"><h2>On this page</h2>${a.heads.map((h) => `<a href="#${h.id}">${h.text}</a>`).join("")}</nav>`
+          : "",
+      pager: `<nav class="pager" aria-label="More help">${prev ? `<a href="/help/${prev.slug}"><span>Before this</span>${esc(prev.meta.title)}</a>` : "<span></span>"}${next ? `<a href="/help/${next.slug}" class="pager__next"><span>Next</span>${esc(next.meta.title)}</a>` : ""}</nav>`,
+    });
+  });
+  const extra = [];
+  const strip = (h) =>
+    h
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ")
+      .trim();
+  const index = sections
+    .map(
+      (s) =>
+        `<section class="helpcard"><h2>${esc(s.name)}</h2><ul>${s.items.map((a) => `<li><a href="/help/${a.slug}"><strong>${esc(a.meta.title)}</strong><span>${esc(a.meta.description)}</span></a></li>`).join("")}</ul></section>`,
+    )
+    .join("");
+
+  const notes = await history();
+  for (const f of readdirSync(join(src, "pages"))) {
+    const [meta, body] = parts(read(`pages/${f}`)),
+      name = f.replace(/\.html$/, "");
+    if (meta.needs === "accounts" && !config.accounts) continue;
+    const html = write(name, meta, body, {
+      helpIndex: index,
+      changelog: notes,
+      changed: ["index", "download", "changelog"].includes(name) ? rel.date : undefined,
+    });
+    if (meta.index !== "no" && meta.find !== "no")
+      extra.push({
+        t: meta.title,
+        u: name === "index" ? "/" : "/" + name,
+        d: meta.description ?? "",
+        k: meta.keywords ?? "",
+        p: 1,
+        h: name === "index" ? [] : [...html.matchAll(/<h2 id="([^"]+)"[^>]*>(.*?)<\/h2>/gs)].map((m) => [strip(m[2]), m[1]]),
+        x: name === "changelog" ? "" : strip(html).slice(0, 12000),
+      });
+  }
+  writeFileSync(
+    join(dist, "search.json"),
+    JSON.stringify(
+      articles
+        .map((a) => ({
+          t: a.meta.title,
+          u: `/help/${a.slug}`,
+          s: a.meta.section,
+          d: a.meta.description,
+          h: a.heads.map((h) => [strip(h.text), h.id]),
+          x: strip(a.html).slice(0, 12000),
+          k: a.meta.keywords ?? "",
+        }))
+        .concat(extra),
+    ),
+  );
+  mkdirSync(join(dist, "img"), { recursive: true });
+  for (const f of readdirSync(join(src, "img"))) {
+    const name = f.replace(/(-\d+)?\.(avif|webp)$/, "");
+    if (usedImg.has(name) || name.startsWith("look-")) cpSync(join(src, "img", f), join(dist, "img", f));
+  }
+  writeFileSync(
+    join(dist, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .sort()
+      .map((u) => `  <url><loc>${u}</loc>${changed[u] ? `<lastmod>${changed[u]}</lastmod>` : ""}</url>`)
+      .join("\n")}\n</urlset>\n`,
+  );
+  const broken = links();
+  for (const b of broken) console.warn("broken link:", b);
+  if (broken.length && !serve) throw new Error(`${broken.length} broken links`);
+  console.log(`built ${urls.length} pages in ${Date.now() - t0} ms`);
+}
+
+// Every link from one page of the site to another has to land: on a page that exists, and on a heading that exists.
+function links() {
+  const pages = new Map(),
+    bad = [];
+  const walk = (dir) => {
+    for (const f of readdirSync(dir)) {
+      const p = join(dir, f);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (f.endsWith(".html"))
+        pages.set(
+          "/" +
+            p
+              .slice(dist.length + 1)
+              .replace(/\\/g, "/")
+              .replace(/\.html$/, "")
+              .replace(/(^|\/)index$/, ""),
+          readFileSync(p, "utf8"),
+        );
+    }
+  };
+  walk(dist);
+  const ids = new Map([...pages].map(([u, html]) => [u, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+  for (const [from, html] of pages)
+    for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+      const href = m[1].replace(/&amp;/g, "&");
+      if (!href.startsWith("/") && !href.startsWith("#")) continue;
+      const [path, hash] = href.split("#"),
+        to = path
+          ? path
+              .split("?")[0]
+              .replace(/(.)\/$/, "$1")
+              .replace(/^\/$/, "")
+          : from;
+      if (path && !pages.has(to) && !existsSync(join(dist, path.split("?")[0]))) bad.push(`${from || "/"} -> ${href}`);
+      else if (hash && pages.has(to) && !ids.get(to).has(hash) && !hash.includes("="))
+        bad.push(`${from || "/"} -> ${href} (no such heading)`);
+    }
+  return bad;
+}
+
+await run();
+if (serve) {
+  const types = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".json": "application/json",
+    ".avif": "image/avif",
+    ".webp": "image/webp",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".woff2": "font/woff2",
+    ".mp3": "audio/mpeg",
+    ".xml": "application/xml",
+    ".txt": "text/plain",
+    ".webmanifest": "application/manifest+json",
+  };
+  const port = Number(process.env.PORT ?? 3000);
+  // the same content policy the real site sends, so a page that breaks it breaks here first
+  // every header vercel.json sets for an address, but for the two that only make sense over https
+  const sent = (p) =>
+    Object.fromEntries(
+      JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"))
+        .headers.filter((h) => new RegExp("^" + h.source + "$").test(p))
+        .flatMap((h) => h.headers)
+        .filter((h) => !["Strict-Transport-Security", "Cache-Control"].includes(h.key))
+        .map((h) => [h.key.toLowerCase(), h.value.replace("; upgrade-insecure-requests", "")]),
+    );
+  createServer((q, s) => {
+    let p;
+    try {
+      p = decodeURIComponent(new URL(q.url, "http://x").pathname);
+    } catch {
+      p = "..";
+    }
+    if (p.includes("..")) {
+      s.writeHead(400).end();
+      return;
+    }
+    if (demo && p.startsWith("/api/")) {
+      const body = [];
+      q.on("data", (d) => body.push(d)).on("end", async () => {
+        try {
+          const headers = { ...q.headers };
+          delete headers.host;
+          delete headers.connection;
+          delete headers["content-length"];
+          const r = await fetch(demo + q.url.slice(4), {
+            method: q.method,
+            headers,
+            body: body.length ? Buffer.concat(body) : undefined,
+            redirect: "manual",
+          });
+          const out = {};
+          r.headers.forEach((v, k) => {
+            if (!["content-encoding", "content-length", "transfer-encoding", "set-cookie"].includes(k)) out[k] = v;
+          });
+          const cookies = r.headers.getSetCookie();
+          if (cookies.length) out["set-cookie"] = cookies;
+          s.writeHead(r.status, out).end(Buffer.from(await r.arrayBuffer()));
+        } catch (e) {
+          s.writeHead(502, { "content-type": "application/json" }).end(
+            JSON.stringify({ error: "no_service", message: "The demo service is not running." }),
+          );
+        }
+      });
+      return;
+    }
+    let f = join(dist, p === "/" ? "index.html" : p),
+      code = 200;
+    if (!existsSync(f) || statSync(f).isDirectory()) f = join(dist, p.replace(/\/$/, "") + ".html");
+    if (!existsSync(f)) {
+      f = join(dist, "404.html");
+      code = 404;
+    }
+    if (!existsSync(f)) {
+      s.writeHead(404).end("building");
+      return;
+    }
+    s.writeHead(code, {
+      "content-type": types[extname(f)] ?? "application/octet-stream",
+      ...sent(p),
+      "cache-control": /^\/(a|img|fonts|sound)\//.test(p) ? "max-age=600" : "no-store",
+    }).end(readFileSync(f));
+  }).listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}`));
+  // one build at a time: a change that arrives during a build starts another when it ends
+  let t,
+    busy = false,
+    again = false;
+  const go = async () => {
+    if (busy) {
+      again = true;
+      return;
+    }
+    busy = true;
+    try {
+      await run();
+    } catch (e) {
+      console.log(String(e.message ?? e));
+    }
+    busy = false;
+    if (again) {
+      again = false;
+      go();
+    }
+  };
+  watch(src, { recursive: true }, (_, f) => {
+    if (/releases?\.json/.test(f ?? "")) return;
+    clearTimeout(t);
+    t = setTimeout(go, 150);
+  });
+}

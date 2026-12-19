@@ -1,0 +1,45 @@
+title: Sign in
+description: Sign in to your Portal account with the launcher.
+css: app
+js: signin
+index: no
+needs: accounts
+---
+<div class="wrap gate">
+<section class="gate__card panel" data-gate>
+<div data-state="wait"><p class="gate__busy"><span class="spin" aria-hidden="true"></span>One moment</p></div>
+
+<div data-state="ticket" hidden>
+<h1 class="display display--s">Sign in to Portal in this browser?</h1>
+<p class="muted">The launcher on your PC sent you here. Say yes only if you just pressed the button in Portal yourself.</p>
+<p class="muted" data-now hidden></p>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-yes>Sign in</button><a class="btn btn--lg" href="/">Not now</a></div>
+</div>
+
+<div data-state="code" hidden>
+<h1 class="display display--s">Sign in with the launcher</h1>
+<p class="muted">Your Portal account is your Minecraft account, so there is no password to type here. The launcher vouches for you.</p>
+<ol class="gate__steps">
+<li>Open Portal Launcher on your PC.</li>
+<li>Choose <strong>Sign in to the website</strong> in your account menu.</li>
+<li>Type this code when it asks:</li>
+</ol>
+<p class="gate__code"><span class="sr">Your code: </span><span data-code></span></p>
+<p class="gate__busy"><span class="spin" aria-hidden="true"></span><span data-left aria-live="off">Waiting for the launcher</span></p>
+</div>
+
+<div data-state="late" hidden>
+<h1 class="display display--s" data-late-title>That link ran out</h1>
+<p class="muted" data-late-body>A sign-in link works once, for one minute. You can sign in with a code instead.</p>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again>Get a code</button></div>
+</div>
+
+<div data-state="down" hidden>
+<h1 class="display display--s" data-down-title>Couldn't reach Portal</h1>
+<p class="muted" data-down-body></p>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again>Try again</button></div>
+</div>
+</section>
+<p class="gate__foot">Don't have Portal yet? <a class="link" href="/download">Download it</a> · <a class="link" href="/privacy">What an account stores</a></p>
+</div>
+<noscript><div class="wrap"><p class="muted">Signing in needs JavaScript turned on.</p></div></noscript>
