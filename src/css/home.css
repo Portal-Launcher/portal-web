@@ -146,6 +146,8 @@
 
 /* the warning under the first button */
 .step__warn { margin-top: 6px; } .step__warn .link { color: inherit; }
+/* the full installer, a quiet second choice under the download button */
+.step__meta .link { color: inherit; white-space: nowrap; }
 /* the player stands on something */
 .dress__stage::before { content: ""; position: absolute; left: 50%; top: 93%; width: min(52%, 340px); height: 38px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .55), rgb(0 0 0 / .22) 55%, transparent); pointer-events: none; }
 :root[data-theme="light"] .dress__stage::before { background: radial-gradient(closest-side, rgb(40 20 70 / .28), rgb(40 20 70 / .1) 55%, transparent); }
