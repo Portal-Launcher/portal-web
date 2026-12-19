@@ -431,6 +431,8 @@ export async function run() {
       day: longDay(rel.date),
       month: new Date(rel.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }),
       sum: (rel.setup.digest ?? "").replace(/^sha256:/, ""),
+      // the small installer that fetches the newest Portal as it installs: one address that never changes, on its own release
+      web: `https://github.com/${config.repo}/releases/download/installer/PortalLauncherInstaller.exe`,
     },
     os: systems(rel),
   };

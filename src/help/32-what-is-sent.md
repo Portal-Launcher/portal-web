@@ -7,7 +7,7 @@ Portal has no ads and no third-party analytics.{{^accounts}} Nothing counts what
 
 Portal does talk to other computers to do its job, and one thing is shared with other people without a separate question: once you sign in to Modrinth, your Modrinth friends can see that Portal is open and the name of the instance you are playing. [What your friends can see](#what-your-friends-can-see) says how to turn that off.
 
-The tables below are everything the launcher contacts, as of version 2.0.2.
+The tables below are everything the launcher contacts, as of version 2.1.0.
 
 ## Whenever Portal is open
 
@@ -45,6 +45,7 @@ Once Minecraft is running, the game and its mods make their own connections, for
 | An address you give | That address | When you add a skin from a link, or make an instance from a link. |
 | Modrinth | `api.modrinth.com` | If [Runtime boost](/help/runtime-boost) is on for an instance: asking which performance mods fit, and downloading them. |
 | Discord, on your own PC | No address | Only if you turn on **Show on Discord that I am playing**. Portal talks to the Discord app on your PC, not to Discord's servers. |
+| Mojang | `launchercontent.mojang.com` | During first-time setup: the picture for the newest Minecraft version, from Mojang's patch notes. |
 | Microsoft | `aka.ms` | During setup, if **Visual Studio Runtime** is selected: the installer downloads Microsoft's Visual C++ runtime. |
 
 The [classic window](/help/find-your-way#the-classic-window) has a few features the main window does not. If you use them there, Portal also contacts Imgur (`api.imgur.com`) to upload a screenshot, and Feed The Beast, ATLauncher and Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`) to browse and install their packs.

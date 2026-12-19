@@ -8,8 +8,8 @@ css: pages
 <div class="dl__main">
 <h1 class="display display--m">Download Portal</h1>
 <p class="lead"><span class="for-win">For Windows 10 and Windows 11, 64-bit. Free and open source. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-phone">Portal is for Windows PCs. Open this page on your PC to get it, or download it here to copy across.</span><span class="for-other">Portal is for Windows 10 and Windows 11. This doesn't look like a Windows PC, but the download is here if you want it.</span></p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.setup.url}}">{{icon download}}Download the installer</a></div>
-<p class="dl__meta">Version {{release.version}} · {{release.day}} · {{release.setupSize}} · <a class="link" href="/changelog">What's new</a></p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}">{{icon download}}Download the installer</a></div>
+<p class="dl__meta">Version {{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">Full installer</a>, {{release.setupSize}} · <a class="link" href="/changelog">What's new</a></p>
 </div>
 <ol class="dl__steps">
 <li><strong>Open the file.</strong> Portal installs for you alone. If your PC is missing Microsoft's Visual C++ runtime, the installer fetches it, and that part may ask for an administrator.</li>
@@ -21,6 +21,7 @@ css: pages
 <section class="panel dl__card">
 <h2>Other ways to get it</h2>
 <ul class="dl__files">
+<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Full installer</strong><span>Everything in one file, so it installs without fetching Portal as it goes. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
 {{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Zip file</strong><span>Unzip anywhere and run portallauncher.exe. Your instances still live in your user folder. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
 <li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>Older versions</strong><span>Every release, with its notes.</span></span>{{icon arrow-right}}</a></li>
 <li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Source code</strong><span>GPL-3.0. Build it yourself.</span></span>{{icon arrow-right}}</a></li>
@@ -28,7 +29,7 @@ css: pages
 </section>
 <section class="panel dl__card">
 <h2>Check the file</h2>
-<p class="muted">Every release is built in public from a commit you can read. The SHA-256 of the installer:</p>
+<p class="muted">Every release is built in public from a commit you can read. The SHA-256 of the full installer:</p>
 <p class="dl__hash"><code>{{release.sum}}</code></p>
 <p class="muted">In PowerShell, <code>Get-FileHash {{release.setup.name}}</code> should give the same. <a class="link" href="/help/check-your-download">A stronger check</a></p>
 </section>
