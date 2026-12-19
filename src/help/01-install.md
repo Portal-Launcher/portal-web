@@ -43,4 +43,4 @@ Paste either into the address bar of File Explorer to open it. To keep instances
 
 ## Coming from 2.0.1 or earlier
 
-The updater inside those versions cannot install 2.0.2, because the launcher's files changed names. Download the installer above and run it once. It replaces the old install, and the first start offers to bring your instances and accounts over from the old folder. The old folder is left as it was.
+The updater inside those versions cannot install 2.0.2 or newer, because the launcher's files changed names. Download the installer above and run it once. It replaces the old install, and the first start offers to bring your instances and accounts over from the old folder. The old folder is left as it was.
