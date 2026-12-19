@@ -29,7 +29,7 @@ Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company
 - One copy on disk of each mod, resource pack or shader file that several instances use.
 - A wardrobe for skins and capes, with a 3D model, a pixel painter and saved outfits.
 - Imports instances from Prism Launcher, MultiMC, PolyMC, the Modrinth App, CurseForge, the official Minecraft Launcher, GDLauncher, ATLauncher, XMCL and Technic. The other launcher keeps its own copy.
-- No telemetry and no analytics. Every service the launcher talks to is listed at https://portallauncher.com/help/what-is-sent
+- {{^accounts}}No telemetry and no analytics.{{/accounts}}{{#accounts}}No ads and no third-party analytics. Without a Portal account nothing is reported. With one, the player's play statistics (sessions, packs, and Minecraft's own counts from their worlds and servers) are kept with the account for their year in review, until they turn them off.{{/accounts}} Every service the launcher talks to is listed at https://portallauncher.com/help/what-is-sent
 
 ## Short answers
 
