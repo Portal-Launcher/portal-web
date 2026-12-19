@@ -14,5 +14,7 @@
     "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.0.2/PortalLauncher-Windows-MSVC-2.0.2.zip",
     "size": 152019153,
     "digest": "sha256:d9f56ef4a9cf7500f071ea6bd6a80f59b8b2e178af6d1a22fa92743c9d3f05ce"
-  }
+  },
+  "mac": false,
+  "linux": false
 }
