@@ -7,7 +7,7 @@ Portal runs on Windows 10 and Windows 11, and it is free. Its installer runs as 
 
 ## Download and run
 
-1. [Download the installer]({{release.setup.url}}) ({{release.setupSize}}).
+1. [Download the installer]({{release.web}}). It is small, and fetches the newest Portal as it installs. To have everything in one file instead, get the [full installer]({{release.setup.url}}) ({{release.setupSize}}).
 2. Open the file. Windows may show a blue box that says **Windows protected your PC**. Press **More info**, then **Run anyway**.
 3. Follow the installer. **Visual Studio Runtime** and **Start Menu Shortcut** are selected already. Select **Desktop Shortcut** if you want one on your desktop too. **Shell Association**, which is off, adds Portal to **Open with** for pack files. Either way, the installer makes Portal the app that opens `modrinth://` and `curseforge://` links.
 4. When it finishes, Portal is in your Start menu.

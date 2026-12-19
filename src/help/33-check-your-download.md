@@ -17,7 +17,7 @@ It answers with the commit and the workflow that built the file, or with an erro
 
 ## With a checksum
 
-GitHub lists a SHA-256 for every file on the [release page]({{release.url}}), and the installer's is on the [download page](/download). In PowerShell:
+GitHub lists a SHA-256 for every file on the [release page]({{release.url}}), and the full installer's is on the [download page](/download). In PowerShell:
 
 ```
 Get-FileHash {{release.setup.name}}

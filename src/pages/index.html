@@ -15,8 +15,8 @@ head: home-head
 <div class="step__copy" data-copy>
 <h1 class="display"><span class="sr">Portal Launcher. </span>Step<br>through.</h1>
 <p class="lead">Portal is a free launcher for Minecraft: Java Edition on Windows. Install modpacks from Modrinth and CurseForge, and stay on the same pack as your friends: when one of you updates it, everyone gets the update.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.setup.url}}" data-download>{{icon download}}Download for Windows</a><a class="btn btn--lg" href="/download">Other downloads</a></div>
-<p class="step__meta">Free and open source, built on Prism Launcher. Windows 10 and 11. Version {{release.version}}.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download>{{icon download}}Download for Windows</a><a class="btn btn--lg" href="/download">Other downloads</a></div>
+<p class="step__meta">Free and open source, built on Prism Launcher. Windows 10 and 11. Version {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Full installer</a>, {{release.setupSize}}.</p>
 <p class="step__meta step__warn">Windows may warn about the installer the first time. <a class="link" href="/help/check-your-download">Why, and how to check it</a></p>
 </div>
 <p class="step__line display display--m" data-line aria-hidden="true">Your world<br>is right there.</p>
@@ -167,7 +167,7 @@ head: home-head
 <div class="world__art last__art" aria-hidden="true">{{img w-portal sizes="100vw"}}</div>
 <div class="wrap last__in">
 <h2 class="display arrive">See you<br>on the other side</h2>
-<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.setup.url}}" data-download>{{icon download}}Download for Windows</a><a class="btn btn--lg" href="/help/install">How to install</a></div>
-<p class="step__meta arrive i2">{{release.setupSize}}. Version {{release.version}}, {{release.day}}.</p>
+<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download>{{icon download}}Download for Windows</a><a class="btn btn--lg" href="/help/install">How to install</a></div>
+<p class="step__meta arrive i2">Version {{release.version}}, {{release.day}}. <a class="link" href="{{release.setup.url}}" data-download>Full installer</a>, {{release.setupSize}}.</p>
 </div>
 </section>
