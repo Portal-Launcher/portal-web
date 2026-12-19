@@ -1,28 +1,35 @@
 title: Your year: play statistics
 section: Your game
-description: Let Portal keep count of when and what you play, see your year on the website, and turn it off or delete it whenever you like.
-keywords: statistics, stats, year in review, wrapped, play time, hours played, streak, tracking, opt in, turn off statistics, delete statistics
+description: What Portal keeps about your play, in your worlds and on servers, how to see your year on the website, and how to turn it off or delete it.
+keywords: statistics, stats, year in review, wrapped, play time, hours played, streak, blocks mined, servers, tracking, turn off statistics, delete statistics
 needs: accounts
 ---
-Portal can keep a record of your play and show you your year in Minecraft. It is off, and nothing is recorded, until you turn it on yourself.
+Portal keeps a record of your play with your [Portal account](/help/portal-account) and shows you your year in Minecraft. A new account starts with it on. You can turn it off, or delete what was kept, whenever you like.
 
-## What is recorded when it is on
+## What is recorded
 
-- When you played and for how long, in which pack, Minecraft version and mod loader.
+- When you played and for how long, in which pack, Minecraft version and mod loader, and the pack's mods.
 - How far your PC's clock is from UTC, so that a late night counts as night where you are. Not where you are.
-- Whether a session ended in a crash.
-- The counters Minecraft keeps for each world: blocks mined, distance walked, and the rest.
+- How a session ended, including a crash.
+- The public servers you joined, and the friends you played with.
+- The counts Minecraft keeps for you, such as blocks mined, distance walked and advancements earned, in your own worlds and [on servers](#on-servers).
+- Which Portal features you use, and what kind of PC you play on.
 
-Only you can see them. They are kept with your [Portal account](/help/portal-account).
+Never world names, seeds, coordinates or chat.
 
-## Turn it on
+You can see all of it on this website. So can Portal's admin, to find out why something breaks: the [privacy page](/privacy) says what the admin sees and how each look is written down.
 
-1. Open [your year](/stats) on this website. You need to be signed in: see [Your Portal account](/help/portal-account#sign-in-to-the-website).
-2. Press **Turn statistics on**.
+Sessions played without a connection wait on your PC and are sent with the next one.
 
-The same switch is on [your account page](/account), under **Privacy**, as **Play statistics**.
+## On servers
 
-While statistics are off, the account service refuses anything the launcher might send about your play. Once they are on, play something from Portal. Until then the page says **Nothing to show yet**.
+In a world on your PC, Minecraft writes its counts to a file, and Portal reads that file after the game closes. On a server the counts are kept by the server, so Portal adds a small helper of its own when it starts the game. It works with vanilla, Fabric, Forge and NeoForge on Minecraft 1.19 and newer. It is not a mod and never goes in your mods folder.
+
+The helper asks the server for your statistics the same way the game's Statistics screen does: about a minute after you join, then every 2 hours while you stay, and whenever you open that screen yourself. It sends nothing else, and it talks to nothing but the server you are on. What the server answers is kept in the instance's folder and sent with your statistics after the game closes.
+
+Realms are not counted yet.
+
+To leave the helper out of one instance, turn on **No Portal agent** in that instance's settings. With statistics off, it is left out of every instance.
 
 ## What the page shows
 
@@ -32,12 +39,19 @@ While statistics are off, the account service refuses anything the launcher migh
 - **What you played**, with **Minecraft versions** and **Mod loaders**, each by time.
 - **In the game**: the game's own counters, added up from the worlds you played that year.
 
-## Turn it off
+Open it at [your year](/stats). You need to be signed in: see [Your Portal account](/help/portal-account#sign-in-to-the-website).
 
-Press **Turn statistics off** at the bottom of the page, or switch off **Play statistics** on your account page. Portal stops recording when and what you play. What was gathered so far is kept until you delete it.
+## Turn it off or on
+
+- **In the launcher:** **Settings**, then **Portal account**, then **Keep my play statistics**.
+- **On this website:** **Play statistics** on [your account page](/account), under **Privacy**, or the button at the bottom of [your year](/stats).
+
+Turning it off stops the recording, and the account service refuses anything about your play while it is off. What was gathered so far is kept until you delete it.
+
+An account made before Portal 2.1.0 keeps the choice it had, so its statistics stay off until you turn them on.
 
 ## Delete what was gathered
 
-Press **Delete my statistics** at the bottom of the page. Every year gathered so far is removed, and this cannot be undone. Statistics stay on afterwards, and start again from nothing. To stop as well, turn them off.
+Press **Delete my statistics** at the bottom of [your year](/stats), or **Remove my statistics** in the launcher's **Portal account** settings. Every year gathered so far is removed, and this cannot be undone. The switch decides whether new ones are kept, so turn it off as well to stop.
 
 Deleting your whole account removes your statistics too. See [Download or delete your account data](/help/account-data).
