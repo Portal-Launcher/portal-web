@@ -15,7 +15,7 @@
 .step__portal { position: absolute; z-index: 2; max-width: none; image-rendering: pixelated; opacity: 0; transition: opacity 600ms var(--ease-strong); pointer-events: none; }
 .step__portal.is-live { opacity: 1; }
 
-.step.is-track { height: 420vh; }
+.step.is-track { height: 330vh; }
 .is-track .step__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; display: block; }
 /* under the portal here: the opening is drawn over the world and eats its way to it */
 .is-track .step__back { position: absolute; inset: 0; z-index: 1; padding: 0; visibility: hidden; background: var(--window); }
@@ -34,7 +34,7 @@
   .step__go { margin-top: 22px; }
   .step__go .btn { flex: 1 1 auto; }
   .step__meta { margin-top: 14px; font-size: 13px; }
-  .step.is-track { height: 360vh; }
+  .step.is-track { height: 290vh; }
 }
 
 .tour { padding-block: clamp(90px, 15vh, 190px) clamp(80px, 12vh, 150px); }
@@ -225,10 +225,10 @@
    not near enough to the window to be fetched with the first screen. Where it turns out not to run
    (no WebGL, a window it does not fit) the script marks it plain and it takes its own height. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .step:not(.is-plain) { height: 420vh; }
+  .js .step:not(.is-plain) { height: 330vh; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
-  .js .step:not(.is-plain) { height: 360vh; }
+  .js .step:not(.is-plain) { height: 290vh; }
 }
 /* the back of the opening, drawn once unseen so its layers exist before anybody scrolls */
 .is-track .step__back.is-warm:not(.is-shown) { visibility: visible; opacity: .002; }

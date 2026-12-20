@@ -49,7 +49,17 @@ if (links.length) {
     });
     links.forEach((a, i) => a.classList.toggle("is-here", i === at));
   };
-  addEventListener("scroll", mark, { passive: true });
+  // once a frame at most, however many scroll events arrive in it
+  let queued = 0;
+  addEventListener(
+    "scroll",
+    () =>
+      (queued ||= requestAnimationFrame(() => {
+        queued = 0;
+        mark();
+      })),
+    { passive: true },
+  );
   mark();
 }
 

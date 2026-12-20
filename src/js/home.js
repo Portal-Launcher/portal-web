@@ -59,10 +59,17 @@ const portal = new Portal(
 );
 
 const bar = $("[data-bar]");
-// over the opening the bar keeps its dark dress in the light theme too: the stage under it is dark
-const dress = () => bar.classList.toggle("is-night", step.getBoundingClientRect().bottom > 60);
+// over the opening the bar keeps its dark dress in the light theme too: the stage under it is dark.
+// Where the opening ends is kept, so a scroll only reads where the page is, and never asks for a layout.
+let stepEnd = 0;
+const reach = () => (stepEnd = step.offsetTop + step.offsetHeight),
+  dress = () => bar.classList.toggle("is-night", stepEnd - scrollY > 60);
+new ResizeObserver(() => {
+  reach();
+  dress();
+}).observe(step);
+reach();
 addEventListener("scroll", dress, { passive: true });
-addEventListener("resize", dress);
 dress();
 let end,
   from,
@@ -87,9 +94,42 @@ function measure() {
   const c = Math.max(w / ART.w, h / ART.h) * 1.02;
   from = { s: c, x: (w - ART.w * c) / 2 - ART.x * c, y: (h - ART.h * c) / 2 - ART.y * c };
 }
+// The opening ends a little before its run does, so the last of the scroll through it still moves something.
+const END = 0.9;
+// What the opening shows follows the scroll a few frames behind, the way a camera on a rail would: the steps
+// a mouse wheel comes in become one movement. The page itself scrolls natively; only the drawing eases.
+let goal = 0,
+  drawn = -1,
+  follow = 0,
+  then = 0;
+const at = () => clamp(scrollY / size.run) * END;
+function glide(now) {
+  follow = 0;
+  if (!step.classList.contains("is-track")) return;
+  const dt = then ? Math.min(50, now - then) : 16,
+    d = goal - drawn;
+  then = now;
+  // a jump (Home, End, a link) is not followed through every scene on the way
+  drawn = drawn < 0 || Math.abs(d) < 0.0005 || Math.abs(d) > 0.35 ? goal : drawn + d * (1 - Math.exp(-dt / 70));
+  draw(drawn);
+  if (drawn !== goal) follow = requestAnimationFrame(glide);
+  else then = 0;
+}
 function scroll() {
   if (!step.classList.contains("is-track")) return;
-  const p = clamp(scrollY / size.run);
+  goal = at();
+  follow ||= requestAnimationFrame(glide);
+}
+// draws the opening where the page is now, without easing toward it
+function jump() {
+  past = -1;
+  if (!step.classList.contains("is-track")) return;
+  cancelAnimationFrame(follow);
+  follow = then = 0;
+  goal = drawn = at();
+  draw(drawn);
+}
+function draw(p) {
   if (p === past) return;
   const before = past;
   past = p;
@@ -198,8 +238,7 @@ function warm() {
         const next = () => {
           if (scrollY > 4 || i >= at.length) {
             back.classList.remove("is-warm");
-            past = -1;
-            scroll();
+            jump();
             return;
           }
           move(at[i++]);
@@ -224,7 +263,7 @@ function arrange() {
   }
   portal.layout();
   measure();
-  scroll();
+  jump();
 }
 if (portal.able) {
   arrange();
@@ -233,8 +272,7 @@ if (portal.able) {
   painted(() =>
     portal.start().then((ok) => {
       if (ok) {
-        past = -1;
-        scroll();
+        jump();
         warm();
       } else arrange();
     }),
@@ -243,14 +281,12 @@ if (portal.able) {
   new ResizeObserver(() => {
     if (wanted() !== step.classList.contains("is-track")) return arrange();
     measure();
-    past = -1;
-    scroll();
+    jump();
   }).observe(stage);
   calm.addEventListener("change", arrange);
   document.fonts.ready.then(() => {
     portal.layout();
-    past = -1;
-    scroll();
+    jump();
   });
 }
 
