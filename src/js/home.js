@@ -94,38 +94,16 @@ function measure() {
   const c = Math.max(w / ART.w, h / ART.h) * 1.02;
   from = { s: c, x: (w - ART.w * c) / 2 - ART.x * c, y: (h - ART.h * c) / 2 - ART.y * c };
 }
-// What the opening shows follows the scroll a few frames behind, the way a camera on a rail would: the steps
-// a mouse wheel comes in become one movement. The page itself scrolls natively; only the drawing eases.
-let goal = 0,
-  drawn = -1,
-  follow = 0,
-  then = 0;
+// What the opening shows is drawn from where the page is, in the same frame: a mouse wheel's glide
+// (see _glide.js) moves the page and the opening together, and everything else scrolls natively.
 const at = () => clamp(scrollY / size.run);
-function glide(now) {
-  follow = 0;
-  if (!step.classList.contains("is-track")) return;
-  const dt = then ? Math.min(50, now - then) : 16,
-    d = goal - drawn;
-  then = now;
-  // a jump (Home, End, a link) is not followed through every scene on the way
-  drawn = drawn < 0 || Math.abs(d) < 0.0005 || Math.abs(d) > 0.35 ? goal : drawn + d * (1 - Math.exp(-dt / 70));
-  draw(drawn);
-  if (drawn !== goal) follow = requestAnimationFrame(glide);
-  else then = 0;
-}
 function scroll() {
-  if (!step.classList.contains("is-track")) return;
-  goal = at();
-  follow ||= requestAnimationFrame(glide);
+  if (step.classList.contains("is-track")) draw(at());
 }
-// draws the opening where the page is now, without easing toward it
+// draws the opening where the page is now, even if it was drawn there before
 function jump() {
   past = -1;
-  if (!step.classList.contains("is-track")) return;
-  cancelAnimationFrame(follow);
-  follow = then = 0;
-  goal = drawn = at();
-  draw(drawn);
+  scroll();
 }
 function draw(p) {
   if (p === past) return;
@@ -178,17 +156,23 @@ function move(p) {
   const x = mix(from.x, end.x, f),
     y = mix(from.y, end.y, f),
     drift = 1 + 0.05 * (1 - part(p, 0.1, 0.46));
-  picture.style.transform = `translate(${x + ART.x * s - (ART.w * s * (drift - 1)) / 2}px, ${y + ART.y * s - (ART.h * s * (drift - 1)) / 2}px) scale(${s * drift})`;
   shot.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
   const cut = inOut(part(p, 0.47, 0.74));
   const L = mix(0, x + CARD.x * s, cut),
     T = mix(0, y + CARD.y * s, cut),
     R = mix(0, size.w - (x + (CARD.x + CARD.w) * s), cut),
     B = mix(0, size.stage - (y + (CARD.y + CARD.h) * s), cut);
-  world.style.clipPath = cut ? `inset(${T}px ${R}px ${B}px ${L}px round ${CARD.r * s * cut}px)` : "none";
+  // The picture is cut down to its card by the edges of the box it sits in, with rounded corners, which the
+  // graphics card does for free; a clip-path would have to be painted again on every frame.
+  world.style.inset = `${T}px ${R}px ${B}px ${L}px`;
+  world.style.borderRadius = cut ? `${CARD.r * s * cut}px` : "";
+  picture.style.transform = `translate(${x + ART.x * s - (ART.w * s * (drift - 1)) / 2 - L}px, ${y + ART.y * s - (ART.h * s * (drift - 1)) / 2 - T}px) scale(${s * drift})`;
   const fade = 1 - part(p, 0.78, 0.86);
   world.style.opacity = fade;
   world.style.visibility = fade ? "" : "hidden";
+  // while the picture still fills the window the launcher under it cannot be seen, so it is not drawn:
+  // two big scaled pictures over each other are what a graphics card spends a frame on here
+  shot.style.visibility = cut || fade < 1 ? "" : "hidden";
 }
 // The opening pins its words in the window, so they have to fit it. Where they cannot (a page zoomed
 // far in, a phone on its side) the page is a plain one and they scroll like anything else.
@@ -276,6 +260,7 @@ if (portal.able) {
     }),
   );
   addEventListener("scroll", scroll, { passive: true });
+  addEventListener("glide", scroll);
   new ResizeObserver(() => {
     if (wanted() !== step.classList.contains("is-track")) return arrange();
     measure();

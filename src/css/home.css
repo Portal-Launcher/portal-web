@@ -22,7 +22,7 @@
 .is-track .step__back.is-shown { visibility: visible; }
 .is-track .step__shot, .is-track .step__world img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; margin: 0; will-change: transform; }
 .is-track .step__shot { width: 1440px; height: 900px; }
-.is-track .step__world { display: block; position: absolute; inset: 0; will-change: opacity; }
+.is-track .step__world { display: block; position: absolute; inset: 0; overflow: hidden; will-change: opacity; }
 .is-track .step__world img { width: 1194px; height: 672px; }
 .is-track .step__copy { position: absolute; inset: 0; height: 100svh; will-change: transform, opacity; }
 .is-track .step__line { display: block; position: absolute; z-index: 3; left: var(--gutter); bottom: 9vh; opacity: 0; color: #fff; text-shadow: 0 2px 30px rgb(20 5 20 / .5); pointer-events: none; }

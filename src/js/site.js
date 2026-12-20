@@ -1,5 +1,6 @@
 import * as sound from "./_sound.js";
 import { $, $$ } from "./_dom.js";
+import "./_glide.js";
 
 // tells the first script that this one arrived; without it, that script shows everything it had hidden for arrivals
 document.documentElement.classList.add("go");
