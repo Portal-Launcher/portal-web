@@ -1,19 +1,19 @@
 {
-  "version": "2.1.1",
-  "tag": "2.1.1",
+  "version": "2.1.2",
+  "tag": "2.1.2",
   "date": "2026-12-20",
-  "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/tag/2.1.1",
+  "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/tag/2.1.2",
   "setup": {
-    "name": "PortalLauncher-Setup-2.1.1.exe",
-    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.1.1/PortalLauncher-Setup-2.1.1.exe",
-    "size": 157236288,
-    "digest": "sha256:e0fd45110c3b62b80a4955a4f99ebc732800972dc3b5d93d79fa3ae4ecb38701"
+    "name": "PortalLauncher-Setup-2.1.2.exe",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.1.2/PortalLauncher-Setup-2.1.2.exe",
+    "size": 158199216,
+    "digest": "sha256:4353ee3c6421225bbad226a4c41a56bd28a8cc296336146124d17e90467b73bb"
   },
   "zip": {
-    "name": "PortalLauncher-Windows-MSVC-2.1.1.zip",
-    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.1.1/PortalLauncher-Windows-MSVC-2.1.1.zip",
-    "size": 154338267,
-    "digest": "sha256:74867701ded218f257a2663a245af9014bd14b3e31149941725a14e36844a7e7"
+    "name": "PortalLauncher-Windows-MSVC-2.1.2.zip",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.1.2/PortalLauncher-Windows-MSVC-2.1.2.zip",
+    "size": 155304014,
+    "digest": "sha256:109ab64646324dbd73210c8c300439a6f2f5b9ee331af7f6425e3963fd3c025f"
   },
   "mac": false,
   "linux": false
