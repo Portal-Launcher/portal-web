@@ -16,7 +16,8 @@ if (fold) {
 // The list of articles opens scrolled to the one being read, a third of the way down.
 const nav = document.querySelector(".helpnav"),
   here = nav?.querySelector("[aria-current]");
-if (here && nav.scrollHeight > nav.clientHeight) nav.scrollTop = here.offsetTop - nav.clientHeight / 3;
+if (here && nav.scrollHeight > nav.clientHeight && here.offsetTop + here.offsetHeight > nav.clientHeight)
+  nav.scrollTop = here.offsetTop - nav.clientHeight / 3;
 for (const pre of document.querySelectorAll(".prose pre")) {
   const b = document.createElement("button");
   b.type = "button";

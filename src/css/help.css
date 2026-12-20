@@ -99,7 +99,7 @@
 @media (pointer: coarse) { .helpnav__group a { padding-block: 12px; } }
 @media (pointer: coarse) { .crumb a { position: relative; } .crumb a::before { content: ""; position: absolute; inset: -5px -8px; } }
 /* the help index packs its cards in columns, so a short card does not leave a long one's height empty */
-@media (min-width: 821px) {
+@media (min-width: 640px) {
   .helpcards { display: block; columns: 3 300px; column-gap: 16px; }
   .helpcard { break-inside: avoid; margin-bottom: 16px; }
 }

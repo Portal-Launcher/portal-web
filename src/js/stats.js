@@ -108,8 +108,9 @@ function calendar(y) {
     max = Math.max(1, ...y.days.map((d) => d.seconds));
   const C = 13,
     G = 3,
-    left = 30,
-    topPad = 16,
+    // on a phone the labels are drawn larger, so they get more room
+    left = narrow.matches ? 46 : 30,
+    topPad = narrow.matches ? 26 : 16,
     offset = new Date(Date.UTC(y.year, 0, 1)).getUTCDay(),
     n = new Date(Date.UTC(y.year, 1, 29)).getUTCMonth() === 1 ? 366 : 365;
   const weeks = Math.ceil((n + offset) / 7),
@@ -141,7 +142,7 @@ function calendar(y) {
         yy = topPad + d.getUTCDay() * (C + G);
       // a month is named over the first week that starts in it, so a half that begins mid-month still names it
       if (d.getUTCDay() === 0 && d.getUTCDate() <= 7 && col < cols - 1)
-        s.append(svg("text", { x, y: 9 }, d.toLocaleDateString(undefined, { month: "short", timeZone: "UTC" })));
+        s.append(svg("text", { x, y: topPad - 7 }, d.toLocaleDateString(undefined, { month: "short", timeZone: "UTC" })));
       const cell = svg("rect", {
         class: got ? "cell" : "cell cell--0",
         x,
@@ -189,8 +190,8 @@ function clockGrid(y) {
     max = Math.max(1, ...y.hours.flat()),
     C = 15,
     G = 3,
-    left = 30,
-    topPad = 14,
+    left = narrow.matches ? 46 : 30,
+    topPad = narrow.matches ? 26 : 14,
     W = left + 24 * (C + G),
     H = topPad + 7 * (C + G);
   const s = svg("svg", {
@@ -200,7 +201,7 @@ function clockGrid(y) {
     }),
     order = [1, 2, 3, 4, 5, 6, 0],
     cells = [];
-  for (const t of [0, 6, 12, 18]) s.append(svg("text", { x: left + t * (C + G), y: 9 }, hour(t)));
+  for (const t of [0, 6, 12, 18]) s.append(svg("text", { x: left + t * (C + G), y: topPad - 5 }, hour(t)));
   order.forEach((wd, r) => {
     // every other day is named, as on the calendar, so the names have room
     if (r % 2 === 0) s.append(svg("text", { x: 0, y: topPad + r * (C + G) + C - 4 }, DAYS[wd].slice(0, 3)));
