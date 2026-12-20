@@ -94,15 +94,13 @@ function measure() {
   const c = Math.max(w / ART.w, h / ART.h) * 1.02;
   from = { s: c, x: (w - ART.w * c) / 2 - ART.x * c, y: (h - ART.h * c) / 2 - ART.y * c };
 }
-// The opening ends a little before its run does, so the last of the scroll through it still moves something.
-const END = 0.9;
 // What the opening shows follows the scroll a few frames behind, the way a camera on a rail would: the steps
 // a mouse wheel comes in become one movement. The page itself scrolls natively; only the drawing eases.
 let goal = 0,
   drawn = -1,
   follow = 0,
   then = 0;
-const at = () => clamp(scrollY / size.run) * END;
+const at = () => clamp(scrollY / size.run);
 function glide(now) {
   follow = 0;
   if (!step.classList.contains("is-track")) return;
