@@ -162,9 +162,22 @@ async function history() {
       .join("")
       .replace(/^## What's new[ \t]*\n/m, "");
   const m = safe(),
-    day = longDay;
-  return list
-    .filter((x) => /^\d+\.\d+\.\d+$/.test(x.version) && /^\d{4}-\d\d-\d\d$/.test(x.date))
+    day = longDay,
+    shown = list.filter((x) => /^\d+\.\d+\.\d+$/.test(x.version) && /^\d{4}-\d\d-\d\d$/.test(x.date));
+  // /releases.json: the same list for Portal's installer and updater, for when GitHub's API turns them away. Newest first.
+  writeFileSync(
+    join(dist, "releases.json"),
+    JSON.stringify(
+      shown.map((x) => ({
+        version: x.version,
+        tag: /^v?\d+\.\d+\.\d+$/.test(x.tag ?? "") ? x.tag : x.version,
+        published: x.date,
+        prerelease: false,
+        notes: own(x.notes).trim(),
+      })),
+    ),
+  );
+  return shown
     .map(
       (x) =>
         `<article class="rel" id="v${x.version}"><header><h2><a href="#v${x.version}">${x.version}</a></h2><time datetime="${x.date}">${day(x.date)}</time></header><div class="legal rel__notes">${m.read(own(x.notes)) || "<p>No notes.</p>"}<p class="rel__get"><a href="https://github.com/${config.repo}/releases/tag/${/^v?\d+\.\d+\.\d+$/.test(x.tag ?? "") ? x.tag : x.version}">Files and install notes for ${x.version}</a></p></div></article>`,

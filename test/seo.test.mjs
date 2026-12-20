@@ -207,3 +207,19 @@ test("no link inside the site is broken, down to the heading it points at", opt,
     }
   assert.deepEqual([...new Set(broken)], []);
 });
+
+test("the build serves releases.json for the installer: every release, newest first, in the agreed shape", opt, () => {
+  const list = JSON.parse(readFileSync(new URL("releases.json", dist), "utf8")),
+    num = (v) => v.split(".").map(Number),
+    after = (a, b) => num(a).reduce((r, n, i) => r || n - num(b)[i], 0) > 0;
+  assert.ok(list.length > 0);
+  assert.equal(list[0].version, JSON.parse(source("release.json")).version);
+  for (const [i, r] of list.entries()) {
+    assert.deepEqual(Object.keys(r), ["version", "tag", "published", "prerelease", "notes"]);
+    assert.match(r.version, /^\d+\.\d+\.\d+$/);
+    assert.match(r.published, /^\d{4}-\d\d-\d\d$/);
+    assert.equal(r.prerelease, false);
+    assert.equal(typeof r.notes, "string");
+    if (i) assert.ok(after(list[i - 1].version, r.version), `${list[i - 1].version} before ${r.version}`);
+  }
+});
