@@ -39,6 +39,13 @@ const ready = new IntersectionObserver(
 );
 $$("main img").forEach((i) => i.width >= 600 && ready.observe(i));
 
+// A long path breaks after a slash, never inside a name.
+for (const c of $$("main code")) {
+  if (c.children.length || c.closest("pre") || !/[\\/]\w/.test(c.textContent)) continue;
+  const parts = c.textContent.split(/(?<=[\\/])/);
+  c.replaceChildren(...parts.flatMap((t, i) => (i ? [document.createElement("wbr"), t] : [t])));
+}
+
 // sound
 const show = () => {
   for (const b of $$("[data-sound]")) {

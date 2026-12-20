@@ -78,3 +78,8 @@
   .dl__shot .shot::-webkit-scrollbar { display: none; }
   .dl__shot img { width: 213vw; max-width: none; }
 }
+/* a contents list taller than the window fades where it carries on */
+@media (min-width: 821px) { .legal-wrap > .toc { mask-image: linear-gradient(#000 calc(100% - 40px), transparent); padding-bottom: 36px; } }
+.legal code { overflow-wrap: break-word; }
+/* on a phone the picture sits closer to the cards above it and the footer below */
+@media (max-width: 700px) { .dl__rest { padding-bottom: 48px; } .dl__shot { padding-bottom: 64px; } }
