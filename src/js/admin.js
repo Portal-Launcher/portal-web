@@ -48,11 +48,12 @@ async function begin() {
   overview(first);
   days().catch(() => {});
 }
-$("[data-out]").addEventListener("click", () => leave(signOut));
+// signs this sign-in out, then in again, and comes back here
+$("[data-out]").addEventListener("click", () => leave(signOut, "/signin?next=/admin"));
 // signed out here or in another tab: stop showing what was on screen, and be a missing page again
 guard(() => location.reload());
 
-// Any call can run into the 12 hour limit.
+// Any call can find the sign-in too old for the admin page: the service says how old is too old.
 async function call(path, opt) {
   try {
     note();

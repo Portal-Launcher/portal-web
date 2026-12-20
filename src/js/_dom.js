@@ -179,7 +179,8 @@ export const failed = (e, again) =>
   h("p", { class: "empty", role: "alert" }, e.message, " ", h("button", { class: "link", type: "button", onclick: again }, "Try again"));
 
 // The Sign out button. Leaves only when the service confirms; otherwise says so, and offers to try again.
-export async function leave(signOut) {
+// `to` is where it goes after: the home page, or the sign-in page to sign straight back in.
+export async function leave(signOut, to = "/") {
   while (!(await signOut()))
     if (
       !(await ask({
@@ -190,5 +191,5 @@ export async function leave(signOut) {
       }))
     )
       return;
-  location.href = "/";
+  location.href = to;
 }

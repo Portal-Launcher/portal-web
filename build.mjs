@@ -20,6 +20,7 @@ const demo = process.argv.includes("--demo") ? (process.env.PORTAL_DEMO ?? "http
 if (demo) {
   process.env.PORTAL_API = "/api";
   process.env.PORTAL_ACCOUNTS = "1";
+  process.env.PORTAL_MICROSOFT ??= "1";
 }
 const { default: config } = await import("./site.config.mjs");
 const read = (p) => readFileSync(join(src, p), "utf8");
@@ -388,6 +389,7 @@ async function code() {
     define: {
       API: JSON.stringify(config.api),
       ACCOUNTS: String(config.accounts),
+      MICROSOFT: String(config.accounts && config.microsoft),
       REPO: JSON.stringify(config.repo),
       FILES: JSON.stringify(stamps()),
       // true only in a --demo build, so code meant for the demo is left out of the real site

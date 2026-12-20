@@ -16,8 +16,8 @@ needs: accounts
 
 <div class="card off" data-again hidden>
 <h2>Sign in again</h2>
-<p>The admin page only opens within 12 hours of signing in. Sign out, then sign in from the launcher again.</p>
-<div class="card__go"><button class="btn btn--primary" type="button" data-out>Sign out</button></div>
+<p>The admin page needs a recent sign-in, and this one is too old. {{#config.microsoft}}Sign in again here with Microsoft or a code from the launcher, and you come straight back to this page.{{/config.microsoft}}{{^config.microsoft}}Sign in again with a code from the launcher, and you come straight back to this page.{{/config.microsoft}}</p>
+<div class="card__go"><button class="btn btn--primary" type="button" data-out>Sign in again</button></div>
 </div>
 
 <div data-body>
