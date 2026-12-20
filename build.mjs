@@ -402,6 +402,14 @@ export async function run() {
   for (const d of ["fonts", "sound", "skins", "static"])
     if (existsSync(join(src, d))) cpSync(join(src, d), join(dist, d), { recursive: true });
   if (existsSync(join(src, "root"))) cpSync(join(src, "root"), dist, { recursive: true });
+  // a page that waits for accounts does not have its share picture out before it
+  if (!config.accounts)
+    for (const [dir, to] of [
+      ["pages", (f) => f.replace(/\.html$/, "")],
+      ["help", (f) => "help-" + f.replace(/^\d+-/, "").replace(/\.md$/, "")],
+    ])
+      for (const f of existsSync(join(src, dir)) ? readdirSync(join(src, dir)) : [])
+        if (parts(read(`${dir}/${f}`))[0].needs === "accounts") rmSync(join(dist, "static", "og", to(f) + ".jpg"), { force: true });
   const asset = await code();
   // the account pages may only call the service the policy names: a build where the two differ would ship pages that cannot sign in
   const policy = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"))
@@ -512,7 +520,7 @@ export async function run() {
   const full = (t) =>
     /Portal Launcher/.test(t)
       ? t
-      : /Minecraft/.test(t) || t.length > 25
+      : /Minecraft/.test(t) || t.length > 20
         ? `${t} · Portal Launcher`
         : `${t} · Portal Launcher, a Minecraft launcher`;
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
