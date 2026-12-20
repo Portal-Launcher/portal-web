@@ -393,16 +393,20 @@ const nearLook = new IntersectionObserver(
 nearLook.observe($("img", frame));
 
 // ---- the wardrobe, only once it is near ----
+// Starting a 3D view stalls the graphics card for a moment, so it waits for the page to rest:
+// it is woken a few screens early, and a pause in the scrolling on the way down is enough.
+const wardrobe = () => import("./_skin.js").then((m) => m.default($("[data-skin]"), $("[data-skins]"), $("[data-poses]"))),
+  rested = () =>
+    document.documentElement.classList.contains("is-scrolling")
+      ? setTimeout(rested, 120)
+      : (window.requestIdleCallback ?? setTimeout)(wardrobe, { timeout: 400 });
 const near = new IntersectionObserver(
   ([e]) => {
     if (e.isIntersecting) {
       near.disconnect();
-      (window.requestIdleCallback ?? setTimeout)(
-        () => import("./_skin.js").then((m) => m.default($("[data-skin]"), $("[data-skins]"), $("[data-poses]"))),
-        { timeout: 1200 },
-      );
+      rested();
     }
   },
-  { rootMargin: "1100px" },
+  { rootMargin: "2600px" },
 );
 near.observe($("[data-skin]"));
