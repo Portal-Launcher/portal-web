@@ -1,0 +1,57 @@
+# Portal Launcher
+
+> Portal Launcher is a free, open-source launcher for Minecraft: Java Edition, for {{os.names}}, made for playing modpacks with friends. One person updates a shared modpack, and everyone else's copy is brought up to date the next time they press Play. It installs modpacks and mods from Modrinth and CurseForge, and runs Fabric, Forge, NeoForge and Quilt. It is built on Prism Launcher and licensed GPL-3.0.
+
+Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company behind it. It is not affiliated with Mojang, Microsoft or the Prism Launcher project, and it is not related to Valve's game Portal.
+
+## Facts
+
+- Name: Portal Launcher. Website: https://portallauncher.com. Source code: https://github.com/Portal-Launcher/PortalLauncher
+- What it is: a Minecraft: Java Edition launcher, a program that installs Minecraft, mod loaders, mods and modpacks, and starts the game
+- Price: free, with no ads, no paid tier and nothing to buy. Open source under GPL-3.0
+- Platforms: Windows 10 and Windows 11 on 64-bit PCs{{#os.mac}}; macOS 13 or newer, on Apple silicon and Intel Macs{{/os.mac}}{{#os.linux}}; Linux on x86_64, as an AppImage{{/os.linux}}{{#os.windowsOnly}}. macOS and Linux are coming back, and are not out yet{{/os.windowsOnly}}
+- Not for: Bedrock Edition, consoles or phones
+- Mod loaders: Fabric, Forge, NeoForge and Quilt, or plain (vanilla) Minecraft
+- Mod sources: Modrinth and CurseForge, side by side in one search
+- Built on: Prism Launcher, a fork of PolyMC and MultiMC, with a new interface of its own
+- Minecraft sign-in: a Microsoft account that owns Minecraft: Java Edition, signed in on Microsoft's own page. Portal never sees the password
+- Current version: {{release.version}}, released {{release.day}}
+
+## What it does
+
+- Shared modpacks that stay the same for a whole group of friends: mods at exact versions, the Minecraft version and mod loader, resource packs and, if the owner chooses, config files. Members can read what changed and the owner's note. Sharing uses Modrinth's Shared Instances service and a free Modrinth account, so the same invite link works in the Modrinth App.
+{{^accounts}}- A friends list from your Modrinth account: who is in a game, online or offline, and which pack they are playing. If it is a pack you share, one press starts your copy.
+{{/accounts}}{{#accounts}}- Friends on your Portal account, which is your Minecraft account, with nothing else to sign up for: add friends by their Minecraft name, and see who is online and what they are playing.
+- Joining a friend's single-player world from the launcher, with no server to rent. Only friends the host lets in can join. The two PCs connect directly, and a relay carries the connection when a network does not allow that.
+- The settings and lists you choose, kept in step between your PCs.
+{{/accounts}}- Crash help: after a crash, Portal says what went wrong in one sentence and puts the fix on a button. When the log does not say, it finds the mod that breaks the game by turning off half the mods at a time.
+- Mod updates you can review before taking them, hold at a version, skip one version of, and undo from a history.
+- One copy on disk of each mod, resource pack or shader file that several instances use.
+- A wardrobe for skins and capes, with a 3D model, a pixel painter and saved outfits.
+- Imports instances from Prism Launcher, MultiMC, PolyMC, the Modrinth App, CurseForge, the official Minecraft Launcher, GDLauncher, ATLauncher, XMCL and Technic. The other launcher keeps its own copy.
+- {{^accounts}}No telemetry and no analytics.{{/accounts}}{{#accounts}}No ads and no third-party analytics. Without a Portal account nothing is reported. With one, the player's play statistics (sessions, packs, and Minecraft's own counts from their worlds and servers) are kept with the account for their year in review, until they turn them off.{{/accounts}} Every service the launcher talks to is listed at https://portallauncher.com/help/what-is-sent
+
+## Short answers
+
+- Is Portal Launcher free? Yes, with no ads and nothing to buy. It is open source under GPL-3.0.
+- Is Portal Launcher safe? It is open source, and every release is built in public by GitHub Actions with a signed build provenance attestation that anyone can check. Portal never sees your Microsoft password. The installer is not code signed yet, so Windows warns before running it.
+- Does it work with CurseForge modpacks? Yes. It installs modpacks and mods from CurseForge and Modrinth, and imports instances from the CurseForge app.
+- Is it made by Mojang? No. It is not an official Minecraft product, and it is not affiliated with Mojang or Microsoft.
+- Does it work on Mac or Linux? {{#os.every}}Yes. Portal Launcher runs on Windows 10 and 11, on macOS 13 or newer (Apple silicon and Intel), and on Linux as an AppImage.{{/os.every}}{{^os.every}}Not yet. Version {{release.version}} runs on {{os.names}} only. macOS and Linux are coming back. A pack shared from Portal Launcher also opens in the Modrinth App, so friends on other systems can play the same pack.{{/os.every}}
+- How is it different from Prism Launcher? Portal Launcher is built on Prism Launcher and keeps what it can do, with a new interface, shared modpacks, {{#accounts}}friends, joining friends' worlds, {{/accounts}}crash help and reviewed mod updates. It imports Prism instances and accounts in one step.
+
+## Links
+
+- [Download](https://portallauncher.com/download): {{os.names}}
+- [Help](https://portallauncher.com/help): guides to every part of the launcher
+- [Questions and answers](https://portallauncher.com/faq)
+- [Share a pack with friends](https://portallauncher.com/help/share-a-pack)
+- [Friends](https://portallauncher.com/help/friends)
+{{#accounts}}- [Friends on Portal, and joining their worlds](https://portallauncher.com/help/portal-friends)
+{{/accounts}}- [Fix a crash](https://portallauncher.com/help/fix-a-crash)
+- [Move in from another launcher](https://portallauncher.com/help/move-in)
+- [What Portal sends, and to whom](https://portallauncher.com/help/what-is-sent)
+- [System requirements](https://portallauncher.com/requirements)
+- [What's new](https://portallauncher.com/changelog)
+- [About, and who makes it](https://portallauncher.com/about)
+- [Source code](https://github.com/Portal-Launcher/PortalLauncher)

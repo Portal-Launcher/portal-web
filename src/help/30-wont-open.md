@@ -49,7 +49,7 @@ Portal keeps your instances and settings in `%APPDATA%\PortalLauncher`, and cann
 
 ## You are on 2.0.1 or earlier and the update fails
 
-The updater inside those versions cannot install 2.0.2. Download the installer and run it once. See [Install Portal](/help/install).
+The updater inside those versions cannot install 2.0.2 or newer. Download the installer and run it once. See [Install Portal](/help/install).
 
 ## Find the launcher's own log
 

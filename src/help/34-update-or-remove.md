@@ -11,7 +11,7 @@ To check by hand, press **Ctrl K**, type **update**, and choose **Check for a ne
 
 How often Portal looks, and whether it gets finished releases or early ones, is in **Settings**, under **General**. See [Get new versions early](/help/beta-channel).
 
-> **From 2.0.1 or earlier,** the built-in updater cannot install 2.0.2. [Download the installer]({{release.setup.url}}) and run it once. See [Install Portal](/help/install).
+> **From 2.0.1 or earlier,** the built-in updater cannot install 2.0.2 or newer. [Download the installer]({{release.setup.url}}) and run it once. See [Install Portal](/help/install).
 
 ## Removing
 

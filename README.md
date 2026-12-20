@@ -82,6 +82,20 @@ The world scenes behind the home page are made with AI image generation, and the
 
 The build asks GitHub for the latest release and puts its version, size and checksum on the pages, falling back to `src/release.json` when GitHub cannot be reached. Redeploy after a release to pick it up.
 
+Which systems the pages name comes from the release too: macOS once it has a Mac disk image, Linux once it has an AppImage. Until then the pages, `llms.txt` and the structured data say Windows. `PORTAL_PLATFORMS=all npm run dev` shows the site as it will be once both are out.
+
+Text files in `src/root`, such as `llms.txt`, are filled in like pages, so `{{release.version}}` and `{{#accounts}}…{{/accounts}}` work there too.
+
+## Telling search engines
+
+Bing, and through it ChatGPT search, as well as Yandex, Seznam and Naver, take a list of changed pages through [IndexNow](https://www.indexnow.org). After a deploy is live, build the same commit and run:
+
+```
+node tools/indexnow.mjs --changed
+```
+
+That sends the pages whose `lastmod` in the sitemap is from the last two days. `--since 2026-12-01` picks the date, no `--changed` sends every page, and `--dry` prints what would be sent without sending it. The key is the file named with 32 hex characters in `src/root`, which the site serves at its root so the search engines can check it. The script never runs as part of a build or a test.
+
 ## Accounts
 
 The sign-in, account, year in Portal and admin pages talk to the accounts service in `portal-api`. They are only built when accounts are on:

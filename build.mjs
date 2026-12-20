@@ -51,6 +51,27 @@ function sound(r) {
     url: `https://github.com/${config.repo}/releases/tag/${tag}`,
     setup: file(r.setup, /Setup.*\.exe$/i),
     zip: r.zip ? file(r.zip, /\.zip$/i) : null,
+    // whether the release has a Mac disk image and a Linux AppImage, so the pages only name the systems it is out for
+    mac: r.mac === true,
+    linux: r.linux === true,
+  };
+}
+// What the pages say about the systems Portal runs on, from what the newest release has.
+// PORTAL_PLATFORMS=all previews the pages as they will be once a release has the Mac and Linux builds.
+function systems(rel) {
+  const all = process.env.PORTAL_PLATFORMS === "all",
+    mac = all || rel.mac,
+    linux = all || rel.linux;
+  const names = ["Windows", mac && "macOS", linux && "Linux"].filter(Boolean);
+  return {
+    mac,
+    linux,
+    every: mac && linux,
+    windowsOnly: !mac && !linux,
+    // "Windows", "Windows and Linux", "Windows, macOS and Linux"
+    names: names.length > 2 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names.join(" and "),
+    // for SoftwareApplication's operatingSystem
+    schema: ["Windows 10", "Windows 11", mac && "macOS 13 or newer", linux && "Linux"].filter(Boolean).join(", "),
   };
 }
 // The newest release, asked for at build time. The copy in the repository is used when GitHub cannot be reached.
@@ -80,6 +101,8 @@ async function latest() {
       url: j.html_url,
       setup: pick(setup),
       zip: pick(zip),
+      mac: !!find(/macOS.*\.dmg$/i),
+      linux: !!find(/Linux.*\.AppImage$/i),
     });
     keep("release.json", release);
   } catch (e) {
@@ -386,9 +409,17 @@ export async function run() {
       setupSize: megabytes(rel.setup.size),
       zipSize: rel.zip ? megabytes(rel.zip.size) : "",
       day: longDay(rel.date),
+      month: new Date(rel.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }),
       sum: (rel.setup.digest ?? "").replace(/^sha256:/, ""),
+      // the small installer that fetches the newest Portal as it installs: one address that never changes, on its own release
+      web: `https://github.com/${config.repo}/releases/download/installer/PortalLauncherInstaller.exe`,
     },
+    os: systems(rel),
   };
+  // text files served at the root, such as llms.txt, may use the same values as the pages
+  if (existsSync(join(src, "root")))
+    for (const f of readdirSync(join(src, "root")).filter((f) => f.endsWith(".txt")))
+      writeFileSync(join(dist, f), render(read(`root/${f}`).replace(/\r/g, ""), base));
   const layout = read("partials/layout.html"),
     urls = [],
     changed = {};
@@ -683,7 +714,7 @@ if (serve) {
     ".woff2": "font/woff2",
     ".mp3": "audio/mpeg",
     ".xml": "application/xml",
-    ".txt": "text/plain",
+    ".txt": "text/plain; charset=utf-8",
     ".webmanifest": "application/manifest+json",
   };
   const port = Number(process.env.PORT ?? 3000);
