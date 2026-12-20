@@ -130,14 +130,38 @@ async function latest() {
 
 // Every release and its notes, for /changelog. Kept in the repository too, for when GitHub cannot be reached.
 async function history() {
-  let list = JSON.parse(read("releases.json"));
+  let list = JSON.parse(read("releases.json")),
+    // /releases.json for Portal's installer and updater, for when GitHub's API turns them away: GitHub's own answer,
+    // cut down to the fields they read, drafts left out, newest first (libraries/portal-update/README.md in the launcher)
+    feed = JSON.parse(read("releases-feed.json"));
   try {
     const r = await fetch(`https://api.github.com/repos/${config.repo}/releases?per_page=40`, {
       headers: { accept: "application/vnd.github+json" },
       signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) throw new Error(r.status);
-    const got = (await r.json())
+    const all = await r.json(),
+      out = all
+        .filter((x) => !x.draft)
+        .map((x) => ({
+          tag_name: x.tag_name,
+          draft: false,
+          prerelease: !!x.prerelease,
+          published_at: x.published_at,
+          html_url: x.html_url,
+          body: x.body ?? "",
+          assets: (x.assets ?? []).map((a) => ({
+            name: a.name,
+            size: a.size,
+            browser_download_url: a.browser_download_url,
+            digest: a.digest ?? null,
+          })),
+        }));
+    if (out.length) {
+      feed = out;
+      keep("releases-feed.json", feed);
+    }
+    const got = all
       .filter((x) => !x.draft && !x.prerelease && /^v?\d+\.\d+\.\d+$/.test(x.tag_name))
       .map((x) => ({
         version: x.tag_name.replace(/^v/, ""),
@@ -164,19 +188,7 @@ async function history() {
   const m = safe(),
     day = longDay,
     shown = list.filter((x) => /^\d+\.\d+\.\d+$/.test(x.version) && /^\d{4}-\d\d-\d\d$/.test(x.date));
-  // /releases.json: the same list for Portal's installer and updater, for when GitHub's API turns them away. Newest first.
-  writeFileSync(
-    join(dist, "releases.json"),
-    JSON.stringify(
-      shown.map((x) => ({
-        version: x.version,
-        tag: /^v?\d+\.\d+\.\d+$/.test(x.tag ?? "") ? x.tag : x.version,
-        published: x.date,
-        prerelease: false,
-        notes: own(x.notes).trim(),
-      })),
-    ),
-  );
+  writeFileSync(join(dist, "releases.json"), JSON.stringify(feed));
   return shown
     .map(
       (x) =>
