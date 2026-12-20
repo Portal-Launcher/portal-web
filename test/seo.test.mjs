@@ -133,8 +133,16 @@ test("every piece of structured data parses and has what its type needs", opt, (
         assert.ok(o.sameAs.includes(u), u);
     },
     WebSite: (o) => (filled(o.name, "name"), filled(o.url, "url")),
+    Organization: (o) => {
+      assert.equal(o.name, "Portal Launcher");
+      assert.match(o.logo?.url ?? "", /^https:\/\/portallauncher\.com\/static\/brand\/portal-launcher-logo-1024\.png$/);
+      assert.equal(o.logo.width, 1024);
+      assert.equal(o.logo.height, 1024);
+      assert.ok(existsSync(new URL("../src" + new URL(o.logo.url).pathname, import.meta.url)), "the logo file is there");
+      assert.ok(o.sameAs.includes("https://github.com/Portal-Launcher/PortalLauncher"));
+    },
     FAQPage: (o) => {
-      assert.ok(o.mainEntity.length >= 10, "questions");
+      assert.ok(o.mainEntity.length >= 3, "questions");
       for (const q of o.mainEntity) {
         assert.equal(q["@type"], "Question");
         filled(q.name, "a question");
@@ -164,7 +172,19 @@ test("every piece of structured data parses and has what its type needs", opt, (
       need[o["@type"]](o);
       seen.add(`${name} ${o["@type"]}`);
     }
+  // the questions page asks plenty; a guide asks at least a few
+  assert.ok(graph(page("faq.html")).find((o) => o["@type"] === "FAQPage").mainEntity.length >= 10, "faq.html: questions");
   for (const want of [
+    "index.html Organization",
+    "press.html Organization",
+    "best-minecraft-launcher.html FAQPage",
+    "best-minecraft-launcher.html BreadcrumbList",
+    "best-minecraft-launcher-for-friends.html FAQPage",
+    "portal-vs-modrinth-app.html FAQPage",
+    "portal-vs-prism-launcher.html FAQPage",
+    "portal-vs-gdlauncher.html FAQPage",
+    "modrinth-shared-instances.html FAQPage",
+    "minecraft-launcher-without-ads.html FAQPage",
     "index.html SoftwareApplication",
     "download.html SoftwareApplication",
     "index.html Person",
@@ -223,4 +243,32 @@ test("the build serves releases.json for the installer: GitHub's release list cu
       assert.match(a.browser_download_url, /^https:\/\/github\.com\//);
     }
   }
+});
+
+test("the logo files reviewers and other sites take are there, square and large", opt, () => {
+  for (const f of ["favicon.ico", "static/logo-48.png", "static/logo-96.png", "static/brand/portal-launcher-brand.zip"])
+    assert.ok(existsSync(new URL(f, dist)), f);
+  for (const [f, size] of [
+    ["static/brand/portal-launcher-logo-1024.png", 1024],
+    ["static/brand/portal-launcher-logo-on-dark-1024.png", 1024],
+    ["static/brand/portal-launcher-logo-512.png", 512],
+  ]) {
+    const png = readFileSync(new URL(f, dist));
+    assert.equal(png.readUInt32BE(16), size, `${f}: width`);
+    assert.equal(png.readUInt32BE(20), size, `${f}: height`);
+  }
+  const ico = readFileSync(new URL("favicon.ico", dist));
+  assert.equal(ico.readUInt16LE(2), 1, "favicon.ico is an icon");
+  assert.deepEqual(
+    [0, 1, 2].map((i) => ico.readUInt8(6 + 16 * i)),
+    [16, 32, 48],
+  );
+  const head = page("index.html");
+  assert.match(head, /<link rel="icon" href="\/favicon\.ico"/);
+  assert.match(head, /<link rel="apple-touch-icon" href="\/static\/logo-180\.png">/);
+});
+
+test("every picture on every page says what it shows", opt, () => {
+  for (const [name, html] of pages)
+    for (const [img] of html.matchAll(/<img\b[^>]*>/g)) assert.match(img, /\salt="[^"]+"/, `${name}: ${img.slice(0, 120)}`);
 });

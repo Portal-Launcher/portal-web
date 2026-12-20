@@ -144,3 +144,12 @@
   .compare tbody th { width: 104px; }
   .compare:not(.is-end) { mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 }
+
+/* the press kit: each logo file as a tile, shown on the background it is made for */
+.kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 20px; }
+.kit a { display: grid; gap: 10px; padding: 14px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--fast) var(--ease); }
+.kit a:hover { background: var(--hover); }
+.kit img { width: 100%; height: 150px; object-fit: contain; border-radius: var(--r); background: var(--sunken); padding: 12px; }
+.kit .kit--dark img { background: #0b0911; } .kit .kit--light img { background: #f3f0f8; }
+.kit strong { display: block; font-weight: 600; color: var(--text); font-size: 15px; } .kit span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+.kit__all { margin-top: 18px; }

@@ -521,7 +521,7 @@ export async function run() {
     dateModified: rel.date,
     downloadUrl: `${config.origin}/download`,
     softwareRequirements: "Minecraft: Java Edition, on a Microsoft account that owns it",
-    image: `${config.origin}/static/logo-512.png`,
+    image: `${config.origin}/static/brand/portal-launcher-logo-1024.png`,
     ...(existsSync(join(src, "img/home.webp")) ? { screenshot: config.origin + stamp("img/home.webp") } : {}),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     isAccessibleForFree: true,
@@ -532,14 +532,39 @@ export async function run() {
     keywords:
       "Minecraft launcher, Minecraft: Java Edition, modpacks, play modpacks with friends, shared modpacks, Modrinth, CurseForge, Fabric, Forge, NeoForge, Quilt, Prism Launcher",
   };
+  // The project as search engines show it, with the logo they put beside it. It is one person's project, so its
+  // founder is the maker, and it has no address or phone.
+  const project = {
+    "@type": "Organization",
+    "@id": `${config.origin}/#project`,
+    name: "Portal Launcher",
+    alternateName: "Portal",
+    url: `${config.origin}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${config.origin}/static/brand/portal-launcher-logo-1024.png`,
+      width: 1024,
+      height: 1024,
+    },
+    image: `${config.origin}/static/brand/portal-launcher-logo-1024.png`,
+    founder: { "@id": maker["@id"] },
+    sameAs: [`https://github.com/${config.repo.split("/")[0]}`, `https://github.com/${config.repo}`],
+  };
+  app.publisher = { "@id": project["@id"] };
   const site = {
     "@type": "WebSite",
     "@id": `${config.origin}/#site`,
     name: "Portal Launcher",
     alternateName: "Portal",
     url: `${config.origin}/`,
+    publisher: { "@id": project["@id"] },
   };
-  const facts = { home: [site, app, maker], app: [app, maker], person: [maker] };
+  const facts = {
+    home: [site, project, app, maker],
+    app: [app, project, maker],
+    person: [maker],
+    brand: [project, maker],
+  };
   // "Portal" alone is also a game, so every title says what this Portal is, once, and no more than it needs to
   // and stays near the 60 characters a search result shows
   const full = (t) =>
@@ -596,18 +621,20 @@ export async function run() {
         () =>
           `<div class="wrap legal-wrap"><nav class="toc" aria-label="On this page"><p class="toc__h">On this page</p>${heads.map((m) => `<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, "")}</a>`).join("")}</nav><div class="legal">`,
       );
-    if (meta.ld === "faq")
+    // a page's questions are its headings that end in a question mark, each answered by the paragraphs under it
+    const kinds = (meta.ld ?? "").split(" ").filter(Boolean);
+    if (kinds.includes("faq"))
       data.head += ld({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: [...data.content.matchAll(/<h2 id="[^"]+">(.*?)<\/h2>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
+        mainEntity: [...data.content.matchAll(/<h2 id="[^"]+">([^<]*?\?)<\/h2>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
           "@type": "Question",
           name: text(m[1]),
           // the answer as it reads, without the "more on this" link that ends a paragraph
           acceptedAnswer: { "@type": "Answer", text: text(m[2].replace(/\s*<a class="link"[^>]*>[^<]*<\/a><\/p>/g, "</p>")) },
         })),
       });
-    for (const kind of (meta.ld ?? "").split(" ").filter((k) => k && k !== "faq")) {
+    for (const kind of kinds.filter((k) => k !== "faq")) {
       if (!facts[kind]) throw new Error(`${path} asks for structured data called ${kind}`);
       data.head += ld({ "@context": "https://schema.org", "@graph": facts[kind] });
     }
@@ -767,6 +794,14 @@ export async function run() {
     if (meta.needs === "accounts" && !config.accounts) continue;
     const html = write(name, meta, body, {
       source: `src/pages/${f}`,
+      // a guide or a comparison sits under the guides page, for the trail search results show above its title
+      crumbs:
+        meta.crumb === "guides"
+          ? [
+              ["Guides", "/guides"],
+              [meta.title, `/${name}`],
+            ]
+          : undefined,
       helpIndex: index,
       changelog: notes,
       changed: ["index", "download", "changelog"].includes(name) ? rel.date : undefined,

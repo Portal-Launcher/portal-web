@@ -78,6 +78,18 @@ node tools/placeholders.mjs
 
 The world scenes behind the home page are made with AI image generation, and the credits page says so. `tools/og.html` is the picture shown when the site is shared: open it at 1200 by 630 and save it as `src/static/og.jpg`.
 
+A new page shares the site's own picture until it has one of its own. `node build.mjs && node tools/og.mjs` makes the missing ones from `tools/og.html`, with each page's title on it. It needs Chrome or Edge.
+
+## Logos
+
+The logo files are cut from the launcher's own banner art, so they always match the app's icon:
+
+```
+node tools/brand.mjs <launcher repo>
+```
+
+That writes the press kit in `src/static/brand` (square logos up to 1024 by 1024, the wordmark, and all of them in one zip), the 48 and 96 pixel favicons in `src/static`, and `src/root/favicon.ico`. The [press page](https://portallauncher.com/press) offers them for download, and the structured data names the 1024 logo, so search engines show it beside the site.
+
 ## A new release of Portal
 
 The build asks GitHub for the latest release and puts its version, size and checksum on the pages, falling back to `src/release.json` when GitHub cannot be reached. Redeploy after a release to pick it up.
