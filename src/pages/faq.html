@@ -1,8 +1,8 @@
 title: Questions and answers
-seo: Questions and answers (FAQ)
-keywords: faq, questions, answers, cost, price, pay, refund, donate, free, safe, is it safe, virus, mojang, official, microsoft, mac, linux, curseforge modpacks, join my world, friends join, realms, lan, controller, gamepad, windows 7, windows 8, 32-bit, modrinth app, curseforge app
+seo: Minecraft launcher FAQ
+keywords: faq, questions, answers, cost, price, pay, refund, donate, free, safe, is it safe, virus, java, install java, sign in, login, microsoft account, mojang, official, microsoft, mac, linux, curseforge modpacks, join my world, friends join, realms, lan, controller, gamepad, windows 7, windows 8, 32-bit, modrinth app, curseforge app
 ld: faq
-description: Short answers about Portal Launcher, the Minecraft launcher: whether it is free and safe, what it runs on, CurseForge modpacks, playing with friends, and where to get help.
+description: Short answers about Portal Launcher: is it free and safe, does it need Java, how Microsoft sign-in works, mod loaders, CurseForge packs, moving from Prism.
 css: pages
 ---
 <div class="wrap page-head">
@@ -17,13 +17,13 @@ css: pages
 <p>Every release is built in public by GitHub Actions from source code anyone can read, and you can check that your download is exactly the file that was built. You sign in to Minecraft on Microsoft's own page, so Portal never sees your password. {{^accounts}}The launcher has no telemetry, and every{{/accounts}}{{#accounts}}The launcher has no ads and no third-party analytics, and every{{/accounts}} service it talks to is listed. <a class="link" href="/help/what-is-sent">What Portal sends, and to whom</a></p>
 <p>Windows warns about the installer the first time because it is not code signed yet. That warning is about the missing certificate, not about what is inside. <a class="link" href="/help/check-your-download">Check your download</a></p>
 
-<h2 id="mojang">Is it made by Mojang?</h2>
+<h2 id="mojang">Is Portal Launcher made by Mojang?</h2>
 <p>No. Portal Launcher is not an official Minecraft product, and it is not approved by or associated with Mojang or Microsoft. It is made by one person, Tinsley Devers. It still signs you in through Microsoft and downloads the game from Mojang's own servers, the same as the official launcher. <a class="link" href="/about">Who makes it</a></p>
 
 <h2 id="mac-linux">Does Portal Launcher work on Mac or Linux?</h2>
 {{#os.every}}<p>Yes. Portal Launcher runs on Windows 10 and 11, on macOS 13 or newer on Apple silicon and Intel Macs, and on Linux as an AppImage. <a class="link" href="/download">Download</a></p>{{/os.every}}{{^os.every}}<p>Not yet. Portal Launcher {{release.version}} runs on Windows 10 and Windows 11, on 64-bit PCs. macOS and Linux are coming back. Until then, a pack shared from Portal also opens in the Modrinth App, so friends on a Mac or on Linux can still play the same pack as you. <a class="link" href="/help/not-on-windows">Not on Windows</a></p>{{/os.every}}
 
-<h2 id="curseforge">Does it work with CurseForge modpacks?</h2>
+<h2 id="curseforge">Does Portal Launcher work with CurseForge modpacks?</h2>
 <p>Yes. Discover has CurseForge and Modrinth side by side: find a CurseForge modpack and press Install, and Portal makes the instance and fills it. A pack you already have in the CurseForge app can be copied over the first time Portal starts. A few CurseForge mods have to be fetched in your browser, and Portal walks you through those. <a class="link" href="/curseforge-app-alternative">Portal Launcher as a CurseForge app alternative</a></p>
 
 <h2 id="join-world">Can my friends join my world?</h2>
@@ -38,17 +38,23 @@ css: pages
 <h2 id="own-minecraft">Do I need to own Minecraft?</h2>
 <p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition, on Microsoft's own page, and Portal will not start the full game for an account that does not own it. You can add an offline account with a name of your choice, but only after an account that owns the game is signed in. <a class="link" href="/help/install">Install Portal</a></p>
 
+<h2 id="sign-in">How does signing in with Microsoft work?</h2>
+<p>Portal shows a short code and opens Microsoft's own sign-in page in your browser. You type the code there and sign in, and your account appears in Portal with your player's name. Your password goes to Microsoft and never passes through Portal. You can add more than one account, and <strong>Sign out</strong> forgets one on this PC without touching the account itself. <a class="link" href="/help/minecraft-accounts">Minecraft accounts</a></p>
+
+<h2 id="java">Do I need to install Java?</h2>
+<p>No. Portal downloads the right Java for each Minecraft version and keeps it up to date, because different versions of Minecraft need different versions of Java. If a pack asks for a particular Java, you can pick one already on your PC, or have Portal download it. <a class="link" href="/help/memory-and-java">Memory and Java</a></p>
+
 <h2 id="prism">How is it different from Prism Launcher?</h2>
 <p>Portal is a fork of Prism Launcher, and much of what happens underneath is still Prism's work. Portal adds a new window (Home, Library, Discover, Wardrobe and Friends), packs you share with friends that stay the same for everybody, a review before mods update with a history you can undo from, help after a crash, and one stored copy of each mod however many instances use it.</p>
 <p>Prism Launcher runs on Mac and Linux as well, and a team of people makes it. Portal is {{#os.windowsOnly}}Windows only for now, and {{/os.windowsOnly}}made by one person. Prism's classic window still ships with Portal: start Portal with <code>--classic</code> to use it. Portal is not endorsed by or affiliated with the Prism Launcher project. <a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/README.md#differences-from-prism-launcher">The full list of differences</a></p>
 
 <h2 id="other-apps">How is it different from the Modrinth App and the CurseForge app?</h2>
-<p>Each of those installs from its own catalog. Portal installs mods and packs from both, and adds a review of what an update would change, a way to find the mod behind a crash, and a wardrobe for skins. A pack you share from Portal opens in the Modrinth App, because it is the same service underneath. <a class="link" href="/compare">Portal Launcher compared</a></p>
+<p>Each of those installs from its own catalog. Portal installs mods and packs from both, and adds a review of what an update would change, a way to find the mod behind a crash, and a wardrobe for skins. A pack you share from Portal opens in the Modrinth App, because it is the same service underneath. <a class="link" href="/compare">Minecraft launchers compared</a></p>
 
 <h2 id="move">Will my instances from Prism Launcher, MultiMC or CurseForge move over?</h2>
 <p>Yes. The first time Portal starts, it looks for the launchers you already have and offers to copy their instances, with mods, worlds and settings. It reads Prism Launcher, MultiMC, PolyMC, the Modrinth App, CurseForge, the Minecraft Launcher, GDLauncher, ATLauncher, XMCL and Technic. The other launcher keeps its own copy, untouched. <a class="link" href="/move-from-prism-launcher">Moving from Prism Launcher or MultiMC</a></p>
 
-<h2 id="loaders">Does it support Forge, NeoForge, Fabric and Quilt?</h2>
+<h2 id="loaders">Does Portal Launcher support Forge, NeoForge, Fabric and Quilt?</h2>
 <p>Yes, all four. Pick one when you make an instance, or leave it on Vanilla for plain Minecraft. If you install a modpack from Discover, Portal makes the instance for you. <a class="link" href="/help/make-an-instance">Make an instance</a></p>
 
 <h2 id="optifine">What about OptiFine?</h2>

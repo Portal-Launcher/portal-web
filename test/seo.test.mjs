@@ -89,13 +89,20 @@ const graph = (html) =>
 const page = (name) => pages.find(([n]) => n === name)?.[1] ?? assert.fail(`no ${name} in the build`);
 const filled = (v, what) => assert.ok(typeof v === "string" ? v.trim() : v, `${what} is empty`);
 
-test("every indexed page has a title that says Portal Launcher and Minecraft, a description, and its own canonical", opt, () => {
+test("every indexed page has its own title that says Portal Launcher, its own description, and its own canonical", opt, () => {
+  const titles = new Map(),
+    descriptions = new Map();
   for (const [name, html] of pages) {
     if (/<meta name="robots" content="noindex">/.test(html)) continue;
-    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    const title = html.match(/<title>([^<]*)<\/title>/)[1],
+      description = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? "";
     assert.match(title, /Portal Launcher/, `${name}: ${title}`);
-    assert.match(title, /Minecraft/, `${name}: ${title}`);
-    assert.match(html, /<meta name="description" content="[^"]{50,}">/, `${name}: description`);
+    assert.ok(title.length <= 70, `${name}: a ${title.length}-character title is cut short in results`);
+    assert.ok(description.length >= 50 && description.length <= 170, `${name}: a ${description.length}-character description`);
+    assert.ok(!titles.has(title), `${name} and ${titles.get(title)} have the same title`);
+    assert.ok(!descriptions.has(description), `${name} and ${descriptions.get(description)} have the same description`);
+    titles.set(title, name);
+    descriptions.set(description, name);
     const path = "/" + name.replace(/\.html$/, "").replace(/(^|\/)index$/, "");
     assert.ok(html.includes(`<link rel="canonical" href="https://portallauncher.com${path}">`), `${name}: canonical`);
     assert.match(html, /<meta property="og:image" content="https:\/\/portallauncher\.com\/[^"]+">/, `${name}: og:image`);
@@ -111,7 +118,7 @@ test("every piece of structured data parses and has what its type needs", opt, (
       assert.equal(o.name, "Portal Launcher");
       assert.equal(o.applicationCategory, "GameApplication");
       assert.equal(o.softwareVersion, rel.version);
-      assert.match(o.operatingSystem, /^Windows 10, Windows 11/);
+      assert.match(o.operatingSystem, /^Windows(, |$)/);
       assert.equal(o.offers?.price, "0");
       assert.ok(o.sameAs.includes("https://github.com/Portal-Launcher/PortalLauncher"));
     },
@@ -159,6 +166,7 @@ test("every piece of structured data parses and has what its type needs", opt, (
     }
   for (const want of [
     "index.html SoftwareApplication",
+    "download.html SoftwareApplication",
     "index.html Person",
     "about.html Person",
     "faq.html FAQPage",
@@ -174,4 +182,28 @@ test("the sitemap lists every indexed page, each with the day it last changed", 
     urls = [...map.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)];
   assert.ok(urls.length > 30);
   for (const [, loc, day] of urls) assert.match(day ?? "", /^\d{4}-\d\d-\d\d$/, `${loc} has no lastmod`);
+});
+
+test("no link inside the site is broken, down to the heading it points at", opt, () => {
+  const root = fileURLToPath(dist),
+    file = (path) =>
+      [path === "/" ? "index.html" : path.slice(1), path.slice(1) + ".html", path.slice(1) + "/index.html"].find(
+        (p) => p && existsSync(join(root, p)) && statSync(join(root, p)).isFile(),
+      );
+  const ids = new Map();
+  const has = (page, id) => {
+    if (!ids.has(page)) ids.set(page, new Set([...readFileSync(join(root, page), "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+    return ids.get(page).has(id);
+  };
+  const broken = [];
+  for (const [name, html] of pages)
+    for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+      if (/^(?:[a-z]+:|\/\/)/i.test(url) || url === "") continue;
+      const [rest, id] = url.split("#"),
+        path = rest.split("?")[0];
+      const target = path ? file(path) : name;
+      if (!target) broken.push(`${name} -> ${url}`);
+      else if (id && target.endsWith(".html") && !has(target, decodeURIComponent(id))) broken.push(`${name} -> ${url} (no #${id})`);
+    }
+  assert.deepEqual([...new Set(broken)], []);
 });

@@ -72,7 +72,7 @@ function systems(rel) {
     // "Windows", "Windows and Linux", "Windows, macOS and Linux"
     names: names.length > 2 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names.join(" and "),
     // for SoftwareApplication's operatingSystem
-    schema: ["Windows 10", "Windows 11", mac && "macOS 13 or newer", linux && "Linux"].filter(Boolean).join(", "),
+    schema: names.join(", "),
   };
 }
 // The newest release, asked for at build time. The copy in the repository is used when GitHub cannot be reached.
@@ -506,7 +506,15 @@ export async function run() {
     alternateName: "Portal",
     url: `${config.origin}/`,
   };
-  const facts = { app: [site, app, maker], person: [maker] };
+  const facts = { home: [site, app, maker], app: [app, maker], person: [maker] };
+  // "Portal" alone is also a game, so every title says what this Portal is, once, and no more than it needs to
+  // and stays near the 60 characters a search result shows
+  const full = (t) =>
+    /Portal Launcher/.test(t)
+      ? t
+      : /Minecraft/.test(t) || t.length > 25
+        ? `${t} · Portal Launcher`
+        : `${t} · Portal Launcher, a Minecraft launcher`;
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
   const write = (path, meta, body, extra = {}) => {
     const css = ["css/site.css", ...(meta.css ? meta.css.split(" ").map((c) => `css/${c}.css`) : [])],
@@ -524,10 +532,15 @@ export async function run() {
       scripts:
         [...new Set(js.flatMap((f) => preload[f] ?? []))].map((u) => `<link rel="modulepreload" href="${u}">`).join("") +
         js.map((f) => `<script type="module" src="${asset[f]}"></script>`).join(""),
-      // "Portal" alone is also a game, so every title says what this Portal is
-      titleFull: path === "index" ? meta.title : `${meta.seo ?? meta.title} · Portal Launcher, a Minecraft launcher`,
+      titleFull: path === "index" ? meta.title : full(meta.seo ?? meta.title),
       og: meta.og ?? share(path),
-      ogAlt: esc(path === "index" ? "Portal Launcher: its pixel portal and the words Step through." : `Portal Launcher: ${meta.title}`),
+      ogAlt: esc(
+        path === "index"
+          ? "Portal Launcher: its pixel portal and the words Step through."
+          : /^Portal Launcher/.test(meta.title)
+            ? meta.title
+            : `Portal Launcher: ${meta.title}`,
+      ),
     };
     data.titleFull = esc(data.titleFull);
     data.description = esc(meta.description ?? "");
@@ -557,7 +570,8 @@ export async function run() {
         mainEntity: [...data.content.matchAll(/<h2 id="[^"]+">(.*?)<\/h2>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
           "@type": "Question",
           name: text(m[1]),
-          acceptedAnswer: { "@type": "Answer", text: text(m[2]) },
+          // the answer as it reads, without the "more on this" link that ends a paragraph
+          acceptedAnswer: { "@type": "Answer", text: text(m[2].replace(/\s*<a class="link"[^>]*>[^<]*<\/a><\/p>/g, "</p>")) },
         })),
       });
     for (const kind of (meta.ld ?? "").split(" ").filter((k) => k && k !== "faq")) {

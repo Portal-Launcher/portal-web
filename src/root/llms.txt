@@ -38,6 +38,8 @@ Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company
 - Does it work with CurseForge modpacks? Yes. It installs modpacks and mods from CurseForge and Modrinth, and imports instances from the CurseForge app.
 - Is it made by Mojang? No. It is not an official Minecraft product, and it is not affiliated with Mojang or Microsoft.
 - Does it work on Mac or Linux? {{#os.every}}Yes. Portal Launcher runs on Windows 10 and 11, on macOS 13 or newer (Apple silicon and Intel), and on Linux as an AppImage.{{/os.every}}{{^os.every}}Not yet. Version {{release.version}} runs on {{os.names}} only. macOS and Linux are coming back. A pack shared from Portal Launcher also opens in the Modrinth App, so friends on other systems can play the same pack.{{/os.every}}
+- Do I need to install Java? No. Portal Launcher downloads the right Java for each Minecraft version and keeps it updated. A particular Java can be chosen per instance.
+- Which mod loaders does it support? Fabric, Forge, NeoForge and Quilt.
 - How is it different from Prism Launcher? Portal Launcher is built on Prism Launcher and keeps what it can do, with a new interface, shared modpacks, {{#accounts}}friends, joining friends' worlds, {{/accounts}}crash help and reviewed mod updates. It imports Prism instances and accounts in one step.
 
 ## Links
@@ -48,7 +50,11 @@ Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company
 - [Share a pack with friends](https://portallauncher.com/help/share-a-pack)
 - [Friends](https://portallauncher.com/help/friends)
 {{#accounts}}- [Friends on Portal, and joining their worlds](https://portallauncher.com/help/portal-friends)
-{{/accounts}}- [Fix a crash](https://portallauncher.com/help/fix-a-crash)
+{{/accounts}}- [Play Minecraft modpacks with friends](https://portallauncher.com/play-modpacks-with-friends)
+- [Moving from Prism Launcher or MultiMC](https://portallauncher.com/move-from-prism-launcher)
+- [A free CurseForge app alternative](https://portallauncher.com/curseforge-app-alternative)
+- [Minecraft launchers compared: Portal Launcher, the CurseForge app, the Modrinth App, Prism Launcher and the Minecraft Launcher](https://portallauncher.com/compare)
+- [Fix a crash](https://portallauncher.com/help/fix-a-crash)
 - [Move in from another launcher](https://portallauncher.com/help/move-in)
 - [What Portal sends, and to whom](https://portallauncher.com/help/what-is-sent)
 - [System requirements](https://portallauncher.com/requirements)
