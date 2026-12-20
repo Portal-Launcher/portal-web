@@ -1,5 +1,5 @@
 title: Sign in
-description: Sign in to your Portal account with the launcher.
+description: Sign in to your Portal account with Microsoft or the launcher.
 css: app
 js: signin
 index: no
@@ -8,6 +8,29 @@ needs: accounts
 <div class="wrap gate">
 <section class="gate__card panel" data-gate>
 <div data-state="wait"><p class="gate__busy"><span class="spin" aria-hidden="true"></span>One moment</p></div>
+
+{{#config.microsoft}}
+<div data-state="choose" hidden>
+<h1 class="display display--s">Sign in to Portal</h1>
+<p class="muted">Your Portal account is your Minecraft account, so there is no password to make. Sign in with the Microsoft account you play Minecraft with, on any phone or computer.</p>
+<div class="gate__go gate__go--stack"><button class="btn btn--primary btn--lg" type="button" data-microsoft>Sign in with Microsoft</button><button class="btn btn--lg" type="button" data-launcher>Use a code from the launcher</button></div>
+</div>
+
+<div data-state="microsoft" hidden>
+<h1 class="display display--s">Sign in with Microsoft</h1>
+<ol class="gate__steps">
+<li>Open <a class="link" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer" data-ms-link>microsoft.com/link</a>.</li>
+<li>Type this code when it asks:</li>
+</ol>
+<p class="gate__code"><span class="sr">Your code: </span><span data-ms-code></span></p>
+<div class="gate__go gate__go--tight"><a class="btn btn--primary" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">Open microsoft.com/link</a><button class="btn" type="button" data-ms-copy>Copy the code</button></div>
+<ol class="gate__steps" start="3">
+<li>Sign in with the Microsoft account you play Minecraft with, then come back to this page.</li>
+</ol>
+<p class="gate__busy"><span class="spin" aria-hidden="true"></span><span data-ms-left aria-live="off">Waiting for Microsoft</span></p>
+<p class="gate__alt"><button class="link" type="button" data-launcher>Use a code from the launcher instead</button></p>
+</div>
+{{/config.microsoft}}
 
 <div data-state="ticket" hidden>
 <h1 class="display display--s">Sign in to Portal in this browser?</h1>
@@ -26,12 +49,13 @@ needs: accounts
 </ol>
 <p class="gate__code"><span class="sr">Your code: </span><span data-code></span></p>
 <p class="gate__busy"><span class="spin" aria-hidden="true"></span><span data-left aria-live="off">Waiting for the launcher</span></p>
+{{#config.microsoft}}<p class="gate__alt"><button class="link" type="button" data-microsoft>Not at your PC? Sign in with Microsoft</button></p>{{/config.microsoft}}
 </div>
 
 <div data-state="late" hidden>
 <h1 class="display display--s" data-late-title>That link ran out</h1>
 <p class="muted" data-late-body>A sign-in link works once, for one minute. You can sign in with a code instead.</p>
-<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again>Get a code</button></div>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again>Get a new code</button></div>
 </div>
 
 <div data-state="down" hidden>

@@ -20,6 +20,7 @@ const demo = process.argv.includes("--demo") ? (process.env.PORTAL_DEMO ?? "http
 if (demo) {
   process.env.PORTAL_API = "/api";
   process.env.PORTAL_ACCOUNTS = "1";
+  process.env.PORTAL_MICROSOFT ??= "1";
 }
 const { default: config } = await import("./site.config.mjs");
 const read = (p) => readFileSync(join(src, p), "utf8");
@@ -135,8 +136,13 @@ async function history() {
     // cut down to the fields they read, drafts left out, newest first (libraries/portal-update/README.md in the launcher)
     feed = JSON.parse(read("releases-feed.json"));
   try {
+    // with the same token as latest(): asked without it, GitHub can turn this away while that call answers,
+    // and the newest release would then be missing from /releases.json and /changelog
     const r = await fetch(`https://api.github.com/repos/${config.repo}/releases?per_page=40`, {
-      headers: { accept: "application/vnd.github+json" },
+      headers: {
+        accept: "application/vnd.github+json",
+        ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+      },
       signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) throw new Error(r.status);
@@ -388,6 +394,7 @@ async function code() {
     define: {
       API: JSON.stringify(config.api),
       ACCOUNTS: String(config.accounts),
+      MICROSOFT: String(config.accounts && config.microsoft),
       REPO: JSON.stringify(config.repo),
       FILES: JSON.stringify(stamps()),
       // true only in a --demo build, so code meant for the demo is left out of the real site
