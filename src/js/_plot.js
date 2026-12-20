@@ -118,14 +118,20 @@ export function table(caption, heads, rows) {
 
 // A line over days with a crosshair. rows: [{label, value}]. One measure, one axis.
 export function line(box, rows, { unit = "", height = 160 } = {}) {
-  const W = 640,
-    H = height,
+  // drawn at the width it is shown at, up to 640, so its labels read at their own size on a phone
+  const W = Math.round(Math.min(640, Math.max(300, box.clientWidth || 640))),
+    H = W < 640 ? Math.round(height * 0.85) : height,
     pad = { l: 34, r: 8, t: 10, b: 20 },
     max = Math.max(1, ...rows.map((r) => r.value)),
     top = niceMax(max);
   const x = (i) => pad.l + (rows.length > 1 ? (i / (rows.length - 1)) * (W - pad.l - pad.r) : (W - pad.l - pad.r) / 2),
     y = (v) => pad.t + (1 - v / top) * (H - pad.t - pad.b);
-  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": `${unit} by day. Latest: ${rows.at(-1)?.value ?? 0}.` });
+  const s = svg("svg", {
+    viewBox: `0 0 ${W} ${H}`,
+    class: W < 640 ? "is-fit" : null,
+    role: "group",
+    "aria-label": `${unit} by day. Latest: ${rows.at(-1)?.value ?? 0}.`,
+  });
   for (const g of [0, top / 2, top]) {
     s.append(
       svg("line", { class: "grid", x1: pad.l, x2: W - pad.r, y1: y(g), y2: y(g) }),

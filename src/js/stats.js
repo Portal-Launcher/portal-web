@@ -139,7 +139,8 @@ function calendar(y) {
         got = by.get(iso),
         x = left + col * (C + G),
         yy = topPad + d.getUTCDay() * (C + G);
-      if (d.getUTCDate() === 1 && col < cols - 1)
+      // a month is named over the first week that starts in it, so a half that begins mid-month still names it
+      if (d.getUTCDay() === 0 && d.getUTCDate() <= 7 && col < cols - 1)
         s.append(svg("text", { x, y: 9 }, d.toLocaleDateString(undefined, { month: "short", timeZone: "UTC" })));
       const cell = svg("rect", {
         class: got ? "cell" : "cell cell--0",

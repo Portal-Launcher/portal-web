@@ -256,3 +256,10 @@ html:not(.js) .app__wait { display: none; }
   :is(.plot__as, .quiet)::before { content: ""; position: absolute; inset: -11px -4px; }
   .switch::before { content: ""; position: absolute; inset: -9px -4px; }
 }
+.plot svg.is-fit text { font-size: 11.5px; }
+/* an empty status line takes no room until it has something to say */
+.note-line:empty { min-height: 0; margin-top: 0; }
+/* in the light theme an empty day is still a visible square, so the calendar keeps its shape */
+:root[data-theme="light"] .plot :is(.cell--0, .col--0) { fill: var(--sunken); }
+/* a step's number sits on the same line as its words */
+.gate__steps li::before { line-height: 1.6rem; top: 1px; }

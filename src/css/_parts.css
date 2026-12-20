@@ -95,3 +95,4 @@
   :is(.brand, .bar__nav a, .bar__tool, .bar .btn) { position: relative; }
   :is(.brand, .bar__nav a, .bar__tool, .bar .btn)::before { content: ""; position: absolute; inset: -8px -2px; }
 }
+@media (pointer: coarse) { .bar .btn::before { inset: -8px -8px -8px -2px; } }
