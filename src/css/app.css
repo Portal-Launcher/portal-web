@@ -246,3 +246,13 @@ html:not(.js) .app__wait { display: none; }
 .plot g:focus-visible { outline: 0; } .plot g:focus-visible .col, .plot g.is-on .col { outline: 2px solid var(--text); outline-offset: 2px; }
 @media (forced-colors: active) { .grid-t td.heat { forced-color-adjust: none; background: Canvas; } .plot .col { fill: Highlight; } }
 @media (max-width: 520px) { .tile dd { font-size: 30px; } }
+/* more tabs than fit on a phone: the row fades where it carries on */
+@media (max-width: 700px) { .tabs { mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); padding-right: 48px; } }
+/* a chart drawn for a wide card keeps its labels readable when a phone draws it at half the size */
+@media (max-width: 520px) { .plot text { font-size: 17px; } }
+@media (pointer: coarse) {
+  :is(.yeartabs button, .tabs button, .plot__as, .quiet) { position: relative; }
+  :is(.yeartabs button, .tabs button)::before { content: ""; position: absolute; inset: -5px -1px; }
+  :is(.plot__as, .quiet)::before { content: ""; position: absolute; inset: -11px -4px; }
+  .switch::before { content: ""; position: absolute; inset: -9px -4px; }
+}

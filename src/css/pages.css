@@ -72,3 +72,9 @@
 .dl__files--after { margin-top: 12px; }
 .for-phone, .for-other, .os-phone .for-win, .os-other .for-win { display: none; }
 .os-phone .for-phone, .os-other .for-other { display: inline; }
+/* On a phone the launcher's window is shown at a size its words can be read at, and dragged sideways, as on the home page. */
+@media (max-width: 700px) {
+  .dl__shot .shot { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; margin-right: calc(-1 * var(--gutter)); border-radius: var(--r-md) 0 0 var(--r-md); mask-image: linear-gradient(90deg, #000 84%, transparent); }
+  .dl__shot .shot::-webkit-scrollbar { display: none; }
+  .dl__shot img { width: 213vw; max-width: none; }
+}

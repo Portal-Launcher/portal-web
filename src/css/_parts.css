@@ -87,3 +87,11 @@
 @media (max-width: 760px) and (min-width: 400px) { .bar__tool { width: 44px; height: 44px; } }
 @media (pointer: coarse) { .foot a { min-height: 44px; } }
 .foot { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+/* the footer keeps the wordmark on a phone: there is room for it there, unlike the bar */
+.foot__brand .brand span { display: inline; }
+@media (max-width: 560px) { .foot__in { padding-block: 48px 24px; } }
+/* On a touch screen every control can be hit across 44 pixels, though some are drawn smaller: the extra reach is invisible. */
+@media (pointer: coarse) {
+  :is(.brand, .bar__nav a, .bar__tool, .bar .btn) { position: relative; }
+  :is(.brand, .bar__nav a, .bar__tool, .bar .btn)::before { content: ""; position: absolute; inset: -8px -2px; }
+}

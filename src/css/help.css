@@ -94,3 +94,6 @@
   .table td { padding: 2px 0; border: 0; min-width: 0; } .table td:first-child { min-width: 0; }
   .table code { overflow-wrap: anywhere; }
 }
+/* on a phone a card's own inset gives way, so its lines are not squeezed between two margins */
+@media (max-width: 560px) { .helpcard { padding: 22px 4px 6px; } .helpcard h2 { padding-inline: 14px; } }
+@media (pointer: coarse) { .helpnav__group a { padding-block: 12px; } }
