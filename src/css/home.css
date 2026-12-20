@@ -237,3 +237,5 @@
 /* a browser that cannot draw the player keeps the room it had, and says why */
 .dress__stage.is-flat canvas, .dress__stage.is-flat .dress__hint, .is-off { visibility: hidden; }
 .dress__stage.is-flat::after { content: "This browser can't draw the player in 3D."; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 15px; }
+/* the dark behind those words is a soft shadow painted once, not a blur filter the graphics card redoes on every frame */
+.crash__more::before, .mods .trio::before { filter: none; inset: -11px calc(-1 * min(34px, var(--gutter) - 4px) + 11px); box-shadow: 0 0 44px 4px rgb(8 5 12 / .62); }
