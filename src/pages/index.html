@@ -160,8 +160,20 @@ body: home
 <div class="arrive i2"><dt>{{icon folder}}Your files stay yours</dt><dd>Instances are ordinary folders on your PC. Worlds, mods and screenshots are where you would look for them.</dd><dd><a class="link" href="/help/move-in">Bring your instances over</a></dd></div>
 <div class="arrive i3"><dt>{{icon shield}}Honest about the warning</dt><dd>The installer is not code signed yet, so Windows asks before running it. Every release comes with a checksum to compare.</dd><dd><a class="link" href="/help/check-your-download">Check your download</a></dd></div>
 </dl>
+<div class="proof arrive">
+{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> downloads</span><span><strong data-gh="stars">{{github.starsText}}</strong> stars on GitHub</span></p>{{/github}}
+<p class="proof__ask">Like it? A star on GitHub helps other players find Portal, and the Discord is where to ask, share packs and say what to build next.</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}Star on GitHub</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Join the Discord</a></div>
+</div>
 </div>
 </section>
+{{#said}}<section class="said" data-bed="still" aria-labelledby="said">
+<div class="wrap said__in">
+<h2 class="display display--s arrive" id="said">What players say</h2>
+{{said}}
+<p class="said__more arrive">Played with it? <a class="link" href="{{config.discord}}" rel="noopener">Tell us on Discord</a></p>
+</div>
+</section>{{/said}}
 
 <section class="world last night" data-bed="night">
 <div class="world__art last__art" aria-hidden="true">{{img w-portal sizes="100vw" alt="A Minecraft Nether portal in a stone frame, glowing purple in a dark forest at night."}}</div>

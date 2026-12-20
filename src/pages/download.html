@@ -10,7 +10,8 @@ css: pages
 <h1 class="display display--m">Download Portal</h1>
 <p class="lead"><span class="for-win">For Windows 10 and Windows 11, 64-bit. Free and open source. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-phone">Portal is for Windows PCs. Open this page on your PC to get it, or download it here to copy across.</span><span class="for-other">Portal is for Windows 10 and Windows 11. This doesn't look like a Windows PC, but the download is here if you want it.</span></p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}">{{icon download}}Download the installer</a></div>
-<p class="dl__meta">Version {{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">Full installer</a>, {{release.setupSize}} · <a class="link" href="/changelog">What's new</a></p>
+<p class="dl__meta">Version {{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">Full installer</a>, {{release.setupSize}} · <a class="link" href="/changelog">What's new</a>{{#github}} · <span data-gh="downloads">{{github.downloadsText}}</span> downloads so far{{/github}}</p>
+<p class="dl__meta">Questions, or friends to play with? <a class="link" href="{{config.discord}}" rel="noopener">Join the Portal Discord</a></p>
 </div>
 <ol class="dl__steps">
 <li><strong>Open the file.</strong> Portal installs for you alone. If your PC is missing Microsoft's Visual C++ runtime, the installer fetches it, and that part may ask for an administrator.</li>
@@ -25,7 +26,8 @@ css: pages
 <li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Full installer</strong><span>Everything in one file, so it installs without fetching Portal as it goes. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
 {{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Zip file</strong><span>Unzip anywhere and run portallauncher.exe. Your instances still live in your user folder. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
 <li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>Older versions</strong><span>Every release, with its notes.</span></span>{{icon arrow-right}}</a></li>
-<li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Source code</strong><span>GPL-3.0. Build it yourself.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Source code</strong><span>GPL-3.0. Build it yourself, or star it to help others find Portal.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>Ask questions, share packs and meet other players.</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>
 <section class="panel dl__card">

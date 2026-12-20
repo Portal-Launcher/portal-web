@@ -245,6 +245,14 @@ test("the build serves releases.json for the installer: GitHub's release list cu
   }
 });
 
+test("llms-full.txt has llms.txt and then the text of every guide and help article", opt, () => {
+  const all = readFileSync(new URL("llms-full.txt", dist), "utf8");
+  assert.ok(all.startsWith(readFileSync(new URL("llms.txt", dist), "utf8").trim()));
+  for (const u of ["/best-minecraft-launcher", "/portal-vs-modrinth-app", "/help/share-a-pack"])
+    assert.ok(all.includes(`\nhttps://portallauncher.com${u}\n`), u);
+  assert.doesNotMatch(all, /<[a-z][^>]*>|\{\{/, "no markup left in it");
+});
+
 test("the logo files reviewers and other sites take are there, square and large", opt, () => {
   for (const f of ["favicon.ico", "static/logo-48.png", "static/logo-96.png", "static/brand/portal-launcher-brand.zip"])
     assert.ok(existsSync(new URL(f, dist)), f);
@@ -271,4 +279,20 @@ test("the logo files reviewers and other sites take are there, square and large"
 test("every picture on every page says what it shows", opt, () => {
   for (const [name, html] of pages)
     for (const [img] of html.matchAll(/<img\b[^>]*>/g)) assert.match(img, /\salt="[^"]+"/, `${name}: ${img.slice(0, 120)}`);
+});
+
+test("every quote in testimonials.json says who said it and links to where", () => {
+  const list = JSON.parse(source("testimonials.json"));
+  assert.ok(Array.isArray(list));
+  for (const t of list) {
+    filled(t.quote, "a quote");
+    filled(t.name, "who said it");
+    assert.match(t.source ?? "", /^https:\/\//, `${t.name}: a link to where it was said`);
+  }
+});
+
+test("the GitHub numbers kept for when GitHub cannot be reached are whole numbers", () => {
+  const gh = JSON.parse(source("github.json"));
+  for (const k of ["stars", "downloads"]) assert.ok(Number.isInteger(gh[k]) && gh[k] >= 0, k);
+  assert.match(gh.date, /^\d{4}-\d\d-\d\d$/);
 });

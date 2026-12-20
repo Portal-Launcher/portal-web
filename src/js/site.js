@@ -78,6 +78,45 @@ for (const toc of $$(".legal-wrap > .toc")) {
   mark();
 }
 
+// The star and download counts are filled in at build time, then brought up to date from GitHub's own API, at most
+// once every six hours per visitor. If GitHub says no, as it does past its hourly limit, the built numbers stay.
+const counts = $$("[data-gh]");
+if (counts.length) {
+  const key = "portal-gh",
+    shown = (n) => (n >= 10000 ? new Intl.NumberFormat("en-US", { notation: "compact" }).format(n) : n.toLocaleString("en-US")),
+    put = (v) => {
+      for (const el of counts) if (Number.isFinite(v[el.dataset.gh])) el.textContent = shown(v[el.dataset.gh]);
+    };
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(key));
+  } catch {}
+  if (saved?.at > Date.now() - 6 * 3600e3) put(saved);
+  else {
+    const api = "https://api.github.com/repos/Portal-Launcher/PortalLauncher",
+      ask = (p) =>
+        fetch(api + p, { headers: { accept: "application/vnd.github+json" } }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+    Promise.all([ask(""), ask("/releases?per_page=100")])
+      .then(([repo, releases]) => {
+        const v = {
+          at: Date.now(),
+          stars: repo.stargazers_count,
+          // the same files the build counts: installers, disk images and AppImages, not the zips the updater fetches
+          downloads: releases
+            .filter((r) => !r.draft)
+            .flatMap((r) => r.assets ?? [])
+            .filter((a) => /(Setup.*\.exe|PortalLauncherInstaller\.exe|\.dmg|\.AppImage)$/i.test(a.name))
+            .reduce((n, a) => n + (a.download_count ?? 0), 0),
+        };
+        put(v);
+        try {
+          localStorage.setItem(key, JSON.stringify(v));
+        } catch {}
+      })
+      .catch(() => {});
+  }
+}
+
 // A wide table that scrolls sideways fades at the edge that has more to show.
 for (const box of $$(".compare")) {
   const edge = () => box.classList.toggle("is-end", box.scrollLeft + box.clientWidth >= box.scrollWidth - 2);

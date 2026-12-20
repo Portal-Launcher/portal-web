@@ -50,6 +50,9 @@ Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company
 
 ## Links
 
+The text of every page on this site, in one file: https://portallauncher.com/llms-full.txt
+
+
 - [Download](https://portallauncher.com/download): {{os.names}}
 - [Help](https://portallauncher.com/help): guides to every part of the launcher
 - [Questions and answers](https://portallauncher.com/faq)
@@ -76,3 +79,4 @@ Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company
 - [What's new](https://portallauncher.com/changelog)
 - [About, and who makes it](https://portallauncher.com/about)
 - [Source code](https://github.com/Portal-Launcher/PortalLauncher)
+- [Discord community]({{config.discord}})

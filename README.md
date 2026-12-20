@@ -98,6 +98,18 @@ Which systems the pages name comes from the release too: macOS once it has a Mac
 
 Text files in `src/root`, such as `llms.txt`, are filled in like pages, so `{{release.version}}` and `{{#accounts}}…{{/accounts}}` work there too.
 
+## Stars, downloads and what players say
+
+The build asks GitHub for the launcher's stars and how many times it has been downloaded, and keeps them in `src/github.json` for when GitHub cannot be reached. Downloads count every installer, disk image and AppImage across all releases, but not the zip files, which the updater fetches too. The page then brings both numbers up to date from GitHub's API when it can.
+
+Quotes from players go in `src/testimonials.json`, and the home page shows a section for them once there is one:
+
+```json
+[{ "quote": "What they said, word for word.", "name": "Their name or handle", "where": "on GitHub", "source": "https://link-to-where-they-said-it" }]
+```
+
+Only real quotes, with a link to where each was said. The build stops on one without a link.
+
 ## Telling search engines
 
 Bing, and through it ChatGPT search, as well as Yandex, Seznam and Naver, take a list of changed pages through [IndexNow](https://www.indexnow.org). After a deploy is live, build the same commit and run:

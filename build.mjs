@@ -196,6 +196,69 @@ async function history() {
     )
     .join("\n");
 }
+// Stars on the launcher's repository, and how many times Portal has been downloaded: every installer, disk image and
+// AppImage across all releases, the small web installer included. Zip files are left out, because the updater fetches
+// those too and would count one person many times. Kept in the repository for when GitHub cannot be reached.
+async function github() {
+  const saved = existsSync(join(src, "github.json")) ? JSON.parse(read("github.json")) : null;
+  try {
+    const ask = async (path) => {
+      const r = await fetch(`https://api.github.com/repos/${config.repo}${path}`, {
+        headers: {
+          accept: "application/vnd.github+json",
+          ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+        },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    };
+    const repo = await ask(""),
+      releases = [];
+    for (let page = 1; page <= 5; page++) {
+      const got = await ask(`/releases?per_page=100&page=${page}`);
+      releases.push(...got);
+      if (got.length < 100) break;
+    }
+    const stats = {
+      stars: repo.stargazers_count,
+      forks: repo.forks_count,
+      downloads: countDownloads(releases),
+      date: new Date().toISOString().slice(0, 10),
+    };
+    keep("github.json", stats);
+    return stats;
+  } catch (e) {
+    console.log(`github: using the saved numbers (${e.message ?? e})`);
+    return saved;
+  }
+}
+const countDownloads = (releases) =>
+  releases
+    .filter((r) => !r.draft)
+    .flatMap((r) => r.assets ?? [])
+    .filter((a) => /(Setup.*\.exe|PortalLauncherInstaller\.exe|\.dmg|\.AppImage)$/i.test(a.name))
+    .reduce((n, a) => n + (a.download_count ?? 0), 0);
+// 1234 as "1,234", and 12345 as "12K"
+const count = (n) => (n >= 10000 ? new Intl.NumberFormat("en-US", { notation: "compact" }).format(n) : n.toLocaleString("en-US"));
+
+// What players have said about Portal, from src/testimonials.json. Each one is a real quote from a public place, with
+// who said it and a link to where. The section only shows once there is at least one.
+function testimonials() {
+  const list = existsSync(join(src, "testimonials.json")) ? JSON.parse(read("testimonials.json")) : [];
+  for (const t of list)
+    if (!t.quote || !t.name || !/^https:\/\//.test(t.source ?? ""))
+      throw new Error(`testimonials.json: every quote needs quote, name and a https source link (${JSON.stringify(t).slice(0, 80)})`);
+  return list.length
+    ? `<ul class="said__list">${list
+        .map(
+          (t) =>
+            `<li class="said__item arrive"><blockquote cite="${esc(t.source)}"><p>${esc(t.quote)}</p></blockquote><p class="said__who"><a href="${esc(t.source)}" rel="noopener nofollow">${esc(t.name)}${t.where ? `<span>, ${esc(t.where)}</span>` : ""}</a></p></li>`,
+        )
+        .join("")}</ul>`
+    : "";
+}
+
 // The day each page's source last changed, from git, in one call. A file git has no commit for (a shallow
 // clone, or one not committed yet) gets no date rather than a wrong one.
 function lastChanged() {
@@ -469,6 +532,14 @@ export async function run() {
     },
     os: systems(rel),
   };
+  const gh = await github();
+  base.github = gh && {
+    ...gh,
+    starsText: count(gh.stars),
+    downloadsText: count(gh.downloads),
+    repo: `https://github.com/${config.repo}`,
+  };
+  base.said = testimonials();
   // text files served at the root, such as llms.txt, may use the same values as the pages
   if (existsSync(join(src, "root")))
     for (const f of readdirSync(join(src, "root")).filter((f) => f.endsWith(".txt")))
@@ -521,8 +592,26 @@ export async function run() {
     dateModified: rel.date,
     downloadUrl: `${config.origin}/download`,
     softwareRequirements: "Minecraft: Java Edition, on a Microsoft account that owns it",
+    // what it does, in the words a search or an answer engine can quote
+    featureList: [
+      "Shared modpacks that stay the same for a group of friends, through Modrinth's Shared Instances",
+      "Mods and modpacks from Modrinth and CurseForge in one search",
+      "Fabric, Forge, NeoForge and Quilt",
+      "Downloads the right Java for each Minecraft version",
+      "A friends list showing who is playing which pack",
+      "Says why the game crashed, with the fix on a button, or finds the mod at fault",
+      "Mod updates you can review, hold, skip and undo",
+      "Imports instances from Prism Launcher, MultiMC, the Modrinth App, CurseForge, GDLauncher, ATLauncher and more",
+      "No ads, no paid tier",
+    ],
+    releaseNotes: `${config.origin}/changelog`,
+    softwareHelp: { "@type": "CreativeWork", url: `${config.origin}/help` },
+    ...(rel.setup?.size ? { fileSize: `${Math.round(rel.setup.size / 1e6)} MB` } : {}),
+    inLanguage: "en",
     image: `${config.origin}/static/brand/portal-launcher-logo-1024.png`,
-    ...(existsSync(join(src, "img/home.webp")) ? { screenshot: config.origin + stamp("img/home.webp") } : {}),
+    screenshot: ["home", "discover", "friends", "crash"]
+      .filter((n) => existsSync(join(src, `img/${n}.webp`)))
+      .map((n) => config.origin + stamp(`img/${n}.webp`)),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     isAccessibleForFree: true,
     license: "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -548,7 +637,7 @@ export async function run() {
     },
     image: `${config.origin}/static/brand/portal-launcher-logo-1024.png`,
     founder: { "@id": maker["@id"] },
-    sameAs: [`https://github.com/${config.repo.split("/")[0]}`, `https://github.com/${config.repo}`],
+    sameAs: [`https://github.com/${config.repo.split("/")[0]}`, `https://github.com/${config.repo}`, config.discord],
   };
   app.publisher = { "@id": project["@id"] };
   const site = {
@@ -613,6 +702,19 @@ export async function run() {
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, "")}">${t}</h2>`,
     );
+    // Each cell of a comparison carries its column's name, which a phone shows beside the value once the table is stacked
+    data.content = data.content.replace(/<div class="compare"[^>]*>\s*<table>[^]*?<\/table>/g, (box) => {
+      const head = box.match(/<thead>([^]*?)<\/thead>/)?.[1] ?? "",
+        cols = [...head.matchAll(/<th([^>]*)>([^]*?)<\/th>/g)].map((m) => ({ name: text(m[2]), us: /compare__us/.test(m[1]) }));
+      return box.replace(/<tr>([^]*?)<\/tr>/g, (row, cells) => {
+        let i = 0;
+        return `<tr>${cells.replace(/<(td|th)([^>]*)>/g, (cell, tag, attrs) => {
+          const col = cols[i++];
+          if (tag !== "td" || !col?.name) return cell;
+          return `<td data-label="${esc(col.name)}"${col.us ? ' class="is-us"' : ""}${attrs}>`;
+        })}</tr>`;
+      });
+    });
     // a long page of plain text gets a list of its headings beside it
     const heads = [...data.content.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
     if (heads.length > 3 && data.content.includes('<div class="wrap"><div class="legal">'))
@@ -769,7 +871,8 @@ export async function run() {
       pager: `<nav class="pager" aria-label="More help">${prev ? `<a href="/help/${prev.slug}"><span>Before this</span>${esc(prev.meta.title)}</a>` : "<span></span>"}${next ? `<a href="/help/${next.slug}" class="pager__next"><span>Next</span>${esc(next.meta.title)}</a>` : ""}</nav>`,
     });
   });
-  const extra = [];
+  const extra = [],
+    everyPage = [];
   const strip = (h) =>
     h
       .replace(/<[^>]+>/g, " ")
@@ -806,6 +909,8 @@ export async function run() {
       changelog: notes,
       changed: ["index", "download", "changelog"].includes(name) ? rel.date : undefined,
     });
+    if (meta.index !== "no" && name !== "changelog")
+      everyPage.push({ t: meta.title, u: name === "index" ? "/" : "/" + name, d: meta.description ?? "", html });
     if (meta.index !== "no" && meta.find !== "no")
       extra.push({
         t: meta.title,
@@ -832,6 +937,35 @@ export async function run() {
         }))
         .concat(extra),
     ),
+  );
+  // llms-full.txt: llms.txt, then every guide and help article as plain text, for answer engines that read a site in one go
+  const prose = (h) =>
+    h
+      .replace(/<(script|style|nav|picture)\b[^]*?<\/\1>/g, "")
+      .replace(/<div class="step__go">[^]*?<\/div>/g, "")
+      .replace(/<h2[^>]*>/g, "\n### ")
+      .replace(/<li[^>]*>/g, "\n- ")
+      .replace(/<\/(p|h2|h3|li|tr|ul|ol|div)>|<br\s*\/?>/g, "\n")
+      .replace(/<\/t[dh]>/g, " | ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .replace(/[ \t]+/g, " ")
+      .replace(/ *\n */g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  const section = (t, u, d, h) => `## ${t}\n\n${config.origin}${u}\n\n${d ? d + "\n\n" : ""}${prose(h)}\n`;
+  writeFileSync(
+    join(dist, "llms-full.txt"),
+    [
+      readFileSync(join(dist, "llms.txt"), "utf8").trim() + "\n",
+      "# Every page, in full\n",
+      ...everyPage.map((p) => section(p.t, p.u, p.d, p.html)),
+      ...articles.map((a) => section(a.meta.title, `/help/${a.slug}`, a.meta.description, a.html)),
+    ].join("\n"),
   );
   mkdirSync(join(dist, "img"), { recursive: true });
   for (const f of readdirSync(join(src, "img"))) {

@@ -4,6 +4,8 @@ export default {
   repo: "Portal-Launcher/PortalLauncher",
   // For anything that should not be said in a public issue.
   contact: "help@tinsley.dev",
+  // Portal's community: questions, sharing packs, and talking to the maker.
+  discord: "https://discord.gg/rP5Zq6z3tA",
   // Where the account pages send their requests.
   api: process.env.PORTAL_API ?? "https://api.portallauncher.com/v1",
   // Portal accounts are built but not open yet. Turn this on in the same deploy that the
