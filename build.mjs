@@ -136,8 +136,13 @@ async function history() {
     // cut down to the fields they read, drafts left out, newest first (libraries/portal-update/README.md in the launcher)
     feed = JSON.parse(read("releases-feed.json"));
   try {
+    // with the same token as latest(): asked without it, GitHub can turn this away while that call answers,
+    // and the newest release would then be missing from /releases.json and /changelog
     const r = await fetch(`https://api.github.com/repos/${config.repo}/releases?per_page=40`, {
-      headers: { accept: "application/vnd.github+json" },
+      headers: {
+        accept: "application/vnd.github+json",
+        ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+      },
       signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) throw new Error(r.status);
