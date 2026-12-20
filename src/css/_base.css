@@ -74,3 +74,6 @@ html:not(.js) :is([data-palette], [data-sound], .tour__tabs, .looks__dots, .seg,
   .btn--sm { position: relative; }
   .btn--sm::before { content: ""; position: absolute; inset: -5px -1px; }
 }
+code.is-whole { white-space: nowrap; }
+/* while the page moves, things passing under the pointer change at once: a hover fade on each would make every frame wait for the main thread */
+.is-scrolling :is(a, button, summary, label) { transition: none !important; }

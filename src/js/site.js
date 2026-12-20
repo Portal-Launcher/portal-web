@@ -42,7 +42,10 @@ $$("main img").forEach((i) => i.width >= 600 && ready.observe(i));
 
 // A long path breaks after a slash, never inside a name.
 for (const c of $$("main code")) {
-  if (c.children.length || c.closest("pre") || !/[\\/]\w/.test(c.textContent)) continue;
+  if (c.children.length || c.closest("pre")) continue;
+  // a short one stays on one line
+  if (c.textContent.length <= 24 && !/\s/.test(c.textContent)) c.classList.add("is-whole");
+  if (!/[\\/]\w/.test(c.textContent)) continue;
   const parts = c.textContent.split(/(?<=[\\/])/);
   c.replaceChildren(...parts.flatMap((t, i) => (i ? [document.createElement("wbr"), t] : [t])));
 }
@@ -61,6 +64,26 @@ for (const toc of $$(".legal-wrap > .toc")) {
   open(false);
   b.addEventListener("click", () => open(!toc.classList.contains("is-open")));
   toc.addEventListener("click", (e) => e.target.closest("a") && open(false));
+  // the heading being read is marked, checked once a frame at most
+  const links = $$("a", toc),
+    heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  let queued = 0;
+  const mark = () => {
+    queued = 0;
+    let at = 0;
+    heads.forEach((h, i) => h && h.getBoundingClientRect().top < 160 && (at = i));
+    links.forEach((a, i) => a.classList.toggle("is-here", i === at));
+  };
+  addEventListener("scroll", () => (queued ||= requestAnimationFrame(mark)), { passive: true });
+  mark();
+}
+
+// A wide table that scrolls sideways fades at the edge that has more to show.
+for (const box of $$(".compare")) {
+  const edge = () => box.classList.toggle("is-end", box.scrollLeft + box.clientWidth >= box.scrollWidth - 2);
+  box.addEventListener("scroll", edge, { passive: true });
+  addEventListener("resize", edge, { passive: true });
+  edge();
 }
 
 // The changelog gets a list of its versions: beside the notes on a wide screen, a row above them on a narrow one.
@@ -194,3 +217,18 @@ if (ACCOUNTS) {
       }
     });
 }
+
+// While the page scrolls, hover fades are switched off (see _base.css), and back on once it rests.
+let resting = 0;
+addEventListener(
+  "scroll",
+  () => {
+    if (!resting) document.documentElement.classList.add("is-scrolling");
+    clearTimeout(resting);
+    resting = setTimeout(() => {
+      resting = 0;
+      document.documentElement.classList.remove("is-scrolling");
+    }, 160);
+  },
+  { passive: true },
+);
