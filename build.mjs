@@ -1,6 +1,7 @@
 // Builds the site: src/ in, dist/ out. No framework; every page is plain HTML.
 //   node build.mjs            build once
 //   node build.mjs --serve    build, serve on :3000 and rebuild on change (PORT=, OUT= to run a second one)
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -71,7 +72,7 @@ function systems(rel) {
     // "Windows", "Windows and Linux", "Windows, macOS and Linux"
     names: names.length > 2 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names.join(" and "),
     // for SoftwareApplication's operatingSystem
-    schema: ["Windows 10", "Windows 11", mac && "macOS 13 or newer", linux && "Linux"].filter(Boolean).join(", "),
+    schema: names.join(", "),
   };
 }
 // The newest release, asked for at build time. The copy in the repository is used when GitHub cannot be reached.
@@ -129,14 +130,38 @@ async function latest() {
 
 // Every release and its notes, for /changelog. Kept in the repository too, for when GitHub cannot be reached.
 async function history() {
-  let list = JSON.parse(read("releases.json"));
+  let list = JSON.parse(read("releases.json")),
+    // /releases.json for Portal's installer and updater, for when GitHub's API turns them away: GitHub's own answer,
+    // cut down to the fields they read, drafts left out, newest first (libraries/portal-update/README.md in the launcher)
+    feed = JSON.parse(read("releases-feed.json"));
   try {
     const r = await fetch(`https://api.github.com/repos/${config.repo}/releases?per_page=40`, {
       headers: { accept: "application/vnd.github+json" },
       signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) throw new Error(r.status);
-    const got = (await r.json())
+    const all = await r.json(),
+      out = all
+        .filter((x) => !x.draft)
+        .map((x) => ({
+          tag_name: x.tag_name,
+          draft: false,
+          prerelease: !!x.prerelease,
+          published_at: x.published_at,
+          html_url: x.html_url,
+          body: x.body ?? "",
+          assets: (x.assets ?? []).map((a) => ({
+            name: a.name,
+            size: a.size,
+            browser_download_url: a.browser_download_url,
+            digest: a.digest ?? null,
+          })),
+        }));
+    if (out.length) {
+      feed = out;
+      keep("releases-feed.json", feed);
+    }
+    const got = all
       .filter((x) => !x.draft && !x.prerelease && /^v?\d+\.\d+\.\d+$/.test(x.tag_name))
       .map((x) => ({
         version: x.tag_name.replace(/^v/, ""),
@@ -161,14 +186,32 @@ async function history() {
       .join("")
       .replace(/^## What's new[ \t]*\n/m, "");
   const m = safe(),
-    day = longDay;
-  return list
-    .filter((x) => /^\d+\.\d+\.\d+$/.test(x.version) && /^\d{4}-\d\d-\d\d$/.test(x.date))
+    day = longDay,
+    shown = list.filter((x) => /^\d+\.\d+\.\d+$/.test(x.version) && /^\d{4}-\d\d-\d\d$/.test(x.date));
+  writeFileSync(join(dist, "releases.json"), JSON.stringify(feed));
+  return shown
     .map(
       (x) =>
         `<article class="rel" id="v${x.version}"><header><h2><a href="#v${x.version}">${x.version}</a></h2><time datetime="${x.date}">${day(x.date)}</time></header><div class="legal rel__notes">${m.read(own(x.notes)) || "<p>No notes.</p>"}<p class="rel__get"><a href="https://github.com/${config.repo}/releases/tag/${/^v?\d+\.\d+\.\d+$/.test(x.tag ?? "") ? x.tag : x.version}">Files and install notes for ${x.version}</a></p></div></article>`,
     )
     .join("\n");
+}
+// The day each page's source last changed, from git, in one call. A file git has no commit for (a shallow
+// clone, or one not committed yet) gets no date rather than a wrong one.
+function lastChanged() {
+  const seen = {};
+  try {
+    let day;
+    for (const l of execFileSync("git", ["log", "--format=@%cs", "--name-only", "--", "src/pages", "src/help"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      maxBuffer: 64e6,
+    }).split("\n"))
+      if (l.startsWith("@")) day = l.slice(1);
+      else if (l.trim()) seen[l.trim()] ??= day;
+  } catch {}
+  return seen;
 }
 // Markdown that did not come from this repository's own pages: no raw HTML, and links only to https.
 function safe() {
@@ -298,6 +341,8 @@ const assets = {
     }));
   },
 };
+// The help articles that also go out as step-by-step guides (schema.org HowTo)
+const HOWTO = ["install", "share-a-pack", "fix-a-crash"];
 const ACCOUNT_ONLY = ["css/app.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
 // A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
 // With it in the address, those files can be kept by browsers for a year and still change.
@@ -382,6 +427,14 @@ export async function run() {
   for (const d of ["fonts", "sound", "skins", "static"])
     if (existsSync(join(src, d))) cpSync(join(src, d), join(dist, d), { recursive: true });
   if (existsSync(join(src, "root"))) cpSync(join(src, "root"), dist, { recursive: true });
+  // a page that waits for accounts does not have its share picture out before it
+  if (!config.accounts)
+    for (const [dir, to] of [
+      ["pages", (f) => f.replace(/\.html$/, "")],
+      ["help", (f) => "help-" + f.replace(/^\d+-/, "").replace(/\.md$/, "")],
+    ])
+      for (const f of existsSync(join(src, dir)) ? readdirSync(join(src, dir)) : [])
+        if (parts(read(`${dir}/${f}`))[0].needs === "accounts") rmSync(join(dist, "static", "og", to(f) + ".jpg"), { force: true });
   const asset = await code();
   // the account pages may only call the service the policy names: a build where the two differ would ship pages that cannot sign in
   const policy = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"))
@@ -425,6 +478,8 @@ export async function run() {
     changed = {};
   const text = (h) =>
     h
+      // words inside a line keep their place; a tag that breaks the line becomes a space
+      .replace(/<\/?(?:strong|em|b|i|a|code|span|kbd|small)\b[^>]*>/g, "")
       .replace(/<[^>]+>/g, " ")
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'")
@@ -433,6 +488,66 @@ export async function run() {
       .replace(/&amp;/g, "&")
       .replace(/\s+/g, " ")
       .trim();
+  const dates = lastChanged();
+  // A share picture per page, made by tools/og.mjs. A page without one shares the site's own.
+  const share = (path) => {
+    const p = `static/og/${path.replace(/\//g, "-")}.jpg`;
+    return existsSync(join(src, p)) ? stamp(p) : "/static/og.jpg";
+  };
+  // Structured data a page can ask for with "ld:". The version and systems come from the release, so they keep up by themselves.
+  const maker = {
+    "@type": "Person",
+    "@id": `${config.origin}/about#maker`,
+    name: "Tinsley Devers",
+    alternateName: "ZambieD",
+    url: `${config.origin}/about`,
+    sameAs: [
+      "https://github.com/TinsleyDevers",
+      "https://modrinth.com/user/ZambieD",
+      "https://www.curseforge.com/members/zambied/projects",
+    ],
+  };
+  const app = {
+    "@type": "SoftwareApplication",
+    "@id": `${config.origin}/#app`,
+    name: "Portal Launcher",
+    alternateName: "Portal",
+    description: `A free, open-source Minecraft: Java Edition launcher for ${base.os.names}, made for playing modpacks with friends.`,
+    url: `${config.origin}/`,
+    applicationCategory: "GameApplication",
+    applicationSubCategory: "Minecraft launcher",
+    operatingSystem: base.os.schema,
+    softwareVersion: rel.version,
+    dateModified: rel.date,
+    downloadUrl: `${config.origin}/download`,
+    softwareRequirements: "Minecraft: Java Edition, on a Microsoft account that owns it",
+    image: `${config.origin}/static/logo-512.png`,
+    ...(existsSync(join(src, "img/home.webp")) ? { screenshot: config.origin + stamp("img/home.webp") } : {}),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    isAccessibleForFree: true,
+    license: "https://www.gnu.org/licenses/gpl-3.0.html",
+    isBasedOn: "https://prismlauncher.org",
+    author: { "@id": maker["@id"] },
+    sameAs: [`https://github.com/${config.repo}`],
+    keywords:
+      "Minecraft launcher, Minecraft: Java Edition, modpacks, play modpacks with friends, shared modpacks, Modrinth, CurseForge, Fabric, Forge, NeoForge, Quilt, Prism Launcher",
+  };
+  const site = {
+    "@type": "WebSite",
+    "@id": `${config.origin}/#site`,
+    name: "Portal Launcher",
+    alternateName: "Portal",
+    url: `${config.origin}/`,
+  };
+  const facts = { home: [site, app, maker], app: [app, maker], person: [maker] };
+  // "Portal" alone is also a game, so every title says what this Portal is, once, and no more than it needs to
+  // and stays near the 60 characters a search result shows
+  const full = (t) =>
+    /Portal Launcher/.test(t)
+      ? t
+      : /Minecraft/.test(t) || t.length > 20
+        ? `${t} · Portal Launcher`
+        : `${t} · Portal Launcher, a Minecraft launcher`;
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
   const write = (path, meta, body, extra = {}) => {
     const css = ["css/site.css", ...(meta.css ? meta.css.split(" ").map((c) => `css/${c}.css`) : [])],
@@ -450,8 +565,15 @@ export async function run() {
       scripts:
         [...new Set(js.flatMap((f) => preload[f] ?? []))].map((u) => `<link rel="modulepreload" href="${u}">`).join("") +
         js.map((f) => `<script type="module" src="${asset[f]}"></script>`).join(""),
-      titleFull: meta.seo ?? (path === "index" ? meta.title : `${meta.title} · Portal Launcher`),
-      og: meta.og ?? "/static/og.jpg",
+      titleFull: path === "index" ? meta.title : full(meta.seo ?? meta.title),
+      og: meta.og ?? share(path),
+      ogAlt: esc(
+        path === "index"
+          ? "Portal Launcher: its pixel portal and the words Step through."
+          : /^Portal Launcher/.test(meta.title)
+            ? meta.title
+            : `Portal Launcher: ${meta.title}`,
+      ),
     };
     data.titleFull = esc(data.titleFull);
     data.description = esc(meta.description ?? "");
@@ -481,9 +603,15 @@ export async function run() {
         mainEntity: [...data.content.matchAll(/<h2 id="[^"]+">(.*?)<\/h2>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
           "@type": "Question",
           name: text(m[1]),
-          acceptedAnswer: { "@type": "Answer", text: text(m[2]) },
+          // the answer as it reads, without the "more on this" link that ends a paragraph
+          acceptedAnswer: { "@type": "Answer", text: text(m[2].replace(/\s*<a class="link"[^>]*>[^<]*<\/a><\/p>/g, "</p>")) },
         })),
       });
+    for (const kind of (meta.ld ?? "").split(" ").filter((k) => k && k !== "faq")) {
+      if (!facts[kind]) throw new Error(`${path} asks for structured data called ${kind}`);
+      data.head += ld({ "@context": "https://schema.org", "@graph": facts[kind] });
+    }
+    for (const o of extra.ld ?? []) data.head += ld({ "@context": "https://schema.org", ...o });
     if (extra.crumbs)
       data.head += ld({
         "@context": "https://schema.org",
@@ -496,11 +624,37 @@ export async function run() {
     writeFileSync(to, html);
     if (meta.index !== "no") {
       urls.push(data.canonical);
-      if (meta.changed ?? extra.changed) changed[data.canonical] = meta.changed ?? extra.changed;
+      // the newest of: what the page says, the release it shows, and its source's last commit
+      const day = [meta.changed, extra.changed, dates[extra.source]].filter(Boolean).sort().at(-1);
+      if (day) changed[data.canonical] = day;
     }
     return data.content;
   };
 
+  // A guide as steps for search engines: its first numbered list, or else what it says before its first heading
+  // and the first paragraph under each heading that starts with one.
+  const howto = (a) => {
+    const url = `${config.origin}/help/${a.slug}`,
+      ol = a.html.match(/<ol>([^]*?)<\/ol>/);
+    const plain = (h) => !/helpshot/.test(h) && text(h);
+    let step = ol ? [...ol[1].matchAll(/<li>([^]*?)<\/li>/g)].map((m) => ({ text: text(m[1]) })) : [];
+    if (!step.length) {
+      const intro = (a.html.split(/<h2[\s>]/)[0].match(/<p>[^]*?<\/p>/g) ?? []).filter(plain).map(text).join(" ");
+      step = [
+        ...(intro ? [{ name: text(intro.split(/(?<=\.) /)[0]), text: intro }] : []),
+        ...[...a.html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>\s*<p>(.*?)<\/p>/g)]
+          .filter((m) => plain(m[3]))
+          .map((m) => ({ name: text(m[2]), text: text(m[3]), url: `${url}#${m[1]}` })),
+      ];
+    }
+    return {
+      "@type": "HowTo",
+      name: a.meta.title,
+      description: a.meta.description,
+      url,
+      step: step.map((s, i) => ({ "@type": "HowToStep", position: i + 1, ...s })),
+    };
+  };
   // help articles: src/help/NN-slug.md, grouped by their "section" line
   const articles = existsSync(join(src, "help"))
     ? readdirSync(join(src, "help"))
@@ -510,7 +664,7 @@ export async function run() {
           const [meta, body] = parts(render(read(`help/${f}`), base)),
             slug = f.replace(/^\d+-/, "").replace(/\.md$/, ""),
             heads = [];
-          return { meta, body, slug, heads };
+          return { meta, body, slug, heads, file: f };
         })
         .filter((a) => a.meta.needs !== "accounts" || config.accounts)
     : [];
@@ -570,6 +724,8 @@ export async function run() {
     const prev = articles[i - 1],
       next = articles[i + 1];
     write(`help/${a.slug}`, { css: "help", js: "help", ...a.meta }, read("partials/article.html"), {
+      source: `src/help/${a.file}`,
+      ld: HOWTO.includes(a.slug) ? [howto(a)] : [],
       crumbs: [
         ["Help", "/help"],
         [a.meta.title, `/help/${a.slug}`],
@@ -610,6 +766,7 @@ export async function run() {
       name = f.replace(/\.html$/, "");
     if (meta.needs === "accounts" && !config.accounts) continue;
     const html = write(name, meta, body, {
+      source: `src/pages/${f}`,
       helpIndex: index,
       changelog: notes,
       changed: ["index", "download", "changelog"].includes(name) ? rel.date : undefined,

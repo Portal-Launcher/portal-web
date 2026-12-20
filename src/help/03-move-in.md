@@ -29,3 +29,5 @@ A portable MultiMC on another drive, for example. On the import screen, press **
 ## Prism Launcher accounts
 
 When Portal finds Prism Launcher, it offers to copy your accounts as well as your instances, so you do not have to sign in again. Prism keeps its own.
+
+Coming from Prism Launcher or MultiMC? [What is the same and what is new](/move-from-prism-launcher).

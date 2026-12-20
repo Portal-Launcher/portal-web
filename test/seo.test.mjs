@@ -2,7 +2,9 @@
 // Nothing here goes over the network.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { key, payload } from "../tools/indexnow.mjs";
 
 const source = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8").replace(/\r/g, "");
@@ -67,5 +69,158 @@ test("the build serves llms.txt, filled in, with the current version", opt, () =
   for (const [, url] of llms.matchAll(/\]\((https:\/\/portallauncher\.com[^)]*)\)/g)) {
     const path = new URL(url).pathname;
     assert.ok(path === "/" || existsSync(new URL(path.slice(1) + ".html", dist)), `llms.txt links to ${path}, which was not built`);
+  }
+});
+
+const walk = (dir) =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
+  });
+const pages = built
+  ? walk(fileURLToPath(dist)).map((p) => [p.slice(fileURLToPath(dist).length).replace(/\\/g, "/"), readFileSync(p, "utf8")])
+  : [];
+const graph = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)].flatMap((m) => {
+    const o = JSON.parse(m[1]);
+    assert.equal(o["@context"], "https://schema.org");
+    return o["@graph"] ?? [o];
+  });
+const page = (name) => pages.find(([n]) => n === name)?.[1] ?? assert.fail(`no ${name} in the build`);
+const filled = (v, what) => assert.ok(typeof v === "string" ? v.trim() : v, `${what} is empty`);
+
+test("every indexed page has its own title that says Portal Launcher, its own description, and its own canonical", opt, () => {
+  const titles = new Map(),
+    descriptions = new Map();
+  for (const [name, html] of pages) {
+    if (/<meta name="robots" content="noindex">/.test(html)) continue;
+    const title = html.match(/<title>([^<]*)<\/title>/)[1],
+      description = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? "";
+    assert.match(title, /Portal Launcher/, `${name}: ${title}`);
+    assert.ok(title.length <= 70, `${name}: a ${title.length}-character title is cut short in results`);
+    assert.ok(description.length >= 50 && description.length <= 170, `${name}: a ${description.length}-character description`);
+    assert.ok(!titles.has(title), `${name} and ${titles.get(title)} have the same title`);
+    assert.ok(!descriptions.has(description), `${name} and ${descriptions.get(description)} have the same description`);
+    titles.set(title, name);
+    descriptions.set(description, name);
+    const path = "/" + name.replace(/\.html$/, "").replace(/(^|\/)index$/, "");
+    assert.ok(html.includes(`<link rel="canonical" href="https://portallauncher.com${path}">`), `${name}: canonical`);
+    assert.match(html, /<meta property="og:image" content="https:\/\/portallauncher\.com\/[^"]+">/, `${name}: og:image`);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, `${name}: twitter card`);
+  }
+});
+
+test("every piece of structured data parses and has what its type needs", opt, () => {
+  const rel = JSON.parse(source("release.json"));
+  const need = {
+    SoftwareApplication: (o) => {
+      for (const k of ["name", "applicationCategory", "operatingSystem", "softwareVersion", "url"]) filled(o[k], k);
+      assert.equal(o.name, "Portal Launcher");
+      assert.equal(o.applicationCategory, "GameApplication");
+      assert.equal(o.softwareVersion, rel.version);
+      assert.match(o.operatingSystem, /^Windows(, |$)/);
+      assert.equal(o.offers?.price, "0");
+      assert.ok(o.sameAs.includes("https://github.com/Portal-Launcher/PortalLauncher"));
+    },
+    Person: (o) => {
+      assert.equal(o.name, "Tinsley Devers");
+      assert.equal(o.alternateName, "ZambieD");
+      for (const u of [
+        "https://github.com/TinsleyDevers",
+        "https://modrinth.com/user/ZambieD",
+        "https://www.curseforge.com/members/zambied/projects",
+      ])
+        assert.ok(o.sameAs.includes(u), u);
+    },
+    WebSite: (o) => (filled(o.name, "name"), filled(o.url, "url")),
+    FAQPage: (o) => {
+      assert.ok(o.mainEntity.length >= 10, "questions");
+      for (const q of o.mainEntity) {
+        assert.equal(q["@type"], "Question");
+        filled(q.name, "a question");
+        assert.equal(q.acceptedAnswer["@type"], "Answer");
+        filled(q.acceptedAnswer.text, `the answer to ${q.name}`);
+      }
+    },
+    HowTo: (o) => {
+      filled(o.name, "name");
+      assert.ok(o.step.length >= 2, `${o.name}: steps`);
+      o.step.forEach((s, i) => {
+        assert.equal(s["@type"], "HowToStep");
+        assert.equal(s.position, i + 1);
+        filled(s.text, `${o.name}: step ${i + 1}`);
+      });
+    },
+    BreadcrumbList: (o) =>
+      o.itemListElement.forEach((x, i) => {
+        assert.equal(x.position, i + 1);
+        assert.match(x.item, /^https:\/\/portallauncher\.com\//);
+      }),
+  };
+  const seen = new Set();
+  for (const [name, html] of pages)
+    for (const o of graph(html)) {
+      assert.ok(need[o["@type"]], `${name}: no check for ${o["@type"]}`);
+      need[o["@type"]](o);
+      seen.add(`${name} ${o["@type"]}`);
+    }
+  for (const want of [
+    "index.html SoftwareApplication",
+    "download.html SoftwareApplication",
+    "index.html Person",
+    "about.html Person",
+    "faq.html FAQPage",
+    "help/install.html HowTo",
+    "help/share-a-pack.html HowTo",
+    "help/fix-a-crash.html HowTo",
+  ])
+    assert.ok(seen.has(want), want);
+});
+
+test("the sitemap lists every indexed page, each with the day it last changed", opt, () => {
+  const map = readFileSync(new URL("sitemap.xml", dist), "utf8"),
+    urls = [...map.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)];
+  assert.ok(urls.length > 30);
+  for (const [, loc, day] of urls) assert.match(day ?? "", /^\d{4}-\d\d-\d\d$/, `${loc} has no lastmod`);
+});
+
+test("no link inside the site is broken, down to the heading it points at", opt, () => {
+  const root = fileURLToPath(dist),
+    file = (path) =>
+      [path === "/" ? "index.html" : path.slice(1), path.slice(1) + ".html", path.slice(1) + "/index.html"].find(
+        (p) => p && existsSync(join(root, p)) && statSync(join(root, p)).isFile(),
+      );
+  const ids = new Map();
+  const has = (page, id) => {
+    if (!ids.has(page)) ids.set(page, new Set([...readFileSync(join(root, page), "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+    return ids.get(page).has(id);
+  };
+  const broken = [];
+  for (const [name, html] of pages)
+    for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+      if (/^(?:[a-z]+:|\/\/)/i.test(url) || url === "") continue;
+      const [rest, id] = url.split("#"),
+        path = rest.split("?")[0];
+      const target = path ? file(path) : name;
+      if (!target) broken.push(`${name} -> ${url}`);
+      else if (id && target.endsWith(".html") && !has(target, decodeURIComponent(id))) broken.push(`${name} -> ${url} (no #${id})`);
+    }
+  assert.deepEqual([...new Set(broken)], []);
+});
+
+test("the build serves releases.json for the installer: GitHub's release list cut down, in GitHub's order, no drafts", opt, () => {
+  const list = JSON.parse(readFileSync(new URL("releases.json", dist), "utf8"));
+  assert.ok(list.length > 0);
+  assert.ok(list.some((r) => r.tag_name === JSON.parse(source("release.json")).tag));
+  for (const r of list) {
+    assert.deepEqual(Object.keys(r), ["tag_name", "draft", "prerelease", "published_at", "html_url", "body", "assets"]);
+    assert.equal(r.draft, false);
+    assert.equal(typeof r.prerelease, "boolean");
+    assert.ok(!Number.isNaN(Date.parse(r.published_at)), r.tag_name);
+    assert.match(r.html_url, /^https:\/\/github\.com\//);
+    for (const a of r.assets) {
+      assert.deepEqual(Object.keys(a), ["name", "size", "browser_download_url", "digest"]);
+      assert.match(a.browser_download_url, /^https:\/\/github\.com\//);
+    }
   }
 });

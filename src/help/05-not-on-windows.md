@@ -1,11 +1,11 @@
 title: Not on Windows
 section: Start here
-description: Portal is made for Windows only. Here is what that means for Mac, Linux, Bedrock and consoles, and how to play with friends who use them.
+description: Portal is for Windows only for now, and macOS and Linux are coming back. What that means for Mac, Linux, Bedrock and consoles, and friends who use them.
 keywords: mac, macos, apple, linux, steam deck, chromebook, android, ios, phone, bedrock, console, xbox, playstation, switch, windows 10 edition, other platforms
 ---
-Since version 2.0, Portal Launcher is released for Windows 10 and Windows 11 only. The old 1.0 builds for Mac and Linux get no updates, and the [download page](/download) does not offer them.
+Since version 2.0, Portal Launcher is released for Windows 10 and Windows 11 only. macOS and Linux versions are coming back, but are not out yet. The old 1.0 builds for Mac and Linux get no updates, and the [download page](/download) does not offer them.
 
-## Mac and Linux
+## Mac and Linux, until then
 
 Portal is built on [Prism Launcher](https://prismlauncher.org), which has Mac and Linux versions. It is a separate project with its own help, and it can open an instance you export from Portal.
 

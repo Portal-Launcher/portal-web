@@ -30,7 +30,7 @@
 @media (max-width: 540px) { .brand span { display: none; } }
 
 .foot { margin-top: auto; border-top: 1px solid var(--line); background: var(--sunken); color: var(--muted); font-size: 14px; }
-.foot__in { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; padding-block: 64px 28px; }
+.foot__in { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding-block: 64px 28px; }
 .foot h2 { font-size: 14px; color: var(--text); margin-bottom: 12px; }
 .foot li a { display: inline-block; padding: 5px 0; transition: color var(--fast) var(--ease); }
 .foot li a:hover { color: var(--text); }
