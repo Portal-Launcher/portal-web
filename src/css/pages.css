@@ -138,3 +138,9 @@
 .legal .links a:hover { background: var(--hover); }
 .legal-wrap > .toc a.is-here { color: var(--accent-text); border-left-color: var(--accent); }
 .compare:not(.is-end) { mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+/* on a phone the table is narrower, so the next launcher's column starts on screen and shows there is more */
+@media (max-width: 600px) {
+  .compare table { min-width: 680px; font-size: 14px; }
+  .compare tbody th { width: 104px; }
+  .compare:not(.is-end) { mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+}
