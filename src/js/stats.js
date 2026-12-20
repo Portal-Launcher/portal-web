@@ -202,7 +202,8 @@ function clockGrid(y) {
     cells = [];
   for (const t of [0, 6, 12, 18]) s.append(svg("text", { x: left + t * (C + G), y: 9 }, hour(t)));
   order.forEach((wd, r) => {
-    s.append(svg("text", { x: 0, y: topPad + r * (C + G) + C - 4 }, DAYS[wd].slice(0, 3)));
+    // every other day is named, as on the calendar, so the names have room
+    if (r % 2 === 0) s.append(svg("text", { x: 0, y: topPad + r * (C + G) + C - 4 }, DAYS[wd].slice(0, 3)));
     for (let hr = 0; hr < 24; hr++) {
       const v = y.hours[wd]?.[hr] ?? 0,
         cell = svg("rect", {

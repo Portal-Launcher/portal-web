@@ -105,3 +105,4 @@
 }
 /* a path in a table keeps its names whole and breaks after a slash */
 .table code { overflow-wrap: break-word; }
+@media (min-width: 821px) { .helpnav { mask-image: linear-gradient(#000 calc(100% - 84px), transparent); padding-bottom: 72px; } }
