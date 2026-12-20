@@ -51,7 +51,7 @@ p { text-wrap: pretty; }
 
 /* Arrivals: from just below, once. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .arrive { opacity: 0; transform: translateY(14px); transition: opacity 480ms var(--ease-strong), transform 480ms var(--ease-strong); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js .arrive { opacity: 0; transform: translateY(10px); transition: opacity 340ms var(--ease-strong), transform 340ms var(--ease-strong); transition-delay: calc(var(--i, 0) * 45ms); }
   .js .arrive.is-here { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; } html { scroll-behavior: auto; } }
@@ -69,4 +69,8 @@ html:not(.js) :is([data-palette], [data-sound], .tour__tabs, .looks__dots, .seg,
   .looks__dots button { border: 2px solid ButtonText; forced-color-adjust: none; } .looks__dots button[aria-checked="true"] { outline: 2px solid Highlight; outline-offset: 2px; }
   .seg button[aria-checked="true"], .tour__tabs button[aria-selected="true"], [aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
   .btn { border: 1px solid ButtonText; }
+}
+@media (pointer: coarse) {
+  .btn--sm { position: relative; }
+  .btn--sm::before { content: ""; position: absolute; inset: -5px -1px; }
 }

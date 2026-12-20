@@ -13,7 +13,8 @@ for (const a of $$("[data-nav]")) {
   if (p === a.getAttribute("href") || p.startsWith(a.getAttribute("href") + "/")) a.setAttribute("aria-current", "page");
 }
 
-// arrivals
+// Arrivals start just before a thing comes into the window, so it is there by the time it is looked at.
+// Anything already above the window counts as arrived, so scrolling back up never waits on one.
 const seen = new IntersectionObserver(
   (es) =>
     es.forEach((e) => {
@@ -22,9 +23,21 @@ const seen = new IntersectionObserver(
         seen.unobserve(e.target);
       }
     }),
-  { rootMargin: "0px 0px -8% 0px" },
+  { rootMargin: "100000px 0px 6% 0px" },
 );
 $$(".arrive").forEach((e) => seen.observe(e));
+
+// A large picture is decoded a screen and a half before it scrolls in, so drawing it never waits on that.
+const ready = new IntersectionObserver(
+  (es) =>
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      ready.unobserve(e.target);
+      e.target.decode?.().catch(() => {});
+    }),
+  { rootMargin: "150% 0px" },
+);
+$$("main img").forEach((i) => i.width >= 600 && ready.observe(i));
 
 // sound
 const show = () => {
