@@ -28,6 +28,10 @@ If the game runs but one mod does the wrong thing, that is a matter for the mod'
 
 Portal is built on Prism Launcher, but it is a separate project. If something in Portal is broken, that is Portal's fault and not theirs, and they cannot fix it.
 
+## Ask other players
+
+The [Portal Discord]({{config.discord}}) is the place for quick questions, for finding people to play a pack with, and for showing what you have built. Bugs still belong on GitHub, where they are kept track of.
+
 ## Something private
 
 Issues on GitHub are public. For anything you would not post there, such as a question about your account or your data, write to [{{config.contact}}](mailto:{{config.contact}}).

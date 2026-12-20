@@ -38,9 +38,23 @@ const unesc = (s) =>
 // A world behind each kind of page, so a help page, a guide and the download do not look alike in a list of
 // links. The cherry village is the home page's own (src/static/og.jpg), so no other page uses it.
 const kinds = {
-  "w-portal": ["play-modpacks-with-friends", "join-a-friends-world", "move-from-prism-launcher", "curseforge-app-alternative", "compare"],
+  "w-portal": [
+    "play-modpacks-with-friends",
+    "join-a-friends-world",
+    "move-from-prism-launcher",
+    "curseforge-app-alternative",
+    "compare",
+    "guides",
+    "best-minecraft-launcher",
+    "best-minecraft-launcher-for-friends",
+    "portal-vs-modrinth-app",
+    "portal-vs-prism-launcher",
+    "portal-vs-gdlauncher",
+    "modrinth-shared-instances",
+    "minecraft-launcher-without-ads",
+  ],
   "w-copper": ["download", "requirements", "changelog"],
-  "w-winter": ["faq", "about", "credits", "help"],
+  "w-winter": ["faq", "about", "credits", "help", "press"],
   "w-end": ["privacy", "rules"],
 };
 const world = (path) =>

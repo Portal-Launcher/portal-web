@@ -78,6 +78,18 @@ node tools/placeholders.mjs
 
 The world scenes behind the home page are made with AI image generation, and the credits page says so. `tools/og.html` is the picture shown when the site is shared: open it at 1200 by 630 and save it as `src/static/og.jpg`.
 
+A new page shares the site's own picture until it has one of its own. `node build.mjs && node tools/og.mjs` makes the missing ones from `tools/og.html`, with each page's title on it. It needs Chrome or Edge.
+
+## Logos
+
+The logo files are cut from the launcher's own banner art, so they always match the app's icon:
+
+```
+node tools/brand.mjs <launcher repo>
+```
+
+That writes the press kit in `src/static/brand` (square logos up to 1024 by 1024, the wordmark, and all of them in one zip), the 48 and 96 pixel favicons in `src/static`, and `src/root/favicon.ico`. The [press page](https://portallauncher.com/press) offers them for download, and the structured data names the 1024 logo, so search engines show it beside the site.
+
 ## A new release of Portal
 
 The build asks GitHub for the latest release and puts its version, size and checksum on the pages, falling back to `src/release.json` when GitHub cannot be reached. Redeploy after a release to pick it up.
@@ -85,6 +97,18 @@ The build asks GitHub for the latest release and puts its version, size and chec
 Which systems the pages name comes from the release too: macOS once it has a Mac disk image, Linux once it has an AppImage. Until then the pages, `llms.txt` and the structured data say Windows. `PORTAL_PLATFORMS=all npm run dev` shows the site as it will be once both are out.
 
 Text files in `src/root`, such as `llms.txt`, are filled in like pages, so `{{release.version}}` and `{{#accounts}}…{{/accounts}}` work there too.
+
+## Stars, downloads and what players say
+
+The build asks GitHub for the launcher's stars and how many times it has been downloaded, and keeps them in `src/github.json` for when GitHub cannot be reached. Downloads count every installer, disk image and AppImage across all releases, but not the zip files, which the updater fetches too. The page then brings both numbers up to date from GitHub's API when it can.
+
+Quotes from players go in `src/testimonials.json`, and the home page shows a section for them once there is one:
+
+```json
+[{ "quote": "What they said, word for word.", "name": "Their name or handle", "where": "on GitHub", "source": "https://link-to-where-they-said-it" }]
+```
+
+Only real quotes, with a link to where each was said. The build stops on one without a link.
 
 ## Telling search engines
 

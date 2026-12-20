@@ -27,14 +27,14 @@
 
 .legal { max-width: 760px; padding-bottom: clamp(80px, 12vh, 140px); font-size: 17px; line-height: 1.65; }
 .legal h2 { font-size: 24px; margin-top: 48px; }
-.legal p, .legal ul, .legal .table { margin-top: 16px; }
+.legal p, .legal ul, .legal .table, .legal .compare { margin-top: 16px; }
 .legal p, .legal li { color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
 .legal ul { list-style: disc; padding-left: 1.3em; display: grid; gap: 8px; } .legal li::marker { color: var(--dim); }
 .legal strong { color: var(--text); font-weight: 600; }
 .legal .table { overflow-x: auto; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
-.legal table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; }
-.legal th { text-align: left; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding: 14px 18px 10px; }
-.legal td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top; } .legal td:first-child { font-weight: 500; color: var(--text); min-width: 10em; }
+.legal .table table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; }
+.legal .table th { text-align: left; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding: 14px 18px 10px; }
+.legal .table td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top; } .legal .table td:first-child { font-weight: 500; color: var(--text); min-width: 10em; }
 .legal__date { color: var(--dim); font-size: 14.5px; margin-top: 14px; }
 
 /* what's new */
@@ -64,10 +64,10 @@
 @media (max-width: 1100px) { .legal-wrap { display: block; } .legal-wrap > .toc { display: none; } }
 .rel__get { margin-top: 22px; font-size: 15px; }
 @media (max-width: 560px) {
-  .legal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .legal table, .legal tbody, .legal tr, .legal td { display: block; }
-  .legal tr { padding: 12px 16px; border-top: 1px solid var(--line); } .legal tr:first-child { border-top: 0; }
-  .legal td { padding: 2px 0; border: 0; } .legal td:first-child { min-width: 0; }
+  .legal .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal .table table, .legal .table tbody, .legal .table tr, .legal .table td { display: block; }
+  .legal .table tr { padding: 12px 16px; border-top: 1px solid var(--line); } .legal .table tr:first-child { border-top: 0; }
+  .legal .table td { padding: 2px 0; border: 0; } .legal .table td:first-child { min-width: 0; }
 }
 .dl__files--after { margin-top: 12px; }
 .for-phone, .for-other, .os-phone .for-win, .os-other .for-win { display: none; }
@@ -138,9 +138,27 @@
 .legal .links a:hover { background: var(--hover); }
 .legal-wrap > .toc a.is-here { color: var(--accent-text); border-left-color: var(--accent); }
 .compare:not(.is-end) { mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
-/* on a phone the table is narrower, so the next launcher's column starts on screen and shows there is more */
+/* On a phone each row becomes a card: what it compares on top, then every launcher's answer with the launcher's name
+   beside it (the build puts each column's name on its cells), so nothing has to be scrolled sideways or matched up. */
 @media (max-width: 600px) {
-  .compare table { min-width: 680px; font-size: 14px; }
-  .compare tbody th { width: 104px; }
-  .compare:not(.is-end) { mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .compare { overflow: visible; }
+  .compare:not(.is-end) { mask-image: none; }
+  .compare table { min-width: 0; font-size: 14.5px; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare table, .compare tbody, .compare tr, .compare td, .compare tbody th { display: block; }
+  .compare tr { padding: 14px 16px; border-top: 1px solid var(--line); } .compare tr:first-child { border-top: 0; }
+  .compare tbody th { position: static; width: auto; padding: 0 0 8px; border: 0; background: none; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .compare tbody th.compare__us { color: var(--accent-text); }
+  .compare td { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 12px; padding: 5px 0; border: 0; }
+  .compare td::before { content: attr(data-label); color: var(--muted); font-weight: 500; }
+  .compare td.is-us, .compare td.is-us::before { color: var(--accent-text); }
 }
+
+/* the press kit: each logo file as a tile, shown on the background it is made for */
+.kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 20px; }
+.kit a { display: grid; gap: 10px; padding: 14px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--fast) var(--ease); }
+.kit a:hover { background: var(--hover); }
+.kit img { width: 100%; height: 150px; object-fit: contain; border-radius: var(--r); background: var(--sunken); padding: 12px; }
+.kit .kit--dark img { background: #0b0911; } .kit .kit--light img { background: #f3f0f8; }
+.kit strong { display: block; font-weight: 600; color: var(--text); font-size: 15px; } .kit span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+.kit__all { margin-top: 18px; }
