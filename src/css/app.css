@@ -265,3 +265,6 @@ html:not(.js) .app__wait { display: none; }
 .gate__steps li::before { line-height: 1.6rem; top: 1px; }
 /* on a phone the tabs sit closer, and the row fades where more tabs carry on past the edge */
 @media (max-width: 700px) { .tabs { mask-image: linear-gradient(90deg, #000 calc(100% - 84px), transparent); } .tabs button { padding: 0 12px; gap: 7px; } }
+/* cards side by side keep their own height, so a short list does not sit in an empty box */
+@media (min-width: 981px) { .stat-grid { align-items: start; } }
+@media (max-width: 420px) { .row__main .mono { letter-spacing: .02em; line-height: 1.5; } }

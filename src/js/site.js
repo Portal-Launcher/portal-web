@@ -47,6 +47,48 @@ for (const c of $$("main code")) {
   c.replaceChildren(...parts.flatMap((t, i) => (i ? [document.createElement("wbr"), t] : [t])));
 }
 
+// On a narrow screen a page's contents list sits folded above the text, and opens with a press.
+for (const toc of $$(".legal-wrap > .toc")) {
+  const b = document.createElement("button"),
+    open = (on) => {
+      toc.classList.toggle("is-open", on);
+      b.setAttribute("aria-expanded", String(on));
+    };
+  b.type = "button";
+  b.className = "toc__fold";
+  b.textContent = toc.querySelector(".toc__h")?.textContent || "On this page";
+  toc.prepend(b);
+  open(false);
+  b.addEventListener("click", () => open(!toc.classList.contains("is-open")));
+  toc.addEventListener("click", (e) => e.target.closest("a") && open(false));
+}
+
+// The changelog gets a list of its versions: beside the notes on a wide screen, a row above them on a narrow one.
+const rels = $(".rels");
+if (rels) {
+  const nav = document.createElement("nav"),
+    list = $$(".rel", rels);
+  nav.className = "rels__index";
+  nav.setAttribute("aria-label", "Versions");
+  for (const r of list) {
+    const a = document.createElement("a");
+    a.href = `#${r.id}`;
+    a.textContent = r.querySelector("h2")?.textContent ?? r.id;
+    nav.append(a);
+  }
+  rels.before(nav);
+  rels.parentElement.classList.add("rels-wrap");
+  // the version being read is marked
+  const marks = new Map(list.map((r, i) => [r, nav.children[i]]));
+  const seen = new IntersectionObserver(
+    (es) => {
+      for (const e of es) if (e.isIntersecting) for (const [r, a] of marks) a.classList.toggle("is-here", r === e.target);
+    },
+    { rootMargin: "-20% 0px -70% 0px" },
+  );
+  list.forEach((r) => seen.observe(r));
+}
+
 // sound
 const show = () => {
   for (const b of $$("[data-sound]")) {
