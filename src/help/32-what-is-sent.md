@@ -84,19 +84,19 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 
 | What | In detail |
 |---|---|
-| Who you are | Your Minecraft ID and name. No password and no email address. Your Microsoft and Minecraft sign-in never goes to Portal. |
-| A daily check-in | Once a day the launcher says which operating system and which Portal version it is. Portal keeps daily totals from this with no names on them: active and new accounts, operating systems and launcher versions. |
+| Who you are | Your Minecraft ID and name. No password and no email address. From the launcher, your Microsoft and Minecraft sign-in never goes to Portal. If you sign in to the website with Microsoft, Microsoft gives Portal a sign-in that only works with Xbox Live. Portal uses it once, to learn your Minecraft ID, and does not keep it. |
+| A daily check-in | Once a day the launcher says which operating system and which Portal version it is. Portal keeps daily totals from this with no names on them: active and new accounts, operating systems and launcher versions. If you keep play statistics, your Portal version and the country you connect from are kept with them too. |
 | Signed-in devices | The name the launcher gave each one and when it was last used. Sign-in tokens are stored only as a hash. No IP addresses are stored. |
 | Friends | Your friends, requests and blocks. Invites are kept for 30 minutes, and invites to a pack for 7 days. |
 | What friends see | Whether you are online and what you are playing, unless you turn off **Show friends what I'm doing**. |
 | An open world | That a world is open and who is joining it, only while it is open. Portal holds no address for it, and the game itself does not pass through Portal. |
 | What you sync | The settings and lists you choose to keep in step between PCs. |
 | Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. |
-| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
+| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Also how long the game took to start, how much memory and which Java it was given, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. For a crash: its exit code, the mod the crash report blamed and whether Fix it worked. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
 
 Friends who join each other's world connect directly, so they can see each other's IP address. If a direct connection is not possible, the launcher may use a relay run by Cloudflare.
 
-Portal has one admin, the person who makes it. The admin can see names, who is online, what is being played, which worlds are open and each player's statistics. Looking at who is online, looking at open worlds and searching for a person are each written to a log.
+Portal has one admin, the person who makes it. The admin can see names, who is online, what is being played, which worlds are open and each player's statistics. Searching for a person, opening their account and looking at their statistics are each written to a log.
 
 You can see all of it, download it and delete it. See [Download or delete your account data](/help/account-data).
 {{/accounts}}

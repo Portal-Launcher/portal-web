@@ -1,0 +1,16 @@
+/* the admin page's instance list: one line each, opened for the rest. Made to read on a phone first. */
+.insts { margin-top: 6px; }
+.inst { border-top: 1px solid var(--line); }
+.inst > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 14px 0; cursor: pointer; list-style: none; }
+.inst > summary::-webkit-details-marker { display: none; }
+.inst > summary strong { flex: 1 1 200px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.inst > summary span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.inst > summary::after { content: "+"; font: 500 18px/1 var(--mono); color: var(--dim); margin-left: auto; }
+.inst[open] > summary::after { content: "\2212"; }
+.inst__body { padding: 0 0 18px; }
+.inst__body h3 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 18px 0 6px; }
+.inst__mods { color: var(--muted); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.inst__body .facts { margin-top: 0; }
+.inst__body .fact dd { font: 500 16px/1.3 var(--sans); }
+@media (max-width: 520px) { .inst > summary strong { flex-basis: 100%; } .inst__body .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .inst__body .fact:nth-child(2) { border-top: 1px solid var(--line); } }
+@media (pointer: coarse) { .inst > summary { min-height: 48px; } }

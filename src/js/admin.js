@@ -133,6 +133,24 @@ async function days() {
 const short = (iso) => new Date(iso + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" });
 const pct = (part, all) => (all ? `${((part / all) * 100).toFixed(part / all < 0.1 ? 1 : 0)}%` : "None");
 const hours = (s) => `${count(s / 3600)} h`;
+// Minecraft's own names, as people say them: "minecraft:deepslate_iron_ore" is "Deepslate iron ore"
+const nice = (key) => {
+  const t = String(key ?? "")
+    .replace(/^[\w.-]+:/, "")
+    .replace(/^(story|adventure|nether|end|husbandry)\//, "")
+    .replace(/[_/]+/g, " ")
+    .trim();
+  return t ? t[0].toUpperCase() + t.slice(1) : String(key ?? "");
+};
+// a ranked list as the service sends it: [{key, n}], [[key, n]] or {key: n}
+const listOf = (v) =>
+  (Array.isArray(v)
+    ? v.map((x) =>
+        Array.isArray(x) ? { key: x[0], n: x[1] } : { ...x, key: x.key ?? x.name ?? x.id, n: x.n ?? x.count ?? x.seconds ?? 0 },
+      )
+    : Object.entries(v ?? {}).map(([key, n]) => ({ key, n: typeof n === "number" ? n : 0 }))
+  ).sort((a, b) => b.n - a.n);
+const sumOf = (o) => Object.values(o ?? {}).reduce((t, n) => t + (typeof n === "number" ? n : 0), 0);
 const SITE = {
   modrinth: (id) => `https://modrinth.com/project/${id}`,
   curseforge: (id) => `https://www.curseforge.com/projects/${id}`,
@@ -210,6 +228,9 @@ async function stats() {
     ["Crashed", pct(sum.crashes, sum.plays)],
     ["Fix it worked", pct(sum.fixed, sum.fixTried)],
     ["Launch, median", `${(sum.launch.p50 / 1000).toFixed(1)} s`],
+    ["Launch, slowest tenth", sum.launch.p90 ? `${(sum.launch.p90 / 1000).toFixed(1)} s` : "Not counted"],
+    ["New accounts", count(sum.newAccounts ?? 0)],
+    ["Player days", count(sum.playerDays ?? 0)],
   ];
   $("[data-stat-tiles]").replaceChildren(...tiles.map(([k, v]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v))));
   line(
@@ -227,6 +248,17 @@ async function stats() {
     s.days.map((d) => ({ label: short(d.day), value: d.new })),
     { unit: "new" },
   );
+  line(
+    $('[data-plot="s-plays"]'),
+    s.days.map((d) => ({ label: short(d.day), value: d.plays ?? 0 })),
+    { unit: "sessions" },
+  );
+  $('[data-plot="s-plays"]').closest("section").querySelector("p").textContent =
+    `Games started. ${count(sum.crashes)} of ${count(sum.plays)} crashed, ${pct(sum.crashes, sum.plays)}.`;
+  // Minecraft's own statistics, everybody together
+  const g = s.game ?? {};
+  for (const k of ["mined", "killed", "killedBy", "crafted", "adv", "custom"])
+    ranks($(`[data-s-game="${k}"]`), listOf(g[k]), { name: (r) => nice(r.key), empty: "Nothing counted yet." });
   const link = (r) => {
     const [site, id] = r.key.split(":");
     return SITE[site]?.(id);
@@ -350,6 +382,12 @@ async function player(u, year) {
     ["Longest streak", `${y.streak?.days ?? 0} days`],
     ["Crashed", pct(y.crashes, y.plays)],
     ["Fix it worked", crashes.length ? pct(crashes.filter((c) => c.fixed).length, crashes.length) : "No crashes"],
+    ["Days played", count(y.days?.length ?? 0)],
+    ["Late nights", count(y.nights?.late ?? 0)],
+    ["Launch, median", y.launch?.p50 ? `${(y.launch.p50 / 1000).toFixed(1)} s` : "Not counted"],
+    ["Screenshots", count(y.shots ?? 0)],
+    ["Advancements", count(y.advancements?.count ?? 0)],
+    ["First played", y.first ? clock(y.first) : "Not this year"],
   ];
   $("[data-p-tiles]").replaceChildren(...tiles.map(([k, v]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v))));
   const months = y.months ?? [];
@@ -376,6 +414,70 @@ async function player(u, year) {
       .sort((p, q) => q.n - p.n),
     { name: (r) => named.use(r.key) },
   );
+  const bySeconds = (list, name) => (list ?? []).map((x) => ({ key: name(x), n: x.seconds ?? 0, plays: x.plays }));
+  const timed = { value: (r) => (r.plays ? `${span(r.n)} · ${count(r.plays)}` : span(r.n)) };
+  ranks(
+    $('[data-p-ranks="loaders"]'),
+    bySeconds(y.loaders, (x) => loader(x.name)),
+    timed,
+  );
+  ranks(
+    $('[data-p-ranks="sources"]'),
+    bySeconds(y.sources, (x) => x.name || x.project),
+    { ...timed, empty: "None from a site." },
+  );
+  ranks(
+    $('[data-p-ranks="mods"]'),
+    bySeconds(y.mods, (x) => x.name || x.title || x.project || x.key),
+    { ...timed, empty: "No mods named." },
+  );
+  const PLACE = { single: "Their own worlds", server: "Servers", realms: "Realms", lan: "LAN" };
+  ranks(
+    $('[data-p-ranks="joins"]'),
+    Object.entries(y.joins ?? {})
+      .filter(([k, v]) => k !== "hosts" && typeof v === "number" && v > 0)
+      .map(([k, v]) => ({ key: PLACE[k] ?? k, n: v }))
+      .sort((p, q) => q.n - p.n),
+    { value: (r) => span(r.n), empty: "Nothing counted yet." },
+  );
+  ranks(
+    $('[data-p-ranks="hosts"]'),
+    bySeconds(y.joins?.hosts, (x) => x.host),
+    { ...timed, empty: "No public servers." },
+  );
+  ranks(
+    $('[data-p-ranks="modes"]'),
+    Object.entries(y.worldsByMode ?? {})
+      .filter(([, v]) => v?.worlds)
+      .map(([k, v]) => ({ key: nice(k), n: v.worlds }))
+      .sort((p, q) => q.n - p.n),
+    { value: (r) => `${count(r.n)} ${r.n === 1 ? "world" : "worlds"}`, empty: "No worlds counted." },
+  );
+  const gm = y.game ?? {},
+    cu = gm["minecraft:custom"] ?? {},
+    walked = (cu["minecraft:walk_one_cm"] ?? 0) + (cu["minecraft:sprint_one_cm"] ?? 0) + (cu["minecraft:crouch_one_cm"] ?? 0);
+  const most = (o) => listOf(o)[0];
+  const inGame = [
+    ["Blocks mined", sumOf(gm["minecraft:mined"]), most(gm["minecraft:mined"])],
+    ["Mobs defeated", sumOf(gm["minecraft:killed"]), most(gm["minecraft:killed"])],
+    ["Deaths", cu["minecraft:deaths"] ?? 0, most(gm["minecraft:killed_by"])],
+    ["Crafted", sumOf(gm["minecraft:crafted"]), most(gm["minecraft:crafted"])],
+    ["On foot", `${count(walked / 100000)} km`],
+    ["By elytra", `${count((cu["minecraft:aviate_one_cm"] ?? 0) / 100000)} km`],
+    ["Jumps", cu["minecraft:jump"] ?? 0],
+    ["Worlds", (y.worlds ?? []).length],
+  ];
+  $("[data-p-game]").replaceChildren(
+    ...inGame.map(([k, v, top]) =>
+      h(
+        "div",
+        { class: "fact" },
+        h("dt", {}, k),
+        h("dd", {}, typeof v === "number" ? count(v) : v),
+        h("dd", { class: "note" }, top?.n ? `Mostly ${nice(top.key).toLowerCase()}: ${count(top.n)}` : ""),
+      ),
+    ),
+  );
   const st = a.setup ?? {};
   const facts = [
     ["Launcher", st.launcher],
@@ -395,20 +497,67 @@ async function player(u, year) {
       ? h("a", { href: SITE[i.site](i.project), target: "_blank", rel: "noopener" }, i.title || i.project)
       : "Made in Portal";
   const date = (ms) => new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-  table(
-    "p-instances",
-    ["Name", "From", "Minecraft", "Loader", "Mods", "Shader", "Made", "Changed"],
-    (a.instances ?? []).map((i) => [
-      i.pack,
-      from(i),
-      i.minecraft,
-      [loader(i.loader), i.loaderVersion].filter(Boolean).join(" "),
-      count(i.mods),
-      i.shader || "None",
-      date(i.created),
-      ago(i.updated),
-    ]),
-    "No instances sent.",
+  // each instance on one line, the one played most first; opened, what it was played for, where, and with which mods
+  const insts = [...(a.instances ?? [])].sort((p, q) => (q.played?.seconds ?? -1) - (p.played?.seconds ?? -1) || q.updated - p.updated);
+  $("[data-p-instances]").replaceChildren(
+    ...(insts.length
+      ? insts.map((i) => {
+          const p = i.played;
+          const facts = [
+            ["From", from(i)],
+            ["Minecraft", i.minecraft || "Not sent"],
+            ["Loader", [loader(i.loader), i.loaderVersion].filter(Boolean).join(" ") || "Vanilla"],
+            ["Mods", count(i.mods ?? 0)],
+            ["Resource packs", i.resourcepacks == null ? "Not sent" : count(i.resourcepacks)],
+            ["Shader packs", i.shaderpacks == null ? "Not sent" : count(i.shaderpacks)],
+            ["Shader on", i.shader || "None"],
+            ["Made", i.created ? date(i.created) : "Not sent"],
+            ["Changed", ago(i.updated)],
+            ...(p
+              ? [
+                  ["Sessions", count(p.plays)],
+                  ["Average session", span(p.seconds / Math.max(1, p.plays))],
+                  ["Crashed", `${count(p.crashes)}, ${pct(p.crashes, p.plays)}`],
+                  ["Fix it worked", p.crashes ? `${count(p.fixed)} of ${count(p.crashes)}` : "No crashes"],
+                  ["Launch, average", p.launchMs ? `${(p.launchMs / 1000).toFixed(1)} s` : "Not counted"],
+                  ["Memory given", p.memoryMb ? `${(p.memoryMb / 1024).toFixed(p.memoryMb % 1024 ? 1 : 0)} GB` : "Not sent"],
+                  ["Screenshots", count(p.shots)],
+                  ["First this year", clock(p.first)],
+                  ["Last played", ago(p.last)],
+                ]
+              : []),
+          ];
+          const mods = (i.modList ?? []).map((m) => m.title || m.key.split(":")[1]).sort((x, z) => x.localeCompare(z));
+          return h(
+            "details",
+            { class: "inst" },
+            h(
+              "summary",
+              {},
+              h("strong", { class: "as-written" }, i.pack || "No name"),
+              h(
+                "span",
+                {},
+                p ? `${span(p.seconds)} this year · ${count(p.plays)} ${p.plays === 1 ? "session" : "sessions"}` : "Not played this year",
+              ),
+            ),
+            h(
+              "div",
+              { class: "inst__body" },
+              h("dl", { class: "facts" }, ...facts.map(([k, v]) => h("div", { class: "fact" }, h("dt", {}, k), h("dd", {}, v)))),
+              p?.hosts?.length
+                ? [h("h3", {}, "Servers"), h("p", { class: "inst__mods" }, p.hosts.map((x) => `${x.host} (${count(x.n)})`).join(", "))]
+                : null,
+              mods.length
+                ? [
+                    h("h3", {}, `Mods (${count(mods.length)}${i.mods > mods.length ? ` of ${count(i.mods)}` : ""})`),
+                    h("p", { class: "inst__mods" }, mods.join(", ")),
+                  ]
+                : null,
+            ),
+          );
+        })
+      : [h("p", { class: "empty" }, "No instances sent.")]),
   );
   table(
     "p-crashes",
@@ -434,7 +583,6 @@ const NAMES = {
   worlds: "Open worlds",
   people: "Accounts",
   log: "What admins did",
-  "p-instances": "Their instances",
   "p-crashes": "Their crashes",
 };
 function table(key, heads, rows, empty, cls = "") {
