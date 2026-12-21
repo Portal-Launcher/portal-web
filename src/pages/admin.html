@@ -118,9 +118,9 @@ needs: accounts
 <section id="p-log" role="tabpanel" aria-labelledby="a-log" data-panel="log" hidden>
 <div class="card">
 <div class="card__bar"><h2>What admins did</h2></div>
-<p class="muted fine" data-log-about>Changes are always written down. A search or a look at one person is written down once an hour for each admin and person. Entries are kept for a year, and nobody can remove one.</p>
+<p class="muted fine" data-log-about>What admins changed, and each time an admin signed in, is always written down and shown first. A search or a look at one person is written down once an hour for each admin and person, under Looks. Entries are kept for a year, and nobody can remove one.</p>
 <div class="log__tools">
-<div class="yeartabs" role="group" aria-label="Which entries" data-log-kind><button type="button" aria-pressed="true" data-kind="">All</button><button type="button" aria-pressed="false" data-kind="changes">Changes</button><button type="button" aria-pressed="false" data-kind="looks">Looks</button></div>
+<div class="yeartabs" role="group" aria-label="Which entries" data-log-kind><button type="button" aria-pressed="true" data-kind="">Changes and sign-ins</button><button type="button" aria-pressed="false" data-kind="looks">Looks</button><button type="button" aria-pressed="false" data-kind="all">All</button></div>
 <form class="log__find" data-log-find role="search"><input class="field" name="target" type="search" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Name or Minecraft ID" aria-label="Only entries about one account, by Minecraft name or ID"><button class="btn">Filter</button></form>
 </div>
 <p class="log__only" data-log-only hidden><span data-log-who></span><button class="btn btn--sm btn--ghost" type="button" data-log-all>{{icon x}}Show everyone</button></p>

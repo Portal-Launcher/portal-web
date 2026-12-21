@@ -627,8 +627,10 @@ const meet = (list, key = "id") => {
 // A person in a table: their head and their name, as they write it.
 const who = (p) => h("span", { class: "who" }, face(p, "xs"), h("span", { class: "as-written" }, p.name || "No name"));
 
-// What each line of the log means. A change is always written down; a look at one person once an hour.
+// What each line of the log means. A change and an admin's sign-in are always written down; a look at one person
+// once an hour, and those have a list of their own so the plain log stays about what was done.
 const ACTIONS = {
+  signin: "Signed in to the website in",
   suspend: "Suspended",
   unsuspend: "Lifted the suspension of",
   close_lines: "Closed everybody's live connections",
@@ -700,7 +702,7 @@ const load = {
   log: () => logPage(true),
 };
 
-// ---- the log: all of it, only changes or only looks, and everything about one account ----
+// ---- the log: changes and sign-ins, the looks at one person, or all of it; and everything about one account ----
 const filter = { kind: "", target: "" };
 let entries = [],
   next = null,
@@ -755,25 +757,42 @@ function said(a) {
   }
   return h("span", { class: "said" }, what, h("span", {}, a.target));
 }
+// Looks one after another by the same admin at the same person on the same day are one line: "3 times".
+function grouped(list) {
+  const out = [];
+  for (const a of list) {
+    const last = out.at(-1),
+      day = new Date(a.at).toDateString();
+    if (last && LOOKS.has(a.action) && last.action === a.action && last.admin === a.admin && last.target === a.target && last.day === day)
+      last.times++;
+    else out.push({ ...a, day, times: 1 });
+  }
+  return out;
+}
+const LOOKS = new Set(["search", "inspect", "stats.view"]);
+const KINDS = {
+  "": ["No changes or sign-ins yet.", "change or sign-in", "changes and sign-ins"],
+  looks: ["No looks at one person yet.", "look", "looks"],
+  all: ["Nothing written down yet.", "entry", "entries"],
+};
 function drawLog() {
-  const kinds = { "": "Nothing written down yet.", changes: "No changes yet.", looks: "No looks at one person yet." };
   const name = filter.target ? (known.get(filter.target) ?? brief(filter.target)) : "";
+  const [empty, one, many] = filter.target ? ["Nothing about this account.", "entry", "entries"] : KINDS[filter.kind];
   table(
     "log",
     ["When", "Admin", "What"],
-    entries.map((a) => [
+    grouped(entries).map((a) => [
       h("time", { datetime: new Date(a.at).toISOString() }, clock(a.at)),
       a.name ? who({ id: a.admin, name: a.name }) : id(a.admin),
-      said(a),
+      a.times > 1 ? h("span", { class: "said" }, said(a), h("span", { class: "muted" }, `${a.times} times`)) : said(a),
     ]),
-    filter.target ? "Nothing about this account." : kinds[filter.kind],
+    empty,
     "grid-t--log",
   );
-  const n = entries.length,
-    which = { "": "", changes: n === 1 ? " change" : " changes", looks: n === 1 ? " look" : " looks" }[filter.kind];
+  const n = entries.length;
   // emptied first, so the same count is said again after each new filter
   const status = $("[data-log-said]"),
-    words = `${n}${next ? " or more" : ""}${which || (n === 1 ? " entry" : " entries")}${filter.target ? ` about ${name}` : ""}`;
+    words = `${n}${next ? " or more" : ""} ${n === 1 ? one : many}${filter.target ? ` about ${name}` : ""}`;
   status.textContent = "";
   requestAnimationFrame(() => (status.textContent = words));
   $("[data-log-only]").hidden = !filter.target;
@@ -791,7 +810,7 @@ function drawLog() {
 // everything about one account, from its row in People, from a line of the log, or typed
 function only(target) {
   filter.target = target;
-  // all of it: what was changed and who looked
+  // all of it: what was changed and who looked (the service sends looks too when the log is about one account)
   filter.kind = "";
   for (const o of $$("[data-log-kind] button")) o.setAttribute("aria-pressed", String(o.dataset.kind === ""));
   find.elements.target.value = known.get(target) ?? target;

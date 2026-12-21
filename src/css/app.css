@@ -171,6 +171,8 @@
 .who--go .mono { font-size: 12px; color: var(--muted); }
 .acts { display: inline-flex; align-items: center; gap: 6px; }
 .log__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 16px; }
+.log__tools .yeartabs { flex-wrap: wrap; max-width: 100%; }
+.grid-t--log .said > .muted { font-size: 13px; }
 .log__find { display: flex; gap: 8px; }
 .log__find .field { width: min(280px, 100%); }
 .log__only { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; padding: 8px 8px 8px 14px; border-radius: var(--r); background: var(--accent-wash); font-size: 14.5px; }

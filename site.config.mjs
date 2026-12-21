@@ -11,8 +11,8 @@ export default {
   // Portal accounts are built but not open yet. Turn this on in the same deploy that the
   // launcher release with accounts goes out: it shows Sign in, and changes what /privacy says.
   accounts: process.env.PORTAL_ACCOUNTS ? process.env.PORTAL_ACCOUNTS === "1" : false,
-  // Signing in with Microsoft on the website, for a phone or any computer without the launcher. The accounts
-  // service answers /auth/web/microsoft/start and /auth/web/microsoft/finish, so it is on wherever accounts are.
+  // Signing in with Microsoft on the website, for a phone or any computer without the launcher. The website's own
+  // functions in api/microsoft do what the launcher does, so it is on wherever accounts are.
   // PORTAL_MICROSOFT=0 hides it.
   microsoft: process.env.PORTAL_MICROSOFT !== "0",
 };
