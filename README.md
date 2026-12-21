@@ -136,7 +136,7 @@ Portal hands out an invite to a shared pack as `portallauncher.com/join/<invite>
 
 `/status` shows whether Portal accounts, friends, Microsoft sign-in, Modrinth and the downloads are answering. `api/status.mjs` checks each with one request, and Vercel keeps its answer for two minutes, so Portal's account service is asked at most about once every two minutes from each Vercel region. A page that can't reach Portal links there.
 
-The page also shows the last 30 days, a bar for each day. Portal's service checks the same things every five minutes (a Cloudflare cron, `*/5 * * * *`) and keeps each time a part stayed down or slow for two checks in a row; `api/status.mjs` adds that from `/v1/status/history`. A single failed check is left out as a blip, and a stretch with no checks at all counts as Portal accounts being down, since the database is where each check is kept. Without the history the page shows only how things are now.
+The page also shows the last 30 days, a bar for each day. Portal's service checks the same things every 30 minutes (a Cloudflare cron, `*/30 * * * *`) and keeps each time a part was down or slow; `api/status.mjs` adds that from `/v1/status/history`. A part that fails is looked at again 20 seconds later and counts only if it fails then too, so a blip doesn't read as half an hour down. A stretch with no checks at all counts as Portal accounts being down, since the database is where each check is kept. With a check every half hour, how long a problem lasted is known to the nearest half hour. Without the history the page shows only how things are now.
 
 ## Telling search engines
 

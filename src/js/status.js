@@ -17,7 +17,7 @@ function said() {
     s < 60 ? `Checked ${s < 5 ? "just now" : `${s} seconds ago`}.` : `Checked ${Math.round(s / 60)} minute${s < 120 ? "" : "s"} ago.`;
 }
 
-// The last 30 days, from what Portal's service kept: each time a part stayed down or slow for two checks in a row.
+// The last 30 days, from what Portal's service kept: each time a part was down or slow at one of its half-hourly checks.
 const DAYS = 30;
 const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
 const dayAfter = (t) => {

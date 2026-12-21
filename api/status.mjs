@@ -27,8 +27,8 @@ async function probe(url, { method = "GET", follow = false, ok = (r) => r.ok } =
   }
 }
 
-// What Portal's service saw over the last 30 days: it checks the same things every five minutes and keeps each time one
-// stayed down or slow for two checks in a row. Without it the page shows how things are now and nothing about before.
+// What Portal's service saw over the last 30 days: it checks the same things every 30 minutes and keeps each time one
+// was down or slow (and still was when looked at again 20 seconds later). Without it the page shows how things are now and nothing about before.
 const PARTS = new Set(["accounts", "friends", "signin", "mods", "downloads"]);
 async function history() {
   try {
