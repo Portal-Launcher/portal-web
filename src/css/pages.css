@@ -72,6 +72,9 @@
 .dl__files--after { margin-top: 12px; }
 .for-phone, .for-other, .os-phone .for-win, .os-other .for-win { display: none; }
 .os-phone .for-phone, .os-other .for-other { display: inline; }
+/* Windows 7 and 8, and Linux on ARM (first.js): what there is, in place of a file that would not run */
+.for-oldwin, .for-arm, .os-oldwin .for-win, .os-arm .for-other { display: none; }
+.os-oldwin .for-oldwin, .os-arm .for-arm { display: inline; }
 /* The download page leads with the file for the system the visitor is on, once a release has it (first.js says which) */
 .dl .on-mac, .dl .on-linux, .dl__files .not-win { display: none; }
 .os-mac .dl.has-mac .on-mac, .os-linux .dl.has-linux .on-linux { display: revert; }
