@@ -32,7 +32,10 @@ async function probe(url, { method = "GET", follow = false, ok = (r) => r.ok } =
 const PARTS = new Set(["accounts", "friends", "signin", "mods", "downloads"]);
 async function history() {
   try {
-    const r = await fetch(`${SERVICE}/status/history`, { signal: AbortSignal.timeout(5000), headers: { "user-agent": AGENT, accept: "application/json" } });
+    const r = await fetch(`${SERVICE}/status/history`, {
+      signal: AbortSignal.timeout(5000),
+      headers: { "user-agent": AGENT, accept: "application/json" },
+    });
     if (!r.ok) return null;
     const b = await r.json();
     if (!Array.isArray(b?.problems) || !Number.isFinite(b.since)) return null;
@@ -42,7 +45,12 @@ async function history() {
       problems: b.problems
         .filter((p) => PARTS.has(p.part) && Number.isFinite(p.began))
         .slice(0, 200)
-        .map((p) => ({ part: p.part, began: p.began, ended: Number.isFinite(p.ended) ? p.ended : null, worst: p.worst === "slow" ? "slow" : "down" })),
+        .map((p) => ({
+          part: p.part,
+          began: p.began,
+          ended: Number.isFinite(p.ended) ? p.ended : null,
+          worst: p.worst === "slow" ? "slow" : "down",
+        })),
     };
   } catch {
     return null;

@@ -47,7 +47,8 @@ function on(t) {
 function past(history) {
   if (!history) {
     recent.hidden = true;
-    for (const row of list.querySelectorAll("[data-part]")) for (const el of row.querySelectorAll(".status__days, .status__past")) el.remove();
+    for (const row of list.querySelectorAll("[data-part]"))
+      for (const el of row.querySelectorAll(".status__days, .status__past")) el.remove();
     return;
   }
   const now = Date.now(),
@@ -94,7 +95,10 @@ function past(history) {
     );
     const within = mine.filter((p) => (p.ended ?? now) > starts[0]),
       total = within.reduce((sum, p) => sum + Math.min(p.ended ?? now, now) - Math.max(p.began, starts[0]), 0);
-    const span = first > starts[0] ? `since ${new Date(history.since).toLocaleDateString([], { month: "long", day: "numeric" })}` : "in the last 30 days";
+    const span =
+      first > starts[0]
+        ? `since ${new Date(history.since).toLocaleDateString([], { month: "long", day: "numeric" })}`
+        : "in the last 30 days";
     said.textContent = within.length
       ? `${within.length} problem${within.length === 1 ? "" : "s"} ${span}, ${about(total)} in all.`
       : `No problems ${span}.`;

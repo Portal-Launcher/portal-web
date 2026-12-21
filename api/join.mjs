@@ -27,7 +27,9 @@ function picture(at) {
   if (typeof at !== "string" || at.length > 500) return "";
   try {
     const u = new URL(at);
-    return u.protocol === "https:" && !u.username && !u.port && (u.hostname === "modrinth.com" || u.hostname.endsWith(".modrinth.com")) ? u.href : "";
+    return u.protocol === "https:" && !u.username && !u.port && (u.hostname === "modrinth.com" || u.hostname.endsWith(".modrinth.com"))
+      ? u.href
+      : "";
   } catch {
     return "";
   }
@@ -77,7 +79,9 @@ export async function GET(request) {
   if (name) {
     const from = invite.from;
     const title = esc(`Join ${name} in Portal Launcher`);
-    const said = esc(`${from || "A friend"} shared the modpack ${name} with you. Open it in Portal Launcher, or get Portal first. It's free.`);
+    const said = esc(
+      `${from || "A friend"} shared the modpack ${name} with you. Open it in Portal Launcher, or get Portal first. It's free.`,
+    );
     html = html
       .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`)
@@ -96,7 +100,10 @@ export async function GET(request) {
         .replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${alt}"`)
         .replace(/(<meta name="twitter:image:alt" content=")[^"]*"/, `$1${alt}"`)
         .replace('<meta name="twitter:card" content="summary_large_image">', '<meta name="twitter:card" content="summary">')
-        .replace(/<img class="join__icon" data-icon alt="[^"]*" hidden>/, `<img class="join__icon" data-icon src="${icon}" alt="${alt}" width="72" height="72" decoding="async">`);
+        .replace(
+          /<img class="join__icon" data-icon alt="[^"]*" hidden>/,
+          `<img class="join__icon" data-icon src="${icon}" alt="${alt}" width="72" height="72" decoding="async">`,
+        );
     }
   }
   if (invite.state === "gone") html = html.replace('data-state="open"', 'data-state="gone"');
