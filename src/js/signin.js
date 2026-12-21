@@ -1,4 +1,4 @@
-import { api, hint, hinted, me, shaped, signOut } from "./_api.js";
+import { Problem, api, hint, hinted, me, shaped, signOut } from "./_api.js";
 import { $, $$ } from "./_dom.js";
 
 // A link from the launcher carries a one-use ticket after the #. Take it out of the address bar
@@ -52,7 +52,6 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // A code that somebody types somewhere else, while this page asks every few seconds whether they have.
-// `from` is the service's prefix for it: /auth/web for the launcher, /auth/web/microsoft for Microsoft.
 async function waitFor({ from, state, code, left, who, ranOut }) {
   stop();
   // each code has its own round: an answer that arrives for an earlier code, after a switch, is dropped
@@ -122,19 +121,89 @@ function withCode() {
     ranOut: "A code works for five minutes. Get a new one and try again.",
   });
 }
-// Microsoft's own sign-in, done the way the launcher can do it without a browser: the service asks Microsoft for a
-// code, the person types it at microsoft.com/link and signs in there, and the service hears from Microsoft which
-// Minecraft player that is. Nothing from Microsoft passes through this page but the code itself.
-function withMicrosoft() {
+// This site's own server, for the Microsoft sign-in (api/ in this repository). Answers as Portal's service does.
+async function here(path, body) {
+  let r;
+  try {
+    r = await fetch(path, {
+      method: "POST",
+      signal: AbortSignal.timeout(30000),
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body ?? {}),
+    });
+  } catch {
+    throw new Problem(0, "offline", "Portal can't be reached right now. Check your connection and try again.");
+  }
+  const data = await r.json().catch(() => null);
+  if (!r.ok) throw new Problem(r.status, data?.error ?? "error", data?.message ?? "Something went wrong. Try again.");
+  return Object.assign(data ?? {}, { waiting: r.status === 202 });
+}
+
+// Signing in with Microsoft, the way the launcher does. The person types Microsoft's code at microsoft.com/link and
+// signs in there. This site's server then signs in to Portal as the launcher would, and hands back the same
+// one-minute ticket as the launcher's own link, which this page trades for its sign-in. Nothing from Microsoft
+// reaches this page but the code itself.
+async function withMicrosoft() {
   again = withMicrosoft;
-  return waitFor({
-    from: "/auth/web/microsoft",
-    state: "microsoft",
-    code: "[data-ms-code]",
-    left: "[data-ms-left]",
-    who: "Microsoft",
-    ranOut: "A Microsoft code works for fifteen minutes. Get a new one and try again.",
-  });
+  stop();
+  const mine = ++round;
+  show("wait");
+  let ms;
+  try {
+    ms = shaped(await here("/api/microsoft/start"), "code:text", "device:text", "expires:number");
+  } catch (e) {
+    if (mine === round) down(e);
+    return;
+  }
+  if (mine !== round) return;
+  $("[data-ms-code]").textContent = ms.code;
+  show("microsoft");
+  const line = $("[data-ms-left]");
+  const say = () => {
+    const s = Math.max(0, Math.round((ms.expires - Date.now()) / 1000));
+    line.textContent =
+      s > 60
+        ? `Waiting for Microsoft. The code works for ${Math.ceil(s / 60)} more minutes.`
+        : `Waiting for Microsoft. The code works for ${s} more seconds.`;
+  };
+  say();
+  tick = setInterval(say, 1000);
+  const pace = Math.min(15, Math.max(3, Number(ms.interval) || 5)) * 1000;
+  const ranOut = (body) => late("That code ran out", body);
+  let asking = false;
+  const ask = async () => {
+    if (asking) return;
+    asking = true;
+    clearTimeout(poll);
+    try {
+      const r = await here("/api/microsoft/finish", { device: ms.device });
+      if (mine !== round) return;
+      if (!r.waiting) {
+        line.textContent = "Signing you in";
+        await api("/auth/web/finish", { method: "POST", body: { ticket: shaped(r, "ticket:text").ticket } });
+        stop();
+        return done();
+      }
+    } catch (e) {
+      if (mine !== round) return;
+      // only a network that dropped, or a busy service, is worth asking again: anything else is said at once,
+      // because Microsoft hands out its sign-in only once
+      if ((e.status === 0 || e.status === 429 || e.status === 503) && Date.now() < ms.expires) {
+        poll = setTimeout(ask, pace);
+        return;
+      }
+      stop();
+      if (e.code === "code_gone" || Date.now() >= ms.expires)
+        return ranOut("A Microsoft code works for fifteen minutes. Get a new one and try again.");
+      if (e.code === "code_used") return ranOut("That code was already used. Get a new one and try again.");
+      return down(e);
+    } finally {
+      asking = false;
+    }
+    if (mine === round) poll = setTimeout(ask, pace);
+  };
+  nudge = ask;
+  poll = setTimeout(ask, pace);
 }
 const begin = () => (MICROSOFT ? show("choose") : withCode());
 
