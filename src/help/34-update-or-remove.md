@@ -25,7 +25,7 @@ Uninstalling leaves your data where it is. Your instances, worlds, settings and 
 {{#release.dmg}}
 **On a Mac,** drag Portal Launcher from **Applications** to the Trash. Your data stays in `~/Library/Application Support/PortalLauncher` until you delete that folder.
 {{/release.dmg}}{{#release.appimage}}
-**On Linux,** delete the AppImage. Your data stays in `~/.local/share/PortalLauncher` until you delete that folder.
+**On Linux,** delete the AppImage, and its menu entry, `~/.local/share/applications/io.github.portal_launcher.PortalLauncher.desktop`. Your data stays in `~/.local/share/PortalLauncher` until you delete that folder.
 {{/release.appimage}}
 ## Keeping your worlds
 
