@@ -30,7 +30,7 @@ async function begin() {
     if ([401, 403, 404].includes(e.status) && e.code !== "sign_in_again") return;
     wrong = e;
   }
-  document.title = "Admin · Portal Launcher";
+  document.title = "Admin - Portal Launcher";
   $("[data-lost]").remove();
   document.body.classList.remove("bar-clear");
   $("[data-app]").hidden = false;

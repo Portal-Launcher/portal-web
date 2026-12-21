@@ -133,7 +133,7 @@ async function look() {
       delete row.dataset.is;
       $("[data-state]", row).textContent = "Unknown";
     }
-    document.title = "Status · Portal Launcher";
+    document.title = "Status - Portal Launcher";
     if (!away) setTimeout(look, 30_000);
     return;
   }
@@ -153,7 +153,7 @@ async function look() {
         ? "Everything is answering, but some of it is slow right now."
         : "Everything that could be checked is working.";
   // a pinned tab shows how things stand without being opened
-  document.title = `${all || !states.some((s) => s === "down" || s === "slow") ? "All working" : states.includes("down") ? "Something is down" : "Slow"} · Portal status`;
+  document.title = `${all || !states.some((s) => s === "down" || s === "slow") ? "All working" : states.includes("down") ? "Something is down" : "Slow"} - Portal status`;
   past(answer.history ?? null);
   checked = Number(answer.checked) || Date.now();
   said();

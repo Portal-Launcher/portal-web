@@ -280,7 +280,7 @@ async function year(n) {
   if (wanted !== n) return;
   $("[data-who]").textContent = `${who.name}'s`;
   $("[data-year]").textContent = y.year;
-  document.title = `${who.name}'s ${y.year} · Portal Launcher`;
+  document.title = `${who.name}'s ${y.year} - Portal Launcher`;
   $("[data-first]").textContent = y.first
     ? `It started on ${dayName(new Date(y.first.start).toLocaleDateString("en-CA"))}, in ${y.first.pack || "Minecraft " + y.first.minecraft}.`
     : "";
