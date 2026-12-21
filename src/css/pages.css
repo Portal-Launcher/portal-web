@@ -72,6 +72,9 @@
 .dl__files--after { margin-top: 12px; }
 .for-phone, .for-other, .os-phone .for-win, .os-other .for-win { display: none; }
 .os-phone .for-phone, .os-other .for-other { display: inline; }
+/* Windows 7 and 8, and Linux on ARM (first.js): what there is, in place of a file that would not run */
+.for-oldwin, .for-arm, .os-oldwin .for-win, .os-arm .for-other { display: none; }
+.os-oldwin .for-oldwin, .os-arm .for-arm { display: inline; }
 /* The download page leads with the file for the system the visitor is on, once a release has it (first.js says which) */
 .dl .on-mac, .dl .on-linux, .dl__files .not-win { display: none; }
 .os-mac .dl.has-mac .on-mac, .os-linux .dl.has-linux .on-linux { display: revert; }
@@ -168,3 +171,41 @@
 .kit .kit--dark img { background: #0b0911; } .kit .kit--light img { background: #f3f0f8; }
 .kit strong { display: block; font-weight: 600; color: var(--text); font-size: 15px; } .kit span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
 .kit__all { margin-top: 18px; }
+/* the status page: one row for each part Portal needs */
+.status { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); }
+.status li { display: grid; grid-template-columns: 12px 1fr auto; grid-template-areas: "dot name state" ". what what" ". days days" ". past past"; column-gap: 12px; row-gap: 2px; align-items: center; padding: 16px 18px; }
+.status li + li { border-top: 1px solid var(--line); }
+.status__dot { grid-area: dot; width: 10px; height: 10px; border-radius: 50%; background: var(--dim); }
+.status__name { grid-area: name; font-weight: 600; color: var(--text); }
+.status__what { grid-area: what; color: var(--muted); font-size: .92em; }
+.status__state { grid-area: state; color: var(--muted); font-weight: 600; }
+.status [data-is="up"] .status__dot { background: var(--positive); }
+.status [data-is="up"] .status__state { color: var(--positive); }
+.status [data-is="slow"] .status__dot { background: var(--accent); }
+.status [data-is="down"] .status__dot { background: var(--danger); }
+.status [data-is="down"] .status__state { color: var(--danger); }
+.status__when { color: var(--dim); font-size: .92em; margin-top: 10px; }
+/* The last 30 days, a bar for each, today on the right. */
+.status__days { grid-area: days; display: flex; gap: 2px; height: 22px; margin-top: 12px; }
+.status__days i { flex: 1; min-width: 2px; border-radius: 2px; background: var(--positive); opacity: .55; }
+.status__days i[data-was="slow"] { background: var(--accent); opacity: 1; }
+.status__days i[data-was="down"] { background: var(--danger); opacity: 1; }
+.status__days i[data-was="none"] { background: var(--line); opacity: 1; }
+.status__past { grid-area: past; color: var(--dim); font-size: .85em; margin-top: 4px; }
+.status__recent { color: var(--muted); margin: 10px 0 0; }
+@media (forced-colors: active) { .status__days i { background: CanvasText; } .status__days i[data-was="none"] { background: Canvas; outline: 1px solid CanvasText; } .status__days i[data-was="slow"], .status__days i[data-was="down"] { background: Highlight; } }
+/* the page an invite link opens */
+.join { position: relative; isolation: isolate; }
+/* The pack's own picture, with a soft wash of its colours behind the heading, as on Modrinth's own invite page. */
+.join__icon { display: block; width: 72px; height: 72px; margin: 0 0 18px; border-radius: 18px; object-fit: cover; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 10px 28px rgb(0 0 0 / .28); }
+.join__glow { position: absolute; z-index: -1; left: 0; top: -40px; width: 280px; height: 280px; background: center / cover no-repeat; filter: blur(80px) saturate(1.6); opacity: 0; pointer-events: none; transition: opacity 900ms var(--ease); }
+.join__glow.is-lit { opacity: .3; }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) { .join__glow { display: none; } }
+.join[data-state="gone"] .join__icon, .join[data-state="gone"] .join__glow { display: none; }
+.join__kicker { color: var(--accent-text); font-weight: 600; margin: 0 0 10px; }
+.join [data-pack] { color: var(--accent-text); }
+.join__go { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+.join__nothing { margin-top: 16px; color: var(--muted); max-width: 60ch; }
+.join__gone { display: none; }
+.join[data-state="gone"] .join__gone { display: block; color: var(--text); }
+.join[data-state="gone"] .join__lead, .join[data-state="gone"] [data-open] { display: none; }

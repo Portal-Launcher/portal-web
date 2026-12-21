@@ -28,7 +28,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://mc-heads.net; font-src 'self'; media-src 'self'; connect-src 'self' https://api.portallauncher.com https://api.github.com; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types portal 'allow-duplicates'; upgrade-insecure-requests"
+          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://mc-heads.net https://*.modrinth.com; font-src 'self'; media-src 'self'; connect-src 'self' https://api.portallauncher.com wss://api.portallauncher.com https://api.github.com; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types portal 'allow-duplicates'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",
@@ -162,5 +162,52 @@
         }
       ]
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/join/:code",
+      "destination": "/api/join?code=:code"
+    },
+    {
+      "source": "/ph",
+      "destination": "/api/go?link=ph"
+    },
+    {
+      "source": "/reddit",
+      "destination": "/api/go?link=reddit"
+    },
+    {
+      "source": "/yt",
+      "destination": "/api/go?link=yt"
+    },
+    {
+      "source": "/hn",
+      "destination": "/api/go?link=hn"
+    },
+    {
+      "source": "/itch",
+      "destination": "/api/go?link=itch"
+    },
+    {
+      "source": "/peerlist",
+      "destination": "/api/go?link=peerlist"
+    },
+    {
+      "source": "/alt",
+      "destination": "/api/go?link=alt"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/go?link=blog"
+    },
+    {
+      "source": "/dc",
+      "destination": "/api/go?link=dc"
+    }
+  ],
+  "functions": {
+    "api/join.mjs": {
+      "includeFiles": "dist/join.html"
+    }
+  }
 }

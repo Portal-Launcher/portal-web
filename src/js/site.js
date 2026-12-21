@@ -233,10 +233,10 @@ addEventListener("keydown", (e) => {
   }
 });
 
-// Not on Windows: the download leads to the download page, which offers the file for this system once a release has
-// one (first.js tells a Mac and Linux apart), or says what there is. A button that names Windows then names this system.
+// Not on Windows 10 or 11: the download leads to the download page, which offers the file for this system once a
+// release has one (first.js tells a Mac and Linux apart), or says what there is (Windows 7 and 8, ARM Linux). A button that names Windows then names this system.
 const ua = navigator.userAgent,
-  windows = /Windows NT/.test(ua) && !/Xbox/.test(ua),
+  windows = /Windows NT/.test(ua) && !/Xbox/.test(ua) && !document.documentElement.classList.contains("os-oldwin"),
   system = document.documentElement.classList.contains("os-mac")
     ? "mac"
     : document.documentElement.classList.contains("os-linux")

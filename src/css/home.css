@@ -9,6 +9,8 @@
 .step__copy { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: calc(var(--bar) + 16px) var(--gutter) 40px; max-width: var(--wrap); margin-inline: auto; width: 100%; }
 .step__copy > * { max-width: min(620px, 46vw); }
 .step__copy h1 { font-size: clamp(64px, min(11.4vw, 21vh), 196px); line-height: .94; margin-left: -.02em; }
+/* what Portal is, in plain words, over the big line: the first thing a newcomer reads */
+.step__what { display: block; max-width: 30ch; margin: 0 0 .7em .02em; font: 600 clamp(17px, 1.45vw, 23px)/1.3 var(--sans); text-transform: none; letter-spacing: 0; color: var(--text); }
 .step__copy .lead { margin-top: 26px; color: var(--muted); }
 .step__go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .step__meta { margin-top: 20px; font-size: 14px; color: var(--dim); }
@@ -205,6 +207,7 @@
   .step__copy { padding-bottom: 20px; }
   .step__copy h1 { font-size: clamp(38px, min(22vw, 10vh), 130px); }
   .step__copy .lead { margin-top: 8px; font-size: 14.5px; line-height: 1.42; }
+  .step__what { font-size: 15px; margin-bottom: .45em; }
   .step__go { gap: 8px; } .step__go .btn { padding-block: 12px; }
   .step__go { margin-top: 14px; } .step__meta { margin-top: 10px; font-size: 12.5px; }
 }

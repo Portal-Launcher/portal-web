@@ -110,6 +110,34 @@ Quotes from players go in `src/testimonials.json`, and the home page shows a sec
 
 Only real quotes, with a link to where each was said. The build stops on one without a link.
 
+## Short links for each place Portal is posted
+
+`vercel.json` sends a few short addresses to the home page, one for each place Portal is listed, so a post can carry a link that is easy to read and tells where visitors came from:
+
+| Link | Use it on |
+| --- | --- |
+| portallauncher.com/ph | Product Hunt |
+| portallauncher.com/reddit | Reddit posts |
+| portallauncher.com/yt | YouTube descriptions |
+| portallauncher.com/hn | Hacker News |
+| portallauncher.com/itch | itch.io |
+| portallauncher.com/peerlist | Peerlist |
+| portallauncher.com/alt | AlternativeTo |
+| portallauncher.com/blog | Articles and blog posts |
+| portallauncher.com/dc | The Get Portal button on players' Discord status |
+
+The site runs no analytics script. Instead `api/go.mjs` sends the visitor on to the home page and tells Portal's account service which link was used, which keeps a count by link and day and nothing about who clicked. The counts are on the admin page's Stats tab, under Where visitors came from. Link previews and crawlers aren't counted.
+
+## Invite links
+
+Portal hands out an invite to a shared pack as `portallauncher.com/join/<invite>`. `vercel.json` sends that to `api/join.mjs`, which fills `src/pages/join.html` in with the pack's name, its icon and who sent it from Modrinth's invite (so a link pasted in Discord shows a small invite card with the pack's picture), or marks the invite as run out. The icon is used only from Modrinth's own hosts, which is why the page's `img-src` allows `https://*.modrinth.com`. The page opens `portal://pack/<invite>` in Portal, offers the download when nothing opens, and links the same invite on Modrinth for Modrinth App users. Modrinth is asked about each invite at most every five minutes, through Vercel's cache.
+
+## Status
+
+`/status` shows whether Portal accounts, friends, Microsoft sign-in, Modrinth and the downloads are answering. `api/status.mjs` checks each with one request, and Vercel keeps its answer for two minutes, so Portal's account service is asked at most about once every two minutes from each Vercel region. A page that can't reach Portal links there.
+
+The page also shows the last 30 days, a bar for each day. Portal's service checks the same things every 30 minutes (a Cloudflare cron, `*/30 * * * *`) and keeps each time a part was down or slow; `api/status.mjs` adds that from `/v1/status/history`. A part that fails is looked at again 20 seconds later and counts only if it fails then too, so a blip doesn't read as half an hour down. A stretch with no checks at all counts as Portal accounts being down, since the database is where each check is kept. With a check every half hour, how long a problem lasted is known to the nearest half hour. Without the history the page shows only how things are now.
+
 ## Telling search engines
 
 Bing, and through it ChatGPT search, as well as Yandex, Seznam and Naver, take a list of changed pages through [IndexNow](https://www.indexnow.org). After a deploy is live, build the same commit and run:

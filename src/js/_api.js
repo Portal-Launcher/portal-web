@@ -132,7 +132,8 @@ export function guard(leave) {
     if (e.newValue === null) out();
     else if (e.newValue !== e.oldValue) location.reload();
   });
-  // and it asks again whose sign-in this is whenever it is looked at, and every few minutes while it is
+  // and it asks again whose sign-in this is whenever it is looked at again: a page left in front learns of a
+  // sign-out elsewhere from its next call, so it does not ask on a timer too
   let last = Date.now();
   const check = async () => {
     if (document.hidden || !bound || Date.now() - last < 5000) return;
@@ -143,7 +144,6 @@ export function guard(leave) {
   };
   addEventListener("focus", check);
   document.addEventListener("visibilitychange", check);
-  setInterval(check, 180000);
   addEventListener("pageshow", (e) => {
     if (e.persisted) location.reload();
   });

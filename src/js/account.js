@@ -227,24 +227,35 @@ function draw() {
   }
 }
 let seen = "",
-  asked = 0;
+  asked = 0,
+  latest = null,
+  held = 0;
+const KEYS = ["friends:list", "incoming:list", "outgoing:list", "imported:list", "blocked:list"];
 // `quiet` is a refresh nobody asked for.
 async function load(quiet = false) {
   const mine = ++asked;
   let next;
   try {
-    next = shaped(await api("/friends"), "friends:list", "incoming:list", "outgoing:list", "imported:list", "blocked:list");
+    next = shaped(await api("/friends"), ...KEYS);
   } catch (e) {
     if (mine === asked && !friends) $("[data-friends]").replaceChildren(failed(e, () => load().catch(() => {})));
     throw e;
   }
   // somebody asked again while this answer was on its way: that later answer is the one to show
   if (mine !== asked) return;
+  show(next, quiet);
+}
+function show(next, quiet) {
+  latest = next;
+  clearTimeout(held);
   const now = JSON.stringify(next);
   if (now === seen) return;
   // a refresh in the background never moves rows out from under a pointer or the keyboard:
   // it waits until neither is in the lists, so a press lands on the person it was aimed at
-  if (quiet && friends && $$(LISTS).some((b) => b.matches(":hover") || b.contains(document.activeElement))) return;
+  if (quiet && friends && $$(LISTS).some((b) => b.matches(":hover") || b.contains(document.activeElement))) {
+    held = setTimeout(() => show(latest, true), 1500);
+    return;
+  }
   seen = now;
   friends = next;
   draw();
@@ -483,8 +494,81 @@ del.addEventListener(
 
 await Promise.allSettled([load(), sessions()]);
 app.removeAttribute("aria-busy");
-// who is online changes; look again now and then while the page is in front
+
+// ---- live ----
+// The page listens on the same line the launcher uses. A friend coming online or starting to play arrives as it
+// happens and costs no request; the lists are read again only when somebody is added, removed or asks. The line's
+// first message has the lists as they are, so nothing is missed while it was down. Without the line (it could not
+// open, or it dropped) the lists are read every two minutes while the page is in front.
+let line = null,
+  tries = 0,
+  again = 0,
+  beat = 0,
+  reread = 0;
+function live() {
+  clearTimeout(again);
+  if (line) return;
+  let ws;
+  try {
+    ws = new WebSocket(new URL(API + "/live", location.href).href.replace(/^http/, "ws"));
+  } catch {
+    return;
+  }
+  line = ws;
+  ws.addEventListener("message", (e) => heard(e.data));
+  ws.addEventListener("close", (e) => lost(ws, e.code));
+}
+function heard(text) {
+  if (typeof text !== "string" || text === "pong") return;
+  let m;
+  try {
+    m = JSON.parse(text);
+  } catch {
+    return;
+  }
+  if (m?.t === "hello") {
+    tries = 0;
+    clearInterval(beat);
+    // the service answers this itself, and drops a line it has not heard from for a few minutes
+    beat = setInterval(() => line?.readyState === WebSocket.OPEN && line.send("ping"), 50_000);
+    if (!latest) return;
+    const next = { ...latest };
+    for (const key of ["friends", "incoming", "incomingNext", "outgoing", "imported", "blocked"]) if (key in m) next[key] = m[key];
+    try {
+      show(shaped(next, ...KEYS), true);
+    } catch {}
+    return;
+  }
+  if (m?.t === "presence") {
+    const at = latest?.friends.findIndex((f) => f.id === m.id) ?? -1;
+    if (at < 0) return;
+    const list = latest.friends.slice();
+    list[at] = { ...list[at], state: m.state, since: m.since, game: m.game ?? null, join: m.join ?? null };
+    show({ ...latest, friends: list }, true);
+    return;
+  }
+  if (["friend", "friend.gone", "request", "request.gone"].includes(m?.t)) {
+    clearTimeout(reread);
+    reread = setTimeout(() => load(true).catch(() => {}), 1000);
+  }
+}
+function lost(ws, code) {
+  if (ws !== line) return;
+  line = null;
+  clearInterval(beat);
+  // signed out elsewhere, or told it sends too much: the page does not keep knocking
+  if (code === 4003 || code === 1008) return;
+  // too many launchers on the account take every place: a page waits its turn
+  const wait = code === 4000 ? 300_000 : Math.min(300_000, 2000 * 2 ** tries++) + Math.random() * 3000;
+  again = setTimeout(live, wait);
+}
+live();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || line) return;
+  tries = 0;
+  live();
+});
 setInterval(() => {
-  if (document.hidden || $("dialog[open]") || $("details.more[open]")) return;
+  if (line?.readyState === WebSocket.OPEN || document.hidden || $("dialog[open]") || $("details.more[open]")) return;
   load(true).catch(() => {});
-}, 20000);
+}, 120_000);

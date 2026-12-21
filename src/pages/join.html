@@ -1,0 +1,28 @@
+---
+title: You're invited
+seo: You're invited to play a modpack in Portal Launcher
+description: A friend shared a Minecraft modpack with you. Open it in Portal Launcher, or get Portal first. It's free.
+css: pages
+js: join
+index: no
+---
+<div class="wrap page-head join" data-join data-state="open">
+<div class="join__glow" data-glow aria-hidden="true"></div><img class="join__icon" data-icon alt="The pack's icon" hidden>
+<p class="join__kicker">A friend shared a modpack with you</p>
+<h1 class="display display--m">Join <span data-pack>their modpack</span></h1>
+<p class="lead join__gone">This invite ran out or was used up. Ask your friend for a new link.</p>
+<p class="lead join__lead">Portal keeps you on exactly the same pack as your friend: same mods, same settings, same Minecraft version. When they update it, you get the update the next time you press Play.</p>
+<div class="step__go join__go">
+<a class="btn btn--primary btn--lg" href="portal://pack/" data-open>{{icon external-link}}Open in Portal</a>
+<a class="btn btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Download for Windows</span></a>
+</div>
+<p class="join__nothing" data-nothing hidden role="status">Nothing opened? Portal isn't installed on this computer yet. Download it, open it once, then come back here and press Open in Portal. The invite waits.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Other ways in</h2>
+<ul>
+<li><strong>Paste the link in Portal:</strong> open the <strong>Friends</strong> page and paste it where it says <strong>Paste an invite link</strong>. <button class="link" type="button" data-copy>Copy the link</button></li>
+<li><strong>Use the Modrinth App:</strong> Portal shares packs through Modrinth, so the same invite <a class="link" href="https://modrinth.com/share/" data-modrinth>opens there too</a>.</li>
+</ul>
+<p>Shared packs aren't reviewed by Modrinth or by Portal. Only join packs from people you trust. To play, you need a Microsoft account that owns Minecraft: Java Edition.</p>
+</div></div>
