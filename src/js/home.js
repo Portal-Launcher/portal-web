@@ -30,7 +30,7 @@ const portal = new Portal(
     const w = stage.clientWidth,
       h = Math.min(innerHeight, stage.clientHeight),
       words = [...copy.children],
-      pad = 14;
+      pad = 20;
     const keep = [
       Math.min(...words.map((e) => e.offsetLeft)) - pad,
       words[0].offsetTop - pad,
@@ -40,11 +40,12 @@ const portal = new Portal(
     if (small()) {
       const top = 60,
         room = Math.max(120, copy.firstElementChild.offsetTop - top);
-      // the sigil stands clear of the heading under it, and never wider than about two thirds of the window
+      // the sigil stands clear of the heading under it, with room for the sparks on its rim, and never wider than
+      // about two thirds of the window
       return {
-        cell: Math.max(3, Math.min(Math.floor((room * 0.84) / FRAME_H), Math.floor((w * 0.7) / FRAME_H))),
+        cell: Math.max(3, Math.min(Math.floor((room * 0.78) / FRAME_H), Math.floor((w * 0.7) / FRAME_H))),
         x: Math.round(w / 2),
-        y: Math.round(top + room * 0.46),
+        y: Math.round(top + room * 0.44),
         keep,
       };
     }
