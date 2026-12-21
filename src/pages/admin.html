@@ -1,6 +1,6 @@
 title: Page not found
 description: There is no page here.
-css: pages app
+css: pages app admin
 js: admin
 index: no
 body: bar-clear
@@ -50,6 +50,7 @@ needs: accounts
 <section class="card wide"><h2>Players each day</h2><p>Accounts that played or opened the launcher that day.</p><div class="plot" data-plot="s-active"></div></section>
 <section class="card"><h2>Hours played each day</h2><p>Every player who keeps statistics, together.</p><div class="plot" data-plot="s-hours"></div></section>
 <section class="card"><h2>New accounts each day</h2><p>First sign-ins.</p><div class="plot" data-plot="s-new"></div></section>
+<section class="card"><h2>Sessions each day</h2><p>Games started, and how many crashed.</p><div class="plot" data-plot="s-plays"></div></section>
 <section class="card wide"><h2>Coming back</h2><p>Of the people who first signed in that week, how many played again after a day, a week, a month and three months.</p><div class="scroll-x" data-retention></div></section>
 <section class="card"><h2>Packs</h2><p>By hours played. Packs made by hand in the launcher are left out.</p><div class="ranks" data-s-ranks="pack"></div></section>
 <section class="card"><h2>Mods</h2><p>Players who had it loaded, on an average day.</p><div class="ranks" data-s-ranks="mod"></div></section>
@@ -65,6 +66,12 @@ needs: accounts
 <section class="card"><h2>Memory in the PC</h2><div class="ranks" data-s-ranks="ram"></div></section>
 <section class="card"><h2>Graphics</h2><div class="ranks" data-s-ranks="gpu"></div></section>
 <section class="card"><h2>Java</h2><div class="ranks" data-s-ranks="java"></div></section>
+<section class="card"><h2>Blocks mined</h2><p>Across every world, by Minecraft's own count.</p><div class="ranks" data-s-game="mined"></div></section>
+<section class="card"><h2>Mobs defeated</h2><div class="ranks" data-s-game="killed"></div></section>
+<section class="card"><h2>What defeats players</h2><div class="ranks" data-s-game="killedBy"></div></section>
+<section class="card"><h2>Crafted</h2><div class="ranks" data-s-game="crafted"></div></section>
+<section class="card"><h2>Advancements</h2><p>How many players made each one.</p><div class="ranks" data-s-game="adv"></div></section>
+<section class="card"><h2>Everything else</h2><p>Minecraft's other statistics, all players together.</p><div class="ranks" data-s-game="custom"></div></section>
 </div>
 </section>
 
@@ -94,8 +101,15 @@ needs: accounts
 <section class="card"><h2>Minecraft versions</h2><div class="ranks" data-p-ranks="versions"></div></section>
 <section class="card"><h2>Their PC</h2><dl class="facts facts--2" data-p-setup></dl></section>
 <section class="card"><h2>What they use</h2><div class="ranks" data-p-ranks="uses"></div></section>
-<section class="card wide"><h2>Instances</h2><div class="scroll-x" data-table="p-instances"></div></section>
-<section class="card wide"><h2>Crashes</h2><p>The last 20.</p><div class="scroll-x" data-table="p-crashes"></div></section>
+<section class="card wide"><h2>Instances</h2><p>What each one was played for this year. Open one for its servers, mods and packs.</p><div class="insts" data-p-instances></div></section>
+<section class="card wide"><h2>In the game</h2><dl class="facts" data-p-game></dl></section>
+<section class="card"><h2>Mod loaders</h2><div class="ranks" data-p-ranks="loaders"></div></section>
+<section class="card"><h2>Modpacks from sites</h2><div class="ranks" data-p-ranks="sources"></div></section>
+<section class="card"><h2>Mods</h2><p>By time played with the mod loaded.</p><div class="ranks" data-p-ranks="mods"></div></section>
+<section class="card"><h2>Where they played</h2><div class="ranks" data-p-ranks="joins"></div></section>
+<section class="card"><h2>Servers</h2><div class="ranks" data-p-ranks="hosts"></div></section>
+<section class="card"><h2>Worlds</h2><p>By game mode.</p><div class="ranks" data-p-ranks="modes"></div></section>
+<section class="card wide"><h2>Crashes</h2><p>The last 50.</p><div class="scroll-x" data-table="p-crashes"></div></section>
 </div>
 </div>
 </section>
