@@ -20,51 +20,6 @@
       "source": "/code-signing",
       "destination": "/help/check-your-download",
       "permanent": false
-    },
-    {
-      "source": "/ph",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/reddit",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/yt",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/hn",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/itch",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/peerlist",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/alt",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/blog",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/dc",
-      "destination": "/",
-      "permanent": false
     }
   ],
   "headers": [
@@ -212,6 +167,42 @@
     {
       "source": "/join/:code",
       "destination": "/api/join?code=:code"
+    },
+    {
+      "source": "/ph",
+      "destination": "/api/go?link=ph"
+    },
+    {
+      "source": "/reddit",
+      "destination": "/api/go?link=reddit"
+    },
+    {
+      "source": "/yt",
+      "destination": "/api/go?link=yt"
+    },
+    {
+      "source": "/hn",
+      "destination": "/api/go?link=hn"
+    },
+    {
+      "source": "/itch",
+      "destination": "/api/go?link=itch"
+    },
+    {
+      "source": "/peerlist",
+      "destination": "/api/go?link=peerlist"
+    },
+    {
+      "source": "/alt",
+      "destination": "/api/go?link=alt"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/go?link=blog"
+    },
+    {
+      "source": "/dc",
+      "destination": "/api/go?link=dc"
     }
   ],
   "functions": {

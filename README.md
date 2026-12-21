@@ -126,7 +126,7 @@ Only real quotes, with a link to where each was said. The build stops on one wit
 | portallauncher.com/blog | Articles and blog posts |
 | portallauncher.com/dc | The Get Portal button on players' Discord status |
 
-The site runs no analytics, so nothing on the page counts them. Each one is a redirect that Vercel answers itself.
+The site runs no analytics script. Instead `api/go.mjs` sends the visitor on to the home page and tells Portal's account service which link was used, which keeps a count by link and day and nothing about who clicked. The counts are on the admin page's Stats tab, under Where visitors came from. Link previews and crawlers aren't counted.
 
 ## Invite links
 
