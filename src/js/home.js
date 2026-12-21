@@ -91,8 +91,10 @@ function measure() {
     y = 60;
   }
   end = { s, x, y };
-  const c = Math.max(w / ART.w, h / ART.h) * 1.02;
-  from = { s: c, x: (w - ART.w * c) / 2 - ART.x * c, y: (h - ART.h * c) / 2 - ART.y * c };
+  // the world covers the whole stage, which on a phone is taller than the window while its toolbars show
+  const H = Math.max(h, size.stage),
+    c = Math.max(w / ART.w, H / ART.h) * 1.02;
+  from = { s: c, x: (w - ART.w * c) / 2 - ART.x * c, y: (H - ART.h * c) / 2 - ART.y * c };
 }
 // What the opening shows is drawn from where the page is, in the same frame: a mouse wheel's glide
 // (see _glide.js) moves the page and the opening together, and everything else scrolls natively.

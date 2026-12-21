@@ -100,7 +100,7 @@ Text files in `src/root`, such as `llms.txt`, are filled in like pages, so `{{re
 
 ## Stars, downloads and what players say
 
-The build asks GitHub for the launcher's stars and how many times it has been downloaded, and keeps them in `src/github.json` for when GitHub cannot be reached. Downloads count every installer, disk image and AppImage across all releases, but not the zip files, which the updater fetches too. The page then brings both numbers up to date from GitHub's API when it can.
+The build asks GitHub for the launcher's stars and its downloads, and keeps them in `src/github.json` for when GitHub cannot be reached. Downloads are GitHub's own total for every file in every release, the number its download badge shows. That counts every file fetched, the updater's too, so the pages call it downloads, never players or installs. The page then brings both numbers up to date from GitHub's API when it can.
 
 Quotes from players go in `src/testimonials.json`, and the home page shows a section for them once there is one:
 
