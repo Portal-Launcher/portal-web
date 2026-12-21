@@ -134,9 +134,19 @@ Signing in with Microsoft runs on this site's own server, in `api/microsoft/` (a
 
 Set both in the Vercel project once a launcher release that can sign in is out. Until then, accounts stay off and none of their code is published.
 
+## Code signing
+
+Portal's Windows files are signed for free through SignPath Foundation, and its terms ask for a code signing policy that the home page and the download pages link to. That is [/code-signing](https://portallauncher.com/code-signing), `src/pages/code-signing.html`: what is signed, how a release is built and approved, the team's roles, and what the programs send. The footer links it from every page, and the download page and the home page link it again where they talk about the installer.
+
+Until a release is signed, the pages say the installer is not, and tell people how Windows' warning works. In the deploy after the first signed release, set `PORTAL_SIGNED=1` in the Vercel project: the warnings go, and the pages say the files are signed. The launcher's repository has a variable of the same name for its release notes.
+
 ## Deploy
 
 Vercel builds every push to `main`. `vercel.json` holds the build command, the redirects from old addresses, and the security and cache headers, including a strict content security policy. If the accounts service moves, add its new address to `connect-src` there. GitHub Actions builds and tests every push as well.
+
+## Sponsors
+
+Free code signing on Windows provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
 ## License
 

@@ -55,7 +55,7 @@ const kinds = {
   ],
   "w-copper": ["download", "requirements", "changelog"],
   "w-winter": ["faq", "about", "credits", "help", "press"],
-  "w-end": ["privacy", "rules"],
+  "w-end": ["privacy", "rules", "code-signing"],
 };
 const world = (path) =>
   path.startsWith("help/") ? "w-castle" : (Object.entries(kinds).find(([, ps]) => ps.includes(path))?.[0] ?? "w-winter");

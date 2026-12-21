@@ -27,7 +27,9 @@ The answer should be the same letters and numbers. Capitals do not matter. A che
 
 ## The Windows warning
 
-SmartScreen warns about Portal's installer because it is not code signed yet. That warning is about the missing certificate, not about the contents. The checks on this page are how to know the contents.
+{{^config.signed}}SmartScreen warns about Portal's installer because it is not code signed yet. That warning is about the missing certificate, not about the contents. The checks on this page are how to know the contents.{{/config.signed}}{{#config.signed}}Portal's Windows files are signed. In File Explorer, right-click the file, choose **Properties**, then **Digital Signatures**, to see the signature.{{/config.signed}}
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). Which files are signed, and how each release is approved, is in the [Code signing policy](/code-signing).
 
 ## Only from here
 

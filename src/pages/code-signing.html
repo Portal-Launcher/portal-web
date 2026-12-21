@@ -1,0 +1,59 @@
+title: Code signing policy
+seo: Portal Launcher's code signing policy
+changed: 2026-12-21
+keywords: code signing, signed, signature, certificate, signpath, signpath foundation, smartscreen, authenticode, publisher, unknown publisher, approver, reviewer, committer, release, is it safe, trust
+description: Which of Portal Launcher's files are signed, how a release is built and signed, who approves each signing, and what the signed programs send.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Code signing policy</h1>
+<p class="lead">Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>.</p>
+<p class="legal__date">Last changed December 21, 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">Every change to this page</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<p>A signature tells Windows, and you, who made a file and that nobody has changed it since. SignPath Foundation gives open-source projects a certificate for free, and this page is the promise that goes with it: what Portal signs, how, and who decides.</p>
+{{^config.signed}}<p>Portal's files are not signed yet. Until a release is, Windows warns before it runs the installer, and the way to be sure of a download is to <a class="link" href="/help/check-your-download">check it yourself</a>.</p>{{/config.signed}}
+
+<h2 id="what-is-signed">What is signed</h2>
+<p>Only the Windows programs that Portal builds itself, from the source in its <a class="link" href="https://github.com/{{config.repo}}">public repository</a>:</p>
+<ul>
+<li><code>PortalLauncherInstaller.exe</code>, the small installer this site offers.</li>
+<li><code>PortalLauncher-Setup-</code><em>version</em><code>.exe</code>, the full installer on each release.</li>
+<li><code>portallauncher.exe</code>, the launcher itself.</li>
+<li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> and <code>portallauncher_filelink.exe</code>, the helpers beside it that put updates in place and set up file links.</li>
+</ul>
+<p>Each one says Portal Launcher as its product, and the same version as the release it comes with. The build checks both before anything is sent to be signed, and stops if a file says otherwise.</p>
+<p>What Portal did not make keeps its maker's signature, or none. That covers Qt and the other libraries that ship beside the launcher, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, the Java that Portal downloads for each Minecraft version, and Microsoft's Visual C++ runtime, which Microsoft signs itself. Portal never signs mods, modpacks or Minecraft. <a class="link" href="/credits">Everything that ships with Portal</a></p>
+
+<h2 id="how-a-release-is-signed">How a release is signed</h2>
+<ol>
+<li>A release starts as a tag on a public commit in Portal's repository. A tag that does not match the version in the source stops the build.</li>
+<li>GitHub Actions builds every file from that commit, on GitHub's own machines. Nothing built on a personal computer is ever signed.</li>
+<li>The build sends the files to SignPath as one signing request, straight from GitHub Actions.</li>
+<li>I check the request: that it comes from a release build, of a tag on the main branch, of a commit I know. Then I approve it or turn it down. Every request is approved by hand, one at a time.</li>
+<li>SignPath signs the files with SignPath Foundation's certificate, and the release goes out with them. Each file still carries its build provenance attestation, so you can check which commit built it. <a class="link" href="/help/check-your-download">Check your download</a></li>
+</ol>
+
+<h2 id="team-roles">Team roles</h2>
+<p>Portal is made by one person, so I hold every role. If that ever changes, this table changes first.</p>
+<div class="table"><table>
+<thead><tr><th>Role</th><th>What it means</th><th>Who</th></tr></thead>
+<tbody>
+<tr><td>Committers</td><td>May change Portal's source code without another person reviewing it.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Reviewers</td><td>Read every change proposed by someone who is not a committer, before it can be merged.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Approvers</td><td>Approve each signing request, after checking where it came from.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+</tbody></table></div>
+<p>Changes from anyone else come in as pull requests, and I read each one in full before it is merged. Nobody else can approve a signing request. <a class="link" href="/about">About the person who makes Portal</a></p>
+
+<h2 id="privacy">Privacy</h2>
+<p>The signed programs talk to the services Portal needs in order to work: Microsoft and Mojang to sign you in and download the game, Modrinth and CurseForge for mods, GitHub for Portal's own updates, and Prism Launcher's metadata server for version lists{{#accounts}}, and Portal's own account service once you use a Portal account{{/accounts}}. <a class="link" href="/help/what-is-sent">The full list, and what each is told</a></p>
+{{#accounts}}<p>With a Portal account, the launcher also keeps play statistics with the account to show you your year, until you turn them off.{{#release.asksStatistics}} The installer says so before it installs anything, and its Options have a <strong>Play statistics</strong> switch to turn them off from the start.{{/release.asksStatistics}} The launcher's Settings, your account page and your year have the same switch.</p>{{/accounts}}
+{{^accounts}}<p>The launcher has no telemetry. It does not report what you do.</p>{{/accounts}}
+<p>Everything that is stored, why, and how to remove it is in the <a class="link" href="/privacy">privacy policy</a>. The services above have privacy policies of their own, which that page links to.</p>
+
+<h2 id="removing-portal">Removing Portal</h2>
+<p>Portal comes off like any app: in Windows, open Settings, then Apps, then Installed apps, and choose Uninstall beside Portal Launcher. The installer can remove it too. Your worlds and instances stay in your data folder until you delete it. <a class="link" href="/help/update-or-remove">Update or remove Portal</a></p>
+
+<h2 id="report-a-problem">If something looks wrong</h2>
+<p>If you find a signed file with Portal's name on it that did not come from this site or from Portal's <a class="link" href="https://github.com/{{config.repo}}/releases">GitHub releases</a>, or a signed Portal program that does something this page does not say, tell me: write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>, or use GitHub's private <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> page. You can also tell <a class="link" href="https://signpath.org">SignPath Foundation</a>, whose certificate it is.</p>
+</div></div>

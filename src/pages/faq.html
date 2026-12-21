@@ -15,7 +15,7 @@ css: pages
 
 <h2 id="safe">Is Portal Launcher safe?</h2>
 <p>Every release is built in public by GitHub Actions from source code anyone can read, and you can check that your download is exactly the file that was built. You sign in to Minecraft on Microsoft's own page, so Portal never sees your password. {{^accounts}}The launcher has no telemetry, and every{{/accounts}}{{#accounts}}The launcher has no ads and no third-party analytics, and every{{/accounts}} service it talks to is listed. <a class="link" href="/help/what-is-sent">What Portal sends, and to whom</a></p>
-<p>Windows warns about the installer the first time because it is not code signed yet. That warning is about the missing certificate, not about what is inside. <a class="link" href="/help/check-your-download">Check your download</a></p>
+{{^config.signed}}<p>Windows warns about the installer the first time because it is not code signed yet. That warning is about the missing certificate, not about what is inside. <a class="link" href="/help/check-your-download">Check your download</a> · <a class="link" href="/code-signing">Code signing policy</a></p>{{/config.signed}}{{#config.signed}}<p>Portal's Windows files are signed, with free code signing provided by SignPath.io and a certificate by SignPath Foundation. <a class="link" href="/code-signing">Code signing policy</a></p>{{/config.signed}}
 
 <h2 id="mojang">Is Portal Launcher made by Mojang?</h2>
 <p>No. Portal Launcher is not an official Minecraft product, and it is not approved by or associated with Mojang or Microsoft. It is made by one person, Tinsley Devers. It still signs you in through Microsoft and downloads the game from Mojang's own servers, the same as the official launcher. <a class="link" href="/about">Who makes it</a></p>

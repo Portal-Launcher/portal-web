@@ -45,6 +45,7 @@ Open it at [your year](/stats). You need to be signed in: see [Your Portal accou
 
 - **In the launcher:** **Settings**, then **Portal account**, then **Keep my play statistics**.
 - **On this website:** **Play statistics** on [your account page](/account), under **Privacy**, or the button at the bottom of [your year](/stats).
+{{#release.asksStatistics}}- **While installing:** turn off **Play statistics** in the installer's **Options**, or clear **Play statistics** on the full installer's **Components** page. Portal then turns them off on your account the first time it signs in, before anything is sent.{{/release.asksStatistics}}
 
 Turning it off stops the recording, and the account service refuses anything about your play while it is off. What was gathered so far is kept until you delete it.
 
