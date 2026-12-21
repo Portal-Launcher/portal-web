@@ -8,14 +8,15 @@ css: pages
 <div class="wrap page-head dl">
 <div class="dl__main">
 <h1 class="display display--m">Download Portal</h1>
-<p class="lead"><span class="for-win">For Windows 10 and Windows 11, 64-bit. Free and open source. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-phone">Portal is for Windows PCs. Open this page on your PC to get it, or download it here to copy across.</span><span class="for-other">Portal is for Windows 10 and Windows 11. This doesn't look like a Windows PC, but the download is here if you want it.</span></p>
+<p class="lead">Portal installs Minecraft: Java Edition with mods and modpacks from Modrinth and CurseForge, and keeps a pack you share the same for all your friends. <span class="for-win">For Windows 10 and Windows 11, 64-bit. Free and open source. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-phone">Portal is for Windows PCs. Open this page on your PC to get it, or download it here to copy across.</span><span class="for-other">Portal is for Windows 10 and Windows 11. This doesn't look like a Windows PC, but the download is here if you want it.</span></p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}">{{icon download}}Download the installer</a></div>
 <p class="dl__meta">Version {{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">Full installer</a>, {{release.setupSize}} · <a class="link" href="/changelog">What's new</a>{{#github}} · <span data-gh="downloads">{{github.downloadsText}}</span> downloads so far{{/github}}</p>
 <p class="dl__meta">Questions, or friends to play with? <a class="link" href="{{config.discord}}" rel="noopener">Join the Portal Discord</a></p>
 </div>
 <ol class="dl__steps">
 <li><strong>Open the file.</strong> Portal installs for you alone. If your PC is missing Microsoft's Visual C++ runtime, the installer fetches it, and that part may ask for an administrator.</li>
-<li><strong>Windows may warn you.</strong> Press <em>More info</em>, then <em>Run anyway</em>. The installer is not code signed yet. <a class="link" href="/help/check-your-download">Check it yourself</a></li>
+{{^config.signed}}<li><strong>Windows may warn you.</strong> Press <em>More info</em>, then <em>Run anyway</em>. The installer is not code signed yet. <a class="link" href="/help/check-your-download">Check it yourself</a></li>{{/config.signed}}
+{{#accounts}}{{#release.asksStatistics}}<li><strong>Choose what it keeps.</strong> With a Portal account, the launcher keeps play statistics to show you your year. The installer says so, and Options has the switch to turn them off. <a class="link" href="/privacy#statistics">What's kept</a></li>{{/release.asksStatistics}}{{/accounts}}
 <li><strong>Sign in to Minecraft.</strong> On Microsoft's own page. Portal then offers to bring your instances over from other launchers.</li>
 <li><strong>Come and say hi.</strong> The <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a> is where to ask questions and find people to play with.</li>
 </ol>
@@ -36,6 +37,7 @@ css: pages
 <p class="muted">Every release is built in public from a commit you can read. The SHA-256 of the full installer:</p>
 <p class="dl__hash"><code>{{release.sum}}</code></p>
 <p class="muted">In PowerShell, <code>Get-FileHash {{release.setup.name}}</code> should give the same. <a class="link" href="/help/check-your-download">A stronger check</a></p>
+<p class="muted">Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>. Which files are signed, and who approves each release, is in the <a class="link" href="/code-signing">Code signing policy</a>.</p>
 </section>
 <section class="panel dl__card">
 <h2>Mac and Linux</h2>

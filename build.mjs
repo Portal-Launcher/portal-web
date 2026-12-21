@@ -359,6 +359,12 @@ const icon = (name, a = {}) =>
     .replace("<svg", `<svg class="icon${a.class ? " " + a.class : ""}" aria-hidden="true"`);
 const attrs = (s) => Object.fromEntries([...s.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? ""]));
 const megabytes = (n) => Math.round(n / 1e6) + " MB";
+// Compares two versions such as 2.1.2 and 2.2.0 by their numbers: below 0 when a is older. A suffix (-beta.1) is left out.
+const newer = (a, b) => {
+  const [x, y] = [a, b].map((v) => v.split("-")[0].split(".").map(Number));
+  for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0);
+  return 0;
+};
 
 // {{name}} a value, {{> file}} a partial, {{img name …}}, {{icon name}}, {{#flag}}…{{/flag}}, {{^flag}}…{{/flag}}
 function render(text, data) {
@@ -535,6 +541,9 @@ export async function run() {
       sum: (rel.setup.digest ?? "").replace(/^sha256:/, ""),
       // the small installer that fetches the newest Portal as it installs: one address that never changes, on its own release
       web: `https://github.com/${config.repo}/releases/download/installer/PortalLauncherInstaller.exe`,
+      // From 2.2.0 the installers say what a Portal account keeps and have a Play statistics switch (SignPath's terms
+      // ask for both). The pages that tell people so wait for that release, and say it the moment it is out.
+      asksStatistics: newer(rel.version, "2.2.0") >= 0,
     },
     os: systems(rel),
   };

@@ -15,4 +15,7 @@ export default {
   // functions in api/microsoft do what the launcher does, so it is on wherever accounts are.
   // PORTAL_MICROSOFT=0 hides it.
   microsoft: process.env.PORTAL_MICROSOFT !== "0",
+  // Portal's Windows files are signed through SignPath Foundation. Turn this on (PORTAL_SIGNED=1) in the deploy after
+  // the first signed release: the pages then stop saying the installer is unsigned and that Windows warns about it.
+  signed: process.env.PORTAL_SIGNED === "1",
 };
