@@ -164,6 +164,7 @@
 .move__list { font-size: clamp(24px, 2.7vw, 42px); }
 /* and the rest now leads into the trust list */
 .rest { padding-bottom: clamp(50px, 8vh, 100px); }
+.rest__more { margin-top: 36px; max-width: 62ch; color: var(--muted); }
 .trust { padding-block: clamp(50px, 8vh, 100px) clamp(150px, 22vh, 240px); }
 .trust__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 32px 60px; }
 .trust__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

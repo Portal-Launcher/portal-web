@@ -712,6 +712,9 @@ export async function run() {
             : `Portal Launcher: ${meta.title}`,
       ),
     };
+    // the day the page itself last changed, which a guide shows under its heading and gives search engines
+    const day = [meta.changed, dates[extra.source]].filter(Boolean).sort().at(-1);
+    data.updated = day ? longDay(day) : "";
     data.titleFull = esc(data.titleFull);
     data.description = esc(meta.description ?? "");
     data.head = meta.head ? render(read(`partials/${meta.head}.html`), data) : "";
@@ -764,6 +767,22 @@ export async function run() {
       data.head += ld({ "@context": "https://schema.org", "@graph": facts[kind] });
     }
     for (const o of extra.ld ?? []) data.head += ld({ "@context": "https://schema.org", ...o });
+    // a guide is an article by the maker, so search engines can show who wrote it and when it was last checked
+    if (meta.crumb === "guides" && day)
+      data.head += ld({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: meta.title,
+        description: meta.description,
+        url: data.canonical,
+        mainEntityOfPage: data.canonical,
+        image: config.origin + data.og.replace(/\?.*$/, ""),
+        datePublished: meta.published ?? day,
+        dateModified: day,
+        author: { "@type": "Person", name: maker.name, url: maker.url },
+        publisher: { "@id": `${config.origin}/#project` },
+        about: { "@id": `${config.origin}/#app` },
+      });
     if (extra.crumbs)
       data.head += ld({
         "@context": "https://schema.org",
