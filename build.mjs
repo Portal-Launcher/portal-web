@@ -398,6 +398,9 @@ function parts(text) {
     rest.join("\n---\n"),
   ];
 }
+// A page or article with "needs: accounts" or "needs: signpath" in its first lines is built only while that part of
+// the site is on (site.config.mjs).
+const wanted = (meta) => ({ accounts: config.accounts, signpath: config.signPath })[meta.needs] ?? true;
 
 // Fonts are kept for a year by browsers, so their address has to change when they do.
 const preload = {};
@@ -506,14 +509,13 @@ export async function run() {
   for (const d of ["fonts", "sound", "skins", "static"])
     if (existsSync(join(src, d))) cpSync(join(src, d), join(dist, d), { recursive: true });
   if (existsSync(join(src, "root"))) cpSync(join(src, "root"), dist, { recursive: true });
-  // a page that waits for accounts does not have its share picture out before it
-  if (!config.accounts)
-    for (const [dir, to] of [
-      ["pages", (f) => f.replace(/\.html$/, "")],
-      ["help", (f) => "help-" + f.replace(/^\d+-/, "").replace(/\.md$/, "")],
-    ])
-      for (const f of existsSync(join(src, dir)) ? readdirSync(join(src, dir)) : [])
-        if (parts(read(`${dir}/${f}`))[0].needs === "accounts") rmSync(join(dist, "static", "og", to(f) + ".jpg"), { force: true });
+  // a page that waits for a part of the site that is off does not have its share picture out before it
+  for (const [dir, to] of [
+    ["pages", (f) => f.replace(/\.html$/, "")],
+    ["help", (f) => "help-" + f.replace(/^\d+-/, "").replace(/\.md$/, "")],
+  ])
+    for (const f of existsSync(join(src, dir)) ? readdirSync(join(src, dir)) : [])
+      if (!wanted(parts(read(`${dir}/${f}`))[0])) rmSync(join(dist, "static", "og", to(f) + ".jpg"), { force: true });
   const asset = await code();
   // the account pages may only call the service the policy names: a build where the two differ would ship pages that cannot sign in
   const policy = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"))
@@ -528,6 +530,14 @@ export async function run() {
       .includes(new URL(config.api).origin)
   ) {
     const m = `vercel.json's connect-src does not allow ${new URL(config.api).origin}, where the account pages send their requests`;
+    if (serve) console.warn(m);
+    else throw new Error(m);
+  }
+  // while the code signing policy is off, vercel.json sends its old address (linked from release notes) to the page on
+  // checking a download; with it on, that redirect would hide the page, so the two cannot go out together
+  const hidden = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")).redirects?.some((r) => r.source === "/code-signing");
+  if (config.signPath && hidden) {
+    const m = "vercel.json still sends /code-signing elsewhere: take that redirect out to show the code signing policy";
     if (serve) console.warn(m);
     else throw new Error(m);
   }
@@ -549,8 +559,8 @@ export async function run() {
       sum: (rel.setup.digest ?? "").replace(/^sha256:/, ""),
       // the small installer that fetches the newest Portal as it installs: one address that never changes, on its own release
       web: `https://github.com/${config.repo}/releases/download/installer/PortalLauncherInstaller.exe`,
-      // From 2.2.0 the installers say what a Portal account keeps and have a Play statistics switch (SignPath's terms
-      // ask for both). The pages that tell people so wait for that release, and say it the moment it is out.
+      // From 2.2.0 the installers say what a Portal account keeps and have a Play statistics switch. The pages that
+      // tell people so wait for that release, and say it the moment it is out.
       asksStatistics: newer(rel.version, "2.2.0") >= 0,
     },
     os: systems(rel),
@@ -818,7 +828,7 @@ export async function run() {
             heads = [];
           return { meta, body, slug, heads, file: f };
         })
-        .filter((a) => a.meta.needs !== "accounts" || config.accounts)
+        .filter((a) => wanted(a.meta))
     : [];
   for (const a of articles) {
     const m = new Marked(),
@@ -919,7 +929,7 @@ export async function run() {
     const [head, body] = parts(read(`pages/${f}`)),
       meta = Object.fromEntries(Object.entries(head).map(([k, v]) => [k, v.includes("{{") ? render(v, base) : v])),
       name = f.replace(/\.html$/, "");
-    if (meta.needs === "accounts" && !config.accounts) continue;
+    if (!wanted(meta)) continue;
     const html = write(name, meta, body, {
       source: `src/pages/${f}`,
       // a guide or a comparison sits under the guides page, for the trail search results show above its title

@@ -33,7 +33,7 @@ css: pages
 <p>Portal's community is on <a class="link" href="{{config.discord}}" rel="noopener">Discord</a>: a place to ask, share packs and find people to play with. Please do not ask the Prism Launcher community for help with Portal: if something here is broken, that is Portal's fault, and they cannot fix it.</p>
 
 <h2 id="signing">Code signing</h2>
-<p>Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>. Which files are signed, how a release is built, and how I approve each one, is in the <a class="link" href="/code-signing">Code signing policy</a>.</p>
+{{#config.signPath}}<p>Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>. Which files are signed, how a release is built, and how I approve each one, is in the <a class="link" href="/code-signing">Code signing policy</a>.</p>{{/config.signPath}}
 {{^config.signed}}<p>No release is signed yet, and that is why Windows SmartScreen warns you when you run the installer. Until one is, this is what you can check. Every release since 1.0.6 is built in public by GitHub Actions from a commit you can read, and each file carries a signed record of that, called a build provenance attestation. Releases up to 1.0.5 were built on my own PC and have none. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
 {{#config.signed}}<p>Every release since 1.0.6 is also built in public by GitHub Actions from a commit you can read, and each file carries a signed record of that, called a build provenance attestation. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
 
@@ -41,8 +41,8 @@ css: pages
 <ul class="links">
 <li><a class="link" href="/credits">Credits and licenses</a></li>
 <li><a class="link" href="/privacy">Privacy</a></li>
-<li><a class="link" href="/code-signing">Code signing policy</a></li>
-{{#accounts}}<li><a class="link" href="/rules">Account rules</a></li>
+{{#config.signPath}}<li><a class="link" href="/code-signing">Code signing policy</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Account rules</a></li>
 {{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}">Source code</a></li>
 <li><a class="link" href="https://github.com/{{config.repo}}/releases">Every release</a></li>
 </ul>
