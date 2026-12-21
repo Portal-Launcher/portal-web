@@ -20,6 +20,51 @@
       "source": "/code-signing",
       "destination": "/help/check-your-download",
       "permanent": false
+    },
+    {
+      "source": "/ph",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/reddit",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/yt",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/hn",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/itch",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/peerlist",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/alt",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/dc",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

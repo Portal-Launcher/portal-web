@@ -110,6 +110,24 @@ Quotes from players go in `src/testimonials.json`, and the home page shows a sec
 
 Only real quotes, with a link to where each was said. The build stops on one without a link.
 
+## Short links for each place Portal is posted
+
+`vercel.json` sends a few short addresses to the home page, one for each place Portal is listed, so a post can carry a link that is easy to read and tells where visitors came from:
+
+| Link | Use it on |
+| --- | --- |
+| portallauncher.com/ph | Product Hunt |
+| portallauncher.com/reddit | Reddit posts |
+| portallauncher.com/yt | YouTube descriptions |
+| portallauncher.com/hn | Hacker News |
+| portallauncher.com/itch | itch.io |
+| portallauncher.com/peerlist | Peerlist |
+| portallauncher.com/alt | AlternativeTo |
+| portallauncher.com/blog | Articles and blog posts |
+| portallauncher.com/dc | The Get Portal button on players' Discord status |
+
+The site runs no analytics, so nothing on the page counts them. Each one is a redirect that Vercel answers itself.
+
 ## Telling search engines
 
 Bing, and through it ChatGPT search, as well as Yandex, Seznam and Naver, take a list of changed pages through [IndexNow](https://www.indexnow.org). After a deploy is live, build the same commit and run:
