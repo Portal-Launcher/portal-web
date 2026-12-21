@@ -159,6 +159,11 @@ test("every piece of structured data parses and has what its type needs", opt, (
         filled(s.text, `${o.name}: step ${i + 1}`);
       });
     },
+    Article: (o) => {
+      for (const k of ["headline", "url", "datePublished", "dateModified"]) filled(o[k], k);
+      assert.match(o.dateModified, /^\d{4}-\d\d-\d\d$/);
+      assert.equal(o.author?.name, "Tinsley Devers");
+    },
     BreadcrumbList: (o) =>
       o.itemListElement.forEach((x, i) => {
         assert.equal(x.position, i + 1);
@@ -179,6 +184,7 @@ test("every piece of structured data parses and has what its type needs", opt, (
     "press.html Organization",
     "best-minecraft-launcher.html FAQPage",
     "best-minecraft-launcher.html BreadcrumbList",
+    "best-minecraft-launcher.html Article",
     "best-minecraft-launcher-for-friends.html FAQPage",
     "portal-vs-modrinth-app.html FAQPage",
     "portal-vs-prism-launcher.html FAQPage",
