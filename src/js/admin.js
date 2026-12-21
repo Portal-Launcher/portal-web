@@ -210,79 +210,159 @@ function ranks(box, list, { name = (r) => r.title || r.key, value, empty = "Noth
 }
 const sinceYear = () => Math.ceil((Date.now() - Date.UTC(new Date().getUTCFullYear(), 0, 1)) / 864e5);
 let span_ = 30;
+// a number against the same number for the span before it: up or down, and whether that is good news
+function trend(now, before, { better = "up", points = false } = {}) {
+  if (before == null || !Number.isFinite(before) || (!points && !before)) return null;
+  const change = points ? (now - before) * 100 : ((now - before) / before) * 100;
+  if (Math.abs(change) < (points ? 0.1 : 1)) return h("span", { class: "trend" }, "Same as before");
+  const up = change > 0,
+    good = up === (better === "up");
+  return h(
+    "span",
+    { class: `trend ${good ? "trend--good" : "trend--bad"}`, title: "Against the span before this one" },
+    `${up ? "\u25B2" : "\u25BC"} ${Math.abs(change).toFixed(Math.abs(change) < 10 ? 1 : 0)}${points ? " points" : "%"}`,
+  );
+}
+const tile = ([k, v, t]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v), t ? h("dd", { class: "tile__trend" }, t) : null);
+// totals of a list of days: what the tiles and their trends are made of
+const totalOf = (days) => {
+  const t = days.reduce(
+    (o, d) => ({
+      active: o.active + d.active,
+      new: o.new + d.new,
+      plays: o.plays + (d.plays ?? 0),
+      seconds: o.seconds + d.seconds,
+      crashes: o.crashes + (d.crashes ?? 0),
+    }),
+    {
+      active: 0,
+      new: 0,
+      plays: 0,
+      seconds: 0,
+      crashes: 0,
+    },
+  );
+  return { ...t, perDay: days.length ? t.active / days.length : 0, crashRate: t.plays ? t.crashes / t.plays : 0, days: days.length };
+};
+// the highest version number in a list, as Portal numbers its releases
+const newest = (keys) =>
+  [...keys].sort((a, b) => {
+    const [x, y] = [a, b].map((k) => k.split(/[.-]/).map((n) => Number(n) || 0));
+    for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (y[i] ?? 0) - (x[i] ?? 0);
+    return 0;
+  })[0];
+// What Portal's own features were used for: the few that say whether people play together and share
+const FEATURES = [
+  ["friends.add", "Friends added"],
+  ["friends.join", "Joined a friend"],
+  ["share.pack", "Packs shared"],
+  ["discover.install", "Installs from Discover"],
+  ["pack.install", "Modpacks installed"],
+  ["import.done", "Imports from other launchers"],
+  ["fix.run", "Fix it used"],
+  ["sync.on", "Sync turned on"],
+];
 async function stats() {
   const days = span_ === "year" ? sinceYear() : span_;
-  const s = shaped(await call(`/admin/stats?days=${days}`), "days:list");
-  const { now, sum, top } = s,
-    n = s.days.length;
-  $("[data-span-note]").textContent = `${short(s.from)} to ${short(s.to)}. Counted once a night, from the players who keep statistics.`;
-  const tiles = [
-    ["Players today", count(now.activeDay)],
-    ["This week", count(now.activeWeek)],
-    ["This month", count(now.activeMonth)],
-    ["Accounts", count(now.accounts)],
-    ["Keep statistics", pct(now.statsOn, now.accounts)],
-    ["Hours played", count(sum.seconds / 3600)],
-    ["Sessions", count(sum.plays)],
-    ["Average session", span(sum.seconds / Math.max(1, sum.plays))],
-    ["Crashed", pct(sum.crashes, sum.plays)],
-    ["Fix it worked", pct(sum.fixed, sum.fixTried)],
-    ["Launch, median", `${(sum.launch.p50 / 1000).toFixed(1)} s`],
-    ["Launch, slowest tenth", sum.launch.p90 ? `${(sum.launch.p90 / 1000).toFixed(1)} s` : "Not counted"],
-    ["New accounts", count(sum.newAccounts ?? 0)],
-    ["Player days", count(sum.playerDays ?? 0)],
-  ];
-  $("[data-stat-tiles]").replaceChildren(...tiles.map(([k, v]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v))));
+  // The span before this one, for the arrows: the same number of days again, asked for as one longer span (the
+  // service keeps up to a year, and keeps each answer an hour). A whole year has nothing before it to compare with here.
+  const both = span_ !== "year" && days * 2 <= 366;
+  const [s, wide] = await Promise.all([
+    call(`/admin/stats?days=${days}`),
+    both ? call(`/admin/stats?days=${days * 2}`).catch(() => null) : null,
+  ]);
+  shaped(s, "days:list");
+  const { now, sum, top } = s;
+  const list = s.days,
+    cur = totalOf(list),
+    earlier = wide?.days?.filter((d) => d.day < (list[0]?.day ?? s.from)) ?? [],
+    prev = earlier.length ? totalOf(earlier) : null,
+    from = s.from;
+  $("[data-span-note]").textContent =
+    `${short(from)} to ${short(s.to)}. Counted once a night, from the players who keep statistics.${prev ? " Arrows compare with the same number of days before." : ""}`;
+  $("[data-stat-tiles]").replaceChildren(
+    ...[
+      ["Players today", count(now.activeDay)],
+      ["This week", count(now.activeWeek)],
+      ["This month", count(now.activeMonth)],
+      ["Players a day", count(cur.perDay), trend(cur.perDay, prev?.perDay)],
+      ["New players", count(cur.new), trend(cur.new, prev?.new)],
+      ["Hours played", count(cur.seconds / 3600), trend(cur.seconds, prev?.seconds)],
+      [
+        "Games crashed",
+        pct(cur.crashes, cur.plays),
+        prev?.plays ? trend(cur.crashRate, prev.crashRate, { better: "down", points: true }) : null,
+      ],
+      ["Fix it worked", pct(sum.fixed, sum.fixTried)],
+      ["Launch time", sum.launch.p50 ? `${(sum.launch.p50 / 1000).toFixed(1)} s` : "Not counted"],
+      ["Keep statistics", pct(now.statsOn, now.accounts), h("span", { class: "trend" }, `of ${count(now.accounts)} accounts`)],
+    ].map(tile),
+  );
   line(
     $('[data-plot="s-active"]'),
-    s.days.map((d) => ({ label: short(d.day), value: d.active })),
+    list.map((d) => ({ label: short(d.day), value: d.active })),
     { unit: "players" },
   );
   line(
-    $('[data-plot="s-hours"]'),
-    s.days.map((d) => ({ label: short(d.day), value: Math.round(d.seconds / 3600) })),
-    { unit: "hours" },
-  );
-  line(
     $('[data-plot="s-new"]'),
-    s.days.map((d) => ({ label: short(d.day), value: d.new })),
+    list.map((d) => ({ label: short(d.day), value: d.new })),
     { unit: "new" },
   );
   line(
-    $('[data-plot="s-plays"]'),
-    s.days.map((d) => ({ label: short(d.day), value: d.plays ?? 0 })),
-    { unit: "sessions" },
+    $('[data-plot="s-hours"]'),
+    list.map((d) => ({ label: short(d.day), value: Math.round(d.seconds / 3600) })),
+    { unit: "hours" },
   );
-  $('[data-plot="s-plays"]').closest("section").querySelector("p").textContent =
-    `Games started. ${count(sum.crashes)} of ${count(sum.plays)} crashed, ${pct(sum.crashes, sum.plays)}.`;
-  // Minecraft's own statistics, everybody together
-  const g = s.game ?? {};
-  for (const k of ["mined", "killed", "killedBy", "crafted", "adv", "custom"])
-    ranks($(`[data-s-game="${k}"]`), listOf(g[k]), { name: (r) => nice(r.key), empty: "Nothing counted yet." });
+  line(
+    $('[data-plot="s-crash"]'),
+    list.map((d) => ({ label: short(d.day), value: d.plays ? Math.round(((d.crashes ?? 0) / d.plays) * 1000) / 10 : 0 })),
+    { unit: "% crashed" },
+  );
+  $("[data-s-crash-note]").textContent = `${count(cur.crashes)} of ${count(cur.plays)} games crashed.`;
+
+  // Launcher health: who is on the newest launcher, what crashes, how fast the game starts
+  const launchers = top.launcher ?? [],
+    latest = newest(launchers.map((r) => r.key)),
+    onLatest = launchers.find((r) => r.key === latest)?.n ?? 0,
+    allDays = launchers.reduce((t, r) => t + r.n, 0);
+  $("[data-s-adopt]").textContent = latest ? `${pct(onLatest, allDays)} of player days were on ${latest}, the newest.` : "By player days.";
+  ranks($('[data-s-ranks="launcher"]'), launchers, { value: (r) => pct(r.n, allDays) });
   const link = (r) => {
     const [site, id] = r.key.split(":");
     return SITE[site]?.(id);
   };
-  const rate = (r) => `${count(r.n)} · ${pct(r.crashes, r.n)} crashed`;
-  ranks($('[data-s-ranks="pack"]'), top.pack, { value: (r) => hours(r.seconds), link });
-  ranks($('[data-s-ranks="mod"]'), top.mod, { value: (r) => count(r.n / n), link });
-  ranks($('[data-s-ranks="version"]'), top.version, { value: rate });
-  ranks($('[data-s-ranks="loader"]'), top.loader, { name: (r) => loader(r.key), value: rate });
+  const rate = (r) => `${pct(r.crashes, r.n)} crashed`;
   ranks($('[data-s-ranks="crashCause"]'), top.crashCause, {
     value: (r) => `${count(r.n)} · ${pct(r.n, sum.crashes)}`,
     link,
     empty: "No crashes.",
   });
-  ranks($('[data-s-ranks="host"]'), top.host, { empty: "Nobody joined a public server." });
-  for (const k of ["use", "country", "launcher", "os", "ram", "gpu", "java"])
-    ranks($(`[data-s-ranks="${k}"]`), top[k] ?? [], { name: (r) => (named[k] ?? String)(r.key) });
-  // the launch buckets in their own order, not by size
+  // the most played first, each with how often it crashed: a version or loader that crashes more than the rest stands out
+  ranks($('[data-s-ranks="version"]'), top.version, { value: rate });
+  ranks($('[data-s-ranks="loader"]'), top.loader, { name: (r) => loader(r.key), value: rate });
   const all = s.launch.reduce((t, b) => t + b.n, 0);
   ranks(
     $('[data-s-ranks="launch"]'),
     s.launch.map((b, i) => ({ key: i ? `${s.launch[i - 1].ms / 1000} to ${b.ms / 1000} s` : `Under ${b.ms / 1000} s`, n: b.n })),
     { value: (r) => pct(r.n, all) },
   );
+
+  // Portal's own features, each as a number, then everything that was used
+  const uses = new Map((top.use ?? []).map((r) => [r.key, r.n]));
+  $("[data-s-features]").replaceChildren(...FEATURES.map(([key, k]) => tile([k, count(uses.get(key) ?? 0)])));
+  ranks($('[data-s-ranks="use"]'), top.use ?? [], { name: (r) => named.use(r.key) });
+
+  // what people play: by hours for packs, and for a mod the share of the day's players who had it loaded
+  ranks($('[data-s-ranks="pack"]'), top.pack, { value: (r) => hours(r.seconds), link });
+  ranks($('[data-s-ranks="mod"]'), top.mod, { value: (r) => pct(r.n / Math.max(1, list.length), cur.perDay), link });
+  ranks($('[data-s-ranks="host"]'), top.host, { empty: "Nobody joined a public server." });
+
+  for (const k of ["country", "os", "ram", "gpu", "java"])
+    ranks($(`[data-s-ranks="${k}"]`), top[k] ?? [], { name: (r) => (named[k] ?? String)(r.key) });
+  // Minecraft's own statistics, everybody together
+  const g = s.game ?? {};
+  for (const k of ["mined", "killed", "killedBy", "crafted", "adv", "custom"])
+    ranks($(`[data-s-game="${k}"]`), listOf(g[k]), { name: (r) => nice(r.key), empty: "Nothing counted yet." });
   retention().catch(() => {});
 }
 async function retention() {
@@ -627,7 +707,8 @@ const meet = (list, key = "id") => {
 // A person in a table: their head and their name, as they write it.
 const who = (p) => h("span", { class: "who" }, face(p, "xs"), h("span", { class: "as-written" }, p.name || "No name"));
 
-// What each line of the log means. A change is always written down; a look at one person once an hour.
+// What each line of the log means. A change is always written down; a look at one person once an hour, and those
+// have a list of their own so the rest of the log stays about what matters.
 const ACTIONS = {
   suspend: "Suspended",
   unsuspend: "Lifted the suspension of",
@@ -700,17 +781,62 @@ const load = {
   log: () => logPage(true),
 };
 
-// ---- the log: all of it, only changes or only looks, and everything about one account ----
-const filter = { kind: "", target: "" };
+// ---- the log: what failed on Portal's side, what admins changed, the looks at one person; and one account ----
+const filter = { kind: "problems", target: "" };
 let entries = [],
   next = null,
   asking = 0,
   // the names of the accounts seen most lately, once: the plain list is not written down, so asking costs nothing
   names = null;
+// what failed on Portal's side, an hour of the same failure as one line
+let trouble = [];
+async function problemsPage(fresh, t) {
+  const q = new URLSearchParams();
+  if (!fresh && next) q.set("before", next);
+  const got = shaped(await call(`/admin/trouble${q.size ? "?" + q : ""}`), "trouble:list");
+  if (t !== asking) return;
+  trouble = fresh ? got.trouble : [...trouble, ...got.trouble];
+  next = got.next ?? null;
+  $("[data-log-more]").hidden = !next;
+  drawProblems();
+}
+const STEP = {
+  expired: "clearing out old sign-ins",
+  tidy: "tidying the live service",
+  roll: "adding up yesterday's statistics",
+  stuck: "finishing deleted accounts",
+  members: "checking accounts",
+  index: "making the database's indexes",
+  trouble: "clearing out old problems",
+};
+function drawProblems() {
+  table(
+    "log",
+    ["When", "Times", "What failed"],
+    trouble.map((t) => [
+      h("time", { datetime: new Date(t.hour).toISOString(), title: `Last at ${clock(t.last)}` }, clock(t.hour)),
+      h("strong", { class: "num" }, count(t.n)),
+      h(
+        "span",
+        { class: "said said--problem" },
+        t.kind === "nightly" ? `The nightly run, ${STEP[t.what] ?? t.what}` : h("span", { class: "mono" }, t.what),
+        h("span", { class: "muted" }, `${t.code} · last request ${t.request}`),
+      ),
+    ]),
+    "Nothing failed on Portal's side.",
+    "grid-t--log grid-t--problems",
+  );
+  const n = trouble.reduce((all, t) => all + t.n, 0),
+    status = $("[data-log-said]");
+  status.textContent = "";
+  requestAnimationFrame(() => (status.textContent = `${n}${next ? " or more" : ""} ${n === 1 ? "problem" : "problems"}`));
+  $("[data-log-only]").hidden = true;
+}
 async function logPage(fresh) {
   const t = ++asking,
     q = new URLSearchParams();
-  if (filter.kind) q.set("kind", filter.kind);
+  if (filter.kind === "problems" && !filter.target) return problemsPage(fresh, t);
+  if (filter.kind && filter.kind !== "problems") q.set("kind", filter.kind);
   if (filter.target) q.set("target", filter.target);
   if (!fresh && next) q.set("before", next);
   names ??= call("/admin/users?q=").then(
@@ -755,25 +881,42 @@ function said(a) {
   }
   return h("span", { class: "said" }, what, h("span", {}, a.target));
 }
+// Looks one after another by the same admin at the same person on the same day are one line: "3 times".
+function grouped(list) {
+  const out = [];
+  for (const a of list) {
+    const last = out.at(-1),
+      day = new Date(a.at).toDateString();
+    if (last && LOOKS.has(a.action) && last.action === a.action && last.admin === a.admin && last.target === a.target && last.day === day)
+      last.times++;
+    else out.push({ ...a, day, times: 1 });
+  }
+  return out;
+}
+const LOOKS = new Set(["search", "inspect", "stats.view"]);
+const KINDS = {
+  "": ["No changes yet.", "change", "changes"],
+  problems: ["No changes yet.", "change", "changes"],
+  looks: ["No looks at one person yet.", "look", "looks"],
+};
 function drawLog() {
-  const kinds = { "": "Nothing written down yet.", changes: "No changes yet.", looks: "No looks at one person yet." };
   const name = filter.target ? (known.get(filter.target) ?? brief(filter.target)) : "";
+  const [empty, one, many] = filter.target ? ["Nothing about this account.", "entry", "entries"] : KINDS[filter.kind];
   table(
     "log",
     ["When", "Admin", "What"],
-    entries.map((a) => [
+    grouped(entries).map((a) => [
       h("time", { datetime: new Date(a.at).toISOString() }, clock(a.at)),
       a.name ? who({ id: a.admin, name: a.name }) : id(a.admin),
-      said(a),
+      a.times > 1 ? h("span", { class: "said" }, said(a), h("span", { class: "muted" }, `${a.times} times`)) : said(a),
     ]),
-    filter.target ? "Nothing about this account." : kinds[filter.kind],
+    empty,
     "grid-t--log",
   );
-  const n = entries.length,
-    which = { "": "", changes: n === 1 ? " change" : " changes", looks: n === 1 ? " look" : " looks" }[filter.kind];
+  const n = entries.length;
   // emptied first, so the same count is said again after each new filter
   const status = $("[data-log-said]"),
-    words = `${n}${next ? " or more" : ""}${which || (n === 1 ? " entry" : " entries")}${filter.target ? ` about ${name}` : ""}`;
+    words = `${n}${next ? " or more" : ""} ${n === 1 ? one : many}${filter.target ? ` about ${name}` : ""}`;
   status.textContent = "";
   requestAnimationFrame(() => (status.textContent = words));
   $("[data-log-only]").hidden = !filter.target;
@@ -791,7 +934,7 @@ function drawLog() {
 // everything about one account, from its row in People, from a line of the log, or typed
 function only(target) {
   filter.target = target;
-  // all of it: what was changed and who looked
+  // all of it: what was changed and who looked (the service sends looks too when the log is about one account)
   filter.kind = "";
   for (const o of $$("[data-log-kind] button")) o.setAttribute("aria-pressed", String(o.dataset.kind === ""));
   find.elements.target.value = known.get(target) ?? target;
@@ -827,6 +970,11 @@ const hunt = hold($("button", find), async () => {
   }
   note();
   filter.target = target;
+  // about one account: what was changed and who looked, as from People
+  if (target && filter.kind === "problems") {
+    filter.kind = "";
+    for (const o of $$("[data-log-kind] button")) o.setAttribute("aria-pressed", String(o.dataset.kind === ""));
+  }
   await logPage(true).then(stamp, () => {});
 });
 find.addEventListener("submit", (e) => {
