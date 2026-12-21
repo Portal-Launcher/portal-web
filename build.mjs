@@ -39,8 +39,10 @@ function sound(r) {
   if (tag !== r.version && tag !== "v" + r.version) bad("tag");
   // Addresses are put together here from the checked parts and never copied from the record, so a
   // record cannot point a Download button anywhere but this project's own release of that version.
-  const file = (f, shape) => {
-    if (!/^[\w+-][\w.+-]*$/.test(f.name) || f.name.includes("..") || !shape.test(f.name) || !f.name.includes(r.version)) bad("file");
+  // The AppImage alone keeps one name from release to release (AppImageUpdate looks for it in the newest one).
+  const file = (f, shape, named = true) => {
+    if (!/^[\w+-][\w.+-]*$/.test(f.name) || f.name.includes("..") || !shape.test(f.name) || (named && !f.name.includes(r.version)))
+      bad("file");
     if (!Number.isInteger(f.size) || f.size <= 0) bad("size");
     if (!/^sha256:[0-9a-f]{64}$/.test(f.digest ?? "")) bad("checksum");
     return { name: f.name, url: `https://github.com/${config.repo}/releases/download/${tag}/${f.name}`, size: f.size, digest: f.digest };
@@ -53,9 +55,11 @@ function sound(r) {
     url: `https://github.com/${config.repo}/releases/tag/${tag}`,
     setup: file(r.setup, /Setup.*\.exe$/i),
     zip: r.zip ? file(r.zip, /\.zip$/i) : null,
-    // whether the release has a Mac disk image and a Linux AppImage, so the pages only name the systems it is out for
-    mac: r.mac === true,
-    linux: r.linux === true,
+    // the Mac disk image and the Linux AppImage, when the release has them: the pages only name the systems it is out for
+    dmg: r.dmg ? file(r.dmg, /^PortalLauncher-macOS-.*\.dmg$/) : null,
+    appimage: r.appimage ? file(r.appimage, /^PortalLauncher-Linux-x86_64\.AppImage$/, false) : null,
+    mac: !!r.dmg,
+    linux: !!r.appimage,
   };
 }
 // What the pages say about the systems Portal runs on, from what the newest release has.
@@ -103,8 +107,8 @@ async function latest() {
       url: j.html_url,
       setup: pick(setup),
       zip: pick(zip),
-      mac: !!find(/macOS.*\.dmg$/i),
-      linux: !!find(/Linux.*\.AppImage$/i),
+      dmg: pick(find(/^PortalLauncher-macOS-.*\.dmg$/)),
+      appimage: pick(find(/^PortalLauncher-Linux-x86_64\.AppImage$/)),
     });
     keep("release.json", release);
   } catch (e) {
@@ -536,6 +540,10 @@ export async function run() {
       ...rel,
       setupSize: megabytes(rel.setup.size),
       zipSize: rel.zip ? megabytes(rel.zip.size) : "",
+      dmgSize: rel.dmg ? megabytes(rel.dmg.size) : "",
+      appimageSize: rel.appimage ? megabytes(rel.appimage.size) : "",
+      dmgSum: (rel.dmg?.digest ?? "").replace(/^sha256:/, ""),
+      appimageSum: (rel.appimage?.digest ?? "").replace(/^sha256:/, ""),
       day: longDay(rel.date),
       month: new Date(rel.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }),
       sum: (rel.setup.digest ?? "").replace(/^sha256:/, ""),
@@ -907,7 +915,9 @@ export async function run() {
 
   const notes = await history();
   for (const f of readdirSync(join(src, "pages"))) {
-    const [meta, body] = parts(read(`pages/${f}`)),
+    // a page's title and description may name what the release has, such as {{os.names}}
+    const [head, body] = parts(read(`pages/${f}`)),
+      meta = Object.fromEntries(Object.entries(head).map(([k, v]) => [k, v.includes("{{") ? render(v, base) : v])),
       name = f.replace(/\.html$/, "");
     if (meta.needs === "accounts" && !config.accounts) continue;
     const html = write(name, meta, body, {

@@ -233,10 +233,21 @@ addEventListener("keydown", (e) => {
   }
 });
 
-// Not on Windows: the download says so and leads to the page that explains.
+// Not on Windows: the download leads to the download page, which offers the file for this system once a release has
+// one (first.js tells a Mac and Linux apart), or says what there is. A button that names Windows then names this system.
 const ua = navigator.userAgent,
-  windows = /Windows NT/.test(ua) && !/Xbox/.test(ua);
-if (!windows) for (const a of $$("[data-download]")) a.href = "/download";
+  windows = /Windows NT/.test(ua) && !/Xbox/.test(ua),
+  system = document.documentElement.classList.contains("os-mac")
+    ? "mac"
+    : document.documentElement.classList.contains("os-linux")
+      ? "linux"
+      : "";
+if (!windows)
+  for (const a of $$("[data-download]")) {
+    a.href = "/download";
+    const label = a.querySelector("[data-label]");
+    if (label && system && system in a.dataset) label.textContent = system === "mac" ? "Download for Mac" : "Download for Linux";
+  }
 
 // The bar names the account only for a browser that has signed in before; any other fetches nothing for it,
 // unless somebody signs in in another tab while this page is open.

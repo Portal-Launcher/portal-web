@@ -1,7 +1,7 @@
 title: What you need
 seo: Portal Launcher system requirements
-keywords: requirements, system requirements, specs, minimum, recommended, ram, memory, arm, arm64, snapdragon, 32-bit, windows 7, windows 8, size, how big, disk space, internet
-description: What Portal Launcher needs to run: Windows 10 or 11 on a 64-bit PC, an internet connection, and a Microsoft account that owns Minecraft: Java Edition.
+keywords: requirements, system requirements, specs, minimum, recommended, ram, memory, arm, arm64, snapdragon, 32-bit, windows 7, windows 8, mac, macos, apple silicon, ventura, linux, appimage, steam deck, size, how big, disk space, internet
+description: What Portal Launcher needs to run: {{#os.windowsOnly}}Windows 10 or 11 on a 64-bit PC{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}} on a 64-bit computer{{/os.windowsOnly}}, an internet connection, and a Microsoft account that owns Minecraft: Java Edition.
 css: pages
 ---
 <div class="wrap page-head">
@@ -14,22 +14,32 @@ css: pages
 <thead><tr><th>What</th><th>What Portal needs</th></tr></thead>
 <tbody>
 <tr><td>Windows</td><td>Windows 10 or Windows 11.</td></tr>
-<tr><td>Processor</td><td>64-bit, Intel or AMD. There is no 32-bit build and no ARM build.</td></tr>
-<tr><td>Download</td><td>{{release.setupSize}} for the installer.</td></tr>
+{{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura or newer, on Apple silicon or Intel.</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>Most distributions from the last few years, as an AppImage. The Steam Deck too.</td></tr>
+{{/release.appimage}}<tr><td>Processor</td><td>64-bit, Intel or AMD.{{#release.dmg}} On a Mac, Apple silicon too.{{/release.dmg}} There is no 32-bit build and no ARM build for Windows{{#release.appimage}} or Linux{{/release.appimage}}.</td></tr>
+<tr><td>Download</td><td>{{release.setupSize}} for the Windows installer{{#release.dmg}}, {{release.dmgSize}} for the Mac disk image{{/release.dmg}}{{#release.appimage}}, {{release.appimageSize}} for the Linux AppImage{{/release.appimage}}.</td></tr>
 <tr><td>Java</td><td>Nothing to install. Portal downloads the right Java for each Minecraft version.</td></tr>
 <tr><td>Memory</td><td>Portal picks a starting amount for the game from what your PC has. More below.</td></tr>
-<tr><td>Graphics</td><td>Nothing extra for the launcher. Its window is drawn with Direct3D 11, which is part of Windows.</td></tr>
+<tr><td>Graphics</td><td>Nothing extra for the launcher. On Windows its window is drawn with Direct3D 11, which is part of Windows{{#release.dmg}}, and on a Mac with Metal{{/release.dmg}}.</td></tr>
 <tr><td>Internet</td><td>To sign in, and to download the game, Java and mods.</td></tr>
 <tr><td>Account</td><td>A Microsoft account that owns Minecraft: Java Edition.</td></tr>
 </tbody></table></div>
 
 <h2 id="windows">Windows</h2>
-<p>Portal is built for Windows 10 and Windows 11 on 64-bit Intel and AMD processors. Older versions of Windows are not supported. There is no Portal for Mac or Linux yet: both are coming back. <a class="link" href="/faq#mac-linux">What to use until then</a></p>
+<p>Portal is built for Windows 10 and Windows 11 on 64-bit Intel and AMD processors. Older versions of Windows are not supported.{{#os.windowsOnly}} There is no Portal for Mac or Linux yet: both are coming back. <a class="link" href="/faq#mac-linux">What to use until then</a>{{/os.windowsOnly}}</p>
 <p>The installer puts Portal in your own user folder, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, so Portal itself needs no administrator. <a class="link" href="/help/install">Install Portal</a></p>
 <p>Portal also needs Microsoft's Visual C++ runtime, which many Windows programs share. The installer downloads it from Microsoft and runs it, unless you clear <strong>Visual Studio Runtime</strong>. That part is Microsoft's own installer, and it may ask for an administrator. The zip does not fetch it: if Windows says a file such as <code>vcruntime140.dll</code> is missing when you start Portal from the zip, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">get the runtime from Microsoft</a>.</p>
 
-<h2 id="disk">Disk space</h2>
-<p>The installer is a {{release.setupSize}} download. Minecraft, Java and your mods come on top of that, and are downloaded when an instance first needs them. Your instances and worlds are kept in <code>%APPDATA%\PortalLauncher</code>.</p>
+{{#release.dmg}}<h2 id="mac">Mac</h2>
+<p>Portal runs on macOS 13 Ventura and newer. The one app runs natively on Macs with Apple silicon and on Intel Macs. It is not notarized by Apple yet, so the first time it opens, macOS asks you to allow it in System Settings. <a class="link" href="/help/install#on-a-mac">Install Portal on a Mac</a></p>
+<p>Your instances and worlds are kept in <code>~/Library/Application Support/PortalLauncher</code>.</p>
+
+{{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
+<p>Portal for Linux is an AppImage for 64-bit x86 PCs. It carries its own libraries, so it runs on most distributions, and on the Steam Deck in desktop mode. It needs an X11 or Wayland desktop. <a class="link" href="/help/install#on-linux">Install Portal on Linux</a></p>
+<p>Your instances and worlds are kept in <code>~/.local/share/PortalLauncher</code>.</p>
+
+{{/release.appimage}}<h2 id="disk">Disk space</h2>
+<p>The installer is a {{release.setupSize}} download. Minecraft, Java and your mods come on top of that, and are downloaded when an instance first needs them. On Windows, your instances and worlds are kept in <code>%APPDATA%\PortalLauncher</code>.</p>
 <p>Portal keeps one copy of each mod file however many instances use it, so ten packs with the same mod take the room of one. <a class="link" href="/help/disk-space">Disk space</a></p>
 
 <h2 id="java">Java</h2>
