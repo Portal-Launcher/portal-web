@@ -128,6 +128,14 @@ Only real quotes, with a link to where each was said. The build stops on one wit
 
 The site runs no analytics, so nothing on the page counts them. Each one is a redirect that Vercel answers itself.
 
+## Invite links
+
+Portal hands out an invite to a shared pack as `portallauncher.com/join/<invite>`. `vercel.json` sends that to `api/join.mjs`, which fills `src/pages/join.html` in with the pack's name from Modrinth's invite (so a link pasted in Discord shows it), or marks the invite as run out. The page opens `portal://pack/<invite>` in Portal, offers the download when nothing opens, and links the same invite on Modrinth for Modrinth App users. Modrinth is asked about each invite at most every five minutes, through Vercel's cache.
+
+## Status
+
+`/status` shows whether Portal accounts, friends, Microsoft sign-in, Modrinth and the downloads are answering. `api/status.mjs` checks each with one request, and Vercel keeps its answer for two minutes, so Portal's account service is asked at most about once every two minutes from each Vercel region. A page that can't reach Portal links there.
+
 ## Telling search engines
 
 Bing, and through it ChatGPT search, as well as Yandex, Seznam and Naver, take a list of changed pages through [IndexNow](https://www.indexnow.org). After a deploy is live, build the same commit and run:

@@ -185,3 +185,11 @@
 .status [data-is="down"] .status__dot { background: var(--danger); }
 .status [data-is="down"] .status__state { color: var(--danger); }
 .status__when { color: var(--dim); font-size: .92em; margin-top: 10px; }
+/* the page an invite link opens */
+.join__kicker { color: var(--accent-text); font-weight: 600; margin: 0 0 10px; }
+.join [data-pack] { color: var(--accent-text); }
+.join__go { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+.join__nothing { margin-top: 16px; color: var(--muted); max-width: 60ch; }
+.join__gone { display: none; }
+.join[data-state="gone"] .join__gone { display: block; color: var(--text); }
+.join[data-state="gone"] .join__lead, .join[data-state="gone"] [data-open] { display: none; }
