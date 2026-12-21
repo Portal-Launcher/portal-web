@@ -23,7 +23,7 @@ GitHub lists a SHA-256 for every file on the [release page]({{release.url}}), an
 Get-FileHash {{release.setup.name}}
 ```
 
-The answer should be the same letters and numbers. Capitals do not matter. A checksum shows the file arrived whole. The attestation above is the stronger check, because it also shows where the file came from.
+{{#release.dmg}}On a Mac, in Terminal: `shasum -a 256 {{release.dmg.name}}`. {{/release.dmg}}{{#release.appimage}}On Linux: `sha256sum {{release.appimage.name}}`. {{/release.appimage}}The answer should be the same letters and numbers. Capitals do not matter. A checksum shows the file arrived whole. The attestation above is the stronger check, because it also shows where the file came from.
 
 ## The Windows warning
 

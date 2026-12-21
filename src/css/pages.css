@@ -72,6 +72,12 @@
 .dl__files--after { margin-top: 12px; }
 .for-phone, .for-other, .os-phone .for-win, .os-other .for-win { display: none; }
 .os-phone .for-phone, .os-other .for-other { display: inline; }
+/* The download page leads with the file for the system the visitor is on, once a release has it (first.js says which) */
+.dl .on-mac, .dl .on-linux, .dl__files .not-win { display: none; }
+.os-mac .dl.has-mac .on-mac, .os-linux .dl.has-linux .on-linux { display: revert; }
+.os-mac .dl.has-mac .on-win, .os-linux .dl.has-linux .on-win { display: none; }
+.os-other .dl__files .not-win, .os-phone .dl__files .not-win { display: block; }
+.os-mac .dl__files .not-mac, .os-linux .dl__files .not-linux { display: none; }
 /* On a phone the launcher's window is shown at a size its words can be read at, and dragged sideways, as on the home page. */
 @media (max-width: 700px) {
   .dl__shot .shot { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; margin-right: calc(-1 * var(--gutter)); border-radius: var(--r-md) 0 0 var(--r-md); mask-image: linear-gradient(90deg, #000 84%, transparent); }

@@ -1,7 +1,7 @@
 title: Update or remove Portal
 section: Help and safety
 description: How Portal updates itself, and how to uninstall it without losing your worlds.
-keywords: update, upgrade, new version, check for updates, auto update, uninstall, remove, delete portal, reinstall, keep worlds, leftover files
+keywords: update, upgrade, new version, check for updates, auto update, uninstall, remove, delete portal, reinstall, keep worlds, leftover files, mac, appimage, linux, trash
 ---
 ## Updating
 
@@ -11,14 +11,22 @@ To check by hand, press **Ctrl K**, type **update**, and choose **Check for a ne
 
 How often Portal looks, and whether it gets finished releases or early ones, is in **Settings**, under **General**. See [Get new versions early](/help/beta-channel).
 
-> **From 2.0.1 or earlier,** the built-in updater cannot install 2.0.2 or newer. [Download the installer]({{release.setup.url}}) and run it once. See [Install Portal](/help/install).
+{{#release.dmg}}**On a Mac,** Portal tells you when a new version is out, and **Check for updates** in **Settings**, under **General**, downloads its disk image. Open it and drag Portal Launcher into **Applications** again, and choose **Replace**. Your instances stay where they are.
+
+{{/release.dmg}}{{#release.appimage}}**On Linux,** the AppImage updates itself: Portal fetches only the parts of the new version that changed, into the same file.
+
+{{/release.appimage}}> **From 2.0.1 or earlier,** the built-in updater cannot install 2.0.2 or newer. [Download the installer]({{release.setup.url}}) and run it once. See [Install Portal](/help/install).
 
 ## Removing
 
 Open Windows **Settings**, then **Apps**, then **Installed apps**. Find Portal Launcher and choose **Uninstall**. That removes the program, its shortcuts and its entry in the list of installed apps.
 
 Uninstalling leaves your data where it is. Your instances, worlds, settings and accounts stay in `%APPDATA%\PortalLauncher` until you delete that folder yourself.
-
+{{#release.dmg}}
+**On a Mac,** drag Portal Launcher from **Applications** to the Trash. Your data stays in `~/Library/Application Support/PortalLauncher` until you delete that folder.
+{{/release.dmg}}{{#release.appimage}}
+**On Linux,** delete the AppImage. Your data stays in `~/.local/share/PortalLauncher` until you delete that folder.
+{{/release.appimage}}
 ## Keeping your worlds
 
 Your instances, with their worlds, are in `%APPDATA%\PortalLauncher`. Before you delete that folder, copy anything you want to keep. An instance's worlds are in its `saves` folder. If you keep instances in other folders as well, **Settings**, under **Folders**, lists them: see [Move your instances and data](/help/folders).
