@@ -30,7 +30,7 @@ async function begin() {
     if ([401, 403, 404].includes(e.status) && e.code !== "sign_in_again") return;
     wrong = e;
   }
-  document.title = "Admin · Portal Launcher";
+  document.title = "Admin - Portal Launcher";
   $("[data-lost]").remove();
   document.body.classList.remove("bar-clear");
   $("[data-app]").hidden = false;
@@ -364,6 +364,26 @@ async function stats() {
   for (const k of ["mined", "killed", "killedBy", "crafted", "adv", "custom"])
     ranks($(`[data-s-game="${k}"]`), listOf(g[k]), { name: (r) => nice(r.key), empty: "Nothing counted yet." });
   retention().catch(() => {});
+  clicks(days).catch(() => $("[data-clicks]").replaceChildren(h("p", { class: "empty" }, "The counts could not be read just now.")));
+}
+// The short links in vercel.json, by what each one is on
+const PLACES = {
+  ph: "Product Hunt",
+  reddit: "Reddit",
+  yt: "YouTube",
+  hn: "Hacker News",
+  itch: "itch.io",
+  peerlist: "Peerlist",
+  alt: "AlternativeTo",
+  blog: "Articles and blogs",
+  dc: "Get Portal on Discord cards",
+};
+async function clicks(days) {
+  const got = shaped(await call(`/admin/clicks?days=${days}`), "clicks:list");
+  ranks($("[data-clicks]"), got.clicks, {
+    name: (r) => PLACES[r.link] ?? r.link,
+    empty: "No clicks on the short links yet.",
+  });
 }
 async function retention() {
   const { cohorts } = shaped(await call("/admin/stats/retention"), "cohorts:list");

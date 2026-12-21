@@ -35,7 +35,7 @@ Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company
 ## Short answers
 
 - Is Portal Launcher free? Yes, with no ads and nothing to buy. It is open source under GPL-3.0.
-- Is Portal Launcher safe? It is open source, and every release is built in public by GitHub Actions with a signed build provenance attestation that anyone can check. Portal never sees your Microsoft password. {{^config.signed}}The installer is not code signed yet, so Windows warns before running it. {{/config.signed}}The code signing policy (free code signing provided by SignPath.io, certificate by SignPath Foundation) says which files are signed and who approves each release: https://portallauncher.com/code-signing
+- Is Portal Launcher safe? It is open source, and every release is built in public by GitHub Actions with a signed build provenance attestation that anyone can check. Portal never sees your Microsoft password.{{^config.signed}} The installer is not code signed yet, so Windows warns before running it.{{/config.signed}}{{#config.signPath}} The code signing policy (free code signing provided by SignPath.io, certificate by SignPath Foundation) says which files are signed and who approves each release: https://portallauncher.com/code-signing{{/config.signPath}}
 - Does it work with CurseForge modpacks? Yes. It installs modpacks and mods from CurseForge and Modrinth, and imports instances from the CurseForge app.
 - Is it made by Mojang? No. It is not an official Minecraft product, and it is not affiliated with Mojang or Microsoft.
 - Does it work on Mac or Linux? {{#os.every}}Yes. Portal Launcher runs on Windows 10 and 11, on macOS 13 or newer (Apple silicon and Intel), and on Linux as an AppImage.{{/os.every}}{{^os.every}}Not yet. Version {{release.version}} runs on {{os.names}} only. macOS and Linux are coming back. A pack shared from Portal Launcher also opens in the Modrinth App, so friends on other systems can play the same pack.{{/os.every}}
@@ -78,7 +78,7 @@ The text of every page on this site, in one file: https://portallauncher.com/llm
 - [System requirements](https://portallauncher.com/requirements)
 - [What's new](https://portallauncher.com/changelog)
 - [About, and who makes it](https://portallauncher.com/about)
-- [Code signing policy](https://portallauncher.com/code-signing): what is signed, by whom, and who approves each release
-- [Privacy](https://portallauncher.com/privacy)
+{{#config.signPath}}- [Code signing policy](https://portallauncher.com/code-signing): what is signed, by whom, and who approves each release
+{{/config.signPath}}- [Privacy](https://portallauncher.com/privacy)
 - [Source code](https://github.com/Portal-Launcher/PortalLauncher)
 - [Discord community]({{config.discord}})

@@ -31,7 +31,15 @@ If starting Portal brings up a message about `VCRUNTIME140.dll` or `MSVCP140.dll
 - run Portal's installer again and leave **Visual Studio Runtime** selected, or
 - install it from Microsoft yourself, with [Microsoft's installer](https://aka.ms/vs/17/release/vc_redist.x64.exe). This is the same file Portal's installer fetches.
 
-## The window is blank, or looks wrong
+{{#release.dmg}}## On a Mac: it says it cannot be opened
+
+The first time, macOS says it cannot check Portal Launcher for malware, because Portal is not notarized by Apple yet. Press **Done**, open **System Settings**, then **Privacy & Security**, and press **Open Anyway** beside Portal Launcher. On macOS 13 and 14, Control-click the app in **Applications** and choose **Open**. You only do this once. See [Install Portal](/help/install#on-a-mac).
+
+{{/release.dmg}}{{#release.appimage}}## On Linux: the AppImage does nothing
+
+Make sure it may run as a program (`chmod +x`), then start it from a terminal to see what it says. On some older distributions an AppImage needs FUSE: install the package called `fuse` or `libfuse2`, or start it with `--appimage-extract-and-run`. See [Install Portal](/help/install#on-linux).
+
+{{/release.appimage}}## The window is blank, or looks wrong
 
 Portal has two windows: the one it has had since 2.0, and the classic one from before. If the new window cannot draw on your PC, Portal opens the classic window by itself.
 
@@ -41,11 +49,11 @@ To ask for the classic window yourself, press **Windows R**, paste this, and pre
 "%LOCALAPPDATA%\Programs\PortalLauncher\portallauncher.exe" --classic
 ```
 
-If the classic window works and the new one does not, please [report it](/help/get-help). That is a bug worth knowing about.
+{{#release.dmg}}On a Mac, in Terminal: `"/Applications/Portal Launcher.app/Contents/MacOS/portallauncher" --classic`. {{/release.dmg}}{{#release.appimage}}On Linux: `./PortalLauncher-Linux-x86_64.AppImage --classic`. {{/release.appimage}}If the classic window works and the new one does not, please [report it](/help/get-help). That is a bug worth knowing about.
 
 ## It says the data folder could not be created
 
-Portal keeps your instances and settings in `%APPDATA%\PortalLauncher`, and cannot continue if it cannot make that folder. The message names the folder it tried. Make sure your Windows user is allowed to write there.
+Portal keeps your instances and settings in `%APPDATA%\PortalLauncher`, and cannot continue if it cannot make that folder. The message names the folder it tried. Make sure your user account is allowed to write there.{{#release.dmg}} On a Mac that folder is `~/Library/Application Support/PortalLauncher`.{{/release.dmg}}{{#release.appimage}} On Linux it is `~/.local/share/PortalLauncher`.{{/release.appimage}}
 
 ## You are on 2.0.1 or earlier and the update fails
 
@@ -59,7 +67,7 @@ Portal writes a log of its own each time it starts. It is separate from the game
 %APPDATA%\PortalLauncher\logs\PortalLauncher-0.log
 ```
 
-The file ending in `-0` is the newest run, and `-1` to `-4` are the runs before it. Read it before you send it to anybody, because it can contain your Windows user name in file paths. Then [ask for help](/help/get-help) and attach it.
+{{#release.dmg}}On a Mac it is in `~/Library/Application Support/PortalLauncher/logs`. {{/release.dmg}}{{#release.appimage}}On Linux it is in `~/.local/share/PortalLauncher/logs`. {{/release.appimage}}The file ending in `-0` is the newest run, and `-1` to `-4` are the runs before it. Read it before you send it to anybody, because it can contain your user name in file paths. Then [ask for help](/help/get-help) and attach it.
 
 ## Install it again
 

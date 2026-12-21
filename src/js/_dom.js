@@ -170,13 +170,23 @@ export function stuck(e) {
       title,
       h("p", { class: "lead" }, e?.message || "Something went wrong. Try again."),
       h("p", {}, h("button", { class: "btn btn--primary btn--lg", type: "button", onclick: () => location.reload() }, "Try again")),
+      h("p", {}, h("a", { class: "link", href: "/status" }, "See whether Portal is down for everyone")),
     ),
   );
   return new Promise(() => {});
 }
 // A box whose contents could not be fetched: the reason, and a button that fetches again.
 export const failed = (e, again) =>
-  h("p", { class: "empty", role: "alert" }, e.message, " ", h("button", { class: "link", type: "button", onclick: again }, "Try again"));
+  h(
+    "p",
+    { class: "empty", role: "alert" },
+    e.message,
+    " ",
+    h("button", { class: "link", type: "button", onclick: again }, "Try again"),
+    " or ",
+    h("a", { class: "link", href: "/status" }, "check Portal's status"),
+    ".",
+  );
 
 // The Sign out button. Leaves only when the service confirms; otherwise says so, and offers to try again.
 // `to` is where it goes after: the home page, or the sign-in page to sign straight back in.

@@ -79,8 +79,10 @@ async function waitFor({ from, state, code, left, who, ranOut }) {
   };
   say();
   tick = setInterval(say, 1000);
-  // the service may ask for a slower pace: Microsoft sets its own for its codes
-  const pace = Math.min(10, Math.max(2, Number(start.interval) || 2)) * 1000;
+  // the service may ask for a slower pace: Microsoft sets its own for its codes. Every 3 seconds while the page is
+  // in front, every 10 while it is not: the code is typed in the launcher, and coming back asks at once.
+  const pace = Math.min(10, Math.max(3, Number(start.interval) || 3)) * 1000;
+  const next = () => (document.hidden ? Math.max(pace, 10_000) : pace);
   let asking = false;
   const ask = async () => {
     if (asking) return;
@@ -104,10 +106,10 @@ async function waitFor({ from, state, code, left, who, ranOut }) {
     } finally {
       asking = false;
     }
-    if (mine === round) poll = setTimeout(ask, pace);
+    if (mine === round) poll = setTimeout(ask, next());
   };
   nudge = ask;
-  poll = setTimeout(ask, pace);
+  poll = setTimeout(ask, next());
 }
 
 function withCode() {

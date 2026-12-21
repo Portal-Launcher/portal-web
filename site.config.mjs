@@ -15,7 +15,11 @@ export default {
   // functions in api/microsoft do what the launcher does, so it is on wherever accounts are.
   // PORTAL_MICROSOFT=0 hides it.
   microsoft: process.env.PORTAL_MICROSOFT !== "0",
-  // Portal's Windows files are signed through SignPath Foundation. Turn this on (PORTAL_SIGNED=1) in the deploy after
-  // the first signed release: the pages then stop saying the installer is unsigned and that Windows warns about it.
+  // Turn this on (PORTAL_SIGNED=1) in the deploy after the first signed release: the pages then stop saying the
+  // installer is unsigned and that Windows warns about it.
   signed: process.env.PORTAL_SIGNED === "1",
+  // SignPath Foundation's free certificate: the code signing policy page (/code-signing), the links to it and the
+  // SignPath credits. Off while Portal has no SignPath certificate. To bring it all back, set PORTAL_SIGNPATH=1 and
+  // take the /code-signing redirect out of vercel.json in the same deploy (the build stops if both are there).
+  signPath: process.env.PORTAL_SIGNPATH === "1",
 };

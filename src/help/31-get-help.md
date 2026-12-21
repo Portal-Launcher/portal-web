@@ -10,7 +10,13 @@ keywords: support, contact, bug report, report a bug, issue, github, feedback, s
 - **The game's log**, from the instance's **Logs** tab, if the game crashed or misbehaved.
 - **The version of Portal**, which is in **Settings**, under **About**. **Copy details** copies it for you.
 
+If Portal itself crashed or misbehaved, **Save report** under **Problem report** in the same place makes one zip of Portal's logs and crash reports, with names and sign-in taken out. Drag it into the issue.
+
 Read a log before you post it. It can contain your Windows user name in file paths.
+
+## Friends, sign-in or sharing stopped working
+
+[Portal's status page](/status) says whether Portal's account service, Microsoft sign-in, Modrinth or the downloads are down for everyone. If one is, there is nothing to fix on your side: it comes back by itself, and your games keep working meanwhile.
 
 ## The game crashed
 

@@ -12,7 +12,7 @@ Portal runs on Windows 10 and Windows 11{{#release.dmg}}, on macOS 13 or newer{{
 3. Press **Install Portal**, or **Options** first. Options let you choose another folder or version{{^release.asksStatistics}} and add a desktop shortcut{{/release.asksStatistics}}{{#release.asksStatistics}}, add a desktop shortcut, and turn off **Play statistics**, which a Portal account keeps to show you your year{{/release.asksStatistics}}. Either way, the installer makes Portal the app that opens `modrinth://` and `curseforge://` links.
 4. When it finishes, Portal is in your Start menu.
 
-{{^config.signed}}> **Why the warning?** Portal's installer is not code signed yet, and Windows warns about every unsigned file. If you would rather check than trust, see [Check your download](/help/check-your-download). How signing will work is in the [Code signing policy](/code-signing).
+{{^config.signed}}> **Why the warning?** Portal's installer is not code signed yet, and Windows warns about every unsigned file. If you would rather check than trust, see [Check your download](/help/check-your-download).{{#config.signPath}} How signing will work is in the [Code signing policy](/code-signing).{{/config.signPath}}
 
 {{/config.signed}}> **The full installer asks the same, on its Components page.** **Visual Studio Runtime** and **Start Menu Shortcut** are selected already{{#release.asksStatistics}}, and so is **Play statistics**{{/release.asksStatistics}}. **Shell Association**, which is off, adds Portal to **Open with** for pack files. The **Visual Studio Runtime** part downloads Microsoft's Visual C++ runtime from Microsoft and runs Microsoft's own installer for it, which may ask for administrator permission. Nothing else in the full installer does.
 
@@ -35,7 +35,9 @@ Portal for Linux is one AppImage for 64-bit x86 PCs, the Steam Deck included. It
 
 1. [Download the AppImage]({{release.appimage.url}}) ({{release.appimageSize}}).
 2. Let it run as a program: in your file manager, open the file's **Properties** and turn on **Allow executing file as program** (the words differ from one desktop to another), or run `chmod +x {{release.appimage.name}}` in a terminal.
-3. Open it. Keep the file wherever you like: Portal updates this same file when a new version is out.
+3. Open it. The first time, Portal adds itself to your applications menu, with its icon, and becomes the app that opens `modrinth://` and `curseforge://` links unless another app already does. Keep the file wherever you like: the menu entry follows it if you move it, and Portal updates this same file when a new version is out.
+
+If you use AppImageLauncher or Gear Lever, they make the menu entry instead, and Portal leaves theirs alone. To take Portal out of the menu, delete `~/.local/share/applications/io.github.portal_launcher.PortalLauncher.desktop`: it is not put back.
 
 If it does not start, start it from a terminal to see why. On some older distributions an AppImage needs FUSE: install the package your distribution calls `fuse` or `libfuse2`, or run it with `--appimage-extract-and-run`.
 

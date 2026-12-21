@@ -1,20 +1,32 @@
 {
-  "version": "2.1.2",
-  "tag": "2.1.2",
+  "version": "2.2.0",
+  "tag": "2.2.0",
   "date": "2026-12-20",
-  "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/tag/2.1.2",
+  "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/tag/2.2.0",
   "setup": {
-    "name": "PortalLauncher-Setup-2.1.2.exe",
-    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.1.2/PortalLauncher-Setup-2.1.2.exe",
-    "size": 158199216,
-    "digest": "sha256:4353ee3c6421225bbad226a4c41a56bd28a8cc296336146124d17e90467b73bb"
+    "name": "PortalLauncher-Setup-2.2.0.exe",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.2.0/PortalLauncher-Setup-2.2.0.exe",
+    "size": 159076647,
+    "digest": "sha256:ac4e5d61ab7891032a20f073173d84d5706d3a27bc7f95635c9c167656e9f212"
   },
   "zip": {
-    "name": "PortalLauncher-Windows-MSVC-2.1.2.zip",
-    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.1.2/PortalLauncher-Windows-MSVC-2.1.2.zip",
-    "size": 155304014,
-    "digest": "sha256:109ab64646324dbd73210c8c300439a6f2f5b9ee331af7f6425e3963fd3c025f"
+    "name": "PortalLauncher-Windows-MSVC-2.2.0.zip",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.2.0/PortalLauncher-Windows-MSVC-2.2.0.zip",
+    "size": 156173584,
+    "digest": "sha256:4a6124577eeeb645ef8957a988dbd5863c57e073e7c06aa681fc60c099283c14"
   },
-  "mac": false,
-  "linux": false
+  "dmg": {
+    "name": "PortalLauncher-macOS-2.2.0.dmg",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.2.0/PortalLauncher-macOS-2.2.0.dmg",
+    "size": 249349321,
+    "digest": "sha256:d22dc860e7222da3ce18587ec85afd39678f23ce7ae8740126c9be6b0c4dd920"
+  },
+  "appimage": {
+    "name": "PortalLauncher-Linux-x86_64.AppImage",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.2.0/PortalLauncher-Linux-x86_64.AppImage",
+    "size": 232440120,
+    "digest": "sha256:93214158f701323875377708321b087cd30b04c55feabb2e82457e3e7c58eee4"
+  },
+  "mac": true,
+  "linux": true
 }
