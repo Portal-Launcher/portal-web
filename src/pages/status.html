@@ -1,0 +1,26 @@
+---
+title: Status
+seo: Portal Launcher status: is it working right now?
+keywords: status, down, outage, not working, is portal down, server, sign in, friends, mods, downloads
+description: Whether Portal Launcher's account service, friends, sign-in, mods and downloads are working right now.
+css: pages
+js: status
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Status</h1>
+<p class="lead" data-summary>Checking whether everything Portal needs is answering.</p>
+</div>
+<div class="wrap"><div class="legal">
+<ul class="status" data-status aria-live="polite">
+<li data-part="accounts"><span class="status__dot" aria-hidden="true"></span><span class="status__name">Portal accounts</span><span class="status__what">Signing in to Portal, your saved packs and settings, play statistics</span><span class="status__state" data-state>Checking</span></li>
+<li data-part="friends"><span class="status__dot" aria-hidden="true"></span><span class="status__name">Friends</span><span class="status__what">Who is online and playing, invites, joining a friend's world</span><span class="status__state" data-state>Checking</span></li>
+<li data-part="signin"><span class="status__dot" aria-hidden="true"></span><span class="status__name">Microsoft sign-in</span><span class="status__what">Signing in to Minecraft, run by Microsoft and Mojang</span><span class="status__state" data-state>Checking</span></li>
+<li data-part="mods"><span class="status__dot" aria-hidden="true"></span><span class="status__name">Mods and shared packs</span><span class="status__what">Discover and pack sharing, run by Modrinth</span><span class="status__state" data-state>Checking</span></li>
+<li data-part="downloads"><span class="status__dot" aria-hidden="true"></span><span class="status__name">Downloads and updates</span><span class="status__what">The installer and Portal's own updates, on GitHub</span><span class="status__state" data-state>Checking</span></li>
+</ul>
+<p class="status__when" data-when><noscript>This page needs JavaScript to check.</noscript></p>
+
+<h2>If something here is down</h2>
+<p>Games you already have keep working: Portal starts Minecraft and your instances without its account service. Friends, sharing and syncing come back by themselves when the service does, and nothing you did while it was down is lost.</p>
+<p>Microsoft sign-in and Modrinth are run by Microsoft, Mojang and Modrinth, so Portal can only wait for them. For anything else, the <a class="link" href="{{config.discord}}">Portal Discord</a> is where you hear first what is going on, and <a class="link" href="/help/get-help">Get help</a> says what to send if something is wrong on your side.</p>
+</div></div>

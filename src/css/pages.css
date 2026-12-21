@@ -171,3 +171,17 @@
 .kit .kit--dark img { background: #0b0911; } .kit .kit--light img { background: #f3f0f8; }
 .kit strong { display: block; font-weight: 600; color: var(--text); font-size: 15px; } .kit span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
 .kit__all { margin-top: 18px; }
+/* the status page: one row for each part Portal needs */
+.status { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); }
+.status li { display: grid; grid-template-columns: 12px 1fr auto; grid-template-areas: "dot name state" ". what what"; column-gap: 12px; row-gap: 2px; align-items: center; padding: 16px 18px; }
+.status li + li { border-top: 1px solid var(--line); }
+.status__dot { grid-area: dot; width: 10px; height: 10px; border-radius: 50%; background: var(--dim); }
+.status__name { grid-area: name; font-weight: 600; color: var(--text); }
+.status__what { grid-area: what; color: var(--muted); font-size: .92em; }
+.status__state { grid-area: state; color: var(--muted); font-weight: 600; }
+.status [data-is="up"] .status__dot { background: var(--positive); }
+.status [data-is="up"] .status__state { color: var(--positive); }
+.status [data-is="slow"] .status__dot { background: var(--accent); }
+.status [data-is="down"] .status__dot { background: var(--danger); }
+.status [data-is="down"] .status__state { color: var(--danger); }
+.status__when { color: var(--dim); font-size: .92em; margin-top: 10px; }
