@@ -57,7 +57,7 @@ css: pages
 <p>The first time Portal starts, it finds the Modrinth App and lists your profiles. Pick the ones you want and Portal copies them. The Modrinth App keeps its own copy. A pack you already share keeps working, because it lives on Modrinth, not in either app. <a class="link" href="/help/move-in">Move in from another launcher</a></p>
 
 <h2>Is Portal Launcher a good Modrinth App alternative?</h2>
-<p>Yes, if you are on Windows. It has the same Shared Instances and a Modrinth friends list, adds CurseForge mods, and has no ads. Packs shared in either app open in the other.</p>
+<p>{{#os.windowsOnly}}Yes, if you are on Windows.{{/os.windowsOnly}}{{^os.windowsOnly}}Yes, on {{os.names}}.{{/os.windowsOnly}} It has the same Shared Instances and a Modrinth friends list, adds CurseForge mods, and has no ads. Packs shared in either app open in the other.</p>
 
 <h2>Does the Modrinth App have ads?</h2>
 <p>Yes. The Modrinth App shows ads unless you pay for Modrinth+, which costs $4.99 a month. Portal Launcher has no ads and nothing to pay for.</p>
