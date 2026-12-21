@@ -2,7 +2,7 @@
 // the answer is kept for two minutes by the site's cache, so asking more often would only show the same answer.
 import { $ } from "./_dom.js";
 
-const WORDS = { up: "Working", slow: "Slow", down: "Not answering" };
+const WORDS = { up: "Working", slow: "Slow", unknown: "Couldn't check", down: "Not answering" };
 const list = $("[data-status]"),
   summary = $("[data-summary]"),
   when = $("[data-when]");
@@ -144,13 +144,16 @@ async function look() {
     $("[data-state]", row).textContent = WORDS[part.state];
   }
   const states = (answer.parts ?? []).map((p) => p.state);
-  summary.textContent = states.every((s) => s === "up")
+  const all = states.every((s) => s === "up");
+  summary.textContent = all
     ? "Everything Portal needs is working."
     : states.includes("down")
       ? "Something Portal needs is not answering. The list below says what."
-      : "Everything is answering, but some of it is slow right now.";
+      : states.includes("slow")
+        ? "Everything is answering, but some of it is slow right now."
+        : "Everything that could be checked is working.";
   // a pinned tab shows how things stand without being opened
-  document.title = `${states.every((s) => s === "up") ? "All working" : states.includes("down") ? "Something is down" : "Slow"} · Portal status`;
+  document.title = `${all || !states.some((s) => s === "down" || s === "slow") ? "All working" : states.includes("down") ? "Something is down" : "Slow"} · Portal status`;
   past(answer.history ?? null);
   checked = Number(answer.checked) || Date.now();
   said();
