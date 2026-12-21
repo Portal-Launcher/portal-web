@@ -22,7 +22,8 @@ css: pages
 <li><code>portallauncher.exe</code>, the launcher itself.</li>
 <li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> and <code>portallauncher_filelink.exe</code>, the helpers beside it that put updates in place and set up file links.</li>
 </ul>
-<p>Each one says Portal Launcher as its product, and the same version as the release it comes with. The build checks both before anything is sent to be signed, and stops if a file says otherwise.</p>
+{{^os.windowsOnly}}<p>The Mac and Linux files are not part of this. The Mac app is signed by the build itself, not with a certificate, and is not notarized by Apple, so macOS asks once before it opens it. The Linux AppImage is not signed. For both, the build provenance attestation and the checksums on the release say which commit built them. <a class="link" href="/help/check-your-download">Check your download</a></p>
+{{/os.windowsOnly}}<p>Each one says Portal Launcher as its product, and the same version as the release it comes with. The build checks both before anything is sent to be signed, and stops if a file says otherwise.</p>
 <p>What Portal did not make keeps its maker's signature, or none. That covers Qt and the other libraries that ship beside the launcher, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, the Java that Portal downloads for each Minecraft version, and Microsoft's Visual C++ runtime, which Microsoft signs itself. Portal never signs mods, modpacks or Minecraft. <a class="link" href="/credits">Everything that ships with Portal</a></p>
 
 <h2 id="how-a-release-is-signed">How a release is signed</h2>

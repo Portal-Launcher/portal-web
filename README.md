@@ -5,7 +5,7 @@
 <h1 align="center">portallauncher.com</h1>
 
 <p align="center">
-  The home of <a href="https://github.com/Portal-Launcher/PortalLauncher">Portal Launcher</a>: a free, open-source Minecraft launcher for Windows, made for playing with friends.
+  The home of <a href="https://github.com/Portal-Launcher/PortalLauncher">Portal Launcher</a>: a free, open-source Minecraft launcher for Windows, macOS and Linux, made for playing with friends.
 </p>
 
 <p align="center">

@@ -3,7 +3,7 @@ section: Start here
 description: One search for instances, worlds, servers, mods, settings and actions, plus the other keys worth knowing.
 keywords: search, command palette, keyboard shortcuts, hotkeys, keys, ctrl p, navigation, links, classic window, old interface
 ---
-Press **Ctrl K** anywhere in Portal and start typing. **Ctrl P** opens the same thing. It searches your instances, worlds, servers, installed mods, settings, friends and everything Portal can do.
+Press **Ctrl K** anywhere in Portal and start typing.{{#release.dmg}} On a Mac, every shortcut on this page uses **Command** where it says **Ctrl**.{{/release.dmg}} **Ctrl P** opens the same thing. It searches your instances, worlds, servers, installed mods, settings, friends and everything Portal can do.
 
 ![The search window, listing recent instances, then the pages with their keys from Ctrl 1 to Ctrl 5, then actions such as New instance.](p-palette)
 

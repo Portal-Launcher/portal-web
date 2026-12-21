@@ -33,7 +33,7 @@ css: pages
 <p>No. Portal starts Minecraft: Java Edition on a Windows PC. It does not start Bedrock Edition, and there is no Portal for consoles, phones or tablets.</p>
 
 <h2 id="old-windows">Does Portal Launcher run on Windows 7, Windows 8 or a 32-bit PC?</h2>
-<p>No. Portal needs 64-bit Windows 10 or Windows 11. <a class="link" href="/requirements">What you need</a></p>
+<p>No. On Windows, Portal needs 64-bit Windows 10 or Windows 11.{{#release.dmg}} On a Mac it needs macOS 13 or newer.{{/release.dmg}} <a class="link" href="/requirements">What you need</a></p>
 
 <h2 id="own-minecraft">Do I need to own Minecraft?</h2>
 <p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition, on Microsoft's own page, and Portal will not start the full game for an account that does not own it. You can add an offline account with a name of your choice, but only after an account that owns the game is signed in. <a class="link" href="/help/install">Install Portal</a></p>
@@ -84,7 +84,7 @@ css: pages
 <p>Portal checks for a new version once a day and tells you when there is one. Updating replaces the launcher and leaves your instances, settings and accounts alone. From version 2.0.1 or earlier, the built-in updater cannot make the step to {{release.version}}: download the installer and run it once. <a class="link" href="/help/update-or-remove">Update or remove Portal</a></p>
 
 <h2 id="uninstall">How do I uninstall Portal Launcher?</h2>
-<p>Open Windows Settings, then Apps, then Installed apps. Find Portal Launcher and choose Uninstall. Your instances, with their worlds, are in a separate folder, <code>%APPDATA%\PortalLauncher</code>. Copy anything you want to keep before you delete that folder. If you used the zip instead of the installer, delete the folder you unzipped. <a class="link" href="/help/update-or-remove">Update or remove Portal</a></p>
+<p>Open Windows Settings, then Apps, then Installed apps. Find Portal Launcher and choose Uninstall. Your instances, with their worlds, are in a separate folder, <code>%APPDATA%\PortalLauncher</code>. Copy anything you want to keep before you delete that folder. If you used the zip instead of the installer, delete the folder you unzipped.{{#release.dmg}} On a Mac, drag Portal Launcher from Applications to the Trash; your data is in <code>~/Library/Application Support/PortalLauncher</code>.{{/release.dmg}}{{#release.appimage}} On Linux, delete the AppImage; your data is in <code>~/.local/share/PortalLauncher</code>.{{/release.appimage}} <a class="link" href="/help/update-or-remove">Update or remove Portal</a></p>
 
 <h2 id="discord">Is there a Portal Launcher Discord?</h2>
 <p>Yes. The <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a> is where to ask questions, find people to play a pack with, share what you have built, and talk to the person who makes Portal.</p>

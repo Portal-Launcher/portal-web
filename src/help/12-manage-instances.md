@@ -57,7 +57,7 @@ If the recycle bin cannot take it, Portal asks before deleting it for good. **Ke
 
 | Choice | What it does |
 |---|---|
-| **Open folder** | Opens the instance's folder in File Explorer. |
+| **Open folder** | Opens the instance's folder in File Explorer, Finder or your file manager. |
 | **Export** | Saves the instance as one file. See [Export and import a pack](/help/export-and-import). |
 | **Share with friends** | Starts a shared pack. See [Share a pack](/help/share-a-pack). |
 | **Download all game files now** | Fetches Minecraft's files now instead of the first time you press Play. |

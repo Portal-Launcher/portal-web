@@ -35,7 +35,9 @@ Portal for Linux is one AppImage for 64-bit x86 PCs, the Steam Deck included. It
 
 1. [Download the AppImage]({{release.appimage.url}}) ({{release.appimageSize}}).
 2. Let it run as a program: in your file manager, open the file's **Properties** and turn on **Allow executing file as program** (the words differ from one desktop to another), or run `chmod +x {{release.appimage.name}}` in a terminal.
-3. Open it. Keep the file wherever you like: Portal updates this same file when a new version is out.
+3. Open it. The first time, Portal adds itself to your applications menu, with its icon, and becomes the app that opens `modrinth://` and `curseforge://` links unless another app already does. Keep the file wherever you like: the menu entry follows it if you move it, and Portal updates this same file when a new version is out.
+
+If you use AppImageLauncher or Gear Lever, they make the menu entry instead, and Portal leaves theirs alone. To take Portal out of the menu, delete `~/.local/share/applications/io.github.portal_launcher.PortalLauncher.desktop`: it is not put back.
 
 If it does not start, start it from a terminal to see why. On some older distributions an AppImage needs FUSE: install the package your distribution calls `fuse` or `libfuse2`, or run it with `--appimage-extract-and-run`.
 
