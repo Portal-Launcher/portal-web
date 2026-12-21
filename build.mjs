@@ -586,7 +586,7 @@ export async function run() {
   // A share picture per page, made by tools/og.mjs. A page without one shares the site's own.
   const share = (path) => {
     const p = `static/og/${path.replace(/\//g, "-")}.jpg`;
-    return existsSync(join(src, p)) ? stamp(p) : "/static/og.jpg";
+    return stamp(existsSync(join(src, p)) ? p : "static/og.jpg");
   };
   // Structured data a page can ask for with "ld:". The version and systems come from the release, so they keep up by themselves.
   const maker = {
