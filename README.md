@@ -136,6 +136,8 @@ Portal hands out an invite to a shared pack as `portallauncher.com/join/<invite>
 
 `/status` shows whether Portal accounts, friends, Microsoft sign-in, Modrinth and the downloads are answering. `api/status.mjs` checks each with one request, and Vercel keeps its answer for two minutes, so Portal's account service is asked at most about once every two minutes from each Vercel region. A page that can't reach Portal links there.
 
+The page also shows the last 30 days, a bar for each day. Portal's service checks the same things every five minutes (a Cloudflare cron, `*/5 * * * *`) and keeps each time a part stayed down or slow for two checks in a row; `api/status.mjs` adds that from `/v1/status/history`. A single failed check is left out as a blip, and a stretch with no checks at all counts as Portal accounts being down, since the database is where each check is kept. Without the history the page shows only how things are now.
+
 ## Telling search engines
 
 Bing, and through it ChatGPT search, as well as Yandex, Seznam and Naver, take a list of changed pages through [IndexNow](https://www.indexnow.org). After a deploy is live, build the same commit and run:

@@ -173,7 +173,7 @@
 .kit__all { margin-top: 18px; }
 /* the status page: one row for each part Portal needs */
 .status { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); }
-.status li { display: grid; grid-template-columns: 12px 1fr auto; grid-template-areas: "dot name state" ". what what"; column-gap: 12px; row-gap: 2px; align-items: center; padding: 16px 18px; }
+.status li { display: grid; grid-template-columns: 12px 1fr auto; grid-template-areas: "dot name state" ". what what" ". days days" ". past past"; column-gap: 12px; row-gap: 2px; align-items: center; padding: 16px 18px; }
 .status li + li { border-top: 1px solid var(--line); }
 .status__dot { grid-area: dot; width: 10px; height: 10px; border-radius: 50%; background: var(--dim); }
 .status__name { grid-area: name; font-weight: 600; color: var(--text); }
@@ -185,6 +185,15 @@
 .status [data-is="down"] .status__dot { background: var(--danger); }
 .status [data-is="down"] .status__state { color: var(--danger); }
 .status__when { color: var(--dim); font-size: .92em; margin-top: 10px; }
+/* The last 30 days, a bar for each, today on the right. */
+.status__days { grid-area: days; display: flex; gap: 2px; height: 22px; margin-top: 12px; }
+.status__days i { flex: 1; min-width: 2px; border-radius: 2px; background: var(--positive); opacity: .55; }
+.status__days i[data-was="slow"] { background: var(--accent); opacity: 1; }
+.status__days i[data-was="down"] { background: var(--danger); opacity: 1; }
+.status__days i[data-was="none"] { background: var(--line); opacity: 1; }
+.status__past { grid-area: past; color: var(--dim); font-size: .85em; margin-top: 4px; }
+.status__recent { color: var(--muted); margin: 10px 0 0; }
+@media (forced-colors: active) { .status__days i { background: CanvasText; } .status__days i[data-was="none"] { background: Canvas; outline: 1px solid CanvasText; } .status__days i[data-was="slow"], .status__days i[data-was="down"] { background: Highlight; } }
 /* the page an invite link opens */
 .join { position: relative; isolation: isolate; }
 /* The pack's own picture, with a soft wash of its colours behind the heading, as on Modrinth's own invite page. */

@@ -27,11 +27,33 @@ async function probe(url, { method = "GET", follow = false, ok = (r) => r.ok } =
   }
 }
 
+// What Portal's service saw over the last 30 days: it checks the same things every five minutes and keeps each time one
+// stayed down or slow for two checks in a row. Without it the page shows how things are now and nothing about before.
+const PARTS = new Set(["accounts", "friends", "signin", "mods", "downloads"]);
+async function history() {
+  try {
+    const r = await fetch(`${SERVICE}/status/history`, { signal: AbortSignal.timeout(5000), headers: { "user-agent": AGENT, accept: "application/json" } });
+    if (!r.ok) return null;
+    const b = await r.json();
+    if (!Array.isArray(b?.problems) || !Number.isFinite(b.since)) return null;
+    return {
+      since: b.since,
+      every: Number(b.every) || 300000,
+      problems: b.problems
+        .filter((p) => PARTS.has(p.part) && Number.isFinite(p.began))
+        .slice(0, 200)
+        .map((p) => ({ part: p.part, began: p.began, ended: Number.isFinite(p.ended) ? p.ended : null, worst: p.worst === "slow" ? "slow" : "down" })),
+    };
+  } catch {
+    return null;
+  }
+}
+
 // up, slow (answers, but past the time a person notices) or down
 const state = (p) => (!p.up ? "down" : p.ms > 4000 ? "slow" : "up");
 
 export async function GET() {
-  const [portal, microsoft, mojang, modrinth, github] = await Promise.all([
+  const [portal, microsoft, mojang, modrinth, github, past] = await Promise.all([
     // 429: the service answered, and only asked this check to slow down
     probe(`${SERVICE}/status`, { ok: (r, b) => (r.ok && b.ok === true) || r.status === 429 }),
     probe("https://login.microsoftonline.com/consumers/v2.0/.well-known/openid-configuration"),
@@ -41,6 +63,7 @@ export async function GET() {
       method: "HEAD",
       ok: (r) => r.status === 302 || r.status === 200,
     }),
+    history(),
   ]);
   // Portal's service says which of its own parts did not answer: its database (accounts) or its live service (friends).
   const said = `${portal.body?.message ?? ""}`.toLowerCase();
@@ -57,6 +80,7 @@ export async function GET() {
       { key: "mods", state: state(modrinth) },
       { key: "downloads", state: state(github) },
     ],
+    history: past,
   };
   return new Response(JSON.stringify(body), {
     status: 200,
