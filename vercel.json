@@ -15,6 +15,11 @@
       "source": "/docs.html",
       "destination": "/help",
       "permanent": true
+    },
+    {
+      "source": "/code-signing",
+      "destination": "/help/check-your-download",
+      "permanent": false
     }
   ],
   "headers": [

@@ -12,7 +12,7 @@ Portal runs on Windows 10 and Windows 11{{#release.dmg}}, on macOS 13 or newer{{
 3. Press **Install Portal**, or **Options** first. Options let you choose another folder or version{{^release.asksStatistics}} and add a desktop shortcut{{/release.asksStatistics}}{{#release.asksStatistics}}, add a desktop shortcut, and turn off **Play statistics**, which a Portal account keeps to show you your year{{/release.asksStatistics}}. Either way, the installer makes Portal the app that opens `modrinth://` and `curseforge://` links.
 4. When it finishes, Portal is in your Start menu.
 
-{{^config.signed}}> **Why the warning?** Portal's installer is not code signed yet, and Windows warns about every unsigned file. If you would rather check than trust, see [Check your download](/help/check-your-download). How signing will work is in the [Code signing policy](/code-signing).
+{{^config.signed}}> **Why the warning?** Portal's installer is not code signed yet, and Windows warns about every unsigned file. If you would rather check than trust, see [Check your download](/help/check-your-download).{{#config.signPath}} How signing will work is in the [Code signing policy](/code-signing).{{/config.signPath}}
 
 {{/config.signed}}> **The full installer asks the same, on its Components page.** **Visual Studio Runtime** and **Start Menu Shortcut** are selected already{{#release.asksStatistics}}, and so is **Play statistics**{{/release.asksStatistics}}. **Shell Association**, which is off, adds Portal to **Open with** for pack files. The **Visual Studio Runtime** part downloads Microsoft's Visual C++ runtime from Microsoft and runs Microsoft's own installer for it, which may ask for administrator permission. Nothing else in the full installer does.
 

@@ -56,7 +56,7 @@ css: pages
 <p class="muted">Every release is built in public from a commit you can read. The SHA-256 of the full installer:</p>
 <p class="dl__hash"><code>{{release.sum}}</code></p>
 <p class="muted">In PowerShell, <code>Get-FileHash {{release.setup.name}}</code> should give the same.{{#release.dmg}} For the Mac disk image, <code>shasum -a 256</code> in Terminal should give <code>{{release.dmgSum}}</code>.{{/release.dmg}}{{#release.appimage}} For the AppImage, <code>sha256sum</code> should give <code>{{release.appimageSum}}</code>.{{/release.appimage}} <a class="link" href="/help/check-your-download">A stronger check</a></p>
-<p class="muted">Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>. Which files are signed, and who approves each release, is in the <a class="link" href="/code-signing">Code signing policy</a>.</p>
+{{#config.signPath}}<p class="muted">Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>. Which files are signed, and who approves each release, is in the <a class="link" href="/code-signing">Code signing policy</a>.</p>{{/config.signPath}}
 </section>
 {{#os.every}}<section class="panel dl__card">
 <h2>Windows, Mac and Linux</h2>
