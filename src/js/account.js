@@ -23,7 +23,7 @@ $("[data-name]").textContent = who.name;
 $("[data-admin]").hidden = !who.admin;
 $("[data-out]").addEventListener("click", () => leave(signOut));
 $("[data-export]").href = API + "/me/export";
-document.title = `${who.name} · Portal Launcher`;
+document.title = `${who.name} - Portal Launcher`;
 
 // ---- friends ----
 const say = (f) => {
