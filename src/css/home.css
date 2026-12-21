@@ -29,18 +29,25 @@
 @media (max-width: 860px) {
   .step__copy { justify-content: flex-end; padding-bottom: 34px; }
   .step__copy > * { max-width: 100%; }
-  .step__copy h1 { font-size: clamp(62px, 22vw, 130px); }
-  .step__copy .lead { margin-top: 16px; font-size: 16px; }
+  /* small enough that the portal above keeps the top half of the window */
+  .step__copy h1 { font-size: clamp(50px, 14.5vw, 104px); }
+  .step__copy .lead { margin-top: 14px; font-size: 15.5px; line-height: 1.5; }
   .step__go { margin-top: 22px; }
   .step__go .btn { flex: 1 1 auto; }
   .step__meta { margin-top: 14px; font-size: 13px; }
   .step.is-track { height: 290vh; }
+  /* the warning is on the download page too, and a phone is not where Portal is installed */
+  .step__warn { display: none; }
 }
+/* The track is as tall as the largest window (100lvh), so the line over the world is placed from the bottom
+   of the smallest (100svh): on a phone with its toolbars showing, it is then on screen and over the picture. */
+.is-track .step__line { bottom: calc(100lvh - 100svh + 9svh); }
+@media (max-width: 860px) { .is-track .step__line { bottom: calc(100lvh - 100svh + 16svh); } }
 
 .tour { padding-block: clamp(90px, 15vh, 190px) clamp(80px, 12vh, 150px); }
 .tour__head, .looks__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 60px; align-items: end; }
 .tour__tabs { display: flex; gap: 4px; margin: clamp(32px, 5vh, 56px) -3px 14px; overflow-x: auto; scrollbar-width: none; padding: 3px; }
-.tour__tabs button { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 16px; border-radius: var(--r); color: var(--muted); font-weight: 600; font-size: 15px; white-space: nowrap; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.tour__tabs button { flex: none; display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 16px; border-radius: var(--r); color: var(--muted); font-weight: 600; font-size: 15px; white-space: nowrap; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
 .tour__tabs button:hover { color: var(--text); background: var(--hover); }
 .tour__tabs button[aria-selected="true"] { color: var(--accent-text); background: var(--accent-wash); }
 /* the frame is as wide as the heading above it, so the two share their edges */

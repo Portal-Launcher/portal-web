@@ -547,6 +547,12 @@ export async function run() {
     repo: `https://github.com/${config.repo}`,
   };
   base.said = testimonials();
+  // the same download count as the pages, for the README's badge (shields.io's endpoint badge reads it)
+  if (gh)
+    writeFileSync(
+      join(dist, "downloads.json"),
+      JSON.stringify({ schemaVersion: 1, label: "downloads", message: count(gh.downloads), color: "7c5cff" }),
+    );
   // text files served at the root, such as llms.txt, may use the same values as the pages
   if (existsSync(join(src, "root")))
     for (const f of readdirSync(join(src, "root")).filter((f) => f.endsWith(".txt")))
