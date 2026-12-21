@@ -57,8 +57,13 @@ async function history() {
   }
 }
 
-// up, slow (answers, but past the time a person notices) or down
-const state = (p) => (!p.up ? "down" : p.ms > 4000 ? "slow" : "up");
+// up, slow (answers, but past the time a person notices), down (no answer, or the service's own error), or unknown:
+// it answered, but not as this check expects (a redirect, a refusal). That says more about the check than the
+// service, so it never reads as the service being down.
+const state = (p) => (p.up ? (p.ms > 4000 ? "slow" : "up") : p.status >= 300 && p.status < 500 && p.status !== 429 ? "unknown" : "down");
+// the worst of several checks that make up one part
+const RANK = ["up", "slow", "unknown", "down"];
+const worst = (...states) => states.reduce((a, b) => (RANK.indexOf(b) > RANK.indexOf(a) ? b : a), "up");
 
 export async function GET() {
   const [portal, microsoft, mojang, modrinth, github, past] = await Promise.all([
@@ -66,7 +71,8 @@ export async function GET() {
     probe(`${SERVICE}/status`, { ok: (r, b) => (r.ok && b.ok === true) || r.status === 429 }),
     probe("https://login.microsoftonline.com/consumers/v2.0/.well-known/openid-configuration"),
     probe("https://sessionserver.mojang.com/session/minecraft/profile/069a79f444e94726a5befca90e38aaf5"),
-    probe("https://api.modrinth.com/"),
+    // Modrinth's API answers its address with a redirect to its docs, so a small real answer is asked for instead.
+    probe("https://api.modrinth.com/v2/statistics"),
     probe("https://github.com/Portal-Launcher/PortalLauncher/releases/latest/download/portal-latest.txt", {
       method: "HEAD",
       ok: (r) => r.status === 302 || r.status === 200,
@@ -75,9 +81,10 @@ export async function GET() {
   ]);
   // Portal's service says which of its own parts did not answer: its database (accounts) or its live service (friends).
   const said = `${portal.body?.message ?? ""}`.toLowerCase();
-  const accounts = portal.up ? state(portal) : said.includes("live service") ? "up" : "down";
-  const friends = portal.up ? state(portal) : "down";
-  const signIn = [microsoft, mojang].some((p) => !p.up) ? "down" : [microsoft, mojang].some((p) => state(p) === "slow") ? "slow" : "up";
+  const own = state(portal);
+  const accounts = own !== "down" ? own : said.includes("live service") ? "up" : "down";
+  const friends = own;
+  const signIn = worst(state(microsoft), state(mojang));
   const body = {
     checked: Date.now(),
     keep: KEEP,

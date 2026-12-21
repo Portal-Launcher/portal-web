@@ -183,6 +183,8 @@
 .status [data-is="up"] .status__state { color: var(--positive); }
 .status [data-is="slow"] .status__dot { background: var(--accent); }
 .status [data-is="down"] .status__dot { background: var(--danger); }
+/* Couldn't check: a ring, not a colour, since it says nothing about the service either way. */
+.status [data-is="unknown"] .status__dot { background: transparent; box-shadow: inset 0 0 0 2px var(--dim); }
 .status [data-is="down"] .status__state { color: var(--danger); }
 .status__when { color: var(--dim); font-size: .92em; margin-top: 10px; }
 /* The last 30 days, a bar for each, today on the right. */
