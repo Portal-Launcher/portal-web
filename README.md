@@ -128,9 +128,9 @@ The sign-in, account, year in Portal and admin pages talk to the accounts servic
 |---|---|
 | `PORTAL_ACCOUNTS=1` | Builds the account pages and shows Sign in in the header |
 | `PORTAL_API` | Where the service is. The default is `https://api.portallauncher.com/v1`. |
-| `PORTAL_MICROSOFT=1` | Offers **Sign in with Microsoft** on the sign-in page, for a phone or a computer without the launcher |
+| `PORTAL_MICROSOFT=0` | Hides **Sign in with Microsoft** on the sign-in page. It is on by default, for a phone or a computer without the launcher |
 
-Signing in with Microsoft works like the code from the launcher, with Microsoft's own code in its place. The page asks the service for a code (`POST /auth/web/microsoft/start`, answered with `code`, `key`, `expires` and, if Microsoft sets one, `interval` in seconds), shows it, and sends the person to microsoft.com/link to type it. It then asks `POST /auth/web/microsoft/finish` with the `key` until the service answers 200 with the sign-in cookie set, 202 while Microsoft is still waiting, or 410 when the code ran out. The service does everything else with Microsoft, Xbox Live and Minecraft's services, so no Microsoft sign-in passes through the page. Turn it on only once the service answers both.
+Signing in with Microsoft works like the code from the launcher, with Microsoft's own code in its place. The page asks the service for a code (`POST /auth/web/microsoft/start`, answered with `code`, `key`, `expires` and, if Microsoft sets one, `interval` in seconds), shows it, and sends the person to microsoft.com/link to type it. It then asks `POST /auth/web/microsoft/finish` with the `key` until the service answers 200 with the sign-in cookie set, 202 while Microsoft is still waiting, or 410 when the code ran out. The service does everything else with Microsoft, Xbox Live and Minecraft's services, so no Microsoft sign-in passes through the page. A Microsoft sign-in can open the admin page, like the launcher's own link; a code from the launcher cannot.
 
 Set both in the Vercel project once a launcher release that can sign in is out. Until then, accounts stay off and none of their code is published.
 
