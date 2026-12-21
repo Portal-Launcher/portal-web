@@ -22,6 +22,23 @@ if (!code) {
   $("[data-modrinth]").href = `https://modrinth.com/share/${code}`;
 }
 
+// The pack's picture, when the server found one. Its colours wash in behind the heading once it has loaded, and one that
+// doesn't load leaves no broken image behind.
+const icon = $("[data-icon]"),
+  glow = $("[data-glow]");
+const lit = () => {
+  if (!glow) return;
+  glow.style.backgroundImage = `url("${icon.currentSrc || icon.src}")`;
+  glow.classList.add("is-lit");
+};
+if (icon?.getAttribute("src")) {
+  if (icon.complete) icon.naturalWidth ? lit() : (icon.hidden = true);
+  else {
+    icon.addEventListener("load", lit, { once: true });
+    icon.addEventListener("error", () => (icon.hidden = true), { once: true });
+  }
+}
+
 // Leaving the page (the browser handing the link to Portal) within a moment means it worked. Staying means it did not.
 let left = false;
 const gone = () => (left = true);

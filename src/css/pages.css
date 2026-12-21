@@ -186,6 +186,13 @@
 .status [data-is="down"] .status__state { color: var(--danger); }
 .status__when { color: var(--dim); font-size: .92em; margin-top: 10px; }
 /* the page an invite link opens */
+.join { position: relative; isolation: isolate; }
+/* The pack's own picture, with a soft wash of its colours behind the heading, as on Modrinth's own invite page. */
+.join__icon { display: block; width: 72px; height: 72px; margin: 0 0 18px; border-radius: 18px; object-fit: cover; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 10px 28px rgb(0 0 0 / .28); }
+.join__glow { position: absolute; z-index: -1; left: 0; top: -40px; width: 280px; height: 280px; background: center / cover no-repeat; filter: blur(80px) saturate(1.6); opacity: 0; pointer-events: none; transition: opacity 900ms var(--ease); }
+.join__glow.is-lit { opacity: .3; }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) { .join__glow { display: none; } }
+.join[data-state="gone"] .join__icon, .join[data-state="gone"] .join__glow { display: none; }
 .join__kicker { color: var(--accent-text); font-weight: 600; margin: 0 0 10px; }
 .join [data-pack] { color: var(--accent-text); }
 .join__go { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }

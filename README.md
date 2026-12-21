@@ -130,7 +130,7 @@ The site runs no analytics script. Instead `api/go.mjs` sends the visitor on to 
 
 ## Invite links
 
-Portal hands out an invite to a shared pack as `portallauncher.com/join/<invite>`. `vercel.json` sends that to `api/join.mjs`, which fills `src/pages/join.html` in with the pack's name from Modrinth's invite (so a link pasted in Discord shows it), or marks the invite as run out. The page opens `portal://pack/<invite>` in Portal, offers the download when nothing opens, and links the same invite on Modrinth for Modrinth App users. Modrinth is asked about each invite at most every five minutes, through Vercel's cache.
+Portal hands out an invite to a shared pack as `portallauncher.com/join/<invite>`. `vercel.json` sends that to `api/join.mjs`, which fills `src/pages/join.html` in with the pack's name, its icon and who sent it from Modrinth's invite (so a link pasted in Discord shows a small invite card with the pack's picture), or marks the invite as run out. The icon is used only from Modrinth's own hosts, which is why the page's `img-src` allows `https://*.modrinth.com`. The page opens `portal://pack/<invite>` in Portal, offers the download when nothing opens, and links the same invite on Modrinth for Modrinth App users. Modrinth is asked about each invite at most every five minutes, through Vercel's cache.
 
 ## Status
 
