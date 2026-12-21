@@ -82,8 +82,8 @@ for (const toc of $$(".legal-wrap > .toc")) {
 // once every six hours per visitor. If GitHub says no, as it does past its hourly limit, the built numbers stay.
 const counts = $$("[data-gh]");
 if (counts.length) {
-  const key = "portal-gh",
-    shown = (n) => (n >= 10000 ? new Intl.NumberFormat("en-US", { notation: "compact" }).format(n) : n.toLocaleString("en-US")),
+  const key = "portal-gh-2",
+    shown = (n) => (n >= 1000 ? new Intl.NumberFormat("en-US", { notation: "compact" }).format(n) : String(n)),
     put = (v) => {
       for (const el of counts) if (Number.isFinite(v[el.dataset.gh])) el.textContent = shown(v[el.dataset.gh]);
     };
@@ -101,11 +101,10 @@ if (counts.length) {
         const v = {
           at: Date.now(),
           stars: repo.stargazers_count,
-          // the same files the build counts: installers, disk images and AppImages, not the zips the updater fetches
+          // GitHub's own total for every file in every release, as the build counts it
           downloads: releases
             .filter((r) => !r.draft)
             .flatMap((r) => r.assets ?? [])
-            .filter((a) => /(Setup.*\.exe|PortalLauncherInstaller\.exe|\.dmg|\.AppImage)$/i.test(a.name))
             .reduce((n, a) => n + (a.download_count ?? 0), 0),
         };
         put(v);

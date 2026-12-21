@@ -202,9 +202,9 @@ async function history() {
     )
     .join("\n");
 }
-// Stars on the launcher's repository, and how many times Portal has been downloaded: every installer, disk image and
-// AppImage across all releases, the small web installer included. Zip files are left out, because the updater fetches
-// those too and would count one person many times. Kept in the repository for when GitHub cannot be reached.
+// Stars on the launcher's repository, and its downloads: GitHub's own total for every file in every release, the
+// number GitHub's download badge shows. It counts each file fetched, the updater's too, so it is called downloads
+// and never players or installs. Kept in the repository for when GitHub cannot be reached.
 async function github() {
   const saved = existsSync(join(src, "github.json")) ? JSON.parse(read("github.json")) : null;
   try {
@@ -243,10 +243,9 @@ const countDownloads = (releases) =>
   releases
     .filter((r) => !r.draft)
     .flatMap((r) => r.assets ?? [])
-    .filter((a) => /(Setup.*\.exe|PortalLauncherInstaller\.exe|\.dmg|\.AppImage)$/i.test(a.name))
     .reduce((n, a) => n + (a.download_count ?? 0), 0);
-// 1234 as "1,234", and 12345 as "12K"
-const count = (n) => (n >= 10000 ? new Intl.NumberFormat("en-US", { notation: "compact" }).format(n) : n.toLocaleString("en-US"));
+// 634 as "634", 1000 as "1K" and 12345 as "12K", as GitHub's badge writes them
+const count = (n) => (n >= 1000 ? new Intl.NumberFormat("en-US", { notation: "compact" }).format(n) : String(n));
 
 // What players have said about Portal, from src/testimonials.json. Each one is a real quote from a public place, with
 // who said it and a link to where. The section only shows once there is at least one.
@@ -547,12 +546,6 @@ export async function run() {
     repo: `https://github.com/${config.repo}`,
   };
   base.said = testimonials();
-  // the same download count as the pages, for the README's badge (shields.io's endpoint badge reads it)
-  if (gh)
-    writeFileSync(
-      join(dist, "downloads.json"),
-      JSON.stringify({ schemaVersion: 1, label: "downloads", message: count(gh.downloads), color: "7c5cff" }),
-    );
   // text files served at the root, such as llms.txt, may use the same values as the pages
   if (existsSync(join(src, "root")))
     for (const f of readdirSync(join(src, "root")).filter((f) => f.endsWith(".txt")))
