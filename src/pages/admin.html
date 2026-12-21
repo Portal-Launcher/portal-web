@@ -48,24 +48,48 @@ needs: accounts
 <dl class="tiles" data-stat-tiles></dl>
 <div class="stat-grid">
 <section class="card wide"><h2>Players each day</h2><p>Accounts that played or opened the launcher that day.</p><div class="plot" data-plot="s-active"></div></section>
+<section class="card"><h2>New players each day</h2><p>First sign-ins.</p><div class="plot" data-plot="s-new"></div></section>
 <section class="card"><h2>Hours played each day</h2><p>Every player who keeps statistics, together.</p><div class="plot" data-plot="s-hours"></div></section>
-<section class="card"><h2>New accounts each day</h2><p>First sign-ins.</p><div class="plot" data-plot="s-new"></div></section>
-<section class="card"><h2>Sessions each day</h2><p>Games started, and how many crashed.</p><div class="plot" data-plot="s-plays"></div></section>
 <section class="card wide"><h2>Coming back</h2><p>Of the people who first signed in that week, how many played again after a day, a week, a month and three months.</p><div class="scroll-x" data-retention></div></section>
-<section class="card"><h2>Packs</h2><p>By hours played. Packs made by hand in the launcher are left out.</p><div class="ranks" data-s-ranks="pack"></div></section>
-<section class="card"><h2>Mods</h2><p>Players who had it loaded, on an average day.</p><div class="ranks" data-s-ranks="mod"></div></section>
-<section class="card"><h2>Minecraft versions</h2><p>By sessions, with how often one crashed.</p><div class="ranks" data-s-ranks="version"></div></section>
-<section class="card"><h2>Mod loaders</h2><p>By sessions, with how often one crashed.</p><div class="ranks" data-s-ranks="loader"></div></section>
+</div>
+
+<h2 class="stat-head">Is the launcher working?</h2>
+<div class="stat-grid">
+<section class="card"><h2>Crashes each day</h2><p data-s-crash-note>Share of games that crashed.</p><div class="plot" data-plot="s-crash"></div></section>
+<section class="card"><h2>Launcher versions</h2><p data-s-adopt>By player days.</p><div class="ranks" data-s-ranks="launcher"></div></section>
 <section class="card"><h2>What crashes</h2><p>The mod a crash report blamed, when Portal could tell.</p><div class="ranks" data-s-ranks="crashCause"></div></section>
 <section class="card"><h2>Launch time</h2><p>From pressing Play to the game's window.</p><div class="ranks" data-s-ranks="launch"></div></section>
-<section class="card"><h2>Servers</h2><p>Sessions that joined a public server.</p><div class="ranks" data-s-ranks="host"></div></section>
-<section class="card"><h2>What people use</h2><p>Times used, across everybody.</p><div class="ranks" data-s-ranks="use"></div></section>
+<section class="card"><h2>Minecraft versions</h2><p>The most played, and how often each crashed.</p><div class="ranks" data-s-ranks="version"></div></section>
+<section class="card"><h2>Mod loaders</h2><p>The most played, and how often each crashed.</p><div class="ranks" data-s-ranks="loader"></div></section>
+</div>
+
+<h2 class="stat-head">What people do in Portal</h2>
+<dl class="tiles tiles--small" data-s-features></dl>
+<div class="stat-grid">
+<section class="card wide"><h2>Everything people used</h2><p>Times used, across everybody.</p><div class="ranks" data-s-ranks="use"></div></section>
+</div>
+
+<h2 class="stat-head">What people play</h2>
+<div class="stat-grid">
+<section class="card"><h2>Packs</h2><p>By hours played. Packs made by hand in the launcher are left out.</p><div class="ranks" data-s-ranks="pack"></div></section>
+<section class="card"><h2>Mods</h2><p>Share of a day's players who had it loaded.</p><div class="ranks" data-s-ranks="mod"></div></section>
+<section class="card wide"><h2>Servers</h2><p>Sessions that joined a public server.</p><div class="ranks" data-s-ranks="host"></div></section>
+</div>
+
+<details class="more">
+<summary>Players' PCs and countries</summary>
+<div class="stat-grid">
 <section class="card"><h2>Countries</h2><p>Where people sign in from, by player days.</p><div class="ranks" data-s-ranks="country"></div></section>
-<section class="card"><h2>Launcher versions</h2><p>By player days.</p><div class="ranks" data-s-ranks="launcher"></div></section>
 <section class="card"><h2>Windows</h2><div class="ranks" data-s-ranks="os"></div></section>
 <section class="card"><h2>Memory in the PC</h2><div class="ranks" data-s-ranks="ram"></div></section>
 <section class="card"><h2>Graphics</h2><div class="ranks" data-s-ranks="gpu"></div></section>
 <section class="card"><h2>Java</h2><div class="ranks" data-s-ranks="java"></div></section>
+</div>
+</details>
+
+<details class="more">
+<summary>In the game</summary>
+<div class="stat-grid">
 <section class="card"><h2>Blocks mined</h2><p>Across every world, by Minecraft's own count.</p><div class="ranks" data-s-game="mined"></div></section>
 <section class="card"><h2>Mobs defeated</h2><div class="ranks" data-s-game="killed"></div></section>
 <section class="card"><h2>What defeats players</h2><div class="ranks" data-s-game="killedBy"></div></section>
@@ -73,6 +97,7 @@ needs: accounts
 <section class="card"><h2>Advancements</h2><p>How many players made each one.</p><div class="ranks" data-s-game="adv"></div></section>
 <section class="card"><h2>Everything else</h2><p>Minecraft's other statistics, all players together.</p><div class="ranks" data-s-game="custom"></div></section>
 </div>
+</details>
 </section>
 
 <section id="p-online" role="tabpanel" aria-labelledby="a-online" data-panel="online" hidden>
@@ -118,9 +143,9 @@ needs: accounts
 <section id="p-log" role="tabpanel" aria-labelledby="a-log" data-panel="log" hidden>
 <div class="card">
 <div class="card__bar"><h2>What admins did</h2></div>
-<p class="muted fine" data-log-about>What admins changed, and each time an admin signed in, is always written down and shown first. A search or a look at one person is written down once an hour for each admin and person, under Looks. Entries are kept for a year, and nobody can remove one.</p>
+<p class="muted fine" data-log-about>Problems are what failed on Portal's side, an hour of the same failure as one line, with the last request's ID to look up in Cloudflare's log. Changes are what an admin changed. A search or a look at one person is written down once an hour for each admin and person, under Looks. Problems are kept for 90 days, the rest for a year, and nobody can remove an entry.</p>
 <div class="log__tools">
-<div class="yeartabs" role="group" aria-label="Which entries" data-log-kind><button type="button" aria-pressed="true" data-kind="">Changes and sign-ins</button><button type="button" aria-pressed="false" data-kind="looks">Looks</button><button type="button" aria-pressed="false" data-kind="all">All</button></div>
+<div class="yeartabs" role="group" aria-label="Which entries" data-log-kind><button type="button" aria-pressed="true" data-kind="problems">Problems</button><button type="button" aria-pressed="false" data-kind="">Changes</button><button type="button" aria-pressed="false" data-kind="looks">Looks</button></div>
 <form class="log__find" data-log-find role="search"><input class="field" name="target" type="search" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Name or Minecraft ID" aria-label="Only entries about one account, by Minecraft name or ID"><button class="btn">Filter</button></form>
 </div>
 <p class="log__only" data-log-only hidden><span data-log-who></span><button class="btn btn--sm btn--ghost" type="button" data-log-all>{{icon x}}Show everyone</button></p>
