@@ -688,13 +688,13 @@ export async function run() {
     brand: [project, maker],
   };
   // "Portal" alone is also a game, so every title says what this Portal is, once, and no more than it needs to
-  // and stays near the 60 characters a search result shows
+  // and stays near the 60 characters a search result shows. The brand is set off with a plain hyphen.
   const full = (t) =>
     /Portal Launcher/.test(t)
       ? t
       : /Minecraft/.test(t) || t.length > 20
-        ? `${t} · Portal Launcher`
-        : `${t} · Portal Launcher, a Minecraft launcher`;
+        ? `${t} - Portal Launcher`
+        : `${t} - Portal Launcher, a Minecraft launcher`;
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
   const write = (path, meta, body, extra = {}) => {
     const css = ["css/site.css", ...(meta.css ? meta.css.split(" ").map((c) => `css/${c}.css`) : [])],
