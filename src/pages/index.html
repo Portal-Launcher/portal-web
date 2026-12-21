@@ -13,7 +13,7 @@ body: home
 </div>
 <canvas class="step__portal" data-portal aria-hidden="true"></canvas>
 <div class="step__copy" data-copy>
-<h1 class="display"><span class="sr">Portal Launcher. </span>Step<br>through.</h1>
+<h1 class="display"><span class="sr">Portal Launcher. </span><span class="step__what">Play modpacks with your friends, always on the same version.</span>Step<br>through.</h1>
 <p class="lead">Portal Launcher is a free, open-source Minecraft: Java Edition launcher for {{os.names}}, made for playing modpacks with friends. Install packs from Modrinth and CurseForge, and whoever shared a pack updates it for everybody.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Download for Windows</span></a><a class="btn btn--lg" href="/download">Other downloads</a></div>
 <p class="step__meta">Free and open source, built on Prism Launcher. {{#os.windowsOnly}}Windows 10 and 11, with macOS and Linux coming back{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Version {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Full installer</a>, {{release.setupSize}}.</p>
