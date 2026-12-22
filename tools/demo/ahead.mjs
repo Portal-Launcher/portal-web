@@ -171,18 +171,23 @@ const hard = (list, few = 0) => ({
   })),
   few,
 });
+// starts during which the whole PC went off
+const off = (list, down) => ({ ...list, rows: list.rows.map((r) => ({ ...r, down: down[r.key] ?? 0 })) });
 const HARDWARE = {
-  gpu: hard(
-    [
-      ["NVIDIA GeForce RTX 3060", 141, 2.8, 13],
-      ["NVIDIA GeForce RTX 4060", 122, 2.5, 11],
-      ["NVIDIA GeForce GTX 1650", 87, 3.4, 19],
-      ["AMD Radeon RX 6600", 71, 3.1, 14],
-      ["Intel UHD Graphics 620", 58, 9.6, 41],
-      ["Apple M2", 33, 2.1, 12],
-      ["AMD Radeon RX 580", 6, null, null, 44],
-    ],
-    61,
+  gpu: off(
+    hard(
+      [
+        ["NVIDIA GeForce RTX 3060", 141, 2.8, 13],
+        ["NVIDIA GeForce RTX 4060", 122, 2.5, 11],
+        ["NVIDIA GeForce GTX 1650", 87, 3.4, 19],
+        ["AMD Radeon RX 6600", 71, 3.1, 14],
+        ["Intel UHD Graphics 620", 58, 9.6, 41],
+        ["Apple M2", 33, 2.1, 12],
+        ["AMD Radeon RX 580", 6, null, null, 44],
+      ],
+      61,
+    ),
+    { "Intel UHD Graphics 620": 3, "NVIDIA GeForce RTX 4060": 1 },
   ),
   cpu: hard(
     [

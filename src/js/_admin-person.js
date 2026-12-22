@@ -158,8 +158,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
     };
     if (e) {
       // no games ever is not the same as none kept: statistics that were deleted leave none either
-      const never =
-        info?.vault?.counted?.plays === 0 && knownOf(info).some((d) => stuck(d.pc)) && !knownOf(info).some((d) => d.pc.steps?.up);
+      const never = info?.vault?.counted?.plays === 0 && info.devices?.length && info.devices.every((d) => d.pc && stuck(d.pc));
       const said =
         e.code === "stats_off"
           ? "They keep no statistics, so there is nothing about what they play."
