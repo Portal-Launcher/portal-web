@@ -325,6 +325,8 @@ const asksHelp = who.prefs.help !== undefined;
 $("[data-help]").hidden = !asksHelp;
 /** Every switch as the service last said it, except one that is being changed. */
 const showPrefs = () => {
+  // names are a part of a yes to helping, so there is nothing to switch without one
+  $("[data-names]").hidden = who.prefs.names === undefined || who.prefs.help !== true;
   for (const s of $$("[data-pref]"))
     if (!s.dataset.busy) s.setAttribute("aria-checked", who.prefs[s.dataset.pref] === (s.dataset.on ?? true));
 };
@@ -536,8 +538,13 @@ async function whatIsHeld() {
           [
             "Help make Portal better",
             some(
-              year.used.pc ? "what kind of PC you have" : "",
+              year.used.pc
+                ? who.prefs.names === true
+                  ? "what kind of PC you have, with its processor and graphics card"
+                  : "what kind of PC you have"
+                : "",
               several(year.used.uses ?? 0, "day of which features you used", "days of which features you used"),
+              several(year.used.starts ?? 0, "start of the game", "starts of the game"),
               several(year.used.crashes ?? 0, "crash that was counted", "crashes that were counted"),
             ) || (who.prefs.help ? "" : "Nothing, and it is not turned on"),
           ],
