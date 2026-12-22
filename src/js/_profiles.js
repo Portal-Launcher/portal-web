@@ -78,7 +78,7 @@ async function reports() {
   );
 }
 // What was decided about somebody before: whoever is here for the third time is looked at differently.
-function history(before) {
+function history(before, decided) {
   const parts = Object.entries({
     kept: "kept",
     cleared: "removed",
@@ -87,7 +87,9 @@ function history(before) {
   })
     .filter(([key]) => before[key])
     .map(([key, word]) => `${before[key]} ${word}`);
-  return parts.length ? h("p", { class: "muted fine" }, `Decided before: ${parts.join(", ")}.`) : null;
+  // among the decided ones the card itself is one of these, so a single one says nothing new
+  if (!parts.length || (decided && Object.values(before).reduce((sum, n) => sum + n, 0) < 2)) return null;
+  return h("p", { class: "muted fine" }, `${decided ? "Decided so far" : "Decided before"}: ${parts.join(", ")}.`);
 }
 function reported(one) {
   const name = one.name || "Somebody who left",
@@ -95,7 +97,7 @@ function reported(one) {
     wrong = bad();
   // the service is told which words and which reports were on this page, so nothing that came later is decided with them
   const decide = (choice, sure) => async () => {
-    if (sure && !(await ask({ ...sure, danger: true }))) return;
+    if (sure && !(await ask({ danger: true, ...sure }))) return;
     wrong.textContent = "";
     try {
       await call(`/admin/reports/${one.id}`, { method: "PATCH", body: { what: choice, wordsAt: one.nowAt, last: one.last } });
@@ -131,7 +133,7 @@ function reported(one) {
         ? button("Their account", () => open(one.id), { class: "btn btn--sm btn--quiet", "aria-label": `The account of ${name}` })
         : null,
     ),
-    history(one.before),
+    history(one.before, decided),
     ...[...said]
       .map(([at, list]) => [
         // what the reporter saw is what counts, so an edit since then is pointed out and hides nothing
@@ -186,7 +188,15 @@ function reported(one) {
         : null,
       kept ? button("Decide again", decide("again")) : null,
       one.muted
-        ? button("Let them write again", decide("unmute"))
+        ? button(
+            "Let them write",
+            decide("unmute", {
+              title: `Let ${name} write again?`,
+              body: "They can write on their profile again, for whoever they choose. This is written to the log.",
+              yes: "Let them write",
+              danger: false,
+            }),
+          )
         : button(
             "Stop them from writing",
             decide("mute", {
