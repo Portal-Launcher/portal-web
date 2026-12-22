@@ -13,13 +13,15 @@ Portal keeps a record of your play with your [Portal account](/help/portal-accou
 - How a session ended, including a crash.
 - The public servers you joined, and the friends you played with.
 - The counts Minecraft keeps for you, such as blocks mined, distance walked and advancements earned, in your own worlds and [on servers](#on-servers).
-- Which Portal features you use, and what kind of PC you play on.
+{{^release.asksHelp}}- Which Portal features you use, and what kind of PC you play on.{{/release.asksHelp}}
 
 Never world names, seeds, coordinates or chat.
 
 You can see all of it on this website. So can Portal's admin, to find out why something breaks: the [privacy page](/privacy) says what the admin sees and how each look is written down.
 
-Sessions played without a connection wait on your PC and are sent with the next one.
+{{#release.asksHelp}}Which Portal features you use, what kind of PC you have and what crashed are not part of this. They are [Help make Portal better](#help-make-portal-better), a choice of its own.
+
+{{/release.asksHelp}}Sessions played without a connection wait on your PC and are sent with the next one.
 
 ## On servers
 
@@ -51,7 +53,18 @@ Turning it off stops the recording, and the account service refuses anything abo
 
 An account made before Portal 2.1.0 keeps the choice it had, so its statistics stay off until you turn them on.
 
-## Delete what was gathered
+{{#release.asksHelp}}## Help make Portal better
+
+Portal asks this once, during setup, with nothing chosen for you. Say yes, and it sends how often you use Portal's features, what kind of PC you have, and when a game crashes, what it ran on and which mod it came down to. Until you say yes, none of it is sent. Never files, logs or chat.
+
+It has nothing to do with your play statistics: either can be on without the other. Without it, your year does not know which sessions crashed.
+
+- **In the launcher:** **Settings**, then **Portal account**, then **Help make Portal better**.
+- **On this website:** **Help make Portal better** on [your account page](/account), under **Privacy**.
+
+An account from before Portal asked keeps what its one switch said for both.
+
+{{/release.asksHelp}}## Delete what was gathered
 
 Press **Delete my statistics** at the bottom of [your year](/stats), or **Remove my statistics** in the launcher's **Portal account** settings. Every year gathered so far is removed, and this cannot be undone. The switch decides whether new ones are kept, so turn it off as well to stop.
 

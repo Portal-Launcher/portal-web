@@ -450,6 +450,15 @@ async function stats() {
       ["Fix it worked", pct(sum.fixed, sum.fixTried)],
       ["Launch time", sum.launch.p50 ? `${(sum.launch.p50 / 1000).toFixed(1)} s` : "Not counted"],
       ["Keep statistics", pct(now.statsOn, now.accounts), h("span", { class: "trend" }, `of ${count(now.accounts)} accounts`)],
+      ...(now.helping === undefined
+        ? []
+        : [
+            [
+              "Help make Portal better",
+              pct(now.helping, now.accounts),
+              h("span", { class: "trend" }, `of ${count(now.accounts)} accounts`),
+            ],
+          ]),
     ].map(tile),
   );
   line(
@@ -472,7 +481,8 @@ async function stats() {
     list.map((d) => ({ label: short(d.day), value: d.plays ? Math.round(((d.crashes ?? 0) / d.plays) * 1000) / 10 : 0 })),
     { unit: "% crashed" },
   );
-  $("[data-s-crash-note]").textContent = `${count(cur.crashes)} of ${count(cur.plays)} games crashed.`;
+  $("[data-s-crash-note]").textContent =
+    `${count(cur.crashes)} of ${count(cur.plays)} games crashed.${now.helping === undefined ? "" : " Only people who help make Portal better say so."}`;
 
   // Launcher health: who is on the newest launcher, what crashes, how fast the game starts
   const launchers = top.launcher ?? [],
