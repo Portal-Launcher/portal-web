@@ -10,9 +10,46 @@ const at = (day) => new Date(day + "T12:00:00Z");
 export const short = (day) => at(day).toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" });
 export const long = (day) => at(day).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 export const date = (ms) => new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+// the same without the year while it is this one, where there is little room
+export const dayOnly = (ms) =>
+  new Date(ms).getFullYear() === new Date().getFullYear()
+    ? new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short" })
+    : date(ms);
 export const when = (ms) => (Date.now() - ms < 30 * DAY ? ago(ms) : date(ms));
 // how long something has gone on, in the words `ago` uses
 export const lasting = (ms) => ago(ms).replace(/^(.*) ago$/, "for $1");
+// The service keeps when somebody first opened Portal on their latest day (UTC), and not the hour they were last here
+export const lastDay = (ms) => {
+  const n = Math.round((Date.parse(iso(Date.now())) - Date.parse(iso(ms))) / DAY);
+  return n < 1 ? "today" : n === 1 ? "yesterday" : n < 30 ? `${n} days ago` : `on ${dayOnly(ms)}`;
+};
+// a day here starts at midnight UTC: when that is on this clock, or nothing where it is midnight too
+export const dayStarts = () => {
+  const at = new Date();
+  at.setUTCHours(0, 0, 0, 0);
+  return at.getHours() || at.getMinutes() ? at.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : null;
+};
+// How a game ended, by the number its process left behind. Windows' own come as they are or without their sign.
+const ENDED = {
+  0: "It closed normally",
+  1: "Java stopped with an error",
+  "-1": "Minecraft crashed and wrote a report",
+  "-2": "Minecraft crashed and could not write a report",
+  "-805306369": "It stopped responding, and Windows closed it",
+  "-1073741819": "Java, a driver or a mod's own code broke",
+  "-1073740791": "Java or the graphics driver stopped itself",
+  "-1073740940": "Something damaged the game's memory",
+  "-1073741571": "Something in the game went round in circles",
+  "-1073741801": "Windows had no memory left",
+  "-1073741502": "A part of Windows or a driver did not start",
+  "-1073741510": "It was closed from outside the game",
+  1073807364: "Windows was shutting down",
+  134: "Java stopped itself",
+  137: "It was ended from outside, often for lack of memory",
+  139: "Java, a driver or a mod's own code broke",
+  143: "It was ended from outside",
+};
+export const ended = (code) => (code == null ? null : (ENDED[code | 0] ?? null));
 export const many = (n, one, more = `${one}s`) => `${count(n)} ${Math.round(n) === 1 ? one : more}`;
 export const people = (n) => many(n, "person", "people");
 export const hours = (s) => (s && s < 36_000 ? `${(s / 3600).toFixed(1)} h` : `${count(s / 3600)} h`);
@@ -31,25 +68,32 @@ export const pct = (part, all) => {
 };
 export const share = (part, all) => (!all ? "Not known" : all < ENOUGH ? `${count(part)} of ${count(all)}` : pct(part, all));
 
+// How a count or a share moved: 1 or -1 when it went up or down by a tenth or more and by more than such numbers swing
+// on their own, 0 when it moved by less than a tenth, and "?" when it moved but there is too little to tell by.
+const A_TENTH = 0.1;
 // Two counts from spans of the same length. `n` and `was` are what was counted, when the numbers shown are something
 // else (hours, from so many games): how far counts swing by themselves depends on how many there are.
 export function moved(now, before, { n = now, was = before } = {}) {
-  if (before == null) return 0;
-  const middle = (now + before) / 2;
-  if (!middle || n + was < 1 || Math.abs(now - before) / middle <= 4 / Math.sqrt(n + was)) return 0;
+  if (before == null || now === before) return 0;
+  const gap = Math.abs(now - before);
+  if (before && gap / before < A_TENTH) return 0;
+  if (gap / ((now + before) / 2) <= 4 / Math.sqrt(Math.max(1, n + was))) return "?";
   return now > before ? 1 : -1;
 }
-// Two shares: the same, more or less, and only from five cases on
+// Two shares: the same, and only from five cases on
 export function movedShare(a, of, b, before) {
-  if (!of || !before || a + b < 5) return 0;
+  if (!of || !before) return "?";
   const p = (a + b) / (of + before),
     gap = a / of - b / before;
-  return Math.abs(gap) <= 2 * Math.sqrt(p * (1 - p) * (1 / of + 1 / before)) ? 0 : Math.sign(gap);
+  if (!gap || (b && Math.abs(gap) / (b / before) < A_TENTH)) return 0;
+  return a + b < 5 || Math.abs(gap) <= 2 * Math.sqrt(p * (1 - p) * (1 / of + 1 / before)) ? "?" : Math.sign(gap);
 }
-// The change as words. Color only sits on a word that says which way it went, and only when that is good or bad news.
+// The change as words; in a list (`short`) a number that did not clearly move is only itself. Color sits on the word
+// that says which way it went, and only when that is good or bad news.
 export function change(way, before, { better = 1, short = false } = {}) {
   if (before == null) return null;
-  if (!way) return h("span", { class: "chg" }, short ? `was ${before}` : `about the same as before (${before})`);
+  if (way !== 1 && way !== -1)
+    return h("span", { class: "chg" }, short ? before : way ? `${before} before, too few to tell` : `about the same as before (${before})`);
   return h(
     "span",
     { class: "chg" },

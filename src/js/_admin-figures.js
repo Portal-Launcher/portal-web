@@ -3,11 +3,18 @@
 import { shaped } from "./_api.js";
 import { DAY, iso } from "./_admin-kit.js";
 
-const FRESH = 10 * 60_000;
+const FRESH = 10 * 60_000,
+  FULL = 50;
 // the last day whose games are in: until a while after the nightly run, yesterday's are not
 export const counted = (now = Date.now()) => iso(now - 4.5 * 36e5 - DAY);
 const back = (day, n) => iso(Date.parse(day) - n * DAY);
 const between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
+
+// how many full days of this year are counted; the service adds up seven days at least, so fewer are no year yet
+export const yearDays = () => {
+  const to = counted();
+  return to.slice(0, 4) === iso(Date.now()).slice(0, 4) ? between(`${to.slice(0, 4)}-01-01`, to) + 1 : 0;
+};
 
 export function figures(call) {
   const kept = new Map();
@@ -41,7 +48,9 @@ export function figures(call) {
       was(list, key, field = "n") {
         const both = w?.top[list]?.find((r) => r.key === key),
           now = s.top[list]?.find((r) => r.key === key);
-        return both && now && before?.length ? Math.max(0, (both[field] ?? 0) - (now[field] ?? 0)) : null;
+        // the service names the first 50 of a list, so what is missing from a full one is not known to be nothing
+        if (!both || !before?.length || (!now && s.top[list]?.length >= FULL)) return null;
+        return Math.max(0, (both[field] ?? 0) - (now?.[field] ?? 0));
       },
     };
   }

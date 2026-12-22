@@ -6,7 +6,7 @@
 // a link with data-tab and a panel with data-panel in src/pages/admin.html, and a line in `sections` below with
 // `open(rest, {again})`, where `rest` is what follows the section's name in the address (#name/rest/rest).
 import { api, guard, hinted, me, signOut } from "./_api.js";
-import { $, $$, hold, leave } from "./_dom.js";
+import { $, $$, h, hold, leave } from "./_dom.js";
 import { count } from "./_admin-kit.js";
 import { figures as makeFigures } from "./_admin-figures.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
@@ -171,10 +171,10 @@ function swap(box, ...kids) {
   box.replaceChildren(...kids.flat().filter((k) => k != null && k !== false));
   if (at) box.querySelector(`a[href="${CSS.escape(at)}"]`)?.focus({ preventScroll: true });
 }
-// a number beside a section's name in the menu
-function badge(name, n) {
+// a number beside a section's name in the menu, and what it counts where there is room to say
+function badge(name, n, what) {
   const b = $(`[data-tab="${name}"] small`);
-  if (b) b.textContent = n ? count(n) : "";
+  if (b) b.replaceChildren(...(n ? [count(n), ...(what ? [h("span", {}, ` ${what}`)] : [])] : []));
 }
 // The people this page has been told of, by Minecraft ID, so a line of the log can say whom it is about without
 // asking the service (asking would be a search, and a search is written down).
@@ -233,7 +233,9 @@ async function go({ again = false, fresh = false } = {}) {
   for (const p of $$("[data-panel]")) p.hidden = p.dataset.panel !== name;
   if (moved && !again) scrollTo(0, 0);
   if (fresh) figures.forget();
-  const doing = sections[name].open(rest, { again });
+  const doing = sections[name].open(rest, { again }),
+    wait = $("[data-wait]"),
+    slow = again ? 0 : setTimeout(() => (wait.hidden = t !== turn), 300);
   // after a press in the menu, a screen reader starts at the new heading
   if (moved && !again && read) heading.focus({ preventScroll: true });
   try {
@@ -243,6 +245,8 @@ async function go({ again = false, fresh = false } = {}) {
     // what went wrong with the service is said at the top already; a slip in this page is for the console
     if (!e?.status) console.error(e);
   }
+  clearTimeout(slow);
+  if (t === turn) wait.hidden = true;
   read = Date.now();
   if (t === turn) later();
 }

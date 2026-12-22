@@ -30,7 +30,12 @@ import {
   tally,
   used,
   words,
+  ended,
+  iso,
+  lastDay,
+  playing,
 } from "./_admin-kit.js";
+import { here } from "./_admin-today.js";
 
 const PLACE = { single: "Their own worlds", server: "Servers", realms: "Realms", lan: "LAN" };
 const listOf = (o) =>
@@ -88,7 +93,21 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
       }),
     );
     flag();
-    about.append(`Last here ${ago(u.seen)}. Joined ${date(u.created)}.`);
+    const last = h("span", {}, `Last opened Portal ${lastDay(u.seen)}.`);
+    about.append(last, ` Joined ${date(u.created)}.`);
+    // whoever is here now is on the list Today shows
+    here(call).then(
+      ({ online }) => {
+        const p = online.find((o) => o.id === u.id),
+          g = p && playing(p.game);
+        if (!p || t !== turn) return;
+        last.replaceChildren(
+          h("strong", {}, "Online now"),
+          p.state === "playing" ? `, playing ${g ? [g[0], g[1]].filter(Boolean).join(" on ") : "Minecraft"}.` : ", in the launcher.",
+        );
+      },
+      () => {},
+    );
     head.append(h("div", { class: "person__who" }, h("p", { class: "person__tags" }, status), about, h("p", { class: "mono" }, u.id)), act);
     box.replaceChildren(
       head,
@@ -264,11 +283,23 @@ function theirs(u, y, a, year) {
             limit: 5,
             line: 0,
             cols: [
-              { head: "Blamed", value: (c) => c.causeTitle || "Not known" },
+              {
+                head: "Blamed",
+                value: (c) => c.causeTitle || "Not known",
+                // under it how the game ended, in words, and the number for whoever wants to look it up
+                show: (c) => [
+                  c.causeTitle || "Not known",
+                  h(
+                    "small",
+                    { class: "why" },
+                    ended(c.code) ?? "How it ended is not known",
+                    c.code != null && h("span", { class: "mono" }, String(c.code)),
+                  ),
+                ],
+              },
               { head: "When", value: (c) => c.start, show: (c) => clock(c.start) },
               { head: "Pack", value: (c) => c.pack, show: (c) => h("span", { class: "as-written" }, c.pack || "No name") },
               { head: "Minecraft", value: (c) => c.minecraft, show: (c) => [c.minecraft, loader(c.loader)].filter(Boolean).join(" ") },
-              { head: "Exit code", value: (c) => c.code, show: (c) => h("span", { class: "mono" }, String(c.code ?? "None")) },
               { head: "Fixed", value: (c) => (c.fixed ? "Yes" : "No"), show: (c) => (c.fixed ? "Yes" : "No") },
             ],
             rows: crashes,
@@ -544,6 +575,8 @@ function calendar(y) {
     const d = new Date(start.getTime() + i * 864e5),
       day = d.toISOString().slice(0, 10),
       got = by.get(day);
+    // what is still to come this year has no square
+    if (day > iso(Date.now())) break;
     if (d.getUTCDate() === 1 && col < shown - 1)
       s.append(svg("text", { x: left + col * (C + G), y: head - 8 }, d.toLocaleDateString(undefined, { month: "short", timeZone: "UTC" })));
     const cell = svg("rect", {
@@ -588,7 +621,7 @@ function summary(u, y, a) {
       .filter(Boolean)
       .join(", "),
     c &&
-      `Last crash: ${clock(c.start)}, ${c.pack || "an instance"} (${[c.minecraft, loader(c.loader)].filter(Boolean).join(" ")}), blamed: ${c.causeTitle || "not known"}, exit code ${c.code ?? "none"}, ${c.fixed ? "fixed since" : "not fixed"}`,
+      `Last crash: ${clock(c.start)}, ${c.pack || "an instance"} (${[c.minecraft, loader(c.loader)].filter(Boolean).join(" ")}), blamed: ${c.causeTitle || "not known"}, ${c.code == null ? "" : `exit code ${c.code}${ended(c.code) ? ` (${ended(c.code).toLowerCase()})` : ""}, `}${c.fixed ? "fixed since" : "not fixed"}`,
   ]
     .filter(Boolean)
     .join("\n");
