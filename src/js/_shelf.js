@@ -77,7 +77,8 @@ const picture = (one) => {
 };
 
 // A search that hands over a project: a name, an address on Modrinth, or a CurseForge project's number.
-function finder(label, choose, only = "") {
+// What `taken` knows is there already is shown, and not offered twice.
+function finder(label, choose, only = "", taken = () => false) {
   const box = input("", { type: "search", maxlength: 120, spellcheck: "false", placeholder: "Name, Modrinth address or CurseForge number", "aria-label": label }),
     out = h("div", { class: "pick__found", role: "status" });
   let turn = 0,
@@ -103,12 +104,14 @@ function finder(label, choose, only = "") {
               { class: "pick__hit" },
               picture(one),
               h("span", {}, h("strong", {}, one.title), h("small", {}, [one.makerName && `by ${one.makerName}`, one.downloads && `${count(one.downloads)} downloads`].filter(Boolean).join(", ") || one.line)),
-              button("Choose", async () => {
-                await choose(one);
-                box.value = "";
-                out.replaceChildren();
-                box.focus();
-              }),
+              taken(one)
+                ? h("span", { class: "tag" }, "Chosen")
+                : button("Choose", async () => {
+                    await choose(one);
+                    box.value = "";
+                    out.replaceChildren();
+                    box.focus();
+                  }),
             ),
           )
         : [h("p", { class: "empty" }, "Nothing by that name.")]),
@@ -178,12 +181,17 @@ function leadCard() {
     h("h2", {}, "At the top"),
     h("p", {}, "The large picture and the four beside it. What you choose comes first, and what is left fills itself. It needs a picture of its own on its page."),
     list,
-    finder("Find a project for the top", (one) => {
-      const made = row({ id: fresh(), kind, what: "lead", body: { site: one.site, id: one.id, line: "" }, place: 0 }, true);
-      $(".empty", list)?.remove();
-      list.prepend(made);
-      $(".field", made).focus();
-    }),
+    finder(
+      "Find a project for the top",
+      (one) => {
+        const made = row({ id: fresh(), kind, what: "lead", body: { site: one.site, id: one.id, line: "" }, place: 0 }, true);
+        $(".empty", list)?.remove();
+        list.prepend(made);
+        $(".field", made).focus();
+      },
+      "",
+      (one) => all.some((there) => keyOf(there.body) === keyOf(one)),
+    ),
   );
 }
 
@@ -235,11 +243,15 @@ function collectionForm(one, isNew) {
     field("What it is", text),
     field("Picked by", by),
     rows,
-    finder("Find a project for this collection", (it) => {
-      if (chosen.some((there) => keyOf(there) === keyOf(it))) return;
-      chosen.push({ site: it.site, id: it.id, line: "" });
-      draw();
-    }),
+    finder(
+      "Find a project for this collection",
+      (it) => {
+        chosen.push({ site: it.site, id: it.id, line: "" });
+        draw();
+      },
+      "",
+      (it) => chosen.some((there) => keyOf(there) === keyOf(it)),
+    ),
     d.row,
     wrong,
     h("div", { class: "card__go" }, button("Save", save, { class: "btn btn--sm btn--primary" }), button(isNew ? "Never mind" : "Take down", () => (isNew ? page() : drop("collection", one.id).catch(() => {})))),
@@ -364,7 +376,7 @@ function risingCard() {
       picture(one),
       h("div", {}, h("a", { class: "link", href: `https://modrinth.com/project/${one.slug ?? one.id}`, rel: "noopener", target: "_blank" }, one.title), h("small", {}, `by ${one.author}, ${count(one.size)} downloads`)),
       h("span", { class: "num" }, `${Math.round(one.times)} times as fast`),
-      h("span", { class: now.has(one.id) ? "tag tag--live" : "tag" }, off ? "Left out" : now.has(one.id) ? "Out now" : "Tomorrow"),
+      h("span", { class: off || now.has(one.id) ? "tag" : "tag tag--live" }, off ? "Left out" : now.has(one.id) ? "Out now" : "Tomorrow"),
       button(off ? "Put back" : "Leave out", () => (off ? drop("strike", one.id) : put("strike", one.id, {})).catch(() => {}), { "aria-label": `${off ? "Put back" : "Leave out"} ${one.title}` }),
     );
   });
