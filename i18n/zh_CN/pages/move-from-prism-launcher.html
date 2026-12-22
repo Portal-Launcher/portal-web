@@ -1,0 +1,49 @@
+source: 2a894b87
+title: 从 Prism Launcher 或 MultiMC 搬过来
+keywords: prism launcher 替代, multimc 替代, polymc, 从 prism launcher 换过来, 导入 prism 实例, 导入 multimc 实例, prism launcher 分支, 迁移实例, prism launcher 好友, prism launcher alternative, multimc alternative
+description: Portal Launcher 基于 Prism Launcher 打造。第一次启动时，它会复制你在 Prism Launcher、MultiMC 或 PolyMC 里的实例，你原来的启动器会保留它自己的那份。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">从 Prism Launcher 或 MultiMC 搬过来</h1>
+<p class="lead">Portal Launcher 是一款基于 Prism Launcher 打造的 Minecraft 启动器，所以搬过来只需要一步。第一次启动时，它会找到你电脑上的 Prism Launcher、MultiMC 和 PolyMC，把你的实例连同 Mod、世界和设置整个复制过来。你原来的启动器会保留它自己的那份，所以你随时可以回去。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/help/move-in">迁移是怎么运作的</a></div>
+<p class="dl__meta">免费开源。{{os.names}}{{#os.windowsOnly}} 10 和 11{{/os.windowsOnly}}。版本 {{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="shot guide__shot">{{img p-import sizes="(max-width: 900px) 92vw, 760px" alt="Portal 第一次启动时的导入步骤：它在 Prism Launcher、MultiMC、Modrinth App 和 Minecraft Launcher 里找到了 12 个实例，全部已选中，“导入 12 个实例”按钮随时可以点。"}}</div>
+
+<h2>基于 Prism Launcher 打造</h2>
+<p>Portal 是 <a class="link" href="https://prismlauncher.org" rel="noopener">Prism Launcher</a> 的一个分支，底层发生的很多事情，从安装 Mod 加载器到管理 Java，仍然是 Prism 的成果。Prism Launcher 是 PolyMC 的分支，而 PolyMC 是 MultiMC 的分支，这一系启动器就是从 MultiMC 开始的。Portal 并未获得 Prism Launcher 项目或 MultiMC 的认可，也与它们没有关联。<a class="link" href="/credits">致谢与许可证</a></p>
+
+<h2>会搬过来什么</h2>
+<ul>
+<li>你选中的每个实例，原封不动：Mod、世界、资源包、光影包、截图、游戏选项，以及实例自己的设置。</li>
+<li>如果你愿意，还有你在 Prism Launcher 里的 Minecraft 账户，这样你就不用重新登录。Prism 会保留它自己的那份。</li>
+</ul>
+<p>旧启动器里的东西一样都不会被移走。Portal 只是复制，并把它的实例放在一个自己的文件夹里。</p>
+
+<h2>启动器装在不常见的地方</h2>
+<p>比如放在另一个驱动器上的便携版 MultiMC。在导入画面上，点<strong>在其他文件夹中查找</strong>，把 Portal 指向它。它会自己判断你选的是启动器的数据文件夹、实例文件夹，还是单个实例。你随时可以从游戏库里的<strong>新建实例</strong>再导入一次。</p>
+
+<h2>来了之后有什么新东西</h2>
+<ul>
+<li><strong>一个新窗口。</strong>首页、游戏库、发现、衣橱和好友，“发现”里 Modrinth 和 CurseForge 并排呈现。</li>
+<li><strong>和好友始终一致的整合包。</strong>分享一个实例，你的改动会在好友下次点“开始游戏”时到达他们那里。<a class="link" href="/play-modpacks-with-friends">和好友一起玩整合包</a></li>
+<li><strong>可以先看一眼的更新。</strong>查看某个 Mod 更新会改变什么，锁定一个 Mod，跳过某个版本，以及从历史记录中撤销。</li>
+<li><strong>崩溃之后的帮助。</strong>Portal 会说明出了什么问题并给出修复办法，或者每次关掉一半 Mod，找出导致游戏出问题的那个。</li>
+<li><strong>每个文件只存一份。</strong>用同一个 Mod 文件的实例，在磁盘上共用一份副本。</li>
+</ul>
+<div class="shot guide__shot">{{img library sizes="(max-width: 900px) 92vw, 760px" alt="游戏库，实例分在“Adventures”和“Building”两组里。"}}</div>
+
+<h2>坦白说，有哪些不同</h2>
+<ul>
+<li>Prism Launcher 支持 Windows、macOS 和 Linux。Portal 支持 {{os.names}}{{#os.windowsOnly}} 10 和 11，macOS 和 Linux 版即将回归{{/os.windowsOnly}}。</li>
+<li>Prism Launcher 由一个团队开发。Portal 由一个人开发。</li>
+<li>Prism 的经典窗口仍然随 Portal 一起提供，用于少数只有它才有的功能，比如浏览 Feed The Beast、ATLauncher 和 Technic 的整合包。用 <code>--classic</code> 启动 Portal，就能用它。</li>
+</ul>
+
+<h2>回到原来的启动器</h2>
+<p>你原来的启动器仍然有它自己的一份完整副本。对于你在 Portal 里新建或改动过的实例，把它导出为 <strong>Portal zip</strong>，Prism Launcher 和 MultiMC 都能导入。<a class="link" href="/help/export-and-import">导出和导入整合包</a></p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/faq#prism">简单说说 Portal 和 Prism Launcher</a></div>
+</div></div>

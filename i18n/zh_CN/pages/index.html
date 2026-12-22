@@ -1,0 +1,187 @@
+source: a9010674
+title: Portal Launcher：和好友一起玩整合包的免费 Minecraft 启动器
+ld: home
+description: 一款免费、开源的 Minecraft: Java Edition 启动器，支持 {{os.names}}。从 Modrinth 和 CurseForge 安装整合包，和好友始终玩同一个整合包。
+css: home
+js: home
+body: home
+---
+<section class="step night" data-step data-bed="portal" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Portal 的首页：“Cherry Valley SMP”已准备好开始游戏，下面是你最近在玩的其他整合包。"}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="日落时分的 Minecraft 樱花树林村庄，粉色的樱花树立在河边，背后是群山。"}}</div>
+</div>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
+<h1 class="display"><span class="sr">Portal Launcher。</span>穿过<br>传送门。</h1>
+<p class="lead">Portal Launcher 是一款免费、开源的 Minecraft: Java Edition 启动器，支持 {{os.names}}，专为和好友一起玩整合包而做。从 Modrinth 和 CurseForge 安装整合包，谁分享了整合包，就由谁为所有人更新。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>下载 Windows 版</span></a><a class="btn btn--lg" href="/download">其他下载</a></div>
+<p class="step__meta">免费开源，基于 Prism Launcher 打造。{{#os.windowsOnly}}支持 Windows 10 和 11，macOS 和 Linux 版即将回归{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}。版本 {{release.version}}。<a class="link" href="{{release.setup.url}}" data-download>完整安装程序</a>，{{release.setupSize}}。</p>
+{{^config.signed}}<p class="step__meta step__warn">第一次运行安装程序时，Windows 可能会发出警告。<a class="link" href="/help/check-your-download">为什么会这样，以及如何检查</a></p>{{/config.signed}}
+</div>
+<p class="step__line display display--m" data-line aria-hidden="true">你的世界<br>就在那边。</p>
+</div>
+</section>
+
+<section class="tour" id="tour" data-bed="cherry">
+<div class="wrap">
+<div class="tour__head">
+<h2 class="display display--m arrive">五个地方。<br>一切各有其位。</h2>
+<p class="lead arrive i1">两局游戏之间你要做的一切，都在这五个地方之一。点一个，看看里面有什么。</p>
+</div>
+<div class="tour__tabs" role="tablist" aria-label="启动器的各个部分">
+<button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}首页</button>
+<button type="button" role="tab" id="t-library" aria-controls="tour-view" aria-selected="true" data-tour="library">{{icon library}}游戏库</button>
+<button type="button" role="tab" id="t-discover" aria-controls="tour-view" aria-selected="false" data-tour="discover">{{icon compass}}发现</button>
+<button type="button" role="tab" id="t-wardrobe" aria-controls="tour-view" aria-selected="false" data-tour="wardrobe">{{icon shirt}}衣橱</button>
+<button type="button" role="tab" id="t-friends" aria-controls="tour-view" aria-selected="false" data-tour="friends">{{icon users}}好友</button>
+</div>
+<div class="tour__say" aria-live="polite">
+<p data-say="home" hidden><strong>上次玩的排在最前面。</strong>点“开始游戏”，或者直接回到你离开时的世界或服务器。</p>
+<p data-say="library"><strong>所有实例，按你建的分组排好。</strong>每个实例都有自己的 Mod、世界和设置，互不影响。</p>
+<p data-say="discover" hidden><strong>Modrinth 和 CurseForge 并排呈现。</strong>Mod、整合包、资源包和光影，只显示适合你正在添加内容的实例的那些。</p>
+<p data-say="wardrobe" hidden><strong>你的皮肤、披风和装扮。</strong>穿上试试，转一圈看看，在上面画几笔，然后穿上它。</p>
+<p data-say="friends" hidden><strong>谁在玩什么。</strong>如果是你们共享的整合包，点一下就能加入。</p>
+</div>
+<div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
+<div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="游戏库，实例分在“Adventures”和“Building”两组里。"}}</div>
+<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="首页，最上方是上次玩的整合包。"}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="发现页面，显示来自 Modrinth 的整合包。"}}</template>
+<template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="衣橱，有一个玩家模型和已保存的皮肤。"}}</template>
+<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="好友页面，此刻有两个整合包正在被玩。"}}</template>
+</div>
+</div>
+</section>
+
+<section class="world friends night" data-bed="winter">
+<div class="world__art" aria-hidden="true">{{img w-winter sizes="100vw" alt="夜晚积雪的 Minecraft 村庄，结冰的湖边是一排亮着灯的小屋，头顶是北极光。"}}</div>
+<div class="wrap friends__in">
+<div class="friends__copy">
+<h2 class="display display--m arrive">一个人更新整合包，其他人什么都不用做。</h2>
+<p class="lead arrive i1">分享一个实例，所有人的就会保持一致。推送一项改动，好友下次点“开始游戏”时就有了。</p>
+<p class="friends__fine arrive i2">{{^accounts}}分享和好友功能需要一个免费的 Modrinth 账户。{{/accounts}}{{#accounts}}分享整合包需要一个免费的 Modrinth 账户。好友功能随你的 Portal 账户提供。{{/accounts}}<a class="link" href="/help/share-a-pack">分享是怎么运作的</a></p>
+</div>
+<div class="friends__stack">
+<div class="shot friends__a pan arrive">{{img p-friends sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 720px" alt="好友列表。Novaa 和 KelpForest 正在“Cherry Valley SMP”里，旁边有一个“加入”按钮。"}}</div>
+<div class="shot friends__b arrive i2">{{img p-update sizes="(max-width: 900px) 80vw, 520px" alt="“Cogs and Copper”的一次更新，列出两个新 Mod 和两个更新了版本的 Mod，下面是“以后再说”和“现在升级”两个按钮。"}}</div>
+</div>
+</div>
+</section>
+
+<section class="world mods night" data-bed="copper">
+<div class="world__art" aria-hidden="true">{{img w-copper sizes="100vw" alt="用铜和木头搭成的 Minecraft 工坊，石头地面上摆着巨大的黄铜齿轮和一排灯笼。"}}</div>
+<div class="wrap mods__in">
+<div class="mods__copy">
+<h2 class="display display--m arrive">更新时不用提心吊胆</h2>
+<p class="lead arrive i1">在任何东西改变之前，Portal 会先告诉你哪些会变。如果新版本反而更糟，就换回旧的。</p>
+</div>
+<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="一个 Mod 列表，有八个更新等待处理，还有逐个查看或全部更新的按钮。"}}</div>
+<dl class="trio">
+<div class="arrive"><dt>把某个 Mod 锁定在当前版本</dt><dd>或者只跳过那一个有问题的版本。Portal 不会再为它提醒你。</dd></div>
+<div class="arrive i1"><dt>从历史记录里撤销</dt><dd>每一次添加、更新和移除都会被记下来，都能撤回。</dd></div>
+<div class="arrive i2"><dt>每个文件只存一份</dt><dd>用到同一个 Mod 文件的整合包，共用同一份副本。</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="world crash night" data-bed="nether">
+<div class="world__art" aria-hidden="true">{{img w-nether sizes="100vw" alt="Minecraft 下界里一座挂着灯笼的石桥横跨熔岩湖，周围是绯红森林。"}}</div>
+<div class="wrap crash__in">
+<h2 class="display arrive">崩溃了。<br>原因在这里。</h2>
+<p class="lead arrive i1">Portal 替你读日志，用一句话说清哪里出了问题，再把修复方法放在一个按钮上。</p>
+<div class="crash__panel shot pan arrive">{{img p-crash sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 820px" alt="上次游戏时崩溃了。缺少或过时的必需 Mod：YetAnotherConfigLib。一个按钮提供下载它。"}}</div>
+<p class="crash__more arrive">日志也说不清的时候，Portal 会帮你找出出问题的 Mod：它先关掉一半，你试着进游戏，几轮下来就只剩一个名字。</p>
+</div>
+</section>
+
+<section class="dress" data-bed="still">
+<div class="wrap dress__in">
+<div class="dress__stage" data-skin><canvas tabindex="0" role="application" aria-roledescription="3D 模型" aria-label="一个穿着所选皮肤的 Minecraft 玩家。拖动，或用左右方向键转动它。"></canvas><p class="dress__hint" data-hint>拖动以转动</p></div>
+<div class="dress__copy">
+<h2 class="display display--m arrive">开始游戏前，先试穿皮肤</h2>
+<p class="lead arrive i1">衣橱保存着你的皮肤和披风。转一圈看看，改一个像素，把装扮存起来。试着转转这一个。</p>
+<div class="dress__pick arrive i2" role="radiogroup" aria-label="皮肤" data-skins></div>
+<div class="dress__poses arrive i3" role="radiogroup" aria-label="姿势" data-poses></div>
+</div>
+</div>
+</section>
+
+<section class="looks" data-bed="still">
+<div class="wrap">
+<div class="looks__head">
+<div><h2 class="display display--m arrive">按你的喜好来</h2>
+<p class="lead arrive i1">七种颜色，深色或浅色。选一个，这个页面也会跟着变。</p></div>
+<div class="looks__tools arrive i2">
+<div class="looks__dots" role="radiogroup" aria-label="强调色" data-accents></div>
+<div class="seg" role="radiogroup" aria-label="主题" data-themes><button type="button" role="radio" data-theme-set="dark">{{icon moon}}深色</button><button type="button" role="radio" data-theme-set="light">{{icon sun}}浅色</button></div>
+</div>
+</div>
+<div class="looks__shot shot pan arrive" data-look data-pan="0.27">{{img look-dark-portal sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="采用所选颜色和主题的 Portal 首页。"}}</div>
+</div>
+</section>
+
+<section class="world move night" data-bed="still">
+<div class="world__art" aria-hidden="true">{{img w-castle sizes="100vw" alt="日落时分山坡上的 Minecraft 城堡，有石桥、瀑布和一条点着灯笼的小路。"}}</div>
+<div class="wrap move__in">
+<div class="move__copy">
+<h2 class="display display--m arrive">什么都能带过来</h2>
+<p class="lead arrive i1">第一次启动时，Portal 会找到你已经装好的启动器，并提出把你的实例连同世界一起复制过来。原来的保持原样。</p>
+<ul class="move__list arrive" aria-label="Portal 可以从这些启动器导入">
+<li>Prism Launcher</li><li>MultiMC</li><li>PolyMC</li><li>Modrinth App</li><li>CurseForge</li><li>Minecraft Launcher</li><li>GDLauncher</li><li>ATLauncher</li><li>XMCL</li><li>Technic</li>
+</ul>
+<p class="arrive"><a class="link" href="/help/move-in">迁移是怎么运作的</a></p>
+</div>
+<div class="move__shot shot pan arrive i1" data-pan="0">{{img p-import sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 46vw" alt="Portal 首次启动时的导入步骤：在 Prism Launcher、MultiMC、Modrinth App 和 Minecraft Launcher 中找到 12 个实例，已全部选中，“导入 12 个实例”按钮可以点了。"}}</div>
+</div>
+</section>
+
+<section class="rest" data-bed="still">
+<div class="wrap rest__in">
+<h2 class="display display--s arrive">它还能做的八件事</h2>
+<dl class="rest__list">
+<div><dt>替你准备 Java</dt><dd>每个 Minecraft 版本对应的 Java，需要时自动下载。</dd></div>
+<div><dt>让你的选项保持一致</dt><dd>改一次按键绑定，所有实例都会用上。</dd></div>
+<div><dt>备份世界</dt><dd>点一下，就把世界的副本存起来，随时可以还原。</dd></div>
+<div><dt>检测你的服务器</dt><dd>开始游戏前，就能看到哪些服务器在线、人有多少。</dd></div>
+<div><dt>记住你常用的 Mod</dt><dd>把每次都会加的那些存下来，之后一次全部加上。</dd></div>
+<div><dt>调校游戏的启动方式</dt><dd>运行加速会为实例挑选 Java 设置和更快的显卡，并记录每次启动的用时。在你打开之前，它是关闭的。</dd></div>
+<div><dt>什么都找得到</dt><dd>一次搜索就能覆盖你的实例、世界、服务器、Mod、设置，以及 Portal 能做的一切。</dd></div>
+<div><dt>告诉 Discord，如果你愿意</dt><dd>在你打开它并填入一个 Discord 应用 ID 之前，它是关闭的。打开后，那里的好友就能看到你在玩什么。</dd></div>
+</dl>
+<p class="rest__more arrive">还在挑？<a class="link" href="/best-minecraft-launcher">2026 年最好的 Minecraft 启动器</a>把 Portal 和 Modrinth App、CurseForge App、Prism Launcher、GDLauncher 以及官方启动器放在一起比较，并说明各自在什么情况下更合适。</p>
+</div>
+</section>
+
+<section class="trust" data-bed="still">
+<div class="wrap trust__in">
+<h2 class="display display--s arrive">你可以自己查证</h2>
+<dl class="trust__list">
+<div class="arrive"><dt>{{icon code}}开源</dt><dd>GPL-3.0 许可，和它所基于的 Prism Launcher 一样。每个版本都用你能读到的代码公开构建。</dd><dd><a class="link" href="https://github.com/{{config.repo}}">源代码</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}没有广告，没有追踪器</dt><dd>没有付费版，没有要买的东西。Portal 只和它需要的服务通信，这些服务全都列了出来{{#accounts}}，还写明了你的游戏统计会保存什么，以及关掉它的开关{{/accounts}}。</dd><dd><a class="link" href="/help/what-is-sent">Portal 发送什么，发给谁</a></dd></div>
+<div class="arrive i2"><dt>{{icon folder}}你的文件始终是你的</dt><dd>实例就是你电脑上的普通文件夹。世界、Mod 和截图都在你会去找的地方。</dd><dd><a class="link" href="/help/move-in">把你的实例搬过来</a></dd></div>
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}坦白说明那个警告</dt><dd>安装程序还没有代码签名，所以 Windows 会在运行前先问你。每个版本都附有校验和，可以拿来比对{{#config.signPath}}，代码签名政策也说明了签名将如何进行{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">检查你的下载</a>{{#config.signPath}} · <a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}已签名，可查验</dt><dd>{{#config.signPath}}免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 颁发。{{/config.signPath}}{{^config.signPath}}Portal 的 Windows 文件已签名。{{/config.signPath}}每个版本也都附有校验和，可以拿来比对。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">代码签名政策</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">检查你的下载</a></dd></div>{{/config.signed}}
+</dl>
+<div class="proof arrive">
+{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> 次下载</span><span>GitHub 上 <strong data-gh="stars">{{github.starsText}}</strong> 颗星</span></p>{{/github}}
+<p class="proof__ask">喜欢吗？在 GitHub 上点一颗星，能帮其他玩家找到 Portal。想提问、分享整合包，或者说说接下来该做什么，就来 Discord。</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}在 GitHub 上点星</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}加入 Discord</a></div>
+</div>
+</div>
+</section>
+{{#said}}<section class="said" data-bed="still" aria-labelledby="said">
+<div class="wrap said__in">
+<h2 class="display display--s arrive" id="said">玩家怎么说</h2>
+{{said}}
+<p class="said__more arrive">用过了吗？<a class="link" href="{{config.discord}}" rel="noopener">在 Discord 上告诉我们</a></p>
+</div>
+</section>{{/said}}
+
+<section class="world last night" data-bed="night">
+<div class="world__art last__art" aria-hidden="true">{{img w-portal sizes="100vw" alt="夜晚黑暗森林中，一座石框下界传送门发出紫色的光。"}}</div>
+<div class="wrap last__in">
+<h2 class="display arrive">传送门的另一边<br>见</h2>
+<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>下载 Windows 版</span></a><a class="btn btn--lg" href="/help/install">如何安装</a></div>
+<p class="step__meta arrive i2">版本 {{release.version}}，{{release.day}}。<a class="link" href="{{release.setup.url}}" data-download>完整安装程序</a>，{{release.setupSize}}。</p>
+</div>
+</section>

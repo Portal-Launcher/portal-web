@@ -1,0 +1,79 @@
+source: 2ba475ca
+title: Portal LauncherとPrism Launcherの比較
+seo: Portal LauncherとPrism Launcherの比較：フォークで加わったもの
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: portal launcher prism launcher 比較, prism launcher 代わり, prism launcher 違い, prism launcher フォーク, prism launcher フレンド, prism launcher shared instances, prism launcher 新しいUI, prism launcher modrinth 共有, multimc 代わり, polymc 代わり, prism launcher alternative
+description: Portal LauncherはPrism Launcherをベースにしています。引き継いだもの、加えたもの（共有パック、フレンド、クラッシュ時の手助け、新しい画面）、そしてPrismのほうが向いている場合。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal LauncherとPrism Launcherの比較</h1>
+<p class="lead">Portal LauncherはPrism Launcherをベースにしているので、Prismにできることはそのまま使えます。別々の起動構成、すべてのModローダー、自動で用意されるJava、ModrinthとCurseForgeのMod。そのうえで、新しい画面、ModrinthのShared Instancesでフレンドのグループ全員が同じ状態に保てるパック、フレンドリスト、クラッシュ時の手助け、入れる前に内容を読めるModのアップデートを加えています。Prismは{{#os.windowsOnly}}今すでにmacOSとLinuxで動き、{{/os.windowsOnly}}チームで開発されています。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/move-from-prism-launcher">Prismから移る</a></div>
+<p class="dl__meta">{{updated}}更新。各ランチャーの公式サイトで確認しています。</p>
+<p class="dl__meta">無料・オープンソース。{{os.names}}{{#os.windowsOnly}} 10と11{{/os.windowsOnly}}。バージョン{{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="compare" role="region" aria-label="Portal LauncherとPrism Launcherの比較表" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">項目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Prism Launcher</th></tr></thead>
+<tbody>
+<tr><th scope="row">価格と広告</th><td>無料、広告なし</td><td>無料、広告なし</td></tr>
+<tr><th scope="row">オープンソース</th><td>はい、GPL-3.0</td><td>はい、GPL-3.0</td></tr>
+<tr><th scope="row">対応システム</th><td>{{#os.windowsOnly}}Windows 10と11。macOSとLinuxは対応を再開予定{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows、macOS、Linux</td></tr>
+<tr><th scope="row">ModとModパックの入手元</th><td>ModrinthとCurseForgeをまとめて検索。クラシックウィンドウではFTB、ATLauncher、Technicも</td><td>Modrinth、CurseForge、ATLauncher、Technic、FTB</td></tr>
+<tr><th scope="row">Modローダー</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt、LiteLoader</td></tr>
+<tr><th scope="row">画面</th><td>ホーム、ライブラリ、探す、クローゼット、フレンドからなる新しい画面。必要ならクラシックウィンドウも</td><td>クラシックウィンドウ</td></tr>
+<tr><th scope="row">ModrinthのShared Instances</th><td>はい</td><td>いいえ</td></tr>
+<tr><th scope="row">フレンドリスト</th><td>はい</td><td>いいえ</td></tr>
+<tr><th scope="row">クラッシュ後の手助け</th><td>原因を一文で伝え、直し方をボタンで示す。または原因のModを探す</td><td>ゲームのログ</td></tr>
+<tr><th scope="row">Modのアップデート</th><td>先に内容を読める、バージョンを固定、1つ飛ばす、履歴から元に戻す</td><td>アップデートを確認し、入れるものを選ぶ</td></tr>
+<tr><th scope="row">スキンとマント</th><td>3Dモデルとドット絵ペイントのあるクローゼット</td><td>スキンとマントの変更</td></tr>
+<tr><th scope="row">開発</th><td>1人、趣味で</td><td>ボランティアのチーム</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Prism Launcher 12.0.0、2026年12月時点。出典はページの最後にあります。</p>
+
+<h2>PortalがPrismから引き継いでいるもの</h2>
+<p>PortalはPrism Launcherのフォークで、Prism LauncherはPolyMCとMultiMCの流れをくんでいます。そのため、中で動いているエンジンはPrismのものです。それぞれが自分のModと設定を持つ起動構成、あらゆるMinecraftのバージョン、あらゆるバージョンのFabric、Forge、NeoForge、Quilt、MinecraftのバージョンごとにダウンロードされるJava、起動構成ごとのメモリとJava、そしてMicrosoft自身のページで行うMicrosoftのサインイン。Portalは別のプロジェクトです。Prism Launcherのチームが作ったり、推奨したり、サポートしたりしているものではないので、Portalの問題はPortalに寄せてください。<a class="link" href="/credits">クレジットとライセンス</a></p>
+
+<h2>Portalが加えているもの</h2>
+<ul>
+<li><strong>共有パック。</strong>ModrinthのShared Instancesで起動構成を一度共有します。変更すると、フレンドは次に「プレイ」を押したときにはもうその変更を受け取っています。<a class="link" href="/modrinth-shared-instances">Prism系ランチャーでModrinthのShared Instancesを使う</a></li>
+<li><strong>フレンドリスト。</strong>Modrinthのフレンドが、ゲーム中の人から順に、遊んでいるパックと一緒に並びます。</li>
+<li><strong>クラッシュ時の手助け。</strong>Portalがログを読み、何が起きたかを一文で伝え、直し方をボタンで示します。ログに原因が書かれていないときは、Modを半分ずつオフにして、原因のModを見つけます。<a class="link" href="/help/fix-a-crash">クラッシュを直す</a></li>
+<li><strong>内容を読めるModのアップデート。</strong>何が変わるかを確認し、Modを今のバージョンに固定し、1つのバージョンを飛ばし、履歴から元に戻せます。<a class="link" href="/help/update-mods">Modをアップデートする</a></li>
+<li><strong>ファイルは1つずつ。</strong>複数の起動構成で使うMod、リソースパック、シェーダーは、1つだけ保存されます。</li>
+<li><strong>新しい画面。</strong>ホーム、ライブラリ、探す、クローゼット、フレンドの5つの場所。クラシックウィンドウも<code>--classic</code>で今まで通り使えます。<a class="link" href="/help/find-your-way">何でも見つける</a></li>
+</ul>
+
+<h2>Prism Launcherのほうが向いている場合</h2>
+<ul>
+{{#os.windowsOnly}}<li>MacやLinuxを使っている。Portalはまだ出ていません。</li>{{/os.windowsOnly}}
+<li>クラシックウィンドウだけでいい。</li>
+<li>LiteLoaderが必要な古いパックを遊ぶ。</li>
+<li>1人が作るランチャーより、チームが作るランチャーを使いたい。</li>
+</ul>
+
+<h2>Prismからの移行はワンステップ</h2>
+<p>Portalは初回起動時にPrism Launcherを見つけ、起動構成をMod、ワールド、設定ごとまるごとコピーすることを提案します。アカウントもコピーされるので、サインインし直す必要はありません。Prismは自分のコピーをそのまま持っているので、いつでも戻れます。<a class="link" href="/move-from-prism-launcher">Prism LauncherやMultiMCから移る</a></p>
+
+<h2>Portal LauncherはPrism Launcherのフォークですか？</h2>
+<p>はい。Portal Launcherは、新しい画面と独自の機能を持つPrism Launcherのフォークです。別のプロジェクトで、Prism Launcherのチームとは関係がなく、推奨も受けていません。</p>
+
+<h2>Prism LauncherはModrinthのShared Instancesに対応していますか？</h2>
+<p>いいえ。2026年12月に公開されたPrism Launcher 12.0.0の時点で、PrismはShared Instancesに対応しておらず、PrismのGitHubに対応を求めるリクエストが出ています。PrismをベースにしたPortal Launcherは対応しています。</p>
+
+<h2>Portal LauncherとPrism Launcherを並行して使えますか？</h2>
+<p>はい。PortalはPrismの起動構成を移動せずにコピーし、それぞれのランチャーが自分のフォルダーを持つので、両方とも使い続けられます。</p>
+
+<h2>出典</h2>
+<ul>
+<li><a class="link" href="https://prismlauncher.org" rel="noopener">Prism Launcherの公式サイト</a>と<a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">12.0.0のリリースノート</a></li>
+<li>Prismの<a class="link" href="https://prismlauncher.org/wiki/getting-started/download-modpacks/" rel="noopener">パックの入手元</a>と<a class="link" href="https://prismlauncher.org/wiki/help-pages/loader-mods/" rel="noopener">Modローダー</a></li>
+<li>PrismのGitHubにある<a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">Modrinthでパックを共有する機能のリクエスト</a></li>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">ModrinthのShared Instances</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/help/move-in">引っ越しのしくみ</a></div>
+</div></div>

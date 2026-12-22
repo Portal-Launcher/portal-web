@@ -21,10 +21,12 @@ test("there are pages", opt, () => assert.ok(pages.length > 40, `${pages.length}
 
 test("every page says its language, has one title and one main heading", opt, () => {
   for (const [name, html] of pages) {
-    assert.match(html, /<html[^>]* lang="en"/, name);
+    // the language is its own (test/i18n.test.mjs checks which)
+    assert.match(html, /<html[^>]* lang="[a-z]{2}(-[A-Za-z]+)?"/, name);
     assert.equal((html.match(/<title>/g) ?? []).length, 1, `${name}: title`);
-    // the account pages hold several states in one file, each with its heading, and show one at a time
-    const n = (html.match(/<h1[\s>]/g) ?? []).length,
+    // the account pages hold several states in one file, each with its heading, and show one at a time; and what a
+    // <template> holds is not on the page until a script puts it there (the 404 page's other languages)
+    const n = (html.replace(/<template[^]*?<\/template>/g, "").match(/<h1[\s>]/g) ?? []).length,
       states = ["admin.html", "signin.html", "stats.html", "account.html"].includes(name);
     assert.ok(states ? n >= 1 : n === 1, `${name}: ${n} h1`);
   }

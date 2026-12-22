@@ -1,0 +1,71 @@
+source: 4fb3fb25
+title: Portal Launcher vs GDLauncher
+seo: Portal Launcher vs GDLauncher: anúncios, código aberto e compartilhamento
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: portal launcher vs gdlauncher, alternativa ao gdlauncher, gdlauncher vs, gdlauncher carbon, gdlauncher código aberto, gdlauncher é open source, gdlauncher anúncios, gdlauncher compartilhar instância, gdlauncher modpack com amigos, alternativa ao gdlauncher de código aberto, gdlauncher alternative
+description: O Portal Launcher e o GDLauncher instalam modpacks do Modrinth e do CurseForge. As diferenças entre eles em anúncios, código aberto, compartilhamento de packs com os amigos e sistemas.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal Launcher vs GDLauncher</h1>
+<p class="lead">O Portal Launcher e o GDLauncher são launchers de Minecraft gratuitos que instalam mods e modpacks do Modrinth e do CurseForge. O Portal é de código aberto, não tem anúncios e mantém um pack compartilhado igual para os seus amigos conforme você o muda. O GDLauncher {{#os.windowsOnly}}já roda no macOS e no Linux, {{/os.windowsOnly}}mostra um banner de anúncio e compartilha um pack como um código para uma cópia que expira.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Baixar o Portal Launcher</a><a class="btn btn--lg" href="/compare">Comparar todos os launchers</a></div>
+<p class="dl__meta">Atualizado em {{updated}}, conferido no site de cada launcher.</p>
+<p class="dl__meta">Gratuito e de código aberto. {{os.names}}{{#os.windowsOnly}} 10 e 11{{/os.windowsOnly}}. Versão {{release.version}}.</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="compare" role="region" aria-label="Portal Launcher e GDLauncher lado a lado" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">O quê</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">GDLauncher</th></tr></thead>
+<tbody>
+<tr><th scope="row">Preço</th><td>Gratuito, nada para comprar</td><td>Gratuito, sem versão premium</td></tr>
+<tr><th scope="row">Anúncios</th><td>Nenhum</td><td>Um banner de anúncio no aplicativo</td></tr>
+<tr><th scope="row">Código-fonte</th><td>Código aberto, GPL-3.0</td><td>Código disponível sob a Business Source License 1.1, que não é uma licença de código aberto</td></tr>
+<tr><th scope="row">Sistemas</th><td>{{#os.windowsOnly}}Windows 10 e 11. O macOS e o Linux vão voltar{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows, macOS, Linux</td></tr>
+<tr><th scope="row">Mods e packs de</th><td>Modrinth e CurseForge</td><td>Modrinth e CurseForge</td></tr>
+<tr><th scope="row">Carregadores de mods</th><td>Fabric, Forge, NeoForge, Quilt</td><td>Fabric, Forge, NeoForge, Quilt</td></tr>
+<tr><th scope="row">Compartilhar um pack com os amigos</th><td>Um pack compartilhado que fica em dia. Suas mudanças chegam aos amigos na próxima vez que eles apertarem Jogar</td><td>Um código para uma cópia do pack. Ele expira depois de 1 ou 7 dias, e uma mudança precisa de um código novo</td></tr>
+<tr><th scope="row">Lista de amigos</th><td>Sim</td><td>Não</td></tr>
+<tr><th scope="row">Rodar um servidor</th><td>Não</td><td>Sim, pelo launcher</td></tr>
+<tr><th scope="row">Feito a partir de</th><td>Prism Launcher</td><td>Código próprio, uma reescrita do antigo GDLauncher</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Conferido no site e no código-fonte do próprio GDLauncher em dezembro de 2026. As fontes estão no fim da página.</p>
+
+<h2>Compartilhar um pack com os amigos</h2>
+<p>Essa é a maior diferença. No GDLauncher, compartilhar gera um código para um retrato da sua instância naquele momento. Um amigo cola o código e recebe uma cópia. O código expira depois de um dia, ou de uma semana se você escolher, e quando você muda o pack, gera um código novo e todo mundo instala de novo.</p>
+<p>No Portal, você compartilha o pack uma vez, pelas Shared Instances do Modrinth. Quando você adiciona, remove ou atualiza um mod, aperta Publicar atualização, e cada amigo recebe a mudança na próxima vez que apertar Jogar. Eles podem ler antes o que mudou, e ninguém instala nada duas vezes. Amigos no Modrinth App podem entrar no mesmo pack. <a class="link" href="/play-modpacks-with-friends">Jogue modpacks com os amigos</a></p>
+
+<h2>Código aberto</h2>
+<p>O Portal Launcher é GPL-3.0, como o Prism Launcher e, antes dele, o MultiMC. Qualquer pessoa pode ler, compilar e mudar o código, e cada versão é gerada em público pelo GitHub Actions a partir de um commit que você pode ler. O código do GDLauncher atual é publicado sob a Business Source License 1.1. Dá para ler, mas não é uma licença de código aberto, e o antigo GDLauncher de código aberto foi descontinuado.</p>
+
+<h2>Quando o GDLauncher é a melhor escolha</h2>
+<ul>
+{{#os.windowsOnly}}<li>Você usa Mac ou Linux, onde o Portal ainda não saiu.</li>{{/os.windowsOnly}}
+<li>Você quer criar e rodar um servidor de Minecraft pelo próprio launcher.</li>
+<li>Você quer mandar para alguém uma cópia avulsa de um pack sem que nenhum de vocês tenha uma conta. A exportação para zip do GDLauncher não precisa de conta.</li>
+</ul>
+
+<h2>Vindo do GDLauncher</h2>
+<p>Na primeira vez que o Portal abre, ele procura o GDLauncher e lista as instâncias da pasta de dados dele, com a versão do Minecraft e o carregador de mods de cada uma. Escolha as que quiser e o Portal copia, com mods, mundos, pacotes de recursos e configurações. O GDLauncher fica com a cópia dele. <a class="link" href="/help/move-in">Traga tudo de outro launcher</a></p>
+
+<h2>O GDLauncher é de código aberto?</h2>
+<p>O GDLauncher atual tem o código disponível sob a Business Source License 1.1, que não é uma licença de código aberto. O antigo GDLauncher de código aberto foi descontinuado. O Portal Launcher é de código aberto, sob a GPL-3.0.</p>
+
+<h2>O GDLauncher tem anúncios?</h2>
+<p>O GDLauncher diz que mostra um único banner de anúncio no aplicativo e que não tem versão paga. O Portal Launcher não tem anúncios.</p>
+
+<h2>O GDLauncher consegue manter um modpack sincronizado com os amigos?</h2>
+<p>Não. O GDLauncher compartilha uma cópia do pack por um código que expira, então as mudanças seguintes precisam ser compartilhadas de novo. O Portal Launcher mantém um pack compartilhado em dia pelas Shared Instances do Modrinth.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a class="link" href="https://gdlauncher.com" rel="noopener">O site do GDLauncher</a>, sobre preço, sistemas, código-fonte, carregadores de mods e servidores</li>
+<li><a class="link" href="https://gdlauncher.com/best-minecraft-launcher/" rel="noopener">O guia do próprio GDLauncher</a>, sobre o banner de anúncio e não ter versão premium</li>
+<li><a class="link" href="https://github.com/gorilla-devs/GDLauncher-Carbon" rel="noopener">O código-fonte do GDLauncher</a>, sobre a licença e o antigo GDLauncher</li>
+<li><a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">Share an instance</a> e <a class="link" href="https://gdlauncher.com/guides/import-an-instance" rel="noopener">import an instance</a>, dos guias do GDLauncher</li>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">As Shared Instances do Modrinth</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Baixar o Portal Launcher</a><a class="btn btn--lg" href="/best-minecraft-launcher">O melhor launcher para 2026</a></div>
+</div></div>

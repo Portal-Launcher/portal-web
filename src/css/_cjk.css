@@ -1,0 +1,37 @@
+/* What Chinese, Japanese and Korean pages add to site.css (site-cjk.css). Each rule hangs off the page's own
+   language, :root:lang(), so one stylesheet serves all three. */
+
+/* Chinese, Japanese and Korean use the system's own fonts: a web font for them is megabytes. Latin letters keep
+   Inter and Anton. A heading's Han, kana or Hangul comes from the system's bold gothic, drawn at three quarters of
+   the size: Anton's capitals fill far less of their em than a CJK character fills of its own, so at the same size the
+   characters would stand half again as tall as the Latin beside them. The faces are named by every name the systems
+   give them (full name and PostScript name), so each of Windows, macOS, iOS, Android and Linux finds its own. */
+@font-face { font-family: "Hans Display"; src: local("PingFang SC Semibold"), local("PingFangSC-Semibold"), local("Microsoft YaHei Bold"), local("MicrosoftYaHei-Bold"), local("Noto Sans CJK SC Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans SC Bold"), local("NotoSansSC-Bold"), local("Source Han Sans SC Bold"), local("SourceHanSansSC-Bold"); size-adjust: 76%; unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "Jpan Display"; src: local("Hiragino Sans W6"), local("HiraginoSans-W6"), local("Hiragino Kaku Gothic ProN W6"), local("HiraginoKakuGothicProN-W6"), local("Yu Gothic Bold"), local("YuGothic-Bold"), local("Meiryo Bold"), local("Meiryo-Bold"), local("Noto Sans CJK JP Bold"), local("NotoSansCJKjp-Bold"), local("Noto Sans JP Bold"), local("NotoSansJP-Bold"); size-adjust: 76%; unicode-range: U+2E80-2FFF, U+3000-30FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "Kore Display"; src: local("Apple SD Gothic Neo Bold"), local("AppleSDGothicNeo-Bold"), local("Malgun Gothic Bold"), local("MalgunGothicBold"), local("Noto Sans CJK KR Bold"), local("NotoSansCJKkr-Bold"), local("Noto Sans KR Bold"), local("NotoSansKR-Bold"); size-adjust: 76%; unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+FF00-FFEF; }
+:root:lang(zh-Hans) {
+  --sans: Inter, "Inter Fallback", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+  --display: Anton, "Hans Display", "Anton Fallback", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+:root:lang(ja) {
+  --sans: Inter, "Inter Fallback", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", system-ui, sans-serif;
+  --display: Anton, "Jpan Display", "Anton Fallback", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+:root:lang(ko) {
+  --sans: Inter, "Inter Fallback", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", system-ui, sans-serif;
+  --display: Anton, "Kore Display", "Anton Fallback", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+/* These scripts have no capitals to force and are never spaced out: letter-spacing pulls a word's characters apart,
+   and an uppercase label would turn only its Latin words into shouting. The tracking on the site's small labels is
+   set in many places, so it is undone here in one. */
+:root:is(:lang(zh-Hans), :lang(ja), :lang(ko)) :where(body *) { letter-spacing: 0 !important; text-transform: none !important; }
+/* characters stand taller than letters, so lines need a little more room */
+:root:is(:lang(zh-Hans), :lang(ja), :lang(ko)) body { line-height: 1.7; }
+:root:is(:lang(zh-Hans), :lang(ja), :lang(ko)) .display { line-height: 1.12; }
+:root:is(:lang(zh-Hans), :lang(ja), :lang(ko)) :is(.prose, .legal) { line-height: 1.8; }
+/* Japanese headings break between phrases (auto-phrase, where the browser can); Korean keeps each word whole, as
+   Korean is written with spaces between words */
+:root:lang(ja) :is(h1, h2, h3, .display, .lead) { word-break: auto-phrase; }
+:root:lang(ko) { word-break: keep-all; }
+:root:is(:lang(zh-Hans), :lang(ja)) { line-break: strict; }
+

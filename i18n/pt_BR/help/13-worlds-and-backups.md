@@ -1,0 +1,66 @@
+source: ccc6c1a1
+title: Mundos e backups
+section: Seu jogo
+description: Onde ficam os seus mundos, como fazer backup de um e voltar para uma cópia anterior, e como passar um mundo de uma instância para outra.
+keywords: backup, cópia de segurança, saves, arquivos de save, restaurar, mundo perdido, mundo corrompido, mundo excluído, mundo apagado, importar um mundo, copiar um mundo, pasta do mundo, mapa, quick play, jogo rápido
+---
+Cada instância tem os seus próprios mundos. Eles ficam na aba **Mundos** da instância, com o modo de jogo, o tamanho e quando você jogou neles pela última vez.
+
+![A aba Mundos de uma instância, com um cartão para cada mundo. Cada cartão tem os botões Jogar e Fazer backup, e há um botão Importar um mundo acima deles.](worlds)
+
+## Fazer backup de um mundo
+
+Aperte **Fazer backup** no cartão do mundo. O Portal faz uma cópia do mundo como ele está agora e a guarda com a instância.
+
+Um backup é um zip comum do mundo, então pode ser importado em qualquer lugar que aceite o zip de um mundo. Se o mundo não mudou desde o último backup, nenhuma cópia nova é feita.
+
+## Fazer backup antes de cada início
+
+O Portal pode fazer isso por você. Fica desligado até você ligar, em cada instância que deve ter isso.
+
+1. Abra a instância e vá na aba **Configurações** dela.
+2. Em **Backups de mundos**, ligue **Fazer backup dos mundos antes de cada início**.
+3. Ajuste **Backups a manter** para 3, 5, 10 ou 20.
+
+Só os mundos que mudaram desde o último backup são copiados. O número vale para cada mundo. Os backups mais antigos são excluídos para abrir espaço, menos os que você mesmo fez com **Fazer backup**.
+
+## Voltar para um backup
+
+1. Abra o menu do mundo no cartão dele e escolha **Restaurar um backup**.
+2. Escolha o momento para onde voltar.
+3. Aperte **Restaurar**.
+
+Antes, o mundo como está agora é salvo como um backup novo, então a própria restauração pode ser desfeita.
+
+## Jogar num mundo na hora
+
+**Jogar** no cartão de um mundo inicia o jogo e abre esse mundo, sem passar pela tela de título. Entrar direto num mundo precisa de uma versão do Minecraft nova o bastante para aceitar o pedido. Numa versão mais antiga, abra o mundo pelo menu do próprio jogo.
+
+Para uma instância sempre abrir o mesmo mundo, vá na aba **Configurações** dela e ajuste **Quando o jogo inicia** para **Um mundo**. Essa escolha só aparece quando o Minecraft da instância aceita isso.
+
+## Trazer um mundo
+
+Aperte **Importar um mundo** e escolha um `.zip`, ou solte a pasta de um mundo ou um `.zip` em qualquer lugar da aba Mundos.
+
+## Copiar um mundo para outra instância
+
+Abra o menu do mundo e escolha **Copiar para outra instância**. O original fica onde está.
+
+> Mundos abertos num Minecraft mais novo não podem voltar para um mais antigo. Copie o mundo, e guarde o original, antes de testá-lo numa versão mais nova.
+
+## Excluir um mundo
+
+Escolha **Excluir** no menu do mundo. O mundo não é jogado fora: ele vai para os backups da instância, e o Portal oferece **Desfazer**. Mais tarde, o botão **Excluídos** na aba Mundos lista os mundos que você excluiu, com um **Restaurar** para cada um.
+
+Um mundo não pode ser excluído enquanto o jogo está com ele aberto.
+
+## Onde ficam os arquivos
+
+| O quê | Onde |
+|---|---|
+| Mundos | A pasta `saves` dentro da pasta `minecraft` da instância, que em algumas instâncias se chama `.minecraft` |
+| Backups | A pasta `backups\worlds` dentro da pasta da instância, uma pasta para cada mundo |
+
+**Abrir pasta** no menu de um mundo vai direto para ela. Como os backups ficam dentro da instância, excluir a instância também os exclui. Para ter uma cópia a salvo disso, [exporte a instância](/help/export-and-import) com os mundos dela, ou copie os zips de backup para outro lugar.
+
+**Configurações**, depois **Armazenamento**, mostra quanto espaço todos os seus backups ocupam.

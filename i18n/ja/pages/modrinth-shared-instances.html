@@ -1,0 +1,75 @@
+source: 7d18e140
+title: Prism系ランチャーでModrinthのShared Instancesを使う
+seo: Prism系ランチャーでModrinthのShared Instancesを使う
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: modrinth shared instances, shared instances, modrinth 共有, modrinth 起動構成 共有, prism launcher shared instances, shared instances prism launcher, modrinth 共有リンク, modrinth.com/share, Modパック アップデート 配信, 共有 Modパック, multimc 共有, packwiz 代わり, 起動構成 フレンド 同期, Modパック 友達 同期
+description: Portal Launcherは、ModrinthのShared InstancesをPrismベースのランチャーで使えるようにします。パックを一度共有してアップデートを配信すれば、PortalやModrinth Appのフレンドも最新に保たれます。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Prism系ランチャーでModrinthのShared Instancesを使う</h1>
+<p class="lead">Shared Instancesは、ひとつのModパックをグループ全員で同じに保つためのModrinthのサービスです。オーナーが起動構成を共有してアップデートを配信すると、ほかの全員は次に遊ぶときにそれを受け取ります。ModrinthはこれをModrinth App向けに作りました。Prism Launcherは対応していません。Prism LauncherをベースにしたPortal Launcherは対応しているので、Prismの起動構成、すべてのModローダー、CurseForgeのModに加えて、Shared Instancesも使えます。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/help/share-a-pack">パックを共有</a></div>
+<p class="dl__meta">{{updated}}更新。各ランチャーの公式サイトで確認しています。</p>
+<p class="dl__meta">無料・オープンソース。{{os.names}}{{#os.windowsOnly}} 10と11{{/os.windowsOnly}}。バージョン{{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="shot guide__shot">{{img p-share sizes="(max-width: 900px) 92vw, 760px" alt="Portal Launcherの共有パックのウィンドウの「アップデート」タブ。バージョン14からの3つの変更が並び、メモの入力欄と「4人のメンバーにアップデートを配信」ボタンがあります。"}}</div>
+
+<h2>Shared Instancesとは</h2>
+<p>Modrinthは2026年7月24日にShared Instancesを発表しました。起動構成に「共有」タブができ、Modrinthの名前かリンクで人を招待すると、相手はほかのパックと同じようにそのパックをインストールします。自分の側で変更すると、アプリは自分のほうが相手より新しいことを表示し、変更を配信できます。メンバーは次にパックを起動したときにそれを受け取り、先に何が変わったかを確認することもできます。メンバーはオーナーの内容を変えられませんが、その上に自分のものを追加できます。共有には無料のModrinthアカウントが必要です。</p>
+
+<h2>なぜPrism系ランチャーなのか</h2>
+<p>Prism Launcherと、その前のMultiMCは、Modで遊ぶ多くのプレイヤーが使っているランチャーです。シンプルな起動構成、どのバージョンのどのModローダーでも使えること、起動構成ごとのJavaとメモリ、いくつものところから入れられるパック。Portalが出るまでは、Shared Instancesを使うには、それを手放してModrinthからしかインストールできないModrinth Appに移るしかありませんでした。PrismのGitHubにはこの機能の要望がありますが、2026年12月にリリースされたPrism Launcher 12.0.0にはまだありません。</p>
+<p>Portal LauncherはPrism Launcherのフォークです。Modrinth Appと同じShared Instancesサービスとやり取りするので、Prism系のランチャーを使い続けながら、全員でそろったままのパックを共有できます。<a class="link" href="/portal-vs-prism-launcher">PortalとPrism Launcherの比較</a></p>
+
+<h2>Portalでのしくみ</h2>
+<ol class="guide__steps">
+<li><strong>Modrinthにサインインします。</strong>「フレンド」ページから行います。サインインは、ブラウザーでModrinth自身のページから行います。</li>
+<li><strong>共有します。</strong>起動構成を開いて「共有」を押します。ModrinthのModは名前を伝えるだけで、アップロードはしません。それ以外のもの（CurseForgeのModや手動で追加したjarなど）は一度だけアップロードします。</li>
+<li><strong>招待します。</strong>Modrinthの名前で招待するか、招待リンクをコピーします。<code>modrinth.com/share</code>のリンクは、Portalのどこに貼り付けても読み取られます。</li>
+<li><strong>アップデートを配信します。</strong>いつもどおりパックを変更してから「アップデートを配信」を押します。必要なら、何を変えたかを一言添えられます。</li>
+<li><strong>フレンドも最新になります。</strong>フレンドが「プレイ」を押すたびにPortalがパックを確認し、ゲームが始まる前にアップデートを適用します。</li>
+</ol>
+<p><a class="link" href="/help/share-a-pack">パックを共有する手順</a> · <a class="link" href="/help/join-a-pack">送られてきたパックに参加</a></p>
+
+<h2>共有されるもの</h2>
+<ul>
+<li>Mod（自分と完全に同じバージョン）。オフにしたModは含まれません。</li>
+<li>MinecraftのバージョンとModローダーのバージョン。</li>
+<li>リソースパックとパックのアイコン。</li>
+<li>「設定ファイルを共有」をオンにした場合は、設定ファイル。</li>
+</ul>
+<p>ミニマップやシェーダーのように好みが分かれるModは、任意にできます。フレンドはそれをオフにしても、ほかのアップデートはすべて受け取れます。</p>
+
+<h2>PortalとModrinth Appを一緒に</h2>
+<p>どちらも同じサービスを使うので、Portalから共有したパックはModrinth Appで開け、Modrinth Appから共有したパックはPortalで開けます。MacやLinuxのフレンドも、Modrinth Appを使えば同じパックに入れます。<a class="link" href="/portal-vs-modrinth-app">PortalとModrinth Appの比較</a></p>
+
+<h2>パックをそろえるほかの方法</h2>
+<ul>
+<li><strong>zipやコードを送る。</strong>Prismのエクスポート、CurseForgeアプリのプロファイルコード、GDLauncherの共有コードは、どれもコピーを送ります。変更したら、また送り直す必要があります。</li>
+<li><strong>packwiz。</strong>パックを自分でホストするファイルとして管理するコマンドラインツールで、MultiMCとそれをベースにしたランチャーで動くアップデーターがあります。自分で実行してファイルをホストするのがかまわなければ、よくできたツールです。Shared Instancesなら、どちらも必要ありません。</li>
+</ul>
+
+<h2>Prism LauncherはModrinthのShared Instancesに対応していますか？</h2>
+<p>いいえ。2026年12月にリリースされたPrism Launcher 12.0.0の時点では対応しておらず、PrismのGitHubに要望が出ています。Prism LauncherのフォークであるPortal Launcherは対応しています。</p>
+
+<h2>ModrinthのShared Instancesに対応しているランチャーは？</h2>
+<p>Modrinthが対応先として作ったModrinth Appと、Portal Launcherです。どちらかで共有したパックは、もう一方で開けます。</p>
+
+<h2>ModrinthのShared Instancesは無料ですか？</h2>
+<p>Portalは無料で、パックの共有や参加に必要なのは無料のModrinthアカウントだけです。Modrinthの発表には、このサービスの料金は書かれていません。</p>
+
+<h2>共有起動構成にCurseForgeのModを入れられますか？</h2>
+<p>Portalなら、入れられます。ModrinthにないModはパックと一緒に一度だけアップロードされ、フレンドには追加する前に確認が出ます。ModrinthがそのModをチェックしていないからです。</p>
+
+<h2>出典</h2>
+<ul>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">ModrinthのShared Instancesの発表</a></li>
+<li><a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a>と、PrismのGitHubにある<a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">Modrinthでパックを共有する機能の要望</a></li>
+<li><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ</a></div>
+</div></div>

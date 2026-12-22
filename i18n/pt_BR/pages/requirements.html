@@ -1,0 +1,63 @@
+source: 34065292
+title: Do que você precisa
+seo: Requisitos de sistema do Portal Launcher
+keywords: requisitos, requisitos de sistema, requisitos mínimos, configuração mínima, configuração recomendada, ram, memória, arm, arm64, snapdragon, 32 bits, windows 7, windows 8, mac, macos, apple silicon, ventura, linux, appimage, steam deck, tamanho, quanto ocupa, espaço em disco, internet, system requirements
+description: Do que o Portal Launcher precisa para rodar: {{#os.windowsOnly}}Windows 10 ou 11 num PC de 64 bits{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}} num computador de 64 bits{{/os.windowsOnly}}, uma conexão com a internet e uma conta Microsoft que tenha o Minecraft: Java Edition.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Do que você precisa</h1>
+<p class="lead">O Portal pede pouco. O jogo, e os mods que você coloca nele, pedem mais.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>A lista curta</h2>
+<div class="table"><table>
+<thead><tr><th>O quê</th><th>Do que o Portal precisa</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>Windows 10 ou Windows 11.</td></tr>
+{{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura ou mais novo, com Apple silicon ou Intel.</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>A maioria das distribuições dos últimos anos, como AppImage. O Steam Deck também.</td></tr>
+{{/release.appimage}}<tr><td>Processador</td><td>64 bits, Intel ou AMD.{{#release.dmg}} No Mac, Apple silicon também.{{/release.dmg}} Não há versão de 32 bits nem versão ARM para Windows{{#release.appimage}} ou Linux{{/release.appimage}}.</td></tr>
+<tr><td>Download</td><td>{{release.setupSize}} para o instalador do Windows{{#release.dmg}}, {{release.dmgSize}} para a imagem de disco do Mac{{/release.dmg}}{{#release.appimage}}, {{release.appimageSize}} para o AppImage do Linux{{/release.appimage}}.</td></tr>
+<tr><td>Java</td><td>Nada para instalar. O Portal baixa o Java certo para cada versão do Minecraft.</td></tr>
+<tr><td>Memória</td><td>O Portal escolhe uma quantidade inicial para o jogo a partir do que o seu PC tem. Mais abaixo.</td></tr>
+<tr><td>Gráficos</td><td>Nada a mais para o launcher. No Windows, a janela dele é desenhada com Direct3D 11, que faz parte do Windows{{#release.dmg}}, e no Mac com Metal{{/release.dmg}}.</td></tr>
+<tr><td>Internet</td><td>Para fazer login, e para baixar o jogo, o Java e os mods.</td></tr>
+<tr><td>Conta</td><td>Uma conta Microsoft que tenha o Minecraft: Java Edition.</td></tr>
+</tbody></table></div>
+
+<h2 id="windows">Windows</h2>
+<p>O Portal é feito para o Windows 10 e o Windows 11 em processadores Intel e AMD de 64 bits. Versões mais antigas do Windows não são suportadas.{{#os.windowsOnly}} Ainda não há Portal para Mac nem para Linux: os dois vão voltar. <a class="link" href="/faq#mac-linux">O que usar até lá</a>{{/os.windowsOnly}}</p>
+<p>O instalador coloca o Portal na sua própria pasta de usuário, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, então o Portal em si não precisa de administrador. <a class="link" href="/help/install">Instalar o Portal</a></p>
+<p>O Portal também precisa do runtime do Visual C++ da Microsoft, que muitos programas do Windows compartilham. O instalador baixa esse runtime da Microsoft e o executa, a menos que você desmarque <strong>Visual Studio Runtime</strong>. Essa parte é o próprio instalador da Microsoft, e ele pode pedir um administrador. O zip não o baixa: se o Windows disser que falta um arquivo como <code>vcruntime140.dll</code> quando você abrir o Portal pelo zip, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">baixe o runtime da Microsoft</a>.</p>
+
+{{#release.dmg}}<h2 id="mac">Mac</h2>
+<p>O Portal roda no macOS 13 Ventura e mais novos. O mesmo app roda nativamente em Macs com Apple silicon e em Macs com Intel. Ele ainda não é notarizado pela Apple, então na primeira vez que abre, o macOS pede para você permitir nos Ajustes do Sistema. <a class="link" href="/help/install#on-a-mac">Instalar o Portal num Mac</a></p>
+<p>Suas instâncias e seus mundos ficam guardados em <code>~/Library/Application Support/PortalLauncher</code>.</p>
+
+{{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
+<p>O Portal para Linux é um AppImage para PCs x86 de 64 bits. Ele traz as próprias bibliotecas, então roda na maioria das distribuições, e no Steam Deck no modo desktop. Ele precisa de um desktop X11 ou Wayland. <a class="link" href="/help/install#on-linux">Instalar o Portal no Linux</a></p>
+<p>Suas instâncias e seus mundos ficam guardados em <code>~/.local/share/PortalLauncher</code>.</p>
+
+{{/release.appimage}}<h2 id="disk">Espaço em disco</h2>
+<p>O instalador é um download de {{release.setupSize}}. O Minecraft, o Java e os seus mods vêm além disso, e são baixados quando uma instância precisa deles pela primeira vez. No Windows, suas instâncias e seus mundos ficam guardados em <code>%APPDATA%\PortalLauncher</code>.</p>
+<p>O Portal guarda uma só cópia de cada arquivo de mod, não importa quantas instâncias o usem, então dez packs com o mesmo mod ocupam o espaço de um. <a class="link" href="/help/disk-space">Espaço em disco</a></p>
+
+<h2 id="java">Java</h2>
+<p>Você não instala o Java. Versões diferentes do Minecraft precisam de versões diferentes do Java, e o Portal baixa a certa na primeira vez que você joga uma instância que precisa dela. Se você preferir cuidar do Java por conta própria, a primeira abertura pergunta, e você pode mudar isso depois em Configurações.</p>
+
+<h2 id="memory">Memória</h2>
+<p>Na primeira vez que abre, o Portal vê quanta memória o seu PC tem e define quanto o jogo pode usar: 3 GB num PC com 8 GB ou 16 GB, e 6 GB num PC com 32 GB. Ele nunca escolhe mais de três quartos do que o PC tem, e mostra o número para você poder mudar.</p>
+<p>A maioria dos modpacks não abre com menos de 2 GB para o jogo, e um modpack grande pode querer mais do que a quantidade inicial. Mude em Configurações, ou para uma instância só na aba Configurações dela. Se a memória do jogo acabar, o Portal diz isso depois da falha e oferece dar mais à instância. <a class="link" href="/help/fix-a-crash">Resolver uma falha</a></p>
+
+<h2 id="graphics">Gráficos</h2>
+<p>A janela do launcher é desenhada com Direct3D 11, que faz parte do Windows 10 e 11. Se a janela nova não puder ser desenhada no seu PC, o Portal abre a janela clássica no lugar dela.</p>
+<p>O que o jogo precisa da sua placa de vídeo depende do Minecraft e dos mods que você coloca, não do Portal.</p>
+
+<h2 id="internet">Internet</h2>
+<p>Você precisa de conexão para fazer login, e para baixar o jogo, o Java, os mods e as atualizações. Depois que você fez login e uma instância foi baixada, ela ainda abre quando não dá para falar com a Microsoft, no modo offline. <a class="link" href="/help/what-is-sent">O que o Portal envia, e para quem</a></p>
+
+<h2 id="account">Uma conta do Minecraft</h2>
+<p>Você precisa de uma conta Microsoft que tenha o Minecraft: Java Edition. Você faz login na própria página da Microsoft, no seu navegador, e o Portal nunca vê a sua senha. O Portal não vende o jogo, e não abre o jogo completo para uma conta que não o tem. <a class="link" href="/faq#own-minecraft">Mais sobre contas</a></p>
+<p>{{^accounts}}Uma conta gratuita do Modrinth só é necessária para compartilhar packs e usar a lista de amigos.{{/accounts}}{{#accounts}}Uma conta gratuita do Modrinth só é necessária para compartilhar packs. Uma conta do Portal também é opcional.{{/accounts}} <a class="link" href="/faq#modrinth-account">Preciso de uma?</a></p>
+</div></div>

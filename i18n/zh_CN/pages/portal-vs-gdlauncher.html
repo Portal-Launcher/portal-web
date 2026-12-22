@@ -1,0 +1,71 @@
+source: 4fb3fb25
+title: Portal Launcher 对比 GDLauncher
+seo: Portal Launcher 对比 GDLauncher：广告、开源和分享
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: Portal Launcher 和 GDLauncher 对比, GDLauncher 替代, GDLauncher 怎么样, GDLauncher Carbon, GDLauncher 开源吗, GDLauncher 广告, GDLauncher 分享实例, GDLauncher 和好友玩整合包, 开源的 GDLauncher 替代, portal launcher vs gdlauncher
+description: Portal Launcher 和 GDLauncher 都能安装 Modrinth 和 CurseForge 的整合包。它们在广告、开源、和好友分享整合包以及支持的系统上有什么不同。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal Launcher 对比 GDLauncher</h1>
+<p class="lead">Portal Launcher 和 GDLauncher 都是免费的 Minecraft 启动器，都能从 Modrinth 和 CurseForge 安装 Mod 和整合包。Portal 开源、没有广告，你改动共享整合包时，它会让好友那边始终保持一致。GDLauncher {{#os.windowsOnly}}现在就支持 macOS 和 Linux，{{/os.windowsOnly}}有一个横幅广告，分享整合包的方式是给出一个代码，换来一份会过期的副本。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/compare">对比所有启动器</a></div>
+<p class="dl__meta">更新于 {{updated}}，已对照各启动器的官网核实。</p>
+<p class="dl__meta">免费开源。{{os.names}}{{#os.windowsOnly}} 10 和 11{{/os.windowsOnly}}。版本 {{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="compare" role="region" aria-label="Portal Launcher 和 GDLauncher 并排对比" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">项目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">GDLauncher</th></tr></thead>
+<tbody>
+<tr><th scope="row">价格</th><td>免费，没有要买的东西</td><td>免费，没有高级版</td></tr>
+<tr><th scope="row">广告</th><td>无</td><td>应用内有一个横幅广告</td></tr>
+<tr><th scope="row">源代码</th><td>开源，GPL-3.0</td><td>以 Business Source License 1.1 公开源代码，这不是开源许可</td></tr>
+<tr><th scope="row">系统</th><td>{{#os.windowsOnly}}Windows 10 和 11。macOS 和 Linux 版即将回归{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows、macOS、Linux</td></tr>
+<tr><th scope="row">Mod 和整合包的来源</th><td>Modrinth 和 CurseForge</td><td>Modrinth 和 CurseForge</td></tr>
+<tr><th scope="row">Mod 加载器</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt</td></tr>
+<tr><th scope="row">和好友分享整合包</th><td>保持同步的共享整合包。你的改动会在好友下次点“开始游戏”时送到他们那里</td><td>一个代码，换来整合包的一份副本。代码 1 天或 7 天后过期，有改动就需要新的代码</td></tr>
+<tr><th scope="row">好友列表</th><td>有</td><td>没有</td></tr>
+<tr><th scope="row">开服务器</th><td>不能</td><td>能，直接在启动器里</td></tr>
+<tr><th scope="row">基于</th><td>Prism Launcher</td><td>自己的代码，是旧版 GDLauncher 的重写</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026 年 12 月在 GDLauncher 的官网和源代码上核对。来源列在页面末尾。</p>
+
+<h2>和好友分享整合包</h2>
+<p>这是最大的区别。在 GDLauncher 里，分享会为你实例的一个快照生成一个代码。好友粘贴这个代码，得到一份副本。代码一天后过期，你也可以选一周；你改动整合包后，要再生成一个新代码，所有人重新安装一遍。</p>
+<p>在 Portal 里，整合包通过 Modrinth 的共享实例（Shared Instances）只需分享一次。你添加、移除或更新一个 Mod 后，点“推送更新”，每位好友下次点“开始游戏”时就有了这些改动。他们可以先看看改了什么，谁都不用重复安装任何东西。用 Modrinth App 的好友也能加入同一个整合包。<a class="link" href="/play-modpacks-with-friends">和好友一起玩整合包</a></p>
+
+<h2>开源</h2>
+<p>Portal Launcher 采用 GPL-3.0 许可，和 Prism Launcher 以及更早的 MultiMC 一样。任何人都可以阅读、构建和修改代码，每个版本都由 GitHub Actions 从一个你可以阅读的提交公开构建。现在的 GDLauncher 的代码以 Business Source License 1.1 发布。你可以阅读它，但这不是开源许可，而旧的开源版 GDLauncher 已经停止开发。</p>
+
+<h2>以下情况 GDLauncher 是更好的选择</h2>
+<ul>
+{{#os.windowsOnly}}<li>你用的是 Mac 或 Linux，Portal 在那里还没有推出。</li>{{/os.windowsOnly}}
+<li>你想直接在启动器里创建并运行 Minecraft 服务器。</li>
+<li>你想给别人发一份一次性的整合包副本，而你们俩都不需要账户。GDLauncher 导出为 zip 不需要账户。</li>
+</ul>
+
+<h2>从 GDLauncher 搬过来</h2>
+<p>Portal 第一次启动时，会查找 GDLauncher，并列出它数据文件夹里的实例，以及它们的 Minecraft 版本和 Mod 加载器。选出你想要的，Portal 就会把它们复制过来，连同 Mod、世界、资源包和设置。GDLauncher 会保留自己的那份。<a class="link" href="/help/move-in">从其他启动器搬过来</a></p>
+
+<h2>GDLauncher 是开源的吗？</h2>
+<p>现在的 GDLauncher 以 Business Source License 1.1 公开源代码，这不是开源许可。较早的开源版 GDLauncher 已经停止开发。Portal Launcher 以 GPL-3.0 许可开源。</p>
+
+<h2>GDLauncher 有广告吗？</h2>
+<p>GDLauncher 说它在应用内显示一个横幅广告，并且没有付费版本。Portal Launcher 没有广告。</p>
+
+<h2>GDLauncher 能让整合包和好友保持同步吗？</h2>
+<p>不能。GDLauncher 通过一个会过期的代码分享整合包的副本，所以之后的改动必须重新分享。Portal Launcher 通过 Modrinth 的共享实例让共享整合包保持同步。</p>
+
+<h2>来源</h2>
+<ul>
+<li><a class="link" href="https://gdlauncher.com" rel="noopener">GDLauncher 的官网</a>，关于价格、系统、内容来源、Mod 加载器和服务器</li>
+<li><a class="link" href="https://gdlauncher.com/best-minecraft-launcher/" rel="noopener">GDLauncher 自己的指南</a>，关于它的横幅广告和没有高级版</li>
+<li><a class="link" href="https://github.com/gorilla-devs/GDLauncher-Carbon" rel="noopener">GDLauncher 的源代码</a>，关于它的许可和旧版 GDLauncher</li>
+<li>GDLauncher 指南中的 <a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">Share an instance</a> 和 <a class="link" href="https://gdlauncher.com/guides/import-an-instance" rel="noopener">import an instance</a></li>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinth 的共享实例</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/best-minecraft-launcher">2026 年最好的启动器</a></div>
+</div></div>

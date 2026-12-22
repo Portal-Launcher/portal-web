@@ -1,0 +1,55 @@
+source: 18c742d7
+title: フレンドとMinecraftのModパックを遊ぶ
+keywords: Modパック フレンドと遊ぶ, マイクラ Modパック マルチ, 友達と同じMod, Modパック 共有, マイクラ Mod 友達 同期, Modパック アップデート 共有, shared instances, modrinth app, smp modpack, play modpacks with friends
+description: Portal LauncherはMinecraftのModパックをグループ全員で同じに保ちます。パックを共有した人がアップデートすれば、全員が次に遊ぶときにはそのアップデートを受け取っています。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">フレンドとModパックを遊ぶ</h1>
+<p class="lead">Modパックをいっしょに遊ぶには、全員が同じMinecraftのバージョン、同じModローダー、同じバージョンの同じModをそろえる必要があります。無料のMinecraftランチャーのPortal Launcherなら、その状態を保ってくれます。パックを一度共有すれば、あとで変更しても、フレンドは次に「プレイ」を押したときにはもうその変更を受け取っています。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/help/share-a-pack">共有のしくみ</a></div>
+<p class="dl__meta">無料・オープンソース。{{os.names}}{{#os.windowsOnly}} 10と11{{/os.windowsOnly}}。バージョン{{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="shot guide__shot">{{img p-friends sizes="(max-width: 900px) 92vw, 760px" alt="フレンドリスト。NovaaとKelpForestが「Cherry Valley SMP」にいて、「参加」ボタンがあります。"}}</div>
+
+<h2>しくみ</h2>
+<ol class="guide__steps">
+<li><strong>パックを共有します。</strong>起動構成を開いて「共有」を押します。PortalはModrinthのShared Instancesサービスにパックの内容を伝えます。ModrinthのModは名前だけを伝え、それ以外のもの（手動で追加したjarなど）は一度だけアップロードします。</li>
+<li><strong>フレンドを招待します。</strong>Modrinthの名前で招待するか、招待リンクをコピーして好きな方法で送ります。フレンドがそれをPortalで開くと、パックがインストールされます。</li>
+<li><strong>いつでも変更できます。</strong>いつもどおりModを追加、削除、アップデートしてから「アップデートを配信」を押します。必要なら、何を変えたかを一言添えられます。</li>
+<li><strong>全員が最新になります。</strong>フレンドが「プレイ」を押すたびにPortalがパックを確認し、ゲームが始まる前にアップデートを適用します。</li>
+</ol>
+<div class="shot guide__shot">{{img p-share sizes="(max-width: 900px) 92vw, 760px" alt="共有パックのウィンドウの「アップデート」タブ。バージョン14からの3つの変更が並び、メモの入力欄と「4人のメンバーにアップデートを配信」ボタンがあります。"}}</div>
+
+<h2>全員で同じに保たれるもの</h2>
+<ul>
+<li>Mod（共有した人と完全に同じバージョン）。</li>
+<li>MinecraftのバージョンとModローダーのバージョン。</li>
+<li>リソースパックとパックのアイコン。</li>
+<li><strong>設定ファイルを共有</strong>をオンにした場合は、設定ファイル。</li>
+</ul>
+<p>ミニマップやシェーダーのように好みが分かれるModは、任意にできます。フレンドはそれをオフにしても、ほかのアップデートはすべて受け取れます。</p>
+
+<h2>フレンドがすること</h2>
+<p>何もありません。アップデートを配信すると、フレンドが次に遊ぶときに届き、パックが共有した人のものと同じ最新の状態になったことがメッセージで伝えられます。先に確認したい人は、どのModが新しく入り、どれがアップデートされ、どれが外されたかを、共有した人のメモと一緒に見られます。</p>
+<div class="shot guide__shot">{{img p-update sizes="(max-width: 900px) 92vw, 760px" alt="パックのアップデートのウィンドウ。誰がどのバージョンを配信したかが表示され、追加された2つのModとアップデートされた2つのModが並び、「今はしない」と「今すぐアップデート」のボタンがあります。"}}</div>
+<p>Modrinth以外から来たファイルがアップデートに含まれている場合、Portalは追加する前に確認してきます。ほかの誰もそのファイルをチェックしていないからです。</p>
+
+<h2>Modrinth Appを使っているフレンド</h2>
+<p>共有にはModrinth自身のShared Instancesサービスを使うので、同じ招待リンクがModrinth Appでも使え、Modrinth Appから共有したパックはPortalで開けます。Modrinth Appを使っているフレンドも、MacやLinuxの人を含めて、同じパックに入れます。<a class="link" href="/modrinth-shared-instances">Prism系ランチャーでModrinthのShared Instancesを使う</a></p>
+
+<h2>そして、同じワールドで遊ぶ</h2>
+{{^accounts}}<p>共有パックで、全員のゲームの準備が整います。ひとつのワールドに一緒に入るには、引き続きMinecraftの機能を使います。サーバー、Realms、または同じネットワーク内での「LANに公開」です。Portalの「フレンド」ページでは、どのフレンドがどのパックを遊んでいるかがわかり、共有しているパックならワンクリックで自分の分を起動できます。</p>{{/accounts}}
+{{#accounts}}<p>共有パックで、全員のゲームの準備が整います。あとはフレンドが自分のワールドをフレンドに公開すれば、レンタルサーバーなしで、ランチャーから参加できます。<a class="link" href="/join-a-friends-world">サーバーなしでフレンドのワールドに参加</a></p>{{/accounts}}
+
+<h2>必要なもの</h2>
+<ul>
+<li>PC：{{os.names}}{{#os.windowsOnly}} 10または11。macOSとLinuxは対応を再開予定{{/os.windowsOnly}}。</li>
+<li>サインインに使うMicrosoftアカウントで持っている、Minecraft: Java Edition。</li>
+<li>パックを共有したり参加したりするための、無料のModrinthアカウント。サインインはModrinth自身のページで行います。</li>
+</ul>
+<p>一緒に遊ぶ人を探していますか？<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>は、グループを見つけたりパックを共有したりするのにぴったりの場所です。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/help/join-a-pack">送られてきたパックに参加</a></div>
+<p>グループで使うランチャーを選んでいますか？<a class="link" href="/best-minecraft-launcher-for-friends">フレンドと遊ぶのにおすすめのMinecraftランチャー</a></p>
+</div></div>

@@ -1,0 +1,187 @@
+source: a9010674
+title: Portal Launcher：フレンドとModパックを遊ぶための無料Minecraftランチャー
+ld: home
+description: {{os.names}}向けの無料・オープンソースのMinecraft: Java Editionランチャー。ModrinthとCurseForgeからModパックをインストールし、フレンドと同じパックで遊べます。
+css: home
+js: home
+body: home
+---
+<section class="step night" data-step data-bed="portal" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Portalのホーム画面。「Cherry Valley SMP」がすぐにプレイでき、その下に最近遊んでいるほかのパックが並んでいます。"}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="夕暮れのMinecraftの桜の林の村。川沿いにピンクの桜の木が並び、奥に山があります。"}}</div>
+</div>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
+<h1 class="display"><span class="sr">Portal Launcher。</span>一歩、<br>向こうへ。</h1>
+<p class="lead">Portal Launcherは、{{os.names}}向けの無料・オープンソースのMinecraft: Java Editionランチャーです。フレンドとModパックを遊ぶために作られました。ModrinthとCurseForgeからパックをインストールでき、パックを共有した人がアップデートすれば、全員のパックがアップデートされます。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows版をダウンロード</span></a><a class="btn btn--lg" href="/download">ほかのダウンロード</a></div>
+<p class="step__meta">無料・オープンソース、Prism Launcherがベースです。{{#os.windowsOnly}}Windows 10と11に対応、macOSとLinuxは対応を再開予定{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}。バージョン{{release.version}}。<a class="link" href="{{release.setup.url}}" data-download>フルインストーラー</a>、{{release.setupSize}}。</p>
+{{^config.signed}}<p class="step__meta step__warn">初めてインストーラーを開くとき、Windowsが警告を出すことがあります。<a class="link" href="/help/check-your-download">その理由と確認方法</a></p>{{/config.signed}}
+</div>
+<p class="step__line display display--m" data-line aria-hidden="true">ワールドは<br>すぐそこに。</p>
+</div>
+</section>
+
+<section class="tour" id="tour" data-bed="cherry">
+<div class="wrap">
+<div class="tour__head">
+<h2 class="display display--m arrive">5つの場所。<br>すべてに居場所がある。</h2>
+<p class="lead arrive i1">ゲームの合間にすることは、すべて5つの場所のどれかで済みます。押して中をのぞいてみてください。</p>
+</div>
+<div class="tour__tabs" role="tablist" aria-label="ランチャーの各部">
+<button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}ホーム</button>
+<button type="button" role="tab" id="t-library" aria-controls="tour-view" aria-selected="true" data-tour="library">{{icon library}}ライブラリ</button>
+<button type="button" role="tab" id="t-discover" aria-controls="tour-view" aria-selected="false" data-tour="discover">{{icon compass}}探す</button>
+<button type="button" role="tab" id="t-wardrobe" aria-controls="tour-view" aria-selected="false" data-tour="wardrobe">{{icon shirt}}クローゼット</button>
+<button type="button" role="tab" id="t-friends" aria-controls="tour-view" aria-selected="false" data-tour="friends">{{icon users}}フレンド</button>
+</div>
+<div class="tour__say" aria-live="polite">
+<p data-say="home" hidden><strong>最後に遊んだものがいちばん上に。</strong>「プレイ」を押すか、前回いたワールドやサーバーに直接入れます。</p>
+<p data-say="library"><strong>すべての起動構成を、自分で作ったグループに。</strong>それぞれがMod、ワールド、設定を別々に持つので、ひとつが壊れてもほかには影響しません。</p>
+<p data-say="discover" hidden><strong>ModrinthとCurseForgeを並べて。</strong>Mod、Modパック、リソースパック、シェーダーを、追加先の起動構成に合うものだけに絞り込みます。</p>
+<p data-say="wardrobe" hidden><strong>スキン、マント、コーデ。</strong>試着して、回して、ペイントしてから着られます。</p>
+<p data-say="friends" hidden><strong>誰が何を遊んでいるか。</strong>共有しているパックなら、ワンクリックで参加できます。</p>
+</div>
+<div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
+<div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="ライブラリ。起動構成が「Adventures」と「Building」に分けられています。"}}</div>
+<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="ホーム。最後に遊んだパックが上部に大きく表示されています。"}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="「探す」ページ。ModrinthのModパックが並んでいます。"}}</template>
+<template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="クローゼット。プレイヤーモデルと保存したスキンが表示されています。"}}</template>
+<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="フレンド。2つのパックが今プレイされています。"}}</template>
+</div>
+</div>
+</section>
+
+<section class="world friends night" data-bed="winter">
+<div class="world__art" aria-hidden="true">{{img w-winter sizes="100vw" alt="夜の雪に覆われたMinecraftの村。オーロラの下、凍った湖のほとりに明かりのともった小屋が並んでいます。"}}</div>
+<div class="wrap friends__in">
+<div class="friends__copy">
+<h2 class="display display--m arrive">パックをアップデートするのは1人だけ。ほかの人は何もしなくていい。</h2>
+<p class="lead arrive i1">起動構成を共有すれば、全員のものが同じに保たれます。変更を配信すると、フレンドは次に「プレイ」を押したときにはもう受け取っています。</p>
+<p class="friends__fine arrive i2">{{^accounts}}共有とフレンド機能には、無料のModrinthアカウントを使います。{{/accounts}}{{#accounts}}パックの共有には、無料のModrinthアカウントを使います。フレンド機能はPortalアカウントに含まれています。{{/accounts}}<a class="link" href="/help/share-a-pack">共有のしくみ</a></p>
+</div>
+<div class="friends__stack">
+<div class="shot friends__a pan arrive">{{img p-friends sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 720px" alt="フレンドリスト。NovaaとKelpForestが「Cherry Valley SMP」にいて、「参加」ボタンがあります。"}}</div>
+<div class="shot friends__b arrive i2">{{img p-update sizes="(max-width: 900px) 80vw, 520px" alt="「Cogs and Copper」のアップデート。新しいMod 2つと新しいバージョン2つが並び、「今はしない」と「今すぐアップデート」のボタンがあります。"}}</div>
+</div>
+</div>
+</section>
+
+<section class="world mods night" data-bed="copper">
+<div class="world__art" aria-hidden="true">{{img w-copper sizes="100vw" alt="銅と木で建てられたMinecraftの工房。大きな真鍮の歯車があり、石の床に沿ってランタンが並んでいます。"}}</div>
+<div class="wrap mods__in">
+<div class="mods__copy">
+<h2 class="display display--m arrive">ハラハラせずにアップデート</h2>
+<p class="lead arrive i1">Portalは、何かが変わる前に、何が変わるのかを見せてくれます。新しいバージョンのほうが悪かったら、元に戻せます。</p>
+</div>
+<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Modリスト。8件のアップデートが待っていて、確認するボタンとすべてアップデートするボタンがあります。"}}</div>
+<dl class="trio">
+<div class="arrive"><dt>Modを今のバージョンに固定</dt><dd>問題のあるバージョンひとつだけを飛ばすこともできます。Portalはそれについて二度と聞いてきません。</dd></div>
+<div class="arrive i1"><dt>履歴から元に戻す</dt><dd>追加、アップデート、削除はすべて記録され、取り消せます。</dd></div>
+<div class="arrive i2"><dt>ファイルは1つずつだけ</dt><dd>同じModファイルを使うパック同士は、そのファイルを1つだけ共有して持ちます。</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="world crash night" data-bed="nether">
+<div class="world__art" aria-hidden="true">{{img w-nether sizes="100vw" alt="Minecraftのネザーで、真紅の森に囲まれた溶岩の湖を渡る、ランタンのついた石の橋。"}}</div>
+<div class="wrap crash__in">
+<h2 class="display arrive">クラッシュした。<br>原因はこれ。</h2>
+<p class="lead arrive i1">Portalが代わりにログを読み、何が起きたかを一文で伝え、直し方をボタンにします。</p>
+<div class="crash__panel shot pan arrive">{{img p-crash sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 820px" alt="前回のプレイでクラッシュしました。不足しているか古い必須Mod：YetAnotherConfigLib。それを入手するボタンがあります。"}}</div>
+<p class="crash__more arrive">ログからわからないときは、Portalが原因のModを探すのを手伝います。半分を無効化してゲームを試す、を何回か繰り返すと、残る名前は1つになります。</p>
+</div>
+</section>
+
+<section class="dress" data-bed="still">
+<div class="wrap dress__in">
+<div class="dress__stage" data-skin><canvas tabindex="0" role="application" aria-roledescription="3Dモデル" aria-label="選んだスキンを着たMinecraftのプレイヤー。ドラッグするか、左右の矢印キーで回せます。"></canvas><p class="dress__hint" data-hint>ドラッグで回転</p></div>
+<div class="dress__copy">
+<h2 class="display display--m arrive">プレイの前にスキンを試着</h2>
+<p class="lead arrive i1">クローゼットにはスキンとマントがしまってあります。回して眺めて、1ピクセル直して、コーデを保存。このスキンも回してみてください。</p>
+<div class="dress__pick arrive i2" role="radiogroup" aria-label="スキン" data-skins></div>
+<div class="dress__poses arrive i3" role="radiogroup" aria-label="ポーズ" data-poses></div>
+</div>
+</div>
+</section>
+
+<section class="looks" data-bed="still">
+<div class="wrap">
+<div class="looks__head">
+<div><h2 class="display display--m arrive">自分好みに</h2>
+<p class="lead arrive i1">7色から選べて、ダークにもライトにもできます。選ぶと、このページもそれに合わせて変わります。</p></div>
+<div class="looks__tools arrive i2">
+<div class="looks__dots" role="radiogroup" aria-label="アクセントカラー" data-accents></div>
+<div class="seg" role="radiogroup" aria-label="テーマ" data-themes><button type="button" role="radio" data-theme-set="dark">{{icon moon}}ダーク</button><button type="button" role="radio" data-theme-set="light">{{icon sun}}ライト</button></div>
+</div>
+</div>
+<div class="looks__shot shot pan arrive" data-look data-pan="0.27">{{img look-dark-portal sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="選んだ色とテーマで表示したPortalのホーム画面。"}}</div>
+</div>
+</section>
+
+<section class="world move night" data-bed="still">
+<div class="world__art" aria-hidden="true">{{img w-castle sizes="100vw" alt="夕暮れの山腹に建つMinecraftの城。石の橋、滝、ランタンで照らされた道があります。"}}</div>
+<div class="wrap move__in">
+<div class="move__copy">
+<h2 class="display display--m arrive">全部持ってこよう</h2>
+<p class="lead arrive i1">初めて起動したとき、Portalは今使っているランチャーを見つけて、起動構成をワールドごとコピーするか聞いてきます。元のランチャーのものはそのまま残ります。</p>
+<ul class="move__list arrive" aria-label="Portalがインポートできるランチャー">
+<li>Prism Launcher</li><li>MultiMC</li><li>PolyMC</li><li>Modrinth App</li><li>CurseForge</li><li>Minecraft Launcher</li><li>GDLauncher</li><li>ATLauncher</li><li>XMCL</li><li>Technic</li>
+</ul>
+<p class="arrive"><a class="link" href="/help/move-in">引っ越しのしくみ</a></p>
+</div>
+<div class="move__shot shot pan arrive i1" data-pan="0">{{img p-import sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 46vw" alt="Portalの初回起動のインポート画面。Prism Launcher、MultiMC、Modrinth App、Minecraft Launcherから12個の起動構成が見つかり、すべて選ばれていて、「12個の起動構成をインポート」を押せる状態です。"}}</div>
+</div>
+</section>
+
+<section class="rest" data-bed="still">
+<div class="wrap rest__in">
+<h2 class="display display--s arrive">ほかにもできる8つのこと</h2>
+<dl class="rest__list">
+<div><dt>Javaを用意</dt><dd>Minecraftのバージョンごとに合ったJavaを、必要になったときにダウンロードします。</dd></div>
+<div><dt>ゲームの設定をそろえる</dt><dd>キー割り当てを一度変えれば、すべての起動構成に反映されます。</dd></div>
+<div><dt>ワールドをバックアップ</dt><dd>ワンクリックでワールドのコピーを保管し、いつでも戻せます。</dd></div>
+<div><dt>サーバーにPing</dt><dd>ゲームを起動する前に、どのサーバーが動いていて、どれくらい混んでいるかがわかります。</dd></div>
+<div><dt>いつものModを覚える</dt><dd>毎回入れるModを保存しておけば、まとめて一度に追加できます。</dd></div>
+<div><dt>起動のしかたを調整</dt><dd>ランタイムブーストが、起動構成ごとにJavaの設定と速いほうのグラフィックカードを選び、毎回の起動時間を計ります。オンにするまではオフです。</dd></div>
+<div><dt>何でも見つかる</dt><dd>ひとつの検索で、起動構成、ワールド、サーバー、Mod、設定、そしてPortalでできることすべてを探せます。</dd></div>
+<div><dt>お好みでDiscordに表示</dt><dd>オンにしてDiscordのアプリケーションIDを入れるまではオフです。そうすると、Discordのフレンドに何を遊んでいるかが表示されます。</dd></div>
+</dl>
+<p class="rest__more arrive">まだ迷っていますか？<a class="link" href="/best-minecraft-launcher">2026年のおすすめMinecraftランチャー</a>では、PortalとModrinth App、CurseForgeアプリ、Prism Launcher、GDLauncher、公式ランチャーを並べて、それぞれがどんな場合に向いているかを紹介しています。</p>
+</div>
+</section>
+
+<section class="trust" data-bed="still">
+<div class="wrap trust__in">
+<h2 class="display display--s arrive">自分で確かめて</h2>
+<dl class="trust__list">
+<div class="arrive"><dt>{{icon code}}オープンソース</dt><dd>ベースになっているPrism Launcherと同じGPL-3.0です。どのリリースも、誰でも読めるコードから公開の場でビルドされています。</dd><dd><a class="link" href="https://github.com/{{config.repo}}">ソースコード</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}広告なし、トラッカーなし</dt><dd>有料プランも、買うものもありません。Portalが通信するのは必要なサービスだけで、すべて一覧にしてあります{{#accounts}}。プレイ統計が何を記録するかと、それをオフにするスイッチも載っています{{/accounts}}。</dd><dd><a class="link" href="/help/what-is-sent">Portalが何を誰に送るか</a></dd></div>
+<div class="arrive i2"><dt>{{icon folder}}ファイルは自分のもの</dt><dd>起動構成はPCの普通のフォルダーです。ワールド、Mod、スクリーンショットは、探そうと思う場所にあります。</dd><dd><a class="link" href="/help/move-in">起動構成を移す</a></dd></div>
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}警告について正直に</dt><dd>インストーラーにはまだコード署名がないため、Windowsは実行する前に確認してきます。どのリリースにも照合用のチェックサムがあります{{#config.signPath}}。署名をどう行うかはコード署名ポリシーに書いてあります{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">ダウンロードを確認</a>{{#config.signPath}} · <a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}署名済みで、確認もできる</dt><dd>{{#config.signPath}}無料のコード署名はSignPath.ioが提供し、証明書はSignPath Foundationが発行しています。{{/config.signPath}}{{^config.signPath}}PortalのWindows用ファイルには署名があります。{{/config.signPath}}どのリリースにも照合用のチェックサムもあります。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">コード署名ポリシー</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">ダウンロードを確認</a></dd></div>{{/config.signed}}
+</dl>
+<div class="proof arrive">
+{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong>ダウンロード</span><span>GitHubのスター<strong data-gh="stars">{{github.starsText}}</strong></span></p>{{/github}}
+<p class="proof__ask">気に入りましたか？GitHubでスターを付けると、ほかのプレイヤーがPortalを見つけやすくなります。質問、パックの共有、次に作ってほしいものの話はDiscordでどうぞ。</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}GitHubでスター</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Discordに参加</a></div>
+</div>
+</div>
+</section>
+{{#said}}<section class="said" data-bed="still" aria-labelledby="said">
+<div class="wrap said__in">
+<h2 class="display display--s arrive" id="said">プレイヤーの声</h2>
+{{said}}
+<p class="said__more arrive">遊んでみましたか？<a class="link" href="{{config.discord}}" rel="noopener">Discordで聞かせてください</a></p>
+</div>
+</section>{{/said}}
+
+<section class="world last night" data-bed="night">
+<div class="world__art last__art" aria-hidden="true">{{img w-portal sizes="100vw" alt="夜の暗い森の中で、紫色に光る石の枠のMinecraftのネザーポータル。"}}</div>
+<div class="wrap last__in">
+<h2 class="display arrive">扉の向こうで<br>会いましょう</h2>
+<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows版をダウンロード</span></a><a class="btn btn--lg" href="/help/install">インストール方法</a></div>
+<p class="step__meta arrive i2">バージョン{{release.version}}、{{release.day}}。<a class="link" href="{{release.setup.url}}" data-download>フルインストーラー</a>、{{release.setupSize}}。</p>
+</div>
+</section>

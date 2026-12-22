@@ -1,0 +1,63 @@
+source: 34065292
+title: 필요한 것
+seo: Portal Launcher 시스템 요구 사항
+keywords: 시스템 요구 사항, 요구 사양, 사양, 최소 사양, 권장 사양, 램, ram, 메모리, arm, arm64, snapdragon, 32비트, windows 7, windows 8, 윈도우 7, mac, 맥, macos, apple silicon, 애플 실리콘, ventura, linux, 리눅스, appimage, steam deck, 스팀덱, 용량, 크기, 디스크 공간, 인터넷, 마인크래프트 런처 사양
+description: Portal Launcher를 실행하는 데 필요한 것: {{#os.windowsOnly}}64비트 PC의 Windows 10 또는 11{{/os.windowsOnly}}{{^os.windowsOnly}}64비트 컴퓨터의 {{os.names}}{{/os.windowsOnly}}, 인터넷 연결, Minecraft: Java Edition을 가진 Microsoft 계정이에요.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">필요한 것</h1>
+<p class="lead">Portal은 필요한 게 많지 않아요. 더 많이 필요한 건 게임과 거기에 더하는 모드예요.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>한눈에 보기</h2>
+<div class="table"><table>
+<thead><tr><th>항목</th><th>Portal에 필요한 것</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>Windows 10 또는 Windows 11이에요.</td></tr>
+{{#release.dmg}}<tr><td>Mac</td><td>Apple 실리콘 또는 Intel의 macOS 13 Ventura 이상이에요.</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>최근 몇 년 안에 나온 대부분의 배포판에서 AppImage로 실행돼요. Steam Deck도 돼요.</td></tr>
+{{/release.appimage}}<tr><td>프로세서</td><td>64비트 Intel 또는 AMD예요.{{#release.dmg}} Mac에서는 Apple 실리콘도 돼요.{{/release.dmg}} Windows{{#release.appimage}}나 Linux{{/release.appimage}}용 32비트 빌드와 ARM 빌드는 없어요.</td></tr>
+<tr><td>다운로드</td><td>Windows 설치 파일은 {{release.setupSize}}{{#release.dmg}}, Mac 디스크 이미지는 {{release.dmgSize}}{{/release.dmg}}{{#release.appimage}}, Linux AppImage는 {{release.appimageSize}}{{/release.appimage}}예요.</td></tr>
+<tr><td>Java</td><td>설치할 건 없어요. Portal이 Minecraft 버전마다 맞는 Java를 다운로드해요.</td></tr>
+<tr><td>메모리</td><td>Portal이 PC에 있는 메모리를 보고 게임에 줄 처음 양을 정해요. 자세한 내용은 아래에 있어요.</td></tr>
+<tr><td>그래픽</td><td>런처에는 따로 필요한 게 없어요. Windows에서는 Windows에 포함된 Direct3D 11로 창을 그려요{{#release.dmg}}. Mac에서는 Metal로 그려요{{/release.dmg}}.</td></tr>
+<tr><td>인터넷</td><td>로그인할 때, 그리고 게임, Java, 모드를 다운로드할 때 필요해요.</td></tr>
+<tr><td>계정</td><td>Minecraft: Java Edition을 가진 Microsoft 계정이에요.</td></tr>
+</tbody></table></div>
+
+<h2 id="windows">Windows</h2>
+<p>Portal은 64비트 Intel과 AMD 프로세서의 Windows 10과 Windows 11용으로 만들었어요. 그보다 오래된 Windows는 지원하지 않아요.{{#os.windowsOnly}} Mac과 Linux용 Portal은 아직 없지만, 둘 다 다시 나올 예정이에요. <a class="link" href="/faq#mac-linux">그때까지 쓸 것</a>{{/os.windowsOnly}}</p>
+<p>설치 프로그램은 Portal을 내 사용자 폴더인 <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>에 넣으므로, Portal 자체에는 관리자 권한이 필요 없어요. <a class="link" href="/help/install">Portal 설치하기</a></p>
+<p>Portal에는 여러 Windows 프로그램이 함께 쓰는 Microsoft Visual C++ 런타임도 필요해요. <strong>Visual Studio Runtime</strong>의 체크를 풀지 않으면 설치 프로그램이 Microsoft에서 런타임을 받아 실행해요. 이 부분은 Microsoft 자체 설치 프로그램이라 관리자 권한을 요청할 수 있어요. zip은 런타임을 받아 오지 않아요. zip으로 Portal을 시작했을 때 Windows가 <code>vcruntime140.dll</code> 같은 파일이 없다고 하면 <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">Microsoft에서 런타임을 받으세요</a>.</p>
+
+{{#release.dmg}}<h2 id="mac">Mac</h2>
+<p>Portal은 macOS 13 Ventura 이상에서 실행돼요. 앱 하나로 Apple 실리콘 Mac과 Intel Mac 모두에서 네이티브로 실행돼요. 아직 Apple의 공증을 받지 않아서, 처음 열 때 macOS가 시스템 설정에서 허용해 달라고 해요. <a class="link" href="/help/install#on-a-mac">Mac에 Portal 설치하기</a></p>
+<p>인스턴스와 세계는 <code>~/Library/Application Support/PortalLauncher</code>에 보관돼요.</p>
+
+{{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
+<p>Linux용 Portal은 64비트 x86 PC용 AppImage예요. 필요한 라이브러리를 직접 담고 있어서 대부분의 배포판에서 실행되고, Steam Deck의 데스크톱 모드에서도 실행돼요. X11 또는 Wayland 데스크톱이 필요해요. <a class="link" href="/help/install#on-linux">Linux에 Portal 설치하기</a></p>
+<p>인스턴스와 세계는 <code>~/.local/share/PortalLauncher</code>에 보관돼요.</p>
+
+{{/release.appimage}}<h2 id="disk">디스크 공간</h2>
+<p>설치 파일은 {{release.setupSize}}를 다운로드해요. Minecraft, Java, 모드는 그 외에 더 들고, 인스턴스에 처음 필요할 때 다운로드돼요. Windows에서는 인스턴스와 세계가 <code>%APPDATA%\PortalLauncher</code>에 보관돼요.</p>
+<p>Portal은 인스턴스가 몇 개든 모드 파일마다 사본을 하나만 두기 때문에, 같은 모드가 든 팩 열 개도 한 개만큼의 공간만 차지해요. <a class="link" href="/help/disk-space">디스크 공간</a></p>
+
+<h2 id="java">Java</h2>
+<p>Java는 직접 설치하지 않아요. Minecraft 버전마다 필요한 Java 버전이 다르고, Portal은 그 Java가 필요한 인스턴스를 처음 플레이할 때 맞는 Java를 다운로드해요. Java를 직접 관리하고 싶다면 처음 시작할 때 물어보고, 나중에 설정에서 바꿀 수도 있어요.</p>
+
+<h2 id="memory">메모리</h2>
+<p>처음 시작할 때 Portal은 PC에 메모리가 얼마나 있는지 보고 게임이 쓸 수 있는 양을 정해요. 8GB나 16GB인 PC에서는 3GB, 32GB인 PC에서는 6GB예요. PC 메모리의 4분의 3을 넘게 고르지는 않고, 그 숫자를 보여 줘서 바꿀 수 있게 해요.</p>
+<p>대부분의 모드 팩은 게임에 2GB보다 적게 주면 시작되지 않고, 큰 모드 팩은 처음 양보다 더 필요할 수 있어요. 설정에서 바꾸거나, 인스턴스 하나만 바꾸려면 그 인스턴스의 설정 탭에서 바꾸세요. 게임에서 메모리가 부족해지면 크래시 뒤에 Portal이 그렇게 알려 주고, 인스턴스에 메모리를 더 주겠다고 제안해요. <a class="link" href="/help/fix-a-crash">크래시 해결하기</a></p>
+
+<h2 id="graphics">그래픽</h2>
+<p>런처 창은 Windows 10과 11에 포함된 Direct3D 11로 그려요. PC에서 새 창을 그릴 수 없으면 Portal이 대신 클래식 창을 열어요.</p>
+<p>게임이 그래픽 카드에 무엇을 요구하는지는 Portal이 아니라 Minecraft와 더한 모드에 달려 있어요.</p>
+
+<h2 id="internet">인터넷</h2>
+<p>로그인할 때, 그리고 게임, Java, 모드, 업데이트를 다운로드할 때 연결이 필요해요. 한 번 로그인하고 인스턴스를 다운로드해 두면, Microsoft에 연결할 수 없을 때도 오프라인 모드로 시작돼요. <a class="link" href="/help/what-is-sent">Portal이 보내는 것과 받는 곳</a></p>
+
+<h2 id="account">Minecraft 계정</h2>
+<p>Minecraft: Java Edition을 가진 Microsoft 계정이 필요해요. 로그인은 브라우저에서 Microsoft 공식 페이지로 하고, Portal은 비밀번호를 절대 보지 않아요. Portal은 게임을 팔지 않고, 게임을 갖지 않은 계정으로는 정식 게임을 시작하지 않아요. <a class="link" href="/faq#own-minecraft">계정에 대해 더 알아보기</a></p>
+<p>{{^accounts}}무료 Modrinth 계정은 팩을 공유하고 친구 목록을 쓸 때만 필요해요.{{/accounts}}{{#accounts}}무료 Modrinth 계정은 팩을 공유할 때만 필요해요. Portal 계정도 선택 사항이에요.{{/accounts}} <a class="link" href="/faq#modrinth-account">꼭 필요할까요?</a></p>
+</div></div>

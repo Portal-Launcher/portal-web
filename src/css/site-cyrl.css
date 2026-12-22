@@ -1,0 +1,4 @@
+/* site.css, for a page in a language written in Cyrillic (i18n/README.md) */
+@import "./site.css";
+@import "./_latn.css";
+@import "./_cyrl.css";

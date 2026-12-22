@@ -1,0 +1,79 @@
+source: 2ba475ca
+title: Portal Launcher vs Prism Launcher
+seo: Portal Launcher vs Prism Launcher: lo que añade el fork
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: portal launcher vs prism launcher, alternativa a prism launcher, prism launcher vs, fork de prism launcher, prism launcher amigos, prism launcher instancias compartidas, prism launcher shared instances, prism launcher nueva interfaz, prism launcher compartir con modrinth, alternativa a multimc, alternativa a polymc
+description: Portal Launcher está basado en Prism Launcher. Lo que conserva, lo que añade (packs compartidos, amigos, ayuda con los cierres inesperados, una interfaz nueva) y cuándo Prism sigue siendo mejor opción.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal Launcher vs Prism Launcher</h1>
+<p class="lead">Portal Launcher está basado en Prism Launcher, así que conserva lo que Prism sabe hacer: instancias separadas, todos los loaders de mods, Java gestionado por ti y mods de Modrinth y CurseForge. Encima de eso añade una interfaz nueva, packs que siguen iguales para un grupo de amigos gracias a las instancias compartidas de Modrinth, una lista de amigos, ayuda con los cierres inesperados y actualizaciones de mods que puedes leer antes. Prism {{#os.windowsOnly}}ya funciona en macOS y Linux, y {{/os.windowsOnly}}lo hace un equipo.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Descargar Portal Launcher</a><a class="btn btn--lg" href="/move-from-prism-launcher">Pasarte desde Prism</a></div>
+<p class="dl__meta">Actualizado el {{updated}}, comprobado con la web de cada launcher.</p>
+<p class="dl__meta">Gratis y de código abierto. {{os.names}}{{#os.windowsOnly}} 10 y 11{{/os.windowsOnly}}. Versión {{release.version}}.</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="compare" role="region" aria-label="Portal Launcher y Prism Launcher, uno al lado del otro" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">Qué</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Prism Launcher</th></tr></thead>
+<tbody>
+<tr><th scope="row">Precio y anuncios</th><td>Gratis, sin anuncios</td><td>Gratis, sin anuncios</td></tr>
+<tr><th scope="row">Código abierto</th><td>Sí, GPL-3.0</td><td>Sí, GPL-3.0</td></tr>
+<tr><th scope="row">Sistemas</th><td>{{#os.windowsOnly}}Windows 10 y 11. macOS y Linux volverán pronto{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows, macOS, Linux</td></tr>
+<tr><th scope="row">Mods y packs desde</th><td>Modrinth y CurseForge en una sola búsqueda, más FTB, ATLauncher y Technic en la ventana clásica</td><td>Modrinth, CurseForge, ATLauncher, Technic, FTB</td></tr>
+<tr><th scope="row">Loaders de mods</th><td>Fabric, Forge, NeoForge, Quilt</td><td>Fabric, Forge, NeoForge, Quilt, LiteLoader</td></tr>
+<tr><th scope="row">Interfaz</th><td>Una nueva, con Inicio, Biblioteca, Descubrir, Armario y Amigos, y la ventana clásica cuando la quieras</td><td>La ventana clásica</td></tr>
+<tr><th scope="row">Instancias compartidas de Modrinth</th><td>Sí</td><td>No</td></tr>
+<tr><th scope="row">Lista de amigos</th><td>Sí</td><td>No</td></tr>
+<tr><th scope="row">Ayuda después de un cierre inesperado</th><td>Te dice el porqué en una frase, con la solución en un botón, o encuentra el mod culpable</td><td>El registro del juego</td></tr>
+<tr><th scope="row">Actualizaciones de mods</th><td>Léelas antes, mantén una versión, sáltate una, deshaz desde un historial</td><td>Buscar actualizaciones y elegir cuáles aplicar</td></tr>
+<tr><th scope="row">Skins y capas</th><td>Un armario con un modelo 3D y un editor de píxeles</td><td>Cambiar tu skin y tu capa</td></tr>
+<tr><th scope="row">Lo hace</th><td>Una sola persona, como pasatiempo</td><td>Un equipo de voluntarios</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Prism Launcher 12.0.0, diciembre de 2026. Las fuentes están al final de la página.</p>
+
+<h2>Lo que Portal conserva de Prism</h2>
+<p>Portal es un fork de Prism Launcher, que desciende de PolyMC y MultiMC, así que el motor que hay debajo es el de Prism: instancias que guardan cada una sus propios mods y ajustes, cualquier versión de Minecraft, Fabric, Forge, NeoForge y Quilt en cualquier versión, Java descargado para cada versión de Minecraft, memoria y Java por instancia, e inicio de sesión de Microsoft en la propia página de Microsoft. Portal es un proyecto aparte. No lo hace, respalda ni mantiene el equipo de Prism Launcher, así que lleva los problemas de Portal a Portal. <a class="link" href="/credits">Créditos y licencias</a></p>
+
+<h2>Lo que Portal añade</h2>
+<ul>
+<li><strong>Packs compartidos.</strong> Comparte una instancia una sola vez a través de las instancias compartidas de Modrinth. Cuando la cambies, tus amigos tendrán el cambio la próxima vez que pulsen Jugar. <a class="link" href="/modrinth-shared-instances">Las instancias compartidas en un launcher al estilo de Prism</a></li>
+<li><strong>Una lista de amigos.</strong> Tus amigos de Modrinth, ordenados según quién está en una partida, con el pack en el que están.</li>
+<li><strong>Ayuda con los cierres inesperados.</strong> Portal lee el registro y te dice en una frase qué salió mal, con la solución en un botón. Cuando el registro no lo dice, desactiva la mitad de los mods cada vez hasta encontrar el culpable. <a class="link" href="/help/fix-a-crash">Solucionar un cierre inesperado</a></li>
+<li><strong>Actualizaciones de mods que puedes leer.</strong> Mira qué cambia, deja un mod en la versión que tiene, sáltate una versión y deshaz desde un historial. <a class="link" href="/help/update-mods">Actualizar mods</a></li>
+<li><strong>Una sola copia de cada archivo.</strong> Un mod, paquete de recursos o shader que usan varias instancias se guarda una sola vez.</li>
+<li><strong>Una interfaz nueva.</strong> Cinco lugares: Inicio, Biblioteca, Descubrir, Armario y Amigos. La ventana clásica sigue ahí con <code>--classic</code>. <a class="link" href="/help/find-your-way">Encuentra lo que sea</a></li>
+</ul>
+
+<h2>Cuándo conviene más Prism Launcher</h2>
+<ul>
+{{#os.windowsOnly}}<li>Usas un Mac o Linux, donde Portal todavía no ha salido.</li>{{/os.windowsOnly}}
+<li>Quieres la ventana clásica y nada más.</li>
+<li>Juegas packs antiguos que necesitan LiteLoader.</li>
+<li>Prefieres usar un launcher hecho por un equipo y no por una sola persona.</li>
+</ul>
+
+<h2>Pasarte desde Prism lleva un solo paso</h2>
+<p>La primera vez que se inicia, Portal encuentra Prism Launcher y te ofrece copiar tus instancias enteras, con sus mods, mundos y ajustes, y también tus cuentas, para que no tengas que volver a iniciar sesión. Prism conserva su propia copia, así que puedes volver cuando quieras. <a class="link" href="/move-from-prism-launcher">Pasarte desde Prism Launcher o MultiMC</a></p>
+
+<h2>¿Portal Launcher es un fork de Prism Launcher?</h2>
+<p>Sí. Portal Launcher es un fork de Prism Launcher con una interfaz nueva y funciones propias. Es un proyecto aparte, sin relación con el equipo de Prism Launcher ni respaldado por él.</p>
+
+<h2>¿Prism Launcher es compatible con las instancias compartidas de Modrinth?</h2>
+<p>No. En Prism Launcher 12.0.0, publicado en diciembre de 2026, Prism no es compatible con las instancias compartidas, y hay una petición para añadirlas en el GitHub de Prism. Portal Launcher, que está basado en Prism, sí lo es.</p>
+
+<h2>¿Puedo usar Portal Launcher y Prism Launcher a la vez?</h2>
+<p>Sí. Portal copia tus instancias de Prism en lugar de moverlas, y cada launcher tiene su propia carpeta, así que los dos siguen funcionando.</p>
+
+<h2>Fuentes</h2>
+<ul>
+<li><a class="link" href="https://prismlauncher.org" rel="noopener">La web de Prism Launcher</a> y <a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">sus notas de la versión 12.0.0</a></li>
+<li>Las <a class="link" href="https://prismlauncher.org/wiki/getting-started/download-modpacks/" rel="noopener">fuentes de packs</a> y los <a class="link" href="https://prismlauncher.org/wiki/help-pages/loader-mods/" rel="noopener">loaders de mods</a> de Prism</li>
+<li><a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">La petición para compartir packs a través de Modrinth</a>, en el GitHub de Prism</li>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Las instancias compartidas de Modrinth</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Descargar Portal Launcher</a><a class="btn btn--lg" href="/help/move-in">Cómo funciona la mudanza</a></div>
+</div></div>

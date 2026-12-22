@@ -1,0 +1,3 @@
+/* site.css, for a page in a language other than English written in Latin letters (i18n/README.md) */
+@import "./site.css";
+@import "./_latn.css";

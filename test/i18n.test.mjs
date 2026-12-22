@@ -1,0 +1,306 @@
+// The site in more languages: the list of languages, the words, every translation, and the redirects that send a
+// visitor to their language (tools/_i18n.mjs). The checks on the built pages skip without a build in dist/.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  COOKIE,
+  ENGLISH,
+  ENGLISH_ONLY,
+  LANGS,
+  WORDS,
+  accepts,
+  catalog,
+  compare,
+  flaws,
+  forms,
+  ours,
+  parts,
+  route,
+  rules,
+  slug,
+  words,
+} from "../tools/_i18n.mjs";
+
+const here = (p) => fileURLToPath(new URL(p, import.meta.url));
+const { english, langs } = catalog();
+
+test(
+  "the languages are the launcher's own list, byte for byte",
+  { skip: existsSync(here("../../portallauncher/i18n/languages.json")) ? false : "no launcher repository beside this one" },
+  () => {
+    assert.ok(
+      readFileSync(here("../i18n/languages.json")).equals(readFileSync(here("../../portallauncher/i18n/languages.json"))),
+      "i18n/languages.json differs from the launcher's: copy it over",
+    );
+  },
+);
+
+test("every web language has its own address, a tag the browser knows, and a stylesheet", () => {
+  assert.equal(LANGS[0], ENGLISH);
+  assert.equal(ENGLISH.prefix, "");
+  for (const key of ["code", "bcp47", "path", "name"]) assert.equal(new Set(LANGS.map((L) => L[key])).size, LANGS.length, key);
+  for (const L of LANGS) {
+    assert.doesNotThrow(() => new Intl.Locale(L.bcp47), L.code);
+    if (!L.source) assert.match(L.path, /^[a-z]{2}(-[a-z]+)?$/, L.code);
+    assert.ok(existsSync(here(`../src/css/${L.sheet}.css`)), `${L.code}: src/css/${L.sheet}.css`);
+  }
+});
+
+test("the English words are sound, and each one is used", () => {
+  const code = [
+    ...readdirSync(here("../src/partials")).map((f) => here(`../src/partials/${f}`)),
+    ...readdirSync(here("../src/js")).map((f) => here(`../src/js/${f}`)),
+    here("../build.mjs"),
+    here("../tools/og.mjs"),
+  ]
+    .map((f) => readFileSync(f, "utf8"))
+    .join("\n");
+  for (const [k, v] of Object.entries(english.strings)) {
+    assert.deepEqual(flaws(v), [], k);
+    const base = k.replace(/\.(zero|one|two|few|many|other)$/, "").replace(/\.\d+$/, ".");
+    assert.ok(
+      code.includes(`"${base}`) || code.includes(`t.${base}`),
+      `${k} is used nowhere: take it out of i18n/${ENGLISH.code}/site.json`,
+    );
+  }
+});
+
+test("every language's site.json has only the English's keys, and nothing in it would break a page", () => {
+  for (const L of LANGS.filter((l) => !l.source)) {
+    if (!existsSync(here(`../i18n/${L.code}/site.json`))) continue;
+    const w = words(L, langs[L.code].strings, english.strings);
+    assert.deepEqual(w.broken, [], `i18n/${L.code}/site.json`);
+    assert.deepEqual(w.extra, [], `i18n/${L.code}/site.json`);
+  }
+});
+
+test("a word that changes with a number has each form its language needs", () => {
+  assert.deepEqual(forms(LANGS.find((L) => L.code === "ru")), ["few", "many", "one", "other"]);
+  assert.deepEqual(forms(LANGS.find((L) => L.code === "ja")), ["other"]);
+  const ru = LANGS.find((L) => L.code === "ru");
+  const w = words(ru, { "pal.results.one": "%1 результат", "pal.results.other": "%1 результата" }, english.strings);
+  assert.ok(w.missing.includes("pal.results"), "a Russian plural with two of its four forms is not done");
+});
+
+test("the checks on a word catch what would break a page", () => {
+  assert.deepEqual(flaws("Fine, „quoted“."), []);
+  assert.match(flaws('a "straight" quote').join(), /straight quote/);
+  assert.match(flaws("Tom & Jerry").join(), /&amp;/);
+  assert.match(flaws("{{os.names}}").join(), /%1/);
+  assert.match(flaws("Für %1", "For %1 and %2").join(), /%1, %2/);
+  assert.match(flaws("<b>x</b>", '<a href="%1">x</a>').join(), /tags/);
+});
+
+test("every translation names the English it was made from, and keeps its head and its tags", () => {
+  for (const [code, c] of Object.entries(langs)) {
+    assert.deepEqual(c.orphans, [], `${code}: files with no English page of that name`);
+    for (const t of [...c.pages.values(), ...c.articles.values()]) {
+      assert.match(t.meta.source ?? "", /^[0-9a-f]{8}$/, `${t.file}: its first line is source: and the English's fingerprint`);
+      const enHead = t.en.meta;
+      for (const k of Object.keys(enHead))
+        if (!WORDS.includes(k)) assert.equal(t.meta[k], enHead[k], `${t.file}: its ${k}: line is the English's`);
+      for (const k of WORDS) if (enHead[k]) assert.ok(t.meta[k], `${t.file}: its ${k}: line`);
+      assert.deepEqual(compare(parts(t.en.text)[1], t.body, enHead, t.meta).serious, [], t.file);
+    }
+  }
+});
+
+test("a heading's id is the same as ever in English, and made of letters in any script", () => {
+  assert.equal(slug("On a Mac"), "on-a-mac");
+  assert.equal(slug("Coming from 2.0.1 or earlier"), "coming-from-2-0-1-or-earlier");
+  assert.equal(
+    slug(
+      "Größe & Speicher",
+      LANGS.find((L) => L.code === "de"),
+    ),
+    "größe-speicher",
+  );
+  assert.equal(
+    slug(
+      "在 Mac 上",
+      LANGS.find((L) => L.code === "zh_CN"),
+    ),
+    "在-mac-上",
+  );
+});
+
+// ---- sending a visitor to their language ----
+// Vercel matches a has value as a whole, as Next.js does (^value$)
+const takes = (header) => LANGS.filter((L) => !L.source && new RegExp(`^(?:${accepts(L)})$`).test(header)).map((L) => L.code);
+test("a browser's first language picks the page's language, and only the first", () => {
+  for (const [header, want] of [
+    ["de-DE,de;q=0.9,en;q=0.8", ["de"]],
+    ["de", ["de"]],
+    ["DE-at", ["de"]],
+    ["es-MX,es;q=0.9", ["es"]],
+    ["es-419", ["es"]],
+    ["pt-PT", ["pt_BR"]],
+    ["pt", ["pt_BR"]],
+    ["pt-BR,pt;q=0.9", ["pt_BR"]],
+    ["fr-CA", ["fr"]],
+    ["ru-RU,ru;q=0.9", ["ru"]],
+    ["zh-CN,zh;q=0.9", ["zh_CN"]],
+    ["zh-SG", ["zh_CN"]],
+    ["zh-Hans", ["zh_CN"]],
+    ["zh-Hans-CN", ["zh_CN"]],
+    ["zh", ["zh_CN"]],
+    ["zh-TW,zh;q=0.9", []],
+    ["zh-HK", []],
+    ["zh-Hant", []],
+    ["zh-Hant-TW", []],
+    ["ja,en-US;q=0.9", ["ja"]],
+    ["ko-KR", ["ko"]],
+    ["en-US,de;q=0.9", []],
+    ["en", []],
+    ["deu", []],
+    ["*", []],
+    ["", []],
+  ])
+    assert.deepEqual(takes(header), want, JSON.stringify(header));
+});
+
+test("the redirects send a visitor only to a page there is, and leave alone anyone who chose", () => {
+  const de = LANGS.find((L) => L.code === "de"),
+    config = rules({ en_US: ["/", "/download", "/faq"], de: ["/", "/download"] }, ["/", "/download", "/faq"]);
+  const go = (path, headers = {}, query = "") => route(config, { path, headers, query: new URLSearchParams(query) });
+  assert.deepEqual(go("/download", { "accept-language": "de-DE,de" }), { to: "/de/download", status: 307 });
+  assert.deepEqual(go("/", { "accept-language": "de" }), { to: "/de", status: 307 });
+  // no German page, no redirect
+  assert.equal(go("/faq", { "accept-language": "de" }), null);
+  // a choice, made now or before, stands
+  assert.equal(go("/download", { "accept-language": "de", cookie: `${COOKIE}=en_US` }), null);
+  assert.equal(go("/download", { "accept-language": "de" }, "lang=en_US"), null);
+  assert.deepEqual(go("/download", { cookie: `x=1; ${COOKIE}=de` }), { to: "/de/download", status: 307 });
+  // search engines send no Accept-Language and keep no cookies, so every page stays where its address says
+  for (const p of ["/", "/download", "/faq"]) assert.equal(go(p), null, p);
+  // files, the service, the account pages and addresses already in a language are never touched
+  for (const p of [
+    "/a/site-X.js",
+    "/img/home-800.avif",
+    "/fonts/Inter.woff2",
+    "/api/microsoft/start",
+    "/signin",
+    "/de/download",
+    "/favicon.ico",
+  ])
+    assert.equal(go(p, { "accept-language": "de" }), null, p);
+  // an address in German for a page that is not in German yet is the English page, not a 404
+  assert.deepEqual(go(`${de.prefix}/faq`), { to: "/faq", status: 307 });
+  // choosing keeps the choice in a cookie, for a year, for this site alone
+  assert.match(
+    config.headers.find((h) => h.has[0].value === "^de$").headers[0].value,
+    /^lang=de; Path=\/; Max-Age=31536000; SameSite=Lax; Secure$/,
+  );
+  for (const r of [...config.redirects, ...config.headers]) assert.ok(ours(r), JSON.stringify(r));
+  for (const r of config.redirects) assert.equal(r.permanent, false, "temporary: who goes where depends on who asks");
+});
+
+// ---- the build ----
+const dist = here("../dist"),
+  built = existsSync(join(dist, "index.html"));
+const opt = { skip: built ? false : "no build in dist/" };
+const walk = (dir) =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
+  });
+const pages = built ? walk(dist).map((p) => [p.slice(dist.length + 1).replace(/\\/g, "/"), readFileSync(p, "utf8")]) : [];
+const address = (file) => "/" + file.replace(/\.html$/, "").replace(/(^|\/)index$/, "");
+const langOf = (file) => LANGS.find((L) => !L.source && (file === L.path + ".html" || file.startsWith(L.path + "/"))) ?? ENGLISH;
+
+test("each page says its language, and names its other languages both ways", opt, () => {
+  const alts = new Map();
+  for (const [file, html] of pages) {
+    const L = langOf(file);
+    assert.match(html, new RegExp(`<html lang="${L.bcp47}"`), file);
+    const links = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="https:\/\/portallauncher\.com([^"]*)">/g)].map((m) => [
+      m[1],
+      m[2],
+    ]);
+    if (!links.length) continue;
+    const self = links.find(([h]) => h === L.bcp47);
+    assert.ok(self, `${file}: names itself`);
+    assert.equal(self[1], address(file), `${file}: its own hreflang is its address`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://portallauncher.com${address(file)}">`), `${file}: canonical`);
+    assert.deepEqual(
+      links.find(([h]) => h === "x-default"),
+      ["x-default", links.find(([h]) => h === "en")[1]],
+      `${file}: x-default is the English`,
+    );
+    alts.set(address(file), JSON.stringify(links));
+  }
+  // every page a page names as its other language names the same languages back
+  for (const [path, links] of alts)
+    for (const [h, u] of JSON.parse(links))
+      if (h !== "x-default") assert.equal(alts.get(u), links, `${path} and ${u} do not agree on their languages`);
+});
+
+test("a translated page links to its own language's pages, and says when a link leads to English", opt, () => {
+  for (const [file, html] of pages) {
+    const L = langOf(file);
+    if (L.source) continue;
+    for (const [tag, href] of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)[^"]*"[^>]*>/g)) {
+      if (/hreflang=/.test(tag) || href.startsWith(L.prefix + "/") || href === L.prefix || /\.\w+$/.test(href)) continue;
+      assert.fail(`${file}: ${tag} leads to an English page without saying so`);
+    }
+  }
+});
+
+test("the redirects in vercel.json are the ones this build made, and each lands on a page", opt, () => {
+  const config = JSON.parse(readFileSync(here("../vercel.json"), "utf8"));
+  const exists = (to) => existsSync(join(dist, (to === "/" ? "index" : to.slice(1)) + ".html"));
+  const englishPages = pages
+    .filter(([f]) => langOf(f).source && !/name="robots" content="noindex"/.test(pages.find(([g]) => g === f)[1]))
+    .map(([f]) => address(f));
+  for (const L of LANGS.filter((l) => !l.source)) {
+    for (const p of englishPages) {
+      if (ENGLISH_ONLY.includes(p.slice(1))) continue;
+      const to = route(config, { path: p, headers: { "accept-language": L.bcp47 }, query: new URLSearchParams() });
+      const mine = L.prefix + (p === "/" ? "" : p);
+      if (to) assert.ok(exists(to.to), `${L.code}: ${p} is sent to ${to.to}, which was not built`);
+      // a page that is in this language is reached (a page that waits for a part of the site, needs:, is left to its links)
+      const en = p.startsWith("/help/")
+        ? english.articles.find((a) => "/help/" + a.slug === p)
+        : english.pages.find((x) => address(x.name + ".html") === p);
+      if (exists(mine) && en && !en.meta.needs) assert.deepEqual(to?.to, mine, `${L.code}: ${p} is not sent to ${mine}`);
+    }
+  }
+  for (const r of config.redirects.filter(ours))
+    for (const x of r.source.match(/\(([^)]*)\)/)?.[1].split("|") ?? [""]) {
+      const to = r.destination.replace(":page", x);
+      assert.ok(exists(to), `vercel.json sends ${r.source} to ${to}, which was not built: run node build.mjs and commit vercel.json`);
+    }
+});
+
+test("the sitemap names each page's languages", opt, () => {
+  const map = readFileSync(join(dist, "sitemap.xml"), "utf8");
+  for (const [file, html] of pages) {
+    if (/name="robots" content="noindex"/.test(html)) continue;
+    const url = `https://portallauncher.com${address(file)}`,
+      entry = map.match(new RegExp(`<url><loc>${url.replace(/[.?]/g, "\\$&")}</loc>.*?</url>`))?.[0];
+    assert.ok(entry, `${url} is not in the sitemap`);
+    const inPage = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]} ${m[2]}`).sort(),
+      inMap = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map((m) => `${m[1]} ${m[2]}`).sort();
+    assert.deepEqual(inMap, inPage, url);
+  }
+});
+
+test("each language has its own search, over its own pages and the English it has not got yet", opt, () => {
+  for (const L of LANGS) {
+    const f = join(dist, L.source ? "search.json" : `${L.path}/search.json`);
+    if (!existsSync(f)) continue;
+    const list = JSON.parse(readFileSync(f, "utf8"));
+    for (const e of list) {
+      const to = e.u === "/" ? "index" : e.u.slice(1);
+      assert.ok(existsSync(join(dist, to + ".html")), `${f}: ${e.u}`);
+      assert.equal(
+        !!e.l,
+        !L.source && !(e.u === L.prefix || e.u.startsWith(L.prefix + "/")),
+        `${f}: ${e.u} says it is English only if it is`,
+      );
+    }
+  }
+});

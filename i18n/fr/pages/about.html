@@ -1,0 +1,50 @@
+source: 7d4cd83e
+title: À propos de Portal
+seo: À propos de Portal Launcher et de la personne qui le fait
+keywords: qui a fait, qui fait, créateur, auteur, développeur, zambied, contact, e-mail, open source, gratuit, don, faire un don, entreprise, discord
+ld: person
+description: Qui fait Portal Launcher, pourquoi il existe, comment contacter le projet, et où trouver son code et ses licences.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">À propos de Portal</h1>
+<p class="lead">Portal est un launcher Minecraft gratuit et open source pour {{os.names}}, fait par une seule personne sur son temps libre.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Qui le fait</h2>
+<p>Je m’appelle Tinsley Devers. En ligne, on me connaît sous le nom de ZambieD, et je fais Portal seul. C’est un projet personnel. Il n’y a pas d’entreprise derrière, pas de publicité dedans, pas d’offre payante, rien à acheter, et pas de lien pour faire un don.</p>
+<p>Portal est open source sous licence GPL-3.0 : vous n’avez donc pas à me croire sur parole pour savoir ce qu’il fait. <a class="link" href="https://github.com/{{config.repo}}">Lire le code source</a></p>
+
+<p>Je fais aussi des mods Minecraft. Ils sont sur <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> et <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
+
+<h2>Pourquoi il existe</h2>
+<p>Prism Launcher est un excellent launcher. Mais jouer au même pack de mods entre amis voulait encore dire s’envoyer des zips, ou que chacun mette à jour à la main en espérant que les versions correspondent.</p>
+<p>Modrinth a créé un service de packs partagés pour sa propre app. Portal apporte ce même service à un launcher construit sur Prism, avec une liste d’amis et les outils qui font tourner un pack partagé. Celui qui a partagé le pack le met à jour, et tous les autres ont la mise à jour la prochaine fois qu’ils appuient sur Jouer. <a class="link" href="/play-modpacks-with-friends">Jouer à des packs de mods entre amis</a></p>
+
+<h2>Sur quoi il est construit</h2>
+<p>Portal est un fork de <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, qui descend de PolyMC et de MultiMC. C’est un projet distinct, ni soutenu par le projet Prism Launcher ni affilié à lui. <a class="link" href="/credits">Crédits et licences</a></p>
+
+<h2 id="contact">Comment me contacter</h2>
+<ul>
+<li><strong>Parler avec d’autres joueurs.</strong> Rejoignez le <a class="link" href="{{config.discord}}" rel="noopener">Discord de Portal</a>.</li>
+<li><strong>Questions, bugs et idées.</strong> Ouvrez une <a class="link" href="https://github.com/{{config.repo}}/issues">issue sur GitHub</a>. Les issues sont publiques, alors n’y mettez rien de privé. <a class="link" href="/help/get-help">Quoi envoyer</a></li>
+<li><strong>Tout ce qui est privé.</strong> Écrivez à <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a> : une question sur vos données, un problème avec votre compte, ou toute autre chose que vous ne mettriez pas dans une issue publique.</li>
+<li><strong>Problèmes de sécurité.</strong> Signalez-les en privé, via la page <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> de GitHub, ou écrivez à l’adresse ci-dessus. Ne les mettez pas dans une issue publique.</li>
+</ul>
+<p>La communauté de Portal est sur <a class="link" href="{{config.discord}}" rel="noopener">Discord</a> : un endroit pour poser des questions, partager des packs et trouver des joueurs avec qui jouer. Ne demandez pas d’aide pour Portal à la communauté de Prism Launcher : si quelque chose ne marche pas ici, c’est la faute de Portal, et ils ne peuvent pas le corriger.</p>
+
+<h2 id="signing">Signature de code</h2>
+{{#config.signPath}}<p>Signature de code gratuite fournie par <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificat de la <a class="link" href="https://signpath.org">SignPath Foundation</a>. Quels fichiers sont signés, comment une version est compilée, et comment j’approuve chacune : tout est dans la <a class="link" href="/code-signing">politique de signature de code</a>.</p>{{/config.signPath}}
+{{^config.signed}}<p>Aucune version n’est encore signée, et c’est pour cela que Windows SmartScreen vous avertit quand vous lancez l’installateur. En attendant, voici ce que vous pouvez vérifier. Chaque version depuis la 1.0.6 est compilée publiquement par GitHub Actions à partir d’un commit que vous pouvez lire, et chaque fichier en porte une trace signée, appelée attestation de provenance de compilation. Les versions jusqu’à la 1.0.5 ont été compilées sur mon propre PC et n’en ont pas. <a class="link" href="/help/check-your-download">Vérifiez votre téléchargement</a></p>{{/config.signed}}
+{{#config.signed}}<p>Chaque version depuis la 1.0.6 est aussi compilée publiquement par GitHub Actions à partir d’un commit que vous pouvez lire, et chaque fichier en porte une trace signée, appelée attestation de provenance de compilation. <a class="link" href="/help/check-your-download">Vérifiez votre téléchargement</a></p>{{/config.signed}}
+
+<h2>Plus</h2>
+<ul class="links">
+<li><a class="link" href="/credits">Crédits et licences</a></li>
+<li><a class="link" href="/privacy">Confidentialité</a></li>
+{{#config.signPath}}<li><a class="link" href="/code-signing">Politique de signature de code</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Règles des comptes</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}">Code source</a></li>
+<li><a class="link" href="https://github.com/{{config.repo}}/releases">Toutes les versions</a></li>
+</ul>
+</div></div>

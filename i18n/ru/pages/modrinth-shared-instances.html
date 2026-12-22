@@ -1,0 +1,75 @@
+source: 7d18e140
+title: Общие экземпляры Modrinth в лаунчере в стиле Prism
+seo: Modrinth Shared Instances в лаунчере в стиле Prism
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: modrinth shared instances, общие экземпляры modrinth, общие экземпляры, поделиться экземпляром modrinth, prism launcher общие экземпляры, shared instances prism launcher, ссылка modrinth share, modrinth.com/share, обновить сборку у друзей, общая сборка, multimc общий экземпляр, альтернатива packwiz, синхронизировать экземпляр с друзьями
+description: Portal Launcher приносит общие экземпляры Modrinth (Shared Instances) в лаунчер на основе Prism: поделитесь сборкой один раз, публикуйте обновления, и друзья в Portal или Modrinth App не отстанут.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Общие экземпляры Modrinth в лаунчере в стиле Prism</h1>
+<p class="lead">Общие экземпляры (Shared Instances) — сервис Modrinth, который держит одну сборку модов одинаковой у всей компании: владелец делится экземпляром, публикует обновления, а все остальные получают их, когда в следующий раз садятся играть. Modrinth сделал его для Modrinth App. Prism Launcher его не поддерживает. Portal Launcher построен на Prism Launcher и поддерживает, так что у вас есть экземпляры Prism, все загрузчики модов и моды с CurseForge, а поверх них — общие экземпляры.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Скачать Portal Launcher</a><a class="btn btn--lg" href="/help/share-a-pack">Поделиться сборкой</a></div>
+<p class="dl__meta">Обновлено {{updated}}, сверено с собственными сайтами лаунчеров.</p>
+<p class="dl__meta">Бесплатно, с открытым исходным кодом. {{os.names}}{{#os.windowsOnly}} 10 и 11{{/os.windowsOnly}}. Версия {{release.version}}.</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="shot guide__shot">{{img p-share sizes="(max-width: 900px) 92vw, 760px" alt="Окно общей сборки в Portal Launcher на вкладке обновления: три изменения с версии 14, поле для заметки и кнопка «Опубликовать обновление для 4 участников»."}}</div>
+
+<h2>Что такое общие экземпляры</h2>
+<p>Modrinth объявил об общих экземплярах 24 июля 2026 года. У экземпляра появляется вкладка, через которую им делятся. Вы приглашаете людей по имени на Modrinth или по ссылке, и они устанавливают сборку, как любую другую. Когда ваша копия меняется, приложение показывает, что вы опережаете остальных, и вы публикуете изменения. Участники получают их при следующем запуске сборки и могут сначала посмотреть, что изменилось. Менять ваше содержимое они не могут, но могут добавить своё поверх. Чтобы делиться, нужна бесплатная учётная запись Modrinth.</p>
+
+<h2>Почему лаунчер в стиле Prism</h2>
+<p>Prism Launcher, а до него MultiMC, — то, чем пользуются многие игроки с модами: простые экземпляры, любой загрузчик модов любой версии, своя Java и память у каждого экземпляра и сборки из разных источников. До Portal, чтобы пользоваться общими экземплярами, приходилось менять всё это на Modrinth App, который устанавливает только с Modrinth. На GitHub Prism есть запрос на эту функцию, а в Prism Launcher 12.0.0, вышедшем в декабре 2026 года, её нет.</p>
+<p>Portal Launcher — форк Prism Launcher. Он работает с тем же сервисом общих экземпляров, что и Modrinth App, так что у вас остаётся лаунчер в стиле Prism, а сборки, которыми вы делитесь, всё равно идут в ногу. <a class="link" href="/portal-vs-prism-launcher">Portal или Prism Launcher</a></p>
+
+<h2>Как это работает в Portal</h2>
+<ol class="guide__steps">
+<li><strong>Войдите в Modrinth.</strong> На странице «Друзья». Вход происходит на собственной странице Modrinth в браузере.</li>
+<li><strong>Поделитесь.</strong> Откройте экземпляр и нажмите «Поделиться». Моды из Modrinth передаются по названию, а не загружаются. Всё остальное, например мод с CurseForge или jar-файл, добавленный вручную, загружается один раз.</li>
+<li><strong>Пригласите.</strong> По имени на Modrinth или скопируйте ссылку-приглашение. Ссылку <code>modrinth.com/share</code>, вставленную в любом месте Portal, он подхватит сам.</li>
+<li><strong>Публикуйте обновления.</strong> Меняйте сборку как обычно, затем нажмите «Опубликовать обновление» — при желании со строчкой о том, что изменилось.</li>
+<li><strong>Друзья не отстают.</strong> Каждый раз, когда друг нажимает «Играть», Portal проверяет сборку и применяет ваше обновление до запуска игры.</li>
+</ol>
+<p><a class="link" href="/help/share-a-pack">Как поделиться сборкой, шаг за шагом</a> · <a class="link" href="/help/join-a-pack">Присоединиться к присланной сборке</a></p>
+
+<h2>Что передаётся</h2>
+<ul>
+<li>Моды — точно тех же версий, что у вас. Отключённые моды не передаются.</li>
+<li>Версия Minecraft и версия загрузчика модов.</li>
+<li>Наборы ресурсов и значок сборки.</li>
+<li>Ваши файлы конфигурации, если включить «Передавать файлы конфигурации».</li>
+</ul>
+<p>Моды на любителя, например миникарту или шейдеры, можно отметить как необязательные, и друг сможет их отключить и всё равно получать все остальные обновления.</p>
+
+<h2>Portal и Modrinth App вместе</h2>
+<p>Раз оба используют один и тот же сервис, сборка, которой поделились из Portal, открывается в Modrinth App, а сборка, которой поделились из Modrinth App, открывается в Portal. Друзья на Mac или Linux могут пользоваться Modrinth App и всё равно играть в вашу сборку. <a class="link" href="/portal-vs-modrinth-app">Portal или Modrinth App</a></p>
+
+<h2>Другие способы держать сборку в согласии</h2>
+<ul>
+<li><strong>Отправить zip-архив или код.</strong> Экспорт в Prism, коды профилей в CurseForge app и коды для обмена в GDLauncher — все они отправляют копию. Каждое изменение приходится отправлять заново.</li>
+<li><strong>packwiz.</strong> Инструмент командной строки, который хранит сборку в виде файлов, размещённых у вас самих, с программой обновления, работающей в MultiMC и лаунчерах на его основе. Он хорошо работает, если вы готовы запускать его и размещать файлы. Общим экземплярам не нужно ни то ни другое.</li>
+</ul>
+
+<h2>Поддерживает ли Prism Launcher общие экземпляры Modrinth?</h2>
+<p>Нет. В Prism Launcher 12.0.0, вышедшем в декабре 2026 года, их нет, а на GitHub Prism есть запрос на них. Portal Launcher, форк Prism Launcher, их поддерживает.</p>
+
+<h2>Какие лаунчеры поддерживают общие экземпляры Modrinth?</h2>
+<p>Modrinth App, для которого Modrinth их сделал, и Portal Launcher. Сборка, которой поделились из одного, открывается в другом.</p>
+
+<h2>Общие экземпляры Modrinth бесплатны?</h2>
+<p>Portal бесплатный, а чтобы поделиться сборкой или присоединиться к ней, нужна только бесплатная учётная запись Modrinth. В объявлении Modrinth цена сервиса не названа.</p>
+
+<h2>Может ли общий экземпляр включать моды с CurseForge?</h2>
+<p>Да, в Portal. Мод, которого нет на Modrinth, загружается один раз вместе со сборкой, и друзей спрашивают, прежде чем его добавить, потому что Modrinth его не проверял.</p>
+
+<h2>Источники</h2>
+<ul>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Объявление Modrinth об общих экземплярах</a></li>
+<li><a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a> и <a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">запрос на обмен сборками через Modrinth</a> на GitHub Prism</li>
+<li><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Скачать Portal Launcher</a><a class="btn btn--lg" href="/play-modpacks-with-friends">Сборки модов с друзьями</a></div>
+</div></div>

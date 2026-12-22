@@ -1,0 +1,98 @@
+source: 5cf646c1
+title: よくある質問
+seo: Portal Launcherのよくある質問：無料？安全？Java、Mac、Mod
+keywords: よくある質問, faq, 質問, 料金, 値段, 無料, 支払い, 返金, 寄付, 安全, 安全性, ウイルス, java, java インストール, サインイン, ログイン, microsoft アカウント, mojang, 公式, microsoft, mac, linux, curseforge modpack, ワールドに参加, フレンド 参加, realms, lan, コントローラー, ゲームパッド, windows 7, windows 8, 32bit, modrinth app, curseforge app
+ld: faq
+description: Portal Launcherについての短い答え：無料か、安全か、Java、Microsoftでのサインイン、Modローダー、CurseForgeのパック、Prismからの移行。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">よくある質問</h1>
+<p class="lead">よく聞かれることに短く答えます。それぞれ、詳しく書いたページへのリンクがあります。</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2 id="free">Portal Launcherは無料ですか？</h2>
+<p>はい。Portal Launcherは無料で、広告も、有料プランも、中で買うものもありません。GPL-3.0ライセンスのオープンソースです。後ろに会社のない趣味のプロジェクトで、ダウンロードはGitHubがビルドして配信しています。<a class="link" href="/about">Portalについて</a></p>
+
+<h2 id="safe">Portal Launcherは安全ですか？</h2>
+<p>どのリリースも、誰でも読めるソースコードからGitHub Actionsが公開の場でビルドしていて、ダウンロードしたファイルがビルドされたファイルとまったく同じかを確かめられます。MinecraftへのサインインはMicrosoft自身のページで行うので、Portalがパスワードを見ることはありません。{{^accounts}}ランチャーにはテレメトリーがなく、{{/accounts}}{{#accounts}}ランチャーには広告もサードパーティの分析もなく、{{/accounts}}通信するサービスはすべて一覧にしてあります。<a class="link" href="/help/what-is-sent">Portalが何を誰に送るか</a></p>
+{{^config.signed}}<p>インストーラーにはまだコード署名がないため、初めて開くときにWindowsが警告を出します。この警告は証明書がないことについてのもので、中身についてのものではありません。<a class="link" href="/help/check-your-download">ダウンロードを確認</a>{{#config.signPath}} · <a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>PortalのWindows用ファイルには署名があります{{#config.signPath}}。無料のコード署名はSignPath.ioが提供し、証明書はSignPath Foundationが発行しています。<a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}{{^config.signPath}}。<a class="link" href="/help/check-your-download">ダウンロードを確認</a>{{/config.signPath}}</p>{{/config.signed}}
+
+<h2 id="mojang">Portal LauncherはMojangが作っているのですか？</h2>
+<p>いいえ。Portal LauncherはMinecraftの公式製品ではなく、MojangやMicrosoftの承認を受けたものでも、関係のあるものでもありません。作っているのはTinsley Deversの1人です。それでも、サインインはMicrosoftを通して行い、ゲームはMojang自身のサーバーからダウンロードします。公式ランチャーと同じです。<a class="link" href="/about">作っている人</a></p>
+
+<h2 id="mac-linux">Portal LauncherはMacやLinuxで動きますか？</h2>
+{{#os.every}}<p>はい。Portal Launcherは、Windows 10と11、Apple siliconとIntelのMacのmacOS 13以降、LinuxのAppImageで動きます。<a class="link" href="/download">ダウンロード</a></p>{{/os.every}}{{^os.every}}<p>まだです。Portal Launcher {{release.version}}は、64ビットPCのWindows 10とWindows 11で動きます。macOSとLinuxは対応を再開予定です。それまでの間も、Portalから共有したパックはModrinth Appでも開けるので、MacやLinuxのフレンドも同じパックで遊べます。<a class="link" href="/help/not-on-windows">Windows以外の場合</a></p>{{/os.every}}
+
+<h2 id="curseforge">Portal LauncherはCurseForgeのModパックに対応していますか？</h2>
+<p>はい。「探す」にはCurseForgeとModrinthが並んでいます。CurseForgeのModパックを見つけて「インストール」を押すと、Portalが起動構成を作って中身を入れます。CurseForgeアプリにすでにあるパックは、Portalを初めて起動したときにコピーできます。CurseForgeのModのいくつかはブラウザーで取ってくる必要がありますが、その手順はPortalが案内します。<a class="link" href="/curseforge-app-alternative">CurseForgeアプリの代わりとしてのPortal Launcher</a></p>
+
+<h2 id="join-world">Portal Launcherで、フレンドが自分のワールドに参加できますか？</h2>
+{{#accounts}}<p>はい。ランチャーでワールドをフレンドに公開すると、Portalのフレンドリストにいるフレンドが自分のランチャーから参加できます。サーバーを借りる必要はありません。フレンドがそのまま入れるようにするか、先に参加を求めてもらうかは自分で選べます。2台のPCは直接つながるので、お互いのインターネット上のアドレスが相手に見えます。<a class="link" href="/join-a-friends-world">サーバーなしでフレンドのワールドに参加</a></p>{{/accounts}}{{^accounts}}<p>Portalを通しては、まだできません。フレンドは、Minecraft自体にある方法で参加できます。サーバー、Realm、同じネットワークでのLANに公開です。Portalがするのは、全員を同じパックにそろえておくことです。一度共有すれば、変更したとき、フレンドは次に「プレイ」を押したときにはもうその変更を受け取っています。<a class="link" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ</a></p>{{/accounts}}
+
+<h2 id="bedrock">Portal Launcherは統合版、ゲーム機、スマホで使えますか？</h2>
+<p>いいえ。Portalは{{os.names}}でMinecraft: Java Editionを起動します。統合版（Bedrock Edition）は起動できず、ゲーム機、スマホ、タブレット向けのPortalもありません。</p>
+
+<h2 id="old-windows">Portal LauncherはWindows 7、Windows 8、32ビットPCで動きますか？</h2>
+<p>いいえ。Windowsでは、64ビットのWindows 10かWindows 11が必要です。{{#release.dmg}}MacではmacOS 13以降が必要です。{{/release.dmg}}<a class="link" href="/requirements">必要なもの</a></p>
+
+<h2 id="own-minecraft">Minecraftを持っている必要がありますか？</h2>
+<p>はい。Minecraft: Java Editionを持っているMicrosoftアカウントで、Microsoft自身のページからサインインします。ゲームを持っていないアカウントでは、Portalは製品版のゲームを起動しません。好きな名前のオフラインアカウントも追加できますが、それはゲームを持っているアカウントでサインインしたあとだけです。<a class="link" href="/help/install">Portalをインストール</a></p>
+
+<h2 id="sign-in">Microsoftでのサインインはどのように行いますか？</h2>
+<p>Portalが短いコードを表示し、ブラウザーでMicrosoft自身のサインインページを開きます。そこでコードを入力してサインインすると、Portalにプレイヤー名付きでアカウントが表示されます。パスワードはMicrosoftに送られ、Portalを通ることはありません。アカウントは複数追加でき、<strong>サインアウト</strong>を押すと、アカウント自体には手を付けずに、このPCからそのアカウントの情報を消します。<a class="link" href="/help/minecraft-accounts">Minecraftのアカウント</a></p>
+
+<h2 id="java">Javaをインストールする必要がありますか？</h2>
+<p>いいえ。Minecraftはバージョンによって必要なJavaのバージョンが違うため、PortalがMinecraftのバージョンごとに合ったJavaをダウンロードし、最新に保ちます。パックが特定のJavaを求める場合は、PCにすでにあるものを選ぶか、Portalにダウンロードさせることができます。<a class="link" href="/help/memory-and-java">メモリとJava</a></p>
+
+<h2 id="prism">Portal LauncherはPrism Launcherと何が違いますか？</h2>
+<p>PortalはPrism Launcherのフォークで、内部で動いている部分の多くは今もPrismの成果です。Portalが加えたのは、新しいウィンドウ（ホーム、ライブラリ、探す、クローゼット、フレンド）、フレンドと共有して全員で同じに保たれるパック、Modのアップデート前の確認と、元に戻せる履歴、クラッシュ後の手助け、そして何個の起動構成で使っていてもModを1つだけ保存するしくみです。</p>
+<p>Prism LauncherはMacとLinuxでも動き、チームで作られています。Portalは{{#os.windowsOnly}}今のところWindows専用で、{{/os.windowsOnly}}1人で作っています。PortalにはPrismのクラシックなウィンドウも今も入っていて、<code>--classic</code>を付けてPortalを起動すると使えます。PortalはPrism Launcherプロジェクトの承認を受けたものでも、関係のあるものでもありません。<a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/README.md#differences-from-prism-launcher">違いの一覧</a></p>
+
+<h2 id="other-apps">Portal Launcherは、Modrinth AppやCurseForgeアプリと何が違いますか？</h2>
+<p>どちらも、それぞれ自分のカタログからインストールします。PortalはModもパックも両方からインストールでき、さらにアップデートで何が変わるかの確認、クラッシュの原因のModを探す方法、スキンのためのクローゼットがあります。Portalから共有したパックはModrinth Appで開けます。中で使っているサービスが同じだからです。<a class="link" href="/compare">Minecraftランチャー比較</a></p>
+
+<h2 id="move">Prism Launcher、MultiMC、CurseForgeの起動構成は移せますか？</h2>
+<p>はい。Portalは初めて起動したとき、すでにあるランチャーを探し、その起動構成をMod、ワールド、設定ごとコピーするか聞いてきます。読み込めるのは、Prism Launcher、MultiMC、PolyMC、Modrinth App、CurseForge、Minecraft Launcher、GDLauncher、ATLauncher、XMCL、Technicです。元のランチャーには、手を付けずに元のものが残ります。<a class="link" href="/move-from-prism-launcher">Prism LauncherやMultiMCから移る</a></p>
+
+<h2 id="loaders">Portal LauncherはForge、NeoForge、Fabric、Quiltに対応していますか？</h2>
+<p>はい、4つすべてに対応しています。起動構成を作るときに1つ選ぶか、普通のMinecraftならバニラのままにします。「探す」からModパックをインストールすると、Portalが起動構成を作ります。<a class="link" href="/help/make-an-instance">起動構成を作る</a></p>
+
+<h2 id="optifine">OptiFineは使えますか？</h2>
+<p>PortalにはOptiFineのインストーラーがなく、OptiFineはModrinthにもCurseForgeにもないため、「探す」では見つかりません。OptiFineの公式サイトから<code>.jar</code>を入手してあれば、ほかのModファイルと同じように、起動構成のModリストにドラッグします。使っているMinecraftのバージョンやModローダーで動くかどうかは、OptiFine次第です。代わりにSodiumとIrisを使う人も多く、どちらもModrinthにあり、「探す」からインストールできます。<a class="link" href="/help/add-mods">Modを追加</a></p>
+
+<h2 id="sources">CurseForgeとModrinthの両方からModを入手できますか？</h2>
+<p>はい。「探す」には、Modパック、Mod、リソースパック、シェーダー、データパックについて、両方が並んで表示されます。起動構成の中で検索すると、そのMinecraftのバージョンとModローダーに合うものだけが表示されます。CurseForgeの作者の中には、ほかのランチャーにファイルのダウンロードを許可していない人もいます。その場合、Portalはブラウザーでダウンロードページを開き、ダウンロードフォルダーからファイルを取り込みます。<a class="link" href="/help/add-mods">Modを追加</a></p>
+
+<h2 id="realms">RealmsやLANでのプレイはできますか？</h2>
+<p>はい。どちらもMinecraft自体の機能で、Portalは同じゲームを起動します。ゲームのメニューから開いてください。Realmには、そのRealmと同じMinecraftのバージョンの起動構成が必要です。</p>
+
+<h2 id="controller">コントローラーで遊べますか？</h2>
+<p>Portalでは、遊べます。どのページもコントローラーで操作でき、Xboxのコントローラーはそのまま、PlayStationとSwitchのコントローラーはSteam Input経由で使えます。Steam Big PictureやSteam Deckから起動すると、Portalは大きな全画面表示で開き、テキスト入力欄ではスクリーンキーボードが出ます。Minecraft: Java Edition自体はコントローラーに対応していないので、ゲームで使うには、使っているMinecraftのバージョン向けのコントローラー用Modを「探す」から追加します。<a class="link" href="/help/add-mods">Modを追加</a></p>
+
+<h2 id="data">Portalは自分についてのデータを集めますか？</h2>
+{{^accounts}}<p>いいえ。ランチャーにはテレメトリーも、分析も、広告もなく、何をしているかを報告することもありません。通信するのは、Microsoft、Modrinth、CurseForge、GitHubなど、役目を果たすのに必要なサービスだけです。<a class="link" href="/help/what-is-sent">Portalが何を誰に送るか</a></p>{{/accounts}}
+{{#accounts}}<p>ランチャーには広告もトラッカーもなく、Portalアカウントがなくても使えます。アカウントがある場合、Portalは、Minecraftの名前、フレンド、同期すると選んだものなど、使っている機能に必要なものを保存します。アカウントでオフにしない限り、フレンドには、オンラインかどうかと、何を遊んでいるかが見えます。プレイ統計は、オフにするまでアカウントに保存されます。<a class="link" href="/privacy">プライバシー</a></p>{{/accounts}}
+<p>知っておいてほしいことが1つあります。ランチャーでModrinthにサインインすると、Modrinthのフレンドには、Portalを開いているときと、遊んでいる起動構成の名前が見えます。これは最初からオンです。名前を隠すには、設定の「共有とプライバシー」で<strong>プレイ中のゲーム</strong>をオフにします。まったく見えないようにするには、Modrinthからサインアウトします。<a class="link" href="/help/friends">フレンド</a></p>
+
+<h2 id="modrinth-account">Modrinthアカウントは必要ですか？</h2>
+<p>いいえ。起動構成を作る、Modを追加してアップデートする、クローゼットなど、1人で使う機能はすべてアカウントなしで使えます。{{^accounts}}無料のModrinthアカウントが必要なのは、パックを共有するとき、パックに参加するとき、フレンドリストを使うときだけです。{{/accounts}}{{#accounts}}無料のModrinthアカウントが必要なのは、パックを共有するときとパックに参加するときだけです。フレンド機能はPortalアカウントに含まれています。{{/accounts}}<a class="link" href="/help/share-a-pack">パックを共有</a></p>
+
+{{#accounts}}<h2 id="portal-account">Portalアカウントは必要ですか？</h2>
+<p>いいえ。ランチャーはアカウントなしで使えます。PortalアカウントはMinecraftアカウントそのもので、パスワードもメールアドレスもいりません。フレンド機能、PC間での設定の同期、そしてオフにもできるプレイ統計のためにあります。<a class="link" href="/rules">アカウントのルール</a></p>
+
+{{/accounts}}<h2 id="update">Portal Launcherをアップデートするには？</h2>
+<p>Portalは1日に1回新しいバージョンを確認し、あれば知らせます。アップデートするとランチャーが置き換わり、起動構成、設定、アカウントはそのまま残ります。バージョン2.0.1以前からは、内蔵のアップデーターでは{{release.version}}に上げられません。インストーラーをダウンロードして、一度実行してください。<a class="link" href="/help/update-or-remove">Portalのアップデートと削除</a></p>
+
+<h2 id="uninstall">Portal Launcherをアンインストールするには？</h2>
+<p>Windowsの設定を開き、「アプリ」、「インストールされているアプリ」の順に進みます。Portal Launcherを見つけて「アンインストール」を選びます。起動構成とそのワールドは、別のフォルダー<code>%APPDATA%\PortalLauncher</code>にあります。残しておきたいものは、そのフォルダーを削除する前にコピーしてください。インストーラーではなくzipを使った場合は、展開したフォルダーを削除します。{{#release.dmg}}Macでは、「アプリケーション」からPortal Launcherをゴミ箱にドラッグします。データは<code>~/Library/Application Support/PortalLauncher</code>にあります。{{/release.dmg}}{{#release.appimage}}Linuxでは、AppImageを削除します。データは<code>~/.local/share/PortalLauncher</code>にあります。{{/release.appimage}}<a class="link" href="/help/update-or-remove">Portalのアップデートと削除</a></p>
+
+<h2 id="discord">Portal LauncherのDiscordはありますか？</h2>
+<p>はい。<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>では、質問したり、パックを一緒に遊ぶ人を探したり、作ったものを見せたり、Portalを作っている本人と話したりできます。</p>
+
+<h2 id="help">バグの報告や、助けを求める場所は？</h2>
+<p>ちょっとした質問なら、<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>で聞いてください。バグなら、<a class="link" href="https://github.com/{{config.repo}}/issues">GitHubでissue</a>を作ってください。何をしたか、どうなると思ったか、実際にはどうなったかを書き、ゲームのログとPortalのバージョンを添えてください。ゲームがクラッシュした場合は、先に<a class="link" href="/help/fix-a-crash">クラッシュを直す</a>を試してください。Prism Launcherのコミュニティには聞かないでください。Portalは別のプロジェクトなので、あちらでは直せません。<a class="link" href="/help/get-help">助けを求める</a></p>
+
+<h2 id="security">セキュリティの問題を見つけました。どこに報告すればいいですか？</h2>
+<p>公開のissueには書かないでください。GitHubの<a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">脆弱性の報告</a>ページか、<a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>へのメールで、非公開で報告してください。ほかの誰かが知る前に直せるようにするためです。</p>
+</div></div>

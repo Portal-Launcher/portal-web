@@ -1,0 +1,50 @@
+source: 7d4cd83e
+title: Portalについて
+seo: Portal Launcherと、それを作っている人について
+keywords: 作者, 開発者, 誰が作った, 制作者, zambied, 連絡先, メール, お問い合わせ, オープンソース, 無料, 寄付, 会社, discord
+ld: person
+description: Portal Launcherを誰が作っているか、なぜ作ったか、プロジェクトへの連絡方法、コードとライセンスの場所。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portalについて</h1>
+<p class="lead">Portalは、{{os.names}}向けの無料・オープンソースのMinecraftランチャーで、1人が趣味で作っています。</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>作っている人</h2>
+<p>Tinsley Deversです。ネットではZambieDと名乗っていて、Portalを1人で作っています。趣味のプロジェクトです。後ろに会社はなく、広告も、有料プランも、買うものも、寄付のリンクもありません。</p>
+<p>PortalはGPL-3.0ライセンスのオープンソースなので、何をしているかについて私の言葉を信じる必要はありません。<a class="link" href="https://github.com/{{config.repo}}">ソースコードを読む</a></p>
+
+<p>MinecraftのModも作っています。<a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a>と<a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>で公開しています。</p>
+
+<h2>作った理由</h2>
+<p>Prism Launcherはすばらしいランチャーです。でも、フレンドと同じModパックを遊ぶには、zipを送り合うか、全員が手作業でアップデートしてバージョンが合っていることを祈るしかありませんでした。</p>
+<p>Modrinthは自分たちのアプリのために、共有パックのサービスを作りました。Portalはその同じサービスを、フレンドリストと共有パックを動かし続けるためのツールと一緒に、Prismベースのランチャーに持ってきました。パックを共有した人がアップデートすれば、ほかの全員は次に「プレイ」を押したときにはそのアップデートを受け取っています。<a class="link" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ</a></p>
+
+<h2>ベースにしているもの</h2>
+<p>Portalは、PolyMCとMultiMCの流れをくむ<a class="link" href="https://prismlauncher.org">Prism Launcher</a>のフォークです。別のプロジェクトであり、Prism Launcherプロジェクトの公認を受けたものではなく、提携もしていません。<a class="link" href="/credits">クレジットとライセンス</a></p>
+
+<h2 id="contact">連絡方法</h2>
+<ul>
+<li><strong>ほかのプレイヤーと話す。</strong><a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>に参加してください。</li>
+<li><strong>質問、バグ、アイデア。</strong><a class="link" href="https://github.com/{{config.repo}}/issues">GitHubでIssue</a>を作成してください。Issueは公開されるので、個人的な情報は書かないでください。<a class="link" href="/help/get-help">送る内容</a></li>
+<li><strong>非公開にしたいこと。</strong><a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>にメールしてください。データについての質問、アカウントの問題など、公開のIssueに書きたくないことは何でもどうぞ。</li>
+<li><strong>セキュリティの問題。</strong>GitHubの<a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a>ページから非公開で報告するか、上のアドレスにメールしてください。公開のIssueには書かないでください。</li>
+</ul>
+<p>Portalのコミュニティは<a class="link" href="{{config.discord}}" rel="noopener">Discord</a>にあります。質問したり、パックを共有したり、一緒に遊ぶ人を見つけたりする場所です。PortalについてPrism Launcherのコミュニティに助けを求めるのはやめてください。ここで何かが壊れているなら、それはPortalの責任で、彼らには直せません。</p>
+
+<h2 id="signing">コード署名</h2>
+{{#config.signPath}}<p>無料のコード署名は<a class="link" href="https://about.signpath.io">SignPath.io</a>が提供し、証明書は<a class="link" href="https://signpath.org">SignPath Foundation</a>が発行しています。どのファイルに署名するか、リリースをどうビルドするか、私が各リリースをどう承認するかは、<a class="link" href="/code-signing">コード署名ポリシー</a>にあります。</p>{{/config.signPath}}
+{{^config.signed}}<p>署名されたリリースはまだありません。そのため、インストーラーを実行するとWindows SmartScreenが警告します。署名されるまでは、次の点を確認できます。1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開の場でビルドされ、各ファイルにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。1.0.5までのリリースは私のPCでビルドしたもので、この記録はありません。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
+{{#config.signed}}<p>1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開の場でもビルドされ、各ファイルにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
+
+<h2>その他</h2>
+<ul class="links">
+<li><a class="link" href="/credits">クレジットとライセンス</a></li>
+<li><a class="link" href="/privacy">プライバシー</a></li>
+{{#config.signPath}}<li><a class="link" href="/code-signing">コード署名ポリシー</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">アカウントのルール</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}">ソースコード</a></li>
+<li><a class="link" href="https://github.com/{{config.repo}}/releases">すべてのリリース</a></li>
+</ul>
+</div></div>

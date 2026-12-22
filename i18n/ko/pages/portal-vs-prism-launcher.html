@@ -1,0 +1,79 @@
+source: 2ba475ca
+title: Portal Launcher vs Prism Launcher
+seo: Portal Launcher vs Prism Launcher: 포크가 더한 것
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: portal launcher vs prism launcher, 프리즘 런처, 프리즘 런처 대체, prism launcher 대안, prism launcher vs, prism launcher 포크, 프리즘 런처 친구, prism launcher 공유 인스턴스, prism launcher shared instances, 프리즘 런처 새 ui, prism launcher modrinth 공유, multimc 대체, polymc 대체
+description: Portal Launcher는 Prism Launcher를 바탕으로 만들었어요. 무엇을 그대로 두었는지, 무엇을 더했는지(공유 팩, 친구, 크래시 도움, 새 인터페이스), 그리고 언제 Prism이 여전히 더 나은지 알려 드려요.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal Launcher vs Prism Launcher</h1>
+<p class="lead">Portal Launcher는 Prism Launcher를 바탕으로 만들었기 때문에 Prism이 할 수 있는 일은 그대로 할 수 있어요. 서로 분리된 인스턴스, 모든 모드 로더, 알아서 챙겨 주는 Java, Modrinth와 CurseForge의 모드까지요. 여기에 새 인터페이스, Modrinth의 공유 인스턴스(Shared Instances)로 친구 그룹 모두에게 똑같이 유지되는 팩, 친구 목록, 크래시 도움, 미리 읽어 볼 수 있는 모드 업데이트를 더했어요. Prism은 {{#os.windowsOnly}}지금 바로 macOS와 Linux에서 실행되고, {{/os.windowsOnly}}팀이 만들어요.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcher 다운로드</a><a class="btn btn--lg" href="/move-from-prism-launcher">Prism에서 옮겨 오기</a></div>
+<p class="dl__meta">{{updated}}에 각 런처의 공식 사이트와 대조해 업데이트했어요.</p>
+<p class="dl__meta">무료 오픈 소스. {{os.names}}{{#os.windowsOnly}} 10 및 11{{/os.windowsOnly}}. 버전 {{release.version}}.</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="compare" role="region" aria-label="Portal Launcher와 Prism Launcher 나란히 비교" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">항목</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Prism Launcher</th></tr></thead>
+<tbody>
+<tr><th scope="row">가격과 광고</th><td>무료, 광고 없음</td><td>무료, 광고 없음</td></tr>
+<tr><th scope="row">오픈 소스</th><td>예, GPL-3.0</td><td>예, GPL-3.0</td></tr>
+<tr><th scope="row">지원 시스템</th><td>{{#os.windowsOnly}}Windows 10 및 11. macOS와 Linux는 곧 다시 지원{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows, macOS, Linux</td></tr>
+<tr><th scope="row">모드와 팩을 설치하는 곳</th><td>Modrinth와 CurseForge를 한 번에 검색, 클래식 창에서는 FTB, ATLauncher, Technic도</td><td>Modrinth, CurseForge, ATLauncher, Technic, FTB</td></tr>
+<tr><th scope="row">모드 로더</th><td>Fabric, Forge, NeoForge, Quilt</td><td>Fabric, Forge, NeoForge, Quilt, LiteLoader</td></tr>
+<tr><th scope="row">인터페이스</th><td>홈, 라이브러리, 탐색, 옷장, 친구가 있는 새 인터페이스, 원할 때는 클래식 창도</td><td>클래식 창</td></tr>
+<tr><th scope="row">Modrinth 공유 인스턴스</th><td>예</td><td>아니요</td></tr>
+<tr><th scope="row">친구 목록</th><td>예</td><td>아니요</td></tr>
+<tr><th scope="row">게임이 튕긴 뒤의 도움</th><td>이유를 한 문장으로 알려 주고 해결 방법을 버튼으로 내놓거나, 문제 모드를 찾아 줘요</td><td>게임 로그</td></tr>
+<tr><th scope="row">모드 업데이트</th><td>미리 읽기, 버전 유지, 한 버전 건너뛰기, 기록에서 실행 취소</td><td>업데이트를 확인하고 받을 것을 고르기</td></tr>
+<tr><th scope="row">스킨과 망토</th><td>3D 모델과 픽셀 그리기 도구가 있는 옷장</td><td>스킨과 망토 바꾸기</td></tr>
+<tr><th scope="row">만드는 사람</th><td>취미로 하는 한 사람</td><td>자원봉사자 팀</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Prism Launcher 12.0.0, 2026년 12월 기준. 출처는 페이지 맨 아래에 있어요.</p>
+
+<h2>Portal이 Prism에서 그대로 가져온 것</h2>
+<p>Portal은 PolyMC와 MultiMC에서 이어져 온 Prism Launcher의 포크라서, 바탕의 엔진은 Prism의 것이에요. 인스턴스마다 따로 가지는 모드와 설정, 모든 Minecraft 버전, 어떤 버전이든 Fabric, Forge, NeoForge, Quilt, Minecraft 버전마다 다운로드하는 Java, 인스턴스별 메모리와 Java, Microsoft 자체 페이지에서 하는 Microsoft 로그인까지요. Portal은 별개의 프로젝트예요. Prism Launcher 팀이 만들거나, 보증하거나, 지원하지 않으니 Portal의 문제는 Portal 쪽에 알려 주세요. <a class="link" href="/credits">크레딧과 라이선스</a></p>
+
+<h2>Portal이 더한 것</h2>
+<ul>
+<li><strong>공유 팩.</strong> Modrinth의 공유 인스턴스로 인스턴스를 한 번 공유하세요. 내가 바꾸면 친구들은 다음에 플레이를 누를 때 변경 사항을 받아요. <a class="link" href="/modrinth-shared-instances">Prism 계열 런처의 공유 인스턴스</a></li>
+<li><strong>친구 목록.</strong> Modrinth 친구들을 게임 중인 사람부터, 들어가 있는 팩과 함께 보여 줘요.</li>
+<li><strong>크래시 도움.</strong> Portal이 로그를 읽고 무엇이 잘못됐는지 한 문장으로 알려 주고, 해결 방법을 버튼으로 내놓아요. 로그로 알 수 없을 때는 모드를 절반씩 꺼 가며 문제 모드를 찾아내요. <a class="link" href="/help/fix-a-crash">크래시 해결하기</a></li>
+<li><strong>읽어 볼 수 있는 모드 업데이트.</strong> 무엇이 바뀌는지 보고, 모드를 지금 버전에 유지하고, 한 버전을 건너뛰고, 기록에서 실행 취소하세요. <a class="link" href="/help/update-mods">모드 업데이트하기</a></li>
+<li><strong>파일은 하나씩만.</strong> 여러 인스턴스가 쓰는 모드, 리소스 팩, 셰이더는 한 번만 저장돼요.</li>
+<li><strong>새 인터페이스.</strong> 홈, 라이브러리, 탐색, 옷장, 친구의 다섯 곳. 클래식 창도 <code>--classic</code>으로 여전히 쓸 수 있어요. <a class="link" href="/help/find-your-way">무엇이든 찾기</a></li>
+</ul>
+
+<h2>Prism Launcher가 더 나은 경우</h2>
+<ul>
+{{#os.windowsOnly}}<li>Mac이나 Linux를 쓰고 있어서 Portal이 아직 나오지 않았을 때.</li>{{/os.windowsOnly}}
+<li>클래식 창만 있으면 될 때.</li>
+<li>LiteLoader가 필요한 옛날 팩을 플레이할 때.</li>
+<li>한 사람보다 팀이 만든 런처를 쓰고 싶을 때.</li>
+</ul>
+
+<h2>Prism에서 옮겨 오는 건 한 단계면 돼요</h2>
+<p>Portal을 처음 실행하면 Prism Launcher를 찾아서, 인스턴스를 모드, 세계, 설정까지 통째로 복사해 올지 물어요. 계정도 함께 가져오므로 다시 로그인하지 않아도 돼요. Prism은 자기 사본을 그대로 가지고 있으니 언제든 돌아갈 수 있어요. <a class="link" href="/move-from-prism-launcher">Prism Launcher나 MultiMC에서 옮겨 오기</a></p>
+
+<h2>Portal Launcher는 Prism Launcher의 포크인가요?</h2>
+<p>네. Portal Launcher는 새 인터페이스와 자체 기능을 갖춘 Prism Launcher의 포크예요. 별개의 프로젝트이고, Prism Launcher 팀과 제휴하거나 보증을 받은 관계가 아니에요.</p>
+
+<h2>Prism Launcher는 Modrinth 공유 인스턴스를 지원하나요?</h2>
+<p>아니요. 2026년 12월에 나온 Prism Launcher 12.0.0 기준으로 Prism은 공유 인스턴스를 지원하지 않고, Prism의 GitHub에 이를 요청하는 글이 올라와 있어요. Prism을 바탕으로 만든 Portal Launcher는 지원해요.</p>
+
+<h2>Portal Launcher와 Prism Launcher를 나란히 쓸 수 있나요?</h2>
+<p>네. Portal은 Prism 인스턴스를 옮기지 않고 복사하며, 런처마다 자기 폴더를 따로 쓰므로 둘 다 계속 작동해요.</p>
+
+<h2>출처</h2>
+<ul>
+<li><a class="link" href="https://prismlauncher.org" rel="noopener">Prism Launcher 웹사이트</a>와 <a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">12.0.0 릴리스 노트</a></li>
+<li>Prism의 <a class="link" href="https://prismlauncher.org/wiki/getting-started/download-modpacks/" rel="noopener">팩 출처</a>와 <a class="link" href="https://prismlauncher.org/wiki/help-pages/loader-mods/" rel="noopener">모드 로더</a></li>
+<li>Prism의 GitHub에 올라온 <a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">Modrinth로 팩을 공유하게 해 달라는 요청</a></li>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinth의 공유 인스턴스</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcher 다운로드</a><a class="btn btn--lg" href="/help/move-in">옮겨 오기는 이렇게 작동해요</a></div>
+</div></div>

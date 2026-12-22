@@ -1,4 +1,5 @@
 import { own } from "./_dom.js";
+import { t } from "./_say.js";
 import copy from "../icons/copy.svg";
 import check from "../icons/check.svg";
 const ico = (s) => s.replace("<svg", '<svg class="icon" aria-hidden="true"');
@@ -23,8 +24,8 @@ for (const pre of document.querySelectorAll(".prose pre")) {
   b.type = "button";
   b.className = "copy";
   const what = pre.querySelector("code").textContent.trim().split("\n")[0].slice(0, 60);
-  b.setAttribute("aria-label", `Copy: ${what}`);
-  b.title = "Copy";
+  b.setAttribute("aria-label", t("help.copyWhat", what));
+  b.title = t("help.copy");
   b.innerHTML = own(ico(copy));
   pre.append(b);
   b.addEventListener("click", async () => {
@@ -35,11 +36,11 @@ for (const pre of document.querySelectorAll(".prose pre")) {
     }
     b.innerHTML = own(ico(check));
     b.classList.add("is-done");
-    b.setAttribute("aria-label", "Copied");
+    b.setAttribute("aria-label", t("help.copied"));
     setTimeout(() => {
       b.innerHTML = own(ico(copy));
       b.classList.remove("is-done");
-      b.setAttribute("aria-label", "Copy");
+      b.setAttribute("aria-label", t("help.copyWhat", what));
     }, 1600);
   });
 }
