@@ -157,7 +157,11 @@ function admin(days) {
       new: Math.round((14 + r() * 10) * growth * (wd === 6 ? 1.5 : 1)),
       plays,
       seconds: Math.round(plays * (3400 + r() * 1400)),
-      crashes: Math.round(plays * (0.028 + r() * 0.02)),
+      // two in three help make Portal better: only their games say whether they crashed
+      // (and on one day nobody's did)
+      told: i === 9 ? 0 : Math.round(plays * 0.66),
+      crashes: i === 9 ? 0 : Math.round(plays * 0.66 * (0.028 + r() * 0.02)),
+      alone: r() > 0.7 ? 1 : 0,
     });
   }
   const sum = (k) => rows.reduce((s, d) => s + d[k], 0),
@@ -176,12 +180,14 @@ function admin(days) {
   return {
     from: rows[0].day,
     to: rows.at(-1).day,
-    now: { accounts: 4127, statsOn: 3391, activeDay: rows.at(-1).active, activeWeek: 1384, activeMonth: 2462 },
+    now: { accounts: 4127, statsOn: 3391, helping: 2714, activeDay: rows.at(-1).active, activeWeek: 1384, activeMonth: 2462 },
     days: rows,
     sum: {
       seconds,
       plays,
       crashes,
+      told: sum("told"),
+      alone: sum("alone"),
       fixTried,
       fixed: Math.round(fixTried * 0.78),
       newAccounts: sum("new"),
@@ -191,8 +197,15 @@ function admin(days) {
     top: {
       pack: share(PACKS, plays, (x) => ({ seconds: Math.round((seconds * x[2]) / 147) })),
       mod: share(MODS, playerDays * 2.2),
-      version: share(VERSIONS, plays, (x) => ({ crashes: Math.round(((plays * x[1]) / 104) * (x[0] < "1.17" ? 0.06 : 0.032)) })),
-      loader: share(LOADERS, plays, (x) => ({ crashes: Math.round(((plays * x[1]) / 100) * (x[0] === "forge" ? 0.055 : 0.03)) })),
+      version: share(VERSIONS, plays, (x) => ({
+        told: Math.round((plays * x[1] * 0.66) / 104),
+        crashes: Math.round(((plays * x[1] * 0.66) / 104) * (x[0] < "1.17" ? 0.06 : 0.032)),
+      })),
+      loader: share(LOADERS, plays, (x) => ({
+        // nobody who plays on Quilt says
+        told: x[0] === "quilt" ? 0 : Math.round((plays * x[1] * 0.66) / 100),
+        crashes: x[0] === "quilt" ? 0 : Math.round(((plays * x[1] * 0.66) / 100) * (x[0] === "forge" ? 0.055 : 0.03)),
+      })),
       crashCause: share(CAUSES, crashes),
       host: share(HOSTS, Math.round(plays * 0.31)),
       use: share(USES, playerDays * 1.9),
@@ -291,11 +304,15 @@ function player(id, year) {
     days.push({ day: Math.round((t - start) / DAY) + 1, seconds: daySec, plays: n });
   }
   const top = (m) => [...m.values()].sort((a, b) => b.seconds - a.seconds);
+  // every third player does not help make Portal better: nothing says that a game of theirs crashed
+  const helps = hash(id) % 3 !== 0;
+  if (!helps) crashes.length = 0;
   return {
     year,
     plays,
     seconds,
     crashes: crashes.length,
+    ended: { closed: helps ? plays - crashes.length : 0, crashed: crashes.length, killed: 0, lost: 0 },
     longest,
     first,
     last: lastPlay,
