@@ -9,6 +9,8 @@ import { dirname, extname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build as bundle } from "esbuild";
 import { Marked } from "marked";
+import { installerSound } from "./tools/installer.mjs";
+import { safe } from "./tools/notes.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)),
   src = join(root, "src"),
@@ -285,36 +287,6 @@ function lastChanged() {
   } catch {}
   return seen;
 }
-// Markdown that did not come from this repository's own pages: no raw HTML, and links only to https.
-function safe() {
-  const m = new Marked();
-  m.use({
-    renderer: {
-      html({ text }) {
-        return esc(text);
-      },
-      image({ text }) {
-        return esc(text);
-      },
-      link({ href, tokens }) {
-        const text = this.parser.parseInline(tokens);
-        return /^https:\/\//.test(href) && !/["<>\s]/.test(href) ? `<a href="${href}" rel="noopener">${text}</a>` : text;
-      },
-      heading({ tokens, depth }) {
-        const d = Math.min(6, Math.max(3, depth - m.top + 3));
-        return `<h${d}>${this.parser.parseInline(tokens)}</h${d}>\n`;
-      },
-    },
-  });
-  // the shallowest heading in a text; set before each parse
-  m.top = 1;
-  m.read = (text) => {
-    m.top = Math.min(6, ...[...text.matchAll(/^(#{1,6}) /gm)].map((x) => x[1].length));
-    return m.parse(text);
-  };
-  return m;
-}
-
 // The saved copies of what GitHub said, which a build falls back on when GitHub cannot be reached.
 // They live with the source on purpose, and are only written when what they say has changed.
 function keep(name, data) {
@@ -501,6 +473,7 @@ let built = false;
 export async function run() {
   const t0 = Date.now(),
     rel = await latest();
+  await installerSound(config, process.env.VERCEL_ENV === "production");
   pictures();
   // while serving, a rebuild writes over the last one, so there is never a moment with no site
   if (!built) rmSync(dist, { recursive: true, force: true, maxRetries: 8, retryDelay: 120 });
@@ -558,7 +531,8 @@ export async function run() {
       month: new Date(rel.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }),
       sum: (rel.setup.digest ?? "").replace(/^sha256:/, ""),
       // the small installer that fetches the newest Portal as it installs: one address that never changes, on its own release
-      web: `https://github.com/${config.repo}/releases/download/installer/PortalLauncherInstaller.exe`,
+      web: `https://github.com/${config.repo}/releases/download/installer/${config.installer.name}`,
+      webSum: config.installer.sha256,
       // From 2.2.0 the installers say what a Portal account keeps and have a Play statistics switch. The pages that
       // tell people so wait for that release, and say it the moment it is out.
       asksStatistics: newer(rel.version, "2.2.0") >= 0,

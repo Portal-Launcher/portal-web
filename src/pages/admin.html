@@ -20,6 +20,21 @@ needs: accounts
 <div class="card__go"><button class="btn btn--primary" type="button" data-out>Sign in again</button></div>
 </div>
 
+<div class="card off" data-door hidden>
+<h2>Show your passkey</h2>
+<p data-door-about></p>
+<div class="card__go"><button class="btn btn--primary" type="button" data-door-show hidden>{{icon key-round}}Use passkey</button><button class="btn" type="button" data-door-again hidden>Try again</button></div>
+<details class="held" data-door-lost hidden><summary>I no longer have it</summary>
+<form class="door" data-door-form autocomplete="off">
+<label for="door-code">One-time code</label><input class="field" id="door-code" name="code" type="password" maxlength="200" autocomplete="off" spellcheck="false">
+<label for="door-name">Name for this passkey</label><input class="field" id="door-name" name="name" maxlength="40" placeholder="Desk PC" autocomplete="off">
+<label class="door__alone" data-door-alone><input type="checkbox" name="alone" checked><span>Remove the passkeys there are now, since they are lost</span></label>
+<div class="card__go"><button class="btn btn--primary">Add a passkey</button></div>
+</form>
+</details>
+<p class="note-line is-bad" data-door-said role="alert"></p>
+</div>
+
 <div data-body>
 <div class="tabs" role="tablist" aria-label="Admin">
 <button type="button" role="tab" id="a-overview" aria-controls="p-overview" aria-selected="true" data-tab="overview">{{icon activity}}Overview</button>
@@ -39,6 +54,11 @@ needs: accounts
 <section class="card"><h2>New each day</h2><p>Accounts made that day.</p><div class="plot" data-plot="new"></div></section>
 <section class="card"><h2>Launcher versions <small data-day="version"></small></h2><div class="ranks" data-ranks="version"></div></section>
 <section class="card"><h2>Operating systems <small data-day="os"></small></h2><div class="ranks" data-ranks="os"></div></section>
+<section class="card wide" data-keys hidden><h2 tabindex="-1">Passkeys</h2><p>What opens this page, on top of signing in.</p>
+<ul class="keys" data-keys-list></ul>
+<p class="muted fine" data-keys-one>Add a second one on another device, so a lost phone or PC does not lock you out.</p>
+<form class="door door--row" data-keys-form autocomplete="off"><input class="field" name="name" maxlength="40" placeholder="Name, such as Phone" aria-label="Name for the new passkey" autocomplete="off"><button class="btn">Add a passkey</button></form>
+<p class="note-line is-bad" data-keys-said role="alert"></p></section>
 </div>
 </section>
 

@@ -34,12 +34,15 @@ const say = (f) => {
         f.game?.minecraft,
         f.game ? loader(f.game.loader) : "",
         f.join === "open" ? "World open to friends" : f.join === "ask" ? "World open, asks first" : "",
+        f.confirmed === false ? "Invite them once from the launcher to let them straight into your worlds" : "",
       ]
         .filter(Boolean)
         .join(" · "),
     ];
-  if (f.state === "idle" || f.state === "open") return ["Online", ""];
-  return ["Offline", ""];
+  // a friend made here, not yet in the launcher: friends in everything but one, and how to add that
+  const door = f.confirmed === false ? "Invite them once from the launcher to let them straight into your worlds" : "";
+  if (f.state === "idle" || f.state === "open") return ["Online", door];
+  return ["Offline", door];
 };
 const order = { playing: 0, idle: 1, open: 1, offline: 2 };
 function act(label, svg, run, cls = "btn btn--sm", whose = "") {
@@ -186,7 +189,7 @@ function draw() {
       f.imported.map((r) =>
         row(
           r,
-          ["You become friends here once they connect Modrinth too"],
+          ["You become friends here once they connect Modrinth too, or when you send them a request"],
           act(
             "Forget",
             x,
@@ -231,12 +234,21 @@ let seen = "",
   latest = null,
   held = 0;
 const KEYS = ["friends:list", "incoming:list", "outgoing:list", "imported:list", "blocked:list"];
+/** The lists as they came, with something to call everybody: Portal knows some people only by their account. */
+function lists(data) {
+  const all = shaped(data, ...KEYS);
+  for (const key of ["friends", "incoming", "outgoing", "imported", "blocked"])
+    all[key] = all[key].map((one) =>
+      one.name ? one : { ...one, name: `Minecraft player ${String(one.id ?? one.remote ?? "").slice(-4)}` },
+    );
+  return all;
+}
 // `quiet` is a refresh nobody asked for.
 async function load(quiet = false) {
   const mine = ++asked;
   let next;
   try {
-    next = shaped(await api("/friends"), ...KEYS);
+    next = lists(await api("/friends"));
   } catch (e) {
     if (mine === asked && !friends) $("[data-friends]").replaceChildren(failed(e, () => load().catch(() => {})));
     throw e;
@@ -457,6 +469,70 @@ async function sessions() {
   );
 }
 
+// ---- what Portal has ----
+// Asked for when somebody opens it, and again each time, so it is never an old answer.
+const several = (n, one, more = one + "s") => (n ? `${n.toLocaleString()} ${n === 1 ? one : more}` : "");
+const SYNCED = { settings: "settings", look: "look", favorites: "favorites", people: "people", packs: "packs", hosting: "hosting" };
+async function whatIsHeld() {
+  const box = $("[data-held-list]");
+  box.replaceChildren(h("p", { class: "empty" }, "Looking it up…"));
+  let social, devices, sync, year;
+  try {
+    [social, devices, sync, year] = await Promise.all([
+      api("/friends").then(lists),
+      api("/me/sessions").then((all) => shaped(all, "sessions:list").sessions),
+      api("/sync").then((all) => shaped(all, "documents:list", "files")),
+      api("/stats").then((all) => shaped(all, "years:list", "used")),
+    ]);
+  } catch (e) {
+    box.replaceChildren(failed(e, whatIsHeld));
+    return;
+  }
+  const some = (...parts) => parts.filter(Boolean).join(", ");
+  const names = sync.documents.map((doc) => SYNCED[doc.key] ?? doc.key);
+  const kinds = [
+    ["Your Minecraft name and ID", who.name],
+    ["Your privacy choices", "The switches on this page"],
+    [
+      "People",
+      some(
+        several(social.friends.length, "friend"),
+        several(social.incoming.length + social.outgoing.length, "waiting request"),
+        several(social.imported.length, "Modrinth friend not on Portal", "Modrinth friends not on Portal"),
+        several(social.blocked.length, "blocked player"),
+        several(social.turnedDown?.length ?? 0, "player you turned down before", "players you turned down before"),
+      ),
+    ],
+    ["Sign-ins", several(devices.length, "PC or browser", "PCs and browsers")],
+    ["Modrinth", some(...who.links.map((l) => `Your ID and name there, ${l.name}`))],
+    ["Lists you sync", names.length ? `${names.join(", ")}; last saved ${ago(Math.max(...sync.documents.map((doc) => doc.updated)))}` : ""],
+    ["Synced config files", several(sync.files.files ?? 0, "file")],
+    [
+      "Play statistics",
+      some(
+        several(year.used.plays ?? 0, "session"),
+        several(year.used.worlds ?? 0, "world"),
+        several(year.used.instances ?? 0, "instance"),
+        year.used.pc ? "what kind of PC you play on" : "",
+        year.years.length ? `from ${Math.min(...year.years)}` : "",
+      ) || (who.prefs.stats ? "" : "Nothing, and they are turned off"),
+    ],
+  ];
+  box.replaceChildren(
+    h("dl", { class: "held__list" }, ...kinds.map(([kind, what]) => h("div", {}, h("dt", {}, kind), h("dd", {}, what || "Nothing")))),
+    h(
+      "p",
+      { class: "note-line" },
+      "Friends, sign-ins and Modrinth can be changed on this page, statistics on ",
+      h("a", { class: "link", href: "/stats" }, "your year"),
+      ", and what you sync in the launcher's settings. When an admin looks at one account, that look is written down. Deleting the account removes all of this; ",
+      h("a", { class: "link", href: "/privacy" }, "the privacy page"),
+      " names the few traces that stay with others.",
+    ),
+  );
+}
+$("[data-held]").addEventListener("toggle", (e) => e.currentTarget.open && whatIsHeld());
+
 // ---- delete ----
 // Quiet on the page, and slow on purpose: the dialog says what goes, and the button wakes only once the
 // player has typed their own Minecraft name. The dialog stays open until the service says it is done.
@@ -535,7 +611,7 @@ function heard(text) {
     const next = { ...latest };
     for (const key of ["friends", "incoming", "incomingNext", "outgoing", "imported", "blocked"]) if (key in m) next[key] = m[key];
     try {
-      show(shaped(next, ...KEYS), true);
+      show(lists(next), true);
     } catch {}
     return;
   }
@@ -564,7 +640,10 @@ function lost(ws, code) {
 }
 live();
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden || line) return;
+  if (document.hidden) return;
+  // back from the launcher, where they may just have invited a friend the page still asks them to invite
+  if (latest?.friends.some((f) => f.confirmed === false)) load(true).catch(() => {});
+  if (line) return;
   tries = 0;
   live();
 });
