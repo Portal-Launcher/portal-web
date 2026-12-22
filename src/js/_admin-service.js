@@ -4,7 +4,7 @@ import { shaped } from "./_api.js";
 import { ask, clock, count, h, hold } from "./_dom.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
 import { DAY, ago, words, bytes, empty, facts, many, part, parts, say, sheet } from "./_admin-kit.js";
-import { gameName, losesCount } from "./_admin-hardware.js";
+import { gameName, losesCount, since } from "./_admin-hardware.js";
 
 const SLOW = 60,
   HOLD = 85;
@@ -78,7 +78,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
         quiet(call("/admin/trouble").then((r) => shaped(r, "trouble:list"))),
         quiet(call("/admin/relay")),
         quiet(call("/admin/stats-agent")),
-        quiet(figures.stats(31)),
+        quiet(figures.stats(7)),
       ]);
     if (t !== turn) return;
     const lost = (name) => part(name, null, empty("This could not be read just now."));
@@ -86,7 +86,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       o ? allowance(o.pace) : lost("Today's allowance"),
       trouble ? failed(trouble) : lost("What failed"),
       switches(relay, agent, o),
-      inGame(agent, s?.hardware?.server?.rows ?? []),
+      inGame(agent, s),
       o ? kept(o.storage) : lost("Storage"),
     );
   }
@@ -290,11 +290,12 @@ export function service({ call, box, title, changed, person, log, waiting, figur
   }
   /* The same for one version at a time, for when the helper does badly in one: how often a game on a server came back
      with its numbers, and a switch. A service from before that has only the switch for all of them. */
-  function inGame(state, rows) {
+  function inGame(state, s) {
     if (!Array.isArray(state?.off)) return "";
     // the service names a game "forge 1.12.2", and its figures "1.12.2 forge"
     const flip = (key) => key.split(" ").reverse().join(" "),
       off = new Set(state.off),
+      rows = s?.hardware?.server?.rows ?? [],
       list = [
         ...rows,
         ...state.off
@@ -342,7 +343,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       "Counting on servers, by version",
       stopped
         ? "Counting inside the game is off, so these switches do nothing until it is on again."
-        : "Of the games on a server, how many kept their count of blocks, mobs and the like. Turn a version off when it does badly.",
+        : `Of the games on a server${rows.length ? ` ${since(s)}` : ""}, how many kept their count of blocks, mobs and the like. Turn a version off when it does badly.`,
       sheet({
         ...{ label: "Counting on servers, by version", nothing: "Nobody has played on a server with it yet.", rows: list, limit: 12 },
         cols: [

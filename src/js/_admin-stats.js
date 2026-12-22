@@ -494,6 +494,10 @@ export function statistics({ call, box, title, figures }) {
       const { top } = f,
         // what people have now, each once; a service from before that only counts opens
         now = owned(f.s),
+        // sizes that fewer than five people have are not sent: enough people, and hardly any left out, or no sentence
+        sizes = f.s.pcs?.ram,
+        tells = now && f.s.pcs.people >= 50 && sizes?.rows.length && sizes.few * 4 <= f.s.pcs.people / 50,
+        smaller = (sizes?.rows ?? []).reduce((t, r) => t + (Number(r.key) <= 8 ? r.n : 0), 0),
         all = (list) => (list ?? []).reduce((t, r) => t + r.n, 0),
         ram = (top.ram ?? []).map((r) => ({ gb: Number(r.key), n: r.n })).sort((a, b) => a.gb - b.gb),
         [memory, gpus, systems] = [all(ram), all(top.gpu), all(top.os)],
@@ -536,12 +540,11 @@ export function statistics({ call, box, title, figures }) {
           "p",
           { class: "saying" },
           ...(gpus && memory
-            ? now && f.s.pcs.ram?.rows.length
-              ? say`${share(
-                  f.s.pcs.ram.rows.reduce((t, r) => t + (Number(r.key) <= 8 ? r.n : 0), 0),
-                  f.s.pcs.people,
-                )} of people have 8 GB of memory or less. ${maker(top.gpu[0].key)} makes the graphics in ${share(top.gpu[0].n, gpus)} of visits, the most.`
-              : say`${share(top.gpu[0].n, gpus)} have ${maker(top.gpu[0].key)} graphics, the most common. ${share(little, memory)} have 8 GB of memory or less.`
+            ? !now
+              ? say`${share(top.gpu[0].n, gpus)} have ${maker(top.gpu[0].key)} graphics, the most common. ${share(little, memory)} have 8 GB of memory or less.`
+              : tells
+                ? say`${share(smaller, f.s.pcs.people)} of people have 8 GB of memory or less. ${maker(top.gpu[0].key)} makes the graphics in ${share(top.gpu[0].n, gpus)} of visits, the most.`
+                : say`${maker(top.gpu[0].key)} makes the graphics in ${share(top.gpu[0].n, gpus)}${words(gpus < 50 ? " visits" : " of visits")}, the most. ${share(little, memory)} had 8 GB of memory or less.`
             : ["Nothing counted yet."]),
         ),
         ...(now
