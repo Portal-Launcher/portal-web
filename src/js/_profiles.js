@@ -1,6 +1,6 @@
 // The admin page's Profiles tab: what somebody wrote about themselves and others reported, and who has which badge.
 // Badges are given here and nowhere else; the staff badge only one person at a time.
-import { $, $$, ago, ask, clock, count, h } from "./_dom.js";
+import { $, $$, ago, ask, clock, count, day, failed, h } from "./_dom.js";
 import { face } from "./_face.js";
 import { button, field, input } from "./_shelf.js";
 
@@ -24,56 +24,87 @@ const BADGES = {
   },
 };
 
-let call, stamp, changed;
-let view = "reports",
-  decided = false;
+const SEES = { everyone: "Everybody can read it", friends: "Only their friends can read it", nobody: "Nobody but them can read it" };
 
-const who = (id, name) =>
-  h("span", { class: "who" }, face({ id, name: name || "?" }, "xs"), h("span", { class: "as-written" }, name || "Somebody who left"));
+let call, stamp, changed, open;
+let view = "waiting";
+
+const who = (id, name, size = "xs") =>
+  h("span", { class: "who" }, face({ id, name: name || "?" }, size), h("span", { class: "as-written" }, name || "Somebody who left"));
 const put = (...cards) => $("[data-people]").replaceChildren(...cards.flat().filter(Boolean));
 const written = (text) => `${text} This is written to the log.`;
+const people = (n) => `${count(n)} ${n === 1 ? "person" : "people"}`;
+const bad = () => h("p", { class: "note-line is-bad", role: "alert" });
 
 // ---- what was reported ----
 async function reports() {
-  const { people } = await call(`/admin/reports${decided ? "?done=1" : ""}`);
-  if (view !== "reports") return;
-  if (!decided) counted(people.length);
-  const which = h("div", { class: "yeartabs", role: "group", "aria-label": "Which reports" });
-  for (const [key, label] of [
-    [false, "Waiting"],
-    [true, "Decided"],
-  ]) {
-    const b = h("button", { type: "button", "aria-pressed": String(decided === key) }, label);
-    b.addEventListener("click", () => {
-      decided = key;
-      reports().then(stamp, () => {});
-    });
-    which.append(b);
-  }
+  const at = view,
+    decided = at === "decided";
+  const page = (from) => call(`/admin/reports?from=${from}${decided ? "&done=1" : ""}`);
+  let { people: list, total } = await page(0);
+  if (view !== at) return;
+  if (!decided) counted(total);
+  const cards = h("div", { class: "picks" }, list.map(reported)),
+    more = h("div", { class: "card__go" });
+  const rest = () => {
+    more.hidden = list.length >= total;
+    more.replaceChildren(
+      h("span", { class: "muted" }, `${count(list.length)} of ${people(total)}`),
+      button("Show more", async () => {
+        const next = await page(list.length).catch(() => null);
+        if (!next || view !== at) return;
+        // somebody decided on in the meantime moves everybody after them up: whoever is here already is not shown twice
+        const fresh = next.people.filter((one) => !list.some((old) => old.id === one.id));
+        list = [...list, ...fresh];
+        total = fresh.length ? next.total : list.length;
+        cards.append(...fresh.map(reported));
+        rest();
+      }),
+    );
+  };
+  rest();
   put(
-    h("div", { class: "card__bar" }, which),
     h(
       "p",
       { class: "muted fine" },
-      "A text that three different people report is hidden until you decide. Only the text goes. The rest of the profile stays as its owner set it.",
+      decided
+        ? "The latest decision first."
+        : "Hidden texts first, then whoever waits longest. A text is hidden once three different people report it from accounts older than three days, and stays hidden until you decide.",
     ),
-    people.map(reported),
-    people.length ? null : h("p", { class: "empty" }, decided ? "Nothing here yet." : "Nothing is waiting for you."),
+    list.length ? cards : h("p", { class: "empty" }, decided ? "You have not decided on anything yet." : "Nothing is waiting for you."),
+    more,
   );
 }
+// What was decided about somebody before: whoever is here for the third time is looked at differently.
+function history(before) {
+  const parts = Object.entries({ kept: "kept", cleared: "removed", muted: "ended in stopping them" })
+    .filter(([key]) => before[key])
+    .map(([key, word]) => `${before[key]} ${word}`);
+  return parts.length ? `Decided before: ${parts.join(", ")}.` : "Nothing was decided about them before.";
+}
 function reported(one) {
-  const name = one.name || "Somebody who left";
+  const name = one.name || "Somebody who left",
+    decided = view === "decided",
+    wrong = bad();
+  // the service is told which words and which reports were on this page, so nothing that came later is decided with them
   const decide = (choice, sure) => async () => {
     if (sure && !(await ask({ ...sure, danger: true }))) return;
+    wrong.textContent = "";
     try {
-      await call(`/admin/reports/${one.id}`, { method: "PATCH", body: { what: choice } });
+      await call(`/admin/reports/${one.id}`, { method: "PATCH", body: { what: choice, wordsAt: one.nowAt, last: one.last } });
       changed();
-      await reports();
-    } catch {}
+      await show();
+    } catch (e) {
+      if (e.code === "changed") await show();
+      wrong.textContent = e.message;
+    }
   };
   // the same words reported by several people are shown once, with everybody under them
   const said = new Map();
-  for (const r of one.reports) said.set(r.words, [...(said.get(r.words) ?? []), r]);
+  for (const r of one.reports) said.set(r.wordsAt, [...(said.get(r.wordsAt) ?? []), r]);
+  // kept words that still stand can go back to those that wait, and be removed from there
+  const kept = decided && one.now && one.reports.some((r) => r.done === "kept" && r.wordsAt === one.nowAt);
+  const state = one.hidden ? "Hidden until you decide" : one.suspended ? "Nobody sees them while they are suspended" : SEES[one.sees];
   return h(
     "article",
     { class: "card pick__review" },
@@ -84,15 +115,19 @@ function reported(one) {
       one.hidden ? h("span", { class: "tag tag--bad" }, "Hidden") : null,
       one.muted ? h("span", { class: "tag tag--bad" }, "May not write") : null,
       one.suspended ? h("span", { class: "tag tag--bad" }, "Suspended") : null,
+      one.name
+        ? button("Their account", () => open(one.id), { class: "btn btn--sm btn--quiet", "aria-label": `The account of ${name}` })
+        : null,
     ),
+    h("p", { class: "muted fine" }, history(one.before)),
     ...[...said]
-      .map(([words, list]) => [
+      .map(([at, list]) => [
         // what the reporter saw is what counts, so an edit since then is pointed out and hides nothing
         h(
           "blockquote",
           { class: "pick__words" },
-          words === one.now ? null : h("small", {}, one.now ? "It said then" : "It said this, and is gone now"),
-          words || "No words.",
+          h("small", {}, at === one.nowAt && one.now ? `On their profile now. ${state}.` : "What it said then. It is gone now"),
+          list[0].words || "No words.",
         ),
         h(
           "ul",
@@ -103,17 +138,26 @@ function reported(one) {
               {},
               h("strong", {}, WHYS[r.why] ?? r.why),
               ` reported by ${r.by.name || "somebody who left"}, ${clock(r.at)}`,
-              r.done ? h("span", { class: "tag" }, DONE[r.done] ?? r.done) : null,
+              r.by.young
+                ? h(
+                    "span",
+                    { class: "tag", title: "Their account was less than three days old, so this did not count towards hiding it" },
+                    "New account",
+                  )
+                : null,
+              r.done ? h("span", { class: "tag" }, `${DONE[r.done] ?? r.done} ${day(r.doneAt)}`) : null,
             ),
           ),
         ),
       ])
       .flat(),
-    one.now && !said.has(one.now) ? h("blockquote", { class: "pick__words" }, h("small", {}, "It says now"), one.now) : null,
+    one.now && !said.has(one.nowAt)
+      ? h("blockquote", { class: "pick__words" }, h("small", {}, `On their profile now. ${state}.`), one.now)
+      : null,
     h(
       "div",
       { class: "card__go" },
-      decided ? null : button("Keep it", decide("keep"), { class: "btn btn--sm btn--primary" }),
+      decided ? null : button(one.now ? "Keep it" : "Nothing to do", decide("keep")),
       one.now && !decided
         ? button(
             "Remove the text",
@@ -124,6 +168,7 @@ function reported(one) {
             }),
           )
         : null,
+      kept ? button("Decide again", decide("again")) : null,
       one.muted
         ? button("Let them write again", decide("unmute"))
         : button(
@@ -135,11 +180,11 @@ function reported(one) {
             }),
           ),
     ),
+    wrong,
   );
 }
 const counted = (n) => {
-  const e = $("[data-people-waiting]");
-  e.textContent = n ? `Reports (${n})` : "Reports";
+  $("[data-people-waiting]").textContent = n ? `Waiting (${count(n)})` : "Waiting";
 };
 
 // ---- badges ----
@@ -160,7 +205,7 @@ function badgeCard(badge, given, rule) {
   const words = BADGES[badge.id] ?? { name: badge.id, about: "" },
     has = given.filter((one) => !one.taken),
     taken = given.filter((one) => one.taken);
-  const wrong = h("p", { class: "note-line is-bad", role: "alert" }),
+  const wrong = bad(),
     person = input("", {
       maxlength: 16,
       spellcheck: "false",
@@ -170,8 +215,32 @@ function badgeCard(badge, given, rule) {
   const change = async (method, id) => {
     await call(`/admin/badges/${badge.id}/people/${id}`, { method });
     changed();
-    await badges();
+    await show();
   };
+  // Staff is trust: whoever gives it sees who they are giving it to, not only a name that may have changed hands
+  const sure = (one) =>
+    !badge.byHand ||
+    ask({
+      title: `Is ${one.name} Portal staff?`,
+      body: [
+        h(
+          "div",
+          { class: "badge__person" },
+          face(one, "s"),
+          h(
+            "div",
+            {},
+            h("strong", { class: "as-written" }, one.name),
+            h("small", {}, `Joined ${day(one.created)}, last here ${ago(one.seen)}`),
+            h("small", { class: "mono" }, one.id),
+          ),
+          one.suspended ? h("span", { class: "tag tag--bad" }, "Suspended") : null,
+        ),
+        written("Everybody who looks at their profile will see the badge and trust them for it."),
+      ],
+      yes: "Yes, give it",
+    });
+  const find = async (typed, same) => (await call(`/admin/users?q=${encodeURIComponent(typed)}`)).users.find(same);
   const give = async () => {
     const typed = person.value.trim();
     wrong.textContent = "";
@@ -180,21 +249,10 @@ function badgeCard(badge, given, rule) {
       return person.focus();
     }
     try {
-      const { users } = await call(`/admin/users?q=${encodeURIComponent(typed)}`),
-        one = users.find((u) => u.name.toLowerCase() === typed.toLowerCase());
+      const one = await find(typed, (u) => u.name.toLowerCase() === typed.toLowerCase());
       if (!one) return void (wrong.textContent = `Nobody called ${typed} has a Portal account.`);
       if (has.some((h) => h.id === one.id)) return void (wrong.textContent = `${one.name} has it already.`);
-      if (
-        badge.byHand &&
-        !(await ask({
-          title: `Is ${one.name} Portal staff?`,
-          body: written(
-            "Everybody who looks at their profile will see the badge and trust them for it. Check that this is the right account.",
-          ),
-          yes: "Yes, give it",
-        }))
-      )
-        return;
+      if (!(await sure(one))) return;
       await change("PUT", one.id);
     } catch (e) {
       wrong.textContent = e.message;
@@ -206,13 +264,43 @@ function badgeCard(badge, given, rule) {
       give();
     }
   });
-  const row = (one, label, method) =>
+  const back = async (one) => {
+    if (
+      !(await ask({
+        title: `Take ${words.name} back from ${one.name || "somebody who left"}?`,
+        body: written(
+          badge.byHand ? "It goes from their profile at once." : "They stay without it, also if their account is old enough for it.",
+        ),
+        yes: "Take it back",
+        danger: true,
+      }))
+    )
+      return;
+    await change("DELETE", one.id);
+  };
+  const again = async (one) => {
+    const now = await find(one.id, (u) => u.id === one.id);
+    if (!now) return void (wrong.textContent = "They have no Portal account any more.");
+    if (await sure(now)) await change("PUT", one.id);
+  };
+  const row = (one, label, run) =>
     h(
       "div",
       { class: `pick__item${one.taken ? " is-off" : ""}` },
       h("div", {}, who(one.id, one.name)),
       h("span", { class: "num" }, `${one.taken ? "Taken back" : "Given"} ${ago(one.at)}`),
-      button(label, () => change(method, one.id).catch(() => {}), { "aria-label": `${label}: ${one.name || "somebody who left"}` }),
+      button(
+        label,
+        async () => {
+          wrong.textContent = "";
+          try {
+            await run(one);
+          } catch (e) {
+            wrong.textContent = e.message;
+          }
+        },
+        { "aria-label": `${label}: ${one.name || "somebody who left"}` },
+      ),
     );
   return h(
     "section",
@@ -225,18 +313,18 @@ function badgeCard(badge, given, rule) {
       ? h(
           "div",
           { class: "pick__list" },
-          has.map((one) => row(one, "Take back", "DELETE")),
-          taken.map((one) => row(one, "Give again", "PUT")),
+          has.map((one) => row(one, "Take back", back)),
+          taken.map((one) => row(one, "Give again", again)),
         )
       : h("p", { class: "empty" }, "Nobody was given it by hand."),
+    badge.total > given.length ? h("p", { class: "muted fine" }, `The latest ${count(given.length)} of ${count(badge.total)}.`) : null,
   );
 }
 // Everybody whose account is older than a day. How many that is comes first, the change only after it was seen.
 function everybody(badge, words, rule) {
   const day = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 10),
     pick = input(rule ? day(rule.before) : "", { type: "date", max: day(Date.now()) }),
-    wrong = h("p", { class: "note-line is-bad", role: "alert" });
-  const say = (n) => `${count(n)} ${n === 1 ? "person" : "people"}`;
+    wrong = bad();
   const send = (before, look) =>
     call(`/admin/badges/${badge.id}/rule`, { method: "PUT", body: { before, ...(look ? { look: true } : {}) } });
   const set = async () => {
@@ -244,20 +332,25 @@ function everybody(badge, words, rule) {
     if (!pick.value) return void (wrong.textContent = "Choose a day first.");
     const before = new Date(pick.value + "T00:00:00").getTime();
     try {
-      const { people } = await send(before, true);
-      if (!people) return void (wrong.textContent = "No account is older than that.");
-      const nice = new Date(before).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+      const will = await send(before, true);
+      if (!will.people) return void (wrong.textContent = "No account is older than that.");
+      if (rule && !will.gain && !will.lose) return void (wrong.textContent = "That changes nothing: the same people have it.");
+      const parts = [will.gain && `${people(will.gain)} will get it`, will.lose && `${people(will.lose)} will lose it`].filter(Boolean);
       if (
         !(await ask({
-          title: `Give ${say(people)} the ${words.name} badge?`,
-          body: written(`Everybody whose account was made before ${nice}. Anybody you took it from by hand stays without it.`),
-          yes: "Give it to them",
+          title: will.lose ? `Take ${words.name} from ${people(will.lose)}?` : `Give ${words.name} to ${people(will.gain || will.people)}?`,
+          body: [
+            `Everybody whose account was made before ${day(before)} has it then: ${people(will.people)}.`,
+            written(`${parts.length ? `${parts.join(" and ")}. ` : ""}Whoever you gave it to or took it from by hand stays as they are.`),
+          ],
+          yes: will.lose ? "Change it" : "Give it to them",
+          danger: !!will.lose,
         }))
       )
         return;
       await send(before);
       changed();
-      await badges();
+      await show();
     } catch (e) {
       wrong.textContent = e.message;
     }
@@ -266,7 +359,7 @@ function everybody(badge, words, rule) {
     if (
       !(await ask({
         title: "Take it back from everybody who has it for their account's age?",
-        body: written(`${say(rule.people)} would lose it. Whoever was given it by hand keeps it.`),
+        body: written(`${people(rule.people)} would lose it. Whoever was given it by hand keeps it.`),
         yes: "Take it back",
         danger: true,
       }))
@@ -275,24 +368,38 @@ function everybody(badge, words, rule) {
     try {
       await send(0);
       changed();
-      await badges();
+      await show();
     } catch {}
   };
   return h(
     "div",
     { class: "pick__form" },
     field(
-      rule ? `Accounts made before this day have it: ${say(rule.people)}` : "Everybody with an account made before",
+      rule ? `Accounts made before this day have it: ${people(rule.people)}` : "Everybody with an account made before",
       h("span", { class: "badge__give" }, pick, button(rule ? "Change" : "See how many", set), rule ? button("Take it back", end) : null),
     ),
     wrong,
   );
 }
 
-const VIEWS = { reports, badges };
-/** The tab. `use` hands over the page's own way to ask the service, its time stamp, and what to do when the log has more. */
+const VIEWS = { waiting: reports, decided: reports, badges };
+// Shows the open part. What went wrong stands where it would have been, with a way to try again.
+async function show() {
+  const at = view;
+  try {
+    await VIEWS[at]();
+    stamp();
+  } catch (e) {
+    if (view === at) put(failed(e, () => (wait(), show())));
+  }
+}
+const wait = () => put(h("p", { class: "empty" }, "Loading."));
+/**
+ * The tab. `use` hands over the page's own way to ask the service, its time stamp, what to do when the log has more, and
+ * how to open somebody's account.
+ */
 export function profiles(use) {
-  ({ call, stamp, changed } = use);
+  ({ call, stamp, changed, open } = use);
   const shown = () => {
     for (const b of $$("[data-people-view] button")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
   };
@@ -301,17 +408,18 @@ export function profiles(use) {
     if (!b || b.dataset.view === view) return;
     view = b.dataset.view;
     shown();
-    put(h("p", { class: "empty" }, "Loading."));
-    VIEWS[view]().then(stamp, () => {});
+    wait();
+    show();
   });
   shown();
+  wait();
   return async () => {
     // how many reports wait is worth knowing whichever part is open
-    if (view !== "reports")
+    if (view !== "waiting")
       call("/admin/reports").then(
-        (got) => counted(got.people.length),
+        (got) => counted(got.total),
         () => {},
       );
-    await VIEWS[view]();
+    await show();
   };
 }

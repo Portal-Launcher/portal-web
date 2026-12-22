@@ -752,6 +752,7 @@ const ACTIONS = {
   badge_rule: "Changed who has the Early supporter badge",
   words_keep: "Kept the profile text of",
   words_clear: "Removed the profile text of",
+  words_again: "Took back a decision about the profile text of",
   mute: "Stopped from writing on their profile:",
   unmute: "May write on their profile again:",
   search: "Searched for",
@@ -770,7 +771,7 @@ const ACCOUNT_ACTIONS = new Set(["suspend", "unsuspend", "inspect", "stats.view"
 
 const load = {
   discover: () => (discover ??= shelf({ call, stamp, changed: () => seen.delete("log") }))(),
-  profiles: () => (persons ??= profiles({ call, stamp, changed: () => seen.delete("log") }))(),
+  profiles: () => (persons ??= profiles({ call, stamp, changed: () => seen.delete("log"), open: account }))(),
   stats: () => stats(),
   async overview() {
     overview(await call("/admin/overview"));
@@ -1132,6 +1133,12 @@ $("[data-search]").addEventListener("submit", (e) => {
   query = e.target.elements.q.value.trim();
   load.people().catch(() => {});
 });
+// from another tab to one person: the same search as typed here, written down the same way
+function account(who) {
+  $("[data-search]").elements.q.value = query = who;
+  if (seen.has("people")) load.people().catch(() => {});
+  go("people");
+}
 $("[data-older]").addEventListener(
   "click",
   hold($("[data-older]"), () => more().catch(() => {})),
