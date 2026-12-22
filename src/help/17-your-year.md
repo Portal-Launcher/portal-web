@@ -26,7 +26,7 @@ You can see all of it on this website. So can Portal's admin, to find out why so
 
 ## On servers
 
-In a world on your PC, Minecraft writes its counts to a file, and Portal reads that file after the game closes. On a server the counts are kept by the server, so Portal adds a small helper of its own when it starts the game. It works with vanilla, Fabric, Forge and NeoForge on Minecraft 1.19 and newer. It is not a mod and never goes in your mods folder.
+In a world on your PC, Minecraft writes its counts to a file, and Portal reads that file after the game closes. On a server the counts are kept by the server, so Portal adds a small helper of its own when it starts the game. It goes only into the versions of Minecraft and the loaders it was tested with. In any other game nothing is added, and the instance's statistics say that servers are not counted there. It is not a mod and never goes in your mods folder.
 
 The helper asks the server for your statistics the same way the game's Statistics screen does: about a minute after you join, then every 2 hours while you stay, and whenever you open that screen yourself. It sends nothing else, and it talks to nothing but the server you are on. What the server answers is kept in the instance's folder and sent with your statistics after the game closes.
 

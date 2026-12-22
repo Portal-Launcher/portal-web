@@ -227,10 +227,18 @@ test("the sitemap lists every indexed page, each with the day it last changed", 
 
 test("no link inside the site is broken, down to the heading it points at", opt, () => {
   const root = fileURLToPath(dist),
-    file = (path) =>
-      [path === "/" ? "index.html" : path.slice(1), path.slice(1) + ".html", path.slice(1) + "/index.html"].find(
-        (p) => p && existsSync(join(root, p)) && statSync(join(root, p)).isFile(),
-      );
+    // every page links to the same few hundred places: each is looked up once
+    found = new Map(),
+    file = (path) => {
+      if (!found.has(path))
+        found.set(
+          path,
+          [path === "/" ? "index.html" : path.slice(1), path.slice(1) + ".html", path.slice(1) + "/index.html"].find(
+            (p) => p && existsSync(join(root, p)) && statSync(join(root, p)).isFile(),
+          ),
+        );
+      return found.get(path);
+    };
   const ids = new Map();
   const has = (page, id) => {
     if (!ids.has(page)) ids.set(page, new Set([...readFileSync(join(root, page), "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
