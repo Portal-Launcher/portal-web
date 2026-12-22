@@ -348,6 +348,16 @@ for (const s of $$("[data-pref]")) {
       }))
     )
       return;
+    if (
+      key === "help" &&
+      next === false &&
+      !(await ask({
+        title: "Stop helping?",
+        body: "Portal deletes what it holds about your PC and how your games start, right away. Your play statistics stay as they are.",
+        yes: "Stop and delete",
+      }))
+    )
+      return;
     if (s.dataset.busy) return;
     set(next);
     s.dataset.busy = "1";
