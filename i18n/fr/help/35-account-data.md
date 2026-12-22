@@ -1,4 +1,4 @@
-source: 1f664e8d
+source: c2ecc9d2
 title: Télécharger ou supprimer les données de votre compte
 seo: Télécharger ou supprimer vos données Portal Launcher
 section: Aide et sécurité
@@ -25,7 +25,9 @@ Si c’est l’historique de vos parties que vous voulez voir disparaître, vous
 1. Ouvrez [votre année](/stats).
 2. Appuyez sur **Delete my statistics** (Supprimer mes statistiques) en bas.
 
-Toutes les années recueillies jusqu’ici sont supprimées, et c’est définitif. Pour que les nouvelles ne soient plus enregistrées non plus, appuyez sur **Turn statistics off** (Désactiver les statistiques). Voir [Votre année](/help/your-year).
+Toutes les années recueillies jusqu’ici sont supprimées, avec les jours où vous avez joué et les sommes à partir desquelles les totaux ont été calculés, et c’est définitif. Pour que les nouvelles ne soient plus enregistrées non plus, appuyez sur **Turn statistics off** (Désactiver les statistiques). Voir [Votre année](/help/your-year).{{#release.asksHelp}}
+
+La suppression efface aussi ce que vous avez envoyé pour aider à améliorer Portal. Tant que cette option est encore activée, votre launcher renvoie peu après le type de PC que vous avez. Pour n’effacer que cela, désactivez **Help make Portal better** (Aider à améliorer Portal) sur la page de votre compte : ce qui a été envoyé est supprimé immédiatement.{{/release.asksHelp}}
 
 ## Supprimer votre compte
 

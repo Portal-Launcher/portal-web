@@ -31,7 +31,7 @@ If a link ran out, the page offers **Get a code** instead.
 | Part | What is there |
 |---|---|
 | **Friends** | Your friends, requests waiting for you, and requests you sent. See [Friend requests and privacy](/help/portal-friends). |
-| **Privacy** | Three switches, described below. |
+| **Privacy** | The switches described below. |
 | **Modrinth** | Whether a Modrinth account is connected. |
 | **Where you're signed in** | Every launcher and browser signed in to your account. |
 | **Your data** | Download everything Portal stores about you, or delete the account. See [Download or delete your account data](/help/account-data). |
