@@ -1,4 +1,4 @@
-source: 1f664e8d
+source: c2ecc9d2
 title: Deine Kontodaten herunterladen oder löschen
 seo: Deine Portal-Launcher-Daten herunterladen oder löschen
 section: Hilfe und Sicherheit
@@ -25,7 +25,9 @@ Wenn du nur die Aufzeichnung deines Spielens loswerden willst, musst du nicht da
 1. Öffne [dein Jahr](/stats).
 2. Drück unten auf **Delete my statistics** (Meine Statistiken löschen).
 
-Jedes bisher gesammelte Jahr wird entfernt, und das lässt sich nicht rückgängig machen. Damit auch keine neuen mehr aufgezeichnet werden, drück auf **Turn statistics off** (Statistiken ausschalten). Siehe [Dein Jahr](/help/your-year).
+Jedes bisher gesammelte Jahr wird entfernt, samt den Tagen, an denen du gespielt hast, und den Summen, aus denen die Gesamtzahlen berechnet wurden, und das lässt sich nicht rückgängig machen. Damit auch keine neuen mehr aufgezeichnet werden, drück auf **Turn statistics off** (Statistiken ausschalten). Siehe [Dein Jahr](/help/your-year).{{#release.asksHelp}}
+
+Das Löschen entfernt auch, was du gesendet hast, um Portal besser zu machen. Solange das noch eingeschaltet ist, sendet dein Launcher kurz danach wieder, was für einen PC du hast. Um nur das zu entfernen, schalte **Help make Portal better** (Portal besser machen) auf deiner Kontoseite aus: Was gesendet wurde, wird sofort gelöscht.{{/release.asksHelp}}
 
 ## Dein Konto löschen
 

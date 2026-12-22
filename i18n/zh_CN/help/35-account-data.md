@@ -1,4 +1,4 @@
-source: 1f664e8d
+source: c2ecc9d2
 title: 下载或删除你的账户数据
 seo: 下载或删除你的 Portal Launcher 数据
 section: 帮助与安全
@@ -25,7 +25,9 @@ needs: accounts
 1. 打开[你的年度回顾](/stats)。
 2. 点底部的 **Delete my statistics**（删除我的统计）。
 
-到目前为止汇总的每一年都会被删除，而且无法撤销。如果也不想再记录新的统计，点 **Turn statistics off**（关闭统计）。参见[你的年度回顾](/help/your-year)。
+到目前为止汇总的每一年都会被删除，连同你玩过的日期和用来算出汇总数据的各项合计，而且无法撤销。如果也不想再记录新的统计，点 **Turn statistics off**（关闭统计）。参见[你的年度回顾](/help/your-year)。{{#release.asksHelp}}
+
+这也会删除你为帮助 Portal 变得更好而发送的内容。如果那一项还开着，你的启动器不久后会再次发送你的电脑是什么样的。如果只想删除这部分内容，就在你的账户页面上关掉 **Help make Portal better**（帮助 Portal 变得更好）：发送过的内容会立即删除。{{/release.asksHelp}}
 
 ## 删除你的账户
 

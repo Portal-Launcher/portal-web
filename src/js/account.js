@@ -325,6 +325,8 @@ const asksHelp = who.prefs.help !== undefined;
 $("[data-help]").hidden = !asksHelp;
 /** Every switch as the service last said it, except one that is being changed. */
 const showPrefs = () => {
+  // names are a part of a yes to helping, so there is nothing to switch without one
+  $("[data-names]").hidden = who.prefs.names === undefined || who.prefs.help !== true;
   for (const s of $$("[data-pref]"))
     if (!s.dataset.busy) s.setAttribute("aria-checked", who.prefs[s.dataset.pref] === (s.dataset.on ?? true));
 };
@@ -343,6 +345,16 @@ for (const s of $$("[data-pref]")) {
         title: "Turn statistics off?",
         body: "Portal stops recording when and what you play. What was gathered so far is kept until you delete it on the statistics page.",
         yes: "Turn off",
+      }))
+    )
+      return;
+    if (
+      key === "help" &&
+      next === false &&
+      !(await ask({
+        title: "Stop helping?",
+        body: "Portal deletes right away what it holds about your PC, the features you used and how your games started and ended. Your play statistics stay, but no longer know which sessions crashed.",
+        yes: "Stop and delete",
       }))
     )
       return;
@@ -536,8 +548,14 @@ async function whatIsHeld() {
           [
             "Help make Portal better",
             some(
-              year.used.pc ? "what kind of PC you have" : "",
+              year.used.pc
+                ? who.prefs.names === true
+                  ? "what kind of PC you have, with its processor and graphics card, the country you connect from and how far you got"
+                  : "what kind of PC you have, the country you connect from and how far you got"
+                : "",
+              who.prefs.help && year.used.plays ? "how your sessions ended" : "",
               several(year.used.uses ?? 0, "day of which features you used", "days of which features you used"),
+              several(year.used.starts ?? 0, "start of the game", "starts of the game"),
               several(year.used.crashes ?? 0, "crash that was counted", "crashes that were counted"),
             ) || (who.prefs.help ? "" : "Nothing, and it is not turned on"),
           ],

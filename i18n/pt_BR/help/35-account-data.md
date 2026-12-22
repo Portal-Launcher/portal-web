@@ -1,4 +1,4 @@
-source: 1f664e8d
+source: c2ecc9d2
 title: Baixar ou excluir os dados da sua conta
 seo: Baixar ou excluir seus dados do Portal Launcher
 section: Ajuda e segurança
@@ -25,7 +25,9 @@ Se o que você quer apagar é o registro do que você jogou, não precisa exclui
 1. Abra [o seu ano](/stats).
 2. Aperte **Delete my statistics** (Excluir minhas estatísticas) lá embaixo.
 
-Todos os anos registrados até agora são removidos, e isso não pode ser desfeito. Para também parar de registrar novos, aperte **Turn statistics off** (Desligar estatísticas). Veja [Seu ano](/help/your-year).
+Todos os anos registrados até agora são removidos, junto com os dias em que você jogou e as somas de onde saíram os totais, e isso não pode ser desfeito. Para também parar de registrar novos, aperte **Turn statistics off** (Desligar estatísticas). Veja [Seu ano](/help/your-year).{{#release.asksHelp}}
+
+Isso também remove o que você enviou para ajudar a melhorar o Portal. Enquanto essa opção continuar ligada, o seu launcher envia de novo, pouco depois, que tipo de PC você tem. Para remover só isso, desligue **Help make Portal better** (Ajudar a melhorar o Portal) na página da sua conta: o que foi enviado é excluído na hora.{{/release.asksHelp}}
 
 ## Excluir sua conta
 
