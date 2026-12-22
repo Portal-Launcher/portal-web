@@ -666,7 +666,7 @@ async function player(u, year) {
     ["Launch, median", y.launch?.p50 ? `${(y.launch.p50 / 1000).toFixed(1)} s` : "Not counted"],
     ["Screenshots", count(y.shots ?? 0)],
     ["Advancements", count(y.advancements?.count ?? 0)],
-    ["First played", y.first ? clock(y.first) : "Not this year"],
+    ["First played", y.first ? clock(y.first.start) : "Not this year"],
   ];
   $("[data-p-tiles]").replaceChildren(...tiles.map(([k, v]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v))));
   const months = y.months ?? [];
