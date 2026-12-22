@@ -34,12 +34,15 @@ const say = (f) => {
         f.game?.minecraft,
         f.game ? loader(f.game.loader) : "",
         f.join === "open" ? "World open to friends" : f.join === "ask" ? "World open, asks first" : "",
+        f.confirmed === false ? "Invite them from the launcher once to let them join your worlds" : "",
       ]
         .filter(Boolean)
         .join(" · "),
     ];
-  if (f.state === "idle" || f.state === "open") return ["Online", ""];
-  return ["Offline", ""];
+  // a friend made here, not yet in the launcher: friends in everything but one, and how to add that
+  const door = f.confirmed === false ? "Invite them from the launcher once to let them join your worlds" : "";
+  if (f.state === "idle" || f.state === "open") return ["Online", door];
+  return ["Offline", door];
 };
 const order = { playing: 0, idle: 1, open: 1, offline: 2 };
 function act(label, svg, run, cls = "btn btn--sm", whose = "") {

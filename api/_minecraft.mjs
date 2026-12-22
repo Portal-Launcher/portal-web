@@ -3,17 +3,17 @@
 // Minecraft's services turn away calls from Cloudflare's servers, where Portal's account service runs, so this step
 // runs here instead. It signs in to Microsoft with the code the person types at microsoft.com/link, turns that into a
 // Minecraft sign-in (Xbox Live, then Minecraft's services), asks Mojang for the player's signing key, and signs Portal's
-// challenge with it, as launcher/portalaccount does. Portal's service checks that signature itself. The launcher
-// sign-in this makes is used for one thing, the one-minute link that signs a browser in (as "Open the website" does in
-// the launcher), and is then signed out.
+// challenge with it, as launcher/portalaccount does. The page asked for that challenge itself and takes the signed
+// proof to Portal's service, which checks it. So nothing here speaks to Portal: a person's sign-in counts against
+// their own address there, never against the one this server shares with every visitor.
 //
 // Nothing here is kept. The Microsoft, Xbox and Minecraft sign-ins and the key live for one request, are never written
-// anywhere, and are never sent back to the browser.
+// anywhere, and are never sent back to the browser. The proof is good for one browser sign-in, for two minutes, and for
+// nothing else: its first line says it is the website's, and Portal takes no such proof from a launcher.
 import { createPrivateKey, sign as rsaSign } from "node:crypto";
 
 // The Microsoft app the launcher signs in with (Launcher_MSA_CLIENT_ID in the launcher's CMakeLists.txt).
 const CLIENT_ID = process.env.PORTAL_MICROSOFT_CLIENT_ID || "c36a9fb6-4f2a-41ff-90bd-ae7cc92031eb";
-const SERVICE = (process.env.PORTAL_API || "https://api.portallauncher.com/v1").replace(/\/$/, "");
 // The name the service goes by in sign-ins (Launcher_PORTAL_API_AUDIENCE). Nothing is signed for any other.
 const AUDIENCE = process.env.PORTAL_API_AUDIENCE || "api.portallauncher.com";
 const MS = "https://login.microsoftonline.com/consumers/oauth2/v2.0";
@@ -28,7 +28,7 @@ export class Stop extends Error {
   }
 }
 
-// Every call here goes to Microsoft, Xbox, Minecraft or Portal, follows no redirect, and gives up after 12 seconds.
+// Every call here goes to Microsoft, Xbox or Minecraft, follows no redirect, and gives up after 12 seconds.
 async function call(url, { method = "POST", form, json, token, headers = {} } = {}) {
   const r = await fetch(url, {
     method,
@@ -151,22 +151,15 @@ export async function minecraftSignIn(microsoft) {
 // The PEM's base64, without its marks
 const pemBody = (pem) => String(pem ?? "").replace(/-----[A-Z ]+-----|\s/g, "");
 
-async function portalSignIn(minecraft) {
-  const challenge = await call(`${SERVICE}/auth/challenge`);
-  if (!challenge.ok || typeof challenge.body.challenge !== "string") {
-    said("portal challenge", challenge);
-    throw new Stop(502, "portal", "Portal's account service couldn't be reached. Try again in a moment.");
-  }
-  if (challenge.body.audience !== AUDIENCE) throw new Stop(502, "portal", "Portal's account service didn't identify itself correctly.");
-  const [cert, profile] = await Promise.all([
-    call("https://api.minecraftservices.com/player/certificates", { json: {}, token: minecraft.token }),
-    call(`https://sessionserver.mojang.com/session/minecraft/profile/${minecraft.id}?unsigned=false`, { method: "GET" }),
-  ]);
+// What Portal's service hands out as a challenge: a time, a random part and its signature. Anything else is not signed.
+export const CHALLENGE = /^\d{10,16}\.[\w-]{8,64}\.[\w-]{16,128}$/;
+
+// The proof the page takes to Portal's POST /auth/web/proof.
+export async function websiteProof(minecraft, challenge) {
+  const cert = await call("https://api.minecraftservices.com/player/certificates", { json: {}, token: minecraft.token });
   const pair = cert.body.keyPair ?? {};
-  const textures = (profile.body.properties ?? []).find((p) => p?.name === "textures");
-  if (!cert.ok || !pair.privateKey || !cert.body.publicKeySignatureV2 || !textures) {
+  if (!cert.ok || !pair.privateKey || !cert.body.publicKeySignatureV2) {
     said("player certificate", cert);
-    said("player profile", profile);
     throw new Stop(502, "minecraft", "Minecraft's services answered with something Portal doesn't know. Try again in a moment.");
   }
   // Mojang labels the key "RSA PRIVATE KEY" and sends PKCS#8 inside, as the launcher notes; either is read
@@ -177,53 +170,14 @@ async function portalSignIn(minecraft) {
   } catch {
     key = createPrivateKey({ key: der, format: "der", type: "pkcs1" });
   }
-  const text = `Portal Launcher sign-in\n${AUDIENCE}\n${challenge.body.challenge}\n${minecraft.id}`;
+  const text = `Portal website sign-in\n${AUDIENCE}\n${challenge}\n${minecraft.id}`;
   const signature = rsaSign("sha256", Buffer.from(text, "utf8"), key).toString("base64");
-  const r = await call(`${SERVICE}/auth/minecraft`, {
-    json: {
-      id: minecraft.id,
-      device: "Website, signed in with Microsoft",
-      challenge: challenge.body.challenge,
-      signature,
-      certificate: {
-        publicKey: pemBody(pair.publicKey),
-        expires: Date.parse(cert.body.expiresAt),
-        signature: cert.body.publicKeySignatureV2,
-      },
-      profile: { value: textures.value, signature: textures.signature },
-      // the website never makes an account: a player who has not been to Portal yet starts in the launcher
-      returning: true,
-    },
-  });
-  if (r.status === 410 || r.status === 404)
-    throw new Stop(
-      404,
-      "no_account",
-      "This Minecraft account has no Portal account yet. Sign in to Portal once in the launcher, then try again.",
-    );
-  if (!r.ok || typeof r.body.token !== "string") {
-    said("portal sign-in", r);
-    throw new Stop(r.status === 403 ? 403 : 502, "portal", r.body.message || "Portal's account service turned the sign-in away.");
-  }
-  return r.body.token;
-}
-
-// The one-minute link that signs a browser in, as "Open the website" asks for it in the launcher. The sign-in made
-// for it is then signed out: the link stands on its own. A sign-out that fails leaves a sign-in nobody holds, which
-// the person can see and end in their account, and which runs out by itself.
-export async function websiteTicket(minecraft) {
-  const portal = await portalSignIn(minecraft);
-  try {
-    const r = await call(`${SERVICE}/auth/web/ticket`, { json: {}, token: portal });
-    const ticket = /#ticket=([\w.-]+)$/.exec(String(r.body.url ?? ""))?.[1];
-    if (!r.ok || !ticket) {
-      said("portal ticket", r);
-      throw new Stop(502, "portal", r.body.message || "Portal's account service turned the sign-in away.");
-    }
-    return ticket;
-  } finally {
-    await call(`${SERVICE}/me/sessions/current`, { method: "DELETE", token: portal }).catch(() => {});
-  }
+  return {
+    id: minecraft.id,
+    challenge,
+    signature,
+    certificate: { publicKey: pemBody(pair.publicKey), expires: Date.parse(cert.body.expiresAt), signature: cert.body.publicKeySignatureV2 },
+  };
 }
 
 // ---- answers

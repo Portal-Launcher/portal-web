@@ -1,8 +1,9 @@
 // GET /api/status: whether the parts Portal needs are answering, for the status page.
 //
-// Each check is one small request from here, and the answer is kept by Vercel's cache for two minutes. However many
-// people have the status page open, Portal's account service is asked at most about once every two minutes from each
-// of Vercel's regions, and nothing here touches anyone's account.
+// Each check is one small request from here, and the answer is kept for two minutes: by Vercel's cache, and here in
+// memory, because that cache keeps an answer for each address and kind of request, and anybody can make up new ones.
+// However it is asked, Portal's account service hears from each running copy of this at most once every two minutes,
+// and nothing here touches anyone's account.
 const SERVICE = (process.env.PORTAL_API || "https://api.portallauncher.com/v1").replace(/\/$/, "");
 const AGENT = "portallauncher.com status page (https://portallauncher.com/status)";
 const KEEP = 120;
@@ -65,7 +66,7 @@ const state = (p) => (p.up ? (p.ms > 4000 ? "slow" : "up") : p.status >= 300 && 
 const RANK = ["up", "slow", "unknown", "down"];
 const worst = (...states) => states.reduce((a, b) => (RANK.indexOf(b) > RANK.indexOf(a) ? b : a), "up");
 
-export async function GET() {
+async function look() {
   const [portal, microsoft, mojang, modrinth, github, past] = await Promise.all([
     // 429: the service answered, and only asked this check to slow down
     probe(`${SERVICE}/status`, { ok: (r, b) => (r.ok && b.ok === true) || r.status === 429 }),
@@ -85,7 +86,7 @@ export async function GET() {
   const accounts = own !== "down" ? own : said.includes("live service") ? "up" : "down";
   const friends = own;
   const signIn = worst(state(microsoft), state(mojang));
-  const body = {
+  return {
     checked: Date.now(),
     keep: KEEP,
     parts: [
@@ -97,6 +98,13 @@ export async function GET() {
     ],
     history: past,
   };
+}
+
+// the last look, or the one under way: everybody who asks meanwhile waits for the same one
+let last = { at: 0, body: null };
+export async function GET() {
+  if (!last.body || Date.now() - last.at > KEEP * 1000) last = { at: Date.now(), body: look() };
+  const body = await last.body;
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: {
