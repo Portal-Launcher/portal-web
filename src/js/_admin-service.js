@@ -3,7 +3,8 @@
 import { shaped } from "./_api.js";
 import { ask, clock, count, h, hold } from "./_dom.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
-import { DAY, ago, words, bytes, empty, facts, many, part, parts, say } from "./_admin-kit.js";
+import { DAY, ago, words, bytes, empty, facts, many, part, parts, say, sheet } from "./_admin-kit.js";
+import { gameName } from "./_admin-hardware.js";
 
 const SLOW = 60,
   HOLD = 85;
@@ -63,7 +64,7 @@ export function limits(pace) {
   return out;
 }
 
-export function service({ call, box, title, changed, person, log, waiting }) {
+export function service({ call, box, title, changed, person, log, waiting, figures }) {
   const nav = h("div", { class: "bar-l" }),
     main = h("div", {});
   box.append(nav, main);
@@ -72,11 +73,12 @@ export function service({ call, box, title, changed, person, log, waiting }) {
   async function health(t) {
     // each part on its own: the switches are needed most when something else can't be read
     const quiet = (p) => p.catch(() => null),
-      [o, trouble, relay, agent] = await Promise.all([
+      [o, trouble, relay, agent, s] = await Promise.all([
         quiet(call("/admin/overview")),
         quiet(call("/admin/trouble").then((r) => shaped(r, "trouble:list"))),
         quiet(call("/admin/relay")),
         quiet(call("/admin/stats-agent")),
+        quiet(figures.stats(33)),
       ]);
     if (t !== turn) return;
     const lost = (name) => part(name, null, empty("This could not be read just now."));
@@ -84,6 +86,7 @@ export function service({ call, box, title, changed, person, log, waiting }) {
       o ? allowance(o.pace) : lost("Today's allowance"),
       trouble ? failed(trouble) : lost("What failed"),
       switches(relay, agent, o),
+      inGame(agent, s?.hardware?.server?.rows ?? []),
       o ? kept(o.storage) : lost("Storage"),
     );
   }
@@ -251,20 +254,25 @@ export function service({ call, box, title, changed, person, log, waiting }) {
             "Friends who are playing through it are cut off, and nobody new gets it.",
           ),
       !agent
-        ? unread("The stats agent")
-        : agent.env === "off"
+        ? unread("Counting inside the game")
+        : agent.env === false || agent.env === "off"
           ? h(
               "div",
               { class: "opt" },
-              h("div", {}, h("strong", {}, "The stats agent"), h("span", {}, "Kept off in the service's configuration (STATS_AGENT).")),
+              h(
+                "div",
+                {},
+                h("strong", {}, "Counting inside the game"),
+                h("span", {}, "Kept off in the service's settings (STATS_AGENT), so no switch here can turn it on."),
+              ),
             )
           : line(
-              "The stats agent",
-              "Counts what happens inside the game, for people who keep statistics.",
+              "Counting inside the game",
+              "Blocks mined, mobs defeated and the like, also on servers. Only for people who keep statistics.",
               agent.switch ?? agent.on,
               agent.on ? "On" : "Off",
               "/admin/stats-agent",
-              "Games started from now on don't count anything inside them.",
+              "Launchers start games without the helper that counts, from the next game on.",
             ),
       h(
         "div",
@@ -278,6 +286,78 @@ export function service({ call, box, title, changed, person, log, waiting }) {
         ),
         all,
       ),
+    );
+  }
+  /* The same for one version at a time, for when the helper does badly in one: how often a game on a server came back
+     with its numbers, and a switch. A service from before that has only the switch for all of them. */
+  function inGame(state, rows) {
+    if (!Array.isArray(state?.off)) return "";
+    // the service names a game "forge 1.12.2", and its figures "1.12.2 forge"
+    const flip = (key) => key.split(" ").reverse().join(" "),
+      off = new Set(state.off),
+      list = [
+        ...rows,
+        ...state.off
+          .map(flip)
+          .filter((key) => !rows.some((r) => r.key === key))
+          .map((key) => ({ key })),
+      ],
+      stopped = state.env === false || !(state.switch ?? state.on),
+      low = (r) => r.rate != null && r.rate < 90;
+    const toggle = (r) => {
+      const name = gameName(r.key),
+        b = h("button", {
+          ...{ class: "switch", type: "button", role: "switch", "aria-label": `Counting in ${name}` },
+          ...{ "aria-checked": String(!off.has(flip(r.key))), disabled: stopped || null },
+        });
+      b.addEventListener(
+        "click",
+        hold(b, async () => {
+          const want = off.has(flip(r.key));
+          if (
+            !want &&
+            !(await ask({
+              title: `Stop counting in ${name}?`,
+              body: "Launchers start this version without the helper that counts, from the next game on. This is written to the log.",
+              yes: "Turn off",
+              danger: true,
+            }))
+          )
+            return;
+          const next = new Set(off);
+          if (want) next.delete(flip(r.key));
+          else next.add(flip(r.key));
+          try {
+            const said = await call("/admin/stats-agent", { method: "PUT", body: { off: [...next] } });
+            // what the service holds now, which another admin may have changed too
+            off.clear();
+            for (const one of said?.off ?? next) off.add(one);
+            b.setAttribute("aria-checked", String(!off.has(flip(r.key))));
+            changed("log");
+          } catch {}
+        }),
+      );
+      return b;
+    };
+    return part(
+      "Counting on servers, by version",
+      stopped
+        ? "Counting inside the game is off, so these switches do nothing until it is on again."
+        : "Of the games on a server, how many came back with their numbers. Turn a version off when it does badly.",
+      sheet({
+        ...{ label: "Counting on servers, by version", nothing: "Nobody has played on a server with it yet.", rows: list, limit: 12 },
+        cols: [
+          { head: "Version", value: (r) => gameName(r.key) },
+          {
+            head: "Counted",
+            value: (r) => r.rate ?? null,
+            show: (r) => (r.rate == null ? "Too few to say" : low(r) ? h("b", { class: "is-bad" }, `Only ${r.rate}%`) : `${r.rate}%`),
+          },
+          { head: "Games", value: (r) => r.starts ?? null, show: (r) => (r.starts == null ? "" : count(r.starts)) },
+          { head: "People", value: (r) => r.people ?? null, show: (r) => (r.people == null ? "" : count(r.people)) },
+          { head: "On", value: (r) => (off.has(flip(r.key)) ? 0 : 1), show: toggle },
+        ],
+      }),
     );
   }
   const kept = (s) =>

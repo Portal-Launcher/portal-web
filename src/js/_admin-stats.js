@@ -2,6 +2,7 @@
 // of. Players and Games come from people who keep statistics; Features, Crashes and PCs from people who help make
 // Portal better; how many opened Portal or are new counts every account.
 import { bars, spread, stack } from "./_admin-charts.js";
+import { newcomers, owned, trouble } from "./_admin-hardware.js";
 import { crashes, marks, sum, told, yearDays } from "./_admin-figures.js";
 import {
   byVersion,
@@ -161,7 +162,7 @@ export function statistics({ call, box, title, figures }) {
               played.map((d) => ({
                 ...{ label: short(d.day), long: long(d.day), open: d.day > f.to },
                 value: Math.round(d.seconds / 3600),
-                text: `${hours(d.seconds)} in ${many(d.plays ?? 0, "game")}${d.day > f.to ? ", still coming in" : ""}`,
+                text: `${hours(d.seconds)} in ${many(d.plays ?? 0, "game")}${d.players ? ` by ${people(d.players)}` : ""}${d.day > f.to ? ", still coming in" : ""}`,
               })),
               { caption: "Hours played", height: 170, blocks: false },
             ),
@@ -177,6 +178,7 @@ export function statistics({ call, box, title, figures }) {
             ),
           ),
         ),
+        newcomers(f.s),
         comingBack(back?.cohorts ?? []),
         pair(
           part(
@@ -366,19 +368,21 @@ export function statistics({ call, box, title, figures }) {
             ],
           }),
         ),
-        pair(
-          part(
-            "By Minecraft version",
-            null,
-            rate("Version", f.top.version ?? [], (r) => r.key),
+        trouble(s),
+        // once the service names enough versions with their loaders above, a second count of them only confuses
+        (s.hardware?.game?.rows.length ?? 0) < 3 &&
+          pair(
+            part(
+              "By Minecraft version",
+              null,
+              rate("Version", f.top.version ?? [], (r) => r.key),
+            ),
+            part(
+              "By mod loader",
+              null,
+              rate("Loader", f.top.loader ?? [], (r) => loader(r.key)),
+            ),
           ),
-          part(
-            "By mod loader",
-            null,
-            rate("Loader", f.top.loader ?? [], (r) => loader(r.key)),
-          ),
-        ),
-        ...hardware(s),
       ];
     },
 
@@ -389,7 +393,11 @@ export function statistics({ call, box, title, figures }) {
         plays = sum(days, "plays"),
         launch = f.s.sum.launch ?? {},
         packs = [...(top.pack ?? [])].sort((a, b) => b.seconds - a.seconds),
-        g = f.s.game ?? {};
+        g = f.s.game ?? {},
+        // the lists reach until now. A service from before it counted players has days with games and nobody who
+        // played them, and then a share of the players would be made up.
+        reach = [...days, ...f.open],
+        players = reach.some((d) => d.plays && !d.players) ? 0 : sum(reach, "players");
       return [
         lead(
           count(time / 3600),
@@ -437,15 +445,19 @@ export function statistics({ call, box, title, figures }) {
         ),
         part(
           "Mods",
-          `Times loaded, counted once a day for each person who played. ${KEEP}`,
+          players
+            ? `How many of the people who played on a day had it loaded, on average. ${KEEP}`
+            : `Times loaded, counted once a day for each person who played. ${KEEP}`,
           sheet({
             label: "Mods",
             rows: top.mod ?? [],
             href: projectOf,
             cols: [
               { head: "Mod", value: (r) => r.title || r.key },
-              { head: "Times", value: (r) => r.n },
-              ...(f.before ? [{ head: "Before", value: (r) => f.was("mod", r.key), show: (r) => changed(f, "mod", r) }] : []),
+              players
+                ? { head: "Of the players", value: (r) => r.n, show: (r) => share(r.n, players) }
+                : { head: "Times", value: (r) => r.n },
+              ...(f.before && !players ? [{ head: "Before", value: (r) => f.was("mod", r.key), show: (r) => changed(f, "mod", r) }] : []),
             ],
           }),
         ),
@@ -494,15 +506,16 @@ export function statistics({ call, box, title, figures }) {
             : ["Nothing counted yet."]),
         ),
         h("p", { class: "bit__about" }, `${HELP} Each person is counted once for every day they opened Portal.`),
-        ...["cpu", "gpuName"]
-          .filter((k) => top[k]?.length)
-          .map((k) =>
-            part(
-              k === "cpu" ? "Processors" : "Graphics cards",
-              null,
-              counted("Name", f, k, (x) => x),
-            ),
-          ),
+        ...(f.s.pcs?.people
+          ? [
+              pair(...owned(f.s)),
+              h(
+                "p",
+                { class: "bit__about" },
+                `Processors and cards: what ${people(f.s.pcs.people)} who share their PC have now, whatever the days chosen above.`,
+              ),
+            ]
+          : []),
         pair(
           part(
             "Memory",
@@ -583,7 +596,8 @@ function dayOf(d, releases, to, crashed) {
       ? [
           // who opened Portal goes by UTC, games by the day it was where they were played
           "By the players' own day, ",
-          ...say`${many(d.plays, "game")} took ${hours(d.seconds)}`,
+          ...(d.players ? say`${people(d.players)} played ` : []),
+          ...say`${many(d.plays, "game")}${words(d.players ? " in" : " took")} ${hours(d.seconds)}`,
           ...(of ? say`, and ${count(d.crashes)} of ${count(of)} crashed` : [", and nobody says how they ended"]),
           d.day > to ? "; more are still coming in. " : ". ",
         ]
@@ -631,37 +645,6 @@ function folded(title, build) {
   const d = fold(title);
   d.addEventListener("toggle", () => d.open && d.children.length === 1 && d.append(...build()));
   return d;
-}
-
-// Crashes and start times by the PC they happened on, once the service counts them: `hardware: {gpu, cpu}`, each
-// [{key, n, told, crashes, p50}].
-function hardware(s) {
-  return [
-    ["gpu", "By graphics card"],
-    ["cpu", "By processor"],
-  ]
-    .filter(([k]) => s.hardware?.[k]?.length)
-    .map(([k, title]) =>
-      part(
-        title,
-        null,
-        sheet({
-          label: title,
-          rows: s.hardware[k],
-          cols: [
-            { head: k === "gpu" ? "Card" : "Processor", value: (r) => r.key },
-            { head: "Crashed", value: (r) => r.crashes ?? 0 },
-            { head: "Games", value: (r) => told(r, r.n) },
-            {
-              head: "Share",
-              value: (r) => (told(r, r.n) ? r.crashes / told(r, r.n) : null),
-              show: (r) => (told(r, r.n) < 50 ? "Too few to say" : pct(r.crashes, told(r, r.n))),
-            },
-            { head: "Half start within", value: (r) => r.p50 ?? null, show: (r) => (r.p50 ? seconds(r.p50) : "Not counted") },
-          ],
-        }),
-      ),
-    );
 }
 
 // Launch times arrive in steps of a quarter of a second, each named by where it starts. Shown two seconds at a time.
