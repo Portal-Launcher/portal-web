@@ -18,17 +18,26 @@ export const dayOnly = (ms) =>
 export const when = (ms) => (Date.now() - ms < 30 * DAY ? ago(ms) : date(ms));
 // how long something has gone on, in the words `ago` uses
 export const lasting = (ms) => ago(ms).replace(/^(.*) ago$/, "for $1");
-// The service keeps when somebody first opened Portal on their latest day (UTC), and not the hour they were last here
+// The service keeps the moment somebody opened Portal first on their latest day, and its days start at midnight UTC. They
+// may have opened it again until that day was over, so where it spans two days on this clock, both are said.
 export const lastDay = (ms) => {
-  const n = Math.round((Date.parse(iso(Date.now())) - Date.parse(iso(ms))) / DAY);
-  return n < 1 ? "today" : n === 1 ? "yesterday" : n < 30 ? `${n} days ago` : `on ${dayOnly(ms)}`;
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0),
+    ago = (t) => Math.round((midnight(Date.now()) - midnight(t)) / DAY),
+    [n, least] = [ago(ms), ago(Math.min(Date.now(), Math.max(ms, Date.parse(iso(ms)) + DAY - 1)))],
+    word = (d) => (d < 1 ? "today" : d === 1 ? "yesterday" : `${d} days ago`);
+  if (least >= 60) return `about ${Math.round(least / 30)} months ago`;
+  if (least >= 14) return `about ${Math.round(least / 7)} weeks ago`;
+  if (n === least) return word(n);
+  return least > 1 ? `${least} or ${n} days ago` : `${word(n)} or ${word(least)}`;
 };
-// a day here starts at midnight UTC: when that is on this clock, or nothing where it is midnight too
+// When a UTC day starts on this clock, or nothing where that is midnight too; `today` says if the one that is running
+// started after this clock's own midnight.
+const utcDay = () => new Date(new Date().setUTCHours(0, 0, 0, 0));
 export const dayStarts = () => {
-  const at = new Date();
-  at.setUTCHours(0, 0, 0, 0);
+  const at = utcDay();
   return at.getHours() || at.getMinutes() ? at.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : null;
 };
+export const daySince = () => dayStarts() && `${dayStarts()}${utcDay().getDate() === new Date().getDate() ? "" : " yesterday"}`;
 // How a game ended, by the number its process left behind. Windows' own come as they are or without their sign.
 const ENDED = {
   0: "It closed normally",
@@ -72,11 +81,12 @@ export const share = (part, all) => (!all ? "Not known" : all < ENOUGH ? `${coun
 // on their own, 0 when it moved by less than a tenth, and "?" when it moved but there is too little to tell by.
 const A_TENTH = 0.1;
 // Two counts from spans of the same length. `n` and `was` are what was counted, when the numbers shown are something
-// else (hours, from so many games): how far counts swing by themselves depends on how many there are.
-export function moved(now, before, { n = now, was = before } = {}) {
+// else (hours, from so many games): how far counts swing by themselves depends on how many there are. `slack`: when one
+// of the two spans may hold a little more than the other, this much more is no news.
+export function moved(now, before, { n = now, was = before, slack = 0 } = {}) {
   if (before == null || now === before) return 0;
   const gap = Math.abs(now - before);
-  if (before && gap / before < A_TENTH) return 0;
+  if (before && gap / before < A_TENTH + slack) return 0;
   if (gap / ((now + before) / 2) <= 4 / Math.sqrt(Math.max(1, n + was))) return "?";
   return now > before ? 1 : -1;
 }

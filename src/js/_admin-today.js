@@ -1,7 +1,8 @@
 // Today: what needs somebody, who is here, how the newest release does, and the last 30 days.
 import { bars } from "./_admin-charts.js";
-import { counted, crashes, marks, sum } from "./_admin-figures.js";
+import { crashes, marks, settled, sum } from "./_admin-figures.js";
 import {
+  daySince,
   DAY,
   change,
   count,
@@ -72,7 +73,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
         ? say`${people(now.total)} ${words(now.total === 1 ? "is" : "are")} online${words(!inGame ? "" : inGame === now.total ? (inGame === 1 ? " and playing" : ", all of them playing") : ", ")}${inGame && inGame < now.total ? count(inGame) : words("")}${words(inGame && inGame < now.total ? " playing" : "")}. `
         : ["Nobody is online right now. "]),
       ...(days
-        ? say`${count(days.get(iso(Date.now())) ?? 0)} have opened Portal so far today, ${count(days.get(iso(Date.now() - DAY)) ?? 0)} did yesterday.`
+        ? say`${people(days.get(iso(Date.now())) ?? 0)} opened Portal ${words(daySince() ? `since ${daySince()}` : "so far today")}, ${count(days.get(iso(Date.now() - DAY)) ?? 0)} in the day before that.`
         : []),
     );
     badge("people", now.total, "online");
@@ -142,7 +143,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     const [releases, { days }] = await Promise.all([figures.releases(), figures.daily(31)]);
     const r = releases[0];
     if (!r) return;
-    const end = counted(),
+    const end = settled(),
       on = days.filter((d) => d.metric === "version"),
       last = [...new Set(on.map((d) => d.day))].filter((d) => d <= iso(Date.now() - DAY)).at(-1),
       then = on.filter((d) => d.day === last),

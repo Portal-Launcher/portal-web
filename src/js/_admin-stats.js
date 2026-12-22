@@ -95,7 +95,9 @@ export function statistics({ call, box, title, figures }) {
       f = await figures.span(span);
       const made = await PAGE[page](f);
       if (t !== turn) return;
-      note.textContent = `${short(f.from)} to ${short(f.to)}, full days only${dayStarts() ? `, which start at ${dayStarts()} on your clock` : ""}.${f.before ? ` Compared with the ${many(f.n, "day")} before.` : ""}`;
+      // whose days these are: see _admin-figures.js
+      const theirs = page in { features: 1, crashes: 1, games: 1 };
+      note.textContent = `${short(f.from)} to ${short(f.to)}${theirs ? ", by each player's own day" : dayStarts() ? `. A day starts at ${dayStarts()} on your clock` : ""}.${f.before ? ` Compared with the ${many(f.n, "day")} before.` : ""}${page === "players" ? "" : " Lists also have what came in since."}`;
       main.replaceChildren(...made.flat().filter(Boolean));
     } catch (e) {
       if (t === turn && !main.children.length) main.replaceChildren(empty("The statistics could not be read just now."));
@@ -114,6 +116,7 @@ export function statistics({ call, box, title, figures }) {
       ]);
       const { days, before, now } = f,
         all = [...days, ...f.open],
+        played = all.filter((d) => d.day <= f.to || d.plays),
         opened = sum(days, "active"),
         was = before && sum(before, "active"),
         fresh = sum(days, "new"),
@@ -122,7 +125,7 @@ export function statistics({ call, box, title, figures }) {
         wasTime = before && sum(before, "seconds"),
         clicked = (clicks?.clicks ?? []).slice().sort((a, b) => b.n - a.n),
         day = (field, told) => (d) => ({
-          ...{ label: short(d.day), long: long(d.day), value: d[field], open: f.open.includes(d) },
+          ...{ label: short(d.day), long: long(d.day), value: d[field], open: d.day === iso(Date.now()) },
           text: `${told(d[field])}${d.day === iso(Date.now()) ? " so far" : ""}`,
         });
       return [
@@ -152,13 +155,12 @@ export function statistics({ call, box, title, figures }) {
           ),
           part(
             "Hours played each day",
-            KEEP,
+            `${KEEP} By their own day; a hollow one is still coming in.`,
             bars(
-              days.map((d) => ({
-                label: short(d.day),
-                long: long(d.day),
+              played.map((d) => ({
+                ...{ label: short(d.day), long: long(d.day), open: d.day > f.to },
                 value: Math.round(d.seconds / 3600),
-                text: `${hours(d.seconds)} in ${many(d.plays ?? 0, "game")}`,
+                text: `${hours(d.seconds)} in ${many(d.plays ?? 0, "game")}${d.day > f.to ? ", still coming in" : ""}`,
               })),
               { caption: "Hours played", height: 170, blocks: false },
             ),
@@ -210,7 +212,9 @@ export function statistics({ call, box, title, figures }) {
           .filter((key) => !rows.some((r) => r.key === key)),
         all = rows.length ? [...rows, ...missing.map((key) => ({ key, n: 0, was: f.was("use", key) }))] : [],
         most = rows.filter((r) => !r.key.startsWith("accent.") && !r.key.startsWith("theme."));
-      const grew = rows.filter((r) => r.was != null && moved(r.n, r.was) > 0).sort((a, b) => b.n / (b.was || 1) - a.n / (a.was || 1))[0];
+      const grew = rows
+        .filter((r) => r.was != null && moved(r.n, r.was, { slack: f.slack }) > 0)
+        .sort((a, b) => b.n / (b.was || 1) - a.n / (a.was || 1))[0];
       return [
         h(
           "p",
@@ -248,7 +252,7 @@ export function statistics({ call, box, title, figures }) {
                       value: (r) => r.was,
                       // more use of Fix it may only be more trouble, so it is neither good nor bad
                       show: (r) =>
-                        change(moved(r.n, r.was), r.was != null ? count(r.was) : null, {
+                        change(moved(r.n, r.was, { slack: f.slack }), r.was != null ? count(r.was) : null, {
                           better: r.key === "fix.run" ? 0 : 1,
                           short: true,
                         }) ?? "",
@@ -277,7 +281,10 @@ export function statistics({ call, box, title, figures }) {
         releases = await figures.releases(),
         c = crashes(days),
         b = before && crashes(before),
+        shown = [...days, ...f.open].filter((d) => d.day <= f.to || d.plays),
         alone = sum(days, "alone"),
+        // the lists reach until now, so what they are a share of does too
+        listed = sum([...days, ...f.open], "crashes") + sum([...days, ...f.open], "alone"),
         way = b ? movedShare(c.n, c.of, b.n, b.of) : 0,
         causes = f.top.crashCause ?? [],
         rate = (label, list, name) =>
@@ -297,7 +304,7 @@ export function statistics({ call, box, title, figures }) {
           });
       return [
         !c.of
-          ? h("p", { class: "saying" }, "No games counted yet.")
+          ? h("p", { class: "saying" }, sum(days, "plays") ? "Nobody who played says how their games ended." : "No games counted yet.")
           : lead(
               c.of >= 50 ? pct(c.n, c.of) : count(c.n),
               c.of >= 50 ? "of games crashed" : c.n === 1 ? "game crashed" : "games crashed",
@@ -313,20 +320,20 @@ export function statistics({ call, box, title, figures }) {
           "Crashes each day",
           `${HELP}${alone ? ` ${many(alone, "more crash", "more crashes")} came from people who keep no statistics, and ${alone === 1 ? "is" : "are"} not in the share.` : ""}`,
           bars(
-            days.map((d) => {
-              const of = told(d, d.plays);
+            shown.map((d) => {
+              const of = told(d, d.plays),
+                late = d.day > f.to;
               return {
-                label: short(d.day),
-                long: long(d.day),
+                ...{ label: short(d.day), long: long(d.day), open: late },
                 value: of || !d.plays ? d.crashes : null,
                 text: of
-                  ? `${count(d.crashes)} of ${many(of, "game")}`
+                  ? `${count(d.crashes)} of ${many(of, "game")}${late ? ", still coming in" : ""}`
                   : d.plays
                     ? "Nobody who played says how it ended"
                     : "No games counted",
               };
             }),
-            { caption: "Games that crashed", marks: marks(releases, days), about: (i) => dayOf(days[i], releases, f.to) },
+            { caption: "Games that crashed", marks: marks(releases, shown), about: (i) => dayOf(shown[i], releases, f.to) },
           ),
         ),
         part(
@@ -340,13 +347,15 @@ export function statistics({ call, box, title, figures }) {
             cols: [
               { head: "Mod", value: (r) => r.title || r.key },
               { head: "Times", value: (r) => r.n },
-              { head: "Of all crashes", value: (r) => r.n, show: (r) => share(r.n, c.n + alone) },
+              { head: "Of all crashes", value: (r) => r.n, show: (r) => share(r.n, listed) },
               ...(f.before
                 ? [
                     {
                       head: "Before",
                       value: (r) => r.was,
-                      show: (r) => change(moved(r.n, r.was), r.was != null ? count(r.was) : null, { better: -1, short: true }) ?? "",
+                      show: (r) =>
+                        change(moved(r.n, r.was, { slack: f.slack }), r.was != null ? count(r.was) : null, { better: -1, short: true }) ??
+                        "",
                     },
                   ]
                 : []),
@@ -433,19 +442,20 @@ export function statistics({ call, box, title, figures }) {
             ],
           }),
         ),
-        pair(
-          part(
-            "Minecraft versions",
-            null,
-            counted("Version", f, "version", (k) => k, "Games"),
+        folded("Minecraft versions and mod loaders", () => [
+          pair(
+            part(
+              "Minecraft versions",
+              null,
+              counted("Version", f, "version", (k) => k, "Games"),
+            ),
+            part("Mod loaders", null, counted("Loader", f, "loader", loader, "Games")),
           ),
-          part("Mod loaders", null, counted("Loader", f, "loader", loader, "Games")),
-        ),
-        part(
-          "Servers",
-          "Games that joined a public server. One is named once 3 people have played there.",
+        ]),
+        folded("Servers", () => [
+          h("p", { class: "bit__about" }, "Games that joined a public server. One is named once 3 people have played there."),
           counted("Server", f, "host", (k) => k, "Games", "Nobody joined a public server."),
-        ),
+        ]),
         folded("Inside the game", () => [
           h("p", { class: "bit__about" }, "Minecraft's own counts, every world and player together."),
           pair(
@@ -542,11 +552,14 @@ export function statistics({ call, box, title, figures }) {
 
 const changed = (f, list, r) => {
   const was = f.was(list, r.key);
-  return change(moved(r.n, was), was != null ? count(was) : null, { better: 0, short: true }) ?? "";
+  return change(moved(r.n, was, { slack: f.slack }), was != null ? count(was) : null, { better: 0, short: true }) ?? "";
 };
+// These lists count a person once a day, so one who comes every day is many; the test goes by people (`visits`).
 // a share moves on its own: when everybody plays more, no country's or mod's share has to
-const shifted = (n, of, was, before) =>
-  was == null || !before ? "" : change(movedShare(n, of, was, before), share(was, before), { better: 0, short: true });
+const shifted = (n, of, was, before, visits) =>
+  was == null || !before
+    ? ""
+    : change(movedShare(n / visits, of / visits, was / visits, before / visits), share(was, before), { better: 0, short: true });
 // Everything known of one day, for the line under a chart. Games are added up the night after.
 function dayOf(d, releases, to) {
   const out = releases.filter((r) => r.day === d.day).map((r) => r.version),
@@ -554,16 +567,20 @@ function dayOf(d, releases, to) {
   return [
     h("b", {}, `${long(d.day)}. `),
     ...say`${people(d.active ?? 0)} opened Portal, ${count(d.new ?? 0)} of them new. `,
-    ...(d.day > to
-      ? ["Its games are counted tonight. "]
-      : d.plays
-        ? [
-            ...say`${many(d.plays, "game")} took ${hours(d.seconds)}`,
-            ...(of ? say`, and ${count(d.crashes)} of ${count(of)} crashed. ` : [", and nobody says how they ended. "]),
-          ]
-        : ["No games counted. "]),
-    out.length ? `${out.length > 1 ? `${out.slice(1).reverse().join(", ")} and ${out[0]}` : out[0]} came out.` : "",
-  ];
+    ...(d.plays
+      ? [
+          // who opened Portal goes by UTC, games by the day it was where they were played
+          "By the players' own day, ",
+          ...say`${many(d.plays, "game")} took ${hours(d.seconds)}`,
+          ...(of ? say`, and ${count(d.crashes)} of ${count(of)} crashed` : [", and nobody says how they ended"]),
+          d.day > to ? "; more are still coming in. " : ". ",
+        ]
+      : [d.day > to ? "Its games are still coming in. " : "No games counted. "]),
+    out.length ? `${out.length > 1 ? `${out.slice(1).reverse().join(", ")} and ${out[0]}` : out[0]} came out. ` : "",
+    // where to go on from here: the newest people first, and what crashed
+    d.new ? h("a", { class: "link", href: "#people/new" }, "Who is new") : "",
+    d.crashes ? [" ", h("a", { class: "link", href: "#statistics/crashes" }, "What crashes")] : "",
+  ].flat();
 }
 // one of the service's lists as it is: a name, how many, what share of all of them, and how that moved. Where a
 // person counts once for every day, the counts are nobody's idea of people, so no `unit` leaves only the shares.
@@ -574,7 +591,7 @@ function counted(what, f, list, name, unit, nothing) {
     moves = (r) => {
       const was = f.was(list, r.key);
       if (unit) return changed(f, list, r);
-      return shifted(r.n, all, was, before);
+      return shifted(r.n, all, was, before, f.visits);
     };
   return sheet({
     label: what,
@@ -662,14 +679,16 @@ function starts(list, { p50, p90 }) {
 
 // Who is on which launcher, day by day: the newest in the accent, the ones before it quieter
 function adoption(f, daily) {
-  const rows = daily.filter((d) => d.metric === "version" && d.day >= f.from && d.day <= f.to),
+  // versions are told as Portal is opened, so every day before the one that is running is whole
+  const whole = [...f.days, ...f.open].filter((d) => d.day < iso(Date.now())),
+    rows = daily.filter((d) => d.metric === "version" && whole.some((w) => w.day === d.day)),
     title = "Launcher versions";
   if (!rows.length) return part(title, null, empty("Nothing counted yet."));
   const versions = [...new Set(rows.map((r) => r.item))].sort(byVersion),
     newest = versions.slice(0, 3),
     older = versions.length > 3,
     series = [...(older ? ["Older"] : []), ...newest.slice().reverse()],
-    days = f.days.map((d) => {
+    days = whole.map((d) => {
       const of = rows.filter((r) => r.day === d.day);
       return {
         ...{ label: short(d.day), long: long(d.day) },

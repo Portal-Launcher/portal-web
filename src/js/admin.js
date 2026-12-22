@@ -234,8 +234,7 @@ async function go({ again = false, fresh = false } = {}) {
   if (moved && !again) scrollTo(0, 0);
   if (fresh) figures.forget();
   const doing = sections[name].open(rest, { again }),
-    wait = $("[data-wait]"),
-    slow = again ? 0 : setTimeout(() => (wait.hidden = t !== turn), 300);
+    slow = again ? 0 : setTimeout(() => t === turn && ($("[data-stamp]").textContent = "Reading the latest"), 300);
   // after a press in the menu, a screen reader starts at the new heading
   if (moved && !again && read) heading.focus({ preventScroll: true });
   try {
@@ -246,7 +245,6 @@ async function go({ again = false, fresh = false } = {}) {
     if (!e?.status) console.error(e);
   }
   clearTimeout(slow);
-  if (t === turn) wait.hidden = true;
   read = Date.now();
   if (t === turn) later();
 }

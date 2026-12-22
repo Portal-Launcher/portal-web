@@ -61,13 +61,14 @@ export function people({ call, box, swap, title, meet, badge }) {
               ["new", "Newest"],
             ],
             order,
-            async (o) => {
-              order = o;
-              while (order === "new" && all.length && !more.hidden) await fetchAll(false);
-              draw();
+            (o) => {
+              location.hash = o === "new" ? "#people/new" : "#people";
             },
           ),
         ),
+      !query &&
+        totals.accounts > ALL &&
+        h("p", { class: "bit__about" }, `Last opened first. Past ${count(ALL)} accounts, the newest can't be put first.`),
       query &&
         h(
           "p",
@@ -96,15 +97,17 @@ export function people({ call, box, swap, title, meet, badge }) {
     query = field.value = "";
     fetchAll(true).catch(() => {});
   }
-  async function fetchAll(fresh) {
+  // gives false when something else was opened meanwhile, which then has the list to itself
+  async function fetchAll(fresh, quiet = false) {
     const t = ++turn,
       before = fresh ? 0 : all.at(-1)?.seen,
       { users } = shaped(await call(`/admin/users?q=${encodeURIComponent(query)}${before ? `&before=${before}` : ""}`), "users:list");
-    if (t !== turn) return;
+    if (t !== turn) return false;
     meet(users);
     all = fresh ? users : [...all, ...users];
     more.hidden = users.length < 50;
-    draw();
+    if (!quiet) draw();
+    return true;
   }
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -164,22 +167,23 @@ export function people({ call, box, swap, title, meet, badge }) {
     live: (rest) => rest[0] === "online" || rest[0] === "worlds",
     async open([view], { again } = {}) {
       title("People");
-      form.hidden = !!view;
+      form.hidden = view === "online" || view === "worlds";
       if (view === "online" || view === "worlds") {
         if (!again) menu(`#people/${view}`);
         return now(view);
       }
+      const t = ++turn;
       menu("#people");
       const [got, o] = await Promise.all([here(call).catch(() => null), call("/admin/overview").catch(() => null)]);
+      if (t !== turn) return;
       if (got) tell(got);
       if (o) totals.accounts = o.accounts;
-      if (location.hash === "#people") menu("#people");
-      order = "seen";
-      await fetchAll(true);
-    },
-    // from another section to the people a search finds: the same as typing it here
-    look(who) {
-      query = field.value = who;
+      menu("#people");
+      order = view === "new" && !query && totals.accounts <= ALL ? "new" : "seen";
+      // the newest are only known once everybody is here
+      let on = await fetchAll(true, order === "new");
+      while (on && order === "new" && !more.hidden) on = await fetchAll(false, true);
+      if (on && order === "new") draw();
     },
   };
 }
