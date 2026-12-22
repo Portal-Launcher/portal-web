@@ -16,24 +16,31 @@ const [raw, ff, ...pick] = process.argv.slice(2),
   only = pick.map((a) => a.split("="));
 mkdirSync(out, { recursive: true });
 const R = 44100,
-  PAD = 0.15;
+  PAD = 0.15,
+  SCORE = [3.2, 51.2]; // seconds: from the second bar, for sixteen bars
 // name: [take, filters, loudness in LUFS, loop?, channels, kbps, { max: longest one-shot in s }]
 // No blanket lowpass: the encoder's own band limit is the top. Filters only shape.
 const set = {
-  "portal-low": ["portal-low-a2", "highpass=f=28", -27, true, 1, 56],
-  "portal-air": ["portal-air-a1", "highpass=f=250", -33, true, 2, 64],
-  cherry: ["cherry-a1", "highpass=f=150", -31, true, 2, 64],
-  copper: ["copper-a1", "highpass=f=40", -31, true, 2, 64],
-  nether: ["nether-a3", "highpass=f=30", -30, true, 2, 64],
-  winter: ["winter-a3", "highpass=f=80", -33, true, 2, 64],
-  fire: ["fire-a1", "highpass=f=120", -33, true, 1, 64],
-  night: ["night-a2", "highpass=f=100", -33, true, 2, 64],
-  music: [process.env.MUSIC ?? "music-shipped", "anull", -27, true, 2, 72, { asis: true }],
-  open: ["open-a2", "highpass=f=35", -22, false, 2, 96, { max: 2.6 }],
-  warp: ["warp-a2", "highpass=f=35", -24, false, 2, 80, { max: 1.6 }],
+  // The score: five parts written at 75 to the minute in D, one for each lit window. All are cut at the same
+  // moment and to the same sixteen bars, so started together they stay together for as long as they play.
+  piano: ["piano-2", "highpass=f=45", -27, true, 2, 72, { cut: SCORE }],
+  cello: ["cello-1", "highpass=f=55", -28, true, 1, 56, { cut: SCORE }],
+  kalimba: ["kalimba-2", "highpass=f=120", -30, true, 1, 56, { cut: SCORE }],
+  strings: ["strings-1", "highpass=f=90", -31, true, 1, 56, { cut: SCORE }],
+  brush: ["perc-2", "highpass=f=60", -33, true, 1, 56, { cut: SCORE }],
+  // where you are
+  river: ["vnight-2", "highpass=f=90", -35, true, 2, 64],
+  morning: ["vdawn-1", "highpass=f=110", -35, true, 2, 64],
+  hum: ["vportal-2", "highpass=f=30,acompressor=threshold=0.03:ratio=4:attack=300:release=1500", -30, true, 2, 64],
+  // what happens
+  through: ["through-1", "highpass=f=35", -23, false, 2, 80, { max: 2.8 }],
+  lamp: ["lamp-1", "highpass=f=110", -31, false, 1, 64, { max: 0.9 }],
+  drop: ["drop-2", "highpass=f=40", -28, false, 1, 64, { max: 1.6 }],
+  fix: ["fix-1", "highpass=f=90", -29, false, 1, 64, { max: 1.2 }],
+  push: ["push-3", "highpass=f=90", -29, false, 2, 72, { max: 1.4 }],
   chime: ["chime-a2", "highpass=f=120", -27, false, 2, 80, { max: 1.6 }],
   tick: ["tick-a2", "highpass=f=150", -36, false, 1, 64, { max: 0.25 }],
-  tap: ["tap-a2", "highpass=f=70", -31, false, 1, 64, { max: 0.35 }],
+  tap: ["press-2", "highpass=f=70", -31, false, 1, 64, { max: 0.3 }],
 };
 const run = (args, input) => execFileSync(ff, ["-v", "error", ...args], { input, maxBuffer: 1 << 30 });
 
@@ -131,7 +138,13 @@ for (const [name, [first, filter, lufs, loop, ch, kbps, opt = {}]] of Object.ent
         x = x.slice(p * ch, (n - p) * ch);
         n = len = n - 2 * p;
       }
-      for (let c = n - min; !opt.asis && c > n - min - span; c -= 64) {
+      if (opt.cut) {
+        const from = Math.round(opt.cut[0] * R);
+        len = Math.round(opt.cut[1] * R);
+        n = len + min;
+        x = x.slice(from * ch, (from + n) * ch);
+      }
+      for (let c = n - min; !opt.asis && !opt.cut && c > n - min - span; c -= 64) {
         const d = Math.abs(20 * Math.log10(rms(x, ch, c - w, c) / rms(x, ch, c, c + w)));
         if (d < best) [best, len] = [d, c];
       }

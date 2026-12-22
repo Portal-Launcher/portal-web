@@ -2,8 +2,9 @@ import * as sound from "./_sound.js";
 import { $, $$ } from "./_dom.js";
 import "./_glide.js";
 
-// tells the first script that this one arrived; without it, that script shows everything it had hidden for arrivals
-document.documentElement.classList.add("go");
+// tells the first script that this one arrived; without it, that script shows everything it had hidden for arrivals.
+// Arriving after it gave up waiting, this takes that back
+document.documentElement.classList.add("js", "go");
 // the bar turns solid once the page is under it
 const bar = $("[data-bar]"),
   solid = () => bar.classList.toggle("is-solid", scrollY > 12);
