@@ -353,7 +353,7 @@ for (const s of $$("[data-pref]")) {
       next === false &&
       !(await ask({
         title: "Stop helping?",
-        body: "Portal deletes what it holds about your PC and how your games start, right away. Your play statistics stay as they are.",
+        body: "Portal deletes right away what it holds about your PC, the features you used and how your games started and ended. Your play statistics stay, but no longer know which sessions crashed.",
         yes: "Stop and delete",
       }))
     )
@@ -550,9 +550,10 @@ async function whatIsHeld() {
             some(
               year.used.pc
                 ? who.prefs.names === true
-                  ? "what kind of PC you have, with its processor and graphics card"
-                  : "what kind of PC you have"
+                  ? "what kind of PC you have, with its processor and graphics card, the country you connect from and how far you got"
+                  : "what kind of PC you have, the country you connect from and how far you got"
                 : "",
+              who.prefs.help && year.used.plays ? "how your sessions ended" : "",
               several(year.used.uses ?? 0, "day of which features you used", "days of which features you used"),
               several(year.used.starts ?? 0, "start of the game", "starts of the game"),
               several(year.used.crashes ?? 0, "crash that was counted", "crashes that were counted"),
