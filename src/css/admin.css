@@ -65,6 +65,7 @@
 .pick__check span { min-width: 0; overflow-wrap: anywhere; }
 .pick__words { margin: 12px 0 0; padding-left: 14px; border-left: 2px solid var(--line-strong); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; max-width: 72ch; }
 .pick__words small { display: block; color: var(--muted); font-size: 13px; }
+[data-people] .pick__words { font-size: 18px; line-height: 1.45; } [data-people] .pick__words small { margin-bottom: 2px; line-height: 1.55; }
 .pick__reports { margin: 14px 0 0; display: grid; gap: 8px; color: var(--muted); font-size: 14.5px; }
 .pick__reports strong { color: var(--text); font-weight: 600; } .pick__reports .tag { margin-left: 8px; }
 .pick__review .card__go { flex-wrap: wrap; }
@@ -80,4 +81,5 @@
 .badge__give .field { flex: 0 1 220px; }
 .badge__person { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; min-width: 0; } .badge__person > div { min-width: 0; }
 .badge__person strong, .badge__person small { display: block; overflow-wrap: anywhere; } .badge__person small { color: var(--muted); font-size: 14px; line-height: 1.5; }
-@media (max-width: 640px) { .badge__art { width: 72px; height: 72px; margin-right: 14px; } .badge__head { min-height: 72px; } }
+@media (max-width: 640px) { .badge__art { width: 72px; height: 72px; margin-right: 14px; } .badge__head { min-height: 72px; }
+  [data-people] .card__bar .tag { order: 1; } [data-people] .card__bar h2 { flex: 1; min-width: 0; } }
