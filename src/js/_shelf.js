@@ -12,7 +12,7 @@ const OWN = {
   modpack: { "slow-days": "Slow days", "one-story": "One story to follow", gears: "Gears and rails", "lights-off": "Leave the light on", "still-minecraft": "Still Minecraft" },
 };
 const ANSWERS = { 3: "Loved it", 2: "Liked it", 1: "Not for me" };
-const WHYS = { rude: "Rude or hateful", person: "About the maker, not the pack", spam: "Spam", untrue: "Not true", other: "Something else" };
+const WHYS = { rude: "Rude or hateful", person: "About a person, not the project", spam: "Advertising or nonsense", untrue: "Has not played it", other: "Something else" };
 const DONE = { kept: "Kept", cleared: "Words removed", removed: "Review removed", muted: "Writer muted" };
 
 let call, stamp, changed;
