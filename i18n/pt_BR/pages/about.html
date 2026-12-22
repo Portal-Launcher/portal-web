@@ -1,4 +1,4 @@
-source: 759867a5
+source: df33eb38
 title: Sobre o Portal
 seo: Sobre o Portal Launcher e a pessoa que o faz
 keywords: quem fez, quem faz, autor, desenvolvedor, criador, zambied, contato, email, código aberto, open source, grátis, gratuito, doação, doar, empresa, discord
@@ -34,8 +34,8 @@ css: pages
 
 <h2 id="signing">Assinatura de código</h2>
 {{#config.signPath}}<p>Assinatura de código gratuita fornecida pela <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado da <a class="link" href="https://signpath.org">SignPath Foundation</a>. Quais arquivos são assinados, como uma versão é gerada e como eu aprovo cada uma estão na <a class="link" href="/code-signing">Política de assinatura de código</a>.</p>{{/config.signPath}}
-{{^config.signed}}<p>As versões ainda não são assinadas, então o SmartScreen do Windows pergunta antes de abrir o instalador. O que você já pode conferir hoje vale mais do que um nome: todas as versões desde a 1.0.6 são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada arquivo leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation). <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
-{{#config.signed}}<p>Todas as versões desde a 1.0.6 também são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada arquivo leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation). <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
+{{^config.signed}}<p>As versões ainda não são assinadas, então o SmartScreen do Windows pergunta antes de abrir o instalador. O que você já pode conferir hoje vale mais do que um nome: todas as versões desde a 1.0.6 são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada download completo leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation). O instalador pequeno tem, em vez disso, uma soma de verificação na <a class="link" href="/download">página de download</a>. <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
+{{#config.signed}}<p>Todas as versões desde a 1.0.6 também são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada download completo leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation). O instalador pequeno tem, em vez disso, uma soma de verificação na <a class="link" href="/download">página de download</a>. <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="O Portal em resumo">
 <dl>

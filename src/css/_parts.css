@@ -28,7 +28,7 @@
   .bar .btn { margin-left: 4px; }
 }
 /* with the three tools at a size a thumb can hit, the wordmark gives way first */
-@media (max-width: 540px) { .brand span { display: none; } }
+@media (max-width: 620px) { .brand span { display: none; } }
 
 .foot { margin-top: auto; border-top: 1px solid var(--line); background: var(--sunken); color: var(--muted); font-size: 14px; }
 .foot__in { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding-block: 64px 28px; }
@@ -77,7 +77,13 @@
 :root[data-theme="light"] .world + .world::before { top: 0; } :root[data-theme="light"] .world:has(+ .world)::after { bottom: 0; }
 /* narrow phones: the logo keeps its size, and Download becomes its icon */
 .brand img { flex: none; }
-@media (max-width: 400px) { .bar .btn { width: 34px; padding: 0; } .bar .btn span { display: none; } .bar__nav a { padding: 0 7px; } }
+/* the arrow alone where the word has no room: every phone, and small windows */
+@media (max-width: 560px) { .bar .btn { width: 34px; padding: 0; } .bar .btn span { display: none; } }
+@media (max-width: 430px) { .bar__nav a { padding: 0 6px; } }
+/* all six links are here, and little room beside them */
+@media (min-width: 861px) and (max-width: 960px) { .bar__nav a { padding: 0 7px; } .bar__stars, .bar__tool > span:not(.face) { display: none; } }
+/* a player's name can be sixteen letters; their head says who it is until there is room for it */
+@media (min-width: 861px) and (max-width: 1040px) { .bar__tool:has(.face) > span:not(.face) { display: none; } }
 @media (max-width: 359px) { .bar__nav a[href="/guides"] { display: none; } }
 @media (max-width: 340px) { .bar__tool { width: 34px; } }
 .foot li a { padding: 7px 0; } .foot__links a { padding: 6px 0; }
