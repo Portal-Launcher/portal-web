@@ -1,6 +1,7 @@
 // The admin page's charts. Days stand side by side as columns; while the numbers are small enough to count, a
 // column is made of blocks, one for each person, so a week with three people looks like three people. Everything is
 // drawn at the width it is shown at, again when that changes, and every chart has its numbers as a table.
+import { h } from "./_dom.js";
 import { count } from "./_dom.js";
 import { rove, svg, table, tip } from "./_plot.js";
 
@@ -52,9 +53,13 @@ const frame = (W, H, label) =>
   svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "group", "aria-label": `${label}. The arrow keys move along it.` });
 
 /* rows: [{label, long, value, text, open}] - `open` is a day that is not over, drawn as an outline; a value of null is
-   not known. marks: [{at, label}] - a release, on the day it came out. */
-export function bars(rows, { caption, head = "Day", height = 190, marks = [], blocks = true, unit = "" }) {
-  return plot((box, W) => {
+   not known. marks: [{at, label}] - a release, on the day it came out. about(i) - everything known of a day, shown under
+   the chart when that day is pressed. */
+export function bars(rows, { caption, head = "Day", height = 190, marks = [], blocks = true, unit = "", about }) {
+  const told = about && h("p", { class: "plot__day", role: "status" }, "Press a day to read about it.");
+  let picked = -1;
+  const out = new Map(marks.map((m) => [m.at, `${m.label} came out`]));
+  const chart = plot((box, W) => {
     const max = top(Math.max(0, ...rows.map((r) => r.value ?? 0))),
       over = marks.length ? 26 : 8,
       room = height - over - 24,
@@ -98,9 +103,21 @@ export function bars(rows, { caption, head = "Day", height = 190, marks = [], bl
           }),
         );
       s.append(g);
-      tip(box, g, () => [r.text, r.long ?? r.label]);
+      tip(box, g, () => [r.text, [r.long ?? r.label, out.get(i)].filter(Boolean).join(". ")]);
+      if (about) {
+        const pick = () => {
+          cells[picked]?.classList.remove("is-picked");
+          picked = i;
+          g.classList.add("is-picked");
+          told.replaceChildren(...about(i));
+        };
+        g.classList.add("is-press");
+        g.addEventListener("click", pick);
+        g.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pick()));
+      }
       return g;
     });
+    cells[picked]?.classList.add("is-picked");
     rove(s, cells);
     names(s, rows, x, W, H - 4);
     return [
@@ -108,10 +125,11 @@ export function bars(rows, { caption, head = "Day", height = 190, marks = [], bl
       table(
         caption,
         [head, caption],
-        rows.map((r) => [r.long ?? r.label, r.text]),
+        rows.map((r, i) => [r.long ?? r.label, [r.text, out.get(i)].filter(Boolean).join(". ")]),
       ),
     ];
   });
+  return about ? h("div", {}, chart, told) : chart;
 }
 
 /* Days again, each column in parts. rows: [{label, long, parts: [n]}] and series: [name], from the bottom up. The last

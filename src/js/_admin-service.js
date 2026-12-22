@@ -26,6 +26,18 @@ const STEP = {
   trouble: "Clearing out old problems",
 };
 export const failure = (t) => STEP[t.what] ?? t.what;
+// what a request was about, for somebody who does not know its address
+const ABOUT = [
+  [/ \/me\/later/, "statistics sent by launchers"],
+  [/ \/stats/, "somebody's statistics"],
+  [/ \/(friends|blocks)/, "friends"],
+  [/ \/auth|\/me\/sessions/, "signing in"],
+  [/ \/(sync|files)/, "synced files"],
+  [/ \/links\/modrinth/, "Modrinth"],
+  [/ \/admin/, "this page"],
+  [/ \/me\b/, "accounts"],
+];
+export const about = (what) => ABOUT.find(([is]) => is.test(what))?.[1] ?? what;
 const fullest = (pace) =>
   Object.entries(pace?.usage ?? {})
     .filter(([, u]) => u)
@@ -53,14 +65,22 @@ export function service({ call, box, title, changed, person, log, waiting }) {
   let turn = 0;
 
   async function health(t) {
-    const [o, trouble, relay, agent] = await Promise.all([
-      call("/admin/overview"),
-      call("/admin/trouble"),
-      call("/admin/relay").catch(() => null),
-      call("/admin/stats-agent").catch(() => null),
-    ]);
+    // each part on its own: the switches are needed most when something else can't be read
+    const quiet = (p) => p.catch(() => null),
+      [o, trouble, relay, agent] = await Promise.all([
+        quiet(call("/admin/overview")),
+        quiet(call("/admin/trouble").then((r) => shaped(r, "trouble:list"))),
+        quiet(call("/admin/relay")),
+        quiet(call("/admin/stats-agent")),
+      ]);
     if (t !== turn) return;
-    main.replaceChildren(allowance(o.pace), failed(shaped(trouble, "trouble:list")), switches(relay, agent, o), kept(o.storage));
+    const lost = (name) => part(name, null, empty("This could not be read just now."));
+    main.replaceChildren(
+      o ? allowance(o.pace) : lost("Today's allowance"),
+      trouble ? failed(trouble) : lost("What failed"),
+      switches(relay, agent, o),
+      o ? kept(o.storage) : lost("Storage"),
+    );
   }
   function allowance(pace) {
     const rows = fullest(pace),
@@ -245,7 +265,7 @@ export function service({ call, box, title, changed, person, log, waiting }) {
           {},
           h("strong", {}, "Live connections"),
           h("span", {}, "One for each launcher or page that is open."),
-          h("small", {}, `${count(o.lines ?? 0)} open`),
+          h("small", {}, `${count(o?.lines ?? 0)} open`),
         ),
         all,
       ),

@@ -1,7 +1,7 @@
 // People: everybody with an account, who is online now, and the worlds that are open. A line opens that person.
 import { shaped } from "./_api.js";
 import { h, hold } from "./_dom.js";
-import { count, date, empty, lasting, parts, playing, row, when } from "./_admin-kit.js";
+import { choose, count, dayOnly, empty, lastDay, lasting, parts, playing, row } from "./_admin-kit.js";
 import { here, hereRow } from "./_admin-today.js";
 
 const OPEN = { friends: "Open to friends", ask: "Open to friends, asks first", list: "Open to chosen friends" };
@@ -26,14 +26,18 @@ export function people({ call, box, swap, title, meet, badge }) {
   let all = [],
     query = "",
     turn = 0,
+    order = "seen",
+    online = new Set(),
     totals = {};
+  // "Newest" sorts here and not in the service, so it needs everybody first; past this many it is not offered
+  const ALL = 500;
   const menu = (at) =>
     swap(
       nav,
       parts(
         "People",
         [
-          ["#people", "Everybody"],
+          ["#people", "Everybody", totals.accounts],
           ["#people/online", "Online", totals.online],
           ["#people/worlds", "Open worlds", totals.worlds],
         ],
@@ -41,8 +45,29 @@ export function people({ call, box, swap, title, meet, badge }) {
       ),
     );
   function draw() {
+    const shown = order === "new" ? [...all].sort((a, b) => b.created - a.created) : all;
     swap(
       list,
+      !query &&
+        totals.accounts > 1 &&
+        totals.accounts <= ALL &&
+        h(
+          "div",
+          { class: "sorted" },
+          choose(
+            "In which order",
+            [
+              ["seen", "Last opened"],
+              ["new", "Newest"],
+            ],
+            order,
+            async (o) => {
+              order = o;
+              while (order === "new" && all.length && !more.hidden) await fetchAll(false);
+              draw();
+            },
+          ),
+        ),
       query &&
         h(
           "p",
@@ -55,12 +80,12 @@ export function people({ call, box, swap, title, meet, badge }) {
         ? h(
             "ul",
             { class: "prows prows--dense" },
-            all.map((u) =>
+            shown.map((u) =>
               row(u, {
                 size: "s",
                 tags: [u.suspended && "Suspended", u.muted && "May not write"],
-                words: `Joined ${date(u.created)}`,
-                side: when(u.seen),
+                words: `Joined ${dayOnly(u.created)}`,
+                side: online.has(u.id) ? "Online now" : `Opened ${lastDay(u.seen)}`,
               }),
             ),
           )
@@ -92,14 +117,18 @@ export function people({ call, box, swap, title, meet, badge }) {
     hold(more, () => fetchAll(false).catch(() => {})),
   );
 
+  function tell(got) {
+    totals = { ...totals, online: got.total, worlds: got.open };
+    online = new Set(got.online.map((p) => p.id));
+    badge("people", got.total, "online");
+  }
   async function now(view) {
     const t = ++turn,
       got = await here(call);
     if (t !== turn) return;
     meet(got.online);
     meet(got.worlds, "host");
-    totals = { online: got.total, worlds: got.open };
-    badge("people", got.total);
+    tell(got);
     menu(`#people/${view}`);
     more.hidden = true;
     if (view === "online")
@@ -141,6 +170,11 @@ export function people({ call, box, swap, title, meet, badge }) {
         return now(view);
       }
       menu("#people");
+      const [got, o] = await Promise.all([here(call).catch(() => null), call("/admin/overview").catch(() => null)]);
+      if (got) tell(got);
+      if (o) totals.accounts = o.accounts;
+      if (location.hash === "#people") menu("#people");
+      order = "seen";
       await fetchAll(true);
     },
     // from another section to the people a search finds: the same as typing it here

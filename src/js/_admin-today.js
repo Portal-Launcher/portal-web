@@ -20,7 +20,7 @@ import {
   short,
   words,
 } from "./_admin-kit.js";
-import { failure, limits } from "./_admin-service.js";
+import { about, failure, limits } from "./_admin-service.js";
 import { shaped } from "./_api.js";
 import { h } from "./_dom.js";
 
@@ -51,11 +51,19 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     folk = h("section", { class: "bit" }),
     release = h("section", { class: "card release", hidden: true }),
     month = h("section", { class: "bit" });
-  let o = null;
+  let o = null,
+    asked = 0;
   box.append(saying, h("div", { class: "today" }, h("div", {}, needs, folk), release), month);
 
   async function live() {
-    const [over, now] = await Promise.all([call("/admin/overview"), here(call)]);
+    const [over, now, days] = await Promise.all([
+      call("/admin/overview"),
+      here(call),
+      figures.daily(62).then(
+        (d) => new Map(d.days.filter((r) => r.metric === "active").map((r) => [r.day, r.n])),
+        () => null,
+      ),
+    ]);
     o = over;
     const inGame = now.total <= now.online.length ? now.online.filter((p) => p.state === "playing").length : o.playing;
     swap(
@@ -63,9 +71,11 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       ...(now.total
         ? say`${people(now.total)} ${words(now.total === 1 ? "is" : "are")} online${words(!inGame ? "" : inGame === now.total ? (inGame === 1 ? " and playing" : ", all of them playing") : ", ")}${inGame && inGame < now.total ? count(inGame) : words("")}${words(inGame && inGame < now.total ? " playing" : "")}. `
         : ["Nobody is online right now. "]),
-      ...say`${count(o.activeDay)} opened Portal in the last 24 hours.`,
+      ...(days
+        ? say`${count(days.get(iso(Date.now())) ?? 0)} have opened Portal so far today, ${count(days.get(iso(Date.now() - DAY)) ?? 0)} did yesterday.`
+        : []),
     );
-    badge("people", now.total);
+    badge("people", now.total, "online");
     swap(
       folk,
       h("h2", {}, "Online now"),
@@ -95,7 +105,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     list.push(...limits(o?.pace).map((words) => [words, "#service", "See the limits"]));
     if (n)
       list.push([
-        `${many(n, "request")} failed in the last 24 hours, most often ${[...failed].sort((a, b) => b.n - a.n)[0].what}.`,
+        `${many(n, "request")} failed in the last 24 hours, most often about ${about([...failed].sort((a, b) => b.n - a.n)[0].what)}.`,
         "#service",
         "See what failed",
       ]);
@@ -125,7 +135,9 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
         : [h("p", { class: "needs__none" }, "Nothing needs you.")]),
     );
   }
-  // the newest release: who is on it, and whether games crash more since it came out than in as many days before
+  // The newest release: who is on it, and whether games crash more since it came out than in as many days before. The
+  // service does not say which launcher a crashed game was started from, so these are everybody's games, and say so.
+  // A release that has been out for two months is compared by its last 30 days with the 30 before them.
   async function newest() {
     const [releases, { days }] = await Promise.all([figures.releases(), figures.daily(31)]);
     const r = releases[0];
@@ -147,20 +159,23 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       ],
     ];
     let verdict = ["Too early to tell", ""];
-    if (n > 0 && n <= 60) {
-      const s = await figures.stats(Math.max(31, n * 2 + 3)),
-        since = crashes(s.days.filter((d) => d.day >= r.day && d.day <= end)),
-        from = iso(Date.parse(r.day) - n * DAY),
-        before = crashes(s.days.filter((d) => d.day >= from && d.day < r.day)),
+    if (n > 0) {
+      const old = n > 60,
+        k = old ? 30 : n,
+        start = old ? iso(Date.parse(end) - (k - 1) * DAY) : r.day,
+        s = await figures.stats(Math.max(31, k * 2 + 3)),
+        since = crashes(s.days.filter((d) => d.day >= start && d.day <= end)),
+        from = iso(Date.parse(start) - k * DAY),
+        before = crashes(s.days.filter((d) => d.day >= from && d.day < start)),
         way = movedShare(since.n, since.of, before.n, before.of);
       rows.push([
-        "Games crashed",
+        old ? "Games crashed in the last 30 days" : "Games crashed since it came out",
         since.of ? share(since.n, since.of) : "None counted yet",
-        since.of >= 50 && `${count(since.n)} of ${count(since.of)}`,
+        since.of >= 50 ? `${count(since.n)} of ${count(since.of)}, any version` : since.of ? "on any version" : null,
       ]);
       if (before.of)
         rows.push([
-          n === 1 ? "The day before" : `The ${n} days before`,
+          k === 1 ? "The day before" : `The ${k} days before`,
           share(before.n, before.of),
           before.of >= 50 && `${count(before.n)} of ${count(before.of)}`,
         ]);
@@ -170,7 +185,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
             ? ["Crashing more than before", "is-bad"]
             : way < 0
               ? ["Crashing less than before", "is-good"]
-              : ["No more crashes than before", "is-good"];
+              : [way ? "No clear difference yet" : "About the same as before", ""];
     }
     release.hidden = false;
     swap(
@@ -220,10 +235,12 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     live: true,
     async open(_, { again } = {}) {
       title("Today");
-      if (again) return void (await live());
       await live();
-      // each on its own: one that can't be read leaves the others standing
-      await Promise.allSettled([wants(), newest(), thirty()]);
+      // what needs somebody and how the release does are read again every five minutes, the rest when asked for; each
+      // on its own, so one that can't be read leaves the others standing
+      if (again && Date.now() - asked < 5 * 60_000) return;
+      asked = Date.now();
+      await Promise.allSettled([wants(), newest(), ...(again ? [] : [thirty()])]);
     },
   };
 }
