@@ -35,3 +35,37 @@
 .said--problem { display: flex; flex-direction: column; gap: 4px; }
 .said--problem .mono { overflow-wrap: anywhere; }
 .said--problem .muted { font-size: 13px; overflow-wrap: anywhere; }
+
+/* the Discover tab: what is chosen by hand, one line each, opened to change it */
+.pick__bar { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 16px; }
+.pick__bar .yeartabs, .pick__review .yeartabs { flex-wrap: wrap; max-width: 100%; }
+.pick__bar [hidden] { display: none; }
+.picks { display: grid; gap: 16px; }
+.picks > * { min-width: 0; }
+.pick__icon { flex: none; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--raised); object-fit: cover; }
+.picks .inst > summary { align-items: center; }
+.pick__form { display: grid; gap: 14px; margin-top: 14px; }
+.pick__field { display: grid; gap: 6px; min-width: 0; }
+.pick__field > span { color: var(--muted); font-size: 14px; font-weight: 500; }
+.pick__dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pick__find { margin-top: 14px; }
+.pick__form .pick__find { margin-top: 0; }
+.pick__found { display: grid; margin-top: 6px; }
+.pick__hit, .pick__item { display: flex; align-items: center; gap: 12px; padding: 10px 0; min-width: 0; }
+.pick__hit + .pick__hit, .pick__item + .pick__item { border-top: 1px solid var(--line); }
+.pick__hit > span:nth-child(2), .pick__item > div { flex: 1; min-width: 0; }
+.pick__hit strong, .pick__item strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.pick__hit small, .pick__item small { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.pick__item .field { margin-top: 6px; height: 36px; }
+.pick__item .num { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pick__item.is-off > div, .pick__item.is-off .pick__icon { opacity: .5; }
+.pick__checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
+.pick__check { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
+.pick__check input { width: 18px; height: 18px; accent-color: var(--mark); flex: none; }
+.pick__check span { min-width: 0; overflow-wrap: anywhere; }
+.pick__words { margin: 12px 0 0; padding-left: 14px; border-left: 2px solid var(--line-strong); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; max-width: 72ch; }
+.pick__words small { display: block; color: var(--muted); font-size: 13px; }
+.pick__reports { margin: 14px 0 0; display: grid; gap: 8px; color: var(--muted); font-size: 14.5px; }
+.pick__reports strong { color: var(--text); font-weight: 600; } .pick__reports .tag { margin-left: 8px; }
+.pick__review .card__go { flex-wrap: wrap; }
+@media (max-width: 640px) { .pick__item { flex-wrap: wrap; } .pick__item > div { flex-basis: 60%; } .pick__dates { grid-template-columns: minmax(0, 1fr); } }
