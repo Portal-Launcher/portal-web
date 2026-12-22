@@ -291,8 +291,8 @@ async function year(n) {
   put("hours", ...big(hours < 10 ? Math.round(hours * 10) / 10 : hours, "hours"));
   put("hours-note", hours >= 24 ? `That is ${(hours / 24).toFixed(1)} whole days` : "");
   put("plays", ...big(y.plays));
-  // crashes are only known of somebody who helps make Portal better; before that was a choice, of everybody
-  const knows = who.prefs.help === undefined || who.prefs.help === true;
+  // how a session ended is only kept of somebody who helps make Portal better: "none" is said when all of them say
+  const knows = Object.values(y.ended ?? {}).reduce((sum, n) => sum + n, 0) >= y.plays;
   put("plays-note", y.crashes ? `${count(y.crashes)} ended in a crash` : knows ? "None ended in a crash" : "");
   put("longest", ...(y.longest >= 3600 ? [(y.longest / 3600).toFixed(1), h("small", {}, "hours")] : big(y.longest / 60, "min")));
   put("longest-note", "Without closing the game");
