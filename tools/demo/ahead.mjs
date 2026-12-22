@@ -158,13 +158,16 @@ const CHIPS = [
   ["Apple M2", 33],
 ];
 const rows2 = (list) => list.map(([key, n]) => ({ key, n }));
+// of how many people at least one start was counted: never more than there are
+const hitBy = (people, starts, rate) => Math.round(people * (1 - (1 - (rate ?? 0) / 100) ** (starts / people)));
 // people, share that crashed, seconds to start; the last ones too few to say
 const hard = (list, few = 0) => ({
   rows: list.map(([key, people, rate, seconds, starts = people * 23]) => ({
     key,
     people,
     starts,
-    hit: Math.round((starts * (rate ?? 0)) / 100),
+    hit: hitBy(people, starts, rate),
+    down: Math.round(starts / 900),
     rate,
     seconds,
   })),
@@ -240,7 +243,15 @@ const HARDWARE = {
       ["1.21.1 fabric", 201, 98.7],
       ["1.20.1 forge", 166, 97.2],
       ["1.12.2 forge", 24, 61.4],
-    ].map(([key, people, rate]) => ({ key, people, starts: people * 9, hit: Math.round((people * 9 * rate) / 100), rate, seconds: null })),
+    ].map(([key, people, rate]) => ({
+      key,
+      people,
+      starts: people * 9,
+      hit: hitBy(people, people * 9, rate),
+      rate,
+      seconds: null,
+      down: 0,
+    })),
     few: 4,
   },
 };
@@ -268,8 +279,8 @@ function account(id) {
   return {
     account: { id, prefs: { stats: true, help: yes, names: yes ? (kind === 3 ? null : true) : null } },
     devices: [
-      { device: "Windows PC", created: ago(20), used: ago(0.1), pc: yes ? pc : null },
-      ...(kind === 0 ? [{ device: "Linux PC", created: ago(9), used: ago(3), pc: null }] : []),
+      { device: yes ? "Windows PC" : null, created: ago(20), used: ago(0.1), pc: yes ? pc : null },
+      ...(kind === 0 ? [{ device: yes ? "Linux PC" : null, created: ago(9), used: ago(3), pc: null }] : []),
     ],
     vault: { counted: { plays: kind === 1 ? 0 : 60 } },
   };
