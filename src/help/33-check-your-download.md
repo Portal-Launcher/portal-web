@@ -3,7 +3,9 @@ section: Help and safety
 description: Prove that the file you downloaded was built from Portal's public source code, and has not been changed since.
 keywords: is it safe, virus, malware, antivirus, smartscreen, checksum, sha256, hash, verify, attestation, provenance, signature, unsigned, code signing, fake download, safe, trust, is portal safe
 ---
-You do not have to take anybody's word for what is in Portal's installer. Every release is built in public by GitHub Actions from a commit you can read, and each file carries a signed record of that, called a build provenance attestation.
+You do not have to take anybody's word for what is in Portal's installer. Every release is built in public by GitHub Actions from a commit you can read, and each file on it carries a signed record of that, called a build provenance attestation.
+
+The small installer behind the Download button, `{{config.installer.name}}`, has no such record yet. Its checksum is on the [download page](/download), and it checks everything it fetches before it installs it. If you want the record for the file you run, take the full installer.
 
 ## With the GitHub CLI
 
@@ -17,13 +19,13 @@ It answers with the commit and the workflow that built the file, or with an erro
 
 ## With a checksum
 
-GitHub lists a SHA-256 for every file on the [release page]({{release.url}}), and the full installer's is on the [download page](/download). In PowerShell:
+GitHub lists a SHA-256 for every file on the [release page]({{release.url}}), and those of both installers are on the [download page](/download). In PowerShell, with the name of the file you have:
 
 ```
-Get-FileHash {{release.setup.name}}
+Get-FileHash {{config.installer.name}}
 ```
 
-{{#release.dmg}}On a Mac, in Terminal: `shasum -a 256 {{release.dmg.name}}`. {{/release.dmg}}{{#release.appimage}}On Linux: `sha256sum {{release.appimage.name}}`. {{/release.appimage}}The answer should be the same letters and numbers. Capitals do not matter. A checksum shows the file arrived whole. The attestation above is the stronger check, because it also shows where the file came from.
+{{#release.dmg}}On a Mac, in Terminal: `shasum -a 256 {{release.dmg.name}}`. {{/release.dmg}}{{#release.appimage}}On Linux: `sha256sum {{release.appimage.name}}`. {{/release.appimage}}The answer should be the same letters and numbers. Capitals do not matter. A checksum shows the file arrived whole. The attestation above is the stronger check for a file that has one, because it also shows where the file came from.
 
 ## The Windows warning
 

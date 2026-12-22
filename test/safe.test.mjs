@@ -2,7 +2,9 @@
 // with Microsoft, and the status check that must not be made to work for whoever asks.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createVerify, generateKeyPairSync } from "node:crypto";
+import { createHash, createVerify, generateKeyPairSync } from "node:crypto";
+import { Problem } from "../src/js/_api.js";
+import { microsoftSignIn, titleOf } from "../src/js/_microsoft.js";
 import { installerSound } from "../tools/installer.mjs";
 import { safe } from "../tools/notes.mjs";
 
@@ -29,21 +31,118 @@ test("release notes cannot put a tag on a page, beside raw HTML or anywhere else
   assert.match(m.read("Fish & chips, **bold** and [a link](https://ok.example)"), /Fish &amp; chips, <strong>bold<\/strong>/);
 });
 
-test("a build that goes live stops when the installer is another file", async () => {
-  const config = { repo: "a/b", installer: { name: "I.exe", sha256: "1".repeat(64) } };
-  const says = (digest) => async () => new Response(JSON.stringify({ assets: digest ? [{ name: "I.exe", digest }] : [] }));
+test("a build that goes live stops when the installer is another file, or cannot be looked at", async () => {
+  const bytes = Buffer.from("the installer");
+  const config = { repo: "a/b", installer: { name: "I.exe", sha256: createHash("sha256").update(bytes).digest("hex") } };
+  const gives =
+    (body, status = 200) =>
+    async () =>
+      new Response(body, { status });
+  const away = async () => {
+    throw new Error("no network");
+  };
   const warn = console.warn;
   console.warn = () => {};
   try {
-    await installerSound(config, true, says("sha256:" + "1".repeat(64)));
-    await assert.rejects(installerSound(config, true, says("sha256:" + "2".repeat(64))), /not the one/);
-    await assert.rejects(installerSound(config, true, says("")), /not the one/);
-    await installerSound(config, false, says("sha256:" + "2".repeat(64)));
-    // GitHub away: nothing is known to be wrong, and the site can still be built
-    await installerSound(config, true, async () => new Response("", { status: 403 }));
+    await installerSound(config, true, gives(bytes), 0);
+    await assert.rejects(installerSound(config, true, gives("another file"), 0), /not the one/);
+    for (const closed of [gives("", 404), gives("", 403), away])
+      await assert.rejects(installerSound(config, true, closed, 0), /could not be fetched/);
+    let tries = 0;
+    await installerSound(config, true, async () => (tries++ ? new Response(bytes) : away()), 0);
+    assert.equal(tries, 2, "one stumble is not the end");
+    // a build on somebody's own PC goes on, and says so
+    await installerSound(config, false, gives("another file"), 0);
+    await installerSound(config, false, away, 0);
   } finally {
     console.warn = warn;
   }
+});
+
+// A sign-in with stand-ins for Portal and for this site's server; each answer is a value, or a Problem to throw.
+function signingIn({ portal = [], site = [] }) {
+  const clock = { t: 1_000_000 };
+  const sent = [];
+  const next = (list, fallback) => {
+    const one = list.length ? list.shift() : fallback;
+    if (one instanceof Error) throw one;
+    return one;
+  };
+  let n = 0;
+  const flow = microsoftSignIn({
+    now: () => clock.t,
+    api: async (path, { body }) => (sent.push([path, body]), next(portal, path.endsWith("challenge") ? { challenge: `c${++n}` } : {})),
+    here: async (path, body) => (
+      sent.push([path, body]),
+      path.endsWith("start") ? { code: "AB", device: "d", expires: clock.t + 900_000 } : next(site, { waiting: true })
+    ),
+  });
+  return { flow, clock, sent, count: (path) => sent.filter(([p]) => p.endsWith(path)).length };
+}
+
+test("no Microsoft code is shown while Portal does not answer", async () => {
+  const { flow } = signingIn({ portal: [new Problem(0, "offline", "away")] });
+  await assert.rejects(flow.start(), { code: "offline" });
+});
+
+test("Portal away while Microsoft waits is told apart, and the code stays good", async () => {
+  const { flow, clock, count } = signingIn({
+    portal: [{ challenge: "c" }, new Problem(500, "error", "x"), new Problem(0, "offline", "x")],
+  });
+  await flow.start();
+  assert.equal(await flow.step(), "microsoft");
+  clock.t += 61_000;
+  assert.equal(await flow.step(), "portal");
+  assert.equal(await flow.step(), "portal");
+  assert.equal(count("finish"), 1, "Microsoft is not asked without a challenge");
+  assert.equal(await flow.step(), "microsoft");
+  clock.t += 900_000;
+  await assert.rejects(flow.step(), { code: "code_gone" });
+});
+
+test("a proof Portal could not take at once is kept and sent again, and Microsoft is not asked twice", async () => {
+  const proof = { id: "x" };
+  const { flow, clock, sent, count } = signingIn({
+    portal: [{ challenge: "c" }, new Problem(429, "slow_down", "x"), new Problem(0, "offline", "x"), {}],
+    site: [{ proof }],
+  });
+  await flow.start();
+  assert.equal(await flow.step(), "portal");
+  clock.t += 50_000;
+  assert.equal(await flow.step(), "portal");
+  assert.equal(await flow.step(), "done");
+  assert.equal(count("finish"), 1);
+  assert.deepEqual(
+    sent.filter(([p]) => p.endsWith("proof")).map(([, body]) => body),
+    [proof, proof, proof],
+  );
+});
+
+test("a proof is given up in time, with the truth, and a refusal is said at once", async () => {
+  const slow = signingIn({
+    portal: [{ challenge: "c" }, new Problem(503, "later", "x"), new Problem(503, "later", "x")],
+    site: [{ proof: {} }],
+  });
+  await slow.flow.start();
+  assert.equal(await slow.flow.step(), "portal");
+  slow.clock.t += 111_000;
+  await assert.rejects(slow.flow.step(), { code: "proof_late" });
+  const none = signingIn({ portal: [{ challenge: "c" }, new Problem(404, "no_account", "x")], site: [{ proof: {} }] });
+  await none.flow.start();
+  await assert.rejects(none.flow.step(), { code: "no_account" });
+  const gone = signingIn({ site: [{ proof: {} }] });
+  await gone.flow.start();
+  assert.equal(await gone.flow.step({ current: () => false }), "left");
+  assert.equal(gone.count("/auth/web/proof"), 0, "somebody who went on to the launcher's code is not signed in by this one");
+});
+
+test("the heading over a refusal says what happened", () => {
+  const of = (status, code) => titleOf(new Problem(status, code, ""));
+  assert.equal(of(404, "no_account"), "No Portal account yet");
+  assert.equal(of(400, "old_page"), "This page is out of date");
+  assert.equal(of(502, "xbox"), "Microsoft sign-in didn't finish");
+  assert.equal(of(403, "suspended"), "That didn't work");
+  for (const status of [0, 500, 503]) assert.equal(of(status, "error"), "Couldn't reach Portal");
 });
 
 test("the status check looks once for everybody who asks, however they ask", async () => {

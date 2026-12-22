@@ -11,10 +11,10 @@
 .gate { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 22px; padding-block: calc(var(--bar) + 32px) 64px; }
 .gate__card { width: min(520px, 100%); padding: clamp(26px, 5vw, 44px); border-radius: var(--r-lg); }
 .gate__card h1 { outline: 0; }
-.gate__card h1 + p { margin-top: 14px; }
+.gate__card h1 + p { margin-top: 14px; } .gate__card p.muted + p.muted { margin-top: 12px; }
 .gate__go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .gate__busy { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
-.gate__steps { counter-reset: n; margin-top: 22px; display: grid; gap: 10px; }
+.gate__steps { counter-reset: n; margin-top: 22px; display: grid; gap: 10px; } .gate__steps[start="3"] { counter-reset: n 2; } .gate__steps + .gate__busy { margin-top: 16px; }
 .gate__steps li { counter-increment: n; position: relative; padding-left: 26px; color: var(--muted); }
 .gate__steps li::before { content: counter(n); position: absolute; left: 0; font: 500 13px/1.75 var(--mono); color: var(--accent-text); }
 .gate__steps strong { color: var(--text); font-weight: 600; }
