@@ -7,6 +7,7 @@ globalThis.ResizeObserver ??= class {
   observe() {}
 };
 const { losing, newcomers, release, standing } = await import("../src/js/_admin-hardware.js");
+const { movedShare } = await import("../src/js/_admin-kit.js");
 
 const row = (key, people, starts, rate, seconds = 20) => ({
   key,
@@ -32,6 +33,39 @@ test("a release with few starts is never called the same as before", () => {
   assert.equal(way([28, 392, 3.1], [53, 742, 4.2]), "?");
 });
 
+test("nothing counted twice over is not the same as nothing wrong", () => {
+  assert.equal(way([5, 50, 0], [5, 50, 0]), "?");
+  assert.equal(movedShare(0, 50, 0, 50), "?");
+  assert.equal(movedShare(1, 55, 1, 58), "?");
+  assert.equal(movedShare(2, 63, 2, 61), "?");
+  assert.equal(movedShare(300, 9000, 305, 9100), 0);
+  assert.equal(movedShare(536, 14114, 300, 14000), 1);
+});
+
+test("one person's broken pack does not make a release worse", () => {
+  const s = by("launcher", { ...row("2.3.0", 5, 60, 20), hit: 1 }, row("2.2.0", 60, 900, 4.2));
+  assert.equal(release(s, "2.3.0").way, "?");
+});
+
+test("a Java that only stands out by one version of Minecraft is not listed twice", () => {
+  const games = [row("1.21.1 fabric", 400, 5600, 2.5), row("1.20.1 fabric", 300, 4200, 2.8), row("1.12.2 forge", 61, 854, 9)];
+  const s = (pair) => ({
+    hardware: {
+      game: { rows: games },
+      java: { rows: [row("21", 700, 9800, 2.6), row("8", 84, 1176, 7.5)] },
+      javaGame: { rows: pair },
+    },
+  });
+  const one = standing(s([row("8 1.12.2 forge", 61, 854, 9)]));
+  assert.deepEqual(
+    one.map((f) => f.name),
+    ["1.12.2 Forge"],
+  );
+  assert.match(one[0].note, /^Java 8 stands out for the same reason/);
+  assert.equal(standing(s([row("8 1.12.2 forge", 20, 200, 9)])).length, 2);
+  assert.equal(standing(s([])).length, 2);
+});
+
 test("a release is compared with the one before it, and with nothing when there is none", () => {
   const s = by("launcher", row("2.2.0", 50, 700, 3), row("2.10.0", 50, 700, 3), row("2.9.1", 50, 700, 3));
   assert.equal(release(s, "2.10.0").was.key, "2.9.1");
@@ -53,7 +87,7 @@ test("a card stands out by many people's crashes, not by a few people's", () => 
 
 test("how far new people get is not told while launchers don't say it", () => {
   assert.equal(newcomers({}), null);
-  assert.equal(newcomers({ start: { signedIn: 19, instance: 0, play: 0, up: 0, stopped: {} } }), null);
+  assert.equal(newcomers({ start: { signedIn: 0, instance: 0, play: 0, up: 0, stopped: {} } }), null);
 });
 
 test("a version that loses its numbers is named while it is still on", () => {
@@ -63,4 +97,5 @@ test("a version that loses its numbers is named while it is still on", () => {
     ["1.12.2 forge"],
   );
   assert.deepEqual(losing(s, ["forge 1.12.2"]), []);
+  assert.deepEqual(losing(by("server", row("1.20.1 forge", 5, 52, 88.5))), []);
 });

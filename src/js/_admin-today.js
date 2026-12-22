@@ -25,7 +25,7 @@ import {
 } from "./_admin-kit.js";
 import { about, failure, limits } from "./_admin-service.js";
 import { shaped } from "./_api.js";
-import { gameName, losing, rated, release as byRelease } from "./_admin-hardware.js";
+import { gameName, losing, rated, release as byRelease, since as reach } from "./_admin-hardware.js";
 import { h } from "./_dom.js";
 
 const TO = { friends: "World open to friends", ask: "World open, asks first", list: "World open to chosen friends" };
@@ -104,7 +104,8 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       quiet(call("/admin/relay")),
       quiet(call("/admin/stats-agent")),
       quiet(call("/admin/door")),
-      quiet(figures.stats(31)),
+      // as few days as it gives, which is this month mostly: a version that was put right leaves the list by itself
+      quiet(figures.stats(7)),
       ...waits.map((w) => quiet(w())),
     ]);
     const list = [],
@@ -127,7 +128,11 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     if (agent && !agent.on) list.push(["Counting inside the game is off.", "#service", "Switches"]);
     else if (agent && s)
       for (const r of losing(s, agent.off))
-        list.push([`Only ${rated(r)} of games on servers in ${gameName(r.key)} came back with their numbers.`, "#service", "Switches"]);
+        list.push([
+          `Only ${rated(r)} of games on servers in ${gameName(r.key)} kept their count of blocks and mobs, ${reach(s)}.`,
+          "#service",
+          "Switches",
+        ]);
     if (door?.on && door.keys.length === 1)
       list.push(["This page has one passkey. Add a second, so a lost device doesn't lock you out.", "#service/passkeys", "Add one"]);
     if (!trouble) list.push(["The list of failures could not be read just now.", "#service", "Try there"]);

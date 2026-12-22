@@ -97,13 +97,22 @@ export function moved(now, before, { n = now, was = before, slack = 0 } = {}) {
   if (gap / ((now + before) / 2) <= 4 / Math.sqrt(Math.max(1, n + was))) return "?";
   return now > before ? 1 : -1;
 }
-// Two shares: the same, and only from five cases on
+/* Two shares, `a` of `of` now and `b` of `before` then: the one rule by which this page says that something went wrong
+   more often, less often or just as often. With few cases nearly everything is chance, and then the answer is "?": as
+   much for "the same", which is only said once half as many again would have shown. For how far chance goes, half a
+   case is added to each side, so that none at all is never certain. */
+export function swing(a, of, b, before) {
+  const p = (a + b + 1) / (of + before + 2);
+  return Math.sqrt(Math.max(0, p * (1 - p)) * (1 / of + 1 / before));
+}
 export function movedShare(a, of, b, before) {
   if (!of || !before) return "?";
-  const p = (a + b) / (of + before),
-    gap = a / of - b / before;
-  if (!gap || (b && Math.abs(gap) / (b / before) < A_TENTH)) return 0;
-  return a + b < 5 || Math.abs(gap) <= 2 * Math.sqrt(p * (1 - p) * (1 / of + 1 / before)) ? "?" : Math.sign(gap);
+  const now = a / of,
+    was = b / before,
+    gap = Math.abs(now - was),
+    chance = 2 * swing(a, of, b, before);
+  if (gap <= was * A_TENTH) return gap + chance <= Math.min(was, 1 - was) / 2 ? 0 : "?";
+  return a + b < 5 || gap <= chance ? "?" : Math.sign(now - was);
 }
 // The change as words; in a list (`short`) a number that did not clearly move is only itself. Color sits on the word
 // that says which way it went, and only when that is good or bad news.
