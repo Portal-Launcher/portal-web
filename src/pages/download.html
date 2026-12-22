@@ -1,25 +1,25 @@
 title: Download
-seo: Download Portal Launcher, a free Minecraft launcher
+seo: Download Portal Launcher: Free Minecraft Launcher
 ld: app
 keywords: installer, setup, exe, zip, portable, mac, macos, dmg, apple silicon, linux, appimage, steam deck, size, how big, checksum, sha256, older versions, latest version
-description: Download Portal Launcher, a free Minecraft launcher, for {{os.names}}. Open source, with every file built in public and verifiable.
+description: Download Portal Launcher, the free Minecraft launcher with no ads, for {{os.names}}. CurseForge and Modrinth packs, shared with friends.
 css: pages
 ---
 <div class="wrap page-head dl{{#release.dmg}} has-mac{{/release.dmg}}{{#release.appimage}} has-linux{{/release.appimage}}">
 <div class="dl__main">
-<h1 class="display display--m">Download Portal{{#release.dmg}}<span class="on-mac"> for Mac</span>{{/release.dmg}}{{#release.appimage}}<span class="on-linux"> for Linux</span>{{/release.appimage}}</h1>
+<h1 class="display display--m">Download Portal Launcher</h1>
 <div class="on-win">
-<p class="lead">Portal installs Minecraft: Java Edition with mods and modpacks from Modrinth and CurseForge, and keeps a pack you share the same for all your friends. <span class="for-win">For Windows 10 and Windows 11, 64-bit. Free and open source. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-phone">Portal is for {{#os.windowsOnly}}Windows PCs{{/os.windowsOnly}}{{^os.windowsOnly}}computers: {{os.names}}{{/os.windowsOnly}}. Open this page on your computer to get it, or download it here to copy across.</span><span class="for-other">Portal is for {{#os.windowsOnly}}Windows 10 and Windows 11{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. This is the Windows download{{^os.windowsOnly}}, and the others are below{{/os.windowsOnly}}.</span><span class="for-oldwin">Portal needs Windows 10 or Windows 11, 64-bit, so this installer will not run on Windows 7 or 8. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-arm">Portal runs on PCs with 64-bit Intel and AMD processors{{#release.dmg}} and on Macs{{/release.dmg}}, so it will not run on an ARM computer such as a Raspberry Pi yet. To put Portal on another computer, its download is here{{^os.windowsOnly}} or below{{/os.windowsOnly}}.</span></p>
+<p class="lead">Portal Launcher installs Minecraft: Java Edition with mods and modpacks from Modrinth and CurseForge, and keeps your friends on the same pack. It is free, with no ads. <span class="for-win">For Windows 10 and Windows 11, 64-bit. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-phone">Portal is for {{#os.windowsOnly}}Windows PCs{{/os.windowsOnly}}{{^os.windowsOnly}}computers: {{os.names}}{{/os.windowsOnly}}. Open this page on your computer to get it, or download it here to copy across.</span><span class="for-other">Portal is for {{#os.windowsOnly}}Windows 10 and Windows 11{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. This is the Windows download{{^os.windowsOnly}}, and the others are below{{/os.windowsOnly}}.</span><span class="for-oldwin">Portal needs Windows 10 or Windows 11, 64-bit, so this installer will not run on Windows 7 or 8. To play, you need a Microsoft account that owns Minecraft: Java Edition.</span><span class="for-arm">Portal runs on PCs with 64-bit Intel and AMD processors{{#release.dmg}} and on Macs{{/release.dmg}}, so it will not run on an ARM computer such as a Raspberry Pi yet. To put Portal on another computer, its download is here{{^os.windowsOnly}} or below{{/os.windowsOnly}}.</span></p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}">{{icon download}}Download the installer</a></div>
 <p class="dl__meta">Version {{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">Full installer</a>, {{release.setupSize}} · <a class="link" href="/changelog">What's new</a>{{#github}} · <span data-gh="downloads">{{github.downloadsText}}</span> downloads so far{{/github}}</p>
 </div>
 {{#release.dmg}}<div class="on-mac">
-<p class="lead">Portal installs Minecraft: Java Edition with mods and modpacks from Modrinth and CurseForge, and keeps a pack you share the same for all your friends. For macOS 13 Ventura or newer, on Apple silicon and Intel Macs. Free and open source. To play, you need a Microsoft account that owns Minecraft: Java Edition.</p>
+<p class="lead">Portal Launcher installs Minecraft: Java Edition with mods and modpacks from Modrinth and CurseForge, and keeps your friends on the same pack. It is free, with no ads. For macOS 13 Ventura or newer, on Apple silicon and Intel Macs. To play, you need a Microsoft account that owns Minecraft: Java Edition.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.dmg.url}}">{{icon download}}Download for Mac</a></div>
 <p class="dl__meta">Version {{release.version}} · {{release.day}} · Disk image, {{release.dmgSize}}, one app for Apple silicon and Intel · <a class="link" href="/changelog">What's new</a></p>
 </div>{{/release.dmg}}
 {{#release.appimage}}<div class="on-linux">
-<p class="lead">Portal installs Minecraft: Java Edition with mods and modpacks from Modrinth and CurseForge, and keeps a pack you share the same for all your friends. One AppImage for 64-bit x86 PCs, the Steam Deck included, that runs on most distributions. Free and open source. To play, you need a Microsoft account that owns Minecraft: Java Edition.</p>
+<p class="lead">Portal Launcher installs Minecraft: Java Edition with mods and modpacks from Modrinth and CurseForge, and keeps your friends on the same pack. It is free, with no ads. One AppImage for 64-bit x86 PCs, the Steam Deck included, that runs on most distributions. To play, you need a Microsoft account that owns Minecraft: Java Edition.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.appimage.url}}">{{icon download}}Download for Linux</a></div>
 <p class="dl__meta">Version {{release.version}} · {{release.day}} · AppImage, {{release.appimageSize}} · <a class="link" href="/changelog">What's new</a></p>
 </div>{{/release.appimage}}
@@ -27,7 +27,7 @@ css: pages
 </div>
 <ol class="dl__steps">
 <li class="on-win"><strong>Open the file.</strong> Portal installs for you alone. If your PC is missing Microsoft's Visual C++ runtime, the installer fetches it, and that part may ask for an administrator.</li>
-{{^config.signed}}<li class="on-win"><strong>Windows may warn you.</strong> Press <em>More info</em>, then <em>Run anyway</em>. The installer is not code signed yet. <a class="link" href="/help/check-your-download">Check it yourself</a></li>{{/config.signed}}
+{{^config.signed}}<li class="on-win"><strong>Windows may warn you.</strong> Press <em>More info</em>, then <em>Run anyway</em>. That is because the installer is not code signed yet. <a class="link" href="/help/check-your-download">Check it yourself</a></li>{{/config.signed}}
 {{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Choose what it keeps.</strong> With a Portal account, the launcher keeps play statistics to show you your year. The installer says so, and Options has the switch to turn them off. <a class="link" href="/privacy#statistics">What's kept</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>Open the disk image.</strong> Drag <em>Portal Launcher</em> into <em>Applications</em>.</li>
 <li class="on-mac"><strong>macOS asks the first time.</strong> Portal is not notarized by Apple yet, so macOS says it cannot check it. Press <em>Done</em>, open <em>System Settings</em>, then <em>Privacy &amp; Security</em>, and press <em>Open Anyway</em> beside Portal Launcher. On macOS 13 and 14, Control-click the app and choose <em>Open</em> instead. <a class="link" href="/help/install#on-a-mac">Step by step</a></li>{{/release.dmg}}
@@ -37,6 +37,7 @@ css: pages
 <li><strong>Come and say hi.</strong> The <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a> is where to ask questions and find people to play with.</li>
 </ol>
 </div>
+<div class="wrap dl__shot"><div class="shot dl__close">{{img c-play sizes="92vw" alt="Cherry Valley SMP in Portal, ready to play."}}</div><div class="shot dl__wide">{{img home sizes="(max-width: 1300px) 92vw, 1234px" alt="Portal Launcher's Home: Cherry Valley SMP ready to play, with other packs under it."}}</div></div>
 <div class="wrap dl__rest">
 <section class="panel dl__card">
 <h2>Other ways to get it</h2>
@@ -51,19 +52,22 @@ css: pages
 <li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>Ask questions, share packs and meet other players.</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>
-<section class="panel dl__card">
+<div class="dl__stack"><section class="panel dl__card">
 <h2>Check the file</h2>
-<p class="muted">Every release is built in public from a commit you can read. The SHA-256 of the installer, <code>{{config.installer.name}}</code>:</p>
-<p class="dl__hash"><code>{{release.webSum}}</code></p>
-<p class="muted">And of the full installer, <code>{{release.setup.name}}</code>:</p>
-<p class="dl__hash"><code>{{release.sum}}</code></p>
-<p class="muted">In PowerShell, <code>Get-FileHash</code> and the file's name should give the same.{{#release.dmg}} For the Mac disk image, <code>shasum -a 256</code> in Terminal should give <code>{{release.dmgSum}}</code>.{{/release.dmg}}{{#release.appimage}} For the AppImage, <code>sha256sum</code> should give <code>{{release.appimageSum}}</code>.{{/release.appimage}} <a class="link" href="/help/check-your-download">A stronger check</a></p>
+<p class="muted">Every release is built in public, from code you can read. <a class="link" href="/help/check-your-download">Check your download, step by step</a></p>
+<details class="dl__sums"><summary>SHA-256 sums{{icon chevron-down}}</summary>
+<p><code>{{config.installer.name}}</code></p><p class="dl__hash"><code>{{release.webSum}}</code></p>
+<p><code>{{release.setup.name}}</code></p><p class="dl__hash"><code>{{release.sum}}</code></p>
+{{#release.dmg}}<p><code>{{release.dmg.name}}</code></p><p class="dl__hash"><code>{{release.dmgSum}}</code></p>
+{{/release.dmg}}{{#release.appimage}}<p><code>{{release.appimage.name}}</code></p><p class="dl__hash"><code>{{release.appimageSum}}</code></p>
+{{/release.appimage}}</details>
 {{#config.signPath}}<p class="muted">Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>. Which files are signed, and who approves each release, is in the <a class="link" href="/code-signing">Code signing policy</a>.</p>{{/config.signPath}}
 </section>
 {{#os.every}}<section class="panel dl__card">
 <h2>Windows, Mac and Linux</h2>
 <p class="muted">Portal is the same on all three, and friends on any of them can share a pack and join each other's games. Your instances stay on the computer they are on: to take one along, export it and open it on the other.</p>
 <ul class="dl__files dl__files--after">
+<li><a href="/features">{{icon star}}<span><strong>What Portal does</strong><span>Every feature on one page, with pictures.</span></span>{{icon arrow-right}}</a></li>
 <li><a href="/requirements">{{icon hard-drive}}<span><strong>What you need</strong><span>Each system, Java and how much room.</span></span>{{icon arrow-right}}</a></li>
 <li><a href="/help/update-or-remove">{{icon refresh-cw}}<span><strong>Updates</strong><span>How Portal keeps itself up to date on each system.</span></span>{{icon arrow-right}}</a></li>
 </ul>
@@ -75,5 +79,4 @@ css: pages
 <li><a href="/requirements">{{icon hard-drive}}<span><strong>What you need</strong><span>Windows, Java and how much room.</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>{{/os.every}}
-</div>
-<div class="wrap dl__shot"><div class="shot">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1500px) 92vw, 1360px" alt="Portal Launcher's library: instances in groups, each with its picture, Minecraft version and mod loader."}}</div></div>
+</div></div>

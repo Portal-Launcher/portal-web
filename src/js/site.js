@@ -12,7 +12,12 @@ addEventListener("scroll", solid, { passive: true });
 requestAnimationFrame(solid);
 for (const a of $$("[data-nav]")) {
   const p = location.pathname;
-  if (p === a.getAttribute("href") || p.startsWith(a.getAttribute("href") + "/")) a.setAttribute("aria-current", "page");
+  if (
+    p === a.getAttribute("href") ||
+    p.startsWith(a.getAttribute("href") + "/") ||
+    (a.getAttribute("href") === "/guides" && $(".gtop__trail"))
+  )
+    a.setAttribute("aria-current", "page");
 }
 
 // Arrivals start just before a thing comes into the window, so it is there by the time it is looked at.
@@ -140,15 +145,16 @@ if (rels) {
   }
   rels.before(nav);
   rels.parentElement.classList.add("rels-wrap");
-  // the version being read is marked
-  const marks = new Map(list.map((r, i) => [r, nav.children[i]]));
-  const seen = new IntersectionObserver(
-    (es) => {
-      for (const e of es) if (e.isIntersecting) for (const [r, a] of marks) a.classList.toggle("is-here", r === e.target);
-    },
-    { rootMargin: "-20% 0px -70% 0px" },
-  );
-  list.forEach((r) => seen.observe(r));
+  // the version being read is marked, checked once a frame at most
+  let queued = 0;
+  const mark = () => {
+    queued = 0;
+    let at = 0;
+    list.forEach((r, i) => r.getBoundingClientRect().top < innerHeight * 0.3 && (at = i));
+    [...nav.children].forEach((a, i) => a.classList.toggle("is-here", i === at));
+  };
+  addEventListener("scroll", () => (queued ||= requestAnimationFrame(mark)), { passive: true });
+  mark();
 }
 
 // sound

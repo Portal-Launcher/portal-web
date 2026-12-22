@@ -1,4 +1,5 @@
 title: Shaders and resource packs
+seo: Add Shaders and Resource Packs in Portal Launcher
 section: Mods and packs
 description: Add shader packs and resource packs to an instance, and what a shader pack needs before it shows up in the game.
 keywords: shaders, shader packs, iris, optifine, texture packs, textures, resourcepacks, shaderpacks, data packs, zip

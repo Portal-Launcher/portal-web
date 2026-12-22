@@ -1,4 +1,5 @@
 title: Find anything
+seo: Search and Shortcuts in Portal Launcher
 section: Start here
 description: One search for instances, worlds, servers, mods, settings and actions, plus the other keys worth knowing.
 keywords: search, command palette, keyboard shortcuts, hotkeys, keys, ctrl p, navigation, links, classic window, old interface

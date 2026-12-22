@@ -1,4 +1,5 @@
 title: Manage your instances
+seo: Rename, Copy and Change Instances in Portal Launcher
 section: Your game
 description: Rename, copy, group, pin and delete instances, and change the Minecraft version or mod loader of one you already have.
 keywords: rename, duplicate, copy, clone, delete, remove, recycle bin, undo, groups, pin, icon, cover, change minecraft version, change mod loader, fabric, forge, neoforge, quilt, upgrade, archive

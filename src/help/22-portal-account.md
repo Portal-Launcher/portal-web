@@ -1,4 +1,5 @@
 title: Your Portal account
+seo: Your Portal Launcher Account: Privacy and Devices
 section: Accounts and friends
 description: What a Portal account is, how to sign in to the website from the launcher, and the privacy switches and signed-in devices on your account page.
 keywords: portal account, website sign in, login to website, sign in code, sign-in link, privacy, friend requests, show what I am doing, signed in devices, sessions, sign out everywhere, modrinth connect, password, email
@@ -29,7 +30,7 @@ If a link ran out, the page offers **Get a code** instead.
 
 | Part | What is there |
 |---|---|
-| **Friends** | Your friends, requests waiting for you, and requests you sent. See [Friends on Portal](/help/portal-friends). |
+| **Friends** | Your friends, requests waiting for you, and requests you sent. See [Friend requests and privacy](/help/portal-friends). |
 | **Privacy** | Three switches, described below. |
 | **Modrinth** | Whether a Modrinth account is connected. |
 | **Where you're signed in** | Every launcher and browser signed in to your account. |

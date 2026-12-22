@@ -1,5 +1,5 @@
 title: Questions and answers
-seo: Portal Launcher FAQ: free, safe, Java, Mac and mods
+seo: Portal Launcher FAQ: Is It Free, Safe, and on Mac?
 keywords: faq, questions, answers, cost, price, pay, refund, donate, free, safe, is it safe, virus, java, install java, sign in, login, microsoft account, mojang, official, microsoft, mac, linux, curseforge modpacks, join my world, friends join, realms, lan, controller, gamepad, windows 7, windows 8, 32-bit, modrinth app, curseforge app
 ld: faq
 description: Short answers about Portal Launcher: whether it is free and safe, Java, Microsoft sign-in, mod loaders, CurseForge packs and moving from Prism.
@@ -7,91 +7,105 @@ css: pages
 ---
 <div class="wrap page-head">
 <h1 class="display display--m">Questions and answers</h1>
-<p class="lead">Short answers to what people ask most. Each one links to the page that goes deeper.</p>
+<p class="lead">Portal Launcher is free, open source, and runs on {{os.names}}. Here is the rest of what people ask, answered in a few lines each.</p>
 </div>
 <div class="wrap"><div class="legal">
-<h2 id="free">Is Portal Launcher free?</h2>
-<p>Yes. Portal Launcher is free, with no ads, no paid tier and nothing to buy inside it. It is open source under the GPL-3.0 license. It is a hobby project with no company behind it, and GitHub builds and hosts the downloads. <a class="link" href="/about">About Portal</a></p>
+<h2>Before you download</h2>
 
-<h2 id="safe">Is Portal Launcher safe?</h2>
+<h3 id="free">Is Portal Launcher free?</h3>
+<p>Yes. Portal Launcher is free, with no ads, no paid tier and nothing to buy inside it. It is open source under the GPL-3.0 license. <a class="link" href="/about">About Portal</a></p>
+
+<h3 id="safe">Is Portal Launcher safe?</h3>
 <p>Every release is built in public by GitHub Actions from source code anyone can read, and you can check that your download is exactly the file that was built. You sign in to Minecraft on Microsoft's own page, so Portal never sees your password. {{^accounts}}The launcher has no telemetry, and every{{/accounts}}{{#accounts}}The launcher has no ads and no third-party analytics, and every{{/accounts}} service it talks to is listed. <a class="link" href="/help/what-is-sent">What Portal sends, and to whom</a></p>
 {{^config.signed}}<p>Windows warns about the installer the first time because it is not code signed yet. That warning is about the missing certificate, not about what is inside. <a class="link" href="/help/check-your-download">Check your download</a>{{#config.signPath}} · <a class="link" href="/code-signing">Code signing policy</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>Portal's Windows files are signed{{#config.signPath}}, with free code signing provided by SignPath.io and a certificate by SignPath Foundation. <a class="link" href="/code-signing">Code signing policy</a>{{/config.signPath}}{{^config.signPath}}. <a class="link" href="/help/check-your-download">Check your download</a>{{/config.signPath}}</p>{{/config.signed}}
 
-<h2 id="mojang">Is Portal Launcher made by Mojang?</h2>
-<p>No. Portal Launcher is not an official Minecraft product, and it is not approved by or associated with Mojang or Microsoft. It is made by one person, Tinsley Devers. It still signs you in through Microsoft and downloads the game from Mojang's own servers, the same as the official launcher. <a class="link" href="/about">Who makes it</a></p>
-
-<h2 id="mac-linux">Does Portal Launcher work on Mac or Linux?</h2>
-{{#os.every}}<p>Yes. Portal Launcher runs on Windows 10 and 11, on macOS 13 or newer on Apple silicon and Intel Macs, and on Linux as an AppImage. <a class="link" href="/download">Download</a></p>{{/os.every}}{{^os.every}}<p>Not yet. Portal Launcher {{release.version}} runs on Windows 10 and Windows 11, on 64-bit PCs. macOS and Linux are coming back. Until then, a pack shared from Portal also opens in the Modrinth App, so friends on a Mac or on Linux can still play the same pack as you. <a class="link" href="/help/not-on-windows">Not on Windows</a></p>{{/os.every}}
-
-<h2 id="curseforge">Does Portal Launcher work with CurseForge modpacks?</h2>
-<p>Yes. Discover has CurseForge and Modrinth side by side: find a CurseForge modpack and press Install, and Portal makes the instance and fills it. A pack you already have in the CurseForge app can be copied over the first time Portal starts. A few CurseForge mods have to be fetched in your browser, and Portal walks you through those. <a class="link" href="/curseforge-app-alternative">Portal Launcher as a CurseForge app alternative</a></p>
-
-<h2 id="join-world">Can my friends join my world with Portal Launcher?</h2>
-{{#accounts}}<p>Yes. Open your world to friends in the launcher, and a friend on your Portal friends list can join it from their launcher, with no server to rent. You choose whether friends come straight in or ask first. Your two PCs connect directly, so each can see the other's internet address. <a class="link" href="/join-a-friends-world">Join a friend's world without a server</a></p>{{/accounts}}{{^accounts}}<p>Not through Portal yet. Friends can join you the ways Minecraft itself offers: a server, a Realm, or Open to LAN on the same network. What Portal does is keep everybody on the same pack: share it once, and when you change it, your friends have the change the next time they press Play. <a class="link" href="/play-modpacks-with-friends">Play modpacks with friends</a></p>{{/accounts}}
-
-<h2 id="bedrock">Does Portal Launcher work with Bedrock, consoles or phones?</h2>
-<p>No. Portal starts Minecraft: Java Edition on {{os.names}}. It does not start Bedrock Edition, and there is no Portal for consoles, phones or tablets.</p>
-
-<h2 id="old-windows">Does Portal Launcher run on Windows 7, Windows 8 or a 32-bit PC?</h2>
-<p>No. On Windows, Portal needs 64-bit Windows 10 or Windows 11.{{#release.dmg}} On a Mac it needs macOS 13 or newer.{{/release.dmg}} <a class="link" href="/requirements">What you need</a></p>
-
-<h2 id="own-minecraft">Do I need to own Minecraft?</h2>
+<h3 id="own-minecraft">Do I need to own Minecraft?</h3>
 <p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition, on Microsoft's own page, and Portal will not start the full game for an account that does not own it. You can add an offline account with a name of your choice, but only after an account that owns the game is signed in. <a class="link" href="/help/install">Install Portal</a></p>
 
-<h2 id="sign-in">How does signing in with Microsoft work?</h2>
+<h3 id="mac-linux">Does Portal Launcher work on Mac or Linux?</h3>
+{{#os.every}}<p>Yes. Portal Launcher runs on Windows 10 and 11, on macOS 13 or newer on Apple silicon and Intel Macs, and on Linux as an AppImage. <a class="link" href="/download">Download</a></p>{{/os.every}}{{^os.every}}<p>Not yet. Portal Launcher {{release.version}} runs on Windows 10 and Windows 11, on 64-bit PCs. macOS and Linux are coming back. Until then, a pack shared from Portal also opens in the Modrinth App, so friends on a Mac or on Linux can still play the same pack as you. <a class="link" href="/help/not-on-windows">Not on Windows</a></p>{{/os.every}}
+
+<h3 id="old-windows">Does Portal Launcher run on Windows 7, Windows 8 or a 32-bit PC?</h3>
+<p>No. On Windows, Portal needs 64-bit Windows 10 or Windows 11.{{#release.dmg}} On a Mac it needs macOS 13 or newer.{{/release.dmg}} <a class="link" href="/requirements">What you need</a></p>
+
+<h3 id="bedrock">Does Portal Launcher work with Bedrock, consoles or phones?</h3>
+<p>No. Portal starts Minecraft: Java Edition on {{os.names}}. It does not start Bedrock Edition, and there is no Portal for consoles, phones or tablets.</p>
+
+<h3 id="mojang">Is Portal Launcher made by Mojang?</h3>
+<p>No. Portal Launcher is not an official Minecraft product, and it is not approved by or associated with Mojang or Microsoft. It is made by Tinsley Devers. It signs you in through Microsoft and downloads the game from Mojang's own servers, the same as the official launcher. <a class="link" href="/about">Who makes it</a></p>
+
+<h2>Signing in and Java</h2>
+
+<h3 id="sign-in">How does signing in with Microsoft work?</h3>
 <p>Portal shows a short code and opens Microsoft's own sign-in page in your browser. You type the code there and sign in, and your account appears in Portal with your player's name. Your password goes to Microsoft and never passes through Portal. You can add more than one account, and <strong>Sign out</strong> forgets one on this PC without touching the account itself. <a class="link" href="/help/minecraft-accounts">Minecraft accounts</a></p>
 
-<h2 id="java">Do I need to install Java?</h2>
+<h3 id="java">Do I need to install Java?</h3>
 <p>No. Portal downloads the right Java for each Minecraft version and keeps it up to date, because different versions of Minecraft need different versions of Java. If a pack asks for a particular Java, you can pick one already on your PC, or have Portal download it. <a class="link" href="/help/memory-and-java">Memory and Java</a></p>
 
-<h2 id="prism">How is Portal Launcher different from Prism Launcher?</h2>
-<p>Portal is a fork of Prism Launcher, and much of what happens underneath is still Prism's work. Portal adds a new window (Home, Library, Discover, Wardrobe and Friends), packs you share with friends that stay the same for everybody, a review before mods update with a history you can undo from, help after a crash, and one stored copy of each mod however many instances use it.</p>
-<p>Prism Launcher runs on Mac and Linux as well, and a team of people makes it. Portal is {{#os.windowsOnly}}Windows only for now, and {{/os.windowsOnly}}made by one person. Prism's classic window still ships with Portal: start Portal with <code>--classic</code> to use it. Portal is not endorsed by or affiliated with the Prism Launcher project. <a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/README.md#differences-from-prism-launcher">The full list of differences</a></p>
+<h2>Mods and modpacks</h2>
 
-<h2 id="other-apps">How is Portal Launcher different from the Modrinth App and the CurseForge app?</h2>
-<p>Each of those installs from its own catalog. Portal installs mods and packs from both, and adds a review of what an update would change, a way to find the mod behind a crash, and a wardrobe for skins. A pack you share from Portal opens in the Modrinth App, because it is the same service underneath. <a class="link" href="/compare">Minecraft launchers compared</a></p>
+<h3 id="curseforge">Does Portal Launcher work with CurseForge modpacks?</h3>
+<p>Yes. Discover has CurseForge and Modrinth side by side: find a CurseForge modpack, press Install, and Portal makes the instance and fills it. A pack you already have in the CurseForge app can be copied over the first time Portal starts. A few CurseForge mods have to be fetched in your browser, and Portal walks you through those. <a class="link" href="/curseforge-app-alternative">Portal Launcher as a CurseForge app alternative</a></p>
 
-<h2 id="move">Will my instances from Prism Launcher, MultiMC or CurseForge move over?</h2>
-<p>Yes. The first time Portal starts, it looks for the launchers you already have and offers to copy their instances, with mods, worlds and settings. It reads Prism Launcher, MultiMC, PolyMC, the Modrinth App, CurseForge, the Minecraft Launcher, GDLauncher, ATLauncher, XMCL and Technic. The other launcher keeps its own copy, untouched. <a class="link" href="/move-from-prism-launcher">Moving from Prism Launcher or MultiMC</a></p>
-
-<h2 id="loaders">Does Portal Launcher support Forge, NeoForge, Fabric and Quilt?</h2>
-<p>Yes, all four. Pick one when you make an instance, or leave it on Vanilla for plain Minecraft. If you install a modpack from Discover, Portal makes the instance for you. <a class="link" href="/help/make-an-instance">Make an instance</a></p>
-
-<h2 id="optifine">What about OptiFine?</h2>
-<p>Portal has no OptiFine installer, and OptiFine is not on Modrinth or CurseForge, so you will not find it in Discover. If you have its <code>.jar</code> from OptiFine's own site, drag it onto the Mods list of an instance like any other mod file. Whether it works with your Minecraft version and mod loader is up to OptiFine. Many people use Sodium and Iris instead, which are on Modrinth and install from Discover. <a class="link" href="/help/add-mods">Add mods</a></p>
-
-<h2 id="sources">Can I get mods from both CurseForge and Modrinth?</h2>
+<h3 id="sources">Can I get mods from both CurseForge and Modrinth?</h3>
 <p>Yes. Discover shows both side by side, for modpacks, mods, resource packs, shaders and data packs. Inside an instance, the search only shows what fits its Minecraft version and mod loader. Some CurseForge authors do not allow other launchers to download their files. For those, Portal opens the download page in your browser and picks the file up from your Downloads folder. <a class="link" href="/help/add-mods">Add mods</a></p>
 
-<h2 id="realms">Do Realms and LAN play work?</h2>
+<h3 id="loaders">Does Portal Launcher support Forge, NeoForge, Fabric and Quilt?</h3>
+<p>Yes, all four. Pick one when you make an instance, or leave it on Vanilla for plain Minecraft. If you install a modpack from Discover, Portal makes the instance for you. <a class="link" href="/help/make-an-instance">Make an instance</a></p>
+
+<h3 id="optifine">What about OptiFine?</h3>
+<p>Portal has no OptiFine installer, and OptiFine is not on Modrinth or CurseForge, so you will not find it in Discover. If you have its <code>.jar</code> from OptiFine's own site, drag it onto the Mods list of an instance like any other mod file. Whether it works with your Minecraft version and mod loader is up to OptiFine. Many people use Sodium and Iris instead, which are on Modrinth and install from Discover. <a class="link" href="/help/add-mods">Add mods</a></p>
+
+<h3 id="move">Will my instances from Prism Launcher, MultiMC or CurseForge move over?</h3>
+<p>Yes. The first time Portal starts, it looks for the launchers you already have and offers to copy their instances, with mods, worlds and settings. It reads Prism Launcher, MultiMC, PolyMC, the Modrinth App, CurseForge, the Minecraft Launcher, GDLauncher, ATLauncher, XMCL and Technic. The other launcher keeps its own copy, untouched. <a class="link" href="/help/move-in">What each one brings over</a></p>
+
+<h2>Playing with friends</h2>
+
+<h3 id="join-world">Can my friends join my world with Portal Launcher?</h3>
+{{#accounts}}<p>Yes. Open your world to friends in the launcher, and a friend on your Portal friends list can join it from their launcher, with no server to rent. You choose whether friends come straight in or ask first. Your two PCs connect directly, so each can see the other's internet address. <a class="link" href="/join-a-friends-world">Join a friend's world without a server</a></p>{{/accounts}}{{^accounts}}<p>Not through Portal yet. Friends can join you the ways Minecraft itself offers: a server, a Realm, or Open to LAN on the same network. What Portal does is keep everybody on the same pack: share it once, and when you change it, your friends have the change the next time they press Play. <a class="link" href="/play-modpacks-with-friends">Play modpacks with friends</a></p>{{/accounts}}
+
+<h3 id="modrinth-account">Do I need a Modrinth account?</h3>
+<p>No. Making instances, adding and updating mods, the wardrobe and everything else you do alone work without one. {{^accounts}}You need a free Modrinth account only to share a pack, to join one, or to use the friends list.{{/accounts}}{{#accounts}}You need a free Modrinth account only to share a pack or to join one. Friends come with your Portal account.{{/accounts}} <a class="link" href="/help/share-a-pack">Share a pack</a></p>
+
+{{#accounts}}<h3 id="portal-account">Do I need a Portal account?</h3>
+<p>No. The launcher works without one. A Portal account is your Minecraft account, with no password and no email address, and it is there for friends, for syncing your settings between PCs, and for play statistics, which you can turn off. <a class="link" href="/rules">Account rules</a></p>{{/accounts}}
+
+<h3 id="realms">Do Realms and LAN play work?</h3>
 <p>Yes. Both are part of Minecraft itself, and Portal starts the same game. Open them from the game's own menu. A Realm needs an instance on the Minecraft version the Realm runs.</p>
 
-<h2 id="controller">Can I play with a controller?</h2>
-<p>In Portal, yes. Every page works with a controller: Xbox controllers directly, PlayStation and Switch controllers through Steam Input. Started from Steam Big Picture or on a Steam Deck, Portal opens full screen and large, and text fields bring up an on-screen keyboard. Minecraft: Java Edition itself has no controller support, so for the game, add a controller mod made for your Minecraft version from Discover. <a class="link" href="/help/add-mods">Add mods</a></p>
+<h2>Portal and other launchers</h2>
 
-<h2 id="data">Does Portal collect data about me?</h2>
+<h3 id="prism">How is Portal Launcher different from Prism Launcher?</h3>
+<p>Portal is a fork of Prism Launcher, and much of what happens underneath is still Prism's work. Portal adds friends{{#accounts}} and joining their worlds{{/accounts}}, packs that stay the same for everybody you share them with, help after a crash, mod updates you can undo, a 3D wardrobe, controller support and a new interface. <a class="link" href="/portal-vs-prism-launcher">Portal vs Prism Launcher</a></p>
+<p>Prism's classic window still ships with Portal: start Portal with <code>--classic</code> to use it. Portal is not endorsed by or affiliated with the Prism Launcher project. <a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/README.md#differences-from-prism-launcher">The full list of differences</a></p>
+
+<h3 id="other-apps">How is Portal Launcher different from the Modrinth App and the CurseForge app?</h3>
+<p>Each of those installs from its own catalog and shows ads unless you pay. Portal installs from both with no ads, {{#accounts}}lets friends join your world, {{/accounts}}finds the mod behind a crash, and has a wardrobe for skins. A pack you share from Portal also opens in the Modrinth App. <a class="link" href="/compare">Minecraft launchers compared</a></p>
+
+<h2>Using Portal</h2>
+
+<h3 id="controller">Can I play with a controller?</h3>
+<p>In Portal, yes. Every page works with a controller: Xbox controllers directly, PlayStation and Switch controllers through Steam Input. Started from Steam Big Picture or on a Steam Deck, Portal opens full screen and large, and text fields bring up an on-screen keyboard. Minecraft: Java Edition itself has no controller support, so for the game, add a controller mod made for your Minecraft version from Discover. <a class="link" href="/minecraft-steam-deck-controller">Set up a controller or Steam Deck</a></p>
+
+<h3 id="update">How do I update Portal Launcher?</h3>
+<p>Portal checks for a new version once a day and tells you when there is one. Updating replaces the launcher and leaves your instances, settings and accounts alone. From version 2.0.1 or earlier, the built-in updater cannot make the step to {{release.version}}: download the installer and run it once. <a class="link" href="/help/update-or-remove">Update or remove Portal</a></p>
+
+<h3 id="uninstall">How do I uninstall Portal Launcher?</h3>
+<p>Open Windows Settings, then Apps, then Installed apps. Find Portal Launcher and choose Uninstall. Your instances, with their worlds, are in a separate folder, <code>%APPDATA%\PortalLauncher</code>. Copy anything you want to keep before you delete that folder. If you used the zip instead of the installer, delete the folder you unzipped.{{#release.dmg}} On a Mac, drag Portal Launcher from Applications to the Trash; your data is in <code>~/Library/Application Support/PortalLauncher</code>.{{/release.dmg}}{{#release.appimage}} On Linux, delete the AppImage; your data is in <code>~/.local/share/PortalLauncher</code>.{{/release.appimage}} <a class="link" href="/help/update-or-remove">Update or remove Portal</a></p>
+
+<h3 id="data">Does Portal collect data about me?</h3>
 {{^accounts}}<p>No. The launcher has no telemetry, no analytics and no ads, and it does not report what you do. It talks only to the services it needs to do its job, such as Microsoft, Modrinth, CurseForge and GitHub. <a class="link" href="/help/what-is-sent">What Portal sends, and to whom</a></p>{{/accounts}}
 {{#accounts}}<p>The launcher has no ads and no trackers, and it works without a Portal account. With an account, Portal stores what the features you use need, such as your Minecraft name, your friends and what you choose to sync. Your friends can see when you are online and what you are playing unless you turn that off in your account. Play statistics are kept with the account until you turn them off. <a class="link" href="/privacy">Privacy</a></p>{{/accounts}}
 <p>One thing to know: if you sign in to Modrinth in the launcher, your Modrinth friends can see when Portal is open and the name of the instance you are playing. That is on from the start. To hide the name, turn off <strong>What I am playing</strong> in Settings, under Sharing and privacy. To not be seen at all, sign out of Modrinth. <a class="link" href="/help/friends">Friends</a></p>
 
-<h2 id="modrinth-account">Do I need a Modrinth account?</h2>
-<p>No. Making instances, adding and updating mods, the wardrobe and everything else you do alone work without one. {{^accounts}}You need a free Modrinth account only to share a pack, to join one, or to use the friends list.{{/accounts}}{{#accounts}}You need a free Modrinth account only to share a pack or to join one. Friends come with your Portal account.{{/accounts}} <a class="link" href="/help/share-a-pack">Share a pack</a></p>
+<h2>Help</h2>
 
-{{#accounts}}<h2 id="portal-account">Do I need a Portal account?</h2>
-<p>No. The launcher works without one. A Portal account is your Minecraft account, with no password and no email address, and it is there for friends, for syncing your settings between PCs, and for play statistics, which you can turn off. <a class="link" href="/rules">Account rules</a></p>
-
-{{/accounts}}<h2 id="update">How do I update Portal Launcher?</h2>
-<p>Portal checks for a new version once a day and tells you when there is one. Updating replaces the launcher and leaves your instances, settings and accounts alone. From version 2.0.1 or earlier, the built-in updater cannot make the step to {{release.version}}: download the installer and run it once. <a class="link" href="/help/update-or-remove">Update or remove Portal</a></p>
-
-<h2 id="uninstall">How do I uninstall Portal Launcher?</h2>
-<p>Open Windows Settings, then Apps, then Installed apps. Find Portal Launcher and choose Uninstall. Your instances, with their worlds, are in a separate folder, <code>%APPDATA%\PortalLauncher</code>. Copy anything you want to keep before you delete that folder. If you used the zip instead of the installer, delete the folder you unzipped.{{#release.dmg}} On a Mac, drag Portal Launcher from Applications to the Trash; your data is in <code>~/Library/Application Support/PortalLauncher</code>.{{/release.dmg}}{{#release.appimage}} On Linux, delete the AppImage; your data is in <code>~/.local/share/PortalLauncher</code>.{{/release.appimage}} <a class="link" href="/help/update-or-remove">Update or remove Portal</a></p>
-
-<h2 id="discord">Is there a Portal Launcher Discord?</h2>
+<h3 id="discord">Is there a Portal Launcher Discord?</h3>
 <p>Yes. The <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a> is where to ask questions, find people to play a pack with, share what you have built, and talk to the person who makes Portal.</p>
 
-<h2 id="help">Where do I report a bug or ask for help?</h2>
+<h3 id="help">Where do I report a bug or ask for help?</h3>
 <p>For a quick question, ask in the <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a>. For a bug, open an <a class="link" href="https://github.com/{{config.repo}}/issues">issue on GitHub</a>. Say what you did, what you expected and what happened instead, and add the game's log and your version of Portal. If the game crashed, try <a class="link" href="/help/fix-a-crash">Fix a crash</a> first. Please do not ask the Prism Launcher community: Portal is a separate project, and they cannot fix it. <a class="link" href="/help/get-help">Get help</a></p>
 
-<h2 id="security">I found a security problem. Where does it go?</h2>
+<h3 id="security">I found a security problem. Where does it go?</h3>
 <p>Not in a public issue, please. Report it privately, through GitHub's <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> page or by writing to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>, so it can be fixed before anybody else reads about it.</p>
 </div></div>

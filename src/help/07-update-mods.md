@@ -1,4 +1,5 @@
 title: Update mods safely
+seo: Review, Hold and Undo Mod Updates in Portal Launcher
 section: Mods and packs
 description: See what an update changes before you take it, hold a mod where it is, and undo an update that made things worse.
 keywords: updates, upgrade, changelog, review, hold, pin a version, skip, undo, roll back, downgrade, history, modpack update, rollback, safe update
@@ -31,3 +32,5 @@ A modpack you installed from Modrinth or CurseForge tells you when its author pu
 ## Shared packs
 
 A pack somebody shares with you is updated by its owner. See [Join a pack](/help/join-a-pack).
+
+[How to update Minecraft mods without breaking a pack](/update-minecraft-mods) covers what to check first, in any launcher.

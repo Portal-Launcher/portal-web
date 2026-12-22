@@ -1,4 +1,5 @@
 title: Move your instances and data
+seo: Move Portal Launcher Data to Another Drive
 section: Make it yours
 description: Keep instances on another drive, find where Portal stores everything, and run Portal with its data beside it.
 keywords: move instances, another drive, d drive, second drive, external drive, usb, instance folder, data folder, appdata, where are my files, portable, portable.txt, change location, c drive full, onedrive

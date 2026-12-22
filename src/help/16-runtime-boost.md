@@ -1,6 +1,7 @@
 title: Runtime boost
+seo: Runtime Boost: Faster Starts in Portal Launcher
 section: Your game
-description: A switch on each instance that tunes Java, the graphics card choice and the game's process, can add performance mods, and times how long the game takes to start.
+description: One switch on each instance tunes Java, the graphics card choice and the game's process, and times how long Minecraft takes to start.
 keywords: fps, lag, slow, stutter, performance, optimize, faster, sodium, lithium, performance mods, graphics card, gpu, laptop, startup time, garbage collector, steadier frames, portal runtime, low fps, more fps
 ---
 **Runtime boost** is a switch, off until you turn it on. When it is on, Portal sets a few things up each time the game starts, and measures how long the start takes. The log calls it Portal Runtime.

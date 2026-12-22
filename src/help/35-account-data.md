@@ -1,4 +1,5 @@
 title: Download or delete your account data
+seo: Download or Delete Your Portal Launcher Data
 section: Help and safety
 description: Get everything Portal stores about your account in one file, delete only your statistics, or delete the whole account.
 keywords: delete account, close account, remove my data, erase, download my data, export my data, data request, gdpr, right to be forgotten, delete statistics, what is stored
