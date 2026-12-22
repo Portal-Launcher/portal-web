@@ -23,24 +23,39 @@ const stem = (w) => {
   }
   return w;
 };
-export const norm = (s) =>
-  String(s ?? "")
+// In another language the endings are its own, so they are left alone, but accents are not needed to find a word:
+// "telecharger" finds "télécharger", "strasse" finds "Straße" and "еще" finds "ещё". Only Latin letters lose their
+// accents. Japanese and Korean marks are part of the letter (が is not か), so those scripts are left as they are.
+const plain = (s) =>
+  s
+    .replace(/ß/g, "ss")
+    .replace(/ё/g, "е")
+    .normalize("NFD")
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC");
+export const norm = (s, lang = "en") => {
+  s = String(s ?? "")
     .toLowerCase()
-    .replace(/['\u2019]/g, "")
-    .replace(/[a-z0-9]+/g, stem);
-export const prep = (it) => ({
-  ...it,
-  n: {
-    t: norm(it.t),
-    d: norm((it.d ?? "") + " " + (it.sec ?? "")),
-    k: String(it.k ?? "")
-      .split(String(it.k ?? "").includes(",") ? "," : /\s+/)
-      .map((x) => norm(x).trim())
-      .filter(Boolean),
-    h: (it.h ?? []).map((x) => norm(x[0])),
-    x: norm(it.x),
-  },
-});
+    .replace(/['\u2019]/g, "");
+  return lang === "en" ? s.replace(/[a-z0-9]+/g, stem) : plain(s);
+};
+export const prep = (it, lang = "en") => {
+  // a page that is not in this language yet is listed in English, and matched the English way
+  const n = (s) => norm(s, it.l ?? lang);
+  return {
+    ...it,
+    n: {
+      t: n(it.t),
+      d: n((it.d ?? "") + " " + (it.sec ?? "")),
+      k: String(it.k ?? "")
+        .split(/[,\u3001\uff0c\u060c]/.test(String(it.k ?? "")) ? /[,\u3001\uff0c\u060c]/ : /\s+/)
+        .map((x) => n(x).trim())
+        .filter(Boolean),
+      h: (it.h ?? []).map((x) => n(x[0])),
+      x: n(it.x),
+    },
+  };
+};
 
 // Every word has to be found. A title counts for most, then a keyword, a heading, the description, the text.
 // An entry whose title or keyword is the whole of what was typed goes to the top.
@@ -48,7 +63,8 @@ export function score(it, words, whole) {
   let sum = 0;
   const { t, d, k, h, x } = it.n;
   for (const w of words) {
-    const at = new RegExp("(^|[^a-z0-9])" + w.replace(/[^\w]/g, "\\$&"));
+    // where a word starts: after anything that is not a letter or a digit, in any script
+    const at = new RegExp("(^|[^\\p{L}\\p{N}])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "u");
     const s = t.startsWith(w)
       ? 14
       : at.test(t)

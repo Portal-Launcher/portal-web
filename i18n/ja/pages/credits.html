@@ -1,0 +1,73 @@
+source: 150bda5e
+title: クレジットとライセンス
+keywords: オープンソース, ライセンス, gpl, サードパーティ, 帰属表示, クレジット, prism launcher, multimc, フォント, アイコン, qt, license
+description: Portal Launcherのベースになったプロジェクト、一緒に配布されるライブラリ、それぞれのライセンス。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">クレジットとライセンス</h1>
+<p class="lead">Portalは、たくさんの人の仕事の上に成り立っています。ここでは、誰が何を作り、どのライセンスで公開しているかを紹介します。</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Portal Launcher</h2>
+<p>Portal Launcherは、GNU General Public License バージョン3のもとで公開されているフリーソフトウェアです。このライセンスに従って、使用、研究、変更、共有ができます。<a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/LICENSE">ライセンスを読む</a>、または<a class="link" href="https://github.com/{{config.repo}}">ソースコードを読む</a>。</p>
+<p>Portalの名前、ロゴ、バナーはこのプロジェクトに属し、このライセンスの対象外です。</p>
+
+<h2>ルーツ</h2>
+<p>Portalは<a class="link" href="https://prismlauncher.org">Prism Launcher</a>のフォークで、できることのほとんどはPrismの成果です。Prism Launcherは<a class="link" href="https://polymc.org">PolyMC</a>のフォークで、PolyMCは<a class="link" href="https://multimc.org">MultiMC</a>のフォークです。このランチャー一族はMultiMCから始まりました。</p>
+<div class="table"><table>
+<thead><tr><th>プロジェクト</th><th>ライセンス</th></tr></thead>
+<tbody>
+<tr><td>Prism Launcher</td><td>GPL-3.0。Copyright 2022 to 2026, Prism Launcher Contributors.</td></tr>
+<tr><td>PolyMC</td><td>GPL-3.0。Copyright 2021 to 2022, PolyMC Contributors.</td></tr>
+<tr><td>MultiMC</td><td>Apache License 2.0。Copyright 2013 to 2021, MultiMC Contributors.</td></tr>
+</tbody></table></div>
+<p>これらの著作権表示はすべてPortalのソースに残してあります。Portalは、Minecraft、Modローダー、Javaのバージョン一覧にもPrism Launcherのメタデータサーバーを使っています。</p>
+<p>PortalはPrism Launcherプロジェクトの公認を受けたものではなく、提携もしていません。Portalで何かが壊れていたら、それはPortalの責任で、Prismの責任ではありません。</p>
+<p>Prism LauncherとMultiMCを書いた人たちの名前は、ランチャーの中に載っています。「設定」を開き、「概要」を選んでください。</p>
+
+<h2>ランチャーと一緒に配布されるもの</h2>
+<p>以下はバージョン{{release.version}}のWindows版ダウンロードに含まれています。</p>
+<div class="table"><table>
+<thead><tr><th>コンポーネント</th><th>ライセンス</th></tr></thead>
+<tbody>
+<tr><td>Qt 6.11.2（Qt WebEngineを含む）</td><td>LGPL-3.0。Qt WebEngineはChromiumをベースにしており、Chromiumには独自のライセンスがあります。</td></tr>
+<tr><td>libnbt++</td><td>LGPL-3.0以降。</td></tr>
+<tr><td>rainbow（KDEのKGuiAddonsより）</td><td>LGPL-2.0以降。</td></tr>
+<tr><td>libqrencode</td><td>LGPL-2.1以降。</td></tr>
+<tr><td>qdcss（NilLoaderより）</td><td>LGPL-3.0。</td></tr>
+<tr><td>cmark</td><td>BSD 2-Clause。</td></tr>
+<tr><td>libarchive</td><td>BSD 2-Clause。bzip2、LZ4、liblzma、LZO、Zstandardを組み込んでビルドされており、それぞれに独自のライセンスがあります。</td></tr>
+<tr><td>zlib</td><td>zlibライセンス。</td></tr>
+<tr><td>tomlplusplus</td><td>MIT。</td></tr>
+<tr><td>lionshead</td><td>MIT。</td></tr>
+<tr><td>LocalPeer（QtSingleApplicationより）</td><td>BSD。</td></tr>
+<tr><td>murmur2</td><td>パブリックドメイン。</td></tr>
+<tr><td>ASM 9.10.1（PortalのJavaエージェント内）</td><td>BSD 3-Clause。</td></tr>
+<tr><td>Javaランチャー部分（PolyMCとMultiMCより）</td><td>GPL-3.0（リンク例外付き）。</td></tr>
+<tr><td>PackSquash 0.4.1</td><td>AGPL-3.0。ランチャーの横に置かれる独立したプログラムで、共有する前にリソースパックを小さくします。</td></tr>
+<tr><td>Anton、Inter、JetBrains Monoフォント</td><td>SIL Open Font License 1.1。</td></tr>
+<tr><td>Lucideアイコン</td><td>ISC。</td></tr>
+<tr><td>BreezeとOxygenのアイコン</td><td>LGPL-3.0以降。</td></tr>
+<tr><td>Material Design Icons</td><td>SIL Open Font License 1.1。</td></tr>
+<tr><td>Batchアイコンセット</td><td>独自のライセンス：無料で使えますが、再販売はできません。</td></tr>
+</tbody></table></div>
+<p>表示のほとんどは、ソース内の<a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/COPYING.md">COPYING.md</a>にあります。残りはソース内の各ライブラリの横に置いてあります。<a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>は、Portalが独立したプログラムとして実行するだけなので、独自のライセンスのままです。</p>
+<p>MicrosoftのVisual C++ランタイムはPortalには同梱されていません。インストーラーがMicrosoftからダウンロードします。</p>
+
+<h2>このWebサイト</h2>
+<ul>
+<li><strong>フォント。</strong><a class="link" href="https://github.com/googlefonts/AntonFont">Anton</a>、<a class="link" href="https://rsms.me/inter/">Inter</a>、<a class="link" href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a>。いずれも<a class="link" href="https://openfontlicense.org">SIL Open Font License 1.1</a>のもとで公開されています。Copyright 2020 The Anton Project Authors, 2016 The Inter Project Authors, and 2020 The JetBrains Mono Project Authors. このサイトでは、使う文字だけに絞った軽量版を配信しています。</li>
+<li><strong>アイコン。</strong><a class="link" href="https://lucide.dev">Lucide</a>、ISCライセンス。GitHubのマークはGitHubのものです。</li>
+<li><strong>使用ツール。</strong><a class="link" href="https://esbuild.github.io">esbuild</a>と<a class="link" href="https://marked.js.org">marked</a>。どちらもMITライセンスです。</li>
+<li><strong>ランチャーの画像。</strong>サンプルデータで撮影した、実際のPortalの画面です。</li>
+<li><strong>背景の風景。</strong>ページの背景にある風景は、このサイトのためにAI画像生成ツールで作ったものです。ゲームの画面を撮影したものではありません。</li>
+<li><strong>サウンド。</strong>このサイトのためにAIサウンド生成ツールで作ったものです。オンにするまではオフです。</li>
+<li><strong>サイト自体のコード。</strong>GPL-3.0。<a class="link" href="https://github.com/Portal-Launcher/portal-web">専用のリポジトリ</a>にあります。</li>
+</ul>
+
+<h2>Minecraft</h2>
+<p>ホームページで試着できる9つのプレイヤースキン（Steve、Alex、Ari、Efe、Kai、Makena、Noor、Sunny、Zuri）はMinecraftのデフォルトスキンで、Mojangに帰属します。</p>
+<p>MinecraftはMojangの商標です。このサイトに出てくるほかの名前（Modrinth、CurseForge、Microsoft、GitHubなど）は、それぞれの所有者に帰属します。</p>
+<p><strong>Minecraft公式の製品ではありません。MojangおよびMicrosoftの承認を受けたものではなく、関係もありません。</strong></p>
+</div></div>

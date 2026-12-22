@@ -1,0 +1,58 @@
+title: How to update Minecraft mods without breaking your pack
+seo: How to Update Minecraft Mods Safely
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: update minecraft mods, how to update mods, update all mods at once, minecraft mod updater, undo mod update, mod update broke modpack, roll back mod version, modrinth update mods, curseforge update mods, mod manager
+description: Update Minecraft mods safely: back up your world, read what changes, update, test, and know how to undo it. By hand, or all at once in Portal Launcher.
+lead: To update Minecraft mods safely, back up your world, read what each update changes, replace the old files with versions for the same Minecraft and mod loader, and test before you play. Portal Launcher checks every mod at once, shows you the changes, and can undo an update that goes wrong.
+group: mods
+order: 3
+card: Update mods without breaking the pack
+say: Read it first, take what you want, and undo what you don't.
+pic: c-update
+picalt: Eight updates waiting in a pack, above its list of mods.
+shot: c-update
+shotalt: A pack in Portal that says 8 updates are waiting, above its list of mods.
+go: /help/update-mods|Updating in Portal
+end: Go on, press Update.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks play-modpacks-with-friends
+---
+<div class="gd">
+<h2>Update all your mods at once</h2>
+<ol class="steps">
+<li><strong>Back up your world</strong>On the Worlds tab, press Back up. Or have Portal do it before every launch.</li>
+<li><strong>Press Review</strong>Portal has already checked Modrinth and CurseForge. Each update shows the version you have, the one you would get, and what its author says changed.</li>
+<li><strong>Untick what you'd rather leave</strong>Then update the rest, or take the lot.</li>
+<li><strong>Play, and look around</strong>If something is wrong, open the History and undo it. The mod goes back to the file it was before.</li>
+</ol>
+<figure class="fig"><div class="shot">{{img p-mods sizes="(max-width: 1100px) 92vw, 900px" alt="The top of a mod list that says 8 updates are waiting, with Review and Update all 8 buttons."}}</div><figcaption>Cherry Valley has eight updates waiting. Review shows what each one changes.</figcaption></figure>
+
+<h2>Update mods by hand</h2>
+<ol class="steps">
+<li><strong>Copy the saves folder somewhere safe</strong>Your worlds are in it.</li>
+<li><strong>Check each mod's page</strong>Look for a newer file for the same Minecraft version and the same loader, and read its changelog.</li>
+<li><strong>Swap the files</strong>Take the old jar out of the mods folder before you put the new one in. Two versions of one mod stop the game from starting.</li>
+<li><strong>Update what it depends on</strong>A new version often needs a newer library mod.</li>
+</ol>
+
+<h2>Keep control of each mod</h2>
+<dl class="points">
+<div><dt>Hold it</dt><dd>Found the version that works? Hold the mod there, and Portal stops offering new ones until you let go.</dd></div>
+<div><dt>Skip one version</dt><dd>If 2.3 is broken, skip only 2.3. You are offered 2.4 when it comes.</dd></div>
+<div><dt>Undo from the history</dt><dd>Every add, update and removal is written down, and can be taken back.</dd></div>
+<div><dt>Go back to what worked</dt><dd>After a crash, return to the last set of mods that ran.</dd></div>
+</dl>
+
+<h2>Update a modpack somebody else made</h2>
+<p>Wait for the author's update instead of updating its mods one by one. The versions were chosen to work together. Portal tells you when a new version of the pack is out and updates it as one piece.</p>
+<p>If the pack is one your friends share, test the update yourself and then push it, so everybody gets the version you know works. <a class="link" href="/play-modpacks-with-friends">Share a pack with friends</a></p>
+
+<h2>Common questions</h2>
+<h3>Can I update mods in the middle of a world?</h3>
+<p>Usually, yes, with a backup first. Read the changelog of any mod that adds blocks, items or world generation, since those are the ones that can change a world.</p>
+<h3>How do I move my mods to a newer Minecraft version?</h3>
+<p>Each mod needs a file made for that version. In Portal, copy the instance, change the copy's Minecraft version in its Settings, and Portal lists the mods that no longer fit. A world opened in a newer Minecraft can't go back. <a class="link" href="/help/manage-instances">Change an instance's version</a></p>
+<h3>The game crashes after an update. How do I go back?</h3>
+<p>In Portal, undo the last update from the pack's Overview. By hand, put the old jar back. To see which mod did it, use <a class="link" href="/fix-minecraft-modpack-crash#read">the crash reader</a>.</p>
+</div>

@@ -1,4 +1,5 @@
 title: Trouble signing in
+seo: Can't Sign In to Minecraft in Portal Launcher: Fixes
 section: Help and safety
 description: What to do when Portal cannot sign in to your Microsoft account, says the account has no game, or asks you to sign in again.
 keywords: login, log in, sign in, cant sign in, can't sign in, signing in did not work, microsoft account, xbox, xbox live profile, xsts, 2148916233, 2148916238, 2148916229, child account, underage, family, guardian, game pass, bedrock, does not own, no game on this account, profile name, no minecraft profile, code expired, wrong account, microsoft.com/link, offline, play offline, refresh, check sign-in, sign-in expired, sign in again

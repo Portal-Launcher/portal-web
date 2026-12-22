@@ -1,6 +1,7 @@
 title: Join a pack
+seo: Join a Shared Modpack in Portal Launcher
 section: Accounts and friends
-description: Take an invite to a shared pack, and what happens when its owner updates it.
+description: Open an invite to a shared modpack in Portal Launcher, see what is in it before you install it, and get its updates from the owner.
 keywords: invite, invite link, modrinth.com/share, portal link, accept, shared instances, pack update, get update, leave a pack, optional mods, friend's modpack
 ---
 ## From a link

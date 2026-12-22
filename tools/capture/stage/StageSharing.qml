@@ -30,13 +30,26 @@ QtObject {
         property bool updateAvailable: true; property bool ownerUploading: false
         property var optionalMods: []; property bool shareCrashes: false; property var health: ({ total: 0 }); property string busy: ""; property double progress: 0; property string stage: ""
     }
+    // the same pack from the other side: what a friend sees after Marlow pushes
+    property QtObject friendView: QtObject {
+        property string packId: "p3"; property string instanceId: "cogs-and-copper"; property string name: "Cherry Valley SMP"; property string role: "member"
+        property string ownerId: "me"; property string ownerName: "Marlow"; property url ownerAvatar: s.face("makena")
+        property var members: [s.member("me", "Marlow", "makena", "owner"), s.member("u1", "Novaa", "ari"), s.member("u2", "KelpForest", "kai"), s.member("u3", "brickmason_", "efe"), s.member("u8", "Juniper", "alex")]
+        property bool membersKnown: true; property var pending: []
+        property string link: ""; property double linkExpires: 0; property int linkDays: 7; property int linkUses: 0; property int linkMaxUses: 10; property bool linkBusy: false
+        property int version: 14; property double lastPush: Date.now() - 60000; property string lastChangelog: ""
+        property var changes: ({ added: [], updated: [], removed: [] }); property int changeCount: 0; property bool changesKnown: true
+        property var update: ({ version: 15, added: s.mine.changes.added, updated: s.mine.changes.updated, removed: [], size: 5900000 })
+        property bool updateAvailable: true; property bool ownerUploading: false
+        property var optionalMods: []; property bool shareCrashes: false; property var health: ({ total: 0 }); property string busy: ""; property double progress: 0; property string stage: ""
+    }
     property var packs: StageFriends.faces.length === 0 ? [] : [mine, theirs]
     property int updateCount: 1
     property int unpushedCount: 1
     property QtObject job: QtObject { property string instanceId: ""; property string phase: "idle"; property bool active: false; property var files: null; property int fileCount: 0; property int doneCount: 0; property int fileIndex: 0; property double sent: 0; property double total: 0; property double progress: 0; property double speed: 0; property int secondsLeft: 0; property string stage: ""; property string error: ""; property string failedFile: ""; property int skippedDisabled: 0; property var result: null }
     property var capabilities: ({ memberVersions: false, crashReports: false, health: false, crashes: false, optional: true, autoPush: true, linkUses: true })
     signal changed()
-    function byId(id) { return packs.find(p => p.packId === id) || null }
+    function byId(id) { return id === "p3" ? friendView : packs.find(p => p.packId === id) || null }
     function packFor(i) { const id = typeof i === "string" ? i : i ? i.instanceId || i.id : ""; return packs.find(p => p.instanceId === id) || null }
     function manifest(i) { return null }
     function invite(p, ids) {} function cancelInvite(p, id) {} function copyLink(p) {} function setLink(p, a, b) {} function setOptional(a, b, c) {} function setShareCrashes(a, b) {}

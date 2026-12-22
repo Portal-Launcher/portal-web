@@ -2,7 +2,7 @@
 
 > Portal Launcher is a free, open-source launcher for Minecraft: Java Edition, for {{os.names}}, made for playing modpacks with friends. One person updates a shared modpack, and everyone else's copy is brought up to date the next time they press Play. It installs modpacks and mods from Modrinth and CurseForge, and runs Fabric, Forge, NeoForge and Quilt. It is built on Prism Launcher and licensed GPL-3.0.
 
-Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company behind it. It is not affiliated with Mojang, Microsoft or the Prism Launcher project, and it is not related to Valve's game Portal.
+Portal Launcher is made by Tinsley Devers (ZambieD). It is not affiliated with Mojang, Microsoft or the Prism Launcher project, and it is not related to Valve's game Portal.
 
 ## Facts
 
@@ -28,7 +28,10 @@ Portal Launcher is made by Tinsley Devers (ZambieD), as a hobby, with no company
 {{/accounts}}- Crash help: after a crash, Portal says what went wrong in one sentence and puts the fix on a button. When the log does not say, it finds the mod that breaks the game by turning off half the mods at a time.
 - Mod updates you can review before taking them, hold at a version, skip one version of, and undo from a history.
 - One copy on disk of each mod, resource pack or shader file that several instances use.
-- A wardrobe for skins and capes, with a 3D model, a pixel painter and saved outfits.
+- A wardrobe for skins and capes, with a 3D model, a pixel painter, and outfits that can be tied to a pack.
+- World backups, by hand or before every launch, and a restore that can itself be undone.
+- A server list for each instance, with ping and player counts, and joining without the title screen.
+- Works with a controller on every page, from Steam Big Picture and on a Steam Deck.
 - Imports instances from Prism Launcher, MultiMC, PolyMC, the Modrinth App, CurseForge, the official Minecraft Launcher, GDLauncher, ATLauncher, XMCL and Technic. The other launcher keeps its own copy.
 - {{^accounts}}No telemetry and no analytics.{{/accounts}}{{#accounts}}No ads and no third-party analytics. Without a Portal account nothing is reported. With one, the player's play statistics (sessions, packs, and Minecraft's own counts from their worlds and servers) are kept with the account for their year in review, until they turn them off.{{/accounts}} Every service the launcher talks to is listed at https://portallauncher.com/help/what-is-sent
 
@@ -58,18 +61,27 @@ The text of every page on this site, in one file: https://portallauncher.com/llm
 - [Questions and answers](https://portallauncher.com/faq)
 - [Share a pack with friends](https://portallauncher.com/help/share-a-pack)
 - [Friends](https://portallauncher.com/help/friends)
-{{#accounts}}- [Friends on Portal, and joining their worlds](https://portallauncher.com/help/portal-friends)
+{{#accounts}}- [Friend requests, privacy, and joining worlds](https://portallauncher.com/help/portal-friends)
 {{/accounts}}- [Play Minecraft modpacks with friends](https://portallauncher.com/play-modpacks-with-friends)
-- [Moving from Prism Launcher or MultiMC](https://portallauncher.com/move-from-prism-launcher)
-- [A free CurseForge app alternative](https://portallauncher.com/curseforge-app-alternative)
-- [Minecraft launchers compared: Portal Launcher, the CurseForge app, the Modrinth App, Prism Launcher and the Minecraft Launcher](https://portallauncher.com/compare)
+- [Every feature](https://portallauncher.com/features)
+- [How to install Minecraft modpacks](https://portallauncher.com/install-minecraft-modpacks)
+- [How to install mods in Minecraft Java](https://portallauncher.com/install-minecraft-mods)
+- [How to update Minecraft mods without breaking a pack](https://portallauncher.com/update-minecraft-mods)
+- [Which mod is crashing Minecraft, with a crash log reader that runs in the browser](https://portallauncher.com/fix-minecraft-modpack-crash)
+- [How to allocate more RAM to Minecraft, and how much](https://portallauncher.com/allocate-more-ram-to-minecraft)
+- [How to change a Minecraft skin](https://portallauncher.com/minecraft-skins-and-capes)
+- [Modded Minecraft on Steam Deck](https://portallauncher.com/minecraft-steam-deck-controller)
+{{#accounts}}- [Play Minecraft Java with friends without a server](https://portallauncher.com/join-a-friends-world)
+{{/accounts}}- [Import Prism Launcher and MultiMC instances](https://portallauncher.com/move-from-prism-launcher)
+- [CurseForge modpacks without the CurseForge app](https://portallauncher.com/curseforge-app-alternative)
+- [CurseForge vs Modrinth vs Prism vs Portal, in one table](https://portallauncher.com/compare)
 - [The best Minecraft launcher for 2026](https://portallauncher.com/best-minecraft-launcher)
 - [The best Minecraft launcher for playing with friends](https://portallauncher.com/best-minecraft-launcher-for-friends)
 - [Portal Launcher vs the Modrinth App](https://portallauncher.com/portal-vs-modrinth-app)
 - [Portal Launcher vs Prism Launcher](https://portallauncher.com/portal-vs-prism-launcher)
 - [Portal Launcher vs GDLauncher](https://portallauncher.com/portal-vs-gdlauncher)
-- [Modrinth Shared Instances in a Prism-style launcher](https://portallauncher.com/modrinth-shared-instances)
-- [A Minecraft launcher with no ads](https://portallauncher.com/minecraft-launcher-without-ads)
+- [Modrinth Shared Instances, explained](https://portallauncher.com/modrinth-shared-instances)
+- [Minecraft launchers with no ads](https://portallauncher.com/minecraft-launcher-without-ads)
 - [Every guide and comparison](https://portallauncher.com/guides)
 - [Press kit: logos, screenshots and facts](https://portallauncher.com/press)
 - [Fix a crash](https://portallauncher.com/help/fix-a-crash)

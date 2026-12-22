@@ -1,6 +1,7 @@
 title: Export and import a pack
+seo: Move a Modpack or World to Another PC - Portal Launcher
 section: Mods and packs
-description: Save an instance as one file to back it up or send it to somebody, and open a pack file, link or share code that somebody sent you.
+description: Save a Minecraft instance with its worlds as one file, move it to another PC, and open a .mrpack, CurseForge zip, link or share code in Portal.
 keywords: export, import, mrpack, modrinth pack, curseforge zip, share code, pack file, backup an instance, move to another pc, new computer, send a modpack, link
 ---
 An instance can be saved as a single file, and a pack file can be turned back into an instance. Use this to move to a new PC, to keep a copy, or to hand a pack to somebody who is not in your [shared pack](/help/share-a-pack).

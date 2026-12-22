@@ -11,6 +11,25 @@ import { build as bundle } from "esbuild";
 import { Marked } from "marked";
 import { installerSound } from "./tools/installer.mjs";
 import { safe } from "./tools/notes.mjs";
+import {
+  COOKIE,
+  ENGLISH,
+  LANGS,
+  catalog,
+  compare,
+  extraHeaders,
+  fill,
+  flaws,
+  forms,
+  headOf,
+  ours,
+  parts,
+  route,
+  rules,
+  slug,
+  words as wordsOf,
+  wordsFor,
+} from "./tools/_i18n.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)),
   src = join(root, "src"),
@@ -66,7 +85,7 @@ function sound(r) {
 }
 // What the pages say about the systems Portal runs on, from what the newest release has.
 // PORTAL_PLATFORMS=all previews the pages as they will be once a release has the Mac and Linux builds.
-function systems(rel) {
+function systems(rel, L = ENGLISH) {
   const all = process.env.PORTAL_PLATFORMS === "all",
     mac = all || rel.mac,
     linux = all || rel.linux;
@@ -76,8 +95,12 @@ function systems(rel) {
     linux,
     every: mac && linux,
     windowsOnly: !mac && !linux,
-    // "Windows", "Windows and Linux", "Windows, macOS and Linux"
-    names: names.length > 2 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names.join(" and "),
+    // "Windows", "Windows and Linux", "Windows, macOS and Linux"; in another language, the way it puts a list
+    names: !L.source
+      ? new Intl.ListFormat(L.bcp47, { type: "conjunction" }).format(names)
+      : names.length > 2
+        ? names.slice(0, -1).join(", ") + " and " + names.at(-1)
+        : names.join(" and "),
     // for SoftwareApplication's operatingSystem
     schema: names.join(", "),
   };
@@ -198,15 +221,19 @@ async function history() {
       .join("")
       .replace(/^## What's new[ \t]*\n/m, "");
   const m = safe(),
-    day = longDay,
-    shown = list.filter((x) => /^\d+\.\d+\.\d+$/.test(x.version) && /^\d{4}-\d\d-\d\d$/.test(x.date));
+    shown = list.filter((x) => /^\d+\.\d+\.\d+$/.test(x.version) && /^\d{4}-\d\d-\d\d$/.test(x.date)),
+    notes = shown.map((x) => m.read(own(x.notes)));
   writeFileSync(join(dist, "releases.json"), JSON.stringify(feed));
-  return shown
-    .map(
-      (x) =>
-        `<article class="rel" id="v${x.version}"><header><h2><a href="#v${x.version}">${x.version}</a></h2><time datetime="${x.date}">${day(x.date)}</time></header><div class="legal rel__notes">${m.read(own(x.notes)) || "<p>No notes.</p>"}<p class="rel__get"><a href="https://github.com/${config.repo}/releases/tag/${/^v?\d+\.\d+\.\d+$/.test(x.tag ?? "") ? x.tag : x.version}">Files and install notes for ${x.version}</a></p></div></article>`,
-    )
-    .join("\n");
+  // The notes are GitHub's, in English, so in another language they say so: they are marked as English for a screen
+  // reader, and the page says in one line that they are shown as they were written. Dates are the page's own.
+  return (L, say) =>
+    (L.source ? "" : `<p class="rels__note">${say("rel.english")}</p>\n`) +
+    shown
+      .map(
+        (x, i) =>
+          `<article class="rel" id="v${x.version}"><header><h2><a href="#v${x.version}">${x.version}</a></h2><time datetime="${x.date}">${longDay(x.date, L)}</time></header><div class="legal rel__notes"${L.source ? "" : ' lang="en"'}>${notes[i] || `<p>${say("rel.none")}</p>`}<p class="rel__get"><a href="https://github.com/${config.repo}/releases/tag/${/^v?\d+\.\d+\.\d+$/.test(x.tag ?? "") ? x.tag : x.version}">${say("rel.files", x.version)}</a></p></div></article>`,
+      )
+      .join("\n");
 }
 // Stars on the launcher's repository, and its downloads: GitHub's own total for every file in every release, the
 // number GitHub's download badge shows. It counts each file fetched, the updater's too, so it is called downloads
@@ -250,8 +277,9 @@ const countDownloads = (releases) =>
     .filter((r) => !r.draft)
     .flatMap((r) => r.assets ?? [])
     .reduce((n, a) => n + (a.download_count ?? 0), 0);
-// 634 as "634", 1000 as "1K" and 12345 as "12K", as GitHub's badge writes them
-const count = (n) => (n >= 1000 ? new Intl.NumberFormat("en-US", { notation: "compact" }).format(n) : String(n));
+// 634 as "634", 1000 as "1K" and 12345 as "12K", as GitHub's badge writes them; in another language, as it shortens a number
+const count = (n, L = ENGLISH) =>
+  n >= 1000 ? new Intl.NumberFormat(L.source ? "en-US" : L.bcp47, { notation: "compact" }).format(n) : String(n);
 
 // What players have said about Portal, from src/testimonials.json. Each one is a real quote from a public place, with
 // who said it and a link to where. The section only shows once there is at least one.
@@ -276,7 +304,7 @@ function lastChanged() {
   const seen = {};
   try {
     let day;
-    for (const l of execFileSync("git", ["log", "--format=@%cs", "--name-only", "--", "src/pages", "src/help"], {
+    for (const l of execFileSync("git", ["log", "--format=@%cs", "--name-only", "--", "src/pages", "src/help", "i18n"], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
@@ -303,8 +331,16 @@ function pictures() {
   usedImg.clear();
   if (existsSync(join(src, "images.json"))) Object.assign(images, JSON.parse(read("images.json")));
 }
-const longDay = (iso) =>
-  new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+// A day as the page's language writes it: December 21, 2026; 21. Dezember 2026; 2026年12月21日
+// (one formatter for each language, made once: making one is far slower than using it)
+const days = {};
+const longDay = (iso, L = ENGLISH) =>
+  (days[L.code] ??= new Intl.DateTimeFormat(L.source ? "en-US" : L.bcp47, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })).format(new Date(iso + "T12:00:00Z"));
 const stamp = (p) => {
   imgVer[p] ??= hash(readFileSync(join(src, p)));
   return `/${p}?v=${imgVer[p]}`;
@@ -334,7 +370,6 @@ const icon = (name, a = {}) =>
     .trim()
     .replace("<svg", `<svg class="icon${a.class ? " " + a.class : ""}" aria-hidden="true"`);
 const attrs = (s) => Object.fromEntries([...s.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? ""]));
-const megabytes = (n) => Math.round(n / 1e6) + " MB";
 // Compares two versions such as 2.1.2 and 2.2.0 by their numbers: below 0 when a is older. A suffix (-beta.1) is left out.
 const newer = (a, b) => {
   const [x, y] = [a, b].map((v) => v.split("-")[0].split(".").map(Number));
@@ -342,40 +377,53 @@ const newer = (a, b) => {
   return 0;
 };
 
-// {{name}} a value, {{> file}} a partial, {{img name …}}, {{icon name}}, {{#flag}}…{{/flag}}, {{^flag}}…{{/flag}}
+// {{name}} a value, {{> file}} a partial, {{img name …}}, {{icon name}}, {{#flag}}…{{/flag}}, {{^flag}}…{{/flag}},
+// {{t.key}} the page's words for key (i18n/<language>/site.json), and {{t.key a b}} the same with a and b for %1 and %2.
+// A picture's words can be the page's too: {{img name say="key"}}.
 function render(text, data) {
   text = text.replace(/\{\{([#^])([\w.]+)\}\}([^]*?)\{\{\/\2\}\}/g, (_, k, key, body) =>
     !!value(key, data) === (k === "#") ? render(body, data) : "",
   );
   return text.replace(/\{\{\s*(>|img|icon)?\s*([\w./-]+)([^}]*)\}\}/g, (_, kind, name, rest) => {
     if (kind === ">") return render(read(`partials/${name}.html`), { ...data, ...attrs(rest) });
-    if (kind === "img") return picture(name, attrs(rest));
+    if (kind === "img") {
+      const a = attrs(rest);
+      if (a.say) a.alt = words(data, a.say);
+      return picture(name, a);
+    }
     if (kind === "icon") return icon(name, attrs(rest));
+    if (name.startsWith("t."))
+      return words(
+        data,
+        name.slice(2),
+        ...rest
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((p) => {
+            const v = value(p, data);
+            if (v === undefined) throw new Error(`nothing called ${p}, for {{${name}}}`);
+            return v;
+          }),
+      );
     const v = value(name, data);
     if (v === undefined) throw new Error(`nothing called ${name}`);
     return v;
   });
 }
 const value = (key, data) => key.split(".").reduce((o, k) => o?.[k], data);
-// The first lines of a page or article: "key: value" until a line of dashes.
-function parts(text) {
-  const [head, ...rest] = text.replace(/\r/g, "").split(/\n---\n/);
-  return [
-    Object.fromEntries(
-      head
-        .split("\n")
-        .filter(Boolean)
-        .map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]),
-    ),
-    rest.join("\n---\n"),
-  ];
+// A page's words for key, with what it fills in for %1, %2. A key the English does not have stops the build: it is a
+// typo, and a page must never show one.
+function words(data, key, ...a) {
+  const s = data.t?.[key];
+  if (s === undefined) throw new Error(`nothing called t.${key} in i18n/${ENGLISH.code}/site.json`);
+  return fill(s, ...a);
 }
 // A page or article with "needs: accounts" or "needs: signpath" in its first lines is built only while that part of
 // the site is on (site.config.mjs).
 const wanted = (meta) => ({ accounts: config.accounts, signpath: config.signPath })[meta.needs] ?? true;
 
 // Fonts are kept for a year by browsers, so their address has to change when they do.
-const preload = {};
 const font = (f) => `/fonts/${f}?v=${hash(readFileSync(join(src, "fonts", f)))}`;
 const assets = {
   name: "assets",
@@ -408,66 +456,128 @@ function stamps() {
             .map((f) => [f, hash(readFileSync(join(src, dir, f)))]),
         )
       : {};
-  return { sound: of("sound"), skins: of("skins"), look: of("img", (f) => f.startsWith("look-")) };
+  return { sound: of("sound"), skins: of("skins"), valley: of("valley"), look: of("img", (f) => f.startsWith("look-")) };
 }
-async function code() {
+// The words a script shows are put in as it is built: t("key") becomes the words for key in the page's own language,
+// t("key", a) the same with a for %1, and plural("key", n) every form of a word that changes with a number that the
+// language has (src/js/_say.js). So a page asks for nothing more to say anything, and each chunk carries only its own
+// words. The words in site.json are HTML, for the pages; a script sets them as text, so &amp; and the like are read
+// back into what they stand for. A key that i18n/en_US/site.json does not have stops the build.
+const unentity = (s) =>
+  s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&(quot|lt|gt|nbsp|amp);/g, (_, e) => ({ quot: '"', lt: "<", gt: ">", nbsp: "\u00a0", amp: "&" })[e]);
+const speaking = (L, said) => ({
+  name: "words",
+  setup(b) {
+    b.onLoad({ filter: /[\\/]src[\\/]js[\\/][^\\/]+\.js$/ }, (a) => {
+      // the one file that fills the words in, and names t() and plural() in its own notes
+      if (/[\\/]_say\.js$/.test(a.path)) return undefined;
+      const say = (k) => {
+        if (!(k in said))
+          throw new Error(`${a.path.split(/[\\/]/).pop()} asks for words called ${k}, which i18n/${ENGLISH.code}/site.json does not have`);
+        return JSON.stringify(unentity(said[k]));
+      };
+      const contents = readFileSync(a.path, "utf8")
+        .replace(/(?<![\w.$])t\("([\w.]+)"(\)|,)/g, (_, k, end) => (end === ")" ? say(k) : `t(${say(k)},`))
+        .replace(/(?<![\w.$])plural\("([\w.]+)",/g, (_, k) => {
+          say(`${k}.other`);
+          return `plural({${forms(L)
+            .map((f) => `${f}:${JSON.stringify(unentity(said[`${k}.${f}`] ?? said[`${k}.other`]))}`)
+            .join(",")}},`;
+        });
+      return { contents, loader: "js" };
+    });
+  },
+});
+// The addresses the scripts name, in the page's language where it has them: the palette's pages, the download page a
+// Mac is sent to, and the search index.
+const NAMED = ["/", "/download", "/help", "/account", "/privacy"];
+// One set of scripts for each language a page is built in, each with its own words in it. The stylesheets are the same
+// in every language (a language's own needs are in a stylesheet of its own, which every language can name), so they
+// are built once, with the English.
+async function code(langs, here, said) {
   const outdir = join(dist, "a");
-  const r = await bundle({
-    // without accounts, their pages are not built, so neither is their code
-    entryPoints: [
-      ...readdirSync(join(src, "css"))
-        .filter((f) => !f.startsWith("_"))
-        .map((f) => `css/${f}`),
-      ...readdirSync(join(src, "js"))
-        .filter((f) => f.endsWith(".js") && !f.startsWith("_"))
-        .map((f) => `js/${f}`),
-    ]
-      .filter((f) => config.accounts || !ACCOUNT_ONLY.includes(f))
-      .map((f) => join(src, f)),
-    outdir,
-    outbase: src,
-    absWorkingDir: root,
-    bundle: true,
-    minify: !serve,
-    format: "esm",
-    splitting: true,
-    metafile: true,
-    target: ["es2022", "chrome111", "safari16.2", "firefox121"],
-    entryNames: "[name]-[hash]",
-    chunkNames: "chunk-[hash]",
-    external: ["/img/*", "/static/*"],
-    logLevel: "warning",
-    plugins: [assets],
-    define: {
-      API: JSON.stringify(config.api),
-      ACCOUNTS: String(config.accounts),
-      MICROSOFT: String(config.accounts && config.microsoft),
-      REPO: JSON.stringify(config.repo),
-      FILES: JSON.stringify(stamps()),
-      // true only in a --demo build, so code meant for the demo is left out of the real site
-      DEMO: String(!!demo),
-    },
-    loader: { ".glsl": "text", ".svg": "text" },
-  });
-  const map = {},
-    name = (file) => "/a/" + file.replace(/\\/g, "/").split("/").pop();
-  // what an entry imports straight away, however deep, so the page can ask for all of it at once
-  const needs = (file, seen = new Set()) => {
-    for (const i of r.metafile.outputs[file]?.imports ?? [])
-      if (i.kind === "import-statement" && !seen.has(i.path)) {
-        seen.add(i.path);
-        needs(i.path, seen);
+  const one = async (L) => {
+    const r = await bundle({
+      // without accounts, their pages are not built, so neither is their code; the account pages are English only
+      entryPoints: [
+        ...(L.source
+          ? readdirSync(join(src, "css"))
+              .filter((f) => !f.startsWith("_"))
+              .map((f) => `css/${f}`)
+          : []),
+        ...readdirSync(join(src, "js"))
+          .filter((f) => f.endsWith(".js") && !f.startsWith("_"))
+          .map((f) => `js/${f}`),
+      ]
+        .filter((f) => (L.source && config.accounts) || !ACCOUNT_ONLY.includes(f))
+        .map((f) => join(src, f)),
+      outdir,
+      outbase: src,
+      absWorkingDir: root,
+      bundle: true,
+      minify: !serve,
+      format: "esm",
+      splitting: true,
+      metafile: true,
+      target: ["es2022", "chrome111", "safari16.2", "firefox121"],
+      entryNames: "[name]-[hash]",
+      chunkNames: "chunk-[hash]",
+      external: ["/img/*", "/valley/*", "/skins/*", "/static/*"],
+      logLevel: "warning",
+      plugins: [assets, speaking(L, said[L.code])],
+      define: {
+        API: JSON.stringify(config.api),
+        ACCOUNTS: String(config.accounts),
+        MICROSOFT: String(config.accounts && config.microsoft),
+        REPO: JSON.stringify(config.repo),
+        FILES: JSON.stringify(stamps()),
+        // true only in a --demo build, so code meant for the demo is left out of the real site
+        DEMO: String(!!demo),
+        // the page's language, for numbers and plurals, and where its pages are (an English page's are where they are)
+        LANG: JSON.stringify(L.bcp47),
+        AT: JSON.stringify(
+          Object.fromEntries(
+            [...NAMED.map((p) => [p, here(L, p)]), ["/search.json", L.prefix + "/search.json"]].filter(([p, to]) => p !== to),
+          ),
+        ),
+      },
+      loader: { ".glsl": "text", ".svg": "text" },
+    });
+    const map = {},
+      ahead = {},
+      name = (file) => "/a/" + file.replace(/\\/g, "/").split("/").pop();
+    // what an entry imports straight away, however deep, so the page can ask for all of it at once
+    const needs = (file, seen = new Set()) => {
+      for (const i of r.metafile.outputs[file]?.imports ?? [])
+        if (i.kind === "import-statement" && !seen.has(i.path)) {
+          seen.add(i.path);
+          needs(i.path, seen);
+        }
+      return seen;
+    };
+    for (const [file, o] of Object.entries(r.metafile.outputs))
+      if (o.entryPoint) {
+        const key = o.entryPoint.replace(/^src\//, "").replace(/\\/g, "/");
+        map[key] = name(file);
+        ahead[key] = [...needs(file)].map(name);
       }
-    return seen;
+    return [L.code, { map, ahead }];
   };
-  for (const [file, o] of Object.entries(r.metafile.outputs))
-    if (o.entryPoint) {
-      const key = o.entryPoint.replace(/^src\//, "").replace(/\\/g, "/");
-      map[key] = name(file);
-      preload[key] = [...needs(file)].map(name);
-    }
-  return map;
+  const done = Object.fromEntries(await Promise.all(langs.map(one)));
+  for (const L of langs) for (const [k, v] of Object.entries(done[ENGLISH.code].map)) if (k.startsWith("css/")) done[L.code].map[k] = v;
+  return done;
 }
+// A size in megabytes, as the page's language writes one: 55 MB, 55 Mo, 55 МБ
+const megabytes = (n, L = ENGLISH) =>
+  new Intl.NumberFormat(L.source ? "en-US" : L.bcp47, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 }).format(
+    Math.round(n / 1e6),
+  );
+// How wide a title reads in a search result: a Chinese, Japanese or Korean character takes the room of two letters
+const width = (s) =>
+  [...s].reduce((n, c) => n + (/[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]/.test(c) ? 2 : 1), 0);
 
 let built = false;
 export async function run() {
@@ -479,7 +589,7 @@ export async function run() {
   if (!built) rmSync(dist, { recursive: true, force: true, maxRetries: 8, retryDelay: 120 });
   mkdirSync(dist, { recursive: true });
   built = serve;
-  for (const d of ["fonts", "sound", "skins", "static"])
+  for (const d of ["fonts", "sound", "skins", "static", "valley"])
     if (existsSync(join(src, d))) cpSync(join(src, d), join(dist, d), { recursive: true });
   if (existsSync(join(src, "root"))) cpSync(join(src, "root"), dist, { recursive: true });
   // a page that waits for a part of the site that is off does not have its share picture out before it
@@ -489,7 +599,81 @@ export async function run() {
   ])
     for (const f of existsSync(join(src, dir)) ? readdirSync(join(src, dir)) : [])
       if (!wanted(parts(read(`${dir}/${f}`))[0])) rmSync(join(dist, "static", "og", to(f) + ".jpg"), { force: true });
-  const asset = await code();
+
+  // ---- which pages are built in which language ----
+  // Settled before anything is written: every page names its other languages, and its scripts name their pages.
+  // A translation goes out when its English does (needs: and all). One that would show broken (a {{#flag}} without
+  // its end, a tag the page has nothing for) is left out with a warning, and its page stays English in that language;
+  // one with a smaller problem, or made from older English, still goes out, and is named here so it gets fixed.
+  const cat = catalog(),
+    english = cat.english;
+  for (const [k, v] of Object.entries(english.strings)) {
+    const bad = flaws(v);
+    if (bad.length) throw new Error(`i18n/${ENGLISH.code}/site.json: ${k} ${bad.join(", ")}`);
+  }
+  const pagePath = (name) => (name === "index" ? "/" : "/" + name);
+  const enPages = readdirSync(join(src, "pages"))
+      .filter((f) => f.endsWith(".html"))
+      .map((f) => {
+        const [head, body] = parts(read(`pages/${f}`));
+        return { name: f.replace(/\.html$/, ""), file: f, head, body };
+      })
+      .filter((p) => wanted(p.head)),
+    enArticles = (existsSync(join(src, "help")) ? readdirSync(join(src, "help")) : [])
+      .filter((f) => f.endsWith(".md"))
+      .sort()
+      .map((f) => ({ file: f, slug: f.replace(/^\d+-/, "").replace(/\.md$/, ""), text: read(`help/${f}`) }))
+      .filter((a) => wanted(parts(a.text)[0]));
+  const plan = {},
+    warnings = [],
+    stale = {};
+  for (const L of LANGS.filter((l) => !l.source)) {
+    const c = cat.langs[L.code],
+      take = (found) =>
+        new Map(
+          [...found].filter(([, tr]) => {
+            if (!wanted(tr.en.meta)) return false;
+            const { problems, serious } = compare(parts(tr.en.text)[1], tr.body, tr.en.meta, tr.meta);
+            if (serious.length) warnings.push(`${tr.file} is not built: it ${serious.join("; ")}`);
+            else if (problems.length) warnings.push(`${tr.file} ${problems.join("; ")}`);
+            if (!tr.current) (stale[L.code] ??= []).push(tr.file.split("/").slice(2).join("/"));
+            return !serious.length;
+          }),
+        );
+    plan[L.code] = { pages: take(c.pages), articles: take(c.articles) };
+    for (const o of c.orphans) warnings.push(`${o} has no English page of that name, so it is not built`);
+  }
+  // each language's pages by their English address: "/", "/download", "/help/install"
+  const has = {
+    [ENGLISH.code]: new Set([...enPages.map((p) => pagePath(p.name)), ...enArticles.map((a) => "/help/" + a.slug)]),
+  };
+  for (const L of LANGS.filter((l) => !l.source))
+    has[L.code] = new Set([...[...plan[L.code].pages.keys()].map(pagePath), ...[...plan[L.code].articles.keys()].map((s) => "/help/" + s)]);
+  // the languages with a page to show; a language with none is not offered anywhere yet
+  const live = LANGS.filter((L) => L.source || has[L.code].size);
+  // where a page is in a language: there if it has been translated, the English page if not
+  const here = (L, p) => (L.source || !has[L.code].has(p) ? p : L.prefix + (p === "/" ? "" : p));
+  const there = (L, p) => L.source || has[L.code].has(p);
+  // each language's words, the English standing in for any it does not have yet
+  const said = {};
+  for (const L of live) {
+    const mine = cat.langs[L.code]?.strings ?? {};
+    said[L.code] = wordsFor(L, mine, english.strings);
+    if (!L.source) {
+      const w = wordsOf(L, mine, english.strings);
+      for (const b of w.broken) warnings.push(`i18n/${L.code}/site.json: ${b}, so the English is used`);
+      for (const k of w.extra)
+        warnings.push(`i18n/${L.code}/site.json: ${k} is not a key the English has, or a form ${L.english} does not use`);
+    }
+  }
+  const sayer =
+    (L) =>
+    (k, ...a) => {
+      if (!(k in said[L.code])) throw new Error(`nothing called ${k} in i18n/${ENGLISH.code}/site.json`);
+      return fill(said[L.code][k], ...a);
+    };
+
+  const asset = await code(live, here, said);
   // the account pages may only call the service the policy names: a build where the two differ would ship pages that cannot sign in
   const policy = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"))
     .headers.flatMap((h) => h.headers)
@@ -514,11 +698,14 @@ export async function run() {
     if (serve) console.warn(m);
     else throw new Error(m);
   }
+  const preload = (f) => `<link rel="preload" href="${font(f)}" as="font" type="font/woff2" crossorigin>`;
   const base = {
     config,
+    // addresses the shared words fill in, as in {{t.art.wrong links.issues}}
+    links: { issues: `https://github.com/${config.repo}/issues` },
     accounts: config.accounts,
     first: "/static/first.js?v=" + hash(readFileSync(join(src, "static", "first.js"))),
-    font: { display: font("Anton-Regular.woff2"), text: font("Inter.woff2") },
+    font: { display: font("Anton-Regular.woff2"), text: font("Inter.woff2"), more: "" },
     release: {
       ...rel,
       setupSize: megabytes(rel.setup.size),
@@ -536,17 +723,48 @@ export async function run() {
       // From 2.2.0 the installers say what a Portal account keeps and have a Play statistics switch. The pages that
       // tell people so wait for that release, and say it the moment it is out.
       asksStatistics: newer(rel.version, "2.2.0") >= 0,
+      // The release after 2.2.0 asks before it sends what helps make Portal better, and keeps it apart from play
+      // statistics. Until it is out, both go under the one switch, and the pages say that.
+      asksHelp: newer(rel.version, "2.2.0") > 0,
     },
     os: systems(rel),
+    lang: ENGLISH,
+    htmlDir: "",
+    t: said[ENGLISH.code],
   };
   const gh = await github();
   base.github = gh && {
     ...gh,
     starsText: count(gh.stars),
+    // a count is shown once it says something good
+    starry: gh.stars >= 25,
     downloadsText: count(gh.downloads),
     repo: `https://github.com/${config.repo}`,
   };
   base.said = testimonials();
+  // the same, in another language: its words, and the release's sizes, dates, counts and systems written its way
+  const bases = { [ENGLISH.code]: base };
+  for (const L of live.filter((l) => !l.source))
+    bases[L.code] = {
+      ...base,
+      lang: L,
+      htmlDir: L.dir === "rtl" ? ' dir="rtl"' : "",
+      t: said[L.code],
+      os: systems(rel, L),
+      // a Russian page's headings and text need their Cyrillic at once, as an English page needs its Latin
+      font: { ...base.font, more: L.script === "Cyrl" ? preload("Inter-Cyrillic.woff2") + preload("Oswald-Bold-Cyrillic.woff2") : "" },
+      release: {
+        ...base.release,
+        setupSize: megabytes(rel.setup.size, L),
+        zipSize: rel.zip ? megabytes(rel.zip.size, L) : "",
+        dmgSize: rel.dmg ? megabytes(rel.dmg.size, L) : "",
+        appimageSize: rel.appimage ? megabytes(rel.appimage.size, L) : "",
+        day: longDay(rel.date, L),
+      },
+      github: base.github && { ...base.github, starsText: count(gh.stars, L), downloadsText: count(gh.downloads, L) },
+      // what players said, in the words they said it in
+      said: base.said.replace('<ul class="said__list"', '<ul class="said__list" lang="en"'),
+    };
   // text files served at the root, such as llms.txt, may use the same values as the pages
   if (existsSync(join(src, "root")))
     for (const f of readdirSync(join(src, "root")).filter((f) => f.endsWith(".txt")))
@@ -567,10 +785,11 @@ export async function run() {
       .replace(/\s+/g, " ")
       .trim();
   const dates = lastChanged();
-  // A share picture per page, made by tools/og.mjs. A page without one shares the site's own.
-  const share = (path) => {
-    const p = `static/og/${path.replace(/\//g, "-")}.jpg`;
-    return stamp(existsSync(join(src, p)) ? p : "static/og.jpg");
+  // A share picture per page, made by tools/og.mjs, in the page's language where one was made (de-download.jpg).
+  // A page without one shares the site's own.
+  const share = (L, path) => {
+    const own = `static/og/${(L.source ? "" : L.path + "-") + path.replace(/\//g, "-")}.jpg`;
+    return stamp(existsSync(join(src, own)) ? own : "static/og.jpg");
   };
   // Structured data a page can ask for with "ld:". The version and systems come from the release, so they keep up by themselves.
   const maker = {
@@ -585,48 +804,44 @@ export async function run() {
       "https://www.curseforge.com/members/zambied/projects",
     ],
   };
-  const app = {
-    "@type": "SoftwareApplication",
-    "@id": `${config.origin}/#app`,
-    name: "Portal Launcher",
-    alternateName: "Portal",
-    description: `A free, open-source Minecraft: Java Edition launcher for ${base.os.names}, made for playing modpacks with friends.`,
-    url: `${config.origin}/`,
-    applicationCategory: "GameApplication",
-    applicationSubCategory: "Minecraft launcher",
-    operatingSystem: base.os.schema,
-    softwareVersion: rel.version,
-    dateModified: rel.date,
-    downloadUrl: `${config.origin}/download`,
-    softwareRequirements: "Minecraft: Java Edition, on a Microsoft account that owns it",
-    // what it does, in the words a search or an answer engine can quote
-    featureList: [
-      "Shared modpacks that stay the same for a group of friends, through Modrinth's Shared Instances",
-      "Mods and modpacks from Modrinth and CurseForge in one search",
-      "Fabric, Forge, NeoForge and Quilt",
-      "Downloads the right Java for each Minecraft version",
-      "A friends list showing who is playing which pack",
-      "Says why the game crashed, with the fix on a button, or finds the mod at fault",
-      "Mod updates you can review, hold, skip and undo",
-      "Imports instances from Prism Launcher, MultiMC, the Modrinth App, CurseForge, GDLauncher, ATLauncher and more",
-      "No ads, no paid tier",
-    ],
-    releaseNotes: `${config.origin}/changelog`,
-    softwareHelp: { "@type": "CreativeWork", url: `${config.origin}/help` },
-    ...(rel.setup?.size ? { fileSize: `${Math.round(rel.setup.size / 1e6)} MB` } : {}),
-    inLanguage: "en",
-    image: `${config.origin}/static/brand/portal-launcher-logo-1024.png`,
-    screenshot: ["home", "discover", "friends", "crash"]
-      .filter((n) => existsSync(join(src, `img/${n}.webp`)))
-      .map((n) => config.origin + stamp(`img/${n}.webp`)),
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    isAccessibleForFree: true,
-    license: "https://www.gnu.org/licenses/gpl-3.0.html",
-    isBasedOn: "https://prismlauncher.org",
-    author: { "@id": maker["@id"] },
-    sameAs: [`https://github.com/${config.repo}`],
-    keywords:
-      "Minecraft launcher, Minecraft: Java Edition, modpacks, play modpacks with friends, shared modpacks, Modrinth, CurseForge, Fabric, Forge, NeoForge, Quilt, Prism Launcher",
+  // The app as one language describes it: the same app, so the same @id, in that language's words and at its pages
+  const appIn = (L) => {
+    const say = sayer(L);
+    return {
+      "@type": "SoftwareApplication",
+      "@id": `${config.origin}/#app`,
+      name: "Portal Launcher",
+      alternateName: "Portal",
+      description: say("ld.app", bases[L.code].os.names),
+      url: `${config.origin}${here(L, "/")}`,
+      applicationCategory: "GameApplication",
+      applicationSubCategory: "Minecraft launcher",
+      operatingSystem: base.os.schema,
+      softwareVersion: rel.version,
+      dateModified: rel.date,
+      downloadUrl: `${config.origin}${here(L, "/download")}`,
+      softwareRequirements: say("ld.requirements"),
+      // what it does, in the words a search or an answer engine can quote
+      featureList: Object.keys(english.strings)
+        .filter((k) => k.startsWith("ld.feature."))
+        .map((k) => say(k)),
+      releaseNotes: `${config.origin}${here(L, "/changelog")}`,
+      softwareHelp: { "@type": "CreativeWork", url: `${config.origin}${here(L, "/help")}` },
+      ...(rel.setup?.size ? { fileSize: `${Math.round(rel.setup.size / 1e6)} MB` } : {}),
+      inLanguage: L.bcp47,
+      image: `${config.origin}/static/brand/portal-launcher-logo-1024.png`,
+      screenshot: ["home", "discover", "friends", "crash"]
+        .filter((n) => existsSync(join(src, `img/${n}.webp`)))
+        .map((n) => config.origin + stamp(`img/${n}.webp`)),
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      isAccessibleForFree: true,
+      license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      isBasedOn: "https://prismlauncher.org",
+      author: { "@id": maker["@id"] },
+      sameAs: [`https://github.com/${config.repo}`],
+      keywords: say("ld.keywords"),
+      publisher: { "@id": `${config.origin}/#project` },
+    };
   };
   // The project as search engines show it, with the logo they put beside it. It is one person's project, so its
   // founder is the maker, and it has no address or phone.
@@ -646,7 +861,6 @@ export async function run() {
     founder: { "@id": maker["@id"] },
     sameAs: [`https://github.com/${config.repo.split("/")[0]}`, `https://github.com/${config.repo}`, config.discord],
   };
-  app.publisher = { "@id": project["@id"] };
   const site = {
     "@type": "WebSite",
     "@id": `${config.origin}/#site`,
@@ -655,74 +869,115 @@ export async function run() {
     url: `${config.origin}/`,
     publisher: { "@id": project["@id"] },
   };
-  const facts = {
-    home: [site, project, app, maker],
-    app: [app, project, maker],
-    person: [maker],
-    brand: [project, maker],
+  const facts = (L) => {
+    const app = appIn(L);
+    return { home: [site, project, app, maker], app: [app, project, maker], person: [maker], brand: [project, maker] };
   };
   // "Portal" alone is also a game, so every title says what this Portal is, once, and no more than it needs to
   // and stays near the 60 characters a search result shows. The brand is set off with a plain hyphen.
-  const full = (t) =>
-    /Portal Launcher/.test(t)
-      ? t
-      : /Minecraft/.test(t) || t.length > 20
-        ? `${t} - Portal Launcher`
-        : `${t} - Portal Launcher, a Minecraft launcher`;
+  const full = (t, L) => (/Portal Launcher/.test(t) ? t : sayer(L)(/Minecraft/.test(t) || width(t) > 20 ? "title.short" : "title.long", t));
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
-  const write = (path, meta, body, extra = {}) => {
-    const css = ["css/site.css", ...(meta.css ? meta.css.split(" ").map((c) => `css/${c}.css`) : [])],
+
+  // A translated page's own links go to its language's pages where there are some, and to the English ones where
+  // not, which then say so (hreflang="en"), so a reader, a screen reader and a search engine all know where the link
+  // goes. A link that already says which language it leads to (the language picker, the note on a translated legal
+  // page) is left as it is. Only the addresses of pages are touched, never a file's.
+  const localize = (html, L) =>
+    html.replace(/<a\s[^>]*>/g, (tag) => {
+      if (/\shreflang="/.test(tag)) return tag;
+      const m = tag.match(/\shref="(\/[^"#?]*)([^"]*)"/);
+      if (!m || !has[ENGLISH.code].has(m[1] || "/")) return tag;
+      return there(L, m[1]) ? tag.replace(m[0], ` href="${here(L, m[1])}${m[2]}"`) : tag.replace(/>$/, ` hreflang="${ENGLISH.bcp47}">`);
+    });
+  // The language picker. Every name is in its own language (lang=), and leads to this page in that language, or, where
+  // the page is not in it yet, to this page in English, which its name says quietly. Its ?lang= sets the cookie that
+  // keeps the choice (vercel.json, from rules() in tools/_i18n.mjs), so a choice works without a script, and once
+  // made, the site no longer goes by the browser's language. A script takes ?lang= back out of the address bar.
+  const picker = (L, p, where) => {
+    if (live.length < 2) return "";
+    const say = sayer(L);
+    const items = live.map((K) => {
+      const in_ = there(K, p),
+        // the page being read keeps its own address, which an invite (/join/…) has and this file cannot know
+        href = esc(`${K === L || (L.source && !in_) ? "" : in_ ? here(K, p) : p}?${COOKIE}=${K.code}`);
+      return {
+        K,
+        in_,
+        a: `<a href="${href}" hreflang="${in_ ? K.bcp47 : ENGLISH.bcp47}" lang="${K.bcp47}"${K === L ? ' aria-current="true"' : ""}${in_ ? "" : ` class="is-later" title="${esc(sayer(K)("lang.later"))}"`}>`,
+      };
+    });
+    if (where === "foot")
+      return `<nav class="langs" aria-label="${esc(say("lang.label"))}"><p class="langs__h" aria-hidden="true">${say("lang.label")}</p><ul>${items.map((i) => `<li>${i.a}${esc(i.K.name)}</a></li>`).join("")}</ul></nav>`;
+    return `<details class="bar__lang" data-langs><summary class="bar__tool" aria-label="${esc(say("lang.button", L.name))}" title="${esc(say("lang.label"))}">${icon("globe")}<span>${L.short}</span></summary><div class="bar__langs">${items.map((i) => `${i.a}<span>${esc(i.K.name)}</span>${i.in_ ? "" : `<small aria-hidden="true">${ENGLISH.short}</small>`}</a>`).join("")}</div></details>`;
+  };
+  // the ids of the headings on each English page, in order, which its translations take for their own headings, so
+  // a link to /help/install#on-a-mac lands in every language
+  const h2ids = {},
+    alternates = {};
+  const write = (L, path, meta, body, extra = {}) => {
+    const A = asset[L.code],
+      say = sayer(L),
+      p = pagePath(path);
+    const css = [`css/${L.sheet}.css`, ...(meta.css ? meta.css.split(" ").map((c) => `css/${c}.css`) : [])],
       js = ["js/site.js", ...(meta.js ? meta.js.split(" ").map((c) => `js/${c}.js`) : [])];
-    for (const f of [...css, ...js]) if (!asset[f]) throw new Error(`${path} asks for ${f}`);
+    for (const f of [...css, ...js]) if (!A.map[f]) throw new Error(`${path} asks for ${f}`);
+    // every language this page is in, English first, and x-default, the page for anybody whose language is not one
+    const langs = live.filter((K) => there(K, p));
     const data = {
-      ...base,
+      ...bases[L.code],
       ...extra,
       ...meta,
-      path: path === "index" ? "/" : "/" + path,
-      canonical: config.origin + (path === "index" ? "/" : "/" + path),
+      path: here(L, p),
+      canonical: config.origin + here(L, p),
+      alternates:
+        langs.length > 1
+          ? [...langs.map((K) => [K.bcp47, here(K, p)]), ["x-default", p]]
+              .map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${config.origin}${u}">`)
+              .join("")
+          : "",
+      ogLocales: langs
+        .filter((K) => K !== L)
+        .map((K) => `<meta property="og:locale:alternate" content="${K.og}">`)
+        .join(""),
+      langs: "<!--langs-->",
+      langMenu: "<!--langmenu-->",
       robots: meta.index === "no" ? '<meta name="robots" content="noindex">' : "",
       bodyClass: meta.body ?? "",
-      styles: css.map((f) => `<link rel="stylesheet" href="${asset[f]}">`).join(""),
+      styles: css.map((f) => `<link rel="stylesheet" href="${A.map[f]}">`).join(""),
       scripts:
-        [...new Set(js.flatMap((f) => preload[f] ?? []))].map((u) => `<link rel="modulepreload" href="${u}">`).join("") +
-        js.map((f) => `<script type="module" src="${asset[f]}"></script>`).join(""),
-      titleFull: path === "index" ? meta.title : full(meta.seo ?? meta.title),
-      og: meta.og ?? share(path),
-      ogAlt: esc(
-        path === "index"
-          ? "Portal Launcher: its pixel portal and the words Step through."
-          : /^Portal Launcher/.test(meta.title)
-            ? meta.title
-            : `Portal Launcher: ${meta.title}`,
-      ),
+        [...new Set(js.flatMap((f) => A.ahead[f] ?? []))].map((u) => `<link rel="modulepreload" href="${u}">`).join("") +
+        js.map((f) => `<script type="module" src="${A.map[f]}"></script>`).join(""),
+      titleFull: path === "index" ? meta.title : full(meta.seo ?? meta.title, L),
+      og: meta.og ?? share(L, path),
+      ogAlt: esc(path === "index" ? say("og.home") : /^Portal Launcher/.test(meta.title) ? meta.title : say("og.page", meta.title)),
     };
     // the day the page itself last changed, which a guide shows under its heading and gives search engines
-    const day = [meta.changed, dates[extra.source]].filter(Boolean).sort().at(-1);
-    data.updated = day ? longDay(day) : "";
+    const day = [meta.changed, dates[extra.source] ?? dates[extra.english]].filter(Boolean).sort().at(-1);
+    data.updated = day ? longDay(day, L) : "";
     data.titleFull = esc(data.titleFull);
     data.description = esc(meta.description ?? "");
     data.head = meta.head ? render(read(`partials/${meta.head}.html`), data) : "";
-    // every plain heading can be linked to, and searched for
-    data.content = render(body, data).replace(
-      /<h2>(.*?)<\/h2>/g,
-      (m, t) =>
-        `<h2 id="${t
-          .replace(/<[^>]+>|&\w+;/g, "")
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "")}">${t}</h2>`,
-    );
+    // every plain heading can be linked to, and searched for; a translation's take the English ones' ids
+    const ids = [];
+    data.content = render(body, data).replace(extra.guide ? /<(h[23])>(.*?)<\/h[23]>/g : /<(h2)>(.*?)<\/h2>/g, (m, h, t) => {
+      const id = (!L.source && h2ids[path]?.[ids.length]) || slug(t, L);
+      ids.push(id);
+      return `<${h} id="${id}">${t}</${h}>`;
+    });
+    if (L.source) h2ids[path] = ids;
     // Each cell of a comparison carries its column's name, which a phone shows beside the value once the table is stacked
-    data.content = data.content.replace(/<div class="compare"[^>]*>\s*<table>[^]*?<\/table>/g, (box) => {
+    data.content = data.content.replace(/<div class="compare[^"]*"[^>]*>\s*<table>[^]*?<\/table>/g, (box) => {
       const head = box.match(/<thead>([^]*?)<\/thead>/)?.[1] ?? "",
         cols = [...head.matchAll(/<th([^>]*)>([^]*?)<\/th>/g)].map((m) => ({ name: text(m[2]), us: /compare__us/.test(m[1]) }));
       return box.replace(/<tr>([^]*?)<\/tr>/g, (row, cells) => {
         let i = 0;
-        return `<tr>${cells.replace(/<(td|th)([^>]*)>/g, (cell, tag, attrs) => {
-          const col = cols[i++];
-          if (tag !== "td" || !col?.name) return cell;
-          return `<td data-label="${esc(col.name)}"${col.us ? ' class="is-us"' : ""}${attrs}>`;
-        })}</tr>`;
+        return `<tr>${cells
+          .replace(/(<td[^>]*>)([^]*?)<\/td>/g, "$1<span>$2</span></td>")
+          .replace(/<(td|th)([^>]*)>/g, (cell, tag, attrs) => {
+            const col = cols[i++];
+            if (tag !== "td" || !col?.name) return cell;
+            return `<td data-label="${esc(col.name)}"${col.us ? ' class="is-us"' : ""}${attrs}>`;
+          })}</tr>`;
       });
     });
     // a long page of plain text gets a list of its headings beside it
@@ -731,24 +986,55 @@ export async function run() {
       data.content = data.content.replace(
         '<div class="wrap"><div class="legal">',
         () =>
-          `<div class="wrap legal-wrap"><nav class="toc" aria-label="On this page"><p class="toc__h">On this page</p>${heads.map((m) => `<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, "")}</a>`).join("")}</nav><div class="legal">`,
+          `<div class="wrap legal-wrap"><nav class="toc" aria-label="${esc(say("toc.title"))}"><p class="toc__h">${say("toc.title")}</p>${heads.map((m) => `<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, "")}</a>`).join("")}</nav><div class="legal">`,
       );
-    // a page's questions are its headings that end in a question mark, each answered by the paragraphs under it
+    // A guide's "gd" block: the headings under it in a list beside the text. A short verdict
+    // ("gtop__pick") written before the block belongs beside the answer at the top.
+    const pick = data.content.match(/<aside class="gtop__pick[^]*?<\/aside>\s*/)?.[0];
+    if (pick)
+      data.content = data.content
+        .replace(pick, "")
+        .replace("<!--shot-->", () => pick)
+        .replace('<header class="gtop', '<header class="has-shot gtop');
+    // a table of five launchers shows one rival at a time on a phone, chosen from a menu
+    data.content = data.content.replace(
+      '<div class="compare compare--five"',
+      (m) => `<p class="cmp__pick" hidden><label for="rival">${say("guide.rival")}</label><select id="rival"></select></p>\n${m}`,
+    );
+    let boxed = false;
+    data.content = data.content.replace("<!--shot-->", "").replace(/<div class="gd">/, (m, at) => {
+      boxed = true;
+      const own = [...data.content.slice(at).matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].filter((h) => h[1] !== "keep-reading"),
+        list = own.map((h) => `<a href="#${h[1]}">${h[2].replace(/<[^>]+>/g, "")}</a>`).join("");
+      return `<div class="wrap gd legal-wrap"><nav class="toc" aria-label="${esc(say("toc.title"))}"><p class="toc__h">${say("toc.title")}</p>${list}</nav><div class="gd__main">`;
+    });
+    // the "gd" block is two boxes once built, and the page closes one of them
+    if (boxed) data.content = data.content.replace('\n<section class="gend">', '</div>\n<section class="gend">');
+    for (const tag of ["div", "section", "figure", "dl", "ul", "ol", "table", "aside"]) {
+      const opened = data.content.split(new RegExp(`<${tag}[\\s>]`)).length,
+        closed = data.content.split(`</${tag}>`).length;
+      if (opened !== closed)
+        throw new Error(`${L.source ? "" : L.code + " "}${path}: ${opened - 1} <${tag}> opened and ${closed - 1} closed`);
+    }
+    // a page's questions are its headings that end in a question mark (？ in Chinese and Japanese), each answered by
+    // the paragraphs under it
     const kinds = (meta.ld ?? "").split(" ").filter(Boolean);
     if (kinds.includes("faq"))
       data.head += ld({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: [...data.content.matchAll(/<h2 id="[^"]+">([^<]*?\?)<\/h2>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
+        ...(L.source ? {} : { inLanguage: L.bcp47 }),
+        mainEntity: [...data.content.matchAll(/<h[23] id="[^"]+">([^<]*?[?？])<\/h[23]>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
           "@type": "Question",
           name: text(m[1]),
           // the answer as it reads, without the "more on this" link that ends a paragraph
           acceptedAnswer: { "@type": "Answer", text: text(m[2].replace(/\s*<a class="link"[^>]*>[^<]*<\/a><\/p>/g, "</p>")) },
         })),
       });
+    const known = facts(L);
     for (const kind of kinds.filter((k) => k !== "faq")) {
-      if (!facts[kind]) throw new Error(`${path} asks for structured data called ${kind}`);
-      data.head += ld({ "@context": "https://schema.org", "@graph": facts[kind] });
+      if (!known[kind]) throw new Error(`${path} asks for structured data called ${kind}`);
+      data.head += ld({ "@context": "https://schema.org", "@graph": known[kind] });
     }
     for (const o of extra.ld ?? []) data.head += ld({ "@context": "https://schema.org", ...o });
     // a guide is an article by the maker, so search engines can show who wrote it and when it was last checked
@@ -763,6 +1049,7 @@ export async function run() {
         image: config.origin + data.og.replace(/\?.*$/, ""),
         datePublished: meta.published ?? day,
         dateModified: day,
+        ...(L.source ? {} : { inLanguage: L.bcp47 }),
         author: { "@type": "Person", name: maker.name, url: maker.url },
         publisher: { "@id": `${config.origin}/#project` },
         about: { "@id": `${config.origin}/#app` },
@@ -773,14 +1060,21 @@ export async function run() {
         "@type": "BreadcrumbList",
         itemListElement: extra.crumbs.map(([name, at], i) => ({ "@type": "ListItem", position: i + 1, name, item: config.origin + at })),
       });
-    const html = render(layout, data).replace(/\n\s*\n+/g, "\n"),
-      to = join(dist, path + ".html");
+    let html = render(layout, data);
+    if (!L.source) html = localize(html, L);
+    html = html
+      .replace("<!--langs-->", () => picker(L, p, "foot"))
+      .replace("<!--langmenu-->", () => picker(L, p, "bar"))
+      .replace(/\n\s*\n+/g, "\n");
+    const to = join(dist, (L.source ? path : path === "index" ? L.path : `${L.path}/${path}`) + ".html");
     mkdirSync(dirname(to), { recursive: true });
     writeFileSync(to, html);
     if (meta.index !== "no") {
       urls.push(data.canonical);
-      // the newest of: what the page says, the release it shows, and its source's last commit
-      const day = [meta.changed, extra.changed, dates[extra.source]].filter(Boolean).sort().at(-1);
+      (alternates[p] ??= []).push([L, data.canonical]);
+      // the newest of: what the page says, the release it shows, and its source's last commit (a translation not
+      // committed yet goes by its English)
+      const day = [meta.changed, extra.changed, dates[extra.source] ?? dates[extra.english]].filter(Boolean).sort().at(-1);
       if (day) changed[data.canonical] = day;
     }
     return data.content;
@@ -788,15 +1082,15 @@ export async function run() {
 
   // A guide as steps for search engines: its first numbered list, or else what it says before its first heading
   // and the first paragraph under each heading that starts with one.
-  const howto = (a) => {
-    const url = `${config.origin}/help/${a.slug}`,
+  const howto = (a, L) => {
+    const url = `${config.origin}${here(L, "/help/" + a.slug)}`,
       ol = a.html.match(/<ol>([^]*?)<\/ol>/);
     const plain = (h) => !/helpshot/.test(h) && text(h);
     let step = ol ? [...ol[1].matchAll(/<li>([^]*?)<\/li>/g)].map((m) => ({ text: text(m[1]) })) : [];
     if (!step.length) {
       const intro = (a.html.split(/<h2[\s>]/)[0].match(/<p>[^]*?<\/p>/g) ?? []).filter(plain).map(text).join(" ");
       step = [
-        ...(intro ? [{ name: text(intro.split(/(?<=\.) /)[0]), text: intro }] : []),
+        ...(intro ? [{ name: text(intro.split(/(?<=[.。]) ?/)[0]), text: intro }] : []),
         ...[...a.html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>\s*<p>(.*?)<\/p>/g)]
           .filter((m) => plain(m[3]))
           .map((m) => ({ name: text(m[2]), text: text(m[3]), url: `${url}#${m[1]}` })),
@@ -806,26 +1100,22 @@ export async function run() {
       "@type": "HowTo",
       name: a.meta.title,
       description: a.meta.description,
+      ...(L.source ? {} : { inLanguage: L.bcp47 }),
       url,
       step: step.map((s, i) => ({ "@type": "HowToStep", position: i + 1, ...s })),
     };
   };
-  // help articles: src/help/NN-slug.md, grouped by their "section" line
-  const articles = existsSync(join(src, "help"))
-    ? readdirSync(join(src, "help"))
-        .filter((f) => f.endsWith(".md"))
-        .sort()
-        .map((f) => {
-          const [meta, body] = parts(render(read(`help/${f}`), base)),
-            slug = f.replace(/^\d+-/, "").replace(/\.md$/, ""),
-            heads = [];
-          return { meta, body, slug, heads, file: f };
-        })
-        .filter((a) => wanted(a.meta))
-    : [];
-  for (const a of articles) {
-    const m = new Marked(),
-      seen = {};
+  // A help article in one language: src/help/NN-slug.md, or its translation. A translation's head gives its words
+  // (title, description, section…) and the English's the rest, and its headings take the English ones' ids.
+  const artIds = {};
+  const article = (L, en, tr) => {
+    const enMeta = parts(render(en.text, bases[L.code]))[0];
+    const [trMeta, body] = parts(render(tr ? tr.text : en.text, bases[L.code]));
+    const meta = tr ? headOf(enMeta, trMeta) : enMeta;
+    const a = { meta, body, slug: en.slug, heads: [], file: en.file, tr, L },
+      m = new Marked(),
+      seen = {},
+      ids = [];
     m.use({
       renderer: {
         html({ text }) {
@@ -833,7 +1123,7 @@ export async function run() {
         },
         image({ href, text }) {
           if (!images[href]) throw new Error(`${a.slug} asks for a picture called ${href}`);
-          return `<a class="shot helpshot" href="/img/${href}.webp"${images[href + "-light"] ? ` data-light="/img/${href}-light.webp"` : ""} aria-label="Open the picture at full size">${picture(href, { alt: text, sizes: "(max-width: 900px) 92vw, 720px" })}</a>`;
+          return `<a class="shot helpshot" href="/img/${href}.webp"${images[href + "-light"] ? ` data-light="/img/${href}-light.webp"` : ""} aria-label="${esc(sayer(L)("help.full"))}">${picture(href, { alt: text, sizes: "(max-width: 900px) 92vw, 720px" })}</a>`;
         },
         link({ href, tokens }) {
           const text = this.parser.parseInline(tokens);
@@ -842,13 +1132,12 @@ export async function run() {
         heading({ tokens, depth }) {
           const html = this.parser.parseInline(tokens),
             text = html.replace(/<[^>]+>/g, "");
-          let id = text
-            .toLowerCase()
-            .replace(/&\w+;/g, "")
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-|-$/g, "");
-          if (seen[id]) id += "-" + ++seen[id];
-          else seen[id] = 1;
+          let id = (!L.source && artIds[a.slug]?.[ids.length]) || slug(text, L);
+          if (L.source || !artIds[a.slug]?.[ids.length]) {
+            if (seen[id]) id += "-" + ++seen[id];
+            else seen[id] = 1;
+          }
+          ids.push(id);
           if (depth === 2) a.heads.push({ id, text });
           return `<h${depth} id="${id}">${html}</h${depth}>\n`;
         },
@@ -861,44 +1150,9 @@ export async function run() {
       },
     });
     a.html = m.parse(a.body);
-  }
-  const sections = [];
-  for (const a of articles) {
-    let s = sections.find((x) => x.name === a.meta.section);
-    if (!s) sections.push((s = { name: a.meta.section, items: [] }));
-    s.items.push(a);
-  }
-  const nav = (on) =>
-    sections
-      .map(
-        (s) =>
-          `<div class="helpnav__group"><p class="helpnav__h">${esc(s.name)}</p>${s.items.map((a) => `<a href="/help/${a.slug}"${a.slug === on ? ' aria-current="page"' : ""}>${esc(a.meta.title)}</a>`).join("")}</div>`,
-      )
-      .join("");
-  articles.forEach((a, i) => {
-    const prev = articles[i - 1],
-      next = articles[i + 1];
-    write(`help/${a.slug}`, { css: "help", js: "help", ...a.meta }, read("partials/article.html"), {
-      source: `src/help/${a.file}`,
-      ld: HOWTO.includes(a.slug) ? [howto(a)] : [],
-      crumbs: [
-        ["Help", "/help"],
-        [a.meta.title, `/help/${a.slug}`],
-      ],
-      nav: nav(a.slug),
-      article: a.html,
-      section: esc(a.meta.section),
-      heading: esc(a.meta.title),
-      lead: esc(a.meta.description),
-      toc:
-        a.heads.length > 1
-          ? `<nav class="toc" aria-label="On this page"><h2>On this page</h2>${a.heads.map((h) => `<a href="#${h.id}">${h.text}</a>`).join("")}</nav>`
-          : "",
-      pager: `<nav class="pager" aria-label="More help">${prev ? `<a href="/help/${prev.slug}"><span>Before this</span>${esc(prev.meta.title)}</a>` : "<span></span>"}${next ? `<a href="/help/${next.slug}" class="pager__next"><span>Next</span>${esc(next.meta.title)}</a>` : ""}</nav>`,
-    });
-  });
-  const extra = [],
-    everyPage = [];
+    if (L.source) artIds[a.slug] = ids;
+    return a;
+  };
   const strip = (h) =>
     h
       .replace(/<[^>]+>/g, " ")
@@ -909,63 +1163,203 @@ export async function run() {
       .replace(/&amp;/g, "&")
       .replace(/\s+/g, " ")
       .trim();
-  const index = sections
-    .map(
-      (s) =>
-        `<section class="helpcard"><h2>${esc(s.name)}</h2><ul>${s.items.map((a) => `<li><a href="/help/${a.slug}"><strong>${esc(a.meta.title)}</strong><span>${esc(a.meta.description)}</span></a></li>`).join("")}</ul></section>`,
-    )
-    .join("");
-
+  // What the search box looks through, per language: that language's pages, and the English ones it has not got yet,
+  // marked as English (l), so they are listed and matched as such.
+  const found = {};
   const notes = await history();
-  for (const f of readdirSync(join(src, "pages"))) {
-    // a page's title and description may name what the release has, such as {{os.names}}
-    const [head, body] = parts(read(`pages/${f}`)),
-      meta = Object.fromEntries(Object.entries(head).map(([k, v]) => [k, v.includes("{{") ? render(v, base) : v])),
-      name = f.replace(/\.html$/, "");
-    if (!wanted(meta)) continue;
-    const html = write(name, meta, body, {
-      source: `src/pages/${f}`,
-      // a guide or a comparison sits under the guides page, for the trail search results show above its title
-      crumbs:
-        meta.crumb === "guides"
-          ? [
-              ["Guides", "/guides"],
-              [meta.title, `/${name}`],
-            ]
-          : undefined,
-      helpIndex: index,
-      changelog: notes,
-      changed: ["index", "download", "changelog"].includes(name) ? rel.date : undefined,
+  const everyPage = [];
+  let englishArticles = [];
+  // a section is called what its translated articles call it; one with none translated yet keeps its English name
+  const grouped = (list) => {
+    const sections = [];
+    for (const a of list) {
+      let s = sections.find((x) => x.en === a.en.meta.section);
+      if (!s) sections.push((s = { en: a.en.meta.section, name: a.en.meta.section, english: true, items: [] }));
+      if (a.tr && s.english) Object.assign(s, { name: a.meta.section, english: false });
+      else if (a.tr && a.meta.section !== s.name)
+        warnings.push(`${a.tr.file} calls its section ${a.meta.section}, and an article before it calls the same one ${s.name}`);
+      s.items.push(a);
+    }
+    return sections;
+  };
+  const en = (a) => (a.tr || a.L.source ? "" : ` lang="${ENGLISH.bcp47}"`);
+  for (const L of live) {
+    const say = sayer(L),
+      plan_ = plan[L.code];
+    // the articles in this language: its own where translated, the English where not
+    const list = enArticles.map((e, i) => {
+      const tr = L.source ? null : plan_.articles.get(e.slug);
+      const a = L.source || !tr ? (L.source ? article(L, e, null) : { ...englishArticles[i], tr: null, L }) : article(L, e, tr);
+      a.en = englishArticles[i] ?? a;
+      return a;
     });
-    if (meta.index !== "no" && name !== "changelog")
-      everyPage.push({ t: meta.title, u: name === "index" ? "/" : "/" + name, d: meta.description ?? "", html });
-    if (meta.index !== "no" && meta.find !== "no")
-      extra.push({
-        t: meta.title,
-        u: name === "index" ? "/" : "/" + name,
-        d: meta.description ?? "",
-        k: meta.keywords ?? "",
-        p: 1,
-        h: name === "index" ? [] : [...html.matchAll(/<h2 id="([^"]+)"[^>]*>(.*?)<\/h2>/gs)].map((m) => [strip(m[2]), m[1]]),
-        x: name === "changelog" ? "" : strip(html).slice(0, 12000),
+    if (L.source) englishArticles = list;
+    const sections = grouped(list);
+    const nav = (on) =>
+      sections
+        .map(
+          (s) =>
+            `<div class="helpnav__group"><p class="helpnav__h"${s.english && !L.source ? ` lang="${ENGLISH.bcp47}"` : ""}>${esc(s.name)}</p>${s.items.map((a) => `<a href="/help/${a.slug}"${en(a)}${a.slug === on ? ' aria-current="page"' : ""}>${esc(a.meta.title)}</a>`).join("")}</div>`,
+        )
+        .join("");
+    list.forEach((a, i) => {
+      if (!L.source && !a.tr) return;
+      const prev = list[i - 1],
+        next = list[i + 1];
+      write(L, `help/${a.slug}`, { css: "help", js: "help", ...a.meta }, read("partials/article.html"), {
+        source: a.tr ? a.tr.file : `src/help/${a.file}`,
+        english: `src/help/${a.file}`,
+        ld: HOWTO.includes(a.slug) ? [howto(a, L)] : [],
+        crumbs: [
+          [say("bar.help"), here(L, "/help")],
+          [a.meta.title, here(L, `/help/${a.slug}`)],
+        ],
+        nav: nav(a.slug),
+        article: a.html,
+        section: esc(a.meta.section),
+        heading: esc(a.meta.title),
+        lead: esc(a.meta.description),
+        toc:
+          a.heads.length > 1
+            ? `<nav class="toc" aria-label="${esc(say("toc.title"))}"><h2>${say("toc.title")}</h2>${a.heads.map((h) => `<a href="#${h.id}">${h.text}</a>`).join("")}</nav>`
+            : "",
+        pager: `<nav class="pager" aria-label="${esc(say("pager.label"))}">${prev ? `<a href="/help/${prev.slug}"${en(prev)}><span>${say("pager.prev")}</span>${esc(prev.meta.title)}</a>` : "<span></span>"}${next ? `<a href="/help/${next.slug}" class="pager__next"${en(next)}><span>${say("pager.next")}</span>${esc(next.meta.title)}</a>` : ""}</nav>`,
       });
+    });
+    const extra = [];
+    const index = sections
+      .map(
+        (s) =>
+          `<section class="helpcard"><h2${s.english && !L.source ? ` lang="${ENGLISH.bcp47}"` : ""}>${esc(s.name)}</h2><ul>${s.items.map((a) => `<li><a href="/help/${a.slug}"${en(a)}><strong>${esc(a.meta.title)}</strong><span>${esc(a.meta.description)}</span></a></li>`).join("")}</ul></section>`,
+      )
+      .join("");
+    // The guides: every page with a line for its card ("say:"), in this language's words where it is translated. Each is
+    // listed on /guides under its "group:", as a picture card when it has one ("pic:"), and at the foot of the pages
+    // that name it in "next:".
+    const guides = {};
+    for (const pg of enPages)
+      if (pg.head.say) {
+        const tr = L.source ? null : plan_.pages.get(pg.name);
+        guides[pg.name] = { ...(tr ? headOf(pg.head, tr.meta) : pg.head), english: !L.source && !tr };
+      }
+    // a card is a picture with its words under it; a row is only the words, for longer lists and the foot of a guide
+    const guideCard = (slug, as = "gcard") => {
+      const g = guides[slug];
+      if (!g) throw new Error(`no guide called ${slug}`);
+      const words = `<span class="gcard__in"><strong>${esc(g.card ?? g.title)}</strong><span>${esc(g.say)}</span></span>`,
+        lang = g.english ? ` lang="${ENGLISH.bcp47}"` : "",
+        sizes = as === "gcard" ? "(max-width: 620px) 92vw, (max-width: 1100px) 46vw, 400px" : "(max-width: 900px) 92vw, 760px";
+      if (as === "grow") return `<a class="grow" href="/${slug}"${lang}>${words}</a>`;
+      return `<a class="${as}" href="/${slug}"${lang}><span class="gcard__pic">${picture(g.pic, { alt: g.picalt, sizes })}</span>${words}</a>`;
+    };
+    const guideGroup = (name) =>
+      Object.keys(guides)
+        .filter((s) => guides[s].group === name)
+        .sort((a, b) => (guides[a].order ?? 50) - (guides[b].order ?? 50))
+        .map((s, i) =>
+          guideCard(s, name === "choose" || name === "versus" ? "grow" : name === "together" && i === 0 ? "gcard gcard--lead" : "gcard"),
+        )
+        .join("");
+    bases[L.code].guides = Object.fromEntries(
+      [...new Set(Object.values(guides).map((g) => g.group))].filter(Boolean).map((n) => [n, guideGroup(n)]),
+    );
+    for (const pg of enPages) {
+      const name = pg.name,
+        tr = L.source ? null : plan_.pages.get(name);
+      if (!L.source && !tr) continue;
+      // a page's title and description may name what the release has, such as {{os.names}}
+      const B = bases[L.code],
+        filled = (head) => Object.fromEntries(Object.entries(head).map(([k, v]) => [k, v.includes("{{") ? render(v, B) : v]));
+      const meta = filled(tr ? headOf(pg.head, tr.meta) : pg.head);
+      let body = tr ? tr.body : pg.body;
+      // a guide's top, its contents list and its foot are the same on every one, so a page holds only what it has to say
+      const guide = !!meta.lead,
+        next = (meta.next ?? "").split(" ").filter((s) => guides[s]);
+      if (guide) {
+        meta.css ??= "pages guide";
+        body = `{{> guide-top}}\n${body}\n{{> guide-end}}`;
+      }
+      // A translated legal page says, at its head, that the English is the one that applies, whether or not its
+      // translator wrote that line where TRANSLATE.md asks.
+      if (tr && name === "privacy") {
+        const note =
+          body.match(/<p class="legal-note">[^]*?<\/p>/)?.[0] ?? `<p class="legal-note">${say("privacy.english", "/privacy")}</p>`;
+        body = body
+          .replace(/\s*<p class="legal-note">[^]*?<\/p>/, "")
+          .replace(/(<div class="wrap page-head">[^]*?)(\n?<\/div>)/, `$1\n${note}$2`);
+      }
+      // The 404 page is one file for every address, and Vercel sends it as it is. It carries the words of each
+      // language that has them, which its script puts in for an address under that language (/de/…).
+      if (L.source && name === "404")
+        body += live
+          .filter(
+            (K) =>
+              !K.source && ["lost.title", "lost.heading", "lost.lead", "lost.home"].every((k) => said[K.code][k] !== english.strings[k]),
+          )
+          .map((K) => {
+            const inner = localize(render(read("partials/lost.html"), bases[K.code]), K).match(
+              /<div class="wrap lost__in">[^]*<\/div>(?=\s*<\/section>)/,
+            )[0];
+            return `<template data-lost="${K.path}" data-title="${esc(full(sayer(K)("lost.title"), K))}" lang="${K.bcp47}">${inner}</template>`;
+          })
+          .join("");
+      const html = write(L, name, meta, body, {
+        guide,
+        topShot: meta.shot
+          ? `<figure class="gtop__shot">${meta.close ? `<div class="shot is-close">${picture(meta.close, { alt: meta.shotalt, sizes: "92vw" })}</div>` : ""}<div class="shot shot--${meta.shot}">${picture(meta.shot, { alt: meta.shotalt, sizes: "(max-width: 900px) 92vw, 640px", eager: "" })}</div></figure>`
+          : guide
+            ? "<!--shot-->"
+            : "",
+        goText: meta.go?.split("|")[1] ?? "",
+        goTo: meta.go?.split("|")[0] ?? "",
+        endText: meta.end ?? "",
+        nextCards: next.map((s) => guideCard(s, "grow")).join(""),
+        source: tr ? tr.file : `src/pages/${pg.file}`,
+        english: `src/pages/${pg.file}`,
+        // a guide or a comparison sits under the guides page, for the trail search results show above its title
+        crumbs:
+          meta.crumb === "guides"
+            ? [
+                [say("bar.guides"), here(L, "/guides")],
+                [meta.title, here(L, `/${name}`)],
+              ]
+            : undefined,
+        helpIndex: index,
+        changelog: name === "changelog" ? notes(L, say) : "",
+        changed: ["index", "download", "changelog"].includes(name) ? rel.date : undefined,
+      });
+      if (L.source && meta.index !== "no" && name !== "changelog")
+        everyPage.push({ t: meta.title, u: pagePath(name), d: meta.description ?? "", html });
+      if (meta.index !== "no" && meta.find !== "no")
+        extra.push({
+          t: meta.title,
+          u: here(L, pagePath(name)),
+          d: meta.description ?? "",
+          k: meta.keywords ?? "",
+          p: 1,
+          h: name === "index" ? [] : [...html.matchAll(/<h[23] id="([^"]+)"[^>]*>(.*?)<\/h[23]>/gs)].map((m) => [strip(m[2]), m[1]]),
+          x: name === "changelog" ? "" : strip(html).slice(0, 12000),
+        });
+    }
+    const entry = (a) => ({
+      t: a.meta.title,
+      u: here(L, `/help/${a.slug}`),
+      s: a.meta.section,
+      d: a.meta.description,
+      h: a.heads.map((h) => [strip(h.text), h.id]),
+      x: strip(a.html).slice(0, 12000),
+      k: a.meta.keywords ?? "",
+    });
+    found[L.code] = {
+      articles: list.map((a) => (L.source || a.tr ? entry(a) : { ...found[ENGLISH.code].articles[list.indexOf(a)], l: ENGLISH.bcp47 })),
+      pages: extra,
+    };
+    // the English pages this language does not have yet, after its own
+    if (!L.source)
+      for (const e of found[ENGLISH.code].pages) if (!extra.some((x) => x.u === here(L, e.u))) extra.push({ ...e, l: ENGLISH.bcp47 });
+    writeFileSync(join(dist, (L.prefix ? L.path + "/" : "") + "search.json"), JSON.stringify(found[L.code].articles.concat(extra)));
   }
-  writeFileSync(
-    join(dist, "search.json"),
-    JSON.stringify(
-      articles
-        .map((a) => ({
-          t: a.meta.title,
-          u: `/help/${a.slug}`,
-          s: a.meta.section,
-          d: a.meta.description,
-          h: a.heads.map((h) => [strip(h.text), h.id]),
-          x: strip(a.html).slice(0, 12000),
-          k: a.meta.keywords ?? "",
-        }))
-        .concat(extra),
-    ),
-  );
+  const articles = englishArticles;
   // llms-full.txt: llms.txt, then every guide and help article as plain text, for answer engines that read a site in one go
   const prose = (h) =>
     h
@@ -996,21 +1390,79 @@ export async function run() {
     ].join("\n"),
   );
   mkdirSync(join(dist, "img"), { recursive: true });
+  // a picture can also be asked for by a stylesheet
+  const styles = readdirSync(join(src, "css")).map((f) => readFileSync(join(src, "css", f), "utf8"));
+  for (const [, name] of styles.join("\n").matchAll(/url\("?\/img\/([\w-]+?)(?:-\d+)?\.(?:avif|webp)/g)) usedImg.add(name);
   for (const f of readdirSync(join(src, "img"))) {
     const name = f.replace(/(-\d+)?\.(avif|webp)$/, "");
     if (usedImg.has(name) || name.startsWith("look-")) cpSync(join(src, "img", f), join(dist, "img", f));
   }
+  // The sitemap names, for each page that is in more than one language, all of them and x-default (the English),
+  // which is how a search engine learns which page to show to whom.
+  const alts = Object.fromEntries(
+    Object.values(alternates)
+      .filter((l) => l.length > 1)
+      .flatMap((l) => {
+        const links = [...l.map(([K, u]) => [K.bcp47, u]), ["x-default", l.find(([K]) => K.source)?.[1]]]
+          .filter(([, u]) => u)
+          .map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`)
+          .join("");
+        return l.map(([, u]) => [u, links]);
+      }),
+  );
   writeFileSync(
     join(dist, "sitemap.xml"),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${Object.keys(alts).length ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ""}>\n${urls
       .sort()
-      .map((u) => `  <url><loc>${u}</loc>${changed[u] ? `<lastmod>${changed[u]}</lastmod>` : ""}</url>`)
+      .map((u) => `  <url><loc>${u}</loc>${changed[u] ? `<lastmod>${changed[u]}</lastmod>` : ""}${alts[u] ?? ""}</url>`)
       .join("\n")}\n</urlset>\n`,
   );
+  // The redirects that send a visitor to their language, and the cookie that keeps a choice, from what this build
+  // made (tools/_i18n.mjs, rules()). Vercel reads vercel.json before it builds, so they live there: a build on this PC
+  // writes them in, to be committed with the translation, and a build on Vercel checks them. Only pages that are built
+  // whatever the site's settings take part, so the rules are the same in every build.
+  const steady = (L) =>
+    [...has[L.code]].filter((p) => {
+      const pg = enPages.find((x) => pagePath(x.name) === p),
+        art = enArticles.find((a) => "/help/" + a.slug === p);
+      const head = pg ? pg.head : art ? parts(art.text)[0] : { needs: "?" };
+      return !head.needs && head.index !== "no";
+    });
+  const made =
+      live.length > 1 ? rules(Object.fromEntries(live.map((L) => [L.code, steady(L)])), steady(ENGLISH)) : { redirects: [], headers: [] },
+    vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")),
+    next = {
+      ...vercel,
+      redirects: [...(vercel.redirects ?? []).filter((r) => !ours(r)), ...made.redirects],
+      headers: [...(vercel.headers ?? []).filter((h) => !ours(h)), ...made.headers],
+    };
+  if (JSON.stringify(next) !== JSON.stringify(vercel)) {
+    // a check on GitHub builds what was pushed, so there a vercel.json that is behind is a mistake to fix
+    if (process.env.CI && !process.env.VERCEL)
+      throw new Error("vercel.json's language redirects are not the ones the translations make: run node build.mjs and commit vercel.json");
+    if (!process.env.VERCEL) {
+      writeFileSync(join(root, "vercel.json"), JSON.stringify(next, null, 2) + "\n");
+      console.log("vercel.json: the language redirects are brought up to date; commit it with the translations");
+    } else {
+      // on Vercel the rules in force are the committed ones: never let one send a visitor to a page this build lacks
+      const missing = (vercel.redirects ?? [])
+        .filter(ours)
+        .flatMap((r) => (r.source.match(/\(([^)]*)\)/)?.[1].split("|") ?? [""]).map((x) => r.destination.replace(":page", x)))
+        .filter((d) => !existsSync(join(dist, (d === "/" ? "index" : d.slice(1)) + ".html")));
+      if (missing.length) throw new Error(`vercel.json sends visitors to pages this build does not have: ${missing.join(", ")}`);
+      console.warn("vercel.json's language redirects are behind the translations: build on your PC and commit vercel.json");
+    }
+  }
   const broken = links();
+  for (const u of new Set([...styles.join("\n").matchAll(/url\("?(\/(?:img|valley|skins|static)\/[^)"?]+)/g)].map((m) => m[1])))
+    if (!existsSync(join(dist, u))) broken.push(`a stylesheet asks for ${u}`);
   for (const b of broken) console.warn("broken link:", b);
   if (broken.length && !serve) throw new Error(`${broken.length} broken links`);
-  console.log(`built ${urls.length} pages in ${Date.now() - t0} ms`);
+  for (const w of warnings) console.warn("i18n:", w);
+  for (const [code, files] of Object.entries(stale))
+    console.warn(`i18n: ${code}: made from older English, so out of date: ${files.join(", ")} (npm run i18n)`);
+  const per = live.map((L) => `${L.code} ${Object.values(alternates).filter((l) => l.some(([K]) => K === L)).length}`);
+  console.log(`built ${urls.length} pages in ${Date.now() - t0} ms${live.length > 1 ? ` (${per.join(", ")})` : ""}`);
 }
 
 // Every link from one page of the site to another has to land: on a page that exists, and on a heading that exists.
@@ -1072,16 +1524,17 @@ if (serve) {
     ".webmanifest": "application/manifest+json",
   };
   const port = Number(process.env.PORT ?? 3000);
-  // the same content policy the real site sends, so a page that breaks it breaks here first
-  // every header vercel.json sets for an address, but for the two that only make sense over https
-  const sent = (p) =>
-    Object.fromEntries(
-      JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"))
-        .headers.filter((h) => new RegExp("^" + h.source + "$").test(p))
-        .flatMap((h) => h.headers)
-        .filter((h) => !["Strict-Transport-Security", "Cache-Control"].includes(h.key))
-        .map((h) => [h.key.toLowerCase(), h.value.replace("; upgrade-insecure-requests", "")]),
-    );
+  // the same content policy the real site sends, so a page that breaks it breaks here first: every header vercel.json
+  // sets for an address (by the same rules Vercel goes by, has and missing too), but for the two that only make
+  // sense over https
+  const vercel = () => JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
+  const sent = (config, q) => {
+    const out = {};
+    for (const h of extraHeaders(config, q))
+      if (!["Strict-Transport-Security", "Cache-Control"].includes(h.key))
+        out[h.key.toLowerCase()] = h.value.replace("; upgrade-insecure-requests", "");
+    return out;
+  };
   createServer((q, s) => {
     let p;
     try {
@@ -1131,8 +1584,16 @@ if (serve) {
       });
       return;
     }
+    // vercel.json's redirects, the ones that send a visitor to their language among them, as Vercel would answer
+    const config = vercel(),
+      ask = { path: p, headers: q.headers, query: new URL(q.url, "http://x").searchParams };
+    const away = route(config, ask);
+    if (away) {
+      s.writeHead(away.status, { location: away.to }).end();
+      return;
+    }
     // the rewrites vercel.json gives the real site (one page for many addresses), so those addresses work here too
-    for (const r of JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")).rewrites ?? [])
+    for (const r of config.rewrites ?? [])
       if (new RegExp("^" + r.source.replace(/:\w+\(([^)]*)\)/g, "($1)") + "$").test(p)) p = r.destination;
     let f = join(dist, p === "/" ? "index.html" : p),
       code = 200;
@@ -1147,7 +1608,7 @@ if (serve) {
     }
     s.writeHead(code, {
       "content-type": types[extname(f)] ?? "application/octet-stream",
-      ...sent(p),
+      ...sent(config, ask),
       "cache-control": /^\/(a|img|fonts|sound)\//.test(p) ? "max-age=600" : "no-store",
     }).end(readFileSync(f));
   }).listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}`));
@@ -1172,9 +1633,11 @@ if (serve) {
       go();
     }
   };
-  watch(src, { recursive: true }, (_, f) => {
-    if (/releases?\.json/.test(f ?? "")) return;
-    clearTimeout(t);
-    t = setTimeout(go, 150);
-  });
+  // the site's own files and its translations
+  for (const dir of [src, join(root, "i18n")])
+    watch(dir, { recursive: true }, (_, f) => {
+      if (/releases?\.json/.test(f ?? "")) return;
+      clearTimeout(t);
+      t = setTimeout(go, 150);
+    });
 }

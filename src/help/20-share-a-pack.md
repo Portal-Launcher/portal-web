@@ -1,4 +1,5 @@
 title: Share a pack
+seo: Share a Modpack With Friends in Portal Launcher
 section: Accounts and friends
 description: Share an instance with friends and push updates to them, so everybody always has the same mods.
 keywords: shared instances, modrinth, invite, invite link, push update, members, same mods, play together, multiplayer pack, optional mods, config files, stop sharing

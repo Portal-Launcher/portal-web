@@ -1,6 +1,7 @@
 title: Get help
+seo: Get Help With Portal Launcher
 section: Help and safety
-description: Where to ask when something is broken, and what to send so it can be fixed.
+description: Where to ask for help with Portal Launcher, on Discord or GitHub, and which log and details to send so it can be fixed the first time.
 keywords: support, contact, bug report, report a bug, issue, github, feedback, suggestion, feature request, log, version number, prism launcher, report, email, private
 ---
 ## Something is broken

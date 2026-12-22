@@ -7,21 +7,20 @@ css: pages
 ---
 <div class="wrap page-head">
 <h1 class="display display--m">About Portal</h1>
-<p class="lead">Portal is a free, open-source Minecraft launcher for {{os.names}}, made by one person as a hobby.</p>
+<p class="lead">Portal Launcher is a free, open-source Minecraft launcher for {{os.names}}. I am Tinsley Devers, and I make it.</p>
 </div>
-<div class="wrap"><div class="legal">
-<h2>Who makes it</h2>
-<p>I am Tinsley Devers. Online I go by ZambieD, and I make Portal on my own. It is a hobby project. There is no company behind it, no ads in it, no paid tier, nothing to buy, and no donation link.</p>
-<p>Portal is open source under the GPL-3.0 license, so you do not have to take my word for what it does. <a class="link" href="https://github.com/{{config.repo}}">Read the source code</a></p>
-
-<p>I also make Minecraft mods. They are on <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> and <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
-
+<div class="wrap letters"><div class="legal letter">
 <h2>Why it exists</h2>
-<p>Prism Launcher is a great launcher. But playing the same modpack with friends still meant sending zips around, or everybody updating by hand and hoping the versions matched.</p>
-<p>Modrinth built a service for shared packs for its own app. Portal brings that same service to a launcher built on Prism, with a friends list and the tools that keep a shared pack running. Whoever shared the pack updates it, and everybody else has the update the next time they press Play. <a class="link" href="/play-modpacks-with-friends">Play modpacks with friends</a></p>
+<p>Playing a modpack with friends used to mean sending zips around, or everybody updating by hand and hoping the versions matched. Half the evening went on getting into the same world.</p>
+<p>Portal started with that. One person changes the pack, and everybody else has the change the next time they press Play. <a class="link" href="/play-modpacks-with-friends">How shared packs work</a></p>
+<p>The rest grew from the same idea: the launcher should do the fiddly part. {{#accounts}}Your friends can step into your world without a server. {{/accounts}}When the game crashes, you get a reason and a button. When a mod update goes wrong, you can take it back. <a class="link" href="/features">Everything Portal does</a></p>
+
+<h2>Who makes it</h2>
+<p>Online I go by ZambieD. I also make Minecraft mods, which are on <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> and <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
+<p>Portal is a personal project. It has no ads, no paid tier and nothing to buy. The code is public under GPL-3.0, so you can see for yourself what it does. <a class="link" href="https://github.com/{{config.repo}}">Read the source code</a></p>
 
 <h2>What it is built on</h2>
-<p>Portal is a fork of <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, which descends from PolyMC and MultiMC. It is a separate project, and it is not endorsed by or affiliated with the Prism Launcher project. <a class="link" href="/credits">Credits and licenses</a></p>
+<p>Portal is built on <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, which comes from PolyMC and MultiMC. Years of careful work by those projects are underneath everything here. Portal is separate from them, and isn't endorsed by or affiliated with the Prism Launcher project. <a class="link" href="/credits">Credits and licenses</a></p>
 
 <h2 id="contact">How to reach me</h2>
 <ul>
@@ -30,20 +29,27 @@ css: pages
 <li><strong>Anything private.</strong> Write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>: a question about your data, a problem with your account, or anything else you would not put in a public issue.</li>
 <li><strong>Security problems.</strong> Report them privately, through GitHub's <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> page, or write to the address above. Please do not put them in a public issue.</li>
 </ul>
-<p>Portal's community is on <a class="link" href="{{config.discord}}" rel="noopener">Discord</a>: a place to ask, share packs and find people to play with. Please do not ask the Prism Launcher community for help with Portal: if something here is broken, that is Portal's fault, and they cannot fix it.</p>
+<p>Please bring Portal's problems to Portal, not to the Prism Launcher community. They can't fix them.</p>
 
 <h2 id="signing">Code signing</h2>
 {{#config.signPath}}<p>Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>. Which files are signed, how a release is built, and how I approve each one, is in the <a class="link" href="/code-signing">Code signing policy</a>.</p>{{/config.signPath}}
-{{^config.signed}}<p>No release is signed yet, and that is why Windows SmartScreen warns you when you run the installer. Until one is, this is what you can check. Every release since 1.0.6 is built in public by GitHub Actions from a commit you can read, and each file carries a signed record of that, called a build provenance attestation. Releases up to 1.0.5 were built on my own PC and have none. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
-{{#config.signed}}<p>Every release since 1.0.6 is also built in public by GitHub Actions from a commit you can read, and each file carries a signed record of that, called a build provenance attestation. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
-
-<h2>More</h2>
-<ul class="links">
+{{^config.signed}}<p>Releases are not signed yet, so Windows SmartScreen asks before it runs the installer. What you can check today is stronger than a name: every release since 1.0.6 is built in public by GitHub Actions from a commit you can read, and each full download carries a signed record of that, called a build provenance attestation. The small installer has a checksum on the <a class="link" href="/download">download page</a> instead. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
+{{#config.signed}}<p>Every release since 1.0.6 is also built in public by GitHub Actions from a commit you can read, and each full download carries a signed record of that, called a build provenance attestation. The small installer has a checksum on the <a class="link" href="/download">download page</a> instead. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
+</div>
+<aside class="facts" aria-label="Portal in short">
+<dl>
+<div><dt>Version</dt><dd><a class="link" href="/changelog">{{release.version}}</a>, {{release.day}}</dd></div>
+<div><dt>Price</dt><dd>Free, no ads</dd></div>
+<div><dt>License</dt><dd><a class="link" href="https://github.com/{{config.repo}}">GPL-3.0, open source</a></dd></div>
+<div><dt>Runs on</dt><dd>{{os.names}}</dd></div>
+</dl>
+<ul>
+<li><a class="link" href="/download">Download</a></li>
+<li><a class="link" href="/press">Press kit and logos</a></li>
 <li><a class="link" href="/credits">Credits and licenses</a></li>
 <li><a class="link" href="/privacy">Privacy</a></li>
 {{#config.signPath}}<li><a class="link" href="/code-signing">Code signing policy</a></li>
 {{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Account rules</a></li>
-{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}">Source code</a></li>
-<li><a class="link" href="https://github.com/{{config.repo}}/releases">Every release</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}/releases">Every release</a></li>
 </ul>
-</div></div>
+</aside></div>

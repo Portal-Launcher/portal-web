@@ -28,6 +28,10 @@ Item {
         console.log("capture step", at, JSON.stringify(s))
         try {
             if (s.lab) main.lab(s.lab)
+            if (s.cast !== undefined) StageFriends.cast = s.cast
+            if (s.settled !== undefined) StageFriends.settled = s.settled
+            if (s.running !== undefined) StageFriends.running = s.running
+            if (s.pushed) { const m = StageSharing.mine; m.changes = { added: [], updated: [], removed: [] }; m.changeCount = 0; m.version = 15; m.lastPush = Date.now() }
             if (s.size) { win.width = s.size[0]; win.height = s.size[1] }
             if (s.set) { const o = find(win.contentItem, s.set.object); if (o) o[s.set.name] = s.set.value; else console.log("no", s.set.object) }
             if (s.shot) {

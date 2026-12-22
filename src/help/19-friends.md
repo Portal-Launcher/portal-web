@@ -1,44 +1,49 @@
-title: Friends
+title: Add and join friends
+seo: Friends List and Invites in Portal Launcher
 section: Accounts and friends
-description: See which friends are playing and what, and join them in a pack you share.
+description: Add friends by Minecraft name in Portal Launcher, see who is playing which pack, join their worlds, and invite them to a pack or to yours.
 keywords: friends list, add a friend, friend request, online, presence, status, who is playing, hide what I am playing, appear offline, modrinth account, discord, rich presence
 ---
-The **Friends** page shows the people you are friends with on Modrinth, your shared packs, and any invites waiting for you.
+{{#accounts}}The **Friends** page shows who is playing and what. From there you can join a friend's world, invite somebody to a pack, or see who you have played with lately.
 
-![The Friends page, with friends sorted by who is in a game, who is online and who is offline, an Add friend button, a friend request waiting, and two shared packs on the right.](friends)
+![The Friends page. Two packs are being played right now, each with a Join button, with the friends who are in them.](c-rows)
 
-## Signing in
+## Switch it on
 
-Friends come from your Modrinth account. Press **Sign in with Modrinth** on the Friends page. The sign-in page opens in your browser, and Portal gets back a token that it keeps on your PC.
+Friends come with your [Portal account](/help/portal-account), which is your Minecraft account. There is no second sign-up and no password. The first time, press **Switch on** on the Friends page.
 
-Sign out again from the same page, or from **Settings**, then **Accounts**.
+## Add somebody
 
-## Who is playing
+Press **Add friend** and type their Minecraft name. If they don't use Portal yet, the request waits for them. People you have met in your game are listed under **Played with recently**.
 
-Friends are sorted into **In game now**, **Online** and **Offline**. For a friend in game you see the pack they are in. If it is one you share, press **Join** and Portal starts your copy.
+## Join a friend
 
-## Adding someone
+A friend who is playing comes first in the list, with the pack they are in. If they have opened their world to friends, the button beside them says one of these:
 
-Press **Add friend** and add them by their Modrinth name. They get a request, and you are friends once they accept. Friends you already have on Modrinth appear by themselves.
+| Button | What happens |
+|---|---|
+| **Join** | Portal starts the pack and takes you into their world. |
+| **Ask to join** | Your friend gets a request, and you go in when they say yes. |
+| **Install and join** | You don't have the pack yet. Portal fetches it from the site it came from first. |
 
-## Being seen
+[How joining works, and who can get in](/help/portal-friends)
 
-While you are signed in to Modrinth, your friends can see when Portal is open, and the name of the instance you are playing. Both are on from the moment you sign in.
+## Invite somebody
 
-- To hide the name, turn off **What I am playing** in **Settings**, under **Sharing and privacy**. Friends then only see that you are online.
-- To not be seen at all, sign out of Modrinth. The rest of Portal works the same without it.
+Open the menu on a friend's row. **Invite to a pack** shares one of your packs with them, and **Invite to your world** asks them into the one you are playing.
 
-## Discord
+## Look at a profile
 
-Portal can show what you are playing in Discord. It is off unless you turn on **Show on Discord that I am playing** in **Settings**, under **Sharing and privacy**. Nothing shows until you also paste a Discord application ID there. It only talks to the Discord app on your own PC.
-{{#accounts}}
+Choose **View profile** to see a friend's player in 3D, the skins and capes they have worn, and the packs you share.
 
-## Friends on your Portal account
+## Shared packs
 
-Portal has a friends list of its own as well, kept with your Portal account instead of with Modrinth. You add those friends by their Minecraft name, and you can see and manage them on [your account page](/account) on this website.
+The packs you share, and the ones you are a member of, are on the same page. These go through Modrinth, so sharing one needs a free Modrinth account. [Share a pack](/help/share-a-pack)
 
-- [Friends on Portal](/help/portal-friends) covers requests, removing and blocking.
-- [Your Portal account](/help/portal-account) covers who can send you requests and what friends see of you.
+## Friends from Modrinth
 
-Modrinth stays optional. Connect it if you want to share packs through Modrinth or bring your Modrinth friends over. Friends from Modrinth who are not on Portal yet wait in a list of their own, and you become friends here once they connect Modrinth too.
+Connect Modrinth and your friends from there are listed under **From Modrinth**. They join your friends here by themselves once they sign in to Portal. Your Modrinth friends can see when Portal is open and the name of the instance you are playing. To hide the name, turn off **What I am playing** in **Settings**, under **Sharing and privacy**. To not be seen there at all, sign out of Modrinth.
+{{/accounts}}{{^accounts}}The **Friends** page shows the people you are friends with on Modrinth, your shared packs, and any invites waiting for you.
+
+Press **Sign in with Modrinth** on the Friends page. The sign-in page opens in your browser. Then press **Add friend** and add somebody by their Modrinth name.
 {{/accounts}}

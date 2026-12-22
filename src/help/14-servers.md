@@ -1,4 +1,5 @@
 title: Servers
+seo: Minecraft Server List and Quick Join in Portal Launcher
 section: Your game
 description: Keep a server list for each instance, see which servers are up before you start the game, and join one without the title screen.
 keywords: server, multiplayer, join a server, server address, ip, ping, server offline, server list, servers.dat, direct connect, players online

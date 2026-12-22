@@ -1,0 +1,84 @@
+title: Which mod is crashing Minecraft? How to find it
+seo: Which Mod Is Crashing Minecraft? How to Find It
+crumb: guides
+published: 2026-12-22
+ld: faq app
+js: crash
+keywords: minecraft modpack keeps crashing, which mod is causing crash, minecraft crash log reader, crash report analyzer, find mod crashing minecraft, minecraft crash fix, modded minecraft crash on startup, exit code 1, out of memory, missing mod dependency, latest.log
+description: Paste your Minecraft crash log to see what went wrong, in your browser. Then find the mod that crashes the game: the usual causes, exit code 1, and halving.
+lead: To find the mod that is crashing Minecraft, open the newest file in the crash-reports folder, or latest.log, and look for a mod's name, or the last "Caused by" line, which is usually the real reason. Paste the log below and this page reads it for you. If it names nothing, turn off half your mods at a time.
+group: fix
+order: 1
+card: Find the mod that crashes Minecraft
+say: Paste a log and see what went wrong, or halve the pack until one is left.
+pic: c-crash
+picalt: Nether Highway after a crash. Portal says which mod is missing and has a button to get it.
+shot: c-crash
+shotalt: Nether Highway after a crash. Portal says YetAnotherConfigLib is missing and has a button to get it.
+go: #read|Paste my log
+end: Let the launcher read the next one.
+next: allocate-more-ram-to-minecraft update-minecraft-mods install-minecraft-mods
+---
+<div class="gd">
+<h2 id="read">Read a Minecraft crash log</h2>
+<div class="reader" data-reader>
+<label for="log">Paste your crash report or latest.log</label>
+<textarea id="log" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="log-stays"></textarea>
+<div class="reader__go"><button class="btn" type="button" data-pick>{{icon file-text}}Choose a file</button><button class="btn btn--ghost" type="button" data-example>Try an example</button><input type="file" accept=".log,.txt,text/plain" hidden aria-label="A log file"></div>
+<p class="reader__stays" id="log-stays">The log is read here in your browser. It isn't sent anywhere.</p>
+<div class="reader__said" data-said aria-live="polite"></div>
+</div>
+<p>It knows the messages of Fabric, Quilt, Forge and NeoForge.</p>
+
+<h2>Where to find the crash log</h2>
+<div class="compare" role="region" aria-label="Where each launcher keeps its logs" tabindex="0"><table>
+<thead><tr><th scope="col">Launcher</th><th scope="col">Where the log is</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">Portal Launcher</th><td>The pack's Logs tab. What went wrong is already on its Overview</td></tr>
+<tr><th scope="row">Prism Launcher, MultiMC</th><td>Open the instance's folder, then <code>minecraft</code> or <code>.minecraft</code>, then <code>logs</code> or <code>crash-reports</code></td></tr>
+<tr><th scope="row">CurseForge app, Modrinth App</th><td>Open the pack's folder from its menu, then <code>logs</code> or <code>crash-reports</code></td></tr>
+<tr><th scope="row">Minecraft Launcher, Windows</th><td><code>%APPDATA%\.minecraft\logs</code> and <code>%APPDATA%\.minecraft\crash-reports</code></td></tr>
+<tr><th scope="row">Minecraft Launcher, macOS</th><td><code>~/Library/Application Support/minecraft/logs</code></td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Take the log before you start the game again. <code>latest.log</code> is replaced at every start.</p>
+
+<h2>The usual causes, and how to fix them</h2>
+<div class="compare" role="region" aria-label="Why modded Minecraft crashes and how to fix it" tabindex="0"><table>
+<thead><tr><th scope="col">What the log says</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><th scope="row">"requires" or "Missing mandatory dependencies"</th><td>A mod needs another mod that is missing or too old</td><td>Get the one it names, for your Minecraft version and loader</td></tr>
+<tr><th scope="row">OutOfMemoryError</th><td>The game ran out of memory</td><td><a class="link" href="/allocate-more-ram-to-minecraft">Allocate more RAM</a></td></tr>
+<tr><th scope="row">UnsupportedClassVersionError</th><td>The Java is too old. Class file version 65 means Java 21, and 69 means Java 25</td><td>Use the Java that version needs</td></tr>
+<tr><th scope="row">MixinApplyError</th><td>A mod doesn't fit the game or another mod</td><td>Update the mod it names, or take it out</td></tr>
+<tr><th scope="row">Duplicate mod</th><td>Two versions of one mod are in the folder</td><td>Take out the older file</td></tr>
+<tr><th scope="row">NoSuchMethodError</th><td>Two mods were made for different versions</td><td>Update both, or put back the one you changed last</td></tr>
+<tr><th scope="row">Pixel format not accelerated</th><td>The graphics driver, not a mod</td><td>Update the driver from the maker's site</td></tr>
+</tbody>
+</table></div>
+
+<h2>What exit code 1 means</h2>
+<p>Exit code 1 only means that Minecraft stopped with an error. It doesn't say which one. The reason is higher up in the same log, and in a modded game it is most often a missing mod, the wrong Java, or too little memory. Paste the whole log above rather than the last line.</p>
+
+<h2 id="halve">When the log names nothing: halve the pack</h2>
+<p>Each try rules out half of what is left, so 200 mods take about nine tries instead of 200.</p>
+<ol class="steps">
+<li><strong>Copy the pack</strong>Work on the copy, so your worlds are safe whatever happens.</li>
+<li><strong>Turn off half the mods and start the game</strong>Leave a library mod on if one that is still on needs it, or you will get a different crash.</li>
+<li><strong>Follow the crash</strong>If it still crashes, the mod is in the half that is on. If it doesn't, it is in the half you turned off.</li>
+<li><strong>Halve that half</strong>Keep going until one is left. Turn the others back on and check.</li>
+</ol>
+
+<h2>How Portal Launcher does it for you</h2>
+<p>After a crash, the pack's page gives the reason in a sentence with a button for what to do next: get the missing mod, give the game more memory, switch Java, or undo the last update.</p>
+<figure class="fig"><div class="shot">{{img p-crash sizes="(max-width: 1100px) 92vw, 900px" alt="Crashed the last time you played. Missing or outdated required mods: YetAnotherConfigLib. A button says Get YetAnotherConfigLib."}}</div><figcaption>Nether Highway needs one more mod. One press gets it.</figcaption></figure>
+<p>When the log names nothing, press <strong>Find the mod that breaks it</strong>. Portal switches the right half off each time, and usually sees for itself whether the game crashed. You press Play. At the end you have one name, and every other mod is back on. <a class="link" href="/help/fix-a-crash">Crash help in Portal</a></p>
+
+<h2>Common questions</h2>
+<h3>Is it safe to paste my log here?</h3>
+<p>Yes. This page reads it on your computer and sends it nowhere. Be careful with logs elsewhere: they can hold your player name and folder names. Portal hides names when it uploads one for you.</p>
+<h3>Why does my modpack crash on startup?</h3>
+<p>A crash before the title screen is nearly always a missing or mismatched mod, the wrong Java, or two copies of one mod. All three are named in the log.</p>
+<h3>Will I lose my world if I remove a mod?</h3>
+<p>Blocks and items from that mod disappear from the world once it loads without it. The rest stays. Back the world up first. <a class="link" href="/help/worlds-and-backups">Worlds and backups</a></p>
+</div>

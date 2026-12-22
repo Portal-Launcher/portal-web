@@ -117,12 +117,14 @@ export function table(caption, heads, rows) {
 }
 
 // A line over days with a crosshair. rows: [{label, value}]. One measure, one axis.
+/** A row whose value is null is not known: the line has a gap there. */
 export function line(box, rows, { unit = "", height = 160 } = {}) {
+  const say = (v) => (v == null ? "Not known" : `${v.toLocaleString()} ${unit}`);
   // drawn at the width it is shown at, up to 640, so its labels read at their own size on a phone
   const W = Math.round(Math.min(640, Math.max(300, box.clientWidth || 640))),
     H = W < 640 ? Math.round(height * 0.85) : height,
     pad = { l: 34, r: 8, t: 10, b: 20 },
-    max = Math.max(1, ...rows.map((r) => r.value)),
+    max = Math.max(1, ...rows.map((r) => r.value ?? 0)),
     top = niceMax(max);
   const x = (i) => pad.l + (rows.length > 1 ? (i / (rows.length - 1)) * (W - pad.l - pad.r) : (W - pad.l - pad.r) / 2),
     y = (v) => pad.t + (1 - v / top) * (H - pad.t - pad.b);
@@ -130,7 +132,7 @@ export function line(box, rows, { unit = "", height = 160 } = {}) {
     viewBox: `0 0 ${W} ${H}`,
     class: W < 640 ? "is-fit" : null,
     role: "group",
-    "aria-label": `${unit} by day. Latest: ${rows.at(-1)?.value ?? 0}.`,
+    "aria-label": `${unit} by day. Latest: ${rows.length ? (rows.at(-1).value ?? "not known") : 0}.`,
   });
   for (const g of [0, top / 2, top]) {
     s.append(
@@ -139,8 +141,19 @@ export function line(box, rows, { unit = "", height = 160 } = {}) {
     );
   }
   if (rows.length) {
-    const d = rows.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(r.value).toFixed(1)}`).join("");
-    s.append(svg("path", { class: "area", d: `${d}L${x(rows.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z` }), svg("path", { class: "line", d }));
+    // one stretch of known days after another
+    const runs = [];
+    rows.forEach((r, i) => {
+      if (r.value == null) return;
+      if (!i || rows[i - 1].value == null) runs.push([]);
+      runs.at(-1).push(i);
+    });
+    const along = (run) => run.map((i, n) => `${n ? "L" : "M"}${x(i).toFixed(1)} ${y(rows[i].value).toFixed(1)}`).join("");
+    s.append(
+      svg("path", { class: "area", d: runs.map((run) => `${along(run)}L${x(run.at(-1))} ${y(0)}L${x(run[0])} ${y(0)}Z`).join("") }),
+      // a day alone is a dot
+      svg("path", { class: "line", d: runs.map((run) => along(run) + (run.length > 1 ? "" : "h.01")).join("") }),
+    );
     s.append(
       svg("text", { x: x(0), y: H - 4 }, rows[0].label),
       svg("text", { x: x(rows.length - 1), y: H - 4, "text-anchor": "end" }, rows.at(-1).label),
@@ -153,21 +166,23 @@ export function line(box, rows, { unit = "", height = 160 } = {}) {
       t ??= box.appendChild(Object.assign(document.createElement("div"), { className: "tip" }));
       const b = document.createElement("b"),
         sp = document.createElement("span");
-      b.textContent = `${rows[i].value.toLocaleString()} ${unit}`;
+      const up = y(rows[i].value ?? 0);
+      b.textContent = say(rows[i].value);
       sp.textContent = rows[i].label;
       t.replaceChildren(b, sp);
-      for (const e of [cross, pt]) e.setAttribute("visibility", "visible");
+      cross.setAttribute("visibility", "visible");
+      pt.setAttribute("visibility", rows[i].value == null ? "hidden" : "visible");
       cross.setAttribute("x1", x(i));
       cross.setAttribute("x2", x(i));
       pt.setAttribute("cx", x(i));
-      pt.setAttribute("cy", y(rows[i].value));
+      pt.setAttribute("cy", up);
       const k = box.clientWidth / W,
         half = t.offsetWidth / 2;
       t.style.left = Math.min(box.clientWidth - half, Math.max(half, x(i) * k)) + "px";
-      t.style.top = y(rows[i].value) * k + "px";
+      t.style.top = up * k + "px";
       t.hidden = false;
       hit.setAttribute("aria-valuenow", i);
-      hit.setAttribute("aria-valuetext", `${rows[i].label}: ${rows[i].value.toLocaleString()} ${unit}`);
+      hit.setAttribute("aria-valuetext", `${rows[i].label}: ${say(rows[i].value)}`);
     };
     const hit = svg("rect", {
       class: "hit",
@@ -181,7 +196,7 @@ export function line(box, rows, { unit = "", height = 160 } = {}) {
       "aria-valuemin": 0,
       "aria-valuemax": rows.length - 1,
       "aria-valuenow": rows.length - 1,
-      "aria-valuetext": `${rows.at(-1).label}: ${rows.at(-1).value.toLocaleString()} ${unit}`,
+      "aria-valuetext": `${rows.at(-1).label}: ${say(rows.at(-1).value)}`,
       "aria-label": `${unit} by day`,
     });
     let cur = rows.length - 1;
@@ -212,7 +227,7 @@ export function line(box, rows, { unit = "", height = 160 } = {}) {
     table(
       `${unit} by day`,
       ["Day", unit],
-      rows.map((r) => [r.label, r.value.toLocaleString()]),
+      rows.map((r) => [r.label, r.value == null ? "Not known" : r.value.toLocaleString()]),
     ),
   );
 }

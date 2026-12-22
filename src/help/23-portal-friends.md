@@ -1,4 +1,5 @@
-title: Friends on Portal
+title: Friend requests and privacy
+seo: Friend Requests, Privacy and Blocking - Portal Launcher
 section: Accounts and friends
 description: Add friends by their Minecraft name, answer requests, remove or block somebody, and what friends can see of you.
 keywords: add friend, friend request, accept, decline, remove friend, unfriend, block, unblock, minecraft name, username, online status, join a friend, friend's world, ip address, harassment

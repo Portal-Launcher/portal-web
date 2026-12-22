@@ -1,4 +1,5 @@
 title: Memory and Java
+seo: Memory and Java Settings in Portal Launcher
 section: Your game
 description: Give Minecraft more or less memory, for every instance or for one, and let Portal pick the right Java or choose your own.
 keywords: ram, memory, allocate more ram, out of memory, xmx, xms, java, jdk, jre, java version, wrong java, temurin, zulu, jvm arguments, java arguments, garbage collector, lag
@@ -64,3 +65,7 @@ The Java versions Portal downloads are unpacked in the **Java folder**. It is se
 ## Tuning
 
 **Steadier frames** and **Garbage collector** change how Java cleans up memory while the game runs. [Runtime boost](/help/runtime-boost) covers them, together with the switch that sets them for you.
+
+## How much to give
+
+Plain Minecraft is fine with 2 to 4 GB, and large packs want 6 to 8 GB. [How much RAM Minecraft needs](/allocate-more-ram-to-minecraft)

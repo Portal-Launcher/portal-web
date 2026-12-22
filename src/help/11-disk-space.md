@@ -1,4 +1,5 @@
 title: Disk space
+seo: How Portal Launcher Saves Disk Space
 section: Mods and packs
 description: Portal keeps one copy of a file that several instances use. Here is how that works, what it saved, and how to get more room back.
 keywords: storage, space, hard drive, ssd, full disk, duplicate files, shared files, links, cache, clear cache, archive, onedrive, another drive

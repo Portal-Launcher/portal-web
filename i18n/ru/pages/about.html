@@ -1,0 +1,56 @@
+source: df33eb38
+title: О Portal
+seo: О Portal Launcher и о том, кто его делает
+keywords: кто сделал, кто делает, автор, разработчик, создатель, zambied, связаться, контакты, почта, открытый исходный код, бесплатно, пожертвования, донат, компания, discord, who made
+ld: person
+description: Кто делает Portal Launcher, зачем он нужен, как связаться с проектом и где найти его код и лицензии.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">О Portal</h1>
+<p class="lead">Portal Launcher — бесплатный лаунчер Minecraft с открытым исходным кодом для {{os.names}}. Меня зовут Tinsley Devers, и я его делаю.</p>
+</div>
+<div class="wrap letters"><div class="legal letter">
+<h2>Зачем он нужен</h2>
+<p>Раньше играть в сборку с друзьями значило пересылать zip-архивы или всем обновляться вручную и надеяться, что версии совпадут. Полвечера уходило на то, чтобы попасть в один мир.</p>
+<p>С этого Portal и начался. Один человек меняет сборку, а все остальные получают изменение, когда в следующий раз нажмут «Играть». <a class="link" href="/play-modpacks-with-friends">Как устроены общие сборки</a></p>
+<p>Остальное выросло из той же мысли: возиться должен лаунчер, а не вы. {{#accounts}}Друзья могут шагнуть в ваш мир без сервера. {{/accounts}}Когда игра вылетает, вы видите причину и кнопку. Когда обновление мода оказалось неудачным, его можно отменить. <a class="link" href="/features">Всё, что умеет Portal</a></p>
+
+<h2>Кто его делает</h2>
+<p>В сети меня знают как ZambieD. Ещё я делаю моды для Minecraft, они есть на <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> и <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
+<p>Portal — личный проект. В нём нет рекламы, нет платной версии и нечего покупать. Код открыт под лицензией GPL-3.0, так что вы сами можете посмотреть, что он делает. <a class="link" href="https://github.com/{{config.repo}}">Прочитать исходный код</a></p>
+
+<h2>На чём он основан</h2>
+<p>Portal создан на основе <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, который вырос из PolyMC и MultiMC. Под всем, что здесь есть, лежат годы тщательной работы этих проектов. Portal существует отдельно от них: проект Prism Launcher его не одобряет и с ним не связан. <a class="link" href="/credits">Авторы и лицензии</a></p>
+
+<h2 id="contact">Как со мной связаться</h2>
+<ul>
+<li><strong>Общение с другими игроками.</strong> Заходите в <a class="link" href="{{config.discord}}" rel="noopener">Discord Portal</a>.</li>
+<li><strong>Вопросы, ошибки и идеи.</strong> Создайте <a class="link" href="https://github.com/{{config.repo}}/issues">issue на GitHub</a>. Их видят все, поэтому не пишите в них личных данных. <a class="link" href="/help/get-help">Что прислать</a></li>
+<li><strong>Всё личное.</strong> Пишите на <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>: вопрос о ваших данных, проблема с учётной записью или что угодно ещё, чего вы не стали бы писать в открытом issue.</li>
+<li><strong>Проблемы безопасности.</strong> Сообщайте о них закрыто — через страницу GitHub <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> или по адресу выше. Не публикуйте их в открытом issue.</li>
+</ul>
+<p>С проблемами Portal приходите в Portal, а не в сообщество Prism Launcher: там их исправить не смогут.</p>
+
+<h2 id="signing">Подпись кода</h2>
+{{#config.signPath}}<p>Бесплатная подпись кода предоставлена <a class="link" href="https://about.signpath.io">SignPath.io</a>, сертификат — <a class="link" href="https://signpath.org">SignPath Foundation</a>. Какие файлы подписываются, как собирается выпуск и как я одобряю каждый, описано в <a class="link" href="/code-signing">политике подписи кода</a>.</p>{{/config.signPath}}
+{{^config.signed}}<p>Выпуски пока не подписаны, поэтому Windows SmartScreen спрашивает, прежде чем запустить установщик. То, что можно проверить уже сегодня, надёжнее имени: каждый выпуск начиная с 1.0.6 собирается публично в GitHub Actions из коммита, который можно прочитать, и у каждого полного установочного файла есть подписанная запись об этом — аттестация происхождения сборки. Для маленького установщика вместо неё есть контрольная сумма на <a class="link" href="/download">странице загрузки</a>. <a class="link" href="/help/check-your-download">Проверьте скачанный файл</a></p>{{/config.signed}}
+{{#config.signed}}<p>Кроме того, каждый выпуск начиная с 1.0.6 собирается публично в GitHub Actions из коммита, который можно прочитать, и у каждого полного установочного файла есть подписанная запись об этом — аттестация происхождения сборки. Для маленького установщика вместо неё есть контрольная сумма на <a class="link" href="/download">странице загрузки</a>. <a class="link" href="/help/check-your-download">Проверьте скачанный файл</a></p>{{/config.signed}}
+</div>
+<aside class="facts" aria-label="Коротко о Portal">
+<dl>
+<div><dt>Версия</dt><dd><a class="link" href="/changelog">{{release.version}}</a>, {{release.day}}</dd></div>
+<div><dt>Цена</dt><dd>Бесплатно, без рекламы</dd></div>
+<div><dt>Лицензия</dt><dd><a class="link" href="https://github.com/{{config.repo}}">GPL-3.0, открытый исходный код</a></dd></div>
+<div><dt>Системы</dt><dd>{{os.names}}</dd></div>
+</dl>
+<ul>
+<li><a class="link" href="/download">Скачать</a></li>
+<li><a class="link" href="/press">Для прессы: материалы и логотипы</a></li>
+<li><a class="link" href="/credits">Авторы и лицензии</a></li>
+<li><a class="link" href="/privacy">Конфиденциальность</a></li>
+{{#config.signPath}}<li><a class="link" href="/code-signing">Политика подписи кода</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Правила учётных записей</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}/releases">Все выпуски</a></li>
+</ul>
+</aside></div>

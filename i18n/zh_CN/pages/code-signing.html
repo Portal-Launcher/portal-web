@@ -1,0 +1,62 @@
+source: f5f76206
+title: 代码签名政策
+seo: Portal Launcher 的代码签名政策
+changed: 2026-12-21
+keywords: 代码签名, 数字签名, 已签名, 签名, 证书, signpath, signpath foundation, smartscreen, authenticode, 发布者, 未知发布者, 批准者, 审阅者, 提交者, 发布版本, 安全吗, 有没有病毒, 可信
+description: Portal Launcher 的哪些文件经过签名，一个版本如何构建和签名，每次签名由谁批准，以及签名的程序会发送什么。
+css: pages
+needs: signpath
+---
+<div class="wrap page-head">
+<h1 class="display display--m">代码签名政策</h1>
+<p class="lead">免费代码签名由 <a class="link" href="https://about.signpath.io">SignPath.io</a> 提供，证书由 <a class="link" href="https://signpath.org">SignPath Foundation</a> 颁发。</p>
+<p class="legal__date">最后修改于 2026 年 12 月 21 日。<a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">这个页面的每一次修改</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<p>签名告诉 Windows，也告诉你，一个文件是谁做的，以及从那以后没有人改动过它。SignPath Foundation 免费为开源项目提供证书，而这个页面就是随之而来的承诺：Portal 签名什么、怎么签、由谁决定。</p>
+{{^config.signed}}<p>Portal 的文件还没有签名。在某个版本签名之前，Windows 会在运行安装程序前发出警告，想确认下载没问题，办法是<a class="link" href="/help/check-your-download">自己检查</a>。</p>{{/config.signed}}
+
+<h2 id="what-is-signed">签名的内容</h2>
+<p>只有 Portal 自己用其<a class="link" href="https://github.com/{{config.repo}}">公开代码仓库</a>中的源代码构建的 Windows 程序：</p>
+<ul>
+<li><code>PortalLauncherInstaller.exe</code>，这个网站提供的小型安装程序。</li>
+<li><code>PortalLauncher-Setup-</code><em>版本号</em><code>.exe</code>，每个版本附带的完整安装程序。</li>
+<li><code>portallauncher.exe</code>，启动器本身。</li>
+<li><code>PortalUpdate.exe</code>、<code>portallauncher_updater.exe</code> 和 <code>portallauncher_filelink.exe</code>，启动器旁边的辅助程序，负责安装更新和设置文件链接。</li>
+</ul>
+{{^os.windowsOnly}}<p>Mac 和 Linux 的文件不在此列。Mac 应用由构建过程自行签名，没有使用证书，也没有经过 Apple 公证，所以 macOS 会在第一次打开前询问一次。Linux 的 AppImage 没有签名。对这两者来说，版本附带的构建来源证明（build provenance attestation）和校验和会说明是哪个提交构建了它们。<a class="link" href="/help/check-your-download">检查你的下载</a></p>
+{{/os.windowsOnly}}<p>每个程序的产品名称都写着 Portal Launcher，版本号也和它所属的版本相同。在发送任何文件去签名之前，构建过程会检查这两项，只要有文件写的不一样就会停止。</p>
+<p>不是 Portal 做的东西，保留其制作者的签名，或者没有签名。这包括 Qt 和其他随启动器一起提供的库、<a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>、Portal 为每个 Minecraft 版本下载的 Java，以及由 Microsoft 自己签名的 Microsoft Visual C++ 运行库。Portal 从不为 Mod、整合包或 Minecraft 签名。<a class="link" href="/credits">随 Portal 一起提供的所有内容</a></p>
+
+<h2 id="how-a-release-is-signed">一个版本如何签名</h2>
+<ol>
+<li>一个版本从 Portal 代码仓库中某个公开提交上的标签开始。如果标签和源代码里的版本号对不上，构建就会停止。</li>
+<li>GitHub Actions 在 GitHub 自己的机器上，用那个提交构建每一个文件。在个人电脑上构建的东西永远不会被签名。</li>
+<li>构建过程直接从 GitHub Actions 把这些文件作为一个签名请求发送给 SignPath。</li>
+<li>我检查这个请求：它来自一次正式版构建，构建的是主分支上的一个标签，对应的是我认识的提交。然后我批准或拒绝它。每个请求都由我手动逐个批准。</li>
+<li>SignPath 用 SignPath Foundation 的证书为这些文件签名，版本随这些文件一起发布。每个文件仍然带着它的构建来源证明，所以你可以查验是哪个提交构建了它。<a class="link" href="/help/check-your-download">检查你的下载</a></li>
+</ol>
+
+<h2 id="team-roles">团队角色</h2>
+<p>Portal 由一个人制作，所以每个角色都由我担任。如果哪天情况有变，这张表会先改。</p>
+<div class="table"><table>
+<thead><tr><th>角色</th><th>含义</th><th>担任者</th></tr></thead>
+<tbody>
+<tr><td>提交者（Committers）</td><td>可以修改 Portal 的源代码，不需要其他人审阅。</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>审阅者（Reviewers）</td><td>非提交者提出的每一项修改，在合并之前都由审阅者阅读。</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>批准者（Approvers）</td><td>在核实来源后，批准每一个签名请求。</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+</tbody></table></div>
+<p>其他人的修改以拉取请求（pull request）的形式提交，每一个在合并前我都会完整读一遍。其他任何人都不能批准签名请求。<a class="link" href="/about">关于制作 Portal 的人</a></p>
+
+<h2 id="privacy">隐私</h2>
+<p>签名的程序会和 Portal 正常运作所需的服务通信：Microsoft 和 Mojang，用来让你登录和下载游戏；Modrinth 和 CurseForge，用来获取 Mod；GitHub，用来获取 Portal 自己的更新；Prism Launcher 的元数据服务器，用来获取版本列表{{#accounts}}；以及你开始使用 Portal 账户后，Portal 自己的账户服务{{/accounts}}。<a class="link" href="/help/what-is-sent">完整列表，以及每个服务会得知什么</a></p>
+{{#accounts}}<p>有 Portal 账户时，启动器还会把游戏统计和账户一起保存，用来为你展示你这一年，直到你关掉它。{{#release.asksStatistics}}安装程序在安装任何东西之前都会说明这一点，它的“选项”里有一个<strong>游戏统计</strong>开关，可以从一开始就关掉。{{/release.asksStatistics}}启动器的“设置”、你的账户页面和你的年度回顾里也有同样的开关。</p>{{/accounts}}
+{{^accounts}}<p>启动器没有遥测功能。它不会报告你做了什么。</p>{{/accounts}}
+<p>保存了什么、为什么保存、如何删除，都写在<a class="link" href="/privacy">隐私政策</a>里。上面这些服务也有各自的隐私政策，那个页面里有它们的链接。</p>
+
+<h2 id="removing-portal">移除 Portal</h2>
+<p>Portal 和其他应用一样可以卸载：在 Windows 中打开“设置”，进入“应用”，再进入“已安装的应用”，在 Portal Launcher 旁边选择“卸载”。安装程序也可以移除它。你的世界和实例会留在你的数据文件夹里，直到你把它删除。<a class="link" href="/help/update-or-remove">更新或移除 Portal</a></p>
+
+<h2 id="report-a-problem">如果发现不对劲</h2>
+<p>如果你发现一个带有 Portal 名字的签名文件，却不是来自这个网站或 Portal 的 <a class="link" href="https://github.com/{{config.repo}}/releases">GitHub 发布页</a>，或者某个签名的 Portal 程序做了这个页面没有说明的事，就告诉我：写信到 <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>，或者使用 GitHub 的私密<a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">报告漏洞</a>页面。你也可以告诉证书的持有方 <a class="link" href="https://signpath.org">SignPath Foundation</a>。</p>
+</div></div>
