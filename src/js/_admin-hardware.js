@@ -58,6 +58,13 @@ const rowsOf = (s, key) => s.hardware?.[key]?.rows ?? [];
 const ALIKE = 0.15;
 const solid = (r) => r.starts / (1 + Math.max(0, r.starts / Math.max(1, r.people) - 1) * ALIKE);
 const cases = (r) => (r.rate / 100) * solid(r);
+// the same without one person whose every start went wrong: what still holds then is not one broken pack
+function without(r) {
+  const own = r.starts / Math.max(1, r.people),
+    starts = Math.max(1, r.starts - own);
+  return { people: Math.max(1, r.people - 1), starts, rate: (100 * Math.max(0, (r.starts * r.rate) / 100 - own)) / starts };
+}
+const against = (a, b) => movedShare(cases(a), solid(a), cases(b), solid(b));
 export const apart = (a, b) => (a.rate - b.rate) / 100 / swing(cases(a), solid(a), cases(b), solid(b));
 // everything else in the same list, as one
 function rest(rows, but, field) {
@@ -66,8 +73,9 @@ function rest(rows, but, field) {
     starts = add((r) => r.starts);
   return starts ? { starts, people: add((r) => r.people), [field]: add((r) => r[field] * r.starts) / starts } : null;
 }
-/* A Java that stands out is often one version of Minecraft under another name. Where most of what went wrong on it went
-   wrong in one, the version keeps the place and says so; and when only the Java stands out, it names the version. */
+/* A Java that stands out is often one version of Minecraft under another name: take that version away, and nothing is
+   left of it. Then the version keeps the place and says so; and when only the Java stands out, it names the version. A
+   Java that goes wrong with every version keeps its own place. */
 function together(s, found) {
   const wrong = (r) => (r.starts * (r.rate ?? 0)) / 100,
     gone = new Set();
@@ -76,12 +84,14 @@ function together(s, found) {
       .filter((r) => r.rate != null && r.key.startsWith(`${f.row.key} `))
       .sort((a, b) => wrong(b) - wrong(a));
     if (!most || wrong(most) < 0.6 * wrong(f.row)) continue;
+    const left = f.row.starts - most.starts;
+    if (left >= 50 && (100 * (wrong(f.row) - wrong(most))) / left >= f.rate * TIMES) continue;
     const game = most.key.slice(f.row.key.length + 1),
       same = found.find((x) => x.key === "game" && x.rate != null && x.row.key === game);
-    if (same) {
-      same.note = `${f.name} stands out for the same reason: most of its trouble is with this version.`;
+    if (same && (f.seconds == null || same.seconds != null)) {
+      (same.notes ??= []).push(`${f.name} stands out for the same reason: most of its trouble is with this version.`);
       gone.add(f);
-    } else f.note = `Most of it is with ${gameName(game)}.`;
+    } else if (!same) (f.notes ??= []).push(`Most of it is with ${gameName(game)}.`);
   }
   return found.filter((f) => !gone.has(f));
 }
@@ -211,7 +221,7 @@ const stand = (f) =>
           ? say`${rated(f.row)} of starts went wrong, and ${words(`${f.rate.toFixed(1)}%`)} with the others. It happened to ${`${count(f.row.hit)} of ${count(f.row.people)}`} people. `
           : []),
         ...(f.seconds != null ? say`It takes ${secs(f.row.seconds)} to start, and ${words(secs(f.seconds))} with the others.` : []),
-        f.note ? ` ${f.note}` : null,
+        f.notes ? ` ${f.notes.join(" ")}` : null,
       ),
     ),
   );
@@ -224,10 +234,10 @@ export function release(s, version) {
     was = rows.filter((r) => byVersion(r.key, version) > 0).sort((a, b) => byVersion(a.key, b.key))[0];
   if (!now) return null;
   if (!was) return { now, was, way: null };
-  const way = movedShare(cases(now), solid(now), cases(was), solid(was)),
+  const way = against(now, was),
     // one person's broken pack is no news about a release
-    met = way > 0 ? now.hit : was.hit;
-  return { now, was, way: (way === 1 || way === -1) && met < 3 ? "?" : way };
+    sure = way > 0 ? against(without(now), was) : way < 0 ? against(now, without(was)) : way;
+  return { now, was, way: sure === way ? way : "?" };
 }
 
 // Players: how far the people who joined in the last 30 days got
@@ -317,7 +327,13 @@ export function owned(s) {
 }
 // the games on servers that lose their numbers too often, while the helper that counts is still on in them
 // than one in ten, by more than chance
-export const losesCount = (r) => r.rate != null && 90 - r.rate > 200 * Math.sqrt((0.9 * 0.1) / solid(r));
+const low = (r) => 90 - r.rate > 200 * Math.sqrt((0.9 * 0.1) / solid(r));
+export function losesCount(r) {
+  if (r.rate == null || r.people < 2) return false;
+  // and not by one person's games alone
+  const others = without({ ...r, rate: 100 - r.rate });
+  return low(r) && low({ ...others, rate: 100 - others.rate });
+}
 export const losing = (s, off = []) =>
   rowsOf(s, "server").filter((r) => losesCount(r) && !off.includes(r.key.split(" ").reverse().join(" ")));
 

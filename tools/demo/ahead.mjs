@@ -199,7 +199,7 @@ const HARDWARE = {
       ["1.20.1 forge", 377, 5.9, 48],
       ["1.21.1 neoforge", 214, 4.1, 39],
       ["26.1 vanilla", 160, 1.1, 8],
-      ["1.12.2 forge", 61, 7.4, 55],
+      ["1.12.2 forge", 61, 8.9, 55],
       ["1.7.10 forge", 19, 6.6, 33],
     ],
     22,
@@ -229,7 +229,7 @@ const HARDWARE = {
   javaGame: hard([
     ["21 1.21.1 fabric", 398, 2.1, 11],
     ["17 1.20.1 forge", 369, 5.7, 48],
-    ["8 1.12.2 forge", 61, 7.4, 55],
+    ["8 1.12.2 forge", 61, 8.9, 55],
   ]),
   launcher: hard(
     [
@@ -294,8 +294,8 @@ function admin(days) {
       day: iso(t),
       active,
       new: Math.round((14 + r() * 10) * growth * (wd === 6 ? 1.5 : 1)),
-      // whoever was active and also played
-      players: Math.round(active * 0.72),
+      // whoever was active and also played; not known before the service counted them
+      players: i > 24 ? null : Math.round(active * 0.72),
       plays,
       seconds: Math.round(plays * (3400 + r() * 1400)),
       // two in three help make Portal better: only their games say whether they crashed

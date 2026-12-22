@@ -159,7 +159,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
     if (e) {
       // no games ever is not the same as none kept: statistics that were deleted leave none either
       const never =
-        info?.vault?.counted?.plays === 0 && knownOf(info).some((d) => stuck(d.pc.steps)) && !knownOf(info).some((d) => d.pc.steps?.up);
+        info?.vault?.counted?.plays === 0 && knownOf(info).some((d) => stuck(d.pc)) && !knownOf(info).some((d) => d.pc.steps?.up);
       const said =
         e.code === "stats_off"
           ? "They keep no statistics, so there is nothing about what they play."
@@ -167,7 +167,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
             ? inGame
               ? "No games recorded yet. The one they are in shows here some hours after it ends."
               : never
-                ? "They haven't played yet."
+                ? `They hadn't played yet when their launcher last told${newest?.updated ? `, ${ago(newest.updated)}` : ""}.`
                 : "No games recorded yet."
             : e.message;
       main.replaceChildren(machines(info, null, inGame) ?? "", part("What they play", null, empty(said)));
@@ -422,17 +422,21 @@ function machines(info, setup, playing) {
     ),
   );
 }
-// how somebody whose game never opened got as far as they did
-const stuck = (steps) =>
-  !steps || steps.up
-    ? null
-    : steps.stopped
-      ? `No game has opened on it yet. Last time: ${lower(STOPPED[steps.stopped] ?? steps.stopped)}.`
+/* How somebody whose game never opened got as far as they did, as of when their launcher last said so: it tells such
+   things hours apart, and they may have played since. */
+function stuck({ steps, updated }) {
+  if (!steps || steps.up) return null;
+  const then = updated ? `When its launcher last told, ${ago(updated)}, ` : "When its launcher last told, ";
+  return `${then}${
+    steps.stopped
+      ? `no game had opened on it yet. The last try: ${lower(STOPPED[steps.stopped] ?? steps.stopped)}.`
       : steps.play
-        ? "They pressed Play, and no game has opened on it yet."
+        ? "they had pressed Play, and no game had opened on it yet."
         : steps.instance
-          ? "They made an instance, and have not pressed Play yet."
-          : "They have not made an instance on it yet."; // without steps at all, their launcher does not say
+          ? "they had made an instance, and not pressed Play yet."
+          : "they had not made an instance on it yet."
+  }`;
+}
 const upper = (t) => t[0].toUpperCase() + t.slice(1);
 // the first letter small, unless the word is a name
 const lower = (t) => (/^(It|They|Not|No|Something|The|A) /.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
@@ -441,7 +445,7 @@ const lower = (t) => (/^(It|They|Not|No|Something|The|A) /.test(t) ? t[0].toLowe
 function pc(st, { title = "Their PC", about, unnamed, fresh } = {}) {
   const cards = cardsOf(st),
     cpu = st.cpu || st.cpuName,
-    no = fresh ? stuck(st.steps) : null,
+    no = fresh ? stuck(st) : null,
     named = cpu || st.gpus?.length,
     // threads alone say little: until a processor has a name, memory has its place
     rest = [
