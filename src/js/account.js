@@ -500,6 +500,7 @@ async function whatIsHeld() {
         several(social.incoming.length + social.outgoing.length, "waiting request"),
         several(social.imported.length, "Modrinth friend not on Portal", "Modrinth friends not on Portal"),
         several(social.blocked.length, "blocked player"),
+        several(social.turnedDown?.length ?? 0, "player you turned down before", "players you turned down before"),
       ),
     ],
     ["Sign-ins", several(devices.length, "PC or browser", "PCs and browsers")],
@@ -511,6 +512,8 @@ async function whatIsHeld() {
       some(
         several(year.used.plays ?? 0, "session"),
         several(year.used.worlds ?? 0, "world"),
+        several(year.used.instances ?? 0, "instance"),
+        year.used.pc ? "what kind of PC you play on" : "",
         year.years.length ? `from ${Math.min(...year.years)}` : "",
       ) || (who.prefs.stats ? "" : "Nothing, and they are turned off"),
     ],
@@ -637,7 +640,10 @@ function lost(ws, code) {
 }
 live();
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden || line) return;
+  if (document.hidden) return;
+  // back from the launcher, where they may just have invited a friend the page still asks them to invite
+  if (latest?.friends.some((f) => f.confirmed === false)) load(true).catch(() => {});
+  if (line) return;
   tries = 0;
   live();
 });
