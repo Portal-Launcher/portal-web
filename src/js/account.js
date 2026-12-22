@@ -189,7 +189,7 @@ function draw() {
       f.imported.map((r) =>
         row(
           r,
-          ["You become friends here once they connect Modrinth too"],
+          ["You become friends here once they connect Modrinth too, or when you send them a request"],
           act(
             "Forget",
             x,
