@@ -1,12 +1,13 @@
 // The look of the site: the launcher's two themes and seven accents.
+import { t } from "./_say.js";
 export const ACCENTS = {
-  portal: ["Portal violet", "#b46cff"],
-  cherry: ["Cherry", "#ff7fa8"],
-  copper: ["Copper", "#ff9a57"],
-  glowstone: ["Glowstone", "#f2c14e"],
-  prismarine: ["Prismarine", "#49d6bd"],
-  diamond: ["Diamond", "#5ccbf5"],
-  lapis: ["Lapis", "#8198ff"],
+  portal: [t("accent.portal"), "#b46cff"],
+  cherry: [t("accent.cherry"), "#ff7fa8"],
+  copper: [t("accent.copper"), "#ff9a57"],
+  glowstone: [t("accent.glowstone"), "#f2c14e"],
+  prismarine: [t("accent.prismarine"), "#49d6bd"],
+  diamond: [t("accent.diamond"), "#5ccbf5"],
+  lapis: [t("accent.lapis"), "#8198ff"],
 };
 const el = document.documentElement;
 // the look in use when the browser will not keep it (storage turned off): it lasts as long as the page does

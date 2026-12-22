@@ -1,0 +1,72 @@
+source: a891a0a1
+title: 如何给 Minecraft 分配更多内存
+seo: 如何给 Minecraft 分配更多内存，该给多少
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: 给 Minecraft 分配内存, 我的世界怎么加内存, 我的世界分配内存, 我的世界内存不足, Minecraft 内存不足, 整合包需要多少内存, Mod 需要多少内存, xmx, JVM 参数, java 参数, minecraft java 版本, out of memory, allocate more ram to minecraft
+description: 如何在官方启动器、Portal、CurseForge、Modrinth 和 Prism 里给 Minecraft 更多内存，整合包需要多少，以及每个版本要用哪个 Java。
+lead: 要给 Minecraft 分配更多内存，就在启动器的设置里调高最大内存。原版 Minecraft 有 2 到 4 GB 就够了，大多数整合包需要 4 到 6 GB，大型整合包需要 6 到 8 GB。不要超过电脑内存的一半：给得比游戏需要的多，并不会让它更快。
+group: fix
+order: 2
+card: 给 Minecraft 分配更多内存
+say: 整合包需要多少内存，以及在每款启动器的哪里设置。
+pic: c-memory
+picalt: Portal 里一个整合包的详情，内存设为 4 GB。
+go: /help/memory-and-java|Portal 里的内存
+end: 或者让 Portal 来定这个数字。
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="该给 Minecraft 多少内存">
+<h2 id="how-much">Minecraft 需要多少内存</h2>
+<table><thead><tr><th scope="col">你玩什么</th><th scope="col">给游戏多少</th><th scope="col">电脑有这么多内存时</th></tr></thead><tbody>
+<tr><th scope="row">原版 Minecraft，或只有几个 Mod</th><td>2 到 4 GB</td><td>8 GB</td></tr>
+<tr><th scope="row">大多数整合包</th><td>4 到 6 GB</td><td>12 到 16 GB</td></tr>
+<tr><th scope="row">大型整合包，或渲染距离很高</th><td>6 到 8 GB</td><td>16 GB 或更多</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>在每款启动器的哪里更改</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>“设置”，“Minecraft”，<strong>游戏内存。</strong>只改一个整合包：在它的“设置”标签页里，“Java 和内存”下面。Portal 会在旁边显示一个推荐值。</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>Installations（安装），Edit（编辑），More options（更多选项），<strong>JVM arguments（JVM 参数）。</strong>想要 4 GB，就把 <code>-Xmx2G</code> 改成 <code>-Xmx4G</code>。</dd></div>
+<div><dt>CurseForge App</dt><dd>Settings（设置），Minecraft，<strong>Allocated memory（分配的内存）。</strong>每个配置自己的选项里可以设成不同的数值。</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings（设置），Default instance options（默认实例选项），<strong>Memory allocated（分配的内存）。</strong>或者在某个实例自己的设置里。</dd></div>
+<div><dt>Prism Launcher</dt><dd>Settings（设置），Java，<strong>Maximum memory allocation（最大内存分配）。</strong>或者在某个实例自己的设置里。</dd></div>
+</dl>
+<p class="compare__note">不同版本里的名称可能略有出入。2026 年 12 月。</p>
+
+<h2>Portal 怎么照看内存</h2>
+<dl class="points">
+<div><dt>一个合理的起点</dt><dd>第一次运行时，Portal 会根据你电脑的内存设一个稳妥的数值，并把它显示给你。玩大型整合包时就把它调高，最多到电脑内存的一半。</dd></div>
+<div><dt>需要更多的整合包单独给</dt><dd>给某个吃内存的整合包单独设一个上限，其他的不用动。</dd></div>
+<div><dt>崩溃后的一个按钮</dt><dd>如果整合包的内存用完了，Portal 会说明这一点，并提出给它更多。</dd></div>
+<div><dt>开始游戏前的检查</dt><dd>如果电脑没有那么多可用内存，Portal 会问你，并提出用更少的内存启动。</dd></div>
+</dl>
+
+<h2>是内存太少，还是太多？</h2>
+<p><strong>太少：</strong>游戏停止运行，并提示 <code>java.lang.OutOfMemoryError</code>，或者每隔几秒就卡一下，因为 Java 在腾出空间。</p>
+<p><strong>太多：</strong>电脑的其他部分变慢，或者 Java 停止运行，并提示“insufficient memory for the Java Runtime Environment”。把数值调低。不确定是哪一种？<a class="link" href="/fix-minecraft-modpack-crash#read">粘贴日志看看</a>。</p>
+
+<h2>每个 Minecraft 版本需要哪个 Java</h2>
+<p>内存太少和 Java 不对很容易混淆，因为两者都会让整合包启动不了。</p>
+<div class="compare" role="region" aria-label="每个 Minecraft 版本对应的 Java" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 及更新版本</th><td>Java 25</td></tr>
+<tr><th scope="row">1.20.5 到 1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">1.18 到 1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17 和 1.17.1</th><td>Java 16 或更新版本</td></tr>
+<tr><th scope="row">1.16.5 及更早版本</th><td>Java 8，老 Mod 也需要它</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">来自 <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>，2026 年 12 月。Portal 会自己为每个版本下载合适的 Java。</p>
+
+<h2>常见问题</h2>
+<h3>内存更多，Minecraft 的帧数会更高吗？</h3>
+<p>只有原本不够用时才会。超过够用的量，就没有区别了。想要更高的帧数，就调低渲染距离，并加一个性能 Mod，比如 Sodium。<a class="link" href="/help/runtime-boost">Portal 里的运行加速</a></p>
+<h3>8 GB 内存够玩带 Mod 的 Minecraft 吗？</h3>
+<p>对很多整合包来说够了。给游戏 3 到 4 GB，玩的时候关掉浏览器。非常大的整合包会很吃力。</p>
+<h3>-Xmx 是什么意思？</h3>
+<p>它是 Java 最多可以使用的内存。<code>-Xmx4G</code> 是 4 GB，<code>-Xmx4096M</code> 是用 MB 表示的同样大小。</p>
+</div>

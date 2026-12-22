@@ -3,6 +3,7 @@ import { ACCENTS, look, setLook } from "./_look.js";
 import { choose } from "./_choose.js";
 import * as sound from "./_sound.js";
 import { $, $$, tabKeys } from "./_dom.js";
+import { at as address, t } from "./_say.js";
 
 // ---- the opening story ----
 // Runs `go` once the first paint is on screen (or after a second and a half, where the browser does not say).
@@ -256,18 +257,18 @@ const phone =
 if (phone && (navigator.share || navigator.clipboard))
   for (const a of $$("[data-download].btn--primary.btn--lg")) {
     const label = a.querySelector("[data-label]"),
-      link = { title: "Portal Launcher", url: new URL("/download", location.href).href };
+      link = { title: "Portal Launcher", url: new URL(address("/download"), location.href).href };
     if (!label) continue;
-    label.textContent = "Send to my PC";
+    label.textContent = t("home.send");
     a.addEventListener("click", async (e) => {
       e.preventDefault();
       try {
         if (navigator.share) return void (await navigator.share(link));
         await navigator.clipboard.writeText(link.url);
-        label.textContent = "Link copied";
-        setTimeout(() => (label.textContent = "Send to my PC"), 2400);
+        label.textContent = t("home.sent");
+        setTimeout(() => (label.textContent = t("home.send")), 2400);
       } catch (err) {
-        if (err.name !== "AbortError") location.href = "/download";
+        if (err.name !== "AbortError") location.href = address("/download");
       }
     });
   }

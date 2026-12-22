@@ -1,0 +1,64 @@
+source: cf8219fc
+title: Общие экземпляры Modrinth: что это такое
+seo: Общие экземпляры Modrinth: как и где они работают
+crumb: guides
+published: 2026-12-19
+ld: faq app
+keywords: modrinth shared instances, общие экземпляры modrinth, общие экземпляры, prism launcher shared instances, поделиться сборкой modrinth, синхронизация сборки с друзьями, синхронизировать моды с друзьями, поделиться экземпляром minecraft, альтернатива packwiz, ссылка modrinth share
+description: Что такое общие экземпляры Modrinth (Shared Instances), какие лаунчеры их поддерживают, что передаётся, а что нет и чем они отличаются от zip и packwiz.
+lead: Общие экземпляры (Shared Instances) — сервис Modrinth, который держит одну сборку одинаковой у всей компании. Владелец делится экземпляром и публикует обновления, а все остальные получают их при следующей игре. Сервис работает в Modrinth App, для которого он сделан, и в Portal Launcher.
+group: together
+order: 3
+card: Общие экземпляры Modrinth: что это такое
+say: Сервис, благодаря которому сборки остаются одинаковыми, и лаунчеры, где он есть.
+pic: c-shared
+picalt: Ваша сборка с кнопкой «Опубликовать обновление» и сборка, в которой вы участник, с кнопкой «Обновить сейчас».
+go: /help/share-a-pack|Поделиться сборкой в Portal
+end: Поделитесь своей первой сборкой.
+next: play-modpacks-with-friends portal-vs-modrinth-app portal-vs-prism-launcher
+---
+<div class="gd">
+<h2>Как работают общие экземпляры</h2>
+<p>Modrinth объявил об этом сервисе 24 июля 2026 года. Сборкой владеет один человек, остальных он приглашает по имени на Modrinth или по ссылке. Когда копия владельца меняется, лаунчер показывает, что она опережает остальные, и владелец публикует изменения. Участники могут посмотреть, что нового, и получают это при следующей игре.</p>
+<p>Менять содержимое владельца участники не могут, но могут добавить своё поверх. Каждому нужна бесплатная учётная запись Modrinth.</p>
+<figure class="fig"><div class="shot">{{img c-push sizes="(max-width: 1100px) 92vw, 900px" alt="Окно общей сборки в Portal: три изменения с версии 14, поле для заметки и кнопка, которая публикует обновление для 4 участников."}}</div><figcaption>В Portal владелец видит, что изменилось с версии 14, добавляет заметку и публикует обновление для четырёх друзей.</figcaption></figure>
+
+<h2>Какие лаунчеры поддерживают общие экземпляры</h2>
+<div class="compare" role="region" aria-label="Лаунчеры и общие экземпляры" tabindex="0"><table>
+<thead><tr><th scope="col">Лаунчер</th><th scope="col">Общие экземпляры</th><th scope="col">Как в нём можно поделиться</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">Portal Launcher</th><td>Да</td><td>Общие сборки и встроенный поиск по CurseForge</td></tr>
+<tr><th scope="row">Modrinth App</th><td>Да</td><td>Общие сборки. Для этого лаунчера сервис и сделан</td></tr>
+<tr><th scope="row">Prism Launcher 12</th><td>Нет</td><td>Экспортирует сборку файлом. На его GitHub есть запрос на общие экземпляры</td></tr>
+<tr><th scope="row">Приложение CurseForge</th><td>Нет</td><td>Отправляет профиль кодом или файлом, то есть копию</td></tr>
+<tr><th scope="row">GDLauncher</th><td>Нет</td><td>Отправляет код на копию, который перестаёт работать через 1 или 7 дней</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Проверено в декабре 2026 года. Сборка, которой поделились из Portal, открывается в Modrinth App, и наоборот.</p>
+
+<h2>Что передаётся, а что нет</h2>
+<dl class="points">
+<div><dt>Моды и наборы ресурсов</dt><dd>Точно тех же версий, что у владельца. Моды, которые владелец отключил, не передаются.</dd></div>
+<div><dt>Minecraft и загрузчик модов</dt><dd>Одна и та же версия того и другого, настроенная у каждого участника.</dd></div>
+<div><dt>Файлы конфигурации, если так решит владелец</dt><dd>В Portal включите «Передавать файлы конфигурации».</dd></div>
+<div><dt>Файлы не из Modrinth</dt><dd>Загружаются один раз вместе со сборкой. Участников сначала спрашивают, потому что Modrinth их не проверял.</dd></div>
+<div><dt>Но не ваши миры</dt><dd>У каждого остаются свои. Чтобы оказаться в одном мире, всё равно нужен сервер или открытый мир.</dd></div>
+<div><dt>И не ваши клавиши</dt><dd>Управление и настройки графики у каждого игрока свои.</dd></div>
+</dl>
+
+<h2>Общие экземпляры или packwiz?</h2>
+<p><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a> — инструмент командной строки, который хранит сборку в виде файлов, размещённых у вас самих, с программой обновления, работающей в MultiMC и лаунчерах на его основе. Он подходит создателям сборок, которые любят держать сборку в Git. Общим экземплярам не нужны ни хостинг, ни командная строка, так что компании друзей с ними проще.</p>
+
+<h2>Частые вопросы</h2>
+<h3>Поддерживает ли Prism Launcher общие экземпляры Modrinth?</h3>
+<p>Нет. В Prism Launcher 12.0.0, вышедшем в декабре 2026 года, их нет. Portal Launcher создан на основе Prism Launcher, и в нём они есть. <a class="link" href="/portal-vs-prism-launcher">Portal или Prism Launcher</a></p>
+<h3>Общие экземпляры бесплатны?</h3>
+<p>В объявлении Modrinth цена не названа, а чтобы поделиться сборкой или присоединиться к ней, нужна только бесплатная учётная запись Modrinth. Portal тоже бесплатный.</p>
+<h3>Могут ли в общем экземпляре быть моды с CurseForge?</h3>
+<p>Да, из Portal. Мод, которого нет на Modrinth, загружается один раз вместе со сборкой, и участников спрашивают, прежде чем его добавить.</p>
+<h3>Что будет, если открыть ссылку-приглашение?</h3>
+<p>Ссылка <code>modrinth.com/share</code> открывает приглашение. В Portal вставьте её в любом месте, и он предложит вам сборку. <a class="link" href="/help/join-a-pack">Присоединиться к сборке</a></p>
+
+<section class="srcs"><h2 class="srcs__h">Источники</h2>
+<p><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Объявление Modrinth</a>, <a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a> и <a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">запрос на эту функцию</a>, <a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">CurseForge о том, как поделиться профилем</a>, <a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">GDLauncher о том, как поделиться экземпляром</a>.</p></section>
+</div>

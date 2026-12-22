@@ -1,0 +1,62 @@
+source: f5f76206
+title: Política de firma de código
+seo: La política de firma de código de Portal Launcher
+changed: 2026-12-21
+keywords: firma de código, firmado, firma digital, certificado, signpath, signpath foundation, smartscreen, authenticode, editor, editor desconocido, aprobador, revisor, committer, versión, es seguro, es seguro portal launcher, confianza, code signing
+description: Qué archivos de Portal Launcher se firman, cómo se compila y se firma una versión, quién aprueba cada firma y qué envían los programas firmados.
+css: pages
+needs: signpath
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Política de firma de código</h1>
+<p class="lead">Firma de código gratuita proporcionada por <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado de <a class="link" href="https://signpath.org">SignPath Foundation</a>.</p>
+<p class="legal__date">Última modificación: 21 de diciembre de 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">Todos los cambios de esta página</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<p>Una firma les dice a Windows, y a ti, quién hizo un archivo y que nadie lo ha cambiado desde entonces. SignPath Foundation da gratis un certificado a los proyectos de código abierto, y esta página es el compromiso que viene con él: qué firma Portal, cómo, y quién lo decide.</p>
+{{^config.signed}}<p>Los archivos de Portal aún no están firmados. Hasta que una versión lo esté, Windows avisa antes de ejecutar el instalador, y la forma de estar seguro de una descarga es <a class="link" href="/help/check-your-download">comprobarla tú mismo</a>.</p>{{/config.signed}}
+
+<h2 id="what-is-signed">Qué se firma</h2>
+<p>Solo los programas para Windows que compila el propio Portal, a partir del código de su <a class="link" href="https://github.com/{{config.repo}}">repositorio público</a>:</p>
+<ul>
+<li><code>PortalLauncherInstaller.exe</code>, el instalador pequeño que ofrece este sitio.</li>
+<li><code>PortalLauncher-Setup-</code><em>versión</em><code>.exe</code>, el instalador completo de cada versión.</li>
+<li><code>portallauncher.exe</code>, el propio launcher.</li>
+<li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> y <code>portallauncher_filelink.exe</code>, los programas auxiliares que lo acompañan, que colocan las actualizaciones y configuran los vínculos de archivos.</li>
+</ul>
+{{^os.windowsOnly}}<p>Los archivos de Mac y Linux no forman parte de esto. La app de Mac la firma el propio proceso de compilación, no con un certificado, y no está notarizada por Apple, así que macOS pregunta una vez antes de abrirla. El AppImage de Linux no está firmado. En ambos casos, la atestación de procedencia de la compilación y las sumas de comprobación de la versión dicen qué commit los compiló. <a class="link" href="/help/check-your-download">Comprueba tu descarga</a></p>
+{{/os.windowsOnly}}<p>Cada uno indica Portal Launcher como producto, y la misma versión que la versión con la que se publica. La compilación comprueba ambas cosas antes de enviar nada a firmar, y se detiene si un archivo dice otra cosa.</p>
+<p>Lo que no hizo Portal conserva la firma de quien lo hizo, o ninguna. Eso incluye Qt y las demás bibliotecas que se distribuyen junto al launcher, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, el Java que Portal descarga para cada versión de Minecraft, y el entorno de ejecución Visual C++ de Microsoft, que firma la propia Microsoft. Portal nunca firma mods, modpacks ni Minecraft. <a class="link" href="/credits">Todo lo que se distribuye con Portal</a></p>
+
+<h2 id="how-a-release-is-signed">Cómo se firma una versión</h2>
+<ol>
+<li>Una versión empieza como una etiqueta sobre un commit público del repositorio de Portal. Una etiqueta que no coincide con la versión del código detiene la compilación.</li>
+<li>GitHub Actions compila cada archivo a partir de ese commit, en las propias máquinas de GitHub. Nunca se firma nada compilado en una computadora personal.</li>
+<li>La compilación envía los archivos a SignPath como una sola solicitud de firma, directamente desde GitHub Actions.</li>
+<li>Reviso la solicitud: que venga de una compilación de versión, de una etiqueta en la rama principal, de un commit que conozco. Luego la apruebo o la rechazo. Cada solicitud se aprueba a mano, una por una.</li>
+<li>SignPath firma los archivos con el certificado de SignPath Foundation, y la versión se publica con ellos. Cada archivo conserva su atestación de procedencia de la compilación, así que puedes comprobar qué commit lo compiló. <a class="link" href="/help/check-your-download">Comprueba tu descarga</a></li>
+</ol>
+
+<h2 id="team-roles">Funciones del equipo</h2>
+<p>Portal lo hace una sola persona, así que tengo todas las funciones. Si eso cambia algún día, esta tabla cambiará primero.</p>
+<div class="table"><table>
+<thead><tr><th>Función</th><th>Qué significa</th><th>Quién</th></tr></thead>
+<tbody>
+<tr><td>Committers</td><td>Pueden cambiar el código fuente de Portal sin que otra persona lo revise.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Revisores</td><td>Leen cada cambio que propone alguien que no es committer, antes de que se pueda fusionar.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Aprobadores</td><td>Aprueban cada solicitud de firma, después de comprobar de dónde viene.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+</tbody></table></div>
+<p>Los cambios de cualquier otra persona llegan como pull requests, y leo cada uno completo antes de fusionarlo. Nadie más puede aprobar una solicitud de firma. <a class="link" href="/about">Sobre la persona que hace Portal</a></p>
+
+<h2 id="privacy">Privacidad</h2>
+<p>Los programas firmados se comunican con los servicios que Portal necesita para funcionar: Microsoft y Mojang para iniciar tu sesión y descargar el juego, Modrinth y CurseForge para los mods, GitHub para las actualizaciones del propio Portal, y el servidor de metadatos de Prism Launcher para las listas de versiones{{#accounts}}, además del servicio de cuentas de Portal cuando usas una cuenta de Portal{{/accounts}}. <a class="link" href="/help/what-is-sent">La lista completa, y qué se le dice a cada uno</a></p>
+{{#accounts}}<p>Con una cuenta de Portal, el launcher también guarda estadísticas de juego con la cuenta para mostrarte tu año, hasta que las desactives.{{#release.asksStatistics}} El instalador lo dice antes de instalar nada, y en sus Opciones hay un interruptor <strong>Estadísticas de juego</strong> para desactivarlas desde el principio.{{/release.asksStatistics}} Los Ajustes del launcher, la página de tu cuenta y tu año tienen el mismo interruptor.</p>{{/accounts}}
+{{^accounts}}<p>El launcher no tiene telemetría. No informa de lo que haces.</p>{{/accounts}}
+<p>Todo lo que se guarda, por qué y cómo eliminarlo está en la <a class="link" href="/privacy">política de privacidad</a>. Los servicios de arriba tienen sus propias políticas de privacidad, que esa página enlaza.</p>
+
+<h2 id="removing-portal">Quitar Portal</h2>
+<p>Portal se quita como cualquier app: en Windows, abre Configuración, luego Aplicaciones, luego Aplicaciones instaladas, y elige Desinstalar junto a Portal Launcher. El instalador también puede quitarlo. Tus mundos e instancias se quedan en tu carpeta de datos hasta que la elimines. <a class="link" href="/help/update-or-remove">Actualizar o quitar Portal</a></p>
+
+<h2 id="report-a-problem">Si algo no cuadra</h2>
+<p>Si encuentras un archivo firmado con el nombre de Portal que no vino de este sitio ni de las <a class="link" href="https://github.com/{{config.repo}}/releases">versiones de Portal en GitHub</a>, o un programa firmado de Portal que hace algo que esta página no dice, avísame: escribe a <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>, o usa la página privada <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> de GitHub. También puedes avisar a <a class="link" href="https://signpath.org">SignPath Foundation</a>, de quien es el certificado.</p>
+</div></div>

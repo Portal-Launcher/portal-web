@@ -1,0 +1,112 @@
+source: 2183e590
+title: 常见问题
+seo: Portal Launcher 常见问题：免费吗，安全吗
+keywords: 常见问题, faq, 问答, 多少钱, 价格, 付费, 退款, 捐助, 免费, 安全吗, 有没有病毒, 报毒, java, 安装 java, 登录, 正版登录, 微软账户, microsoft 账户, mojang, 官方, microsoft, mac, linux, curseforge 整合包, 加入我的世界, 好友加入, 联机, realms, 局域网, lan, 手柄, controller, windows 7, windows 8, 32 位, modrinth app, curseforge app
+ld: faq
+description: 关于 Portal Launcher 的简短回答：它是否免费、是否安全，Java、Microsoft 登录、Mod 加载器、CurseForge 整合包，以及从 Prism 搬过来。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">常见问题</h1>
+<p class="lead">Portal Launcher 免费、开源，支持 {{os.names}}。大家还会问的其他问题都在这里，每个用几行话回答。</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>下载之前</h2>
+
+<h3 id="free">Portal Launcher 免费吗？</h3>
+<p>免费。Portal Launcher 是免费的，没有广告，没有付费版，里面也没有任何要买的东西。它在 GPL-3.0 许可证下开源。<a class="link" href="/about">关于 Portal</a></p>
+
+<h3 id="safe">Portal Launcher 安全吗？</h3>
+<p>每个版本都由 GitHub Actions 从任何人都能读到的源代码公开构建，你可以检查自己下载的文件是否正是构建出来的那一个。你在 Microsoft 自己的页面上登录 Minecraft，所以 Portal 永远看不到你的密码。{{^accounts}}启动器没有遥测，它通信的每一个{{/accounts}}{{#accounts}}启动器没有广告，也没有第三方统计，它通信的每一个{{/accounts}}服务都列了出来。<a class="link" href="/help/what-is-sent">Portal 会发送什么，发给谁</a></p>
+{{^config.signed}}<p>第一次运行安装程序时，Windows 会发出警告，因为它还没有代码签名。这个警告说的是缺少证书，而不是里面有什么。<a class="link" href="/help/check-your-download">检查你的下载</a>{{#config.signPath}} · <a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>Portal 的 Windows 文件已签名{{#config.signPath}}，免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 颁发。<a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}{{^config.signPath}}。<a class="link" href="/help/check-your-download">检查你的下载</a>{{/config.signPath}}</p>{{/config.signed}}
+
+<h3 id="own-minecraft">我需要拥有 Minecraft 吗？</h3>
+<p>需要。你要在 Microsoft 自己的页面上，用拥有 Minecraft: Java Edition 的 Microsoft 账户登录；对于没有这款游戏的账户，Portal 不会启动完整版游戏。你可以添加一个名字由你自己定的离线账户，但只能在登录了一个拥有游戏的账户之后。<a class="link" href="/help/install">安装 Portal</a></p>
+
+<h3 id="mac-linux">Portal Launcher 能在 Mac 或 Linux 上用吗？</h3>
+{{#os.every}}<p>能。Portal Launcher 可以在 Windows 10 和 11 上运行，在搭载 Apple 芯片的 Mac 和 Intel Mac 上的 macOS 13 或更新版本上运行，也能以 AppImage 的形式在 Linux 上运行。<a class="link" href="/download">下载</a></p>{{/os.every}}{{^os.every}}<p>还不能。Portal Launcher {{release.version}} 可以在 64 位电脑上的 Windows 10 和 Windows 11 上运行。macOS 和 Linux 版即将回归。在那之前，从 Portal 分享的整合包也能在 Modrinth App 里打开，所以用 Mac 或 Linux 的好友照样可以和你玩同一个整合包。<a class="link" href="/help/not-on-windows">不用 Windows 的话</a></p>{{/os.every}}
+
+<h3 id="old-windows">Portal Launcher 能在 Windows 7、Windows 8 或 32 位电脑上运行吗？</h3>
+<p>不能。在 Windows 上，Portal 需要 64 位的 Windows 10 或 Windows 11。{{#release.dmg}}在 Mac 上，它需要 macOS 13 或更新版本。{{/release.dmg}}<a class="link" href="/requirements">你需要什么</a></p>
+
+<h3 id="bedrock">Portal Launcher 支持基岩版、主机或手机吗？</h3>
+<p>不支持。Portal 在 {{os.names}} 上启动 Minecraft: Java Edition。它不能启动基岩版，也没有适用于主机、手机或平板的 Portal。</p>
+
+<h3 id="mojang">Portal Launcher 是 Mojang 做的吗？</h3>
+<p>不是。Portal Launcher 不是 Minecraft 官方产品，未获 Mojang 或 Microsoft 的认可，也与它们没有关联。它由 Tinsley Devers 制作。它通过 Microsoft 为你登录，并从 Mojang 自己的服务器下载游戏，和官方启动器一样。<a class="link" href="/about">是谁做的</a></p>
+
+<h2>登录和 Java</h2>
+
+<h3 id="sign-in">用 Microsoft 登录是怎么运作的？</h3>
+<p>Portal 会显示一个简短的代码，并在你的浏览器里打开 Microsoft 自己的登录页面。你在那里输入代码并登录，你的账户就会带着你的玩家名出现在 Portal 里。你的密码只发给 Microsoft，从不经过 Portal。你可以添加多个账户，<strong>退出登录</strong> 会让这台电脑忘掉其中一个，而不影响账户本身。<a class="link" href="/help/minecraft-accounts">Minecraft 账户</a></p>
+
+<h3 id="java">我需要安装 Java 吗？</h3>
+<p>不需要。Portal 会为每个 Minecraft 版本下载合适的 Java 并保持更新，因为不同版本的 Minecraft 需要不同版本的 Java。如果某个整合包要求特定的 Java，你可以选一个电脑上已有的，或者让 Portal 下载。<a class="link" href="/help/memory-and-java">内存和 Java</a></p>
+
+<h2>Mod 和整合包</h2>
+
+<h3 id="curseforge">Portal Launcher 支持 CurseForge 整合包吗？</h3>
+<p>支持。“发现”把 CurseForge 和 Modrinth 并排呈现：找到一个 CurseForge 整合包，点“安装”，Portal 就会建好实例并装好里面的内容。你在 CurseForge App 里已有的整合包，可以在 Portal 第一次启动时复制过来。少数 CurseForge 上的 Mod 必须在浏览器里下载，Portal 会一步步带你完成。<a class="link" href="/curseforge-app-alternative">用 Portal Launcher 替代 CurseForge App</a></p>
+
+<h3 id="sources">我能同时从 CurseForge 和 Modrinth 获取 Mod 吗？</h3>
+<p>能。“发现”把两者并排呈现，有整合包、Mod、资源包、光影和数据包。在实例里，搜索只会显示适合它的 Minecraft 版本和 Mod 加载器的内容。有些 CurseForge 作者不允许其他启动器下载他们的文件。遇到这种情况，Portal 会在你的浏览器里打开下载页面，再从你的下载文件夹里接手这个文件。<a class="link" href="/help/add-mods">添加 Mod</a></p>
+
+<h3 id="loaders">Portal Launcher 支持 Forge、NeoForge、Fabric 和 Quilt 吗？</h3>
+<p>四个都支持。新建实例时选一个，想玩纯净的 Minecraft 就保持“原版”。如果你从“发现”安装整合包，Portal 会替你建好实例。<a class="link" href="/help/make-an-instance">新建实例</a></p>
+
+<h3 id="optifine">OptiFine 呢？</h3>
+<p>Portal 没有 OptiFine 安装程序，而 OptiFine 不在 Modrinth 或 CurseForge 上，所以你在“发现”里找不到它。如果你有从 OptiFine 官网下载的 <code>.jar</code>，就像拖其他 Mod 文件一样，把它拖到实例的 Mod 列表上。它能不能和你的 Minecraft 版本及 Mod 加载器一起用，取决于 OptiFine。很多人改用 Sodium 和 Iris，它们在 Modrinth 上，可以从“发现”安装。<a class="link" href="/help/add-mods">添加 Mod</a></p>
+
+<h3 id="move">我在 Prism Launcher、MultiMC 或 CurseForge 里的实例能搬过来吗？</h3>
+<p>能。Portal 第一次启动时，会查找你已经装了的启动器，并提出把它们的实例连同 Mod、世界和设置复制过来。它能读取 Prism Launcher、MultiMC、PolyMC、Modrinth App、CurseForge、Minecraft Launcher、GDLauncher、ATLauncher、XMCL 和 Technic。另一个启动器会保留它自己的那份，原封不动。<a class="link" href="/help/move-in">每个启动器能带过来什么</a></p>
+
+<h2>和好友一起玩</h2>
+
+<h3 id="join-world">用 Portal Launcher，好友能加入我的世界吗？</h3>
+{{#accounts}}<p>能。在启动器里把你的世界对好友开放，你 Portal 好友列表里的好友就能从他们的启动器加入，不用租服务器。你可以选择好友直接进来，还是先询问。你们的两台电脑直接相连，所以双方都能看到对方的网络地址。<a class="link" href="/join-a-friends-world">不开服务器，也能加入好友的世界</a></p>{{/accounts}}{{^accounts}}<p>暂时还不能通过 Portal 加入。好友可以用 Minecraft 本身提供的方式加入你：服务器、Realm，或者在同一个网络里用“对局域网开放”。Portal 做的是让每个人都用同一个整合包：分享一次，以后你改动它，好友下次点“开始游戏”时就有了改动。<a class="link" href="/play-modpacks-with-friends">和好友一起玩整合包</a></p>{{/accounts}}
+
+<h3 id="modrinth-account">我需要 Modrinth 账户吗？</h3>
+<p>不需要。新建实例、添加和更新 Mod、衣橱，以及其他你一个人做的事，都不需要它。{{^accounts}}只有分享整合包、加入整合包或使用好友列表时，才需要一个免费的 Modrinth 账户。{{/accounts}}{{#accounts}}只有分享或加入整合包时，才需要一个免费的 Modrinth 账户。好友功能随你的 Portal 账户提供。{{/accounts}}<a class="link" href="/help/share-a-pack">分享整合包</a></p>
+
+{{#accounts}}<h3 id="portal-account">我需要 Portal 账户吗？</h3>
+<p>不需要。启动器不用它也能用。Portal 账户就是你的 Minecraft 账户，没有密码，也没有电子邮件地址，它用于好友功能、在电脑之间同步你的设置，以及游戏统计，游戏统计可以关闭。<a class="link" href="/rules">账户规则</a></p>{{/accounts}}
+
+<h3 id="realms">Realms 和局域网游戏能用吗？</h3>
+<p>能。两者都是 Minecraft 本身的一部分，而 Portal 启动的是同一个游戏。从游戏自己的菜单里打开它们。Realm 需要一个和该 Realm 运行的 Minecraft 版本相同的实例。</p>
+
+<h2>Portal 和其他启动器</h2>
+
+<h3 id="prism">Portal Launcher 和 Prism Launcher 有什么不同？</h3>
+<p>Portal 是 Prism Launcher 的一个分支，底层发生的很多事情仍然是 Prism 的成果。Portal 多了好友功能{{#accounts}}，还能加入他们的世界{{/accounts}}；有分享之后对每个人都保持一致的整合包、崩溃后的帮助、可以撤销的 Mod 更新、3D 衣橱、手柄支持，以及全新的界面。<a class="link" href="/portal-vs-prism-launcher">Portal 对比 Prism Launcher</a></p>
+<p>Prism 的经典窗口仍然随 Portal 一起提供：用 <code>--classic</code> 启动 Portal，就能用它。Portal 未获 Prism Launcher 项目的认可，也与它没有关联。<a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/README.md#differences-from-prism-launcher">完整的差异列表</a></p>
+
+<h3 id="other-apps">Portal Launcher 和 Modrinth App、CurseForge App 有什么不同？</h3>
+<p>它们各自只从自己的目录安装，而且不付费就会显示广告。Portal 从两边都能安装，没有广告，{{#accounts}}能让好友加入你的世界，{{/accounts}}能找出导致崩溃的 Mod，还有用来换皮肤的衣橱。你从 Portal 分享的整合包也能在 Modrinth App 里打开。<a class="link" href="/compare">Minecraft 启动器对比</a></p>
+
+<h2>使用 Portal</h2>
+
+<h3 id="controller">能用手柄玩吗？</h3>
+<p>在 Portal 里可以。每个页面都能用手柄操作：Xbox 手柄直接可用，PlayStation 和 Switch 手柄通过 Steam Input 使用。从 Steam 大屏幕模式或在 Steam Deck 上启动时，Portal 会全屏、大字显示，文本框会调出屏幕键盘。Minecraft: Java Edition 本身不支持手柄，所以玩游戏时，要从“发现”添加一个适用于你的 Minecraft 版本的手柄 Mod。<a class="link" href="/minecraft-steam-deck-controller">设置手柄或 Steam Deck</a></p>
+
+<h3 id="update">怎么更新 Portal Launcher？</h3>
+<p>Portal 每天检查一次新版本，有新版本时会告诉你。更新会替换启动器，不会动你的实例、设置和账户。如果你用的是 2.0.1 或更早的版本，内置的更新程序无法直接升级到 {{release.version}}：下载安装程序，运行一次。<a class="link" href="/help/update-or-remove">更新或移除 Portal</a></p>
+
+<h3 id="uninstall">怎么卸载 Portal Launcher？</h3>
+<p>打开 Windows 的“设置”，然后是“应用”，再是“已安装的应用”。找到 Portal Launcher，选择“卸载”。你的实例及其中的世界在另一个单独的文件夹里：<code>%APPDATA%\PortalLauncher</code>。删除那个文件夹之前，先把想保留的东西复制出来。如果你用的是 zip 而不是安装程序，删除你解压出来的文件夹即可。{{#release.dmg}}在 Mac 上，把 Portal Launcher 从“应用程序”拖到废纸篓；你的数据在 <code>~/Library/Application Support/PortalLauncher</code>。{{/release.dmg}}{{#release.appimage}}在 Linux 上，删除 AppImage；你的数据在 <code>~/.local/share/PortalLauncher</code>。{{/release.appimage}}<a class="link" href="/help/update-or-remove">更新或移除 Portal</a></p>
+
+<h3 id="data">Portal 会收集我的数据吗？</h3>
+{{^accounts}}<p>不会。启动器没有遥测、没有分析，也没有广告，不会报告你在做什么。它只和完成工作所需的服务通信，比如 Microsoft、Modrinth、CurseForge 和 GitHub。<a class="link" href="/help/what-is-sent">Portal 会发送什么，发给谁</a></p>{{/accounts}}
+{{#accounts}}<p>启动器没有广告，也没有追踪器，而且不用 Portal 账户也能用。有了账户，Portal 会保存你所用功能需要的东西，比如你的 Minecraft 名称、你的好友，以及你选择同步的内容。除非你在账户里关掉，否则你的好友能看到你什么时候在线、在玩什么。游戏统计会随账户保存，直到你关掉它。<a class="link" href="/privacy">隐私</a></p>{{/accounts}}
+<p>有一点要知道：如果你在启动器里登录了 Modrinth，你的 Modrinth 好友就能看到 Portal 什么时候开着，以及你正在玩的实例的名称。这一项从一开始就是开启的。想隐藏名称，在“设置”的“分享与隐私”下关闭 <strong>我在玩什么</strong>。想完全不被看到，就退出 Modrinth 登录。<a class="link" href="/help/friends">好友</a></p>
+
+<h2>帮助</h2>
+
+<h3 id="discord">Portal Launcher 有 Discord 吗？</h3>
+<p>有。在 <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a> 里，你可以提问、找人一起玩整合包、分享你建造的东西，还能和制作 Portal 的人聊天。</p>
+
+<h3 id="help">在哪里报告 bug 或寻求帮助？</h3>
+<p>简单的问题，到 <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a> 里问。如果是 bug，就在 <a class="link" href="https://github.com/{{config.repo}}/issues">GitHub 上开一个 issue</a>。说明你做了什么、你预期会怎样、实际发生了什么，并附上游戏日志和你的 Portal 版本。如果游戏崩溃了，先试试<a class="link" href="/help/fix-a-crash">修复崩溃</a>。不要去问 Prism Launcher 社区：Portal 是一个独立的项目，他们修不了它。<a class="link" href="/help/get-help">获取帮助</a></p>
+
+<h3 id="security">我发现了一个安全问题。该报告到哪里？</h3>
+<p>不要发在公开的 issue 里。私下报告它，可以通过 GitHub 的 <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> 页面，也可以写信到 <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>，这样它就能在其他人知道之前被修复。</p>
+</div></div>

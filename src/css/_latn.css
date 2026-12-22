@@ -1,0 +1,4 @@
+/* German, French, Russian and the rest have long words, and a heading set at 116 pixels can meet one wider than a
+   phone. It then breaks with a hyphen where the language's own rules allow (the page's lang= says which rules), and
+   only where it has to. English pages never load this. */
+:is(.display, h1, h2, h3) { hyphens: auto; overflow-wrap: break-word; }
