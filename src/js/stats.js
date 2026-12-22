@@ -29,6 +29,10 @@ const nice = (id) => {
 const sum = (o) => Object.values(o ?? {}).reduce((a, b) => a + b, 0),
   top = (o) => Object.entries(o ?? {}).sort((a, b) => b[1] - a[1])[0];
 
+/** Play statistics on or off, and helping make Portal better left as it stands: `stats` alone means both to the service. */
+const keep = (on) =>
+  api("/me", { method: "PATCH", body: { stats: on, ...(typeof who.prefs.help === "boolean" ? { help: who.prefs.help } : {}) } });
+
 async function stop() {
   if (
     !(await ask({
@@ -39,7 +43,7 @@ async function stop() {
   )
     return;
   try {
-    await api("/me", { method: "PATCH", body: { stats: false } });
+    await keep(false);
     location.reload();
   } catch (e) {
     $("[data-keep-note]").textContent = e.message;
@@ -49,7 +53,7 @@ for (const b of $$("[data-stop]")) b.addEventListener("click", stop);
 $("[data-on]").addEventListener("click", async (e) => {
   e.currentTarget.disabled = true;
   try {
-    await api("/me", { method: "PATCH", body: { stats: true } });
+    await keep(true);
     location.reload();
   } catch (err) {
     $("[data-off-note]").textContent = err.message;
@@ -288,7 +292,9 @@ async function year(n) {
   put("hours", ...big(hours < 10 ? Math.round(hours * 10) / 10 : hours, "hours"));
   put("hours-note", hours >= 24 ? `That is ${(hours / 24).toFixed(1)} whole days` : "");
   put("plays", ...big(y.plays));
-  put("plays-note", y.crashes ? `${count(y.crashes)} ended in a crash` : "None ended in a crash");
+  // crashes are only known of somebody who helps make Portal better; before that was a choice, of everybody
+  const knows = who.prefs.help === undefined || who.prefs.help === true;
+  put("plays-note", y.crashes ? `${count(y.crashes)} ended in a crash` : knows ? "None ended in a crash" : "");
   put("longest", ...(y.longest >= 3600 ? [(y.longest / 3600).toFixed(1), h("small", {}, "hours")] : big(y.longest / 60, "min")));
   put("longest-note", "Without closing the game");
   put("streak", ...big(y.streak?.days ?? 0, (y.streak?.days ?? 0) === 1 ? "day" : "days"));
