@@ -470,8 +470,8 @@ async function sessions() {
 // ---- what Portal has ----
 // Asked for when somebody opens it, and again each time, so it is never an old answer.
 const several = (n, one, more = one + "s") => (n ? `${n.toLocaleString()} ${n === 1 ? one : more}` : "");
-const LISTS = { settings: "settings", look: "look", favorites: "favorites", people: "people", packs: "packs", hosting: "hosting" };
-async function held() {
+const SYNCED = { settings: "settings", look: "look", favorites: "favorites", people: "people", packs: "packs", hosting: "hosting" };
+async function whatIsHeld() {
   const box = $("[data-held-list]");
   box.replaceChildren(h("p", { class: "empty" }, "Looking it up…"));
   let social, devices, sync, year;
@@ -483,11 +483,11 @@ async function held() {
       api("/stats").then((all) => shaped(all, "years:list", "used")),
     ]);
   } catch (e) {
-    box.replaceChildren(failed(e, held));
+    box.replaceChildren(failed(e, whatIsHeld));
     return;
   }
   const some = (...parts) => parts.filter(Boolean).join(", ");
-  const names = sync.documents.map((doc) => LISTS[doc.key] ?? doc.key);
+  const names = sync.documents.map((doc) => SYNCED[doc.key] ?? doc.key);
   const kinds = [
     ["Your Minecraft name and ID", who.name],
     ["Your privacy choices", "The switches on this page"],
@@ -526,7 +526,7 @@ async function held() {
     ),
   );
 }
-$("[data-held]").addEventListener("toggle", (e) => e.currentTarget.open && held());
+$("[data-held]").addEventListener("toggle", (e) => e.currentTarget.open && whatIsHeld());
 
 // ---- delete ----
 // Quiet on the page, and slow on purpose: the dialog says what goes, and the button wakes only once the
