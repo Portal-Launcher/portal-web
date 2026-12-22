@@ -158,8 +158,9 @@ function admin(days) {
       plays,
       seconds: Math.round(plays * (3400 + r() * 1400)),
       // two in three help make Portal better: only their games say whether they crashed
-      told: Math.round(plays * 0.66),
-      crashes: Math.round(plays * 0.66 * (0.028 + r() * 0.02)),
+      // (and on one day nobody's did)
+      told: i === 9 ? 0 : Math.round(plays * 0.66),
+      crashes: i === 9 ? 0 : Math.round(plays * 0.66 * (0.028 + r() * 0.02)),
       alone: r() > 0.7 ? 1 : 0,
     });
   }
@@ -311,6 +312,7 @@ function player(id, year) {
     plays,
     seconds,
     crashes: crashes.length,
+    ended: { closed: helps ? plays - crashes.length : 0, crashed: crashes.length, killed: 0, lost: 0 },
     longest,
     first,
     last: lastPlay,
@@ -349,7 +351,6 @@ function player(id, year) {
       })),
       uses: Object.fromEntries(USES.map(([k, w]) => [k, Math.round(w * r() * 2)]).filter(([, n]) => n)),
       crashes: crashes.slice(-20).reverse(),
-      helps,
     },
   };
 }

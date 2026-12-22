@@ -487,7 +487,7 @@ async function stats() {
     $('[data-plot="s-crash"]'),
     list.map((d) => {
       const of = told(d, d.plays ?? 0);
-      return { label: short(d.day), value: of ? Math.round(((d.crashes ?? 0) / of) * 1000) / 10 : 0 };
+      return { label: short(d.day), value: of ? Math.round(((d.crashes ?? 0) / of) * 1000) / 10 : null };
     }),
     { unit: "% crashed" },
   );
@@ -651,14 +651,15 @@ async function player(u, year) {
   body.hidden = false;
   const a = y.admin ?? {},
     crashes = a.crashes ?? [],
-    // without a yes to helping make Portal better nobody says that a game crashed
-    silent = a.helps === false && !crashes.length;
+    // the games that say how they ended: only those of somebody who helps make Portal better do
+    known = Object.values(y.ended ?? {}).reduce((sum, n) => sum + n, 0),
+    silent = !known && !crashes.length;
   const tiles = [
     ["Time played", hours(y.seconds)],
     ["Sessions", count(y.plays)],
     ["Longest sitting", span(y.longest)],
     ["Longest streak", `${y.streak?.days ?? 0} days`],
-    ["Crashed", silent ? "Not known" : pct(y.crashes, y.plays)],
+    ["Crashed", known ? pct(y.crashes, known) : "Not known"],
     ["Fix it worked", silent ? "Not known" : crashes.length ? pct(crashes.filter((c) => c.fixed).length, crashes.length) : "No crashes"],
     ["Days played", count(y.days?.length ?? 0)],
     ["Late nights", count(y.nights?.late ?? 0)],
