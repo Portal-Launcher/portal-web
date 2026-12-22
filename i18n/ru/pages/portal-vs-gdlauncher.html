@@ -1,0 +1,71 @@
+source: 4fb3fb25
+title: Portal Launcher против GDLauncher
+seo: Portal Launcher против GDLauncher: реклама, открытый код и общие сборки
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: portal launcher vs gdlauncher, portal launcher или gdlauncher, альтернатива gdlauncher, gdlauncher carbon, gdlauncher открытый исходный код, gdlauncher open source, gdlauncher реклама, gdlauncher поделиться сборкой, gdlauncher сборки с друзьями, альтернатива gdlauncher с открытым кодом
+description: Portal Launcher и GDLauncher оба устанавливают сборки из Modrinth и CurseForge. Чем они отличаются: реклама, открытый код, сборки для друзей и системы.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal Launcher против GDLauncher</h1>
+<p class="lead">Portal Launcher и GDLauncher — бесплатные лаунчеры Minecraft, которые устанавливают моды и сборки из Modrinth и CurseForge. У Portal открытый исходный код, в нём нет рекламы, и он держит общую сборку одинаковой у ваших друзей, пока вы её меняете. GDLauncher {{#os.windowsOnly}}уже сейчас работает на macOS и Linux, {{/os.windowsOnly}}показывает один рекламный баннер и делится сборкой в виде кода на копию, срок которого истекает.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Скачать Portal Launcher</a><a class="btn btn--lg" href="/compare">Сравнить все лаунчеры</a></div>
+<p class="dl__meta">Обновлено {{updated}}, сверено с сайтами самих лаунчеров.</p>
+<p class="dl__meta">Бесплатно, с открытым исходным кодом. {{os.names}}{{#os.windowsOnly}} 10 и 11{{/os.windowsOnly}}. Версия {{release.version}}.</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="compare" role="region" aria-label="Portal Launcher и GDLauncher рядом" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">Что</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">GDLauncher</th></tr></thead>
+<tbody>
+<tr><th scope="row">Цена</th><td>Бесплатно, покупать нечего</td><td>Бесплатно, платной версии нет</td></tr>
+<tr><th scope="row">Реклама</th><td>Нет</td><td>Один рекламный баннер в приложении</td></tr>
+<tr><th scope="row">Исходный код</th><td>Открытый, GPL-3.0</td><td>Доступен для просмотра по Business Source License 1.1 — это не лицензия открытого исходного кода</td></tr>
+<tr><th scope="row">Системы</th><td>{{#os.windowsOnly}}Windows 10 и 11. macOS и Linux скоро вернутся{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows, macOS, Linux</td></tr>
+<tr><th scope="row">Откуда моды и сборки</th><td>Modrinth и CurseForge</td><td>Modrinth и CurseForge</td></tr>
+<tr><th scope="row">Загрузчики модов</th><td>Fabric, Forge, NeoForge, Quilt</td><td>Fabric, Forge, NeoForge, Quilt</td></tr>
+<tr><th scope="row">Поделиться сборкой с друзьями</th><td>Общая сборка, которая остаётся одинаковой. Ваши изменения доходят до друзей, когда они в следующий раз нажмут «Играть»</td><td>Код на копию сборки. Он истекает через 1 или 7 дней, а для изменения нужен новый код</td></tr>
+<tr><th scope="row">Список друзей</th><td>Да</td><td>Нет</td></tr>
+<tr><th scope="row">Запустить сервер</th><td>Нет</td><td>Да, из лаунчера</td></tr>
+<tr><th scope="row">На основе</th><td>Prism Launcher</td><td>Собственного кода — переписанного старого GDLauncher</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Проверено на сайте GDLauncher и по его исходному коду в декабре 2026 года. Источники — в конце страницы.</p>
+
+<h2>Как поделиться сборкой с друзьями</h2>
+<p>Это главное отличие. В GDLauncher при отправке создаётся код на снимок вашего экземпляра. Друг вставляет код и получает копию. Код истекает через день или, если выберете, через неделю, а когда вы меняете сборку, вы создаёте новый код, и все устанавливают её заново.</p>
+<p>В Portal вы делитесь сборкой один раз, через общие экземпляры Modrinth. Когда вы добавляете, удаляете или обновляете мод, вы нажимаете «Опубликовать обновление», и каждый друг получает изменение, как только в следующий раз нажмёт «Играть». Сначала можно прочитать, что изменилось, и никому не приходится ничего устанавливать дважды. Друзья с Modrinth App могут присоединиться к той же сборке. <a class="link" href="/play-modpacks-with-friends">Сборки модов с друзьями</a></p>
+
+<h2>Открытый исходный код</h2>
+<p>Portal Launcher распространяется по GPL-3.0, как Prism Launcher и MultiMC до него. Кто угодно может читать, собирать и менять код, а каждый выпуск собирается публично в GitHub Actions из коммита, который можно прочитать. Код нынешнего GDLauncher опубликован по Business Source License 1.1. Читать его можно, но это не лицензия открытого исходного кода, а старый GDLauncher с открытым кодом больше не развивается.</p>
+
+<h2>Когда GDLauncher подходит лучше</h2>
+<ul>
+{{#os.windowsOnly}}<li>У вас Mac или Linux, а для них Portal ещё не вышел.</li>{{/os.windowsOnly}}
+<li>Вы хотите создать и запустить сервер Minecraft прямо из лаунчера.</li>
+<li>Вы хотите отправить кому-то разовую копию сборки, и чтобы ни вам, ни ему не нужна была учётная запись. Экспорту GDLauncher в zip-архив она не нужна.</li>
+</ul>
+
+<h2>Переезд с GDLauncher</h2>
+<p>При первом запуске Portal ищет GDLauncher и показывает экземпляры из его папки данных с их версией Minecraft и загрузчиком модов. Выберите нужные, и Portal скопирует их с модами, мирами, наборами ресурсов и настройками. У GDLauncher остаётся своя копия. <a class="link" href="/help/move-in">Переезд из другого лаунчера</a></p>
+
+<h2>У GDLauncher открытый исходный код?</h2>
+<p>Код нынешнего GDLauncher доступен для просмотра по Business Source License 1.1 — это не лицензия открытого исходного кода. Старый GDLauncher с открытым кодом больше не развивается. У Portal Launcher открытый исходный код под GPL-3.0.</p>
+
+<h2>Есть ли в GDLauncher реклама?</h2>
+<p>По словам GDLauncher, в приложении показывается один рекламный баннер, а платной версии нет. В Portal Launcher рекламы нет.</p>
+
+<h2>Может ли GDLauncher держать сборку одинаковой у друзей?</h2>
+<p>Нет. GDLauncher делится копией сборки через код, срок которого истекает, поэтому каждым следующим изменением приходится делиться заново. Portal Launcher держит общую сборку одинаковой через общие экземпляры Modrinth.</p>
+
+<h2>Источники</h2>
+<ul>
+<li><a class="link" href="https://gdlauncher.com" rel="noopener">Сайт GDLauncher</a> — о цене, системах, источниках, загрузчиках модов и серверах</li>
+<li><a class="link" href="https://gdlauncher.com/best-minecraft-launcher/" rel="noopener">Собственное руководство GDLauncher</a> — о рекламном баннере и отсутствии платной версии</li>
+<li><a class="link" href="https://github.com/gorilla-devs/GDLauncher-Carbon" rel="noopener">Исходный код GDLauncher</a> — о лицензии и старом GDLauncher</li>
+<li><a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">Как поделиться экземпляром</a> и <a class="link" href="https://gdlauncher.com/guides/import-an-instance" rel="noopener">как импортировать экземпляр</a> — из руководств GDLauncher</li>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Общие экземпляры Modrinth</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Скачать Portal Launcher</a><a class="btn btn--lg" href="/best-minecraft-launcher">Лучший лаунчер 2026 года</a></div>
+</div></div>

@@ -1,0 +1,50 @@
+source: 7d4cd83e
+title: Portal 소개
+seo: Portal Launcher와 만드는 사람 소개
+keywords: 누가 만들었나, 만든 사람, 제작자, 개발자, 작성자, zambied, 연락처, 이메일, 문의, 오픈 소스, 무료, 후원, 기부, 회사, discord, 디스코드
+ld: person
+description: Portal Launcher를 누가 만드는지, 왜 만들었는지, 프로젝트에 연락하는 방법, 그리고 코드와 라이선스가 있는 곳이에요.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal 소개</h1>
+<p class="lead">Portal은 {{os.names}}용 무료 오픈 소스 Minecraft 런처로, 한 사람이 취미로 만들고 있어요.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>누가 만드나요</h2>
+<p>저는 Tinsley Devers예요. 온라인에서는 ZambieD라는 이름을 쓰고, Portal을 혼자 만들고 있어요. 취미로 하는 프로젝트예요. 뒤에 회사도 없고, 광고도, 유료 요금제도, 살 것도, 후원 링크도 없어요.</p>
+<p>Portal은 GPL-3.0 라이선스를 따르는 오픈 소스라서, Portal이 무엇을 하는지 제 말만 믿을 필요가 없어요. <a class="link" href="https://github.com/{{config.repo}}">소스 코드 읽기</a></p>
+
+<p>Minecraft 모드도 만들어요. <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a>와 <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>에 있어요.</p>
+
+<h2>왜 만들었나요</h2>
+<p>Prism Launcher는 훌륭한 런처예요. 하지만 친구와 같은 모드 팩을 플레이하려면 여전히 zip 파일을 주고받거나, 다들 손으로 업데이트하고 버전이 맞기를 바라야 했어요.</p>
+<p>Modrinth는 자체 앱을 위해 공유 팩 서비스를 만들었어요. Portal은 그 서비스를 Prism 기반 런처로 가져오고, 친구 목록과 공유 팩을 계속 돌아가게 해 주는 도구를 더했어요. 팩을 공유한 사람이 업데이트하면, 다른 사람들은 다음에 플레이를 누를 때 그 업데이트를 받아요. <a class="link" href="/play-modpacks-with-friends">친구와 모드 팩 플레이하기</a></p>
+
+<h2>무엇을 바탕으로 만들었나요</h2>
+<p>Portal은 PolyMC와 MultiMC에서 이어져 온 <a class="link" href="https://prismlauncher.org">Prism Launcher</a>의 포크예요. 별개의 프로젝트이며, Prism Launcher 프로젝트의 보증을 받거나 그 프로젝트와 관련된 것이 아니에요. <a class="link" href="/credits">크레딧과 라이선스</a></p>
+
+<h2 id="contact">연락하는 방법</h2>
+<ul>
+<li><strong>다른 플레이어와 이야기하기.</strong> <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a>에 참가하세요.</li>
+<li><strong>질문, 버그, 아이디어.</strong> <a class="link" href="https://github.com/{{config.repo}}/issues">GitHub에 이슈</a>를 올려 주세요. 이슈는 공개되니 개인 정보는 빼 주세요. <a class="link" href="/help/get-help">무엇을 보내면 되나요</a></li>
+<li><strong>비공개로 할 이야기.</strong> <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>로 메일을 보내 주세요. 내 데이터에 관한 질문, 계정 문제, 그 밖에 공개 이슈에 올리기 어려운 것이라면 무엇이든요.</li>
+<li><strong>보안 문제.</strong> GitHub의 <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> 페이지로 비공개로 알려 주시거나, 위 주소로 메일을 보내 주세요. 공개 이슈에는 올리지 말아 주세요.</li>
+</ul>
+<p>Portal 커뮤니티는 <a class="link" href="{{config.discord}}" rel="noopener">Discord</a>에 있어요. 질문하고, 팩을 공유하고, 함께 플레이할 사람을 찾는 곳이에요. Portal에 관한 도움은 Prism Launcher 커뮤니티에 요청하지 말아 주세요. 여기서 무언가 고장 났다면 그건 Portal의 잘못이고, 그쪽에서는 고칠 수 없어요.</p>
+
+<h2 id="signing">코드 서명</h2>
+{{#config.signPath}}<p>무료 코드 서명은 <a class="link" href="https://about.signpath.io">SignPath.io</a>가, 인증서는 <a class="link" href="https://signpath.org">SignPath Foundation</a>이 제공해요. 어떤 파일에 서명하는지, 릴리스를 어떻게 빌드하는지, 제가 각 릴리스를 어떻게 승인하는지는 <a class="link" href="/code-signing">코드 서명 정책</a>에 있어요.</p>{{/config.signPath}}
+{{^config.signed}}<p>아직 서명된 릴리스가 없어서, 설치 파일을 실행하면 Windows SmartScreen이 경고해요. 서명되기 전까지는 이런 걸 확인할 수 있어요. 1.0.6 이후의 모든 릴리스는 누구나 읽을 수 있는 커밋으로 GitHub Actions가 공개적으로 빌드하고, 각 파일에는 이를 증명하는 서명된 기록인 빌드 출처 증명(build provenance attestation)이 있어요. 1.0.5까지의 릴리스는 제 PC에서 빌드해서 이 기록이 없어요. <a class="link" href="/help/check-your-download">다운로드 확인하기</a></p>{{/config.signed}}
+{{#config.signed}}<p>1.0.6 이후의 모든 릴리스는 누구나 읽을 수 있는 커밋으로 GitHub Actions가 공개적으로 빌드하고, 각 파일에는 이를 증명하는 서명된 기록인 빌드 출처 증명(build provenance attestation)도 있어요. <a class="link" href="/help/check-your-download">다운로드 확인하기</a></p>{{/config.signed}}
+
+<h2>더 보기</h2>
+<ul class="links">
+<li><a class="link" href="/credits">크레딧과 라이선스</a></li>
+<li><a class="link" href="/privacy">개인정보 보호</a></li>
+{{#config.signPath}}<li><a class="link" href="/code-signing">코드 서명 정책</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">계정 규칙</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}">소스 코드</a></li>
+<li><a class="link" href="https://github.com/{{config.repo}}/releases">모든 릴리스</a></li>
+</ul>
+</div></div>

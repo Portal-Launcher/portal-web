@@ -1,0 +1,55 @@
+source: 18c742d7
+title: Jouer à des packs de mods Minecraft entre amis
+keywords: jouer à un modpack entre amis, pack de mods multijoueur, modpack multijoueur, mêmes mods que mes amis, partager un modpack, modpack entre amis, synchroniser les mods, mise à jour modpack amis, shared instances, modrinth app, modpack smp
+description: Portal Launcher garde un pack de mods Minecraft identique pour tout votre groupe. Celui qui a partagé le pack le met à jour, et tout le monde a la mise à jour à sa prochaine partie.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Jouer à des packs de mods entre amis</h1>
+<p class="lead">Pour jouer ensemble à un pack moddé, tout le monde a besoin de la même version de Minecraft, du même chargeur de mods et des mêmes mods dans les mêmes versions. Portal Launcher, un launcher Minecraft gratuit, s’en occupe pour vous : partagez le pack une fois, et quand vous le modifiez, vos amis ont la modification la prochaine fois qu’ils appuient sur Jouer.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Télécharger Portal Launcher</a><a class="btn btn--lg" href="/help/share-a-pack">Comment fonctionne le partage</a></div>
+<p class="dl__meta">Gratuit et open source. {{os.names}}{{#os.windowsOnly}} 10 et 11{{/os.windowsOnly}}. Version {{release.version}}.</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="shot guide__shot">{{img p-friends sizes="(max-width: 900px) 92vw, 760px" alt="Une liste d’amis. Novaa et KelpForest sont dans Cherry Valley SMP, avec un bouton Rejoindre."}}</div>
+
+<h2>Comment ça marche</h2>
+<ol class="guide__steps">
+<li><strong>Partagez le pack.</strong> Ouvrez l’instance et appuyez sur Partager. Portal décrit le pack au service Shared Instances de Modrinth : les mods de Modrinth sont désignés par leur nom, et tout le reste, comme un jar ajouté à la main, est envoyé une seule fois.</li>
+<li><strong>Invitez vos amis.</strong> Invitez-les par leur nom Modrinth, ou copiez le lien d’invitation et envoyez-le comme vous voulez. Ils l’ouvrent dans Portal et le pack s’installe pour eux.</li>
+<li><strong>Modifiez-le quand vous voulez.</strong> Ajoutez, supprimez ou mettez à jour des mods comme d’habitude, puis appuyez sur Publier la mise à jour, avec une ligne sur ce qui a changé si vous le souhaitez.</li>
+<li><strong>Tout le monde suit.</strong> Chaque fois qu’un ami appuie sur Jouer, Portal vérifie le pack, et applique votre mise à jour avant le démarrage du jeu.</li>
+</ol>
+<div class="shot guide__shot">{{img p-share sizes="(max-width: 900px) 92vw, 760px" alt="La fenêtre d’un pack partagé sur son onglet Mise à jour, qui liste trois modifications depuis la version 14, avec une zone pour une note et un bouton Publier la mise à jour pour 4 membres."}}</div>
+
+<h2>Ce qui reste identique pour tout le monde</h2>
+<ul>
+<li>Les mods, dans les versions exactes que vous avez.</li>
+<li>La version de Minecraft et la version du chargeur de mods.</li>
+<li>Les packs de ressources et l’icône du pack.</li>
+<li>Vos fichiers de configuration, si vous activez <strong>Partager les fichiers de configuration</strong>.</li>
+</ul>
+<p>Les mods qui sont une question de goût, comme une minicarte ou des shaders, peuvent être marqués optionnels. Un ami peut les désactiver et recevoir quand même toutes les autres mises à jour.</p>
+
+<h2>Ce que font vos amis</h2>
+<p>Rien. Quand vous publiez une mise à jour, elle arrive à leur prochaine partie, et un message leur dit que le pack est à jour avec le vôtre. Ceux qui veulent regarder d’abord voient quels mods sont nouveaux, lesquels ont été mis à jour et lesquels ont été retirés, avec votre note.</p>
+<div class="shot guide__shot">{{img p-update sizes="(max-width: 900px) 92vw, 760px" alt="La fenêtre d’une mise à jour de pack. Elle indique qui a publié quelle version, liste deux mods ajoutés et deux mis à jour, et a les boutons Pas maintenant et Mettre à jour maintenant."}}</div>
+<p>Si une mise à jour apporte des fichiers qui ne viennent pas de Modrinth, Portal demande avant de les ajouter, parce que personne d’autre ne les a vérifiés.</p>
+
+<h2>Des amis sur la Modrinth App</h2>
+<p>Le partage utilise le service Shared Instances de Modrinth lui-même : le même lien d’invitation fonctionne donc dans la Modrinth App, et un pack partagé depuis la Modrinth App s’ouvre dans Portal. Vos amis qui utilisent la Modrinth App, y compris sur Mac ou sous Linux, peuvent être dans le même pack que vous. <a class="link" href="/modrinth-shared-instances">Les Shared Instances de Modrinth dans un launcher à la Prism</a></p>
+
+<h2>Ensuite, jouer dans le même monde</h2>
+{{^accounts}}<p>Un pack partagé prépare le jeu de tout le monde. Pour être ensemble dans un même monde, vous utilisez toujours ce que Minecraft propose : un serveur, un Realm, ou Ouvrir au LAN sur le même réseau. La page Amis de Portal montre quels amis jouent à quel pack, et pour un pack que vous partagez, une pression lance votre copie.</p>{{/accounts}}
+{{#accounts}}<p>Un pack partagé prépare le jeu de tout le monde. Ensuite, un ami peut ouvrir son monde à ses amis, et vous le rejoignez depuis votre launcher, sans serveur à louer. <a class="link" href="/join-a-friends-world">Rejoindre le monde d’un ami sans serveur</a></p>{{/accounts}}
+
+<h2>Ce qu’il vous faut</h2>
+<ul>
+<li>Un PC sous {{os.names}}{{#os.windowsOnly}} 10 ou 11. macOS et Linux reviennent bientôt{{/os.windowsOnly}}.</li>
+<li>Minecraft: Java Edition, sur le compte Microsoft avec lequel vous vous connectez.</li>
+<li>Un compte Modrinth gratuit pour partager un pack ou en rejoindre un. Vous vous connectez sur la page de Modrinth elle-même.</li>
+</ul>
+<p>Vous cherchez des joueurs avec qui jouer ? Le <a class="link" href="{{config.discord}}" rel="noopener">Discord de Portal</a> est un bon endroit pour trouver un groupe et partager votre pack.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Télécharger Portal Launcher</a><a class="btn btn--lg" href="/help/join-a-pack">Rejoindre un pack qu’on vous a envoyé</a></div>
+<p>Vous choisissez un launcher pour votre groupe ? <a class="link" href="/best-minecraft-launcher-for-friends">Le meilleur launcher Minecraft pour jouer entre amis</a></p>
+</div></div>

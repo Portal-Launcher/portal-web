@@ -1,0 +1,49 @@
+source: 2a894b87
+title: Prism LauncherやMultiMCから移る
+keywords: prism launcher 代わり, multimc 代わり, polymc, prism launcher 乗り換え, prism 起動構成 インポート, multimc 起動構成 インポート, prism launcher フォーク, 起動構成 移行, ランチャー 引っ越し, prism launcher フレンド, prism launcher alternative, multimc alternative
+description: Portal LauncherはPrism Launcherがベースです。初めて起動したときに、Prism Launcher、MultiMC、PolyMCの起動構成をコピーし、元のランチャーにも元のものが残ります。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Prism LauncherやMultiMCから移る</h1>
+<p class="lead">Portal LauncherはPrism LauncherをベースにしたMinecraftランチャーなので、移るのはワンステップです。初めて起動したとき、PCにあるPrism Launcher、MultiMC、PolyMCを見つけて、起動構成をMod、ワールド、設定ごと丸ごとコピーします。元のランチャーにも元のものが残るので、いつでも戻れます。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/help/move-in">引っ越しのしくみ</a></div>
+<p class="dl__meta">無料・オープンソース。{{os.names}}{{#os.windowsOnly}} 10と11{{/os.windowsOnly}}。バージョン{{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="shot guide__shot">{{img p-import sizes="(max-width: 900px) 92vw, 760px" alt="Portalの初回起動のインポート画面。Prism Launcher、MultiMC、Modrinth App、Minecraft Launcherから12個の起動構成が見つかり、すべて選ばれていて、「12個の起動構成をインポート」を押せる状態です。"}}</div>
+
+<h2>Prism Launcherがベース</h2>
+<p>Portalは<a class="link" href="https://prismlauncher.org" rel="noopener">Prism Launcher</a>のフォークで、ModローダーのインストールからJavaの管理まで、内部で動いている部分の多くは今もPrismの成果です。Prism LauncherはPolyMCのフォークで、PolyMCはこのランチャーの系統が始まったMultiMCのフォークです。PortalはPrism LauncherプロジェクトやMultiMCの承認を受けたものでも、関係のあるものでもありません。<a class="link" href="/credits">クレジットとライセンス</a></p>
+
+<h2>移せるもの</h2>
+<ul>
+<li>選んだ起動構成をすべて丸ごと。Mod、ワールド、リソースパック、シェーダーパック、スクリーンショット、ゲームの設定、起動構成自体の設定。</li>
+<li>Prism Launcherからは、希望すればMinecraftアカウントも移せるので、サインインし直す必要がありません。Prismにも元のものが残ります。</li>
+</ul>
+<p>元のランチャーから何かを持ち出すことはありません。Portalはコピーして、自分の起動構成を専用のフォルダーに置きます。</p>
+
+<h2>ランチャーが変わった場所にある場合</h2>
+<p>たとえば、別のドライブにあるポータブル版のMultiMCなどです。インポート画面で<strong>別のフォルダーを探す</strong>を押し、その場所を指定します。選んだのがランチャーのデータフォルダーか、起動構成のフォルダーか、1つの起動構成かは、Portalが判断します。インポートは、ライブラリの<strong>新しい起動構成</strong>からいつでもやり直せます。</p>
+
+<h2>移ってくると新しくなること</h2>
+<ul>
+<li><strong>新しいウィンドウ。</strong>ホーム、ライブラリ、探す、クローゼット、フレンドがあり、「探す」ではModrinthとCurseForgeが並んでいます。</li>
+<li><strong>フレンドと同じに保たれるパック。</strong>起動構成を共有すれば、変更は、フレンドが次に「プレイ」を押したときに届きます。<a class="link" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ</a></li>
+<li><strong>先に読めるアップデート。</strong>Modのアップデートで何が変わるかを確認し、Modを固定したり、1つのバージョンだけ飛ばしたり、履歴から元に戻したりできます。</li>
+<li><strong>クラッシュ後の手助け。</strong>Portalが何が起きたかを伝えて直し方を示すか、Modを半分ずつオフにして、ゲームを壊しているModを探します。</li>
+<li><strong>ファイルは1つずつだけ。</strong>同じModファイルを使う起動構成同士は、ディスク上の1つのコピーを共有します。</li>
+</ul>
+<div class="shot guide__shot">{{img library sizes="(max-width: 900px) 92vw, 760px" alt="ライブラリ。起動構成が「Adventures」と「Building」に分けられています。"}}</div>
+
+<h2>正直に言うと、違うところ</h2>
+<ul>
+<li>Prism LauncherはWindows、macOS、Linuxで動きます。Portalが動くのは{{os.names}}{{#os.windowsOnly}} 10と11で、今のところはそれだけです。macOSとLinuxは対応を再開予定{{/os.windowsOnly}}です。</li>
+<li>Prism Launcherはチームで作られています。Portalは1人で作っています。</li>
+<li>PortalにはPrismのクラシックウィンドウも今も入っています。Feed The Beast、ATLauncher、Technicのパックを見るなど、クラシックウィンドウにしかない機能のためです。<code>--classic</code>を付けてPortalを起動すると使えます。</li>
+</ul>
+
+<h2>元に戻る</h2>
+<p>元のランチャーには、すべてのものが元のまま残っています。Portalで作ったり変えたりした起動構成は、<strong>Portal zip</strong>としてエクスポートすれば、Prism LauncherやMultiMCでインポートできます。<a class="link" href="/help/export-and-import">パックのエクスポートとインポート</a></p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/faq#prism">PortalとPrism Launcherの違いを手短に</a></div>
+</div></div>

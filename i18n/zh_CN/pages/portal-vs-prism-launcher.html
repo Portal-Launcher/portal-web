@@ -1,0 +1,79 @@
+source: 2ba475ca
+title: Portal Launcher 对比 Prism Launcher
+seo: Portal Launcher 对比 Prism Launcher：这个分支加了什么
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: Portal Launcher 和 Prism Launcher 对比, Prism Launcher 替代, Prism Launcher 怎么样, Prism Launcher 分支, Prism Launcher 好友, Prism Launcher 共享实例, Prism Launcher 新界面, Prism Launcher Modrinth 分享, MultiMC 替代, PolyMC 替代, portal launcher vs prism launcher
+description: Portal Launcher 基于 Prism Launcher 打造。它保留了什么，增加了什么（共享整合包、好友、崩溃帮助、新界面），以及什么情况下 Prism 仍是更好的选择。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal Launcher 对比 Prism Launcher</h1>
+<p class="lead">Portal Launcher 基于 Prism Launcher 打造，所以 Prism 能做的它都保留了：互相独立的实例、所有 Mod 加载器、替你处理好的 Java，以及来自 Modrinth 和 CurseForge 的 Mod。在此之上，它增加了一个新界面、通过 Modrinth 的共享实例（Shared Instances）让一群好友保持一致的整合包、好友列表、崩溃帮助，以及可以先看清楚再接受的 Mod 更新。Prism {{#os.windowsOnly}}现在就支持 macOS 和 Linux，而且{{/os.windowsOnly}}是由一个团队开发的。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/move-from-prism-launcher">从 Prism 搬过来</a></div>
+<p class="dl__meta">更新于 {{updated}}，已对照各启动器的官网核实。</p>
+<p class="dl__meta">免费开源。{{os.names}}{{#os.windowsOnly}} 10 和 11{{/os.windowsOnly}}。版本 {{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="compare" role="region" aria-label="Portal Launcher 和 Prism Launcher 并排对比" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">项目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Prism Launcher</th></tr></thead>
+<tbody>
+<tr><th scope="row">价格和广告</th><td>免费，无广告</td><td>免费，无广告</td></tr>
+<tr><th scope="row">开源</th><td>是，GPL-3.0</td><td>是，GPL-3.0</td></tr>
+<tr><th scope="row">系统</th><td>{{#os.windowsOnly}}Windows 10 和 11。macOS 和 Linux 版即将回归{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows、macOS、Linux</td></tr>
+<tr><th scope="row">Mod 和整合包的来源</th><td>Modrinth 和 CurseForge 在一次搜索里，经典窗口中还有 FTB、ATLauncher 和 Technic</td><td>Modrinth、CurseForge、ATLauncher、Technic、FTB</td></tr>
+<tr><th scope="row">Mod 加载器</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt、LiteLoader</td></tr>
+<tr><th scope="row">界面</th><td>全新的界面，有首页、游戏库、发现、衣橱和好友，需要时还有经典窗口</td><td>经典窗口</td></tr>
+<tr><th scope="row">Modrinth 共享实例</th><td>支持</td><td>不支持</td></tr>
+<tr><th scope="row">好友列表</th><td>有</td><td>没有</td></tr>
+<tr><th scope="row">崩溃后的帮助</th><td>用一句话说明原因，解决办法放在一个按钮上，或者找出出问题的 Mod</td><td>游戏日志</td></tr>
+<tr><th scope="row">Mod 更新</th><td>先看再更新，固定某个版本，跳过某个版本，从历史记录中撤销</td><td>检查更新，选择要接受哪些</td></tr>
+<tr><th scope="row">皮肤和披风</th><td>一个带 3D 模型和像素画笔的衣橱</td><td>更换皮肤和披风</td></tr>
+<tr><th scope="row">开发者</th><td>一个人，出于爱好</td><td>一个志愿者团队</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Prism Launcher 12.0.0，2026 年 12 月。来源列在页面末尾。</p>
+
+<h2>Portal 从 Prism 保留了什么</h2>
+<p>Portal 是 Prism Launcher 的一个分支，而 Prism Launcher 源自 PolyMC 和 MultiMC，所以底层的引擎就是 Prism 的：每个实例各自保存自己的 Mod 和设置，支持任何 Minecraft 版本，支持任何版本的 Fabric、Forge、NeoForge 和 Quilt，为每个 Minecraft 版本下载对应的 Java，每个实例可以单独设置内存和 Java，在 Microsoft 自己的页面上用 Microsoft 账户登录。Portal 是一个独立的项目，不是由 Prism Launcher 团队开发、认可或支持的，所以 Portal 的问题，就来 Portal 这边反馈。<a class="link" href="/credits">致谢与许可</a></p>
+
+<h2>Portal 增加了什么</h2>
+<ul>
+<li><strong>共享整合包。</strong>通过 Modrinth 的共享实例，一个实例只需分享一次。你改动它之后，好友下次点“开始游戏”时就有了这些改动。<a class="link" href="/modrinth-shared-instances">在类 Prism 启动器里使用共享实例</a></li>
+<li><strong>好友列表。</strong>你的 Modrinth 好友，按谁正在游戏排列，还能看到他们在玩的整合包。</li>
+<li><strong>崩溃帮助。</strong>Portal 会读日志，用一句话说明出了什么问题，解决办法放在一个按钮上。日志说不清时，它会每次关掉一半的 Mod，直到找出出问题的那个。<a class="link" href="/help/fix-a-crash">修复崩溃</a></li>
+<li><strong>看得懂的 Mod 更新。</strong>看看改了什么，把某个 Mod 固定在当前版本，跳过某一个版本，还能从历史记录中撤销。<a class="link" href="/help/update-mods">更新 Mod</a></li>
+<li><strong>每个文件只存一份。</strong>多个实例都用到的 Mod、资源包或光影只保存一次。</li>
+<li><strong>全新的界面。</strong>五个地方：首页、游戏库、发现、衣橱和好友。用 <code>--classic</code> 仍然可以打开经典窗口。<a class="link" href="/help/find-your-way">什么都找得到</a></li>
+</ul>
+
+<h2>以下情况 Prism Launcher 是更好的选择</h2>
+<ul>
+{{#os.windowsOnly}}<li>你用的是 Mac 或 Linux，Portal 在那里还没有推出。</li>{{/os.windowsOnly}}
+<li>你只想要经典窗口，别的都不要。</li>
+<li>你玩需要 LiteLoader 的老整合包。</li>
+<li>比起一个人做的启动器，你更愿意用一个团队做的。</li>
+</ul>
+
+<h2>从 Prism 搬过来只需一步</h2>
+<p>Portal 第一次启动时，会找到 Prism Launcher，并提出把你的实例完整复制过来，连同它们的 Mod、世界和设置，还有你的账户，所以你不用再登录一次。Prism 会保留自己的那份，你随时可以回去。<a class="link" href="/move-from-prism-launcher">从 Prism Launcher 或 MultiMC 搬过来</a></p>
+
+<h2>Portal Launcher 是 Prism Launcher 的分支吗？</h2>
+<p>是的。Portal Launcher 是 Prism Launcher 的一个分支，有全新的界面和自己的功能。它是一个独立的项目，与 Prism Launcher 团队没有关联，也没有得到其认可。</p>
+
+<h2>Prism Launcher 支持 Modrinth 共享实例吗？</h2>
+<p>不支持。截至 2026 年 12 月发布的 Prism Launcher 12.0.0，Prism 还不支持共享实例，Prism 的 GitHub 上有一个关于它的请求。基于 Prism 打造的 Portal Launcher 支持。</p>
+
+<h2>Portal Launcher 和 Prism Launcher 能同时用吗？</h2>
+<p>能。Portal 是复制你的 Prism 实例，而不是把它们移走，两个启动器各用自己的文件夹，所以两个都能继续用。</p>
+
+<h2>来源</h2>
+<ul>
+<li><a class="link" href="https://prismlauncher.org" rel="noopener">Prism Launcher 的官网</a>和<a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">它的 12.0.0 版本说明</a></li>
+<li>Prism 的<a class="link" href="https://prismlauncher.org/wiki/getting-started/download-modpacks/" rel="noopener">整合包来源</a>和<a class="link" href="https://prismlauncher.org/wiki/help-pages/loader-mods/" rel="noopener">Mod 加载器</a></li>
+<li>Prism 的 GitHub 上<a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">通过 Modrinth 分享整合包的请求</a></li>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinth 的共享实例</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/help/move-in">搬家是怎么运作的</a></div>
+</div></div>

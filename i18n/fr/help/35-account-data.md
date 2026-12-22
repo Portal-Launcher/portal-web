@@ -1,0 +1,51 @@
+source: 00150124
+title: Télécharger ou supprimer les données de votre compte
+section: Aide et sécurité
+description: Récupérez en un seul fichier tout ce que Portal conserve sur votre compte, supprimez uniquement vos statistiques, ou supprimez tout le compte.
+keywords: supprimer mon compte, fermer mon compte, supprimer mes données, effacer, télécharger mes données, exporter mes données, demande de données, rgpd, gdpr, droit à l’oubli, supprimer les statistiques, données conservées
+needs: accounts
+---
+Tout se trouve sur [la page de votre compte](/account), sous **Your data** (Vos données). Vous devez être connecté au site : voir [Votre compte Portal](/help/portal-account#sign-in-to-the-website).
+
+## Voir ce qui est conservé
+
+La [page Confidentialité](/privacy) liste ce que garde le service de comptes, et [Ce que Portal envoie, et à qui](/help/what-is-sent#the-portal-account-service) reprend la même liste à côté de tous les autres services avec lesquels le launcher communique.
+
+## Télécharger vos données
+
+Appuyez sur **Download my data** (Télécharger mes données). Votre navigateur enregistre un fichier qui contient tout ce que Portal conserve sur vous.
+
+Cela ne change rien. Vous pouvez le télécharger aussi souvent que vous voulez.
+
+## Supprimer uniquement vos statistiques
+
+Si c’est l’historique de vos parties que vous voulez voir disparaître, vous n’avez pas besoin de supprimer le compte.
+
+1. Ouvrez [votre année](/stats).
+2. Appuyez sur **Delete my statistics** (Supprimer mes statistiques) en bas.
+
+Toutes les années recueillies jusqu’ici sont supprimées, et c’est définitif. Pour que les nouvelles ne soient plus enregistrées non plus, appuyez sur **Turn statistics off** (Désactiver les statistiques). Voir [Votre année](/help/your-year).
+
+## Supprimer votre compte
+
+1. Sur la page de votre compte, sous **Your data** (Vos données), appuyez sur **Delete my account** (Supprimer mon compte).
+2. Lisez ce qui est indiqué. Saisissez votre nom Minecraft pour confirmer.
+3. Appuyez sur **Delete everything** (Tout supprimer).
+
+Cela supprime vos amis, vos paramètres synchronisés et vos statistiques, partout, immédiatement. C’est définitif.
+
+## Ce que la suppression ne touche pas
+
+- **Votre compte Minecraft.** Il appartient à Microsoft et à Mojang, et Portal ne peut pas le modifier.
+- **Vos instances et vos mondes.** Ce sont des fichiers sur votre PC. Voir [Mettre à jour ou désinstaller Portal](/help/update-or-remove) si vous voulez les faire disparaître aussi.
+- **Votre compte Modrinth.** Les amis et les packs partagés sur Modrinth sont gardés par Modrinth. Dissocier Modrinth sur la page de votre compte fait oublier à Portal votre ID et votre nom Modrinth, et ne change rien sur Modrinth lui-même.
+
+## Des mesures plus légères
+
+Vous n’avez peut-être rien à supprimer :
+
+- Pour ne plus être vu par vos amis, désactivez **Show friends what I'm doing** (Montrer à mes amis ce que je fais).
+- Pour ne plus recevoir de demandes, désactivez **Friend requests** (Demandes d’ami).
+- Pour mettre fin à une connexion sur un PC que vous n’utilisez plus, passez par **Where you're signed in** (Où vous êtes connecté).
+
+Les trois se trouvent sur la page de votre compte. [Votre compte Portal](/help/portal-account) les décrit.

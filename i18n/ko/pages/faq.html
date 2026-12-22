@@ -1,0 +1,98 @@
+source: 5cf646c1
+title: 자주 묻는 질문
+seo: Portal Launcher 자주 묻는 질문: 무료인지, 안전한지, Java, Mac, 모드
+keywords: faq, 자주 묻는 질문, 질문, 답변, 비용, 가격, 유료, 결제, 환불, 후원, 무료, 안전한가요, 안전, 바이러스, java, 자바 설치, 로그인, microsoft 계정, 마이크로소프트 계정, mojang, 공식 런처, microsoft, mac, 맥, linux, curseforge 모드 팩, 커스포지 모드 팩, 내 세계에 참가, 친구 참가, realms, 렐름, lan, 컨트롤러, 게임패드, windows 7, windows 8, 32비트, modrinth app, curseforge 앱
+ld: faq
+description: Portal Launcher에 관한 짧은 답변. 무료인지, 안전한지, Java, Microsoft 로그인, 모드 로더, CurseForge 팩, Prism에서 옮겨 오기까지.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">자주 묻는 질문</h1>
+<p class="lead">사람들이 가장 많이 묻는 것에 대한 짧은 답변이에요. 답변마다 더 자세히 다루는 페이지로 이어지는 링크가 있어요.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2 id="free">Portal Launcher는 무료인가요?</h2>
+<p>네. Portal Launcher는 무료이고, 광고도, 유료 등급도, 안에서 살 것도 없어요. GPL-3.0 라이선스의 오픈 소스예요. 뒤에 회사가 없는 취미 프로젝트이고, 다운로드는 GitHub가 빌드하고 호스팅해요. <a class="link" href="/about">Portal 소개</a></p>
+
+<h2 id="safe">Portal Launcher는 안전한가요?</h2>
+<p>모든 릴리스는 누구나 읽을 수 있는 소스 코드로 GitHub Actions가 공개적으로 빌드하고, 내가 받은 파일이 빌드된 바로 그 파일인지 확인할 수 있어요. Minecraft 로그인은 Microsoft의 공식 페이지에서 하기 때문에 Portal은 비밀번호를 절대 보지 않아요. {{^accounts}}런처에는 원격 측정이 없고, 런처가 통신하는{{/accounts}}{{#accounts}}런처에는 광고도, 제삼자 분석 도구도 없고, 런처가 통신하는{{/accounts}} 모든 서비스가 목록으로 공개되어 있어요. <a class="link" href="/help/what-is-sent">Portal이 무엇을 누구에게 보내는지</a></p>
+{{^config.signed}}<p>설치 파일은 아직 코드 서명이 되어 있지 않아서 처음에는 Windows가 경고해요. 이 경고는 인증서가 없다는 뜻이지, 안에 든 것에 관한 경고가 아니에요. <a class="link" href="/help/check-your-download">다운로드 확인하기</a>{{#config.signPath}} · <a class="link" href="/code-signing">코드 서명 정책</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>Portal의 Windows 파일은 서명되어 있어요{{#config.signPath}}. 무료 코드 서명은 SignPath.io가, 인증서는 SignPath Foundation이 제공해요. <a class="link" href="/code-signing">코드 서명 정책</a>{{/config.signPath}}{{^config.signPath}}. <a class="link" href="/help/check-your-download">다운로드 확인하기</a>{{/config.signPath}}</p>{{/config.signed}}
+
+<h2 id="mojang">Portal Launcher는 Mojang이 만들었나요?</h2>
+<p>아니요. Portal Launcher는 공식 Minecraft 제품이 아니며, Mojang이나 Microsoft의 승인을 받거나 그들과 관련된 런처가 아니에요. Tinsley Devers 한 사람이 만들어요. 그래도 공식 런처와 똑같이 Microsoft로 로그인하고, Mojang의 공식 서버에서 게임을 다운로드해요. <a class="link" href="/about">누가 만드나요</a></p>
+
+<h2 id="mac-linux">Portal Launcher는 Mac이나 Linux에서 작동하나요?</h2>
+{{#os.every}}<p>네. Portal Launcher는 Windows 10과 11, Apple 실리콘과 Intel Mac의 macOS 13 이상, 그리고 Linux에서 AppImage로 실행돼요. <a class="link" href="/download">다운로드</a></p>{{/os.every}}{{^os.every}}<p>아직은 아니에요. Portal Launcher {{release.version}}은 64비트 PC의 Windows 10과 Windows 11에서 실행돼요. macOS와 Linux는 곧 다시 지원돼요. 그때까지는 Portal에서 공유한 팩이 Modrinth App에서도 열리니, Mac이나 Linux를 쓰는 친구도 나와 같은 팩으로 플레이할 수 있어요. <a class="link" href="/help/not-on-windows">Windows가 아니라면</a></p>{{/os.every}}
+
+<h2 id="curseforge">Portal Launcher는 CurseForge 모드 팩도 되나요?</h2>
+<p>네. 탐색에 CurseForge와 Modrinth가 나란히 있어요. CurseForge 모드 팩을 찾아 설치를 누르면 Portal이 인스턴스를 만들고 채워 줘요. CurseForge 앱에 이미 있는 팩은 Portal을 처음 실행할 때 복사해 올 수 있어요. 일부 CurseForge 모드는 브라우저에서 받아야 하는데, Portal이 차근차근 안내해 줘요. <a class="link" href="/curseforge-app-alternative">CurseForge 앱 대신 Portal Launcher</a></p>
+
+<h2 id="join-world">Portal Launcher로 친구가 내 세계에 참가할 수 있나요?</h2>
+{{#accounts}}<p>네. 런처에서 세계를 친구에게 열면, Portal 친구 목록에 있는 친구가 서버를 빌리지 않고도 자기 런처에서 참가할 수 있어요. 친구가 바로 들어올지, 먼저 물어볼지는 직접 골라요. 두 PC가 직접 연결되기 때문에 서로의 인터넷 주소를 볼 수 있어요. <a class="link" href="/join-a-friends-world">서버 없이 친구 세계에 참가하기</a></p>{{/accounts}}{{^accounts}}<p>아직 Portal로는 안 돼요. 친구는 Minecraft가 제공하는 방법으로 참가할 수 있어요. 서버, Realm, 또는 같은 네트워크에서 LAN에 공개하기예요. Portal이 하는 일은 모두가 같은 팩을 쓰게 해 주는 거예요. 한 번 공유해 두면, 팩을 바꿀 때 친구들은 다음에 플레이를 누를 때 바뀐 내용을 받아요. <a class="link" href="/play-modpacks-with-friends">친구와 모드 팩 플레이하기</a></p>{{/accounts}}
+
+<h2 id="bedrock">Portal Launcher는 Bedrock, 콘솔, 휴대폰에서도 되나요?</h2>
+<p>아니요. Portal은 {{os.names}}에서 Minecraft: Java Edition을 실행해요. Bedrock Edition은 실행하지 않고, 콘솔, 휴대폰, 태블릿용 Portal은 없어요.</p>
+
+<h2 id="old-windows">Portal Launcher는 Windows 7, Windows 8, 32비트 PC에서 실행되나요?</h2>
+<p>아니요. Windows에서는 64비트 Windows 10이나 Windows 11이 필요해요.{{#release.dmg}} Mac에서는 macOS 13 이상이 필요해요.{{/release.dmg}} <a class="link" href="/requirements">필요한 것</a></p>
+
+<h2 id="own-minecraft">Minecraft를 가지고 있어야 하나요?</h2>
+<p>네. Minecraft: Java Edition을 가진 Microsoft 계정으로 Microsoft의 공식 페이지에서 로그인해야 하고, 게임을 가지고 있지 않은 계정으로는 Portal이 정식 게임을 실행하지 않아요. 원하는 이름으로 오프라인 계정을 추가할 수 있지만, 게임을 가진 계정으로 로그인한 뒤에만 가능해요. <a class="link" href="/help/install">Portal 설치하기</a></p>
+
+<h2 id="sign-in">Microsoft 로그인은 어떻게 이루어지나요?</h2>
+<p>Portal이 짧은 코드를 보여 주고 브라우저에서 Microsoft의 공식 로그인 페이지를 열어요. 그곳에 코드를 입력하고 로그인하면, 플레이어 이름과 함께 계정이 Portal에 나타나요. 비밀번호는 Microsoft로 가고 Portal을 절대 거치지 않아요. 계정은 여러 개 추가할 수 있고, <strong>로그아웃</strong>을 누르면 계정 자체는 건드리지 않고 이 PC에서만 그 계정을 잊어요. <a class="link" href="/help/minecraft-accounts">Minecraft 계정</a></p>
+
+<h2 id="java">Java를 설치해야 하나요?</h2>
+<p>아니요. Minecraft 버전마다 필요한 Java 버전이 다르기 때문에, Portal이 버전마다 맞는 Java를 다운로드하고 최신 상태로 유지해요. 팩이 특정 Java를 요구하면 PC에 이미 있는 것을 고르거나 Portal이 다운로드하게 할 수 있어요. <a class="link" href="/help/memory-and-java">메모리와 Java</a></p>
+
+<h2 id="prism">Portal Launcher는 Prism Launcher와 어떻게 다른가요?</h2>
+<p>Portal은 Prism Launcher의 포크이고, 안에서 일어나는 많은 일이 여전히 Prism의 작업이에요. Portal은 새 창(홈, 라이브러리, 탐색, 옷장, 친구), 친구와 공유하면 모두에게 똑같이 유지되는 팩, 모드를 업데이트하기 전의 검토와 되돌릴 수 있는 기록, 크래시 후의 도움, 그리고 인스턴스 몇 개가 쓰든 모드마다 하나만 보관하는 복사본을 더해요.</p>
+<p>Prism Launcher는 Mac과 Linux에서도 실행되고, 여러 사람이 팀으로 만들어요. Portal은 {{#os.windowsOnly}}지금은 Windows 전용이고, {{/os.windowsOnly}}한 사람이 만들어요. Prism의 클래식 창도 Portal에 함께 들어 있어요. 쓰려면 Portal을 <code>--classic</code>으로 실행하세요. Portal은 Prism Launcher 프로젝트의 보증을 받거나 그 프로젝트와 제휴한 런처가 아니에요. <a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/README.md#differences-from-prism-launcher">다른 점 전체 목록</a></p>
+
+<h2 id="other-apps">Portal Launcher는 Modrinth App, CurseForge 앱과 어떻게 다른가요?</h2>
+<p>두 앱은 각자 자기 카탈로그에서 설치해요. Portal은 양쪽에서 모드와 팩을 설치하고, 업데이트가 무엇을 바꿀지 검토하는 기능, 크래시의 원인이 된 모드를 찾는 방법, 스킨을 위한 옷장을 더해요. Portal에서 공유한 팩은 안에서 같은 서비스를 쓰기 때문에 Modrinth App에서 열려요. <a class="link" href="/compare">Minecraft 런처 비교</a></p>
+
+<h2 id="move">Prism Launcher, MultiMC, CurseForge의 인스턴스를 옮겨 올 수 있나요?</h2>
+<p>네. Portal을 처음 실행하면 이미 설치된 런처를 찾아서, 그 인스턴스를 모드, 세계, 설정과 함께 복사할지 물어봐요. Prism Launcher, MultiMC, PolyMC, Modrinth App, CurseForge, Minecraft Launcher, GDLauncher, ATLauncher, XMCL, Technic을 읽을 수 있어요. 다른 런처에는 원래 복사본이 손대지 않은 채 남아요. <a class="link" href="/move-from-prism-launcher">Prism Launcher나 MultiMC에서 옮겨 오기</a></p>
+
+<h2 id="loaders">Portal Launcher는 Forge, NeoForge, Fabric, Quilt를 지원하나요?</h2>
+<p>네, 네 가지 모두요. 인스턴스를 만들 때 하나를 고르거나, 기본 Minecraft를 원하면 바닐라로 두세요. 탐색에서 모드 팩을 설치하면 Portal이 인스턴스를 대신 만들어 줘요. <a class="link" href="/help/make-an-instance">인스턴스 만들기</a></p>
+
+<h2 id="optifine">OptiFine은요?</h2>
+<p>Portal에는 OptiFine 설치 기능이 없고, OptiFine은 Modrinth나 CurseForge에 없어서 탐색에서도 찾을 수 없어요. OptiFine 공식 사이트에서 받은 <code>.jar</code>가 있다면, 다른 모드 파일처럼 인스턴스의 모드 목록에 끌어다 놓으세요. 내 Minecraft 버전과 모드 로더에서 작동하는지는 OptiFine에 달려 있어요. 대신 Modrinth에 있고 탐색에서 설치할 수 있는 Sodium과 Iris를 쓰는 사람이 많아요. <a class="link" href="/help/add-mods">모드 추가하기</a></p>
+
+<h2 id="sources">CurseForge와 Modrinth 양쪽에서 모드를 받을 수 있나요?</h2>
+<p>네. 탐색에서 모드 팩, 모드, 리소스 팩, 셰이더, 데이터 팩을 양쪽 나란히 보여 줘요. 인스턴스 안에서 검색하면 그 인스턴스의 Minecraft 버전과 모드 로더에 맞는 것만 나와요. CurseForge 제작자 중에는 다른 런처가 파일을 다운로드하지 못하게 하는 사람도 있어요. 그런 파일은 Portal이 브라우저에서 다운로드 페이지를 열고, 다운로드 폴더에서 파일을 가져와요. <a class="link" href="/help/add-mods">모드 추가하기</a></p>
+
+<h2 id="realms">Realms와 LAN 플레이도 되나요?</h2>
+<p>네. 둘 다 Minecraft 자체의 기능이고, Portal은 같은 게임을 실행해요. 게임 메뉴에서 여세요. Realm에 들어가려면 그 Realm과 같은 Minecraft 버전의 인스턴스가 필요해요.</p>
+
+<h2 id="controller">컨트롤러로 플레이할 수 있나요?</h2>
+<p>Portal에서는 돼요. 모든 페이지를 컨트롤러로 쓸 수 있어요. Xbox 컨트롤러는 바로, PlayStation과 Switch 컨트롤러는 Steam Input을 통해 쓸 수 있어요. Steam Big Picture나 Steam Deck에서 실행하면 Portal이 전체 화면에 크게 열리고, 입력란을 누르면 화상 키보드가 나와요. Minecraft: Java Edition 자체는 컨트롤러를 지원하지 않으니, 게임에서는 탐색에서 내 Minecraft 버전에 맞는 컨트롤러 모드를 추가하세요. <a class="link" href="/help/add-mods">모드 추가하기</a></p>
+
+<h2 id="data">Portal은 내 데이터를 수집하나요?</h2>
+{{^accounts}}<p>아니요. 런처에는 원격 측정도, 분석 도구도, 광고도 없고, 내가 하는 일을 보고하지 않아요. Microsoft, Modrinth, CurseForge, GitHub처럼 일을 하는 데 필요한 서비스하고만 통신해요. <a class="link" href="/help/what-is-sent">Portal이 무엇을 누구에게 보내는지</a></p>{{/accounts}}
+{{#accounts}}<p>런처에는 광고도 추적기도 없고, Portal 계정 없이도 작동해요. 계정이 있으면 Portal은 내가 쓰는 기능에 필요한 것을 보관해요. Minecraft 이름, 친구, 동기화하기로 고른 것 같은 거예요. 계정에서 끄지 않는 한 친구는 내가 온라인인지, 무엇을 플레이 중인지 볼 수 있어요. 플레이 통계는 끌 때까지 계정에 보관돼요. <a class="link" href="/privacy">개인정보 보호</a></p>{{/accounts}}
+<p>알아 둘 것이 하나 있어요. 런처에서 Modrinth에 로그인하면, Modrinth 친구는 Portal이 열려 있는지와 지금 플레이 중인 인스턴스의 이름을 볼 수 있어요. 처음부터 켜져 있어요. 이름을 숨기려면 설정의 공유 및 개인정보 보호에서 <strong>플레이 중인 게임</strong>을 끄세요. 아예 보이지 않으려면 Modrinth에서 로그아웃하세요. <a class="link" href="/help/friends">친구</a></p>
+
+<h2 id="modrinth-account">Modrinth 계정이 필요한가요?</h2>
+<p>아니요. 인스턴스 만들기, 모드 추가와 업데이트, 옷장, 그 밖에 혼자 하는 모든 것은 계정 없이 돼요. {{^accounts}}무료 Modrinth 계정은 팩을 공유하거나, 팩에 참가하거나, 친구 목록을 쓸 때만 필요해요.{{/accounts}}{{#accounts}}무료 Modrinth 계정은 팩을 공유하거나 팩에 참가할 때만 필요해요. 친구 기능은 Portal 계정에 들어 있어요.{{/accounts}} <a class="link" href="/help/share-a-pack">팩 공유하기</a></p>
+
+{{#accounts}}<h2 id="portal-account">Portal 계정이 필요한가요?</h2>
+<p>아니요. 런처는 계정 없이도 작동해요. Portal 계정은 곧 Minecraft 계정이라 비밀번호도 이메일 주소도 없어요. 친구 기능, PC 사이의 설정 동기화, 그리고 끌 수 있는 플레이 통계를 위해 있어요. <a class="link" href="/rules">계정 규칙</a></p>
+
+{{/accounts}}<h2 id="update">Portal Launcher는 어떻게 업데이트하나요?</h2>
+<p>Portal은 하루에 한 번 새 버전을 확인하고, 새 버전이 있으면 알려 줘요. 업데이트하면 런처만 바뀌고 인스턴스, 설정, 계정은 그대로 남아요. 2.0.1 이하 버전에서는 내장 업데이트 도구로 {{release.version}}까지 올라갈 수 없어요. 설치 파일을 다운로드해서 한 번 실행하세요. <a class="link" href="/help/update-or-remove">Portal 업데이트하기와 제거하기</a></p>
+
+<h2 id="uninstall">Portal Launcher는 어떻게 제거하나요?</h2>
+<p>Windows 설정을 열고 앱, 설치된 앱으로 가세요. Portal Launcher를 찾아 제거를 고르세요. 인스턴스와 그 세계는 <code>%APPDATA%\PortalLauncher</code>라는 별도의 폴더에 있어요. 그 폴더를 삭제하기 전에 남기고 싶은 것을 복사해 두세요. 설치 파일 대신 zip을 썼다면 압축을 푼 폴더를 삭제하세요.{{#release.dmg}} Mac에서는 응용 프로그램에서 Portal Launcher를 휴지통으로 끌어다 놓으세요. 데이터는 <code>~/Library/Application Support/PortalLauncher</code>에 있어요.{{/release.dmg}}{{#release.appimage}} Linux에서는 AppImage를 삭제하세요. 데이터는 <code>~/.local/share/PortalLauncher</code>에 있어요.{{/release.appimage}} <a class="link" href="/help/update-or-remove">Portal 업데이트하기와 제거하기</a></p>
+
+<h2 id="discord">Portal Launcher Discord가 있나요?</h2>
+<p>네. <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a>에서 질문하고, 팩을 함께 플레이할 사람을 찾고, 만든 것을 자랑하고, Portal을 만드는 사람과 이야기할 수 있어요.</p>
+
+<h2 id="help">버그 신고나 도움 요청은 어디서 하나요?</h2>
+<p>간단한 질문은 <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a>에 물어보세요. 버그는 <a class="link" href="https://github.com/{{config.repo}}/issues">GitHub에 이슈</a>를 열어 주세요. 무엇을 했는지, 무엇을 기대했는지, 대신 무슨 일이 일어났는지 적고, 게임 로그와 Portal 버전을 함께 보내 주세요. 게임이 튕겼다면 먼저 <a class="link" href="/help/fix-a-crash">크래시 해결하기</a>를 해 보세요. Prism Launcher 커뮤니티에는 묻지 말아 주세요. Portal은 별개의 프로젝트라 그쪽에서는 고칠 수 없어요. <a class="link" href="/help/get-help">도움받기</a></p>
+
+<h2 id="security">보안 문제를 발견했어요. 어디에 알리면 되나요?</h2>
+<p>공개 이슈에는 올리지 말아 주세요. GitHub의 <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">취약점 신고</a> 페이지나 <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>로 메일을 보내 비공개로 알려 주세요. 그래야 다른 사람이 알기 전에 고칠 수 있어요.</p>
+</div></div>

@@ -35,6 +35,7 @@ The site is then at http://localhost:3000, and it rebuilds when you save a file.
 | `npm run dev` | Serves the site and rebuilds on every change |
 | `npm run build` | Builds the site into `dist/`, and stops on a broken link or a missing picture |
 | `npm test` | Checks contrast for every accent in both themes, the site search, and the built pages |
+| `npm run i18n` | Says how far each language has got, and what in it is out of date |
 | `npm run format` | Lays out the scripts the way the rest of them are |
 | `npm run demo` | The site with accounts on, against a copy of the accounts service on your own PC |
 
@@ -44,9 +45,10 @@ The site is then at http://localhost:3000, and it rebuilds when you save a file.
 |---|---|
 | `src/pages` | One file per page. The lines above `---` set its title, description, and the CSS and JS it loads. |
 | `src/help` | Help articles in Markdown |
-| `src/partials` | The header, footer and page shell, used with `{{> name}}` |
+| `src/partials` | The header, footer and page shell, used with `{{> name}}`. Their words are in `i18n`. |
 | `src/css`, `src/js` | Styles and scripts. A file that starts with `_` is a shared part. |
 | `src/img`, `src/fonts`, `src/sound` | Made by the scripts in `tools/`. Not edited by hand. |
+| `i18n` | Every page and article in the other languages, and the words the pages share ([i18n/README.md](i18n/README.md)) |
 | `tools` | The scripts that capture the launcher and make the pictures, fonts and sounds |
 | `test` | The checks `npm test` runs |
 
@@ -63,6 +65,10 @@ section: Mods
 ```
 
 On the next build it is in the help index, the sidebar, the search and the sitemap.
+
+## Languages
+
+The site speaks the languages the launcher does: English at the addresses it always had, and each other language under its own (`/de/download`). A visitor whose browser asks for one of them first is sent to it, a choice in the language picker is kept for a year, and a page that is not translated yet stays English. How to translate a page, how the redirects work and how to add a language are in [i18n/README.md](i18n/README.md).
 
 ## Pictures
 

@@ -1,0 +1,187 @@
+source: a9010674
+title: Portal Launcher: 친구와 모드 팩을 함께 즐기는 무료 Minecraft 런처
+ld: home
+description: {{os.names}}용 무료 오픈 소스 Minecraft: Java Edition 런처예요. Modrinth와 CurseForge에서 모드 팩을 설치하고, 친구들과 늘 같은 팩으로 플레이하세요.
+css: home
+js: home
+body: home
+---
+<section class="step night" data-step data-bed="portal" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Portal의 홈 화면: Cherry Valley SMP가 플레이할 준비가 되어 있고, 그 아래에 최근 플레이한 다른 팩들이 있어요."}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="해 질 녘 Minecraft 벚나무 숲 마을. 강가에 분홍빛 벚나무가 서 있고 뒤로 산이 보여요."}}</div>
+</div>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
+<h1 class="display"><span class="sr">Portal Launcher. </span>한 걸음,<br>저 너머로.</h1>
+<p class="lead">Portal Launcher는 {{os.names}}용 무료 오픈 소스 Minecraft: Java Edition 런처로, 친구와 모드 팩을 함께 플레이하려고 만들었어요. Modrinth와 CurseForge에서 팩을 설치하고, 팩을 공유한 사람이 업데이트하면 모두에게 적용돼요.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows용 다운로드</span></a><a class="btn btn--lg" href="/download">다른 다운로드</a></div>
+<p class="step__meta">무료 오픈 소스이며 Prism Launcher를 바탕으로 만들었어요. {{#os.windowsOnly}}Windows 10 및 11 지원, macOS와 Linux는 곧 다시 지원돼요{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. 버전 {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>전체 설치 파일</a>, {{release.setupSize}}.</p>
+{{^config.signed}}<p class="step__meta step__warn">처음에는 Windows가 설치 파일에 대해 경고할 수 있어요. <a class="link" href="/help/check-your-download">이유와 확인하는 방법</a></p>{{/config.signed}}
+</div>
+<p class="step__line display display--m" data-line aria-hidden="true">내 세계가<br>바로 저기 있어요.</p>
+</div>
+</section>
+
+<section class="tour" id="tour" data-bed="cherry">
+<div class="wrap">
+<div class="tour__head">
+<h2 class="display display--m arrive">다섯 곳.<br>모든 게 그 안에 있어요.</h2>
+<p class="lead arrive i1">게임 사이에 하는 모든 일은 다섯 곳 중 한 곳에서 이루어져요. 하나를 눌러 안을 살펴보세요.</p>
+</div>
+<div class="tour__tabs" role="tablist" aria-label="런처의 구성">
+<button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}홈</button>
+<button type="button" role="tab" id="t-library" aria-controls="tour-view" aria-selected="true" data-tour="library">{{icon library}}라이브러리</button>
+<button type="button" role="tab" id="t-discover" aria-controls="tour-view" aria-selected="false" data-tour="discover">{{icon compass}}탐색</button>
+<button type="button" role="tab" id="t-wardrobe" aria-controls="tour-view" aria-selected="false" data-tour="wardrobe">{{icon shirt}}옷장</button>
+<button type="button" role="tab" id="t-friends" aria-controls="tour-view" aria-selected="false" data-tour="friends">{{icon users}}친구</button>
+</div>
+<div class="tour__say" aria-live="polite">
+<p data-say="home" hidden><strong>마지막으로 플레이한 게 맨 앞에 있어요.</strong> 플레이를 누르거나, 하던 세계나 서버로 바로 들어가세요.</p>
+<p data-say="library"><strong>모든 인스턴스를 직접 만든 그룹으로.</strong> 인스턴스마다 모드, 세계, 설정을 따로 가지고 있어서 서로 망가뜨릴 일이 없어요.</p>
+<p data-say="discover" hidden><strong>Modrinth와 CurseForge를 나란히.</strong> 모드, 모드 팩, 리소스 팩, 셰이더를 지금 채우고 있는 인스턴스에 맞는 것만 골라 보여 줘요.</p>
+<p data-say="wardrobe" hidden><strong>내 스킨, 망토, 의상.</strong> 입어 보고, 돌려 보고, 그 위에 그려 본 다음 착용하세요.</p>
+<p data-say="friends" hidden><strong>누가 무엇을 플레이 중인지.</strong> 함께 공유하는 팩이라면 한 번만 눌러 참가하세요.</p>
+</div>
+<div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
+<div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="라이브러리. 인스턴스가 Adventures와 Building 그룹으로 나뉘어 있어요."}}</div>
+<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="홈. 마지막으로 플레이한 팩이 맨 위에 크게 있어요."}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="탐색. Modrinth의 모드 팩이 보여요."}}</template>
+<template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="옷장. 플레이어 모델과 저장된 스킨이 있어요."}}</template>
+<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="친구. 지금 두 팩을 플레이하고 있어요."}}</template>
+</div>
+</div>
+</section>
+
+<section class="world friends night" data-bed="winter">
+<div class="world__art" aria-hidden="true">{{img w-winter sizes="100vw" alt="밤의 눈 덮인 Minecraft 마을. 얼어붙은 호숫가에 불 켜진 오두막이 늘어서 있고 하늘에는 오로라가 있어요."}}</div>
+<div class="wrap friends__in">
+<div class="friends__copy">
+<h2 class="display display--m arrive">팩은 한 사람이 업데이트하고, 나머지는 할 일이 없어요.</h2>
+<p class="lead arrive i1">인스턴스를 공유하면 모두에게 똑같이 유지돼요. 변경 사항을 배포하면 친구들은 다음에 플레이를 누를 때 바로 받아요.</p>
+<p class="friends__fine arrive i2">{{^accounts}}공유와 친구 기능에는 무료 Modrinth 계정을 써요.{{/accounts}}{{#accounts}}팩 공유에는 무료 Modrinth 계정을 써요. 친구 기능은 Portal 계정에 들어 있어요.{{/accounts}} <a class="link" href="/help/share-a-pack">공유는 이렇게 작동해요</a></p>
+</div>
+<div class="friends__stack">
+<div class="shot friends__a pan arrive">{{img p-friends sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 720px" alt="친구 목록. Novaa와 KelpForest가 Cherry Valley SMP에 있고, 참가 버튼이 있어요."}}</div>
+<div class="shot friends__b arrive i2">{{img p-update sizes="(max-width: 900px) 80vw, 520px" alt="Cogs and Copper의 업데이트. 새 모드 두 개와 새 버전 두 개가 나와 있고, 나중에와 지금 업데이트 버튼이 있어요."}}</div>
+</div>
+</div>
+</section>
+
+<section class="world mods night" data-bed="copper">
+<div class="world__art" aria-hidden="true">{{img w-copper sizes="100vw" alt="구리와 나무로 지은 Minecraft 작업장. 커다란 황동 톱니바퀴와 돌바닥을 따라 놓인 랜턴이 보여요."}}</div>
+<div class="wrap mods__in">
+<div class="mods__copy">
+<h2 class="display display--m arrive">마음 졸이지 않는 업데이트</h2>
+<p class="lead arrive i1">Portal은 무언가 바뀌기 전에 무엇이 바뀔지 먼저 보여 줘요. 새 버전이 더 나쁘면 예전 버전으로 되돌리세요.</p>
+</div>
+<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="업데이트 여덟 개가 기다리는 모드 목록. 검토하거나 모두 업데이트하는 버튼이 있어요."}}</div>
+<dl class="trio">
+<div class="arrive"><dt>모드를 지금 버전에 유지</dt><dd>문제 있는 버전 하나만 건너뛸 수도 있어요. 그러면 Portal이 그 버전은 더 묻지 않아요.</dd></div>
+<div class="arrive i1"><dt>기록에서 실행 취소</dt><dd>추가, 업데이트, 제거가 모두 기록되고, 되돌릴 수 있어요.</dd></div>
+<div class="arrive i2"><dt>파일은 하나씩만</dt><dd>같은 모드 파일을 쓰는 팩들은 그 파일을 하나만 두고 함께 써요.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="world crash night" data-bed="nether">
+<div class="world__art" aria-hidden="true">{{img w-nether sizes="100vw" alt="Minecraft 네더의 진홍빛 숲 사이, 용암 호수를 가로지르는 랜턴 달린 돌다리."}}</div>
+<div class="wrap crash__in">
+<h2 class="display arrive">게임이 튕겼어요.<br>이유는 이거예요.</h2>
+<p class="lead arrive i1">Portal이 로그를 대신 읽고, 무엇이 잘못됐는지 한 문장으로 알려 주고, 해결 방법을 버튼으로 내놓아요.</p>
+<div class="crash__panel shot pan arrive">{{img p-crash sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 820px" alt="지난번 플레이 때 게임이 튕겼어요. 없거나 오래된 필수 모드: YetAnotherConfigLib. 그 모드를 받는 버튼이 있어요."}}</div>
+<p class="crash__more arrive">로그로도 알 수 없을 때는 Portal이 문제 모드 찾기를 도와줘요. 모드를 절반 끄고 게임을 실행해 보는 걸 몇 번 반복하면 이름 하나만 남아요.</p>
+</div>
+</section>
+
+<section class="dress" data-bed="still">
+<div class="wrap dress__in">
+<div class="dress__stage" data-skin><canvas tabindex="0" role="application" aria-roledescription="3D 모델" aria-label="고른 스킨을 입은 Minecraft 플레이어. 드래그하거나 왼쪽·오른쪽 방향키로 돌려 보세요."></canvas><p class="dress__hint" data-hint>드래그해서 돌리기</p></div>
+<div class="dress__copy">
+<h2 class="display display--m arrive">플레이하기 전에 스킨을 입어 보세요</h2>
+<p class="lead arrive i1">옷장에는 내 스킨과 망토가 있어요. 돌려 보고, 픽셀 하나를 고치고, 의상으로 저장하세요. 이 스킨도 돌려 보세요.</p>
+<div class="dress__pick arrive i2" role="radiogroup" aria-label="스킨" data-skins></div>
+<div class="dress__poses arrive i3" role="radiogroup" aria-label="자세" data-poses></div>
+</div>
+</div>
+</section>
+
+<section class="looks" data-bed="still">
+<div class="wrap">
+<div class="looks__head">
+<div><h2 class="display display--m arrive">내 취향대로</h2>
+<p class="lead arrive i1">일곱 가지 색과 어두운 테마, 밝은 테마. 하나를 고르면 이 페이지도 그에 맞게 바뀌어요.</p></div>
+<div class="looks__tools arrive i2">
+<div class="looks__dots" role="radiogroup" aria-label="강조 색" data-accents></div>
+<div class="seg" role="radiogroup" aria-label="테마" data-themes><button type="button" role="radio" data-theme-set="dark">{{icon moon}}어둡게</button><button type="button" role="radio" data-theme-set="light">{{icon sun}}밝게</button></div>
+</div>
+</div>
+<div class="looks__shot shot pan arrive" data-look data-pan="0.27">{{img look-dark-portal sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="고른 색과 테마로 바뀐 Portal의 홈 화면."}}</div>
+</div>
+</section>
+
+<section class="world move night" data-bed="still">
+<div class="world__art" aria-hidden="true">{{img w-castle sizes="100vw" alt="해 질 녘 산비탈의 Minecraft 성. 돌다리와 폭포, 랜턴이 밝힌 길이 있어요."}}</div>
+<div class="wrap move__in">
+<div class="move__copy">
+<h2 class="display display--m arrive">전부 가져오세요</h2>
+<p class="lead arrive i1">처음 실행하면 Portal이 이미 쓰고 있는 런처를 찾아서, 세계까지 포함해 인스턴스를 복사해 올지 물어요. 원래 있던 것은 그대로 남아요.</p>
+<ul class="move__list arrive" aria-label="Portal이 가져올 수 있는 런처">
+<li>Prism Launcher</li><li>MultiMC</li><li>PolyMC</li><li>Modrinth App</li><li>CurseForge</li><li>Minecraft Launcher</li><li>GDLauncher</li><li>ATLauncher</li><li>XMCL</li><li>Technic</li>
+</ul>
+<p class="arrive"><a class="link" href="/help/move-in">옮겨 오기는 이렇게 작동해요</a></p>
+</div>
+<div class="move__shot shot pan arrive i1" data-pan="0">{{img p-import sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 46vw" alt="Portal 첫 실행의 가져오기 단계. Prism Launcher, MultiMC, Modrinth App, Minecraft Launcher에서 인스턴스 12개를 찾아 모두 선택했고, 인스턴스 12개 가져오기 버튼을 누를 수 있어요."}}</div>
+</div>
+</section>
+
+<section class="rest" data-bed="still">
+<div class="wrap rest__in">
+<h2 class="display display--s arrive">그 밖에 하는 일 여덟 가지</h2>
+<dl class="rest__list">
+<div><dt>Java를 대신 받아요</dt><dd>Minecraft 버전마다 맞는 Java를 필요할 때 다운로드해요.</dd></div>
+<div><dt>게임 설정을 맞춰 줘요</dt><dd>키 설정을 한 번 바꾸면 모든 인스턴스에 적용돼요.</dd></div>
+<div><dt>세계를 백업해요</dt><dd>한 번 누르면 세계의 사본을 따로 보관해 두고, 언제든 되살릴 수 있어요.</dd></div>
+<div><dt>서버 상태를 확인해요</dt><dd>게임을 시작하기 전에 어느 서버가 열려 있고 얼마나 붐비는지 보여 줘요.</dd></div>
+<div><dt>늘 쓰는 모드를 기억해요</dt><dd>항상 넣는 모드를 저장해 두고, 한 번에 모두 추가하세요.</dd></div>
+<div><dt>게임 시작을 다듬어요</dt><dd>런타임 부스트가 인스턴스에 맞는 Java 설정과 더 빠른 그래픽 카드를 고르고, 시작할 때마다 시간을 재요. 직접 켜기 전까지는 꺼져 있어요.</dd></div>
+<div><dt>무엇이든 찾아요</dt><dd>검색 한 번으로 인스턴스, 세계, 서버, 모드, 설정, 그리고 Portal로 할 수 있는 모든 일을 찾아요.</dd></div>
+<div><dt>원하면 Discord에 알려요</dt><dd>직접 켜고 Discord 애플리케이션 ID를 넣기 전까지는 꺼져 있어요. 켜면 Discord 친구들이 내가 무엇을 플레이 중인지 볼 수 있어요.</dd></div>
+</dl>
+<p class="rest__more arrive">아직 고민 중이라면 <a class="link" href="/best-minecraft-launcher">2026년 최고의 Minecraft 런처</a>에서 Portal을 Modrinth App, CurseForge 앱, Prism Launcher, GDLauncher, 공식 런처와 나란히 놓고, 각각 어떤 경우에 더 나은지 알려 드려요.</p>
+</div>
+</section>
+
+<section class="trust" data-bed="still">
+<div class="wrap trust__in">
+<h2 class="display display--s arrive">직접 확인해 보세요</h2>
+<dl class="trust__list">
+<div class="arrive"><dt>{{icon code}}오픈 소스</dt><dd>바탕이 된 Prism Launcher와 같은 GPL-3.0이에요. 모든 릴리스는 누구나 읽을 수 있는 코드로 공개적으로 빌드해요.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">소스 코드</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}광고도, 추적기도 없어요</dt><dd>유료 요금제도, 살 것도 없어요. Portal은 꼭 필요한 서비스하고만 통신하고, 그 목록을 모두 공개해요{{#accounts}}. 플레이 통계에 무엇이 보관되는지, 그리고 그걸 끄는 스위치도 함께요{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Portal이 무엇을 누구에게 보내는지</a></dd></div>
+<div class="arrive i2"><dt>{{icon folder}}내 파일은 내 것</dt><dd>인스턴스는 PC에 있는 평범한 폴더예요. 세계, 모드, 스크린샷도 찾아볼 법한 자리에 그대로 있어요.</dd><dd><a class="link" href="/help/move-in">인스턴스 옮겨 오기</a></dd></div>
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}경고에 대해 솔직하게</dt><dd>설치 파일은 아직 코드 서명이 되어 있지 않아서, Windows가 실행하기 전에 물어봐요. 모든 릴리스에는 비교해 볼 수 있는 체크섬이 함께 있어요{{#config.signPath}}. 서명을 어떻게 할지는 코드 서명 정책에 나와 있어요{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">다운로드 확인하기</a>{{#config.signPath}} · <a class="link" href="/code-signing">코드 서명 정책</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}서명되어 있고, 확인할 수 있어요</dt><dd>{{#config.signPath}}무료 코드 서명은 SignPath.io가, 인증서는 SignPath Foundation이 제공해요.{{/config.signPath}}{{^config.signPath}}Portal의 Windows 파일은 서명되어 있어요.{{/config.signPath}} 모든 릴리스에는 비교해 볼 수 있는 체크섬도 함께 있어요.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">코드 서명 정책</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">다운로드 확인하기</a></dd></div>{{/config.signed}}
+</dl>
+<div class="proof arrive">
+{{#github}}<p class="proof__nums"><span>다운로드 <strong data-gh="downloads">{{github.downloadsText}}</strong>회</span><span>GitHub 스타 <strong data-gh="stars">{{github.starsText}}</strong>개</span></p>{{/github}}
+<p class="proof__ask">마음에 드셨나요? GitHub 스타 하나가 다른 플레이어들이 Portal을 찾는 데 도움이 돼요. 질문이나 팩 공유, 다음에 만들었으면 하는 기능은 Discord에서 이야기해 주세요.</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}GitHub에서 스타 주기</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Discord 참가하기</a></div>
+</div>
+</div>
+</section>
+{{#said}}<section class="said" data-bed="still" aria-labelledby="said">
+<div class="wrap said__in">
+<h2 class="display display--s arrive" id="said">플레이어들의 이야기</h2>
+{{said}}
+<p class="said__more arrive">써 보셨나요? <a class="link" href="{{config.discord}}" rel="noopener">Discord에서 들려주세요</a></p>
+</div>
+</section>{{/said}}
+
+<section class="world last night" data-bed="night">
+<div class="world__art last__art" aria-hidden="true">{{img w-portal sizes="100vw" alt="밤의 어두운 숲속, 돌 틀 안에서 보랏빛으로 빛나는 Minecraft 네더 포털."}}</div>
+<div class="wrap last__in">
+<h2 class="display arrive">포털 너머에서<br>만나요</h2>
+<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows용 다운로드</span></a><a class="btn btn--lg" href="/help/install">설치 방법</a></div>
+<p class="step__meta arrive i2">버전 {{release.version}}, {{release.day}}. <a class="link" href="{{release.setup.url}}" data-download>전체 설치 파일</a>, {{release.setupSize}}.</p>
+</div>
+</section>

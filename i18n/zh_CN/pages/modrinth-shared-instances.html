@@ -1,0 +1,75 @@
+source: 7d18e140
+title: 在 Prism 式启动器里使用 Modrinth 共享实例
+seo: 在 Prism 式启动器里使用 Modrinth 共享实例（Shared Instances）
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: modrinth 共享实例, 共享实例, modrinth shared instances, shared instances, modrinth 分享实例, prism launcher 共享实例, prism launcher shared instances, modrinth 分享链接, modrinth.com/share, 推送整合包更新, 共享整合包, multimc 共享实例, packwiz 替代, 和好友同步实例, 整合包同步
+description: Portal Launcher 把 Modrinth 的共享实例带到了一款基于 Prism 的启动器里：分享一次整合包，推送更新，用 Portal 或 Modrinth App 的好友都能跟上。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">在 Prism 式启动器里使用 Modrinth 共享实例</h1>
+<p class="lead">共享实例（Shared Instances）是 Modrinth 的一项服务，让一群人的同一个整合包保持一致：所有者分享一个实例，推送更新，其他人下次开始游戏时就会收到。Modrinth 是为 Modrinth App 做的这项服务。Prism Launcher 不支持它。Portal Launcher 基于 Prism Launcher 打造，并且支持它，所以你既有 Prism 的实例、所有 Mod 加载器和 CurseForge 上的 Mod，又多了共享实例。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/help/share-a-pack">分享整合包</a></div>
+<p class="dl__meta">更新于 {{updated}}，已对照各启动器的官网核实。</p>
+<p class="dl__meta">免费开源。{{os.names}}{{#os.windowsOnly}} 10 和 11{{/os.windowsOnly}}。版本 {{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="shot guide__shot">{{img p-share sizes="(max-width: 900px) 92vw, 760px" alt="Portal Launcher 中一个共享整合包的窗口，停在“更新”标签页上，列出了自版本 14 以来的三处改动，有一个写备注的输入框，以及“向 4 位成员推送更新”按钮。"}}</div>
+
+<h2>共享实例是什么</h2>
+<p>Modrinth 在 2026 年 7 月 24 日发布了共享实例。实例会多出一个“分享”标签页。你可以按 Modrinth 名称或用链接邀请别人，他们像安装其他整合包一样安装它。你的副本有改动时，应用会显示你比他们新，然后由你推送这些改动。成员会在下次启动这个整合包时收到改动，并且可以先看看改了什么。他们不能更改你的内容，但可以在上面加上自己的。分享需要一个免费的 Modrinth 账户。</p>
+
+<h2>为什么要 Prism 式的启动器</h2>
+<p>Prism Launcher，以及在它之前的 MultiMC，是很多玩 Mod 的玩家在用的启动器：干净的实例、任意版本的任意 Mod 加载器、每个实例单独的 Java 和内存，以及来自多个来源的整合包。在 Portal 之前，想用共享实例，就得放下这些，改用只能从 Modrinth 安装的 Modrinth App。Prism 的 GitHub 上有一个请求这项功能的议题，而 2026 年 12 月发布的 Prism Launcher 12.0.0 还没有它。</p>
+<p>Portal Launcher 是 Prism Launcher 的一个分支。它和 Modrinth App 连接的是同一个共享实例服务，所以你既能继续用 Prism 式的启动器，又能分享保持同步的整合包。<a class="link" href="/portal-vs-prism-launcher">Portal 对比 Prism Launcher</a></p>
+
+<h2>在 Portal 里怎么用</h2>
+<ol class="guide__steps">
+<li><strong>登录 Modrinth。</strong>在“好友”页面上。登录是在你浏览器里 Modrinth 自己的页面上进行的。</li>
+<li><strong>分享。</strong>打开一个实例，点“分享”。来自 Modrinth 的 Mod 只记下名称，不会上传。其他任何东西，比如 CurseForge 上的 Mod 或你手动添加的 jar，会上传一次。</li>
+<li><strong>邀请。</strong>按 Modrinth 名称邀请，或者复制邀请链接。<code>modrinth.com/share</code> 链接粘贴到 Portal 的任何地方，都会被识别。</li>
+<li><strong>推送更新。</strong>照常修改整合包，然后点“推送更新”，愿意的话再写一行说明改了什么。</li>
+<li><strong>好友会跟上。</strong>好友每次点“开始游戏”，Portal 都会检查这个整合包，在游戏启动前装好你的更新。</li>
+</ol>
+<p><a class="link" href="/help/share-a-pack">一步步分享整合包</a> · <a class="link" href="/help/join-a-pack">加入别人发给你的整合包</a></p>
+
+<h2>会同步过去什么</h2>
+<ul>
+<li>Mod，和你用的版本完全一样。你关掉的 Mod 不会包括在内。</li>
+<li>Minecraft 版本和 Mod 加载器的版本。</li>
+<li>资源包和整合包的图标。</li>
+<li>你的配置文件，如果你打开了“分享配置文件”。</li>
+</ul>
+<p>看个人喜好的 Mod，比如小地图或光影，可以标为可选，好友可以关掉它们，同时照样收到其他所有更新。</p>
+
+<h2>Portal 和 Modrinth App 一起用</h2>
+<p>因为两者用的是同一个服务，从 Portal 分享的整合包能在 Modrinth App 里打开，从 Modrinth App 分享的整合包也能在 Portal 里打开。用 Mac 或 Linux 的好友可以用 Modrinth App，照样加入你的整合包。<a class="link" href="/portal-vs-modrinth-app">Portal 对比 Modrinth App</a></p>
+
+<h2>让整合包保持同步的其他办法</h2>
+<ul>
+<li><strong>发送 zip 或分享码。</strong>Prism 的导出、CurseForge App 的配置文件代码和 GDLauncher 的分享码，发出去的都是一份副本。有了改动，就得再发一次。</li>
+<li><strong>packwiz。</strong>一个命令行工具，把整合包保存成你自己托管的文件，配有一个在 MultiMC 及基于它的启动器里运行的更新程序。如果你愿意运行它并托管这些文件，它很好用。共享实例这两样都不需要。</li>
+</ul>
+
+<h2>Prism Launcher 支持 Modrinth 共享实例吗？</h2>
+<p>不支持。截至 2026 年 12 月发布的 Prism Launcher 12.0.0，它还不支持，Prism 的 GitHub 上有一个请求这项功能的议题。Portal Launcher 作为 Prism Launcher 的一个分支，支持它。</p>
+
+<h2>哪些启动器支持 Modrinth 共享实例？</h2>
+<p>Modrinth App，也就是 Modrinth 为之打造这项服务的应用，以及 Portal Launcher。从其中任何一个分享的整合包，都能在另一个里打开。</p>
+
+<h2>Modrinth 共享实例免费吗？</h2>
+<p>Portal 是免费的，分享或加入整合包只需要一个免费的 Modrinth 账户。Modrinth 的公告没有提到这项服务的价格。</p>
+
+<h2>共享实例里可以有 CurseForge 上的 Mod 吗？</h2>
+<p>在 Portal 里可以。不在 Modrinth 上的 Mod 会随整合包上传一次，并且在添加之前会先问好友，因为 Modrinth 没有检查过它。</p>
+
+<h2>资料来源</h2>
+<ul>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinth 发布共享实例的公告</a></li>
+<li><a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a>，以及 Prism 的 GitHub 上<a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">请求通过 Modrinth 分享整合包的议题</a></li>
+<li><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/play-modpacks-with-friends">和好友一起玩整合包</a></div>
+</div></div>

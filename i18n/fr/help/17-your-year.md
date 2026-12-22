@@ -1,0 +1,59 @@
+source: b9e35de4
+title: Votre année : les statistiques de jeu
+section: Votre jeu
+description: Ce que Portal garde de vos parties, dans vos mondes et sur les serveurs, comment voir votre année sur le site, et comment le désactiver ou le supprimer.
+keywords: statistiques, stats, bilan de l’année, rétrospective, wrapped, temps de jeu, heures de jeu, série, blocs minés, serveurs, suivi, désactiver les statistiques, supprimer les statistiques
+needs: accounts
+---
+Portal garde une trace de vos parties avec votre [compte Portal](/help/portal-account) et vous montre votre année dans Minecraft. Un nouveau compte commence avec cette fonction activée. Vous pouvez la désactiver, ou supprimer ce qui a été gardé, quand vous voulez.
+
+## Ce qui est enregistré
+
+- Quand vous avez joué et combien de temps, dans quel pack, quelle version de Minecraft et quel chargeur de mods, et les mods du pack.
+- L’écart entre l’horloge de votre PC et l’UTC, pour qu’une soirée tardive compte comme la nuit là où vous êtes. Pas l’endroit où vous êtes.
+- La façon dont une session s’est terminée, y compris par un plantage.
+- Les serveurs publics que vous avez rejoints, et les amis avec qui vous avez joué.
+- Les compteurs que Minecraft tient pour vous, comme les blocs minés, la distance parcourue à pied et les progrès obtenus, dans vos propres mondes et [sur les serveurs](#on-servers).
+- Les fonctions de Portal que vous utilisez, et le type de PC sur lequel vous jouez.
+
+Jamais les noms de mondes, les graines, les coordonnées ni le chat.
+
+Vous pouvez tout voir sur ce site. L’admin de Portal aussi, pour comprendre pourquoi quelque chose ne marche pas : la [page de confidentialité](/privacy) dit ce que voit l’admin et comment chaque consultation est consignée.
+
+Les sessions jouées sans connexion attendent sur votre PC et sont envoyées avec la suivante.
+
+## Sur les serveurs
+
+Dans un monde sur votre PC, Minecraft écrit ses compteurs dans un fichier, et Portal lit ce fichier une fois le jeu fermé. Sur un serveur, c’est le serveur qui garde les compteurs : Portal ajoute donc un petit assistant à lui quand il lance le jeu. Il fonctionne avec vanilla, Fabric, Forge et NeoForge sur Minecraft 1.19 et plus récent. Ce n’est pas un mod, et il ne va jamais dans votre dossier de mods.
+
+L’assistant demande vos statistiques au serveur de la même façon que l’écran Statistiques du jeu : environ une minute après votre arrivée, puis toutes les 2 heures tant que vous restez, et chaque fois que vous ouvrez vous-même cet écran. Il n’envoie rien d’autre, et ne communique qu’avec le serveur sur lequel vous êtes. Ce que le serveur répond est gardé dans le dossier de l’instance et envoyé avec vos statistiques une fois le jeu fermé.
+
+Les Realms ne sont pas encore comptés.
+
+Pour laisser l’assistant de côté dans une instance, activez **Sans agent Portal** dans les paramètres de cette instance. Quand les statistiques sont désactivées, il est laissé de côté dans toutes les instances.
+
+## Ce que montre la page
+
+- **Time played** (Temps de jeu), le nombre de **Sessions**, votre **Longest sitting** (Plus longue partie) et votre **Longest streak** (Plus longue série) de jours d’affilée.
+- **Through the year** (Au fil de l’année) : un carré pour chaque jour, plus ou moins foncé selon le temps de jeu.
+- **When you play** (Quand vous jouez) : les jours de la semaine et les heures où vous jouez le plus.
+- **What you played** (Ce à quoi vous avez joué), avec les **Minecraft versions** (Versions de Minecraft) et les **Mod loaders** (Chargeurs de mods), chacun selon le temps.
+- **In the game** (Dans le jeu) : les compteurs du jeu lui-même, additionnés sur les mondes où vous avez joué cette année-là.
+
+Ouvrez-la sur [votre année](/stats). Vous devez être connecté : voir [Votre compte Portal](/help/portal-account#sign-in-to-the-website).
+
+## Désactiver ou activer
+
+- **Dans le launcher :** **Paramètres**, puis **Compte Portal**, puis **Garder mes statistiques de jeu**.
+- **Sur ce site :** **Play statistics** (Statistiques de jeu) sur [la page de votre compte](/account), sous **Privacy** (Confidentialité), ou le bouton en bas de [votre année](/stats).
+{{#release.asksStatistics}}- **Pendant l’installation :** désactivez **Statistiques de jeu** dans les **Options** de l’installateur, ou décochez **Play statistics** sur la page **Components** de l’installateur complet. Portal les désactive alors sur votre compte la première fois qu’il s’y connecte, avant que quoi que ce soit soit envoyé.{{/release.asksStatistics}}
+
+Les désactiver arrête l’enregistrement, et le service des comptes refuse tout ce qui concerne vos parties tant qu’elles sont désactivées. Ce qui a été réuni jusque-là est gardé jusqu’à ce que vous le supprimiez.
+
+Un compte créé avant Portal 2.1.0 garde le choix qu’il avait : ses statistiques restent donc désactivées jusqu’à ce que vous les activiez.
+
+## Supprimer ce qui a été réuni
+
+Appuyez sur **Delete my statistics** (Supprimer mes statistiques) en bas de [votre année](/stats), ou sur **Supprimer mes statistiques** dans les paramètres **Compte Portal** du launcher. Toutes les années réunies jusqu’ici sont effacées, et c’est irréversible. L’interrupteur décide si les nouvelles sont gardées : désactivez-le aussi pour arrêter.
+
+Supprimer tout votre compte supprime aussi vos statistiques. Voir [Télécharger ou supprimer les données de votre compte](/help/account-data).

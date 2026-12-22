@@ -1,0 +1,187 @@
+source: a9010674
+title: Portal Launcher: un launcher de Minecraft gratis para jugar modpacks con amigos
+ld: home
+description: Un launcher de Minecraft: Java Edition gratis y de código abierto para {{os.names}}. Instala modpacks de Modrinth y CurseForge, y juega con tus amigos siempre en la misma versión del pack.
+css: home
+js: home
+body: home
+---
+<section class="step night" data-step data-bed="portal" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="La pantalla de inicio de Portal: Cherry Valley SMP listo para jugar, con debajo los otros packs a los que has estado jugando."}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="Una aldea de Minecraft en un bosque de cerezos al atardecer, con cerezos rosas junto a un río y montañas detrás."}}</div>
+</div>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
+<h1 class="display"><span class="sr">Portal Launcher. </span>Cruza<br>al otro lado.</h1>
+<p class="lead">Portal Launcher es un launcher de Minecraft: Java Edition gratis y de código abierto para {{os.names}}, hecho para jugar modpacks con amigos. Instala packs de Modrinth y CurseForge, y quien comparte un pack lo actualiza para todos.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Descargar para Windows</span></a><a class="btn btn--lg" href="/download">Otras descargas</a></div>
+<p class="step__meta">Gratis y de código abierto, basado en Prism Launcher. {{#os.windowsOnly}}Windows 10 y 11; macOS y Linux volverán pronto{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Versión {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Instalador completo</a>, {{release.setupSize}}.</p>
+{{^config.signed}}<p class="step__meta step__warn">Puede que Windows te avise sobre el instalador la primera vez. <a class="link" href="/help/check-your-download">Por qué, y cómo comprobarlo</a></p>{{/config.signed}}
+</div>
+<p class="step__line display display--m" data-line aria-hidden="true">Tu mundo<br>te espera ahí.</p>
+</div>
+</section>
+
+<section class="tour" id="tour" data-bed="cherry">
+<div class="wrap">
+<div class="tour__head">
+<h2 class="display display--m arrive">Cinco lugares.<br>Cada cosa tiene el suyo.</h2>
+<p class="lead arrive i1">Todo lo que haces entre partida y partida ocurre en uno de cinco lugares. Pulsa uno para ver qué hay dentro.</p>
+</div>
+<div class="tour__tabs" role="tablist" aria-label="Partes del launcher">
+<button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}Inicio</button>
+<button type="button" role="tab" id="t-library" aria-controls="tour-view" aria-selected="true" data-tour="library">{{icon library}}Biblioteca</button>
+<button type="button" role="tab" id="t-discover" aria-controls="tour-view" aria-selected="false" data-tour="discover">{{icon compass}}Descubrir</button>
+<button type="button" role="tab" id="t-wardrobe" aria-controls="tour-view" aria-selected="false" data-tour="wardrobe">{{icon shirt}}Armario</button>
+<button type="button" role="tab" id="t-friends" aria-controls="tour-view" aria-selected="false" data-tour="friends">{{icon users}}Amigos</button>
+</div>
+<div class="tour__say" aria-live="polite">
+<p data-say="home" hidden><strong>Lo último que jugaste, primero.</strong> Pulsa Jugar, o entra directamente al mundo o servidor donde lo dejaste.</p>
+<p data-say="library"><strong>Todas tus instancias, en los grupos que tú crees.</strong> Cada una guarda sus propios mods, mundos y ajustes, así que una no puede estropear otra.</p>
+<p data-say="discover" hidden><strong>Modrinth y CurseForge, uno al lado del otro.</strong> Mods, modpacks, paquetes de recursos y shaders, filtrados según lo que encaja en la instancia que estás armando.</p>
+<p data-say="wardrobe" hidden><strong>Tus skins, capas y atuendos.</strong> Pruébate una, dale la vuelta, píntala y póntela.</p>
+<p data-say="friends" hidden><strong>Quién juega a qué.</strong> Si es un pack que comparten, únete con un solo clic.</p>
+</div>
+<div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
+<div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="La biblioteca, con las instancias ordenadas en Aventuras y Construcción."}}</div>
+<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Inicio, con el último pack jugado arriba de todo."}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Descubrir, con modpacks de Modrinth."}}</template>
+<template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="El armario, con un modelo de jugador y skins guardadas."}}</template>
+<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Amigos, con dos packs que se están jugando ahora mismo."}}</template>
+</div>
+</div>
+</section>
+
+<section class="world friends night" data-bed="winter">
+<div class="world__art" aria-hidden="true">{{img w-winter sizes="100vw" alt="Una aldea nevada de Minecraft de noche, con cabañas iluminadas junto a un lago helado bajo la aurora boreal."}}</div>
+<div class="wrap friends__in">
+<div class="friends__copy">
+<h2 class="display display--m arrive">Uno de ustedes actualiza el pack. Los demás no tienen que hacer nada.</h2>
+<p class="lead arrive i1">Comparte una instancia y será la misma para todos. Publica un cambio y tus amigos lo tendrán la próxima vez que pulsen Jugar.</p>
+<p class="friends__fine arrive i2">{{^accounts}}Para compartir y para Amigos se usa una cuenta gratuita de Modrinth.{{/accounts}}{{#accounts}}Para compartir un pack se usa una cuenta gratuita de Modrinth. Amigos viene con tu cuenta de Portal.{{/accounts}} <a class="link" href="/help/share-a-pack">Cómo funciona compartir</a></p>
+</div>
+<div class="friends__stack">
+<div class="shot friends__a pan arrive">{{img p-friends sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 720px" alt="Una lista de amigos. Novaa y KelpForest están en Cherry Valley SMP, con un botón Unirse."}}</div>
+<div class="shot friends__b arrive i2">{{img p-update sizes="(max-width: 900px) 80vw, 520px" alt="Una actualización de Cogs and Copper, con dos mods nuevos y dos versiones más recientes, y los botones Ahora no y Actualizar ahora."}}</div>
+</div>
+</div>
+</section>
+
+<section class="world mods night" data-bed="copper">
+<div class="world__art" aria-hidden="true">{{img w-copper sizes="100vw" alt="Un taller de Minecraft hecho de cobre y madera, con grandes engranajes de latón y faroles a lo largo de un suelo de piedra."}}</div>
+<div class="wrap mods__in">
+<div class="mods__copy">
+<h2 class="display display--m arrive">Actualiza sin contener la respiración</h2>
+<p class="lead arrive i1">Portal te muestra qué cambiaría antes de cambiar nada. Si una versión nueva resulta peor, vuelve a poner la anterior.</p>
+</div>
+<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Una lista de mods con ocho actualizaciones pendientes, y botones para revisarlas o actualizarlas todas."}}</div>
+<dl class="trio">
+<div class="arrive"><dt>Deja un mod donde está</dt><dd>O sáltate solo esa versión mala. Portal deja de preguntarte por ella.</dd></div>
+<div class="arrive i1"><dt>Deshaz desde el Historial</dt><dd>Cada mod que añades, actualizas o quitas queda anotado, y se puede revertir.</dd></div>
+<div class="arrive i2"><dt>Una sola copia de cada archivo</dt><dd>Los packs que usan el mismo archivo de un mod comparten una única copia.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="world crash night" data-bed="nether">
+<div class="world__art" aria-hidden="true">{{img w-nether sizes="100vw" alt="Un puente de piedra con faroles que cruza un lago de lava en el Nether de Minecraft, entre bosques carmesí."}}</div>
+<div class="wrap crash__in">
+<h2 class="display arrive">Se cerró.<br>Este es el motivo.</h2>
+<p class="lead arrive i1">Portal lee el registro para que no tengas que hacerlo tú, te dice en una frase qué salió mal y pone la solución en un botón.</p>
+<div class="crash__panel shot pan arrive">{{img p-crash sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 820px" alt="Se cerró inesperadamente la última vez que jugaste. Faltan mods necesarios o están desactualizados: YetAnotherConfigLib. Un botón ofrece descargarlo."}}</div>
+<p class="crash__more arrive">Cuando el registro no lo dice, Portal te ayuda a buscar el mod problemático: desactiva la mitad, pruebas el juego y, unas cuantas rondas después, queda un solo nombre.</p>
+</div>
+</section>
+
+<section class="dress" data-bed="still">
+<div class="wrap dress__in">
+<div class="dress__stage" data-skin><canvas tabindex="0" role="application" aria-roledescription="modelo 3D" aria-label="Un jugador de Minecraft con la skin elegida. Arrastra, o usa las flechas izquierda y derecha, para girarlo."></canvas><p class="dress__hint" data-hint>Arrastra para girar</p></div>
+<div class="dress__copy">
+<h2 class="display display--m arrive">Pruébate una skin antes de jugar</h2>
+<p class="lead arrive i1">El armario guarda tus skins y capas. Dale la vuelta a una, retoca un píxel, guarda el atuendo. Prueba a girar esta.</p>
+<div class="dress__pick arrive i2" role="radiogroup" aria-label="Skin" data-skins></div>
+<div class="dress__poses arrive i3" role="radiogroup" aria-label="Pose" data-poses></div>
+</div>
+</div>
+</section>
+
+<section class="looks" data-bed="still">
+<div class="wrap">
+<div class="looks__head">
+<div><h2 class="display display--m arrive">Hazlo tuyo</h2>
+<p class="lead arrive i1">Siete colores, en oscuro o claro. Elige uno y esta página cambia a juego.</p></div>
+<div class="looks__tools arrive i2">
+<div class="looks__dots" role="radiogroup" aria-label="Color de énfasis" data-accents></div>
+<div class="seg" role="radiogroup" aria-label="Tema" data-themes><button type="button" role="radio" data-theme-set="dark">{{icon moon}}Oscuro</button><button type="button" role="radio" data-theme-set="light">{{icon sun}}Claro</button></div>
+</div>
+</div>
+<div class="looks__shot shot pan arrive" data-look data-pan="0.27">{{img look-dark-portal sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="La pantalla de inicio de Portal con el color y el tema elegidos."}}</div>
+</div>
+</section>
+
+<section class="world move night" data-bed="still">
+<div class="world__art" aria-hidden="true">{{img w-castle sizes="100vw" alt="Un castillo de Minecraft en la ladera de una montaña al atardecer, con puentes de piedra, una cascada y un camino iluminado con faroles."}}</div>
+<div class="wrap move__in">
+<div class="move__copy">
+<h2 class="display display--m arrive">Tráetelo todo</h2>
+<p class="lead arrive i1">La primera vez que se abre, Portal encuentra los launchers que ya tienes y te ofrece copiar tus instancias, mundos incluidos. Las originales se quedan como estaban.</p>
+<ul class="move__list arrive" aria-label="Launchers desde los que Portal puede importar">
+<li>Prism Launcher</li><li>MultiMC</li><li>PolyMC</li><li>Modrinth App</li><li>CurseForge</li><li>Minecraft Launcher</li><li>GDLauncher</li><li>ATLauncher</li><li>XMCL</li><li>Technic</li>
+</ul>
+<p class="arrive"><a class="link" href="/help/move-in">Cómo funciona el traslado</a></p>
+</div>
+<div class="move__shot shot pan arrive i1" data-pan="0">{{img p-import sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 46vw" alt="El paso de importación del primer inicio de Portal: encontró 12 instancias en Prism Launcher, MultiMC, la app de Modrinth y el Minecraft Launcher, todas elegidas, con el botón Importar 12 instancias listo para pulsar."}}</div>
+</div>
+</section>
+
+<section class="rest" data-bed="still">
+<div class="wrap rest__in">
+<h2 class="display display--s arrive">Ocho cosas más que hace</h2>
+<dl class="rest__list">
+<div><dt>Consigue Java por ti</dt><dd>La versión adecuada para cada Minecraft, descargada cuando hace falta.</dd></div>
+<div><dt>Mantiene tus opciones al día</dt><dd>Cambia una tecla una vez y la tendrás en todas las instancias.</dd></div>
+<div><dt>Hace copias de seguridad de tus mundos</dt><dd>Con un clic guardas una copia de un mundo, lista para recuperarla.</dd></div>
+<div><dt>Hace ping a tus servidores</dt><dd>Mira cuáles están en línea, y lo llenos que están, antes de abrir el juego.</dd></div>
+<div><dt>Recuerda tus mods de siempre</dt><dd>Guarda los que siempre añades y luego añádelos todos de una vez.</dd></div>
+<div><dt>Ajusta cómo arranca el juego</dt><dd>La Mejora de rendimiento elige los ajustes de Java y la tarjeta gráfica más rápida para una instancia, y mide cuánto tarda cada inicio. Está desactivada hasta que la actives.</dd></div>
+<div><dt>Lo encuentra todo</dt><dd>Una sola búsqueda abarca tus instancias, mundos, servidores, mods, ajustes y todo lo que Portal puede hacer.</dd></div>
+<div><dt>Se lo cuenta a Discord, si quieres</dt><dd>Desactivado hasta que lo actives y le des un ID de aplicación de Discord. Entonces tus amigos de allí ven a qué estás jugando.</dd></div>
+</dl>
+<p class="rest__more arrive">¿Aún lo estás pensando? <a class="link" href="/best-minecraft-launcher">El mejor launcher de Minecraft en 2026</a> pone a Portal junto a la app de Modrinth, la app de CurseForge, Prism Launcher, GDLauncher y el launcher oficial, y dice en qué casos conviene más cada uno.</p>
+</div>
+</section>
+
+<section class="trust" data-bed="still">
+<div class="wrap trust__in">
+<h2 class="display display--s arrive">Compruébalo tú mismo</h2>
+<dl class="trust__list">
+<div class="arrive"><dt>{{icon code}}Código abierto</dt><dd>GPL-3.0, como Prism Launcher, en el que se basa. Cada versión se compila en público a partir de un código que puedes leer.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Código fuente</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}Sin anuncios ni rastreadores</dt><dd>Sin versión de pago ni nada que comprar. Portal solo se conecta con los servicios que necesita, y están todos en una lista{{#accounts}}, junto con lo que guardan tus estadísticas de juego y el interruptor que las desactiva{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Qué envía Portal, y a quién</a></dd></div>
+<div class="arrive i2"><dt>{{icon folder}}Tus archivos son tuyos</dt><dd>Las instancias son carpetas normales en tu PC. Los mundos, los mods y las capturas de pantalla están donde los buscarías.</dd><dd><a class="link" href="/help/move-in">Trae tus instancias</a></dd></div>
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Sinceros sobre el aviso</dt><dd>El instalador aún no tiene firma de código, así que Windows pregunta antes de ejecutarlo. Cada versión trae una suma de comprobación para comparar{{#config.signPath}}, y la política de firma de código explica cómo funcionará la firma{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Comprueba tu descarga</a>{{#config.signPath}} · <a class="link" href="/code-signing">Política de firma de código</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Firmado y verificable</dt><dd>{{#config.signPath}}Firma de código gratuita proporcionada por SignPath.io, certificado de SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Los archivos de Portal para Windows están firmados.{{/config.signPath}} Cada versión trae además una suma de comprobación para comparar.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Política de firma de código</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Comprueba tu descarga</a></dd></div>{{/config.signed}}
+</dl>
+<div class="proof arrive">
+{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> descargas</span><span><strong data-gh="stars">{{github.starsText}}</strong> estrellas en GitHub</span></p>{{/github}}
+<p class="proof__ask">¿Te gusta? Una estrella en GitHub ayuda a otros jugadores a encontrar Portal, y en el Discord puedes preguntar, compartir packs y decir qué construir después.</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}Dar una estrella en GitHub</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Unirse al Discord</a></div>
+</div>
+</div>
+</section>
+{{#said}}<section class="said" data-bed="still" aria-labelledby="said">
+<div class="wrap said__in">
+<h2 class="display display--s arrive" id="said">Lo que dicen los jugadores</h2>
+{{said}}
+<p class="said__more arrive">¿Ya lo probaste? <a class="link" href="{{config.discord}}" rel="noopener">Cuéntanoslo en Discord</a></p>
+</div>
+</section>{{/said}}
+
+<section class="world last night" data-bed="night">
+<div class="world__art last__art" aria-hidden="true">{{img w-portal sizes="100vw" alt="Un portal al Nether de Minecraft en un marco de piedra, con un brillo morado en un bosque oscuro de noche."}}</div>
+<div class="wrap last__in">
+<h2 class="display arrive">Nos vemos<br>al otro lado</h2>
+<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Descargar para Windows</span></a><a class="btn btn--lg" href="/help/install">Cómo instalarlo</a></div>
+<p class="step__meta arrive i2">Versión {{release.version}}, {{release.day}}. <a class="link" href="{{release.setup.url}}" data-download>Instalador completo</a>, {{release.setupSize}}.</p>
+</div>
+</section>

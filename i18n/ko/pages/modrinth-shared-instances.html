@@ -1,0 +1,75 @@
+source: 7d18e140
+title: Prism 같은 런처에서 Modrinth 공유 인스턴스 쓰기
+seo: Prism 계열 런처에서 Modrinth 공유 인스턴스 쓰기
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: modrinth shared instances, 모드린스 공유 인스턴스, 공유 인스턴스, shared instances, modrinth 인스턴스 공유, prism launcher 공유 인스턴스, 프리즘 런처 공유 인스턴스, modrinth 공유 링크, modrinth.com/share, 모드 팩 업데이트 배포, 공유 모드 팩, multimc 공유 인스턴스, packwiz 대체, 친구와 인스턴스 동기화, 친구와 모드 맞추기
+description: Portal Launcher는 Prism을 바탕으로 만든 런처에서 Modrinth의 공유 인스턴스를 쓸 수 있게 해 줘요. 팩을 한 번 공유하고 업데이트를 배포하면, Portal이나 Modrinth App을 쓰는 친구들도 따라와요.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Prism 같은 런처에서 Modrinth 공유 인스턴스 쓰기</h1>
+<p class="lead">공유 인스턴스(Shared Instances)는 그룹 모두에게 모드 팩 하나를 똑같이 유지해 주는 Modrinth의 서비스예요. 소유자가 인스턴스를 공유하고 업데이트를 배포하면, 나머지 사람들은 다음에 플레이할 때 그 업데이트를 받아요. Modrinth는 이 서비스를 Modrinth App용으로 만들었어요. Prism Launcher는 지원하지 않아요. Prism Launcher를 바탕으로 만든 Portal Launcher는 지원해요. 그래서 Prism의 인스턴스, 모든 모드 로더, CurseForge 모드에 공유 인스턴스까지 얻을 수 있어요.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcher 다운로드</a><a class="btn btn--lg" href="/help/share-a-pack">팩 공유하기</a></div>
+<p class="dl__meta">{{updated}}에 업데이트했고, 각 런처의 공식 사이트와 대조해 확인했어요.</p>
+<p class="dl__meta">무료 오픈 소스. {{os.names}}{{#os.windowsOnly}} 10 및 11{{/os.windowsOnly}}. 버전 {{release.version}}.</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="shot guide__shot">{{img p-share sizes="(max-width: 900px) 92vw, 760px" alt="Portal Launcher의 공유 팩 창 업데이트 탭. 버전 14 이후 바뀐 내용 세 가지, 메모 입력란, 멤버 4명에게 업데이트 배포 버튼이 있어요."}}</div>
+
+<h2>공유 인스턴스란</h2>
+<p>Modrinth는 2026년 7월 24일에 공유 인스턴스를 발표했어요. 인스턴스에 공유 탭이 생겨요. Modrinth 이름이나 링크로 사람들을 초대하면, 그 사람들은 다른 팩처럼 팩을 설치해요. 내 쪽 팩이 바뀌면 앱이 내가 멤버들보다 앞서 있다고 보여 주고, 그 변경 사항을 배포하면 돼요. 멤버들은 다음에 팩을 실행할 때 변경 사항을 받고, 먼저 무엇이 바뀌었는지 살펴볼 수도 있어요. 멤버는 내 콘텐츠를 바꿀 수 없지만 그 위에 자기 콘텐츠를 더할 수는 있어요. 공유하려면 무료 Modrinth 계정이 필요해요.</p>
+
+<h2>왜 Prism 같은 런처인가요</h2>
+<p>Prism Launcher와 그 이전의 MultiMC는 모드를 쓰는 많은 플레이어가 쓰는 런처예요. 단순한 인스턴스, 어떤 버전이든 모든 모드 로더, 인스턴스마다 다른 Java와 메모리, 여러 곳에서 받는 팩이 특징이죠. Portal 전까지는 공유 인스턴스를 쓰려면 이것들을 두고 Modrinth에서만 설치할 수 있는 Modrinth App으로 옮겨야 했어요. Prism의 GitHub에 이 기능 요청이 올라와 있고, 2026년 12월에 나온 Prism Launcher 12.0.0에도 이 기능은 없어요.</p>
+<p>Portal Launcher는 Prism Launcher의 포크예요. Modrinth App과 같은 공유 인스턴스 서비스와 통신하기 때문에, Prism 같은 런처를 그대로 쓰면서도 늘 똑같이 맞춰지는 팩을 공유할 수 있어요. <a class="link" href="/portal-vs-prism-launcher">Portal vs Prism Launcher</a></p>
+
+<h2>Portal에서는 이렇게 작동해요</h2>
+<ol class="guide__steps">
+<li><strong>Modrinth에 로그인하세요.</strong> 친구 페이지에서 해요. 로그인은 브라우저에서 Modrinth의 공식 페이지로 이루어져요.</li>
+<li><strong>공유하세요.</strong> 인스턴스를 열고 공유를 누르세요. Modrinth에 있는 모드는 업로드하지 않고 이름만 전해요. CurseForge 모드나 직접 추가한 jar 같은 그 밖의 파일은 한 번 업로드해요.</li>
+<li><strong>초대하세요.</strong> Modrinth 이름으로 초대하거나 초대 링크를 복사하세요. <code>modrinth.com/share</code> 링크는 Portal 어디에 붙여 넣어도 알아서 인식해요.</li>
+<li><strong>업데이트를 배포하세요.</strong> 평소처럼 팩을 바꾼 다음 업데이트 배포를 누르세요. 원하면 무엇이 바뀌었는지 한 줄 적을 수 있어요.</li>
+<li><strong>친구들이 따라와요.</strong> 친구가 플레이를 누를 때마다 Portal이 팩을 확인하고, 게임이 시작되기 전에 업데이트를 적용해요.</li>
+</ol>
+<p><a class="link" href="/help/share-a-pack">팩 공유하기, 한 단계씩</a> · <a class="link" href="/help/join-a-pack">받은 팩에 참가하기</a></p>
+
+<h2>함께 전해지는 것</h2>
+<ul>
+<li>모드, 정확히 내가 가진 버전 그대로. 꺼 둔 모드는 빠져요.</li>
+<li>Minecraft 버전과 모드 로더 버전.</li>
+<li>리소스 팩과 팩 아이콘.</li>
+<li>설정 파일 공유를 켜면 설정 파일도.</li>
+</ul>
+<p>미니맵이나 셰이더처럼 취향에 따라 다른 모드는 선택 모드로 표시할 수 있어요. 친구는 그 모드를 꺼 두고도 나머지 업데이트는 모두 받아요.</p>
+
+<h2>Portal과 Modrinth App을 함께</h2>
+<p>둘 다 같은 서비스를 쓰기 때문에 Portal에서 공유한 팩은 Modrinth App에서 열리고, Modrinth App에서 공유한 팩은 Portal에서 열려요. Mac이나 Linux를 쓰는 친구는 Modrinth App으로도 내 팩에 함께할 수 있어요. <a class="link" href="/portal-vs-modrinth-app">Portal vs Modrinth App</a></p>
+
+<h2>팩을 맞춰 두는 다른 방법</h2>
+<ul>
+<li><strong>zip이나 코드 보내기.</strong> Prism의 내보내기, CurseForge 앱의 프로필 코드, GDLauncher의 공유 코드는 모두 복사본을 보내요. 무언가 바뀌면 다시 보내야 해요.</li>
+<li><strong>packwiz.</strong> 팩을 직접 호스팅하는 파일로 관리하는 명령줄 도구로, MultiMC와 그것을 바탕으로 만든 런처에서 실행되는 업데이트 도구가 있어요. 직접 실행하고 파일을 호스팅하는 게 괜찮다면 잘 작동해요. 공유 인스턴스는 둘 다 필요 없어요.</li>
+</ul>
+
+<h2>Prism Launcher는 Modrinth 공유 인스턴스를 지원하나요?</h2>
+<p>아니요. 2026년 12월에 나온 Prism Launcher 12.0.0 기준으로 지원하지 않고, Prism의 GitHub에 기능 요청이 올라와 있어요. Prism Launcher의 포크인 Portal Launcher는 지원해요.</p>
+
+<h2>Modrinth 공유 인스턴스를 지원하는 런처는 무엇인가요?</h2>
+<p>Modrinth가 이 서비스를 만든 대상인 Modrinth App, 그리고 Portal Launcher예요. 둘 중 어느 쪽에서 공유한 팩이든 다른 쪽에서 열려요.</p>
+
+<h2>Modrinth 공유 인스턴스는 무료인가요?</h2>
+<p>Portal은 무료이고, 팩을 공유하거나 참가하는 데는 무료 Modrinth 계정만 있으면 돼요. Modrinth의 발표에는 이 서비스의 가격이 나와 있지 않아요.</p>
+
+<h2>공유 인스턴스에 CurseForge 모드를 넣을 수 있나요?</h2>
+<p>네, Portal에서는요. Modrinth에 없는 모드는 팩과 함께 한 번 업로드되고, Modrinth가 확인하지 않은 파일이기 때문에 친구에게 추가하기 전에 물어봐요.</p>
+
+<h2>출처</h2>
+<ul>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinth의 공유 인스턴스 발표</a></li>
+<li><a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a>, 그리고 Prism의 GitHub에 있는 <a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">Modrinth를 통한 팩 공유 요청</a></li>
+<li><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcher 다운로드</a><a class="btn btn--lg" href="/play-modpacks-with-friends">친구와 모드 팩 플레이하기</a></div>
+</div></div>

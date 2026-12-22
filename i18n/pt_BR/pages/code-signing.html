@@ -1,0 +1,62 @@
+source: f5f76206
+title: Política de assinatura de código
+seo: A política de assinatura de código do Portal Launcher
+changed: 2026-12-21
+keywords: assinatura de código, assinado, assinatura digital, certificado, signpath, signpath foundation, smartscreen, authenticode, editor, editor desconhecido, aprovador, revisor, committer, versão, é seguro, confiança, code signing
+description: Quais arquivos do Portal Launcher são assinados, como uma versão é gerada e assinada, quem aprova cada assinatura e o que os programas assinados enviam.
+css: pages
+needs: signpath
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Política de assinatura de código</h1>
+<p class="lead">Assinatura de código gratuita fornecida pela <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado da <a class="link" href="https://signpath.org">SignPath Foundation</a>.</p>
+<p class="legal__date">Alterada pela última vez em 21 de dezembro de 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">Todas as mudanças nesta página</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<p>Uma assinatura diz ao Windows, e a você, quem fez um arquivo e que ninguém o alterou desde então. A SignPath Foundation dá um certificado de graça a projetos de código aberto, e esta página é o compromisso que vem com ele: o que o Portal assina, como, e quem decide.</p>
+{{^config.signed}}<p>Os arquivos do Portal ainda não são assinados. Até que uma versão seja, o Windows avisa antes de abrir o instalador, e o jeito de ter certeza de um download é <a class="link" href="/help/check-your-download">conferir você mesmo</a>.</p>{{/config.signed}}
+
+<h2 id="what-is-signed">O que é assinado</h2>
+<p>Só os programas para Windows que o próprio Portal gera, a partir do código-fonte no seu <a class="link" href="https://github.com/{{config.repo}}">repositório público</a>:</p>
+<ul>
+<li><code>PortalLauncherInstaller.exe</code>, o instalador pequeno que este site oferece.</li>
+<li><code>PortalLauncher-Setup-</code><em>versão</em><code>.exe</code>, o instalador completo de cada versão.</li>
+<li><code>portallauncher.exe</code>, o próprio launcher.</li>
+<li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> e <code>portallauncher_filelink.exe</code>, os auxiliares ao lado dele que aplicam as atualizações e configuram os links de arquivos.</li>
+</ul>
+{{^os.windowsOnly}}<p>Os arquivos para Mac e Linux não fazem parte disso. O app para Mac é assinado pela própria build, não com um certificado, e não é autenticado (notarized) pela Apple, então o macOS pergunta uma vez antes de abri-lo. O AppImage para Linux não é assinado. Nos dois casos, o atestado de procedência da build e os checksums da versão dizem qual commit os gerou. <a class="link" href="/help/check-your-download">Confira seu download</a></p>
+{{/os.windowsOnly}}<p>Cada um traz Portal Launcher como nome do produto, e a mesma versão da versão com que vem. A build confere as duas coisas antes de enviar qualquer coisa para ser assinada, e para se um arquivo disser outra coisa.</p>
+<p>O que o Portal não fez mantém a assinatura de quem fez, ou nenhuma. Isso inclui o Qt e as outras bibliotecas que vêm ao lado do launcher, o <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, o Java que o Portal baixa para cada versão do Minecraft, e o runtime do Visual C++ da Microsoft, que a própria Microsoft assina. O Portal nunca assina mods, modpacks nem o Minecraft. <a class="link" href="/credits">Tudo o que vem com o Portal</a></p>
+
+<h2 id="how-a-release-is-signed">Como uma versão é assinada</h2>
+<ol>
+<li>Uma versão começa como uma tag num commit público do repositório do Portal. Uma tag que não bate com a versão no código-fonte interrompe a build.</li>
+<li>O GitHub Actions gera cada arquivo a partir desse commit, nas próprias máquinas do GitHub. Nada gerado num computador pessoal é assinado, nunca.</li>
+<li>A build envia os arquivos à SignPath como um único pedido de assinatura, direto do GitHub Actions.</li>
+<li>Eu confiro o pedido: se ele vem de uma build de versão, de uma tag no branch principal, de um commit que eu conheço. Então aprovo ou recuso. Cada pedido é aprovado à mão, um de cada vez.</li>
+<li>A SignPath assina os arquivos com o certificado da SignPath Foundation, e a versão sai com eles. Cada arquivo continua levando seu atestado de procedência da build, para você conferir qual commit o gerou. <a class="link" href="/help/check-your-download">Confira seu download</a></li>
+</ol>
+
+<h2 id="team-roles">Papéis da equipe</h2>
+<p>O Portal é feito por uma pessoa só, então eu ocupo todos os papéis. Se isso mudar um dia, esta tabela muda primeiro.</p>
+<div class="table"><table>
+<thead><tr><th>Papel</th><th>O que significa</th><th>Quem</th></tr></thead>
+<tbody>
+<tr><td>Committers</td><td>Podem alterar o código-fonte do Portal sem que outra pessoa revise.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Revisores</td><td>Leem cada mudança proposta por alguém que não é committer, antes que ela possa ser incorporada.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Aprovadores</td><td>Aprovam cada pedido de assinatura, depois de conferir de onde ele veio.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+</tbody></table></div>
+<p>Mudanças de qualquer outra pessoa chegam como pull requests, e eu leio cada uma por inteiro antes de incorporá-la. Ninguém mais pode aprovar um pedido de assinatura. <a class="link" href="/about">Sobre a pessoa que faz o Portal</a></p>
+
+<h2 id="privacy">Privacidade</h2>
+<p>Os programas assinados se comunicam com os serviços de que o Portal precisa para funcionar: a Microsoft e a Mojang, para fazer seu login e baixar o jogo; o Modrinth e o CurseForge, para os mods; o GitHub, para as atualizações do próprio Portal; e o servidor de metadados do Prism Launcher, para as listas de versões{{#accounts}}; e o serviço de contas do próprio Portal, quando você usa uma conta do Portal{{/accounts}}. <a class="link" href="/help/what-is-sent">A lista completa, e o que cada um fica sabendo</a></p>
+{{#accounts}}<p>Com uma conta do Portal, o launcher também guarda estatísticas de jogo junto com a conta para mostrar o seu ano, até você desligá-las.{{#release.asksStatistics}} O instalador avisa isso antes de instalar qualquer coisa, e as Opções dele têm um botão <strong>Estatísticas de jogo</strong> para desligá-las desde o início.{{/release.asksStatistics}} As Configurações do launcher, a página da sua conta e o seu ano têm o mesmo botão.</p>{{/accounts}}
+{{^accounts}}<p>O launcher não tem telemetria. Ele não informa o que você faz.</p>{{/accounts}}
+<p>Tudo o que é guardado, por quê, e como remover está na <a class="link" href="/privacy">política de privacidade</a>. Os serviços acima têm as próprias políticas de privacidade, e aquela página tem os links para elas.</p>
+
+<h2 id="removing-portal">Remover o Portal</h2>
+<p>O Portal sai como qualquer aplicativo: no Windows, abra Configurações, depois Aplicativos, depois Aplicativos instalados, e escolha Desinstalar ao lado de Portal Launcher. O instalador também pode removê-lo. Seus mundos e instâncias ficam na sua pasta de dados até você excluí-la. <a class="link" href="/help/update-or-remove">Atualizar ou remover o Portal</a></p>
+
+<h2 id="report-a-problem">Se algo parecer errado</h2>
+<p>Se você encontrar um arquivo assinado com o nome do Portal que não veio deste site nem das <a class="link" href="https://github.com/{{config.repo}}/releases">versões do Portal no GitHub</a>, ou um programa do Portal assinado que faz algo que esta página não diz, me avise: escreva para <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>, ou use a página privada <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> do GitHub. Você também pode avisar a <a class="link" href="https://signpath.org">SignPath Foundation</a>, de quem é o certificado.</p>
+</div></div>

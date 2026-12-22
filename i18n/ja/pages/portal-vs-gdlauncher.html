@@ -1,0 +1,71 @@
+source: 4fb3fb25
+title: Portal LauncherとGDLauncherの比較
+seo: Portal LauncherとGDLauncherの比較：広告、オープンソース、共有
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: portal launcher gdlauncher 比較, gdlauncher 代わり, gdlauncher 違い, gdlauncher carbon, gdlauncher オープンソース, gdlauncher 広告, gdlauncher 共有, gdlauncher Modパック 友達, gdlauncher オープンソース 代わり, gdlauncher alternative
+description: Portal LauncherとGDLauncherは、どちらもModrinthとCurseForgeのModパックをインストールできます。広告、オープンソースかどうか、フレンドとのパックの共有、対応システムの違い。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portal LauncherとGDLauncherの比較</h1>
+<p class="lead">Portal LauncherとGDLauncherは、どちらもModrinthとCurseForgeからModやModパックをインストールできる無料のMinecraftランチャーです。Portalはオープンソースで、広告がなく、共有パックを変更してもフレンド全員で同じ状態に保ちます。GDLauncherは{{#os.windowsOnly}}今すでにmacOSとLinuxで動き、{{/os.windowsOnly}}バナー広告が1つ表示され、パックの共有は期限付きのコピー用コードで行います。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/compare">すべてのランチャーを比較</a></div>
+<p class="dl__meta">{{updated}}更新。各ランチャーの公式サイトで確認しています。</p>
+<p class="dl__meta">無料・オープンソース。{{os.names}}{{#os.windowsOnly}} 10と11{{/os.windowsOnly}}。バージョン{{release.version}}。</p>
+</div>
+<div class="wrap"><div class="legal">
+<div class="compare" role="region" aria-label="Portal LauncherとGDLauncherの比較表" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">項目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">GDLauncher</th></tr></thead>
+<tbody>
+<tr><th scope="row">価格</th><td>無料、買うものはなし</td><td>無料、有料プランなし</td></tr>
+<tr><th scope="row">広告</th><td>なし</td><td>アプリ内にバナー広告が1つ</td></tr>
+<tr><th scope="row">ソースコード</th><td>オープンソース、GPL-3.0</td><td>Business Source License 1.1でソースを公開（source available）。オープンソースのライセンスではありません</td></tr>
+<tr><th scope="row">対応システム</th><td>{{#os.windowsOnly}}Windows 10と11。macOSとLinuxは対応を再開予定{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows、macOS、Linux</td></tr>
+<tr><th scope="row">ModとModパックの入手元</th><td>ModrinthとCurseForge</td><td>ModrinthとCurseForge</td></tr>
+<tr><th scope="row">Modローダー</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt</td></tr>
+<tr><th scope="row">フレンドとのパックの共有</th><td>同じ状態に保たれる共有パック。変更はフレンドが次に「プレイ」を押したときに届きます</td><td>パックのコピー用コード。1日か7日で期限が切れ、変更するたびに新しいコードが必要です</td></tr>
+<tr><th scope="row">フレンドリスト</th><td>はい</td><td>いいえ</td></tr>
+<tr><th scope="row">サーバーの運営</th><td>いいえ</td><td>はい、ランチャーから</td></tr>
+<tr><th scope="row">ベース</th><td>Prism Launcher</td><td>独自のコード。旧GDLauncherを書き直したもの</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026年12月にGDLauncherの公式サイトとソースコードで確認しました。出典はページの最後にあります。</p>
+
+<h2>フレンドとのパックの共有</h2>
+<p>これがいちばん大きな違いです。GDLauncherで共有すると、その時点の起動構成のスナップショットを指すコードが作られます。フレンドがそのコードを貼り付けると、コピーが手に入ります。コードは1日、選べば1週間で期限が切れ、パックを変更したら新しいコードを作り、全員がもう一度インストールします。</p>
+<p>Portalでは、ModrinthのShared Instancesでパックを一度共有するだけです。Modを追加、削除、アップデートしたら「アップデートを配信」を押せば、各フレンドは次に「プレイ」を押したときにはその変更を受け取っています。何が変わったかを先に読むこともでき、誰も同じものを二度インストールしません。Modrinth Appを使っているフレンドも、同じパックに参加できます。<a class="link" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ</a></p>
+
+<h2>オープンソース</h2>
+<p>Portal Launcherは、Prism Launcherやそれ以前のMultiMCと同じくGPL-3.0です。誰でもコードを読み、ビルドし、変更できます。どのリリースも、誰でも読めるコミットからGitHub Actionsで公開の場でビルドされています。現在のGDLauncherのコードはBusiness Source License 1.1で公開されています。読むことはできますが、オープンソースのライセンスではありません。また、オープンソースだった旧GDLauncherは開発が終了しています。</p>
+
+<h2>GDLauncherのほうが向いている場合</h2>
+<ul>
+{{#os.windowsOnly}}<li>MacやLinuxを使っている。Portalはまだ出ていません。</li>{{/os.windowsOnly}}
+<li>ランチャーそのものからMinecraftのサーバーを作って動かしたい。</li>
+<li>どちらもアカウントを持たずに、パックのコピーを一度だけ誰かに送りたい。GDLauncherのzipへのエクスポートにはアカウントがいりません。</li>
+</ul>
+
+<h2>GDLauncherからの移行</h2>
+<p>Portalは初回起動時にGDLauncherを探し、そのデータフォルダーにある起動構成を、Minecraftのバージョン、Modローダーと一緒に一覧にします。移したいものを選ぶと、PortalがMod、ワールド、リソースパック、設定ごとコピーします。GDLauncherは自分のコピーをそのまま持っています。<a class="link" href="/help/move-in">ほかのランチャーから引っ越す</a></p>
+
+<h2>GDLauncherはオープンソースですか？</h2>
+<p>現在のGDLauncherは、Business Source License 1.1でソースが公開されている（source available）ランチャーで、これはオープンソースのライセンスではありません。オープンソースだった旧GDLauncherは開発が終了しました。Portal LauncherはGPL-3.0のオープンソースです。</p>
+
+<h2>GDLauncherに広告はありますか？</h2>
+<p>GDLauncherによると、アプリ内にバナー広告が1つだけ表示され、有料プランはありません。Portal Launcherには広告がありません。</p>
+
+<h2>GDLauncherでフレンドとModパックを同期できますか？</h2>
+<p>いいえ。GDLauncherは期限付きのコードでパックのコピーを共有するので、あとの変更はもう一度共有する必要があります。Portal Launcherは、ModrinthのShared Instancesで共有パックを同じ状態に保ちます。</p>
+
+<h2>出典</h2>
+<ul>
+<li><a class="link" href="https://gdlauncher.com" rel="noopener">GDLauncherの公式サイト</a>：価格、対応システム、入手元、Modローダー、サーバーについて</li>
+<li><a class="link" href="https://gdlauncher.com/best-minecraft-launcher/" rel="noopener">GDLauncher自身のガイド</a>：バナー広告と、有料プランがないことについて</li>
+<li><a class="link" href="https://github.com/gorilla-devs/GDLauncher-Carbon" rel="noopener">GDLauncherのソースコード</a>：ライセンスと旧GDLauncherについて</li>
+<li>GDLauncherのガイドから<a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">起動構成の共有</a>と<a class="link" href="https://gdlauncher.com/guides/import-an-instance" rel="noopener">起動構成のインポート</a></li>
+<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">ModrinthのShared Instances</a></li>
+</ul>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/best-minecraft-launcher">2026年のおすすめランチャー</a></div>
+</div></div>

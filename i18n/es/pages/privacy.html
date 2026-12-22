@@ -1,0 +1,134 @@
+source: 1a0a7fa5
+title: Privacidad
+changed: 2026-12-21
+keywords: cookies, rastreo, telemetría, analíticas, datos, datos personales, rgpd, gdpr, borrar mis datos, eliminar mis datos, exportar datos, dirección ip, quién puede ver, privacidad portal launcher
+description: Qué guardan Portal Launcher y este sitio web sobre ti, por qué, y cómo quitarlo.
+css: pages
+---
+<p class="legal-note">Esta traducción está aquí para ayudarte a leerla. La versión en inglés es la que se aplica.</p>
+<div class="wrap page-head">
+<h1 class="display display--m">Privacidad</h1>
+<p class="lead">Qué se guarda sobre ti, por qué, y cómo deshacerte de ello. En palabras sencillas, y todo.</p>
+<p class="legal__date">Última modificación: 21 de diciembre de 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Todos los cambios de esta página</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>La versión corta</h2>
+<ul>
+<li>Sin anuncios, sin rastreadores, y no se vende ni se comparte nada con anunciantes.</li>
+{{^accounts}}<li>El launcher no tiene telemetría. No informa de lo que haces.</li>
+<li>Este sitio web no usa analíticas, y no pone ninguna cookie salvo que elijas un idioma.</li>{{/accounts}}
+{{#accounts}}<li>El launcher funciona sin una cuenta de Portal. Con una, Portal guarda solo lo que necesitan las funciones que usas, que se enumeran más abajo.</li>
+<li>Las estadísticas de juego se guardan con tu cuenta hasta que las desactives. Tú y yo podemos verlas.</li>
+<li>Puedes descargar lo que se guarda sobre ti, o eliminar tu cuenta, desde <a class="link" href="/account">tu cuenta</a>.</li>{{/accounts}}
+</ul>
+
+<h2>Quién lleva Portal</h2>
+<p>Portal lo hace y lo lleva una sola persona, Tinsley Devers, conocida como ZambieD. Es un proyecto personal, no una empresa. <a class="link" href="/about">Acerca de Portal</a></p>
+<p>Para preguntar sobre cualquier cosa de esta página, o sobre lo que se guarda sobre ti, escribe a <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Para informar de un problema de seguridad, escribe a la misma dirección o usa la página privada <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> de GitHub.</p>
+
+<h2>Este sitio web</h2>
+<p>El sitio son páginas sencillas. Sus fuentes, imágenes y sonidos se sirven desde el propio sitio, así que nadie salvo su proveedor de alojamiento sabe que estuviste aquí. No usa analíticas.</p>
+{{#accounts}}<p>Una excepción, en las páginas para una persona con la sesión iniciada: cada jugador se muestra con su cabeza de Minecraft, y esas imágenes vienen de <a class="link" href="https://mc-heads.net">mc-heads.net</a>, que las dibuja a partir de las skins de Mojang. Tu navegador le pide cada cabeza por el ID de Minecraft del jugador, así que mc-heads.net ve tu dirección IP y qué cabezas se mostraron. No se le dice nada más.</p>{{/accounts}}
+<p>Tu navegador puede guardar unas pocas notas pequeñas para el sitio, en tu propio dispositivo:</p>
+<ul>
+<li><code>portal-look</code>: el color y el tema que elegiste.</li>
+<li><code>portal-sound</code>: si activaste el sonido.</li>
+{{#accounts}}<li><code>portal-in</code>: solo el hecho de que este navegador ya ha iniciado sesión en Portal antes, para que las páginas sepan si tienen que preguntar quién eres. Se borra cuando cierras sesión, cuando eliminas tu cuenta o cuando el servicio dice que tu sesión ha terminado. Si cerrar sesión falla porque no se puede contactar con el servicio, sigues con la sesión iniciada y la nota se queda.</li>{{/accounts}}
+</ul>
+<p>Nunca se envían a ninguna parte. Borrar los datos del sitio en tu navegador las elimina.</p>
+<p>El sitio está en más de un idioma. Cuando tiene una página en el primer idioma que pide tu navegador, te lleva a esa página, a partir de lo que todo navegador dice con cada petición; para eso no se guarda nada. Si eliges un idioma al pie de una página, una cookie, <code>lang</code>, guarda tu elección durante un año, para que las páginas se abran en ese idioma allí donde el sitio las tenga en él. Contiene el idioma y nada más, solo este sitio puede leerla, y borrar los datos del sitio la elimina.</p>
+{{#accounts}}<p>Si inicias sesión, otra cookie mantiene tu sesión iniciada. La pone el servicio de cuentas, los scripts de la página no pueden leerla, y se borra cuando cierras sesión. Si no cierras sesión, caduca 30 días después de que la iniciaras.</p>{{/accounts}}
+<p>El sitio está alojado en Vercel, que, como cualquier proveedor de alojamiento web, ve la dirección IP de la que viene cada petición para poder responderla. Lo que Vercel hace con ella está en la <a class="link" href="https://vercel.com/legal/privacy-policy">política de privacidad de Vercel</a>.</p>
+{{#accounts}}<p>El servicio de cuentas funciona en Cloudflare (Workers, Durable Objects y una base de datos D1) en api.portallauncher.com. Cloudflare ve tu dirección IP de la misma forma, cada vez que el launcher o este sitio se comunican con el servicio. El servicio usa esa dirección para limitar con qué frecuencia puede llamarlo una misma dirección, y no la escribe en su base de datos ni en su registro. El sitio solo se comunica con el servicio en un navegador que ha iniciado sesión, o en las páginas de inicio de sesión y de la cuenta. <a class="link" href="https://www.cloudflare.com/privacypolicy/">Política de privacidad de Cloudflare</a></p>{{/accounts}}
+
+<h2>El launcher</h2>
+<p>El launcher se comunica con los servicios que necesita para funcionar: Microsoft y Mojang para iniciar tu sesión y descargar el juego, Modrinth y CurseForge para los mods, GitHub para sus propias actualizaciones, y el servidor de metadatos de Prism Launcher para las listas de versiones. <a class="link" href="/help/what-is-sent">La lista completa, y lo que se le dice a cada uno</a></p>
+<p>Tu contraseña de Microsoft nunca se escribe en Portal. Los tokens de inicio de sesión se guardan en tu propio PC.</p>
+<p>Si inicias sesión en Modrinth en el launcher, tus amigos de Modrinth pueden ver cuándo está abierto Portal y el nombre de la instancia a la que juegas. Está activado desde el principio. Desactiva <strong>A qué estoy jugando</strong> en Ajustes, en Compartir y privacidad, para ocultar el nombre, o cierra sesión en Modrinth para que no te vean en absoluto.</p>
+<p>El instalador también descarga de Microsoft el runtime de Visual C++ de Microsoft, salvo que desmarques esa opción.</p>
+
+{{#accounts}}
+<h2>Tu cuenta de Portal</h2>
+<p>Una cuenta de Portal es tu cuenta de Minecraft: no hay contraseña ni dirección de correo. Al iniciar sesión le demuestras a Portal que la cuenta de Minecraft es tuya, sin que tu inicio de sesión de Microsoft o de Minecraft se envíe nunca a Portal.{{#config.microsoft}} En el sitio web también puedes iniciar sesión con Microsoft, escribiendo un código en microsoft.com/link. Entonces Microsoft le da al servicio de Portal un inicio de sesión que solo funciona con Xbox Live. El servicio lo usa una vez, para preguntar a los servicios de Minecraft cuál es tu cuenta de Minecraft, y no lo guarda.{{/config.microsoft}}</p>
+<div class="table"><table>
+<thead><tr><th>Qué se guarda</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>Tu ID y tu nombre de Minecraft</td><td>Para que tus amigos puedan encontrarte, y para que la cuenta sea tuya en cualquier PC.</td></tr>
+<tr><td>Cuándo se creó la cuenta y cuándo se usó por última vez</td><td>Para contar cuántas cuentas están en uso. Portal no elimina cuentas por no usarse.</td></tr>
+<tr><td>Un aviso diario</td><td>Una vez al día, el launcher dice en qué sistema operativo y con qué versión de Portal funciona. Portal lo suma a los totales del día, que no llevan nombres.</td></tr>
+<tr><td>Si la cuenta está suspendida</td><td>Para dejar fuera a una cuenta suspendida.</td></tr>
+<tr><td>Tus opciones de privacidad</td><td>Para respetarlas.</td></tr>
+<tr><td>Dispositivos con la sesión iniciada</td><td>El nombre de cada PC o navegador, cuándo inició sesión y cuándo se usó por última vez, para que puedas cerrar la sesión de uno. Los tokens de inicio de sesión solo se guardan en forma codificada. No se guardan direcciones IP.</td></tr>
+<tr><td>Amigos, solicitudes y bloqueos</td><td>La lista de amigos. Cada uno guarda el ID de Minecraft del otro jugador y, cuando Portal lo conoce, su nombre.</td></tr>
+<tr><td>Invitaciones</td><td>Durante 30 minutos. Una invitación a un pack: 7 días. Una invitación a un servidor guarda la dirección de ese servidor.</td></tr>
+<tr><td>Un mundo abierto, y quién se está uniendo</td><td>Solo mientras está abierto. Portal nunca guarda la dirección de tu mundo.</td></tr>
+<tr><td>Lo que eliges sincronizar</td><td>Seis listas que el launcher mantiene iguales en tus PC (ajustes, aspecto, favoritos, personas, packs y alojamiento), y pequeños archivos de configuración que necesitan tus packs, hasta 8 MB.</td></tr>
+<tr><td>Una cuenta de Modrinth conectada</td><td>Solo si conectas una: su ID y su nombre. Tu inicio de sesión de Modrinth se usa una vez, para preguntar a Modrinth de quién es, y no se guarda. Si te traes a tus amigos de Modrinth, el launcher lo envía una vez más y Portal lee esa lista de Modrinth una sola vez.</td></tr>
+<tr><td>Estadísticas de juego</td><td>Salvo que las hayas desactivado. Consulta más abajo.</td></tr>
+</tbody></table></div>
+<p>Una cuenta puede tener hasta 500 amigos, 200 solicitudes pendientes, 500 bloqueos y 10 inicios de sesión de cada tipo.</p>
+
+<h2>Jugar con amigos</h2>
+<p>Tus amigos pueden ver cuándo estás en línea y a qué estás jugando, salvo que lo desactives en tu cuenta.</p>
+<p>Cuando un amigo se une a tu mundo, sus dos PC se conectan directamente entre sí. Como en cualquier partida jugada sin un servidor de por medio, cada uno puede ver entonces la dirección IP del otro. El launcher lo avisa antes de la primera vez. Para encontrar la forma de llegar el uno al otro, los launchers pueden preguntar a un servidor de Cloudflare qué dirección tienen en internet, y se pasan los datos de conexión a través de Portal. Portal transporta esos datos y no los lee ni los guarda. El juego en sí nunca pasa por Portal.</p>
+<p>Algunas redes no permiten ninguna conexión directa. En ese caso, los launchers pueden conectarse a través de un relé gestionado por Cloudflare. Los datos del juego pasan por ese relé, cifrados entre sus dos PC, así que Cloudflare no puede leerlos. Cloudflare ve las dos direcciones IP y cuánto se envía. Portal lleva un recuento de cuántas veces al día se dio acceso al relé, en total y por cuenta. El recuento por cuenta se borra la noche siguiente.</p>
+
+<h2 id="statistics">Estadísticas</h2>
+<p>Activadas en una cuenta nueva hasta que las desactives. Una cuenta creada antes de Portal 2.1.0 mantiene la elección que tenía. Mientras están activadas, el launcher envía cuándo jugaste, durante cuánto tiempo, cuánto se aleja tu reloj de UTC, en qué pack, versión de Minecraft y loader de mods y con qué mods, cómo terminó la sesión, los servidores públicos a los que te uniste y los amigos con los que jugaste, los contadores que el propio Minecraft lleva en tus mundos y en los servidores, qué funciones de Portal usas y qué tipo de PC tienes, para que Portal pueda mostrarte tu año. Nunca envía nombres de mundos, semillas, coordenadas ni el chat.</p>
+<p>En un servidor, Minecraft guarda tus contadores en el servidor, así que el launcher añade al juego un pequeño ayudante propio que se los pide al servidor de la misma forma que lo hace la pantalla de Estadísticas del juego: más o menos un minuto después de unirte y luego cada 2 horas. No se comunica con nada más que con ese servidor. <a class="link" href="/help/your-year#on-servers">Más información</a></p>
+<p>Desactiva las estadísticas cuando quieras en los ajustes del launcher, en <a class="link" href="/account">tu cuenta</a> o en <a class="link" href="/stats">tu año</a>, y elimina lo reunido desde cualquiera de estos dos sitios.</p>
+{{#release.asksStatistics}}<p>El instalador dice todo esto antes de instalar nada. Desactiva <strong>Estadísticas de juego</strong> en sus Opciones, o en la página Componentes del instalador completo, y empezarán desactivadas: el launcher las desactiva en tu cuenta la primera vez que inicia sesión, antes de enviar nada. Esa elección se guarda en tu PC, en el registro de Windows, en <code>HKEY_CURRENT_USER\Software\PortalLauncher\Privacy</code>, y a partir de ahí sigue el interruptor de tu propia cuenta.{{#release.dmg}} La app para Mac no tiene instalador: ahí el launcher dice lo mismo la primera vez que inicias sesión, y el interruptor está en Ajustes.{{/release.dmg}}{{^release.dmg}}{{#release.appimage}} La AppImage para Linux no tiene instalador: ahí el launcher dice lo mismo la primera vez que inicias sesión, y el interruptor está en Ajustes.{{/release.appimage}}{{/release.dmg}}</p>{{/release.asksStatistics}}
+
+<h2>Lo que puede ver el administrador</h2>
+<p>Portal tiene un solo administrador: yo. Puedo ver totales que no llevan nombres: cuántas cuentas hay, cuántas estuvieron activas o son nuevas, qué sistemas operativos y versiones del launcher se usan, cuántas amistades y solicitudes pendientes hay, y con qué frecuencia se usó el relé.</p>
+<p>En la página de administración también puedo ver el ID y el nombre de Minecraft de cada cuenta, cuándo se creó y cuándo se usó por última vez, y si está suspendida. Puedo ver quién está en línea y a qué está jugando, y qué mundos están abiertos y para quién: todos los amigos, amigos elegidos o amigos que preguntan antes. Esa vista también muestra a las personas que eligieron no mostrarse a sus amigos, marcadas como ocultas. Existe para hacer frente a los abusos.</p>
+<p>Cada cambio que se hace ahí, como suspender una cuenta o levantar una suspensión, se escribe en un registro que se guarda durante 365 días. También cada consulta sobre una persona: una búsqueda, una mirada a una cuenta o una mirada a las estadísticas de alguien. Una consulta se anota una vez por hora para cada administrador y cada persona, para que una página que se deja abierta no llene el registro. Abrir los totales, la lista de quién está en línea o los mundos abiertos no se anota.</p>
+<p>Si mantienes las estadísticas de juego, puedo verlas tal como las ves tú, junto con lo que el launcher envía con ellas: la configuración de tu PC, tus instancias y tus cierres inesperados. Eso sirve para averiguar por qué algo falla. La página de administración no muestra tus amigos, lo que sincronizas ni tus dispositivos, y nadie puede ver dentro de tu juego, tus mundos ni los archivos de tu PC. Fuera de la página de administración, los datos del servicio están en una cuenta de Cloudflare que controlo yo, así que puedo leer lo que se guarda ahí, y eso no se escribe en el registro.</p>
+
+<h2>Cuánto tiempo se guardan las cosas</h2>
+<div class="table"><table>
+<thead><tr><th>Qué</th><th>Cuánto tiempo</th></tr></thead>
+<tbody>
+<tr><td>Un inicio de sesión, desde un launcher o un navegador</td><td>30 días desde el momento en que se hizo, o hasta que cierres la sesión de ese PC o navegador. Usarlo no hace que dure más.</td></tr>
+<tr><td>Un enlace o código que inicia sesión en un navegador</td><td>Un minuto para un enlace, cinco minutos para un código.</td></tr>
+<tr><td>Invitaciones</td><td>30 minutos. Una invitación a un pack: 7 días.</td></tr>
+<tr><td>Pedir unirse a un mundo</td><td>Dos minutos.</td></tr>
+<tr><td>Una solicitud de amistad a un jugador que no tiene cuenta</td><td>90 días.</td></tr>
+<tr><td>El registro de administración</td><td>365 días.</td></tr>
+<tr><td>Amigos, solicitudes, bloqueos y lo que sincronizas</td><td>Hasta que los quites o elimines tu cuenta.</td></tr>
+<tr><td>Estadísticas de juego</td><td>Hasta que las elimines o elimines tu cuenta.</td></tr>
+<tr><td>La propia cuenta</td><td>Hasta que la elimines.</td></tr>
+<tr><td>Totales diarios</td><td>Se guardan. Son recuentos, sin nombres.</td></tr>
+<tr><td>El registro de errores del servicio</td><td>Hasta 7 días, en Cloudflare. Una línea dice qué falló y lleva un número de petición. Está pensado para no contener ningún nombre, ID de cuenta ni dirección IP. El registro propio de Cloudflare de cada petición, que contendría tu dirección IP, está desactivado.</td></tr>
+</tbody></table></div>
+<p>Los inicios de sesión caducados dejan de funcionar al instante y se borran cada noche. Las invitaciones y peticiones para unirse caducadas dejan de funcionar al instante, y se borran en pocos minutos mientras haya launchers conectados.</p>
+
+<h2>Personas que no tienen cuenta</h2>
+<p>Portal puede guardar un poco de información sobre un jugador que nunca creó una cuenta:</p>
+<ul>
+<li>Cuando alguien envía una solicitud de amistad a un nombre de Minecraft que no está en Portal, Portal comprueba el nombre en los registros de Mojang y guarda el ID y el nombre de Minecraft de ese jugador con la solicitud, para que esté esperando si algún día se une. A quien la envía nunca se le dice si el jugador usa Portal.</li>
+<li>Cuando alguien se trae a los amigos que tiene en el propio Minecraft, cada uno se convierte en una solicitud de la misma forma, pero solo se guarda el ID de Minecraft del amigo, sin nombre.</li>
+<li>Cuando alguien se trae a sus amigos de Modrinth, Portal guarda el ID y el nombre de Modrinth de cada amigo que no ha hecho lo mismo, en la lista de espera de esa persona.</li>
+<li>Si eliminas tu cuenta y alguien te había bloqueado, tu ID de Minecraft se queda en su lista de bloqueados, sin tu nombre, para que el bloqueo siga funcionando.</li>
+</ul>
+<p>Una solicitud a un jugador sin cuenta desaparece cuando quien la envió la cancela o elimina su cuenta, y como mucho a los 90 días. Cada noche, Portal borra lo que guarda sobre cualquier jugador sin cuenta al que ya no apunte ninguna solicitud ni ningún bloqueo. Un nombre en la lista de espera de Modrinth de alguien desaparece cuando esa persona lo quita, desconecta Modrinth o elimina su cuenta.</p>
+<p>Un ID y un nombre de Minecraft son públicos, y cualquiera puede consultarlos en Mojang. Si quieres que se quite el tuyo antes, escribe a <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>.</p>
+
+<h2>Cómo quitarlo</h2>
+<p>En <a class="link" href="/account">tu cuenta</a>: descarga en un solo archivo lo que se guarda sobre ti, cierra la sesión de cualquier dispositivo o elimina la cuenta. El archivo contiene tu cuenta, tus dispositivos con la sesión iniciada, una cuenta de Modrinth conectada, tus amigos, solicitudes y bloqueos, las listas que sincronizas y tus estadísticas. Los archivos de configuración sincronizados aparecen en él por su huella y su tamaño, sin incluirlos.</p>
+<p>Eliminar borra a la vez la cuenta, sus inicios de sesión, amigos, solicitudes, lo que sincronizas y tus estadísticas, y no se puede deshacer. Quedan cuatro cosas: tu ID de Minecraft, sin tu nombre, en la lista de bloqueados de cualquiera que te haya bloqueado; tu ID y tu nombre de Modrinth en la lista de un amigo que se trajo a sus amigos de Modrinth, hasta que desconecte Modrinth; las líneas del registro de administración que contengan tu ID o una búsqueda de tu nombre, hasta que tengan 365 días; y los totales diarios, que no llevan nombres.</p>
+<p>Una cuenta suspendida no puede iniciar sesión, así que no puede descargar ni eliminar sus datos por sí misma. Escribe a <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a> y se hace por ti.</p>
+{{/accounts}}
+
+{{#accounts}}<h2>Tus derechos</h2>
+<p>Vivas donde vivas, puedes ver lo que se guarda sobre ti, descargarlo y hacer que se elimine. Las tres cosas están en <a class="link" href="/account">tu cuenta</a>. Tu nombre de Minecraft sigue los registros de Mojang, así que un nombre incorrecto se corrige la próxima vez que inicies sesión. Para cualquier otra cosa, o si no puedes iniciar sesión, escribe a <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Si una respuesta no lo resuelve, puedes presentar una reclamación ante la autoridad de protección de datos del lugar donde vives.</p>
+
+<h2>Si algún día cierran las cuentas de Portal</h2>
+<p>Esta página lo dirá con antelación, y lo que se guarda sobre las cuentas se eliminará cuando cierre el servicio. El launcher sigue funcionando sin él.</p>
+
+{{/accounts}}<h2>Niños</h2>
+<p>Portal no pide edad, nombre real, dirección de correo ni dirección postal: nada más allá de la cuenta de Minecraft que el jugador ya tiene. No muestra anuncios a nadie. Microsoft fija las normas sobre quién puede tener una cuenta de Minecraft, también para los niños.</p>
+
+<h2>Preguntas</h2>
+<p>Escribe a <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Si esta página cambia, el cambio está en el <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">historial público del sitio</a>, y la fecha de arriba cambia con él.</p>
+</div></div>

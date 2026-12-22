@@ -1,0 +1,78 @@
+source: 27887fad
+title: Download
+seo: Portal Launcher herunterladen, einen kostenlosen Minecraft-Launcher
+ld: app
+keywords: Installer, Setup, exe, zip, portable, Mac, macOS, dmg, Apple silicon, Linux, AppImage, Steam Deck, Größe, wie groß, Prüfsumme, SHA256, ältere Versionen, neueste Version, herunterladen, kostenlos, download
+description: Lade Portal Launcher herunter, einen kostenlosen Minecraft-Launcher für {{os.names}}. Open Source, jede Datei öffentlich gebaut und überprüfbar.
+css: pages
+---
+<div class="wrap page-head dl{{#release.dmg}} has-mac{{/release.dmg}}{{#release.appimage}} has-linux{{/release.appimage}}">
+<div class="dl__main">
+<h1 class="display display--m">Portal herunterladen{{#release.dmg}}<span class="on-mac"> für Mac</span>{{/release.dmg}}{{#release.appimage}}<span class="on-linux"> für Linux</span>{{/release.appimage}}</h1>
+<div class="on-win">
+<p class="lead">Portal installiert Minecraft: Java Edition mit Mods und Modpaketen von Modrinth und CurseForge und hält ein Paket, das du teilst, für alle deine Freunde gleich. <span class="for-win">Für Windows 10 und Windows 11, 64 Bit. Kostenlos und Open Source. Zum Spielen brauchst du ein Microsoft-Konto, dem Minecraft: Java Edition gehört.</span><span class="for-phone">Portal ist für {{#os.windowsOnly}}Windows-PCs{{/os.windowsOnly}}{{^os.windowsOnly}}Computer: {{os.names}}{{/os.windowsOnly}}. Öffne diese Seite auf deinem Computer, um es zu holen, oder lade es hier herunter und kopier es hinüber.</span><span class="for-other">Portal ist für {{#os.windowsOnly}}Windows 10 und Windows 11{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Das hier ist der Download für Windows{{^os.windowsOnly}}, die anderen findest du weiter unten{{/os.windowsOnly}}.</span></p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}">{{icon download}}Installer herunterladen</a></div>
+<p class="dl__meta">Version {{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">Vollständiger Installer</a>, {{release.setupSize}} · <a class="link" href="/changelog">Was ist neu</a>{{#github}} · bisher <span data-gh="downloads">{{github.downloadsText}}</span> Downloads{{/github}}</p>
+</div>
+{{#release.dmg}}<div class="on-mac">
+<p class="lead">Portal installiert Minecraft: Java Edition mit Mods und Modpaketen von Modrinth und CurseForge und hält ein Paket, das du teilst, für alle deine Freunde gleich. Für macOS 13 Ventura oder neuer, auf Macs mit Apple silicon und Intel. Kostenlos und Open Source. Zum Spielen brauchst du ein Microsoft-Konto, dem Minecraft: Java Edition gehört.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.dmg.url}}">{{icon download}}Für Mac herunterladen</a></div>
+<p class="dl__meta">Version {{release.version}} · {{release.day}} · Disk-Image, {{release.dmgSize}}, eine App für Apple silicon und Intel · <a class="link" href="/changelog">Was ist neu</a></p>
+</div>{{/release.dmg}}
+{{#release.appimage}}<div class="on-linux">
+<p class="lead">Portal installiert Minecraft: Java Edition mit Mods und Modpaketen von Modrinth und CurseForge und hält ein Paket, das du teilst, für alle deine Freunde gleich. Ein AppImage für 64-Bit-x86-PCs, auch das Steam Deck, das auf den meisten Distributionen läuft. Kostenlos und Open Source. Zum Spielen brauchst du ein Microsoft-Konto, dem Minecraft: Java Edition gehört.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.appimage.url}}">{{icon download}}Für Linux herunterladen</a></div>
+<p class="dl__meta">Version {{release.version}} · {{release.day}} · AppImage, {{release.appimageSize}} · <a class="link" href="/changelog">Was ist neu</a></p>
+</div>{{/release.appimage}}
+<p class="dl__meta">Fragen, oder suchst du Leute zum Spielen? <a class="link" href="{{config.discord}}" rel="noopener">Tritt dem Portal-Discord bei</a></p>
+</div>
+<ol class="dl__steps">
+<li class="on-win"><strong>Öffne die Datei.</strong> Portal wird nur für dich installiert. Fehlt deinem PC die Visual-C++-Laufzeit von Microsoft, holt der Installer sie, und dieser Teil fragt vielleicht nach einem Administrator.</li>
+{{^config.signed}}<li class="on-win"><strong>Windows warnt dich vielleicht.</strong> Drück auf <em>Weitere Informationen</em> und dann auf <em>Trotzdem ausführen</em>. Der Installer ist noch nicht codesigniert. <a class="link" href="/help/check-your-download">Prüf ihn selbst</a></li>{{/config.signed}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Wähl, was er speichert.</strong> Mit einem Portal-Konto speichert der Launcher Spielstatistiken, um dir dein Jahr zu zeigen. Der Installer sagt es dir, und unter „Optionen“ ist der Schalter, um sie auszuschalten. <a class="link" href="/privacy#statistics">Was gespeichert wird</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#release.dmg}}<li class="on-mac"><strong>Öffne das Disk-Image.</strong> Zieh <em>Portal Launcher</em> in <em>Programme</em>.</li>
+<li class="on-mac"><strong>macOS fragt beim ersten Mal nach.</strong> Portal ist noch nicht von Apple notarisiert, deshalb sagt macOS, dass es die App nicht überprüfen kann. Drück auf <em>Fertig</em>, öffne die <em>Systemeinstellungen</em>, dann <em>Datenschutz &amp; Sicherheit</em>, und drück neben Portal Launcher auf <em>Dennoch öffnen</em>. Unter macOS 13 und 14 klickst du stattdessen bei gedrückter Ctrl-Taste auf die App und wählst <em>Öffnen</em>. <a class="link" href="/help/install#on-a-mac">Schritt für Schritt</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="on-linux"><strong>Mach sie ausführbar.</strong> Öffne in deinem Dateimanager die <em>Eigenschaften</em> der Datei und erlaube, sie als Programm auszuführen, oder führ <code>chmod +x {{release.appimage.name}}</code> aus.</li>
+<li class="on-linux"><strong>Öffne sie.</strong> Nichts zu installieren: Portal trägt sich selbst in dein Anwendungsmenü ein und hält sich in derselben Datei aktuell. <a class="link" href="/help/install#on-linux">Schritt für Schritt</a></li>{{/release.appimage}}
+<li><strong>Melde dich bei Minecraft an.</strong> Auf der Seite von Microsoft selbst. Danach bietet Portal an, deine Instanzen aus anderen Launchern herüberzuholen.</li>
+<li><strong>Sag Hallo.</strong> Im <a class="link" href="{{config.discord}}" rel="noopener">Portal-Discord</a> kannst du Fragen stellen und Leute zum Spielen finden.</li>
+</ol>
+</div>
+<div class="wrap dl__rest">
+<section class="panel dl__card">
+<h2>Andere Wege, es zu bekommen</h2>
+<ul class="dl__files">
+<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Vollständiger Installer</strong><span>Alles in einer Datei, damit die Installation Portal nicht nebenbei herunterladen muss. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
+{{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>ZIP-Datei</strong><span>Irgendwo entpacken und portallauncher.exe starten. Deine Instanzen liegen trotzdem in deinem Benutzerordner. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
+<li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Für Windows</strong><span>Der Installer für Windows 10 und 11. Er holt beim Installieren das neueste Portal.</span></span>{{icon download}}</a></li>
+{{#release.dmg}}<li class="not-mac"><a href="{{release.dmg.url}}">{{icon apple}}<span><strong>Für Mac</strong><span>Ein Disk-Image für macOS 13 oder neuer, Apple silicon und Intel. {{release.dmgSize}}.</span></span>{{icon download}}</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="not-linux"><a href="{{release.appimage.url}}">{{icon terminal}}<span><strong>Für Linux</strong><span>Ein AppImage für 64-Bit-x86-PCs und das Steam Deck. {{release.appimageSize}}.</span></span>{{icon download}}</a></li>{{/release.appimage}}
+<li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>Ältere Versionen</strong><span>Jede Version, mit ihren Versionshinweisen.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Quellcode</strong><span>GPL-3.0. Bau es selbst, oder vergib einen Stern, damit andere Portal finden.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>Fragen stellen, Pakete teilen und andere Spieler treffen.</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>
+<section class="panel dl__card">
+<h2>Die Datei prüfen</h2>
+<p class="muted">Jede Version wird öffentlich aus einem Commit gebaut, den du lesen kannst. Der SHA-256 des vollständigen Installers:</p>
+<p class="dl__hash"><code>{{release.sum}}</code></p>
+<p class="muted">In PowerShell sollte <code>Get-FileHash {{release.setup.name}}</code> denselben Wert ergeben.{{#release.dmg}} Für das Disk-Image für Mac sollte <code>shasum -a 256</code> im Terminal <code>{{release.dmgSum}}</code> ergeben.{{/release.dmg}}{{#release.appimage}} Für das AppImage sollte <code>sha256sum</code> <code>{{release.appimageSum}}</code> ergeben.{{/release.appimage}} <a class="link" href="/help/check-your-download">Eine gründlichere Prüfung</a></p>
+{{#config.signPath}}<p class="muted">Kostenlose Codesignierung bereitgestellt von <a class="link" href="https://about.signpath.io">SignPath.io</a>, Zertifikat von der <a class="link" href="https://signpath.org">SignPath Foundation</a>. Welche Dateien signiert sind und wer jede Version freigibt, steht in der <a class="link" href="/code-signing">Richtlinie zur Codesignierung</a>.</p>{{/config.signPath}}
+</section>
+{{#os.every}}<section class="panel dl__card">
+<h2>Windows, Mac und Linux</h2>
+<p class="muted">Portal ist auf allen dreien gleich, und Freunde auf jedem davon können ein Paket teilen und einander in ihren Spielen beitreten. Deine Instanzen bleiben auf dem Computer, auf dem sie sind: Um eine mitzunehmen, exportier sie und öffne sie auf dem anderen.</p>
+<ul class="dl__files dl__files--after">
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>Was du brauchst</strong><span>Jedes System, Java und wie viel Platz.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/help/update-or-remove">{{icon refresh-cw}}<span><strong>Updates</strong><span>Wie Portal sich auf jedem System aktuell hält.</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>{{/os.every}}{{^os.every}}<section class="panel dl__card">
+<h2>Mac und Linux</h2>
+<p class="muted">{{#os.windowsOnly}}Portal gibt es vorerst nur für Windows, macOS und Linux kommen zurück.{{/os.windowsOnly}}{{#os.mac}}Portal gibt es für Windows und macOS, Linux kommt zurück.{{/os.mac}}{{#os.linux}}Portal gibt es für Windows und Linux, macOS kommt zurück.{{/os.linux}} Bis dahin läuft <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, auf dem Portal aufbaut, auf beiden, und Pakete, die aus Portal geteilt werden, lassen sich in der <a class="link" href="https://modrinth.com/app">Modrinth App</a> öffnen, damit Freunde auf anderen Systemen trotzdem mitspielen können.</p>
+<ul class="dl__files dl__files--after">
+<li><a href="/help/not-on-windows">{{icon laptop}}<span><strong>Nicht unter Windows</strong><span>Was heute schon geht, und wie ihr zusammen spielt.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>Was du brauchst</strong><span>Windows, Java und wie viel Platz.</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>{{/os.every}}
+</div>
+<div class="wrap dl__shot"><div class="shot">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1500px) 92vw, 1360px" alt="Die Bibliothek von Portal Launcher: Instanzen in Gruppen, jede mit ihrem Bild, ihrer Minecraft-Version und ihrem Mod-Loader."}}</div></div>

@@ -1,0 +1,111 @@
+source: b37b2085
+title: Qué envía Portal, y a quién
+section: Ayuda y seguridad
+description: Cada lugar con el que habla el launcher, qué se le dice a cada uno, qué pueden ver tus amigos y cómo desactivar las partes opcionales.
+keywords: privacidad, telemetría, rastreo, analíticas, recopilación de datos, red, hosts, firewall, cortafuegos, servidores a los que se conecta, spyware, presencia, qué ven mis amigos, token, contraseña, cloudflare, código abierto
+---
+Portal no tiene anuncios ni analíticas de terceros.{{^accounts}} Nada cuenta lo que pulsas ni se lo informa a quienes hacen Portal.{{/accounts}}{{#accounts}} Sin una [cuenta de Portal](/help/portal-account), nada cuenta lo que haces ni se lo informa a quienes hacen Portal. Con una, tus estadísticas de juego se guardan con ella hasta que las desactives: [El servicio de cuentas de Portal](#the-portal-account-service) explica qué significa eso.{{/accounts}}
+
+Portal sí habla con otros equipos para hacer su trabajo, y hay una cosa que se comparte con otras personas sin preguntarte aparte: cuando inicias sesión en Modrinth, tus amigos de Modrinth pueden ver que Portal está abierto y el nombre de la instancia a la que juegas. [Qué pueden ver tus amigos](#what-your-friends-can-see) explica cómo desactivarlo.
+
+Las tablas de abajo son todo lo que contacta el launcher, a fecha de la versión 2.1.0.
+
+## Siempre que Portal está abierto
+
+| Quién | Dirección | Para qué |
+|---|---|---|
+| Los servidores de Prism Launcher | `meta.prismlauncher.org` | Las listas de versiones de Minecraft, de loaders de mods y de Java. |
+| Los servidores de Prism Launcher | `i18n.prismlauncher.org` | La lista de traducciones, cada vez que Portal se inicia. |
+| GitHub | `api.github.com`, `github.com` | Comprobar si hay una versión nueva de Portal, y descargarla. |
+| Modrinth | `api.modrinth.com`, `cdn.modrinth.com` | Buscar y descargar mods y packs, y preguntar cuáles de tus mods tienen actualizaciones. |
+| CurseForge | `api.curseforge.com`, `edge.forgecdn.net`, `mediafilez.forgecdn.net` | Lo mismo, para CurseForge. |
+| Quien aloje las imágenes de un proyecto | Cualquier dirección | La página de un proyecto en Descubrir muestra la descripción que escribió su autor. Las imágenes que contiene se cargan desde donde las haya puesto el autor, y los vídeos desde YouTube o Vimeo. |
+
+Preguntar por actualizaciones significa decirles a Modrinth y CurseForge qué archivos de mods tienes. Puedes desactivar la comprobación al iniciar en **Ajustes**, en **Mods y packs**, y la comprobación de actualizaciones del propio Portal en **General**.
+
+## Cuando inicias sesión y juegas
+
+| Quién | Dirección | Para qué |
+|---|---|---|
+| Microsoft | `login.microsoftonline.com`, `user.auth.xboxlive.com`, `xsts.auth.xboxlive.com` | Iniciar tu sesión. El código lo escribes en `microsoft.com/link`, en tu navegador. |
+| Mojang | `api.minecraftservices.com`, `sessionserver.mojang.com`, `textures.minecraft.net` | Comprobar que la cuenta tiene el juego, tu nombre de jugador, y tus skins y capas. |
+| Mojang | `piston-meta.mojang.com`, `resources.download.minecraft.net`, `libraries.minecraft.net`, `s3.amazonaws.com` | Descargar el juego y el Java que necesita. La última dirección guarda los archivos de sonido y de idioma de versiones muy antiguas. |
+| Servidores de descarga que nombran las listas de versiones | Varias | Los loaders de mods se descargan de los servidores de quienes los hacen. Lo mismo un Java que elijas tú de Eclipse Temurin o Azul Zulu. |
+| Los servidores de Prism Launcher | `files.prismlauncher.org` | Bibliotecas antiguas de Forge, solo para Minecraft 1.5.2 y anteriores. |
+| Los servidores de tu lista de servidores | Sus propias direcciones | Para mostrar si están en línea, como hace el propio juego. |
+
+Una vez que Minecraft está en marcha, el juego y sus mods hacen sus propias conexiones, por ejemplo al servidor al que te unes. Esas no son de Portal.
+
+## Solo cuando usas la función
+
+| Quién | Dirección | Cuándo |
+|---|---|---|
+| Modrinth | `api.modrinth.com`, `shared-instances.modrinth.com` | Si inicias sesión en Modrinth: tu lista de amigos, una conexión en vivo que lleva quién está en línea, y los packs compartidos. |
+| Las direcciones que lista un archivo de pack | Normalmente `cdn.modrinth.com` | Un archivo `.mrpack` indica desde dónde se descarga cada uno de sus archivos. Un archivo de pack que no vino de Modrinth puede indicar otras direcciones. |
+| Un sitio para compartir registros | `api.mclo.gs`, salvo que hayas elegido otro | Solo cuando pulsas **Subir** en un registro, y después de que Portal te pregunte. **Ajustes**, en **Red**, puede cambiarlo a 0x0.st, hst.sh o paste.gg. |
+| Una dirección que das tú | Esa dirección | Cuando añades una skin desde un enlace, o creas una instancia desde un enlace. |
+| Modrinth | `api.modrinth.com` | Si la [Mejora de rendimiento](/help/runtime-boost) está activada en una instancia: preguntar qué mods de rendimiento encajan, y descargarlos. |
+| Discord, en tu propio PC | Ninguna dirección | Solo si activas **Mostrar en Discord que estoy jugando**. Portal habla con la app de Discord de tu PC, no con los servidores de Discord. |
+| Mojang | `launchercontent.mojang.com` | Durante la configuración inicial: la imagen de la versión más reciente de Minecraft, de las notas de versión de Mojang. |
+| Microsoft | `aka.ms` | Durante la instalación, si **Visual Studio Runtime** está seleccionado: el instalador descarga el runtime de Visual C++ de Microsoft. |
+
+La [ventana clásica](/help/find-your-way#the-classic-window) tiene algunas funciones que la ventana principal no tiene. Si las usas allí, Portal también contacta con Imgur (`api.imgur.com`) para subir una captura de pantalla, y con Feed The Beast, ATLauncher y Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`) para explorar e instalar sus packs.
+
+## Qué pueden ver tus amigos
+
+Esto vale una vez que has iniciado sesión en Modrinth. Sin una sesión de Modrinth, nadie ve nada.
+
+- **Que Portal está abierto.** Siempre, mientras tengas la sesión iniciada.
+- **El nombre de la instancia a la que juegas.** Activado de forma predeterminada. Desactiva **A qué estoy jugando** en **Ajustes**, en **Compartir y privacidad**. Así tus amigos solo ven que estás en línea.
+
+Para que no te vean en absoluto, cierra sesión en Modrinth, en la página Amigos o en **Ajustes**, en **Cuentas**.
+
+## Qué añade Portal al juego
+
+Cuando juegas, Portal le añade a Minecraft un pequeño ayudante propio. Lee la lista de jugadores de una partida multijugador, para que la página Amigos pueda mostrarte a la gente con la que has coincidido. La lee solo en tu PC y no abre ninguna conexión propia.{{#accounts}}
+
+Mientras tus estadísticas de juego están activadas, un segundo ayudante le pide tus estadísticas al servidor en el que juegas, igual que hace la pantalla Estadísticas del juego, más o menos un minuto después de que te unas y luego cada 2 horas. No habla con nada más que ese servidor. Consulta [Tu año](/help/your-year#on-servers).{{/accounts}}
+
+## Tu cuenta de Microsoft
+
+Portal nunca ve tu contraseña. Inicias sesión en la propia página de Microsoft, en tu navegador, y Microsoft le entrega a Portal un token. El token se guarda en tu PC, en la carpeta de datos del launcher.
+
+## Tu cuenta de Modrinth
+
+También se inicia sesión en tu navegador. El token se guarda en `portallauncher.cfg`, en la carpeta de datos, y solo se envía a los servidores de Modrinth.
+
+## Cambiar adónde se conecta Portal
+
+**Ajustes**, en **Red**, tiene un ajuste de proxy y te deja cambiar el servidor de la lista de versiones, el servidor de recursos del juego y adónde se suben los registros. No toques las direcciones de los servidores salvo que sepas por qué las cambias.
+{{#accounts}}
+
+## El servicio de cuentas de Portal
+
+Tu [cuenta de Portal](/help/portal-account) vive en un servicio propio de Portal, en `api.portallauncher.com`. Funciona sobre Cloudflare. Esto es lo que se le dice y lo que guarda.
+
+| Qué | En detalle |
+|---|---|
+| Quién eres | Tu ID y tu nombre de Minecraft. Ni contraseña ni dirección de correo. Desde el launcher, tu sesión de Microsoft y de Minecraft nunca llega a Portal. Si inicias sesión en el sitio web con Microsoft, Microsoft le da a Portal una sesión que solo funciona con Xbox Live. Portal la usa una vez, para saber tu ID de Minecraft, y no la guarda. |
+| Un aviso diario | Una vez al día, el launcher dice qué sistema operativo y qué versión de Portal tiene. Con esto, Portal guarda totales diarios sin nombres: cuentas activas y nuevas, sistemas operativos y versiones del launcher. Si guardas estadísticas de juego, tu versión de Portal y el país desde el que te conectas también se guardan con ellas. |
+| Dispositivos con sesión iniciada | El nombre que le dio el launcher a cada uno y cuándo se usó por última vez. Los tokens de sesión solo se guardan como hash. No se guardan direcciones IP. |
+| Amigos | Tus amigos, solicitudes y bloqueos. Las invitaciones se guardan 30 minutos, y las invitaciones a un pack, 7 días. |
+| Qué ven tus amigos | Si estás en línea y a qué juegas, salvo que desactives **Show friends what I'm doing** (Mostrar a mis amigos lo que hago). |
+| Un mundo abierto | Que hay un mundo abierto y quién se une a él, solo mientras está abierto. Portal no guarda ninguna dirección suya, y el juego en sí no pasa por Portal. |
+| Lo que sincronizas | Los ajustes y las listas que eliges mantener iguales entre PCs. |
+| Modrinth | Si la conectas: tu ID y tu nombre de Modrinth. La sesión se usa una vez para preguntarle a Modrinth de quién es, y no se guarda. |
+| Estadísticas de juego | Activadas en una cuenta nueva hasta que las desactives: cada sesión, cuándo y cuánto duró, el pack y sus mods, cómo terminó, los servidores públicos a los que te uniste y los amigos con los que jugaste, los recuentos propios de Minecraft de tus mundos y servidores, qué funciones de Portal usas y qué tipo de PC tienes. También cuánto tardó el juego en iniciarse, cuánta memoria y qué Java se le dio, cuántas capturas de pantalla hiciste y cuántas personas más había en una sesión. De cada instancia: su versión de Minecraft, su loader, sus mods, cuántos paquetes de recursos y de shaders tiene, y el shader que está activado. De un cierre inesperado: su código de salida, el mod al que culpó el informe de error y si la reparación funcionó. Nunca nombres de mundos, semillas, coordenadas ni el chat. Consulta [Tu año](/help/your-year). |
+
+Los amigos que se unen al mundo del otro se conectan directamente, así que pueden ver la dirección IP del otro. Si no es posible una conexión directa, el launcher puede usar un relé gestionado por Cloudflare.
+
+Portal tiene un administrador: la persona que lo hace. El administrador puede ver los nombres, quién está en línea, a qué se está jugando, qué mundos están abiertos y las estadísticas de cada jugador. Buscar a una persona, abrir su cuenta y mirar sus estadísticas quedan escritos, cada uno, en un registro.
+
+Puedes verlo todo, descargarlo y eliminarlo. Consulta [Descargar o eliminar los datos de tu cuenta](/help/account-data).
+{{/accounts}}
+
+## Este sitio web
+
+El sitio web no usa rastreadores. Sus fuentes, imágenes y sonidos vienen del propio sitio. El color y el tema que eliges se recuerdan en tu propio navegador, y en ningún otro sitio.{{#accounts}} Si inicias sesión en el sitio web, guarda una cookie para esa sesión, que los scripts de la propia página no pueden leer, y otra más para el idioma que elijas, si eliges uno.{{/accounts}}{{^accounts}} Su única cookie guarda el idioma que elijas, y solo si eliges uno.{{/accounts}} Más en la [página de privacidad](/privacy).
+
+## Leer el código
+
+Portal es de código abierto, con licencia GPL-3.0. Todo lo anterior se puede comprobar en el [código fuente](https://github.com/{{config.repo}}).

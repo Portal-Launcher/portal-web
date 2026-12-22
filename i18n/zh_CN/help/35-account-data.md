@@ -1,0 +1,51 @@
+source: 00150124
+title: 下载或删除你的账户数据
+section: 帮助与安全
+description: 把 Portal 关于你账户存储的一切下载成一个文件，只删除你的统计，或者删除整个账户。
+keywords: 删除账户, 注销账户, 注销, 删除我的数据, 清除数据, 下载我的数据, 导出我的数据, 数据请求, gdpr, 被遗忘权, 删除统计, 存了什么, 个人信息
+needs: accounts
+---
+这里说的一切都在[你的账户页面](/account)的 **Your data**（你的数据）下面。你需要在网站上登录：参见[你的 Portal 账户](/help/portal-account#sign-in-to-the-website)。
+
+## 看看存了什么
+
+[隐私页面](/privacy)列出了账户服务保存的内容，[Portal 发送什么，发给谁](/help/what-is-sent#the-portal-account-service)里也有同一份列表，旁边还有启动器联系的其他所有服务。
+
+## 下载你的数据
+
+点 **Download my data**（下载我的数据）。你的浏览器会保存一个文件，里面是 Portal 关于你存储的一切。
+
+这样做不会改变任何东西。你想下载几次都可以。
+
+## 只删除你的统计
+
+如果你想去掉的是你的游戏记录，就不必删除账户。
+
+1. 打开[你的年度回顾](/stats)。
+2. 点底部的 **Delete my statistics**（删除我的统计）。
+
+到目前为止汇总的每一年都会被删除，而且无法撤销。如果也不想再记录新的统计，点 **Turn statistics off**（关闭统计）。参见[你的年度回顾](/help/your-year)。
+
+## 删除你的账户
+
+1. 在你的账户页面的 **Your data**（你的数据）下，点 **Delete my account**（删除我的账户）。
+2. 读一下上面写的内容。输入你的 Minecraft 名称来确认。
+3. 点 **Delete everything**（全部删除）。
+
+这会一次性删除你的好友、你同步的设置和你的统计，所有地方的都会删除。无法撤销。
+
+## 删除不会碰到的东西
+
+- **你的 Minecraft 账户。** 它属于 Microsoft 和 Mojang，Portal 无法更改它。
+- **你的实例和世界。** 它们是你电脑上的文件。如果你也想删掉它们，参见[更新或卸载 Portal](/help/update-or-remove)。
+- **你的 Modrinth 账户。** Modrinth 上的好友和共享整合包由 Modrinth 保存。在你的账户页面断开 Modrinth，会让 Portal 忘掉你的 Modrinth ID 和名称，而不会改动 Modrinth 本身的任何东西。
+
+## 小一点的办法
+
+你可能什么都不用删：
+
+- 不想被好友看到，就关掉 **Show friends what I'm doing**（向好友显示我在做什么）。
+- 不想收到请求，就关掉 **Friend requests**（好友请求）。
+- 想结束在一台不再使用的电脑上的登录，用 **Where you're signed in**（你登录的位置）。
+
+这三项都在你的账户页面上。[你的 Portal 账户](/help/portal-account)里有介绍。
