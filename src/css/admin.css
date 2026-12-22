@@ -63,6 +63,13 @@
 .pick__check { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
 .pick__check input { width: 18px; height: 18px; accent-color: var(--mark); flex: none; }
 .pick__check span { min-width: 0; overflow-wrap: anywhere; }
+.pick__row { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .pick__row > .inst { flex: 1; min-width: 0; }
+.pick__order { display: flex; padding-top: 8px; }
+.pick__covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.pick__cover { padding: 0; border: 0; border-radius: var(--r-sm); background: var(--raised); overflow: hidden; cursor: pointer; aspect-ratio: 16 / 9; }
+.pick__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick__cover[aria-pressed="true"] { outline: 3px solid var(--mark); outline-offset: 2px; }
+.pick__cover:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .pick__words { margin: 12px 0 0; padding-left: 14px; border-left: 2px solid var(--line-strong); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; max-width: 72ch; }
 .pick__words small { display: block; color: var(--muted); font-size: 13px; }
 .pick__reports { margin: 14px 0 0; display: grid; gap: 8px; color: var(--muted); font-size: 14.5px; }
