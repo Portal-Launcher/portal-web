@@ -1,9 +1,11 @@
 import * as sound from "./_sound.js";
 import { $, $$ } from "./_dom.js";
+import { t, at } from "./_say.js";
 import "./_glide.js";
 
-// tells the first script that this one arrived; without it, that script shows everything it had hidden for arrivals
-document.documentElement.classList.add("go");
+// tells the first script that this one arrived; without it, that script shows everything it had hidden for arrivals.
+// Arriving after it gave up waiting, this takes that back
+document.documentElement.classList.add("js", "go");
 // the bar turns solid once the page is under it
 const bar = $("[data-bar]"),
   solid = () => bar.classList.toggle("is-solid", scrollY > 12);
@@ -11,7 +13,12 @@ addEventListener("scroll", solid, { passive: true });
 requestAnimationFrame(solid);
 for (const a of $$("[data-nav]")) {
   const p = location.pathname;
-  if (p === a.getAttribute("href") || p.startsWith(a.getAttribute("href") + "/")) a.setAttribute("aria-current", "page");
+  if (
+    p === a.getAttribute("href") ||
+    p.startsWith(a.getAttribute("href") + "/") ||
+    (a.getAttribute("href") === "/guides" && $(".gtop__trail"))
+  )
+    a.setAttribute("aria-current", "page");
 }
 
 // Arrivals start just before a thing comes into the window, so it is there by the time it is looked at.
@@ -59,7 +66,7 @@ for (const toc of $$(".legal-wrap > .toc")) {
     };
   b.type = "button";
   b.className = "toc__fold";
-  b.textContent = toc.querySelector(".toc__h")?.textContent || "On this page";
+  b.textContent = toc.querySelector(".toc__h")?.textContent || t("toc.title");
   toc.prepend(b);
   open(false);
   b.addEventListener("click", () => open(!toc.classList.contains("is-open")));
@@ -83,7 +90,7 @@ for (const toc of $$(".legal-wrap > .toc")) {
 const counts = $$("[data-gh]");
 if (counts.length) {
   const key = "portal-gh-2",
-    shown = (n) => (n >= 1000 ? new Intl.NumberFormat("en-US", { notation: "compact" }).format(n) : String(n)),
+    shown = (n) => (n >= 1000 ? new Intl.NumberFormat(LANG, { notation: "compact" }).format(n) : String(n)),
     put = (v) => {
       for (const el of counts) if (Number.isFinite(v[el.dataset.gh])) el.textContent = shown(v[el.dataset.gh]);
     };
@@ -130,7 +137,9 @@ if (rels) {
   const nav = document.createElement("nav"),
     list = $$(".rel", rels);
   nav.className = "rels__index";
-  nav.setAttribute("aria-label", "Versions");
+  nav.setAttribute("aria-label", t("rel.versions"));
+  // the heading a wide screen shows above the list, which the stylesheet draws from here
+  nav.dataset.label = t("rel.versions");
   for (const r of list) {
     const a = document.createElement("a");
     a.href = `#${r.id}`;
@@ -139,22 +148,23 @@ if (rels) {
   }
   rels.before(nav);
   rels.parentElement.classList.add("rels-wrap");
-  // the version being read is marked
-  const marks = new Map(list.map((r, i) => [r, nav.children[i]]));
-  const seen = new IntersectionObserver(
-    (es) => {
-      for (const e of es) if (e.isIntersecting) for (const [r, a] of marks) a.classList.toggle("is-here", r === e.target);
-    },
-    { rootMargin: "-20% 0px -70% 0px" },
-  );
-  list.forEach((r) => seen.observe(r));
+  // the version being read is marked, checked once a frame at most
+  let queued = 0;
+  const mark = () => {
+    queued = 0;
+    let at = 0;
+    list.forEach((r, i) => r.getBoundingClientRect().top < innerHeight * 0.3 && (at = i));
+    [...nav.children].forEach((a, i) => a.classList.toggle("is-here", i === at));
+  };
+  addEventListener("scroll", () => (queued ||= requestAnimationFrame(mark)), { passive: true });
+  mark();
 }
 
 // sound
 const show = () => {
   for (const b of $$("[data-sound]")) {
     b.setAttribute("aria-pressed", sound.isOn());
-    b.title = sound.isOn() ? "Sound is on" : "Sound is off";
+    b.title = sound.isOn() ? t("bar.soundOn") : t("bar.soundOff");
   }
 };
 // the button says so at once; the sound itself follows as soon as the browser has it ready
@@ -216,6 +226,38 @@ if (zones.length) {
   zones.forEach((z) => io.observe(z));
 } else sound.bed("still");
 
+// The languages. A choice comes back with ?lang= in the address, which set the cookie that keeps it (vercel.json); the
+// address is put back without it, so it is not bookmarked or passed on with somebody's choice in it.
+const asked = new URLSearchParams(location.search);
+if (asked.has("lang")) {
+  asked.delete("lang");
+  history.replaceState(history.state, "", location.pathname + (asked.size ? "?" + asked : "") + location.hash);
+}
+// A heading has the same id in every language, so switching keeps the place on the page.
+for (const a of $$(".langs a, .bar__langs a")) a.addEventListener("click", () => location.hash && (a.hash = location.hash));
+// The list in the bar is a disclosure (details), which works with no script at all. With one, it also closes the way
+// a menu does: on Escape, which gives the keyboard back to its button, on a press anywhere else, and once the
+// keyboard has moved on past it.
+for (const box of $$("[data-langs]")) {
+  const shut = (back) => {
+    if (!box.open) return;
+    box.open = false;
+    if (back) box.querySelector("summary").focus();
+  };
+  box.addEventListener("keydown", (e) => e.key === "Escape" && (e.preventDefault(), shut(true)));
+  box.addEventListener("focusout", (e) => e.relatedTarget && !box.contains(e.relatedTarget) && shut());
+  addEventListener("pointerdown", (e) => !box.contains(e.target) && shut(), { passive: true });
+}
+// The 404 page is one file for every address, so it says it in English; under a language's address (/de/…) it says
+// it in that language instead, from the words it carries for each one.
+const lost = $(".lost__in"),
+  lostIn = lost && $(`template[data-lost="${CSS.escape(location.pathname.split("/")[1] ?? "")}"]`);
+if (lostIn) {
+  lost.replaceWith(lostIn.content.cloneNode(true));
+  document.documentElement.lang = lostIn.lang;
+  document.title = lostIn.dataset.title;
+}
+
 // Ctrl K
 let palette;
 const summon = async () => {
@@ -244,9 +286,9 @@ const ua = navigator.userAgent,
       : "";
 if (!windows)
   for (const a of $$("[data-download]")) {
-    a.href = "/download";
+    a.href = at("/download");
     const label = a.querySelector("[data-label]");
-    if (label && system && system in a.dataset) label.textContent = system === "mac" ? "Download for Mac" : "Download for Linux";
+    if (label && system && system in a.dataset) label.textContent = system === "mac" ? t("dl.mac") : t("dl.linux");
   }
 
 // The bar names the account only for a browser that has signed in before; any other fetches nothing for it,

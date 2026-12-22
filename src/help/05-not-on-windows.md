@@ -1,4 +1,5 @@
 title: {{#os.every}}Mac, Linux and other systems{{/os.every}}{{^os.every}}Not on Windows{{/os.every}}
+seo: Portal Launcher on Mac, Linux, Bedrock and Consoles
 section: Start here
 description: Which computers Portal runs on, what that means for Bedrock, consoles and phones, and how to play with friends on other launchers.
 keywords: mac, macos, apple, linux, steam deck, chromebook, android, ios, phone, bedrock, console, xbox, playstation, switch, windows 10 edition, other platforms
@@ -29,3 +30,5 @@ Your Microsoft account has to own Java Edition. See [Minecraft accounts](/help/m
 - **Send a file.** Export the instance as a **Modrinth pack**, a `.mrpack` file that Modrinth and other launchers can open, or as a **Portal zip**, which Prism Launcher and MultiMC can import. See [Export and import a pack](/help/export-and-import).
 
 Minecraft itself does not mind which launcher started it. Friends on any of them can join the same server, when they run the same Minecraft version and the same mods.
+
+On a Steam Deck? [Set up modded Minecraft on it](/minecraft-steam-deck-controller), with a controller and from Steam.

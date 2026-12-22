@@ -1,4 +1,5 @@
 title: Worlds and backups
+seo: Back Up and Restore Minecraft Worlds in Portal Launcher
 section: Your game
 description: Where your worlds are, how to back one up and go back to an earlier copy, and how to move a world between instances.
 keywords: backup, saves, save files, restore, world lost, corrupted world, deleted world, import a world, copy a world, world folder, map, quick play

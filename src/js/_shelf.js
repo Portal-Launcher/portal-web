@@ -1,6 +1,7 @@
-// The admin page's Discover tab: what the owner puts on Discover's front page by hand, what rises tomorrow, the
+// The admin page's Discover section: what the owner puts on Discover's front page by hand, what rises tomorrow, the
 // reviews somebody reported, and who may answer reviews as a maker. Everything else on that page makes itself.
 import { $, $$, ago, ask, clock, count, h, hold, icon } from "./_dom.js";
+import { choose, parts } from "./_admin-kit.js";
 import { face } from "./_face.js";
 import down from "../icons/arrow-down.svg";
 import up from "../icons/arrow-up.svg";
@@ -36,7 +37,7 @@ const WHYS = {
 };
 const DONE = { kept: "Kept", cleared: "Words removed", removed: "Review removed", muted: "Writer muted" };
 
-let call, stamp, changed;
+let call, changed, badge, body;
 let kind = "modpack",
   view = "page",
   what = "waiting",
@@ -416,7 +417,7 @@ function collectionCard() {
     ),
     ...(mine.length ? [] : [h("p", { class: "empty" }, "None of your own yet.")]),
   );
-  const parts = Object.entries(own).filter(([id]) => !mine.some((one) => one.id === id));
+  const ready = Object.entries(own).filter(([id]) => !mine.some((one) => one.id === id));
   return h(
     "section",
     { class: "card" },
@@ -438,12 +439,12 @@ function collectionCard() {
       "Three projects or more with something in common, each with a line that says why. The first three are on the front page, the rest one step further.",
     ),
     list,
-    parts.length
+    ready.length
       ? h(
           "div",
           { class: "gap" },
           h("h3", {}, "Part of the launcher"),
-          ...parts.map(([id, title]) => {
+          ...ready.map(([id, title]) => {
             const off = of("collection").some((one) => one.id === id);
             const sw = h("button", {
               class: "switch",
@@ -618,7 +619,7 @@ async function page() {
       .concat(of("collection").flatMap((one) => one.body.items ?? [])),
   );
   if (view !== "page") return;
-  $("[data-shelf]").replaceChildren(leadCard(), collectionCard(), creatorCard(), risingCard());
+  body.replaceChildren(leadCard(), collectionCard(), creatorCard(), risingCard());
 }
 
 // ---- reviews ----
@@ -638,7 +639,7 @@ async function reviews() {
   };
   const waiting = what === "waiting";
   if (waiting) counted(list.length);
-  $("[data-shelf]").replaceChildren(
+  body.replaceChildren(
     h(
       "div",
       { class: "card__bar" },
@@ -653,7 +654,7 @@ async function reviews() {
           const b = h("button", { type: "button", "aria-pressed": String(what === key) }, label);
           b.addEventListener("click", () => {
             what = key;
-            reviews().then(stamp, () => {});
+            reviews().catch(() => {});
           });
           return b;
         }),
@@ -820,7 +821,7 @@ async function makers() {
     both.querySelector("input").focus();
     return true;
   };
-  $("[data-shelf]").replaceChildren(
+  body.replaceChildren(
     h(
       "section",
       { class: "card" },
@@ -863,41 +864,63 @@ async function makers() {
   );
 }
 
-const counted = (n) => {
-  const e = $("[data-shelf-waiting]");
-  e.textContent = n ? `Reviews (${n})` : "Reviews";
-};
+const counted = (n) => badge("discover", n, "reported");
 const VIEWS = { page, reviews, makers };
-function shown() {
-  for (const b of $$("[data-shelf-view] button")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
-  for (const b of $$("[data-shelf-kind] button")) b.setAttribute("aria-pressed", String(b.dataset.kind === kind));
-  $("[data-shelf-kind]").hidden = view !== "page";
-}
-/** The tab. `use` hands over the page's own way to ask the service, its time stamp, and what to do when the log has more. */
+
+/** The section, with an address for each part of it: #discover, #discover/page/mod, #discover/reviews, #discover/makers. */
 export function shelf(use) {
-  ({ call, stamp, changed } = use);
-  $("[data-shelf-kind]").replaceChildren(
-    ...Object.entries(KINDS).map(([key, label]) => h("button", { type: "button", "data-kind": key }, label)),
-  );
-  const press = (box, run) =>
-    $(box).addEventListener("click", (e) => {
-      const b = e.target.closest("button");
-      if (!b || b.getAttribute("aria-pressed") === "true") return;
-      run(b);
-      shown();
-      $("[data-shelf]").replaceChildren(h("p", { class: "empty" }, "Loading."));
-      VIEWS[view]().then(stamp, () => {});
-    });
-  press("[data-shelf-view]", (b) => (view = b.dataset.view));
-  press("[data-shelf-kind]", (b) => (kind = b.dataset.kind));
-  shown();
-  return async () => {
-    // how many reports wait is worth knowing whichever part is open
-    if (view !== "reviews")
-      call("/admin/reviews").then(
-        (got) => counted(got.reviews.length),
-        () => {},
+  ({ call, changed, badge } = use);
+  const { box, title, waits } = use;
+  const top = h("div", { class: "pick__bar" });
+  body = h("div", { class: "picks" });
+  box.append(top, body);
+  const waiting = () => call("/admin/reviews", { quiet: [404] }).then((got) => (counted(got.reviews.length), got.reviews.length));
+  // a service without reviews has none that wait
+  waits.push(async () => {
+    const n = await waiting();
+    return {
+      n,
+      words: `${count(n)} ${n === 1 ? "review or answer was" : "reviews or answers were"} reported.`,
+      href: "#discover/reviews",
+      go: "Read them",
+    };
+  });
+  return {
+    async open([part = "page", which = "modpack"], { again } = {}) {
+      view = Object.hasOwn(VIEWS, part) ? part : "page";
+      kind = Object.hasOwn(KINDS, which) ? which : "modpack";
+      title("Discover");
+      const at = view === "page" ? "#discover" : `#discover/${view}`;
+      top.replaceChildren(
+        parts(
+          "Parts of Discover",
+          [
+            ["#discover", "Front page"],
+            ["#discover/reviews", "Reviews"],
+            ["#discover/makers", "Makers"],
+          ],
+          at,
+        ),
+        ...(view === "page"
+          ? [
+              choose(
+                "Kind of project",
+                Object.entries(KINDS),
+                kind,
+                (k) => (location.hash = k === "modpack" ? "#discover" : `#discover/page/${k}`),
+              ),
+            ]
+          : []),
       );
-    await VIEWS[view]();
+      if (!again) body.replaceChildren(h("p", { class: "empty" }, "Loading."));
+      // how many reports wait is worth knowing whichever part is open
+      if (view !== "reviews") waiting().catch(() => {});
+      try {
+        await VIEWS[view]();
+      } catch (e) {
+        body.replaceChildren(h("p", { class: "empty" }, "This could not be read just now."));
+        throw e;
+      }
+    },
   };
 }

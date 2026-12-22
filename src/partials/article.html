@@ -1,16 +1,16 @@
 <div class="help wrap">
-<aside class="helpnav" aria-label="Help articles">
-<button class="helpnav__find" type="button" data-palette>{{icon search}}<span>Search help</span></button>
-<details class="helpnav__all" data-fold open><summary>All articles{{icon chevron-down}}</summary><nav aria-label="All help articles">{{nav}}</nav></details>
+<aside class="helpnav" aria-label="{{t.art.nav}}">
+<button class="helpnav__find" type="button" data-palette>{{icon search}}<span>{{t.art.find}}</span></button>
+<details class="helpnav__all" data-fold open><summary>{{t.art.all}}{{icon chevron-down}}</summary><nav aria-label="{{t.art.allNav}}">{{nav}}</nav></details>
 </aside>
 <article class="prose">
-<p class="crumb"><a href="/help">Help</a>{{icon chevron-right}}<span>{{section}}</span></p>
+<p class="crumb"><a href="/help">{{t.bar.help}}</a>{{icon chevron-right}}<span>{{section}}</span></p>
 <h1>{{heading}}</h1>
 <p class="prose__lead">{{lead}}</p>
 {{article}}
 {{pager}}
-<aside class="prose__ask"><p><strong>Still stuck?</strong> Ask in the <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a>, where other players and the person who makes Portal can help. A bug goes on <a class="link" href="https://github.com/{{config.repo}}/issues">GitHub</a>.</p><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Join the Discord</a></aside>
-<p class="prose__end">Something wrong or missing on this page? <a class="link" href="https://github.com/{{config.repo}}/issues">Say so</a></p>
+<aside class="prose__ask"><p>{{t.art.stuck config.discord links.issues}}</p><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}{{t.art.join}}</a></aside>
+<p class="prose__end">{{t.art.wrong links.issues}}</p>
 </article>
 {{toc}}
 </div>

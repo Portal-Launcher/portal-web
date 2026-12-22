@@ -8,7 +8,9 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../src/css/_tokens.css", import.meta.url), "utf8");
 const look = readFileSync(new URL("../src/js/_look.js", import.meta.url), "utf8");
-const ACCENTS = [...look.matchAll(/(\w+): \["([^"]+)", "(#[0-9a-f]{6})"\]/g)].map((m) => ({ name: m[2], hex: m[3] }));
+// each accent's name is the page's words for it (t("accent.portal")), which are i18n/en_US/site.json's in English
+const words = JSON.parse(readFileSync(new URL("../i18n/en_US/site.json", import.meta.url), "utf8"));
+const ACCENTS = [...look.matchAll(/(\w+): \[t\("([\w.]+)"\), "(#[0-9a-f]{6})"\]/g)].map((m) => ({ name: words[m[2]], hex: m[3] }));
 
 // ---- colour arithmetic: sRGB, OKLab, and WCAG's contrast ----
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);

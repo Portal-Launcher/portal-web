@@ -1,0 +1,72 @@
+source: a891a0a1
+title: Comment allouer plus de RAM à Minecraft
+seo: Allouer plus de RAM à Minecraft : comment et combien
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: allouer plus de ram minecraft, mettre plus de ram minecraft, combien de ram pour minecraft moddé, minecraft out of memory, mémoire minecraft, xmx, arguments jvm minecraft, version java minecraft, ram modpack, allocate more ram to minecraft
+description: Donner plus de RAM à Minecraft dans le launcher officiel, Portal, CurseForge, Modrinth et Prism, combien il en faut aux modpacks, et quel Java par version.
+lead: Pour allouer plus de RAM à Minecraft, augmentez la mémoire maximale dans les paramètres de votre launcher. Minecraft sans mods se contente de 2 à 4 Go, la plupart des packs de mods en demandent 4 à 6, et les gros packs 6 à 8. Ne dépassez pas la moitié de ce qu’a votre ordinateur : en donner plus que nécessaire ne rend pas le jeu plus rapide.
+group: fix
+order: 2
+card: Allouer plus de RAM à Minecraft
+say: Combien il en faut à un pack de mods, et où la régler dans chaque launcher.
+pic: c-memory
+picalt: Les détails d’un pack dans Portal, avec sa mémoire réglée sur 4 Go.
+go: /help/memory-and-java|La mémoire dans Portal
+end: Ou laissez Portal choisir le chiffre.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="Combien de mémoire donner à Minecraft">
+<h2 id="how-much">De combien de RAM Minecraft a besoin</h2>
+<table><thead><tr><th scope="col">Ce à quoi vous jouez</th><th scope="col">À donner au jeu</th><th scope="col">Avec, dans l’ordinateur</th></tr></thead><tbody>
+<tr><th scope="row">Minecraft sans mods, ou avec quelques-uns</th><td>2 à 4 Go</td><td>8 Go</td></tr>
+<tr><th scope="row">La plupart des packs de mods</th><td>4 à 6 Go</td><td>12 à 16 Go</td></tr>
+<tr><th scope="row">Les gros packs, ou une grande distance d’affichage</th><td>6 à 8 Go</td><td>16 Go ou plus</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>Où la changer dans chaque launcher</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>Paramètres, Minecraft, <strong>Mémoire pour le jeu.</strong> Pour un seul pack : son onglet Paramètres, sous Java et mémoire. Portal affiche à côté une quantité recommandée.</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>Installations, Edit (Modifier), More options (Plus d’options), <strong>JVM arguments (Arguments JVM).</strong> Changez <code>-Xmx2G</code> en <code>-Xmx4G</code> pour 4 Go.</dd></div>
+<div><dt>App CurseForge</dt><dd>Settings (Paramètres), Minecraft, <strong>Allocated memory (Mémoire allouée).</strong> Les options d’un profil peuvent avoir une autre quantité.</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings (Paramètres), Default instance options (Options d’instance par défaut), <strong>Memory allocated (Mémoire allouée).</strong> Ou dans les paramètres d’une seule instance.</dd></div>
+<div><dt>Prism Launcher</dt><dd>Paramètres, Java, <strong>Allocation maximale de mémoire.</strong> Ou dans les paramètres d’une seule instance.</dd></div>
+</dl>
+<p class="compare__note">Les noms peuvent changer un peu d’une version à l’autre. Décembre 2026.</p>
+
+<h2>Comment Portal s’occupe de la mémoire</h2>
+<dl class="points">
+<div><dt>Un départ raisonnable</dt><dd>Au premier démarrage, Portal règle une quantité prudente selon ce qu’a votre ordinateur, et vous montre le chiffre. Pour un gros pack, augmentez-la, jusqu’à la moitié de ce qu’a l’ordinateur.</dd></div>
+<div><dt>Plus pour les packs qui en ont besoin</dt><dd>Donnez sa propre limite à un pack de mods lourd, et laissez les autres tranquilles.</dd></div>
+<div><dt>Un bouton après un plantage</dt><dd>Si un pack a manqué de mémoire, Portal le dit et propose de lui en donner plus.</dd></div>
+<div><dt>Une vérification avant de jouer</dt><dd>Si l’ordinateur n’a pas autant de mémoire libre, Portal vous pose la question et propose de démarrer avec moins.</dd></div>
+</dl>
+
+<h2>Trop peu de mémoire, ou trop ?</h2>
+<p><strong>Trop peu :</strong> le jeu s’arrête avec <code>java.lang.OutOfMemoryError</code>, ou se fige un instant toutes les quelques secondes pendant que Java fait de la place.</p>
+<p><strong>Trop :</strong> le reste de l’ordinateur ralentit, ou Java s’arrête avec « insufficient memory for the Java Runtime Environment ». Baissez le chiffre. Vous ne savez pas dans quel cas vous êtes ? <a class="link" href="/fix-minecraft-modpack-crash#read">Collez le journal pour le savoir</a>.</p>
+
+<h2>Quel Java pour chaque version de Minecraft</h2>
+<p>Un manque de mémoire et un mauvais Java se confondent facilement, puisque les deux empêchent un pack de démarrer.</p>
+<div class="compare" role="region" aria-label="Le Java de chaque version de Minecraft" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 et plus récent</th><td>Java 25</td></tr>
+<tr><th scope="row">1.20.5 à 1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">1.18 à 1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17 et 1.17.1</th><td>Java 16 ou plus récent</td></tr>
+<tr><th scope="row">1.16.5 et plus ancien</th><td>Java 8, que les anciens mods attendent aussi</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">D’après le <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>, décembre 2026. Portal télécharge tout seul le bon Java pour chaque version.</p>
+
+<h2>Questions fréquentes</h2>
+<h3>Plus de RAM donne-t-elle plus de FPS à Minecraft ?</h3>
+<p>Seulement s’il en manquait. Au-delà, ça ne change rien. Pour gagner des images par seconde, baissez la distance d’affichage et ajoutez un mod de performance comme Sodium. <a class="link" href="/help/runtime-boost">Le Boost d’exécution dans Portal</a></p>
+<h3>8 Go de RAM suffisent-ils pour Minecraft moddé ?</h3>
+<p>Pour beaucoup de packs, oui. Donnez 3 à 4 Go au jeu et fermez votre navigateur pendant que vous jouez. Les très gros packs auront du mal.</p>
+<h3>Que veut dire -Xmx ?</h3>
+<p>C’est la quantité maximale de mémoire que Java peut utiliser. <code>-Xmx4G</code> correspond à 4 Go, et <code>-Xmx4096M</code> est la même quantité en mégaoctets.</p>
+</div>

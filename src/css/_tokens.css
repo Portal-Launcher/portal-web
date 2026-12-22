@@ -11,7 +11,7 @@
   color-scheme: dark;
   --accent: #b46cff;
   --sunken: #07060b; --window: #0b0911; --surface: #13101b; --raised: #1b1726; --hover: #241e33; --pressed: #2d2640; --obsidian: #0c0a13;
-  --text: #f4f0fb; --muted: #b1a6ca; --dim: #8d81ab;
+  --text: #f4f0fb; --read: #d3cae3; --muted: #b1a6ca; --dim: #8d81ab;
   --line: rgb(199 173 255 / .09); --line-strong: rgb(199 173 255 / .2);
   --accent-ink: #150a24;
   --accent-hover: color-mix(in oklab, var(--accent), #fff 14%); --accent-pressed: color-mix(in oklab, var(--accent), #000 8%);
@@ -34,7 +34,7 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --sunken: #e9e4f1; --window: #f3f0f8; --surface: #fff; --raised: #fff; --hover: #e7e0f1; --pressed: #dbd1ea; --obsidian: #0c0a13;
-  --text: #17111f; --muted: #574b6c; --dim: #675b7d;
+  --text: #17111f; --read: #33283f; --muted: #574b6c; --dim: #675b7d;
   --line: rgb(52 22 92 / .1); --line-strong: rgb(52 22 92 / .22);
   --accent-text: color-mix(in oklab, var(--accent), #000 42%); --mark: var(--accent-text);
   --positive: #0d7a3c; --danger: #c11f43;
@@ -44,7 +44,7 @@
 .night, .bar-clear .bar, .bar.is-clear, .bar.is-night {
   color-scheme: dark;
   --sunken: #07060b; --window: #0b0911; --surface: #13101b; --raised: #1b1726; --hover: #241e33; --pressed: #2d2640;
-  --text: #f4f0fb; --muted: #c3b9d8; --dim: #9a8eb6;
+  --text: #f4f0fb; --read: #e2daf0; --muted: #c3b9d8; --dim: #9a8eb6;
   --line: rgb(199 173 255 / .12); --line-strong: rgb(199 173 255 / .24);
   --accent-text: color-mix(in oklab, var(--accent), #fff 16%);
   --positive: #2fe07a; --danger: #ff5d7c;

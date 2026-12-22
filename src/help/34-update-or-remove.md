@@ -1,6 +1,7 @@
 title: Update or remove Portal
+seo: Update or Uninstall Portal Launcher
 section: Help and safety
-description: How Portal updates itself, and how to uninstall it without losing your worlds.
+description: Update Portal Launcher in one press, choose when it happens, and uninstall it on Windows, Mac or Linux without losing your Minecraft worlds.
 keywords: update, upgrade, new version, check for updates, auto update, uninstall, remove, delete portal, reinstall, keep worlds, leftover files, mac, appimage, linux, trash
 ---
 ## Updating

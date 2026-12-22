@@ -1,0 +1,71 @@
+source: 8069193f
+title: Minecraft Java版のModの入れ方
+seo: Minecraft Java版のModの入れ方
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: マイクラ Mod 入れ方, マイクラ Mod 導入, java版 Mod 入れ方, fabric 入れ方, forge 入れ方, neoforge 入れ方, マイクラ modsフォルダ どこ, modsフォルダ 場所, modローダー とは, fabric forge 違い, fabric api, how to install minecraft mods
+description: Minecraft: Java EditionにModを入れる方法を、ランチャーと手動の両方で説明。Modローダーを選び、バージョンを合わせ、前提Modもそろえます。
+lead: Minecraft: Java EditionにModを入れるには、FabricやNeoForgeなどのModローダーと、そのローダーとMinecraftのバージョンに対応したModが必要です。Portalのようなランチャーなら、ローダーを用意し、Modごとに必要なものも追加してくれます。手動の場合は、ローダーのインストーラーを実行し、ファイルをmodsフォルダーにコピーします。
+group: mods
+order: 2
+card: Minecraft Java版のModの入れ方
+say: ローダーを選び、バージョンを合わせ、Modを入れる。早い方法と手動の方法。
+pic: c-library
+picalt: Portalのライブラリにある6つのMinecraftの起動構成。それぞれにMinecraftのバージョンとModローダーが表示されています。
+shot: c-create
+shotalt: Portalの「新しい起動構成」ウィンドウ。名前、Minecraftのバージョン、選べるModローダーが並んでいます。
+go: #by-hand|手動で入れる
+end: Mod入りの最初のワールドまで、あと数分。
+next: install-minecraft-modpacks update-minecraft-mods fix-minecraft-modpack-crash
+---
+<div class="gd">
+<h2>ランチャーでModを入れる</h2>
+<ol class="steps">
+<li><strong>起動構成を作る</strong><a class="link" href="/download">Portal Launcher</a>で「新しい起動構成」を押し、MinecraftのバージョンとModローダーを選びます。ゲームの別のコピーになるので、ほかのワールドは安全です。</li>
+<li><strong>Modを追加する</strong>「コンテンツ」タブを開き、「コンテンツを追加」を押します。検索はModrinthとCurseForgeが対象で、バージョンとローダーに合うModだけが表示されます。</li>
+<li><strong>「プレイ」を押す</strong>Fabric APIなど、Modに必要なものは一緒に追加されています。合ったJavaも取得済みです。</li>
+</ol>
+
+<h2>Fabric、Forge、NeoForge、Quiltのどれ？</h2>
+<p>Modはローダーごとに作られているので、使いたいModで決まります。対応しているローダーは、それぞれのModのページに書かれています。</p>
+<dl class="points">
+<div><dt>Fabric</dt><dd>軽く、Minecraftの新しいバージョンへの対応も早いローダーです。Sodiumなど、多くの軽量化Modがあります。</dd></div>
+<div><dt>NeoForge</dt><dd>新しめのMinecraftのバージョン向けの大型Modは、ほとんどがここにあります。</dd></div>
+<div><dt>Forge</dt><dd>古めのパックやModが使っています。</dd></div>
+<div><dt>Quilt</dt><dd>Fabricと近い関係にあり、多くのFabric用Modが動きます。</dd></div>
+</dl>
+
+<h2 id="by-hand">手動でModを入れる</h2>
+<p>公式のMinecraft Launcherで使える方法です。</p>
+<ol class="steps">
+<li><strong>ローダーをインストールする</strong>ローダーの公式サイトからインストーラーをダウンロードし、使うMinecraftのバージョンを選んで実行します。Minecraft Launcherにプロファイルが追加されます。</li>
+<li><strong>そのプロファイルを一度起動する</strong>modsフォルダーが作られます。そのあとゲームを閉じます。</li>
+<li><strong>Modをダウンロードする</strong>ModrinthかCurseForgeのModのページから入手します。Minecraftのバージョンとローダーの両方を合わせてください。</li>
+<li><strong>必要なものをそろえる</strong>前提になるほかのModは、ページに書かれています。Fabricでは、ほぼ必ずFabric APIが必要です。</li>
+<li><strong>.jarファイルをmodsフォルダーにコピーする</strong>展開はしません。もう一度ローダーのプロファイルを起動します。</li>
+</ol>
+
+<h2>Minecraftのmodsフォルダーの場所</h2>
+<div class="compare" role="region" aria-label="modsフォルダーの場所" tabindex="0"><table>
+<thead><tr><th scope="col">OS</th><th scope="col">公式ランチャー</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td><code>%APPDATA%\.minecraft\mods</code></td></tr>
+<tr><th scope="row">macOS</th><td><code>~/Library/Application Support/minecraft/mods</code></td></tr>
+<tr><th scope="row">Linux</th><td><code>~/.minecraft/mods</code></td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Portalなど、起動構成を使うランチャーでは、起動構成ごとに専用のmodsフォルダーがあります。Portalではフォルダーを開く必要はなく、<code>.jar</code>をModの一覧にドラッグするだけです。</p>
+
+<h2>よくある質問</h2>
+<h3>Modがゲームに反映されないのはなぜ？</h3>
+<p>ローダーのプロファイルではなく普通のMinecraftを起動したか、Modが別のローダーやバージョン用であることがほとんどです。ForgeとNeoForgeでは、タイトル画面のModのボタン（Mods）から、読み込まれたものの一覧を見られます。</p>
+<h3>FabricとForgeのModを一緒に使える？</h3>
+<p>普通は使えません。起動構成ごとにローダーを1つ選びます。両方の版があるModもたくさんあります。</p>
+<h3>MinecraftのModは安全？</h3>
+<p>Modはプログラムなので、どこから入手するかが大切です。Modrinth、CurseForge、または作者自身のページを使い、無断で再配布しているサイトは避けましょう。</p>
+<h3>Modを削除するには？</h3>
+<p>Portalでは、「コンテンツ」タブでオフにするか削除します。気が変わったら「履歴」から元に戻せます。手動の場合は、jarをmodsフォルダーから取り出します。そのModのブロックやアイテムはワールドから消えるので、先にバックアップしてください。</p>
+<h3>シェーダーも同じように入れられる？</h3>
+<p>ほぼ同じです。シェーダーパックには、Irisのようなシェーダー用のModも必要です。<a class="link" href="/help/shaders-and-resource-packs">シェーダーとリソースパック</a></p>
+</div>

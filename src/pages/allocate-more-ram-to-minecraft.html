@@ -1,0 +1,71 @@
+title: How to allocate more RAM to Minecraft
+seo: How to Allocate More RAM to Minecraft (and How Much)
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: allocate more ram to minecraft, how much ram for modded minecraft, minecraft out of memory, minecraft memory, xmx, java arguments, minecraft java version, ram for modpacks, more memory minecraft launcher
+description: How to give Minecraft more RAM in the official launcher, Portal, CurseForge, Modrinth and Prism, how much modpacks need, and which Java each version wants.
+lead: To allocate more RAM to Minecraft, raise the maximum memory in your launcher's settings. Plain Minecraft is fine with 2 to 4 GB, most modpacks want 4 to 6 GB, and large packs 6 to 8 GB. Don't go over half of what your computer has: more than the game needs doesn't make it faster.
+group: fix
+order: 2
+card: Allocate more RAM to Minecraft
+say: How much a modpack needs, and where to set it in each launcher.
+pic: c-memory
+picalt: A pack's details in Portal, with its memory set to 4 GB.
+go: /help/memory-and-java|Memory in Portal
+end: Or let Portal pick the number.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="How much memory to give Minecraft">
+<h2 id="how-much">How much RAM Minecraft needs</h2>
+<table><thead><tr><th scope="col">What you play</th><th scope="col">Give the game</th><th scope="col">With this much in the computer</th></tr></thead><tbody>
+<tr><th scope="row">Plain Minecraft, or a few mods</th><td>2 to 4 GB</td><td>8 GB</td></tr>
+<tr><th scope="row">Most modpacks</th><td>4 to 6 GB</td><td>12 to 16 GB</td></tr>
+<tr><th scope="row">Large packs, or a high render distance</th><td>6 to 8 GB</td><td>16 GB or more</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>Where to change it in each launcher</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>Settings, Minecraft, <strong>Memory for the game.</strong> For one pack: its Settings tab, under Java and memory. Portal shows a recommended amount beside it.</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>Installations, Edit, More options, <strong>JVM arguments.</strong> Change <code>-Xmx2G</code> to <code>-Xmx4G</code> for 4 GB.</dd></div>
+<div><dt>CurseForge app</dt><dd>Settings, Minecraft, <strong>Allocated memory.</strong> A profile's own options can have a different amount.</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings, Default instance options, <strong>Memory allocated.</strong> Or in one instance's own settings.</dd></div>
+<div><dt>Prism Launcher</dt><dd>Settings, Java, <strong>Maximum memory allocation.</strong> Or in one instance's own settings.</dd></div>
+</dl>
+<p class="compare__note">Names can move a little between versions. December 2026.</p>
+
+<h2>How Portal looks after memory</h2>
+<dl class="points">
+<div><dt>A sensible start</dt><dd>The first time it runs, Portal sets a careful amount from what your computer has, and shows you the number. For a big pack, raise it, up to half of what the computer has.</dd></div>
+<div><dt>More for the packs that need it</dt><dd>Give one heavy modpack its own limit, and leave the rest alone.</dd></div>
+<div><dt>A button after a crash</dt><dd>If a pack ran out of memory, Portal says so and offers to give it more.</dd></div>
+<div><dt>A check before you play</dt><dd>If the computer doesn't have that much free, Portal asks, and offers to start with less.</dd></div>
+</dl>
+
+<h2>Is it too little memory, or too much?</h2>
+<p><strong>Too little:</strong> the game stops with <code>java.lang.OutOfMemoryError</code>, or freezes for a moment every few seconds as Java clears space.</p>
+<p><strong>Too much:</strong> the rest of the computer slows down, or Java stops with "insufficient memory for the Java Runtime Environment". Lower the number. Not sure which one you have? <a class="link" href="/fix-minecraft-modpack-crash#read">Paste the log and see</a>.</p>
+
+<h2>Which Java each Minecraft version needs</h2>
+<p>Low memory and the wrong Java are easy to mix up, since both stop a pack from starting.</p>
+<div class="compare" role="region" aria-label="Java for each Minecraft version" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 and newer</th><td>Java 25</td></tr>
+<tr><th scope="row">1.20.5 to 1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">1.18 to 1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17 and 1.17.1</th><td>Java 16 or newer</td></tr>
+<tr><th scope="row">1.16.5 and older</th><td>Java 8, which older mods also expect</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">From the <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>, December 2026. Portal fetches the right Java for each version by itself.</p>
+
+<h2>Common questions</h2>
+<h3>Does more RAM give Minecraft more FPS?</h3>
+<p>Only if it was running short. Past that point it makes no difference. For more frames, lower the render distance and add a performance mod such as Sodium. <a class="link" href="/help/runtime-boost">Runtime boost in Portal</a></p>
+<h3>Is 8 GB of RAM enough for modded Minecraft?</h3>
+<p>For many packs, yes. Give the game 3 to 4 GB and close your browser while you play. Very large packs will struggle.</p>
+<h3>What does -Xmx mean?</h3>
+<p>It is the most memory Java may use. <code>-Xmx4G</code> is 4 GB, and <code>-Xmx4096M</code> is the same amount in megabytes.</p>
+</div>

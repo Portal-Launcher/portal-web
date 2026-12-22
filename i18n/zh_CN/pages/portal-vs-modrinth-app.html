@@ -1,0 +1,74 @@
+source: ef8a30cb
+title: Portal Launcher 对比 Modrinth App
+seo: Portal 对比 Modrinth App：CurseForge、广告、好友
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: Portal Launcher 对比 Modrinth App, Modrinth App 替代, Modrinth 启动器, Modrinth App 去广告, Modrinth App 能装 CurseForge 吗, Modrinth App 共享实例, modrinth plus, Modrinth App 怎么样, 最好的 Modrinth 启动器, modrinth app alternative, portal launcher vs modrinth app
+description: Portal Launcher 和 Modrinth App 用同一项服务分享整合包。对比它们的 CurseForge Mod、广告、好友、世界、崩溃帮助和导入功能。
+lead: Modrinth App 和 Portal Launcher 都免费、开源，从其中一个分享的整合包能在另一个里打开。如果你还想用 CurseForge 上的 Mod、不想看广告、想让好友加入你的世界，或者需要崩溃时的帮助，就选 Portal。如果你想用 Modrinth 自家的启动器，而且只用 Modrinth，就选 Modrinth App。
+group: versus
+order: 1
+card: Portal 对比 Modrinth App
+say: 共享整合包都一样。不同的是 CurseForge、广告和加入世界。
+pic: c-shared
+picalt: Portal 里的两个共享整合包，其中一个有更新等待处理。
+go: /modrinth-shared-instances|关于共享实例
+end: 共享整合包，再加上 CurseForge 的一切。
+next: modrinth-shared-instances minecraft-launcher-without-ads best-minecraft-launcher-for-friends
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="简短对比">
+<h2 id="short">简单来说</h2>
+<table><thead><tr><td></td><th scope="col">Portal</th><th scope="col">Modrinth App</th></tr></thead><tbody>
+<tr><th scope="row">广告</th><td>无</td><td>有，或每月 $4.99</td></tr>
+<tr><th scope="row">Mod 来源</th><td>Modrinth 和 CurseForge</td><td>Modrinth</td></tr>
+<tr><th scope="row">共享整合包</th><td>有</td><td>有</td></tr>
+{{#accounts}}<tr><th scope="row">加入好友的世界</th><td>可以</td><td>不可以</td></tr>
+{{/accounts}}</tbody></table>
+</aside>
+<div class="gd">
+<h2>所有项目并排对比</h2>
+<div class="compare" role="region" aria-label="Portal Launcher 和 Modrinth App 并排对比" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">项目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Modrinth App</th></tr></thead>
+<tbody>
+<tr><th scope="row">好友列表</th><td>{{#accounts}}按 Minecraft 名称添加的好友，以及你的 Modrinth 好友{{/accounts}}{{^accounts}}你的 Modrinth 好友{{/accounts}}</td><td>你的 Modrinth 好友</td></tr>
+<tr><th scope="row">Mod 加载器</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt</td></tr>
+<tr><th scope="row">崩溃之后</th><td>说明原因并给出修复方法，或者查找出问题的 Mod</td><td>游戏的日志</td></tr>
+<tr><th scope="row">可以导入实例的来源</th><td>十款启动器，包括 Modrinth App</td><td>MultiMC、Prism、CurseForge、GDLauncher、ATLauncher</td></tr>
+<tr><th scope="row">分享服务器</th><td>每个实例里都有服务器列表</td><td>分享一个服务器，好友就会得到它需要的实例</td></tr>
+<tr><th scope="row">支持系统</th><td>{{os.names}}</td><td>Windows、macOS、Linux（部分系统上有已知问题）</td></tr>
+<tr><th scope="row">许可证</th><td>GPL-3.0</td><td>GPL-3.0</td></tr>
+<tr><th scope="row">制作者</th><td><a class="link" href="/about">Tinsley Devers</a>，在 Prism Launcher 的基础上</td><td>Modrinth</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026 年 12 月对照 Modrinth 自己的页面核实。</p>
+
+<h2>Modrinth App 的长处</h2>
+<p>它出自运营 Modrinth 的那群人之手，所以 Modrinth 的新功能往往先在那里出现。2026 年 7 月的共享实例就是这样。它有整洁的游戏库、好友列表，还能分享服务器：把服务器发给好友，他们就会得到加入它所需要的实例。</p>
+<p>它的局限也来自同一个原因。它只从 Modrinth 安装。只在 CurseForge 上有的 Mod，必须手动下载再添加。而且除非你购买 Modrinth+，否则它会显示广告。</p>
+
+<h2>Portal 多了什么</h2>
+<dl class="points">
+<div><dt>同一次搜索里有 CurseForge</dt><dd>同一个共享整合包里也可以有。CurseForge 上的 Mod 会上传一次，添加之前会先问好友。</dd></div>
+{{#accounts}}<div><dt>好友进入你自己的世界</dt><dd>开放你的单人世界，他们就能从自己的启动器加入。<a class="link" href="/join-a-friends-world">加入是怎么运作的</a></dd></div>
+{{/accounts}}<div><dt>崩溃帮助</dt><dd>用一句话说明哪里出了问题，并给出一个按钮带你做下一步。<a class="link" href="/fix-minecraft-modpack-crash">找出导致崩溃的 Mod</a></dd></div>
+<div><dt>可以撤销的更新</dt><dd>更新前先看看改了什么，把某个 Mod 锁定在当前版本，还能从历史记录里退回去。<a class="link" href="/update-minecraft-mods">安全地更新 Mod</a></dd></div>
+</dl>
+
+<h2>一群人里两款都用</h2>
+<p>你们不必都用同一款。两款启动器用的都是 Modrinth 的共享实例，所以同一个邀请链接在哪款里都能打开，从一款推送的更新也会到达另一款。每个人都需要一个免费的 Modrinth 账户。</p>
+
+<h2>从 Modrinth App 搬过来</h2>
+<p>Portal 第一次启动时会找到 Modrinth App，并列出你的配置。选出你想要的，它们就会被复制过来。你已经分享的整合包会继续正常使用，因为它存放在 Modrinth 上，而不在哪一款应用里。</p>
+
+<h2>常见问题</h2>
+<h3>Modrinth App 能安装 CurseForge 上的 Mod 吗？</h3>
+<p>它本身不能。它从 Modrinth 安装，也能导入来自 CurseForge App 的实例。Portal 从两边都能安装。</p>
+<h3>Modrinth App 有广告吗？</h3>
+<p>有，除非你购买 Modrinth+，每月 $4.99。Portal 没有广告。<a class="link" href="/minecraft-launcher-without-ads">没有广告的启动器</a></p>
+<h3>Portal 是 Modrinth 做的吗？</h3>
+<p>不是。Portal 是一个独立的项目，使用了 Modrinth 的公开服务。</p>
+
+<section class="srcs"><h2 class="srcs__h">信息来源</h2>
+<p><a class="link" href="https://modrinth.com/app" rel="noopener">Modrinth App</a>、它的<a class="link" href="https://modrinth.com/news/article/modrinth-app-beta" rel="noopener">测试版公告</a>、<a class="link" href="https://modrinth.com/plus" rel="noopener">Modrinth+</a>、<a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">共享实例</a>，以及<a class="link" href="https://modrinth.com/news/changelog?filter=app" rel="noopener">应用的更新日志</a>。</p></section>
+</div>

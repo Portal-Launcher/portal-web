@@ -1,4 +1,5 @@
 title: What Portal sends, and to whom
+seo: What Portal Launcher Sends, and to Whom
 section: Help and safety
 description: Every place the launcher talks to, what each one is told, what your friends can see, and how to turn the optional parts off.
 keywords: privacy, telemetry, tracking, analytics, data collection, network, hosts, firewall, servers contacted, spyware, presence, what friends see, token, password, cloudflare, open source
@@ -86,7 +87,7 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | What | In detail |
 |---|---|
 | Who you are | Your Minecraft ID and name. No password and no email address. From the launcher, your Microsoft and Minecraft sign-in never goes to Portal. If you sign in to the website with Microsoft, Microsoft gives Portal a sign-in that only works with Xbox Live. Portal uses it once, to learn your Minecraft ID, and does not keep it. |
-| A daily check-in | Once a day the launcher says which operating system and which Portal version it is. Portal keeps daily totals from this with no names on them: active and new accounts, operating systems and launcher versions. If you keep play statistics, your Portal version and the country you connect from are kept with them too. |
+| A daily check-in | Once a day the launcher says which operating system and which Portal version it is. Portal keeps daily totals from this with no names on them: active and new accounts, operating systems and launcher versions. If you {{^release.asksHelp}}keep play statistics{{/release.asksHelp}}{{#release.asksHelp}}help make Portal better{{/release.asksHelp}}, your Portal version and the country you connect from are kept with them too. |
 | Signed-in devices | The name the launcher gave each one and when it was last used. Sign-in tokens are stored only as a hash. No IP addresses are stored. |
 | Friends | Your friends, requests and blocks. Invites are kept for 30 minutes, and invites to a pack for 7 days. |
 | What friends see | Whether you are online and what you are playing, unless you turn off **Show friends what I'm doing**. |
@@ -95,7 +96,10 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. |
 | Reviews | What you answered, your words, who may read them, how long you had played and on which version. An answer nobody may read is kept too, because it counts in the rating. Who you marked as helpful or reported is kept, and not shown to others. |
 | Creators you follow | The list, so it is the same on all your PCs. |
-| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Also how long the game took to start, how much memory and which Java it was given, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. For a crash: its exit code, the mod the crash report blamed and whether Fix it worked. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
+{{^release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Also how long the game took to start, how much memory and which Java it was given, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. For a crash: its exit code, the mod the crash report blamed and whether Fix it worked. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
+{{/release.asksHelp}}{{#release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, the public servers you joined and the friends you played with, and Minecraft's own counts from your worlds and servers. Also how long the game took to start, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
+| What helps make Portal better | Only after you say yes, during setup or in Settings: how many times a day you use Portal's features, what kind of PC you have (system, memory, processor cores, graphics brand, screens, and the memory and Java the game was given), how each session ended, and for a crash when it was, the Minecraft version, the loader, its exit code, the mod the crash report blamed and whether Fix it worked. Never files, logs or chat. |
+{{/release.asksHelp}}
 
 Friends who join each other's world connect directly, so they can see each other's IP address. If a direct connection is not possible, the launcher may use a relay run by Cloudflare.
 
@@ -106,7 +110,7 @@ You can see all of it, download it and delete it. See [Download or delete your a
 
 ## This website
 
-The website runs no trackers. Its fonts, pictures and sounds come from the site itself. The color and theme you pick are remembered in your own browser, and nowhere else.{{#accounts}} If you sign in to the website, it keeps one cookie for that sign-in, which the page's own scripts cannot read.{{/accounts}}{{^accounts}} It keeps no cookies.{{/accounts}} More on the [privacy page](/privacy).
+The website runs no trackers. Its fonts, pictures and sounds come from the site itself. The color and theme you pick are remembered in your own browser, and nowhere else.{{#accounts}} If you sign in to the website, it keeps one cookie for that sign-in, which the page's own scripts cannot read, and one more for the language you choose, if you choose one.{{/accounts}}{{^accounts}} Its only cookie holds the language you choose, and only if you choose one.{{/accounts}} More on the [privacy page](/privacy).
 
 ## Reading the code
 

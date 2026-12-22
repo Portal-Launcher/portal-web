@@ -1,4 +1,5 @@
 title: Appearance and language
+seo: Themes, Colors and Languages in Portal Launcher
 section: Make it yours
 description: Switch between dark and light, pick an accent color, make everything larger or smaller, and change the language Portal speaks.
 keywords: theme, dark mode, light mode, colors, accent, font size, text size, zoom, scale, too small, title bar, animations, reduce motion, language, translation, english, grid, list view, sidebar, translate, translations, other languages

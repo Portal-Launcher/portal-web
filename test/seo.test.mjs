@@ -89,19 +89,33 @@ const graph = (html) =>
 const page = (name) => pages.find(([n]) => n === name)?.[1] ?? assert.fail(`no ${name} in the build`);
 const filled = (v, what) => assert.ok(typeof v === "string" ? v.trim() : v, `${what} is empty`);
 
+// How wide a line reads in a search result: a Chinese, Japanese or Korean character takes the room of two letters
+const width = (t) =>
+  [...t].reduce((n, c) => n + (/[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]/.test(c) ? 2 : 1), 0);
+const unesc = (s) =>
+  s
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
 test("every indexed page has its own title that says Portal Launcher, its own description, and its own canonical", opt, () => {
   const titles = new Map(),
     descriptions = new Map();
   for (const [name, html] of pages) {
     if (/<meta name="robots" content="noindex">/.test(html)) continue;
-    const title = html.match(/<title>([^<]*)<\/title>/)[1],
-      description = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? "";
+    const title = unesc(html.match(/<title>([^<]*)<\/title>/)[1]),
+      description = unesc(html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? ""),
+      lang = html.match(/<html lang="([^"]+)"/)[1];
+    // a translation says the same in more letters, as German does, so it has a little more room before it is cut
+    const [t, d] = lang === "en" ? [70, 170] : [80, 230];
     assert.match(title, /Portal Launcher/, `${name}: ${title}`);
-    assert.ok(title.length <= 70, `${name}: a ${title.length}-character title is cut short in results`);
-    assert.ok(description.length >= 50 && description.length <= 170, `${name}: a ${description.length}-character description`);
-    assert.ok(!titles.has(title), `${name} and ${titles.get(title)} have the same title`);
+    assert.ok(width(title) <= t, `${name}: a title ${width(title)} wide is cut short in results`);
+    assert.ok(width(description) >= 50 && width(description) <= d, `${name}: a description ${width(description)} wide`);
+    // two pages in one language never share a title; across languages they may, as a name is a name
+    assert.ok(!titles.has(lang + title), `${name} and ${titles.get(lang + title)} have the same title`);
     assert.ok(!descriptions.has(description), `${name} and ${descriptions.get(description)} have the same description`);
-    titles.set(title, name);
+    titles.set(lang + title, name);
     descriptions.set(description, name);
     const path = "/" + name.replace(/\.html$/, "").replace(/(^|\/)index$/, "");
     assert.ok(html.includes(`<link rel="canonical" href="https://portallauncher.com${path}">`), `${name}: canonical`);
@@ -205,17 +219,26 @@ test("every piece of structured data parses and has what its type needs", opt, (
 
 test("the sitemap lists every indexed page, each with the day it last changed", opt, () => {
   const map = readFileSync(new URL("sitemap.xml", dist), "utf8"),
-    urls = [...map.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)];
+    urls = [...map.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?(?:<xhtml:link [^>]*\/>)*<\/url>/g)];
+  assert.equal(urls.length, (map.match(/<url>/g) ?? []).length, "every entry reads as one");
   assert.ok(urls.length > 30);
   for (const [, loc, day] of urls) assert.match(day ?? "", /^\d{4}-\d\d-\d\d$/, `${loc} has no lastmod`);
 });
 
 test("no link inside the site is broken, down to the heading it points at", opt, () => {
   const root = fileURLToPath(dist),
-    file = (path) =>
-      [path === "/" ? "index.html" : path.slice(1), path.slice(1) + ".html", path.slice(1) + "/index.html"].find(
-        (p) => p && existsSync(join(root, p)) && statSync(join(root, p)).isFile(),
-      );
+    // every page links to the same few hundred places: each is looked up once
+    found = new Map(),
+    file = (path) => {
+      if (!found.has(path))
+        found.set(
+          path,
+          [path === "/" ? "index.html" : path.slice(1), path.slice(1) + ".html", path.slice(1) + "/index.html"].find(
+            (p) => p && existsSync(join(root, p)) && statSync(join(root, p)).isFile(),
+          ),
+        );
+      return found.get(path);
+    };
   const ids = new Map();
   const has = (page, id) => {
     if (!ids.has(page)) ids.set(page, new Set([...readFileSync(join(root, page), "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));

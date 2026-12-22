@@ -1,0 +1,19 @@
+/* What Russian pages add to site.css (site-cyrl.css). The rules hang off the page's own language, :root:lang(ru), and the
+   faces are named apart from the Latin ones, so only a Russian page ever fetches them. */
+
+/* Russian. Inter and JetBrains Mono have their own Cyrillic; Anton has none, so headings are set in Oswald 700, from
+   which Anton was drawn (tools/fonts.mjs). The whole heading is Oswald, Latin letters too, so one heading is one
+   typeface. The brand's wordmark stays Anton: it is the logo. A face is only fetched where a page uses it. */
+@font-face { font-family: "Inter Cyrillic"; font-weight: 400 600; src: url(/fonts/Inter-Cyrillic.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04AE-04AF, U+2116; font-display: swap; }
+@font-face { font-family: "JetBrains Mono Cyrillic"; font-weight: 500; src: url(/fonts/JetBrainsMono-Medium-Cyrillic.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04AE-04AF, U+2116; font-display: swap; }
+@font-face { font-family: Oswald; src: url(/fonts/Oswald-Bold-Latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2122; font-display: swap; }
+@font-face { font-family: Oswald; src: url(/fonts/Oswald-Bold-Cyrillic.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04AE-04AF, U+2116; font-display: swap; }
+/* until Oswald arrives, a narrow system face of about its width stands in, so the heading hardly moves when it lands */
+@font-face { font-family: "Oswald Fallback"; src: local("Arial Narrow Bold"), local("Roboto Condensed Bold"), local("Impact"); size-adjust: 96%; }
+:root:lang(ru) {
+  --sans: Inter, "Inter Cyrillic", "Inter Fallback", "Segoe UI", system-ui, sans-serif;
+  --display: Oswald, "Oswald Fallback", Impact, "Arial Narrow", sans-serif;
+  --mono: "JetBrains Mono", "JetBrains Mono Cyrillic", ui-monospace, Consolas, monospace;
+}
+:root:lang(ru) .brand { font-family: Anton, "Anton Fallback", Impact, sans-serif; }
+

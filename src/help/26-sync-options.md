@@ -1,4 +1,5 @@
 title: Keep your options the same everywhere
+seo: Sync Minecraft Options Between Instances - Portal Launcher
 section: Make it yours
 description: Copy controls, video and sound settings, resource pack order and the server list between your instances.
 keywords: sync, keybinds, key bindings, controls, options.txt, video settings, sound, game settings, same settings, server list, shader settings, copy options
