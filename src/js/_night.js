@@ -5,6 +5,7 @@ import { Portal, FRAME_H } from "./_portal.js";
 import { Valley } from "./_valley.js";
 import * as sound from "./_sound.js";
 import { $, $$, h } from "./_dom.js";
+import { t } from "./_say.js";
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
   part = (p, a, b) => clamp((p - a) / (b - a)),
   mix = (a, b, k) => a + (b - a) * k,
@@ -56,9 +57,9 @@ const GROUP = [
   ],
   // what a press does, said to somebody who cannot see the lights
   SAID = {
-    play: "Cherry Valley SMP is running. Your light is on.",
-    push: "Version 15 is out. Your friends get it the next time they press Play.",
-    fix: "YetAnotherConfigLib is in. The game starts again, and your light is back on.",
+    play: t("home.saidPlay"),
+    push: t("home.saidPush"),
+    fix: t("home.saidFix"),
   };
 
 export function night({ bar }) {
@@ -413,15 +414,16 @@ export function night({ bar }) {
         q = s.push * 5 - k * 0.9,
         got = q > 0.85,
         text = !k
-          ? "Marlow (you)"
+          ? t("home.you")
           : !pushing
             ? GROUP[k].name
             : W < 1200
               ? `${GROUP[k].name} v${got ? 15 : 14}`
-              : `${GROUP[k].name}, ${got ? "version 15" : q > 0 ? "updating" : "version 14"}`;
+              : `${GROUP[k].name}, ${got ? t("home.version", 15) : q > 0 ? t("home.updating") : t("home.version", 14)}`;
       if (el.textContent !== text) {
         el.textContent = text;
-        wide[k] = 9 + (text.length * letter) / 2;
+        // a Chinese, Japanese or Korean letter takes the room of two
+        wide[k] = 9 + (text.replace(/[\u1100-\u11ff\u2e80-\ud7a3\uff00-\uff60]/g, "  ").length * letter) / 2;
       }
       el.classList.toggle("is-new", !!pushing && got);
       el.classList.toggle("is-away", !!pushing && !got && q > 0);

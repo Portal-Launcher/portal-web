@@ -1,0 +1,72 @@
+source: a891a0a1
+title: Minecraft RAM 할당 늘리는 방법
+seo: Minecraft RAM 할당 늘리기: 방법과 적정 용량
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: 마인크래프트 램 늘리기, 마인크래프트 램 할당, 마크 램 늘리는 법, 모드 팩 램, 모드팩 램 얼마나, 마인크래프트 메모리 부족, out of memory, xmx, java 인수, 자바 인수, 마인크래프트 자바 버전, allocate more ram to minecraft
+description: 공식 런처, Portal, CurseForge, Modrinth, Prism에서 Minecraft에 RAM을 더 주는 방법과 모드 팩에 필요한 용량, 버전별 Java를 알려 드려요.
+lead: Minecraft에 RAM을 더 할당하려면 런처 설정에서 최대 메모리를 올리세요. 기본 Minecraft는 2~4GB면 충분하고, 대부분의 모드 팩은 4~6GB, 큰 팩은 6~8GB가 필요해요. 컴퓨터 메모리의 절반은 넘기지 마세요. 게임에 필요한 것보다 많이 준다고 빨라지지는 않아요.
+group: fix
+order: 2
+card: Minecraft에 RAM 더 할당하기
+say: 모드 팩에 얼마나 필요한지, 런처마다 어디서 설정하는지.
+pic: c-memory
+picalt: Portal의 팩 세부 정보. 메모리가 4GB로 설정되어 있어요.
+go: /help/memory-and-java|Portal의 메모리
+end: 아니면 Portal에 맡기세요.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="Minecraft에 줄 메모리 양">
+<h2 id="how-much">Minecraft에 필요한 RAM</h2>
+<table><thead><tr><th scope="col">플레이하는 것</th><th scope="col">게임에 줄 양</th><th scope="col">컴퓨터에 있어야 할 메모리</th></tr></thead><tbody>
+<tr><th scope="row">기본 Minecraft, 또는 모드 몇 개</th><td>2~4GB</td><td>8GB</td></tr>
+<tr><th scope="row">대부분의 모드 팩</th><td>4~6GB</td><td>12~16GB</td></tr>
+<tr><th scope="row">큰 팩, 또는 긴 렌더 거리</th><td>6~8GB</td><td>16GB 이상</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>런처마다 바꾸는 곳</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>설정, Minecraft, <strong>게임 메모리.</strong> 팩 하나만 바꾸려면 그 팩의 설정 탭에 있는 Java와 메모리에서 바꾸세요. 옆에 Portal이 권장하는 양이 나와요.</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>설치 설정, 편집, 추가 옵션, <strong>JVM 인수.</strong> 4GB를 주려면 <code>-Xmx2G</code>를 <code>-Xmx4G</code>로 바꾸세요.</dd></div>
+<div><dt>CurseForge 앱</dt><dd>Settings, Minecraft, <strong>Allocated memory.</strong> 프로필 자체 옵션에서 다른 양을 줄 수도 있어요.</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings, Default instance options, <strong>Memory allocated.</strong> 또는 인스턴스 하나의 설정에서 바꾸세요.</dd></div>
+<div><dt>Prism Launcher</dt><dd>설정, Java, <strong>최대 메모리 할당량.</strong> 또는 인스턴스 하나의 설정에서 바꾸세요.</dd></div>
+</dl>
+<p class="compare__note">이름은 버전마다 조금 다를 수 있어요. 2026년 12월 기준.</p>
+
+<h2>Portal이 메모리를 챙기는 방법</h2>
+<dl class="points">
+<div><dt>알맞은 시작값</dt><dd>처음 실행하면 Portal이 컴퓨터 메모리에 맞춰 무리 없는 양을 정하고 그 숫자를 보여 줘요. 큰 팩이라면 컴퓨터 메모리의 절반까지 올리세요.</dd></div>
+<div><dt>필요한 팩에만 더 많이</dt><dd>무거운 모드 팩 하나에만 따로 한도를 주고, 나머지는 그대로 두세요.</dd></div>
+<div><dt>크래시 뒤에 나오는 버튼</dt><dd>팩에서 메모리가 부족해졌다면 Portal이 그렇게 알려 주고, 더 주겠다고 제안해요.</dd></div>
+<div><dt>플레이하기 전의 확인</dt><dd>컴퓨터에 그만큼의 여유 메모리가 없으면 Portal이 물어보고, 더 적은 양으로 시작하자고 제안해요.</dd></div>
+</dl>
+
+<h2>메모리가 너무 적은 걸까요, 너무 많은 걸까요?</h2>
+<p><strong>너무 적을 때:</strong> 게임이 <code>java.lang.OutOfMemoryError</code>와 함께 멈추거나, Java가 공간을 비우느라 몇 초마다 잠깐씩 멈춰요.</p>
+<p><strong>너무 많을 때:</strong> 컴퓨터의 다른 부분이 느려지거나, Java가 "insufficient memory for the Java Runtime Environment"라며 멈춰요. 숫자를 낮추세요. 어느 쪽인지 모르겠다면 <a class="link" href="/fix-minecraft-modpack-crash#read">로그를 붙여 넣고 확인해 보세요</a>.</p>
+
+<h2>Minecraft 버전마다 필요한 Java</h2>
+<p>메모리 부족과 맞지 않는 Java는 둘 다 팩이 시작되지 않게 하기 때문에 헷갈리기 쉬워요.</p>
+<div class="compare" role="region" aria-label="Minecraft 버전별 Java" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 이상</th><td>Java 25</td></tr>
+<tr><th scope="row">1.20.5~1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">1.18~1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17과 1.17.1</th><td>Java 16 이상</td></tr>
+<tr><th scope="row">1.16.5 이하</th><td>Java 8. 오래된 모드도 이 버전을 기대해요</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">출처: <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>, 2026년 12월. Portal은 버전마다 맞는 Java를 알아서 받아 와요.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>RAM을 더 주면 Minecraft FPS가 올라가나요?</h3>
+<p>메모리가 모자랐을 때만 그래요. 그 이상은 차이가 없어요. 프레임을 올리려면 렌더 거리를 낮추고 Sodium 같은 성능 모드를 추가하세요. <a class="link" href="/help/runtime-boost">Portal의 런타임 부스트</a></p>
+<h3>모드를 넣은 Minecraft에 RAM 8GB면 충분한가요?</h3>
+<p>많은 팩은 충분해요. 게임에 3~4GB를 주고, 플레이하는 동안 브라우저를 닫아 두세요. 아주 큰 팩은 버거울 거예요.</p>
+<h3>-Xmx는 무슨 뜻인가요?</h3>
+<p>Java가 쓸 수 있는 최대 메모리예요. <code>-Xmx4G</code>는 4GB이고, <code>-Xmx4096M</code>은 같은 양을 메가바이트로 쓴 거예요.</p>
+</div>

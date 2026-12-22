@@ -1,0 +1,59 @@
+source: ee64ba9e
+title: 如何更新 Minecraft Mod 而不弄坏整合包
+seo: 如何安全地更新 Minecraft Mod
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: 更新 Minecraft Mod, 怎么更新 Mod, 我的世界模组更新, 一键更新 Mod, 批量更新 Mod, 撤销 Mod 更新, 更新 Mod 后崩溃, Mod 回退版本, 整合包更新, Mod 管理器, update minecraft mods, roll back mod version
+description: 安全地更新 Minecraft Mod：备份世界，看看改了什么，更新，测试，并知道怎么撤销。可以手动，也可以在 Portal Launcher 里一次全部更新。
+lead: 要安全地更新 Minecraft Mod，先备份你的世界，看看每个更新改了什么，用适用于同一个 Minecraft 版本和 Mod 加载器的新版本换掉旧文件，玩之前再测试一下。Portal Launcher 会一次检查所有 Mod，把改动显示给你，更新出了问题还能撤销。
+group: mods
+order: 3
+card: 更新 Mod 而不弄坏整合包
+say: 先看看改了什么，想要的就装，不想要的就撤销。
+pic: c-update
+picalt: 一个整合包里有八个更新在等着，下面是它的 Mod 列表。
+shot: c-update
+shotalt: Portal 里的一个整合包，写着有 8 个更新在等着，下面是它的 Mod 列表。
+go: /help/update-mods|在 Portal 里更新
+end: 放心，更新吧。
+next: fix-minecraft-modpack-crash install-minecraft-modpacks play-modpacks-with-friends
+---
+<div class="gd">
+<h2>一次更新所有 Mod</h2>
+<ol class="steps">
+<li><strong>备份你的世界</strong>在“世界”标签页里点“备份”。也可以让 Portal 在每次启动前自动备份。</li>
+<li><strong>点“查看”</strong>Portal 已经在 Modrinth 和 CurseForge 上检查过了。每个更新都会显示你现有的版本、你将得到的版本，以及作者说改了什么。</li>
+<li><strong>取消勾选你不想动的</strong>然后更新其余的，或者全部更新。</li>
+<li><strong>开始游戏，到处看看</strong>如果哪里不对，就打开“历史记录”撤销它。这个 Mod 会回到之前的那个文件。</li>
+</ol>
+<figure class="fig"><div class="shot">{{img p-mods sizes="(max-width: 1100px) 92vw, 900px" alt="一个 Mod 列表的顶部，写着有 8 个更新在等着，有“查看”和“全部更新（8）”按钮。"}}</div><figcaption>“Cherry Valley”有八个更新在等着。点“查看”就能看到每个更新改了什么。</figcaption></figure>
+
+<h2>手动更新 Mod</h2>
+<ol class="steps">
+<li><strong>把 saves 文件夹复制到安全的地方</strong>你的世界就在里面。</li>
+<li><strong>查看每个 Mod 的页面</strong>找适用于同一个 Minecraft 版本和同一个加载器的更新文件，并读一读它的更新日志。</li>
+<li><strong>替换文件</strong>先把旧的 jar 从 mods 文件夹里拿出来，再放进新的。同一个 Mod 有两个版本时，游戏会启动不了。</li>
+<li><strong>更新它依赖的东西</strong>新版本常常需要更新的前置库 Mod。</li>
+</ol>
+
+<h2>每个 Mod 都由你掌控</h2>
+<dl class="points">
+<div><dt>锁定它</dt><dd>找到好用的版本了？把这个 Mod 锁定在那里，在你解除之前，Portal 不会再提供新版本。</dd></div>
+<div><dt>跳过某一个版本</dt><dd>如果 2.3 有问题，就只跳过 2.3。等 2.4 出来时你会收到提示。</dd></div>
+<div><dt>从历史记录里撤销</dt><dd>每一次添加、更新和移除都会被记下来，都能撤回。</dd></div>
+<div><dt>回到能用的时候</dt><dd>崩溃之后，可以回到上一次能正常运行的那组 Mod。</dd></div>
+</dl>
+
+<h2>更新别人做的整合包</h2>
+<p>等作者发布更新，而不是自己逐个更新里面的 Mod。那些版本是特意挑出来配合使用的。整合包有新版本时，Portal 会告诉你，并把它作为一个整体更新。</p>
+<p>如果这个整合包是你和好友共享的，先自己测试更新，再推送出去，这样每个人拿到的都是你确认过能用的版本。<a class="link" href="/play-modpacks-with-friends">和好友分享整合包</a></p>
+
+<h2>常见问题</h2>
+<h3>世界玩到一半，能更新 Mod 吗？</h3>
+<p>通常可以，但要先备份。凡是会添加方块、物品或世界生成的 Mod，都要读一读更新日志，因为能改变世界的就是它们。</p>
+<h3>怎么把我的 Mod 换到更新的 Minecraft 版本？</h3>
+<p>每个 Mod 都需要一个适用于那个版本的文件。在 Portal 里，复制实例，在副本的“设置”里更改 Minecraft 版本，Portal 就会列出不再适用的 Mod。在较新的 Minecraft 中打开过的世界，无法再回到旧版本。<a class="link" href="/help/manage-instances">更改实例的版本</a></p>
+<h3>更新之后游戏崩溃了，怎么退回去？</h3>
+<p>在 Portal 里，从整合包的“概览”撤销上一次更新。手动的话，把旧的 jar 放回去。想知道是哪个 Mod 造成的，就用<a class="link" href="/fix-minecraft-modpack-crash#read">崩溃日志阅读器</a>。</p>
+</div>

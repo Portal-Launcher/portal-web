@@ -1,0 +1,64 @@
+source: cf8219fc
+title: Modrinth 공유 인스턴스 알아보기
+seo: Modrinth 공유 인스턴스: 작동 방식과 지원 런처
+crumb: guides
+published: 2026-12-19
+ld: faq app
+keywords: modrinth 공유 인스턴스, modrinth shared instances, shared instances, prism launcher 공유 인스턴스, modrinth app 공유, 친구와 모드 팩 동기화, 모드팩 동기화, 인스턴스 공유, 마인크래프트 인스턴스 공유, packwiz 대안, modrinth 공유 링크
+description: Modrinth 공유 인스턴스가 무엇인지, 어떤 런처가 지원하는지, 무엇이 공유되고 안 되는지, zip, 공유 코드, packwiz와 어떻게 다른지 알려 드려요.
+lead: 공유 인스턴스(Shared Instances)는 모드 팩 하나를 그룹 모두에게 똑같이 유지해 주는 Modrinth 서비스예요. 소유자가 인스턴스를 공유하고 업데이트를 배포하면, 다른 사람들은 다음에 플레이할 때 받아요. 이 서비스가 원래 만들어진 Modrinth App과 Portal Launcher에서 쓸 수 있어요.
+group: together
+order: 3
+card: Modrinth 공유 인스턴스 알아보기
+say: 늘 똑같이 유지되는 팩을 만드는 서비스와, 이를 지원하는 런처.
+pic: c-shared
+picalt: 업데이트 배포 버튼이 있는 내 팩과, 지금 업데이트 버튼이 있는, 내가 멤버인 팩.
+go: /help/share-a-pack|Portal에서 팩 공유하기
+end: 첫 팩을 공유해 보세요.
+next: play-modpacks-with-friends portal-vs-modrinth-app portal-vs-prism-launcher
+---
+<div class="gd">
+<h2>공유 인스턴스는 이렇게 작동해요</h2>
+<p>Modrinth는 2026년 7월 24일에 이 서비스를 발표했어요. 한 사람이 팩을 소유하고, Modrinth 이름이나 링크로 다른 사람을 초대해요. 소유자의 사본이 바뀌면 런처가 다른 사람들의 것보다 앞서 있다고 알려 주고, 소유자가 변경 사항을 배포해요. 멤버는 무엇이 새로운지 살펴볼 수 있고, 다음에 플레이할 때 받아요.</p>
+<p>멤버는 소유자의 콘텐츠를 바꿀 수 없지만, 그 위에 자기 것을 더할 수는 있어요. 모두 무료 Modrinth 계정이 필요해요.</p>
+<figure class="fig"><div class="shot">{{img c-push sizes="(max-width: 1100px) 92vw, 900px" alt="Portal의 공유 팩 창. 버전 14 이후 바뀐 내용 세 가지, 메모 입력란, 멤버 4명에게 업데이트를 배포하는 버튼이 있어요."}}</div><figcaption>Portal에서 소유자는 버전 14 이후 바뀐 내용을 보고, 메모를 덧붙여 친구 네 명에게 배포해요.</figcaption></figure>
+
+<h2>공유 인스턴스를 지원하는 런처</h2>
+<div class="compare" role="region" aria-label="런처와 공유 인스턴스" tabindex="0"><table>
+<thead><tr><th scope="col">런처</th><th scope="col">공유 인스턴스</th><th scope="col">공유 기능</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">Portal Launcher</th><td>네</td><td>공유 팩. CurseForge 검색도 들어 있어요</td></tr>
+<tr><th scope="row">Modrinth App</th><td>네</td><td>공유 팩. 이 서비스가 원래 만들어진 런처예요</td></tr>
+<tr><th scope="row">Prism Launcher 12</th><td>아니요</td><td>팩을 파일로 내보내요. GitHub에 공유 인스턴스 요청이 올라와 있어요</td></tr>
+<tr><th scope="row">CurseForge 앱</th><td>아니요</td><td>프로필을 코드나 파일로 공유해요. 받는 쪽에는 사본이 생겨요</td></tr>
+<tr><th scope="row">GDLauncher</th><td>아니요</td><td>사본을 받는 코드를 공유해요. 코드는 1일이나 7일 뒤에 만료돼요</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026년 12월에 확인했어요. Portal에서 공유한 팩은 Modrinth App에서 열리고, 반대도 마찬가지예요.</p>
+
+<h2>공유되는 것과 공유되지 않는 것</h2>
+<dl class="points">
+<div><dt>모드와 리소스 팩</dt><dd>소유자가 가진 버전 그대로예요. 소유자가 꺼 둔 모드는 빠져요.</dd></div>
+<div><dt>Minecraft와 모드 로더</dt><dd>둘 다 같은 버전으로, 멤버마다 준비돼요.</dd></div>
+<div><dt>소유자가 원하면 설정 파일</dt><dd>Portal에서 설정 파일 공유를 켜세요.</dd></div>
+<div><dt>Modrinth 밖에서 온 파일</dt><dd>팩과 함께 한 번 업로드돼요. Modrinth가 확인하지 않은 파일이라 멤버에게 먼저 물어봐요.</dd></div>
+<div><dt>세계는 제외</dt><dd>세계는 각자 따로예요. 한 세계에 함께 있으려면 여전히 서버나 열어 둔 세계가 필요해요.</dd></div>
+<div><dt>키 설정은 제외</dt><dd>조작과 비디오 설정은 플레이어마다 자기 것 그대로예요.</dd></div>
+</dl>
+
+<h2>공유 인스턴스와 packwiz 중 무엇을 쓸까요?</h2>
+<p><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a>는 팩을 직접 호스팅하는 파일로 관리하는 명령줄 도구이고, MultiMC와 이를 바탕으로 만든 런처에서 실행되는 업데이트 도구가 있어요. 팩을 Git에 두고 싶은 팩 제작자에게 맞아요. 공유 인스턴스는 호스팅도 명령줄도 필요 없어서 친구 그룹에게 더 쉬워요.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>Prism Launcher는 Modrinth 공유 인스턴스를 지원하나요?</h3>
+<p>아니요. 2026년 12월에 나온 Prism Launcher 12.0.0 기준으로 지원하지 않아요. Prism Launcher를 바탕으로 만든 Portal Launcher는 지원해요. <a class="link" href="/portal-vs-prism-launcher">Portal과 Prism Launcher 비교</a></p>
+<h3>공유 인스턴스는 무료인가요?</h3>
+<p>Modrinth의 발표에는 가격 이야기가 없고, 팩을 공유하거나 참가하는 데는 무료 Modrinth 계정만 있으면 돼요. Portal도 무료예요.</p>
+<h3>공유 인스턴스에 CurseForge 모드를 넣을 수 있나요?</h3>
+<p>네, Portal에서는 돼요. Modrinth에 없는 모드는 팩과 함께 한 번 업로드되고, 추가되기 전에 멤버에게 물어봐요.</p>
+<h3>초대 링크를 열면 어떻게 되나요?</h3>
+<p><code>modrinth.com/share</code> 링크는 초대를 열어요. Portal에서는 아무 곳에나 붙여 넣으면 팩을 보여 주고 설치할지 물어요. <a class="link" href="/help/join-a-pack">팩에 참가하기</a></p>
+
+<section class="srcs"><h2 class="srcs__h">출처</h2>
+<p><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinth의 발표</a>, <a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a>과 <a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">이 기능에 대한 요청</a>, <a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">CurseForge의 프로필 공유 안내</a>, <a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">GDLauncher의 인스턴스 공유 안내</a>.</p></section>
+</div>

@@ -1,0 +1,62 @@
+source: f5f76206
+title: コード署名ポリシー
+seo: Portal Launcherのコード署名ポリシー
+changed: 2026-12-21
+keywords: コード署名, 署名, デジタル署名, 証明書, signpath, signpath foundation, smartscreen, authenticode, 発行元, 不明な発行元, 承認者, レビュー担当者, コミッター, リリース, 安全, 信頼できる, code signing
+description: Portal Launcherのどのファイルに署名するか、リリースをどうビルドして署名するか、誰が各署名を承認するか、署名されたプログラムが何を送信するか。
+css: pages
+needs: signpath
+---
+<div class="wrap page-head">
+<h1 class="display display--m">コード署名ポリシー</h1>
+<p class="lead">無料のコード署名は<a class="link" href="https://about.signpath.io">SignPath.io</a>が提供し、証明書は<a class="link" href="https://signpath.org">SignPath Foundation</a>が発行しています。</p>
+<p class="legal__date">最終更新：2026年12月21日。<a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">このページの変更履歴</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<p>署名は、Windowsとプレイヤー自身に、誰がそのファイルを作ったか、そしてそれ以降誰も変更していないことを伝えます。SignPath Foundationはオープンソースプロジェクトに無料で証明書を提供しており、このページはそれに伴う約束です。Portalが何に、どのように署名し、誰が決めるのかを説明します。</p>
+{{^config.signed}}<p>Portalのファイルにはまだ署名がありません。署名されたリリースが出るまでは、Windowsはインストーラーを実行する前に警告します。ダウンロードが本物か確かめるには、<a class="link" href="/help/check-your-download">自分で確認</a>してください。</p>{{/config.signed}}
+
+<h2 id="what-is-signed">署名するもの</h2>
+<p>署名するのは、Portalが<a class="link" href="https://github.com/{{config.repo}}">公開リポジトリ</a>のソースから自分でビルドするWindows用プログラムだけです。</p>
+<ul>
+<li><code>PortalLauncherInstaller.exe</code>：このサイトで配布している小さなインストーラー。</li>
+<li><code>PortalLauncher-Setup-</code><em>バージョン</em><code>.exe</code>：各リリースのフルインストーラー。</li>
+<li><code>portallauncher.exe</code>：ランチャー本体。</li>
+<li><code>PortalUpdate.exe</code>、<code>portallauncher_updater.exe</code>、<code>portallauncher_filelink.exe</code>：ランチャーと並んで置かれ、アップデートの適用やファイルリンクの設定を行う補助プログラム。</li>
+</ul>
+{{^os.windowsOnly}}<p>MacとLinuxのファイルは対象外です。Macのアプリは証明書ではなくビルド自体によって署名されていて、Appleの公証も受けていないため、macOSは最初に開く前に一度確認してきます。LinuxのAppImageには署名がありません。どちらも、リリースに付いているビルドの来歴証明（build provenance attestation）とチェックサムで、どのコミットからビルドされたかがわかります。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>
+{{/os.windowsOnly}}<p>どのファイルも製品名がPortal Launcherで、バージョンは一緒に配布されるリリースと同じです。ビルドは署名に送る前にこの両方を確認し、違うファイルがあれば止まります。</p>
+<p>Portalが作ったものでないものは、作者の署名のまま、または署名なしのままです。ランチャーと一緒に配布されるQtなどのライブラリ、<a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>、PortalがMinecraftのバージョンごとにダウンロードするJava、Microsoft自身が署名するMicrosoftのVisual C++ランタイムがこれにあたります。PortalはMod、Modパック、Minecraftに署名することはありません。<a class="link" href="/credits">Portalと一緒に配布されるもの一覧</a></p>
+
+<h2 id="how-a-release-is-signed">リリースの署名の流れ</h2>
+<ol>
+<li>リリースは、Portalのリポジトリの公開コミットに付けたタグから始まります。タグがソース内のバージョンと一致しなければ、ビルドは止まります。</li>
+<li>GitHub Actionsが、GitHub自身のマシン上で、そのコミットからすべてのファイルをビルドします。個人のパソコンでビルドしたものに署名することは決してありません。</li>
+<li>ビルドは、GitHub Actionsから直接、ファイルを1つの署名リクエストとしてSignPathに送ります。</li>
+<li>私がリクエストを確認します。リリースビルドから来たものか、mainブランチのタグか、私が把握しているコミットか。そのうえで承認するか却下します。すべてのリクエストは、1件ずつ手作業で承認しています。</li>
+<li>SignPathがSignPath Foundationの証明書でファイルに署名し、リリースはそのファイルで公開されます。各ファイルにはビルドの来歴証明も残るので、どのコミットからビルドされたかを確認できます。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></li>
+</ol>
+
+<h2 id="team-roles">チームの役割</h2>
+<p>Portalは1人で作っているので、すべての役割を私が担っています。もしそれが変わるときは、まずこの表を変えます。</p>
+<div class="table"><table>
+<thead><tr><th>役割</th><th>意味</th><th>担当</th></tr></thead>
+<tbody>
+<tr><td>コミッター</td><td>ほかの人のレビューなしでPortalのソースコードを変更できます。</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>レビュー担当者</td><td>コミッター以外の人が提案した変更を、マージされる前にすべて読みます。</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>承認者</td><td>各署名リクエストを、どこから来たかを確認したうえで承認します。</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+</tbody></table></div>
+<p>ほかの人からの変更はプルリクエストとして届き、マージする前に私がすべて読みます。署名リクエストを承認できるのは私だけです。<a class="link" href="/about">Portalを作っている人について</a></p>
+
+<h2 id="privacy">プライバシー</h2>
+<p>署名されたプログラムが通信するのは、Portalが動くために必要なサービスです。サインインとゲームのダウンロードのためのMicrosoftとMojang、ModのためのModrinthとCurseForge、Portal自身のアップデートのためのGitHub、バージョン一覧のためのPrism Launcherのメタデータサーバー{{#accounts}}、そしてPortalアカウントを使い始めたらPortal自身のアカウントサービス{{/accounts}}です。<a class="link" href="/help/what-is-sent">一覧と、それぞれに伝わる内容</a></p>
+{{#accounts}}<p>Portalアカウントがあると、ランチャーは1年の振り返りを見せるため、オフにするまでプレイ統計をアカウントと一緒に保存します。{{#release.asksStatistics}}インストーラーは何かをインストールする前にそのことを伝え、その「オプション」には最初からオフにできる<strong>プレイ統計</strong>のスイッチがあります。{{/release.asksStatistics}}ランチャーの「設定」、アカウントページ、1年の振り返りにも同じスイッチがあります。</p>{{/accounts}}
+{{^accounts}}<p>ランチャーにはテレメトリーがありません。プレイヤーの操作を報告することはありません。</p>{{/accounts}}
+<p>何が、なぜ保存されるか、それをどう削除するかは、すべて<a class="link" href="/privacy">プライバシーポリシー</a>にあります。上のサービスにはそれぞれ独自のプライバシーポリシーがあり、そのページからリンクしています。</p>
+
+<h2 id="removing-portal">Portalの削除</h2>
+<p>Portalはほかのアプリと同じように削除できます。Windowsで「設定」、「アプリ」、「インストールされているアプリ」の順に開き、Portal Launcherの横の「アンインストール」を選びます。インストーラーからも削除できます。ワールドと起動構成は、削除するまでデータフォルダーに残ります。<a class="link" href="/help/update-or-remove">Portalのアップデートと削除</a></p>
+
+<h2 id="report-a-problem">おかしな点を見つけたら</h2>
+<p>このサイトやPortalの<a class="link" href="https://github.com/{{config.repo}}/releases">GitHubリリース</a>以外から来た、Portalの名前が入った署名付きファイルや、このページに書かれていないことをする署名付きのPortalプログラムを見つけたら、知らせてください。<a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>にメールするか、GitHubの非公開の<a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a>ページを使ってください。証明書の持ち主である<a class="link" href="https://signpath.org">SignPath Foundation</a>に知らせることもできます。</p>
+</div></div>

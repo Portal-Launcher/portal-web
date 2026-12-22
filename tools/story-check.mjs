@@ -3,11 +3,12 @@
 // the frames the valley asks for but paints none of them, so it runs the same on a machine without a graphics card.
 //   npm run build && npm run test:story [-- dist]          BROWSER=<path> for another Chromium
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { endBrowser } from "./_browser.mjs";
 const root = process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), "../dist"),
   exe =
     process.env.BROWSER ??
@@ -59,14 +60,19 @@ const browser = spawn(
 // what the browser said last, for when it does not start
 let said = "";
 browser.stderr.on("data", (d) => (said = (said + d).slice(-3000)));
-// it goes when this does, however this ends
-process.on("exit", () => browser.kill());
-process.on("uncaughtException", async (e) => {
-  console.error(e);
-  if (page) await Promise.race([send("Browser.close"), wait(2000)]).catch(() => {});
-  process.exit(1);
-});
-for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => process.exit(1));
+// it goes when this does, however this ends: done, failed or stopped
+let ending;
+const end = (code) =>
+  (ending ??= endBrowser({ browser, port, dir }).then((gone) => {
+    if (!gone) console.error(`the browser may still be running: ${dir}`);
+    process.exit(code);
+  }));
+for (const s of ["uncaughtException", "unhandledRejection"])
+  process.on(s, (e) => {
+    if (!ending) console.error(e);
+    end(1);
+  });
+for (const s of ["SIGINT", "SIGTERM", "SIGHUP", "SIGBREAK"]) process.on(s, () => end(1));
 let page;
 for (let i = 0; i < 200 && !page; i++) {
   await wait(300);
@@ -77,7 +83,7 @@ for (let i = 0; i < 200 && !page; i++) {
 }
 if (!page) {
   console.error(`${exe} did not start\n${said}`);
-  process.exit(1);
+  await end(1);
 }
 const ws = new WebSocket(page.webSocketDebuggerUrl),
   asked = new Map();
@@ -382,12 +388,6 @@ await run(`document.querySelector('[data-press="play"]').click()`);
 await wait(500);
 check((await drawn()) > rest && (await run(`return !!document.querySelector(".tale.is-playing")`)), "a press is answered at once");
 check(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : ""));
-await Promise.race([send("Browser.close"), wait(2000)]);
-browser.kill();
 server.close();
-await wait(800);
-try {
-  rmSync(dir, { recursive: true, force: true });
-} catch {}
 console.log(bad ? `${bad} failed` : "all good");
-process.exit(bad ? 1 : 0);
+await end(bad ? 1 : 0);
