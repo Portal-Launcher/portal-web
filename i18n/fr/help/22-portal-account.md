@@ -1,4 +1,4 @@
-source: 9094e810
+source: e740d88d
 title: Votre compte Portal
 seo: Compte Portal Launcher : confidentialité et appareils
 section: Comptes et amis
@@ -32,7 +32,7 @@ Si un lien a expiré, la page propose **Get a code** (Obtenir un code) à la pla
 | Partie | Ce qu’on y trouve |
 |---|---|
 | **Friends** (Amis) | Vos amis, les demandes qui vous attendent, et celles que vous avez envoyées. Voir [Demandes d’ami et confidentialité](/help/portal-friends). |
-| **Privacy** (Confidentialité) | Trois interrupteurs, décrits ci-dessous. |
+| **Privacy** (Confidentialité) | Les interrupteurs décrits ci-dessous. |
 | **Modrinth** | Si un compte Modrinth est associé. |
 | **Where you're signed in** (Où vous êtes connecté) | Chaque launcher et chaque navigateur connecté à votre compte. |
 | **Your data** (Vos données) | Téléchargez tout ce que Portal conserve sur vous, ou supprimez le compte. Voir [Télécharger ou supprimer les données de votre compte](/help/account-data). |
@@ -44,7 +44,8 @@ Si un lien a expiré, la page propose **Get a code** (Obtenir un code) à la pla
 | **Friend requests** (Demandes d’ami) | N’importe qui connaissant votre nom peut vous demander en ami. | Les demandes sont mises de côté, hors de vue, et l’expéditeur n’en est pas informé. Elles apparaissent si vous le réactivez. |
 | **Show friends what I'm doing** (Montrer à mes amis ce que je fais) | Vos amis voient quand vous êtes en ligne et à quoi vous jouez. | Vos amis ne le voient pas. |
 | **Play statistics** (Statistiques de jeu) | Portal garde une trace de quand et à quoi vous jouez, pour votre bilan de l’année. C’est le réglage de départ d’un nouveau compte. | Rien n’est enregistré. |
-{{#release.asksHelp}}| **Help make Portal better** (Aider à améliorer Portal) | Portal envoie quelles fonctions vous utilisez, quel type de PC vous avez et ce qui a planté. | Rien de tout cela n’est envoyé. Cela reste ainsi tant que vous n’avez pas dit oui. |
+{{#release.asksHelp}}| **Help make Portal better** (Aider à améliorer Portal) | Portal envoie quelles fonctions vous utilisez, quel type de PC vous avez, et comment les jeux démarrent et plantent. | Rien de tout cela n’est envoyé, et ce qui l’a été avant est supprimé. Cela reste ainsi tant que vous n’avez pas dit oui. |
+| **Name my processor and graphics card** (Nommer mon processeur et ma carte graphique) | Les informations sur votre PC comprennent ces noms, comme AMD Ryzen 7 5800X. | Les noms ne sont pas envoyés, et ceux qui l’ont été avant sont supprimés. |
 {{/release.asksHelp}}
 Désactiver **Play statistics** (Statistiques de jeu) arrête l’enregistrement. Ce qui a été recueilli jusque-là est gardé jusqu’à ce que vous le supprimiez. Voir [Votre année](/help/your-year).
 

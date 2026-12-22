@@ -26,7 +26,7 @@ If the record of your play is what you want gone, you do not have to delete the 
 
 Every year gathered so far is removed, with the days you played on and the sums the totals were worked out from, and this cannot be undone. To stop new ones being recorded as well, press **Turn statistics off**. See [Your year](/help/your-year).{{#release.asksHelp}}
 
-This also removes what you sent to help make Portal better. While that is still on, your launcher sends what kind of PC you have again soon after. To remove only that, turn **Help make Portal better** off on your account page: what was sent is deleted at once.{{/release.asksHelp}}
+Deleting also removes what you sent to help make Portal better. While that is still on, your launcher sends what kind of PC you have again soon after. To remove only that, turn **Help make Portal better** off on your account page: what was sent is deleted at once.{{/release.asksHelp}}
 
 ## Delete your account
 

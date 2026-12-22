@@ -1,4 +1,4 @@
-source: 99899739
+source: 2fd8fc04
 title: Seu ano: estatísticas de jogo
 seo: Suas estatísticas do Minecraft no Portal Launcher
 section: Seu jogo
@@ -21,13 +21,13 @@ Nunca nomes de mundos, seeds, coordenadas nem o chat.
 
 Você pode ver tudo isso neste site. O administrador do Portal também pode, para descobrir por que algo quebra: a [página de privacidade](/privacy) diz o que o administrador vê e como cada consulta fica anotada.
 
-{{#release.asksHelp}}Quais recursos do Portal você usa, que tipo de PC você tem e o que causou uma falha não fazem parte disso. Isso é [Ajudar a melhorar o Portal](#help-make-portal-better), uma escolha à parte.
+{{#release.asksHelp}}Quais recursos do Portal você usa, que tipo de PC você tem, como os jogos iniciam e o que causou uma falha não fazem parte disso. Isso é [Ajudar a melhorar o Portal](#help-make-portal-better), uma escolha à parte.
 
 {{/release.asksHelp}}As sessões jogadas sem conexão esperam no seu PC e são enviadas junto com a próxima.
 
 ## Em servidores
 
-Num mundo no seu PC, o Minecraft escreve as contagens num arquivo, e o Portal lê esse arquivo depois que o jogo fecha. Num servidor, as contagens ficam com o servidor, então o Portal acrescenta um pequeno ajudante próprio quando inicia o jogo. Ele funciona com vanilla, Fabric, Forge e NeoForge no Minecraft 1.19 ou mais novo. Ele não é um mod e nunca vai para a sua pasta de mods.
+Num mundo no seu PC, o Minecraft escreve as contagens num arquivo, e o Portal lê esse arquivo depois que o jogo fecha. Num servidor, as contagens ficam com o servidor, então o Portal acrescenta um pequeno ajudante próprio quando inicia o jogo. Ele só entra nas versões do Minecraft e nos carregadores com que foi testado. Nos outros casos nada é acrescentado, e as estatísticas da instância dizem que os servidores não são contados ali. Ele não é um mod e nunca vai para a sua pasta de mods.
 
 O ajudante pede ao servidor as suas estatísticas do mesmo jeito que a tela Estatísticas do jogo faz: cerca de um minuto depois que você entra, depois a cada 2 horas enquanto você fica, e sempre que você mesmo abre essa tela. Ele não envia mais nada, e não fala com nada além do servidor em que você está. O que o servidor responde fica guardado na pasta da instância e é enviado com as suas estatísticas depois que o jogo fecha.
 
@@ -57,17 +57,19 @@ Uma conta criada antes do Portal 2.1.0 mantém a escolha que tinha, então as es
 
 {{#release.asksHelp}}## Ajudar a melhorar o Portal
 
-O Portal pergunta isso uma vez, na configuração inicial, sem nenhuma opção marcada de antemão. Se você disser sim, ele envia com que frequência você usa os recursos do Portal, que tipo de PC você tem, como cada sessão terminou e, quando um jogo fecha inesperadamente, em que ele estava rodando e qual mod foi a causa. Enquanto você não disser sim, nada disso é enviado. Nunca arquivos, registros nem o chat.
+O Portal pergunta isso uma vez, na configuração inicial, sem nenhuma opção marcada de antemão. Se você configurou o Portal antes de essa pergunta existir, um aviso diz uma única vez onde fica a chave. Se você disser sim, ele envia com que frequência você usa os recursos do Portal, que tipo de PC você tem (com os nomes do processador e das placas de vídeo), até onde você chegou nele, como foi cada inicialização do jogo e quanto tempo ela levou, se o PC desligou ou o Portal fechou enquanto você jogava, se os números de um servidor foram contados, como cada sessão terminou e, quando um jogo fecha inesperadamente, em que ele estava rodando e qual mod foi a causa. Os dados do seu PC são enviados quando você faz login, antes de você ter jogado qualquer coisa, e quando mudam. Enquanto você não disser sim, nada disso é enviado. Nunca arquivos, registros nem o chat, e nunca um número de série nem o nome do seu PC.
 
-Isso não tem nada a ver com as suas estatísticas de jogo: uma coisa pode estar ligada sem a outra. Sem isso, o seu ano não sabe quais sessões terminaram numa falha. Desligue de novo quando quiser: nada mais é enviado, e o que já foi enviado fica guardado até você [excluir](#delete-what-was-gathered).
+Os nomes do seu processador e das suas placas de vídeo podem ser desligados separadamente, em **Informar meu processador e minha placa de vídeo** (neste site, **Name my processor and graphics card**), logo abaixo. Se você disse sim antes de o Portal pedir esses nomes, eles não são enviados até você ligar essa opção.
+
+Isso não tem nada a ver com as suas estatísticas de jogo: uma coisa pode estar ligada sem a outra. Sem isso, o seu ano não sabe quais sessões terminaram numa falha. Desligue de novo quando quiser: nada mais é enviado, e o que já foi enviado é excluído na hora.
 
 - **No launcher:** **Configurações**, depois **Conta**, depois **Ajudar a melhorar o Portal**.
 - **Neste site:** **Help make Portal better** (Ajudar a melhorar o Portal) na [página da sua conta](/account), em **Privacy** (Privacidade).
 
-Uma conta de antes de o Portal fazer essa pergunta mantém, para as duas coisas, o que a chave única dela dizia.
+Uma conta de antes de o Portal fazer essa pergunta tinha uma chave só para as duas coisas, e mantém o que você escolheu com ela. Se você nunca mexeu nessa chave, a pergunta ainda será feita a você.
 
 {{/release.asksHelp}}## Excluir o que foi coletado
 
-Aperte **Delete my statistics** (Excluir minhas estatísticas) lá embaixo em [seu ano](/stats), ou **Remover minhas estatísticas** nas configurações de {{^release.asksHelp}}**Conta do Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Conta**{{/release.asksHelp}} do launcher. Todos os anos coletados até agora são removidos, e isso não pode ser desfeito. A chave decide se novas estatísticas são guardadas, então desligue-a também para parar.
+Aperte **Delete my statistics** (Excluir minhas estatísticas) lá embaixo em [seu ano](/stats), ou **Remover minhas estatísticas** nas configurações de {{^release.asksHelp}}**Conta do Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Conta**{{/release.asksHelp}} do launcher. Todos os anos coletados até agora são removidos, e isso não pode ser desfeito.{{#release.asksHelp}} O que foi enviado para ajudar a melhorar o Portal também é removido. Enquanto isso estiver ligado, o seu launcher envia de novo, pouco depois, que tipo de PC você tem.{{/release.asksHelp}} A chave decide se novas estatísticas são guardadas, então desligue-a também para parar.
 
 Excluir a sua conta inteira também remove as suas estatísticas. Veja [Baixar ou excluir os dados da sua conta](/help/account-data).

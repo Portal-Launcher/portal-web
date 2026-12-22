@@ -1,4 +1,4 @@
-source: 99899739
+source: 2fd8fc04
 title: Dein Jahr: Spielstatistiken
 seo: Deine Minecraft-Statistiken in Portal Launcher
 section: Dein Spiel
@@ -21,13 +21,13 @@ Nie Weltnamen, Seeds, Koordinaten oder Chat.
 
 Du kannst alles davon auf dieser Website sehen. Der Admin von Portal auch, um herauszufinden, warum etwas kaputtgeht: Die [Datenschutzseite](/privacy) sagt, was der Admin sieht und wie jeder Blick festgehalten wird.
 
-{{#release.asksHelp}}Welche Funktionen von Portal du nutzt, was für einen PC du hast und was abgestürzt ist, gehört nicht dazu. Das ist [Portal besser machen](#help-make-portal-better), eine eigene Entscheidung.
+{{#release.asksHelp}}Welche Funktionen von Portal du nutzt, was für einen PC du hast, wie Spiele starten und was abgestürzt ist, gehört nicht dazu. Das ist [Portal besser machen](#help-make-portal-better), eine eigene Entscheidung.
 
 {{/release.asksHelp}}Sitzungen, die ohne Verbindung gespielt wurden, warten auf deinem PC und werden mit der nächsten gesendet.
 
 ## Auf Servern
 
-In einer Welt auf deinem PC schreibt Minecraft seine Zähler in eine Datei, und Portal liest diese Datei, nachdem das Spiel geschlossen wurde. Auf einem Server führt der Server die Zähler, deshalb fügt Portal beim Start des Spiels einen eigenen kleinen Helfer hinzu. Er funktioniert mit Vanilla, Fabric, Forge und NeoForge ab Minecraft 1.19. Er ist kein Mod und landet nie in deinem Mods-Ordner.
+In einer Welt auf deinem PC schreibt Minecraft seine Zähler in eine Datei, und Portal liest diese Datei, nachdem das Spiel geschlossen wurde. Auf einem Server führt der Server die Zähler, deshalb fügt Portal beim Start des Spiels einen eigenen kleinen Helfer hinzu. Er kommt nur in die Minecraft-Versionen und Loader, mit denen er getestet wurde. Überall sonst wird nichts hinzugefügt, und in den Statistiken der Instanz steht, dass Server dort nicht gezählt werden. Der Helfer ist kein Mod und landet nie in deinem Mods-Ordner.
 
 Der Helfer fragt den Server auf dieselbe Weise nach deinen Statistiken wie der Statistik-Bildschirm des Spiels: etwa eine Minute nach dem Beitreten, dann alle 2 Stunden, solange du bleibst, und immer dann, wenn du diesen Bildschirm selbst öffnest. Er sendet sonst nichts und spricht mit nichts außer dem Server, auf dem du bist. Was der Server antwortet, wird im Ordner der Instanz aufbewahrt und nach dem Schließen des Spiels mit deinen Statistiken gesendet.
 
@@ -57,17 +57,19 @@ Ein Konto, das vor Portal 2.1.0 angelegt wurde, behält die Wahl, die es hatte, 
 
 {{#release.asksHelp}}## Portal besser machen
 
-Portal fragt das ein einziges Mal, während der Einrichtung, und nichts ist vorausgewählt. Sagst du Ja, sendet es, wie oft du die Funktionen von Portal nutzt, was für einen PC du hast, wie jede Sitzung geendet hat und, wenn ein Spiel abstürzt, worauf es lief und welcher Mod schuld war. Bis du Ja sagst, wird nichts davon gesendet. Nie Dateien, Logs oder Chat.
+Portal fragt das ein einziges Mal, während der Einrichtung, und nichts ist vorausgewählt. Hast du Portal eingerichtet, bevor es die Frage gab, sagt dir ein Hinweis einmal, wo der Schalter ist. Sagst du Ja, sendet Portal, wie oft du seine Funktionen nutzt, was für einen PC du hast, mit den Namen seines Prozessors und seiner Grafikkarten, wie weit du damit gekommen bist, wie jeder Start des Spiels lief und wie lange er gedauert hat, ob der PC oder Portal ausging, während du gespielt hast, ob die Zahlen eines Servers erfasst wurden, wie jede Sitzung geendet hat und, wenn ein Spiel abstürzt, worauf es lief und welcher Mod schuld war. Die Angaben zu deinem PC werden gesendet, wenn du dich anmeldest, noch bevor du irgendetwas gespielt hast, und wenn sie sich ändern. Bis du Ja sagst, wird nichts davon gesendet. Nie Dateien, Logs oder Chat, und nie eine Seriennummer oder der Name deines PCs.
 
-Mit deinen Spielstatistiken hat das nichts zu tun: Beides kann ohne das andere an sein. Ohne es weiß dein Jahr nicht, welche Sitzungen abgestürzt sind. Schalte es wieder aus, wann immer du willst: Dann wird nichts mehr gesendet, und was vorher gesendet wurde, bleibt, bis du [es löschst](#delete-what-was-gathered).
+Die Namen deines Prozessors und deiner Grafikkarten lassen sich für sich allein ausschalten, mit **Meinen Prozessor und meine Grafikkarte nennen** direkt darunter. Hast du Ja gesagt, bevor Portal nach diesen Namen gefragt hat, werden sie nicht gesendet, bis du das einschaltest.
+
+Mit deinen Spielstatistiken hat das nichts zu tun: Beides kann ohne das andere an sein. Ohne es weiß dein Jahr nicht, welche Sitzungen abgestürzt sind. Schalte es wieder aus, wann immer du willst: Dann wird nichts mehr gesendet, und was vorher gesendet wurde, wird sofort gelöscht.
 
 - **Im Launcher:** **Einstellungen**, dann **Konto**, dann **Portal besser machen**.
 - **Auf dieser Website:** **Help make Portal better** (Portal besser machen) auf [deiner Kontoseite](/account), unter **Privacy** (Datenschutz).
 
-Ein Konto aus der Zeit, bevor Portal danach fragte, behält für beides, was sein einer Schalter sagte.
+Ein Konto aus der Zeit, bevor Portal danach fragte, hatte einen einzigen Schalter für beides und behält, was du damit gewählt hast. Hast du diesen Schalter nie angerührt, wirst du noch gefragt.
 
 {{/release.asksHelp}}## Löschen, was gesammelt wurde
 
-Drück **Delete my statistics** (Meine Statistiken löschen) unten auf [dein Jahr](/stats) oder **Meine Statistiken entfernen** im Launcher in den Einstellungen unter {{^release.asksHelp}}**Portal-Konto**{{/release.asksHelp}}{{#release.asksHelp}}**Konto**{{/release.asksHelp}}. Jedes bisher gesammelte Jahr wird entfernt, und das lässt sich nicht rückgängig machen. Der Schalter entscheidet, ob neue gespeichert werden, schalte ihn also auch aus, um aufzuhören.
+Drück **Delete my statistics** (Meine Statistiken löschen) unten auf [dein Jahr](/stats) oder **Meine Statistiken entfernen** im Launcher in den Einstellungen unter {{^release.asksHelp}}**Portal-Konto**{{/release.asksHelp}}{{#release.asksHelp}}**Konto**{{/release.asksHelp}}. Jedes bisher gesammelte Jahr wird entfernt, und das lässt sich nicht rückgängig machen.{{#release.asksHelp}} Was gesendet wurde, um Portal besser zu machen, wird auch entfernt. Solange das eingeschaltet ist, sendet dein Launcher kurz danach wieder, was für einen PC du hast.{{/release.asksHelp}} Der Schalter entscheidet, ob neue Statistiken gespeichert werden, schalte ihn also auch aus, um aufzuhören.
 
 Wenn du dein ganzes Konto löschst, werden auch deine Statistiken entfernt. Siehe [Deine Kontodaten herunterladen oder löschen](/help/account-data).
