@@ -21,7 +21,7 @@ Folders are named by the language's `code` (`de`, `pt_BR`, `zh_CN`). Addresses u
 
 1. Copy the English file (`src/pages/faq.html`, `src/help/06-add-mods.md`) to the same name under `i18n/<code>/pages/` or `i18n/<code>/help/`.
 2. Add a first line `source: ` and the English file's fingerprint. `npm run i18n -- <code>` lists what is missing, and `node tools/i18n-check-one.mjs <english> <translation>` says the fingerprint to use.
-3. In the head (the lines above `---`), translate `title`, `seo`, `description`, `keywords` and `section`, and only those. Every other line is copied as it is: it says how the page is built, and always comes from the English anyway.
+3. In the head (the lines above `---`), translate `title`, `seo`, `description`, `keywords` and `section`, and in a guide also `lead`, `card`, `say`, `picalt`, `shotalt`, `end` and the words after the `|` in `go`. Translate only those. A guide without them is not built, and its English page stands. Every other line is copied as it is: it says how the page is built, and always comes from the English anyway.
 4. In the body, translate what a reader sees and hears: the text, and the values of `alt`, `title`, `aria-label` and `placeholder`. Keep exactly as they are:
    - every HTML tag, class, id, `data-` attribute, `href` and `src`;
    - every template tag: `{{release.version}}`, `{{> partial}}`, `{{img name …}}` (its `alt="…"` is translated), `{{icon name}}`, and the pairs `{{#flag}}…{{/flag}}` and `{{^flag}}…{{/flag}}`, whose words are translated and which may move only as a whole;
@@ -30,7 +30,7 @@ Folders are named by the language's `code` (`de`, `pt_BR`, `zh_CN`). Addresses u
 6. Use the glossary for your language, `i18n/glossary/<code>.json` in the launcher's repository, and the launcher's own words for anything it names (a button, a page, a setting): `grep -A1 '<source>Find the mod that breaks it</source>' i18n/launcher/<code>.ts` in the launcher's repository. The launcher, its installer and the site say the same thing the same way.
 7. A translated privacy page starts its body with a `<p class="legal-note">` that says the English is the one that applies. The build puts it at the head of the page, and writes one from `privacy.english` in site.json if it is missing.
 
-The changelog's release notes come from GitHub in English. A translated changelog shows them as they are, under a line that says so, and with `lang="en"` for screen readers. The sign-in, account, year in Portal and admin pages are English only.
+The changelog's release notes come from GitHub in English. A translated changelog shows them as they are, under a line that says so, and with `lang="en"` for screen readers. The sign-in, account, year in Portal, admin, invite and status pages and the guide to finding what broke a modpack are English only: their scripts, or the server, write whole English sentences into them.
 
 ## The shared words: site.json
 
@@ -65,6 +65,8 @@ The language picker in the footer, and behind the globe in the bar, sends a visi
 All of this runs in Vercel's routing, before a page is sent, so it costs a visitor nothing. The redirects and the cookie come from `rules()` in `tools/_i18n.mjs`, which writes them for exactly the pages that were built, so a visitor is never sent to a page that is not there. Vercel reads `vercel.json` before it builds, so `node build.mjs` on your own computer writes them into `vercel.json`: commit it with the translations. A build on Vercel checks the committed rules, and stops if one would send somebody to a page it does not have; the check on GitHub stops if they are behind.
 
 ## Type
+
+The biggest lines on the home page are sized for the English. `src/css/home.css` ends with how much smaller a language's longer line is drawn (`--fit`, `--fit-push`, `--fit-last`); look at the home page on a computer and on a phone after changing one of those lines.
 
 Russian pages load the Cyrillic of Inter and JetBrains Mono, and Oswald for headings, since Anton has no Cyrillic (`tools/fonts.mjs` says why Oswald). Chinese, Japanese and Korean pages use the system's own fonts, with no letter-spacing or capitals forced on them. Each script's rules are in `src/css/_latn.css`, `_cyrl.css` and `_cjk.css`, and only its own pages load them (`site-latn.css` and the others), so an English page loads nothing more.
 
