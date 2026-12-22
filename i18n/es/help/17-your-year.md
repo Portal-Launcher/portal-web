@@ -1,4 +1,4 @@
-source: 2fd8fc04
+source: 37e007ab
 title: Tu año: estadísticas de juego
 seo: Tus estadísticas de Minecraft en Portal Launcher
 section: Tu juego
@@ -66,7 +66,7 @@ No tiene nada que ver con tus estadísticas de juego: puedes tener activada una 
 - **En el launcher:** **Ajustes**, luego **Cuenta**, luego **Ayudar a mejorar Portal**.
 - **En esta web:** **Help make Portal better** (Ayudar a mejorar Portal) en [la página de tu cuenta](/account), en **Privacy** (Privacidad).
 
-Una cuenta de antes de que Portal lo preguntara tenía un solo interruptor para las dos cosas, y conserva lo que elegiste con él. Si nunca tocaste ese interruptor, todavía se te preguntará.
+Una cuenta de antes de que Portal lo preguntara tenía un solo interruptor para las dos cosas, y sigue con lo que este decía. Si ese interruptor estaba activado, eso cuenta como tu sí, aunque nunca lo hayas tocado.
 
 {{/release.asksHelp}}## Eliminar lo que se ha recogido
 

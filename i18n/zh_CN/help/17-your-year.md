@@ -1,4 +1,4 @@
-source: 2fd8fc04
+source: 37e007ab
 title: 你的年度回顾：游戏统计
 seo: Portal Launcher 里的 Minecraft 统计
 section: 你的游戏
@@ -66,7 +66,7 @@ Portal 只会在首次设置时问你一次，而且不会替你预先选好。�
 - **在启动器里：** **设置**，然后 **账户**，然后 **帮助 Portal 变得更好**。
 - **在这个网站上：** [你的账户页面](/account)上 **Privacy**（隐私）下的 **Help make Portal better**（帮助 Portal 变得更好）。
 
-在 Portal 开始询问之前就有的账户，两项共用一个开关，会保留你当时用它做的选择。如果你从没动过那个开关，Portal 还会来问你。
+在 Portal 开始询问之前就有的账户，两项共用一个开关，之后仍然沿用它当时的状态。如果那个开关当时是打开的，就算作你已经同意，即使你从没动过它。
 
 {{/release.asksHelp}}## 删除已收集的内容
 

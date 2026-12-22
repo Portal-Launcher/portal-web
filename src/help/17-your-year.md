@@ -65,7 +65,7 @@ It has nothing to do with your play statistics: either can be on without the oth
 - **In the launcher:** **Settings**, then **Account**, then **Help make Portal better**.
 - **On this website:** **Help make Portal better** on [your account page](/account), under **Privacy**.
 
-An account from before Portal asked had one switch for both, and keeps what you chose with it. If you never touched that switch, you are still to be asked.
+An account from before Portal asked had one switch for both, and goes on with what it said. If that switch was on, that counts as your yes, even if you never touched it.
 
 {{/release.asksHelp}}## Delete what was gathered
 
