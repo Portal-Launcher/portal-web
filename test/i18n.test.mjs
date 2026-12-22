@@ -78,7 +78,8 @@ test("every language's site.json has only the English's keys, and nothing in it 
 });
 
 test("a word that changes with a number has each form its language needs", () => {
-  assert.deepEqual(forms(LANGS.find((L) => L.code === "ru")), ["few", "many", "one", "other"]);
+  // which order they are listed in is the Node version's own
+  assert.deepEqual(forms(LANGS.find((L) => L.code === "ru")).sort(), ["few", "many", "one", "other"]);
   assert.deepEqual(forms(LANGS.find((L) => L.code === "ja")), ["other"]);
   const ru = LANGS.find((L) => L.code === "ru");
   const w = words(ru, { "pal.results.one": "%1 результат", "pal.results.other": "%1 результата" }, english.strings);
