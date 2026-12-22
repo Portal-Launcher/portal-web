@@ -29,9 +29,8 @@ const nice = (id) => {
 const sum = (o) => Object.values(o ?? {}).reduce((a, b) => a + b, 0),
   top = (o) => Object.entries(o ?? {}).sort((a, b) => b[1] - a[1])[0];
 
-/** Play statistics on or off, and helping make Portal better left as it stands: `stats` alone means both to the service. */
-const keep = (on) =>
-  api("/me", { method: "PATCH", body: { stats: on, ...(typeof who.prefs.help === "boolean" ? { help: who.prefs.help } : {}) } });
+/** Play statistics on or off, and helping make Portal better left as it stands at the service: `stats` alone means both. */
+const keep = (on) => api("/me", { method: "PATCH", body: { stats: on, ...(who.prefs.help === undefined ? {} : { help: null }) } });
 
 async function stop() {
   if (

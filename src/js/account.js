@@ -323,12 +323,17 @@ addEventListener("focusout", (e) => {
 // has answered, which is off.
 const asksHelp = who.prefs.help !== undefined;
 $("[data-help]").hidden = !asksHelp;
+/** Every switch as the service last said it, except one that is being changed. */
+const showPrefs = () => {
+  for (const s of $$("[data-pref]"))
+    if (!s.dataset.busy) s.setAttribute("aria-checked", who.prefs[s.dataset.pref] === (s.dataset.on ?? true));
+};
+showPrefs();
 for (const s of $$("[data-pref]")) {
   const key = s.dataset.pref,
     on = s.dataset.on ?? true,
     off = s.dataset.off ?? false;
   const set = (v) => s.setAttribute("aria-checked", v === on);
-  set(who.prefs[key]);
   s.addEventListener("click", async () => {
     const next = s.getAttribute("aria-checked") === "true" ? off : on;
     if (
@@ -346,10 +351,13 @@ for (const s of $$("[data-pref]")) {
     s.dataset.busy = "1";
     s.setAttribute("aria-disabled", "true");
     try {
-      // `stats` alone means both, as pages and launchers from before the second switch send it
-      const along = key === "stats" && typeof who.prefs.help === "boolean" ? { help: who.prefs.help } : {};
-      await api("/me", { method: "PATCH", body: { [key]: next, ...along } });
-      who.prefs[key] = next;
+      // `stats` alone means both, as pages and launchers from before the second switch send it. `null` leaves the
+      // other as it stands at the service: what this page remembers of it may have been changed elsewhere since.
+      const along = key === "stats" && asksHelp ? { help: null } : {};
+      const said = await api("/me", { method: "PATCH", body: { [key]: next, ...along } });
+      Object.assign(who.prefs, said?.prefs ?? { [key]: next });
+      delete s.dataset.busy;
+      showPrefs();
       note($("[data-pref-note]"), "Saved.", "good");
     } catch (e) {
       set(who.prefs[key]);
