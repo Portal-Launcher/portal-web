@@ -46,7 +46,7 @@ css: pages
 
 {{#accounts}}
 <h2>Your Portal account</h2>
-<p>A Portal account is your Minecraft account: there is no password and no email address. Signing in proves to Portal that you own the Minecraft account, without your Microsoft or Minecraft sign-in ever being sent to Portal.{{#config.microsoft}} On the website you can also sign in with Microsoft, by typing a code at microsoft.com/link. Then Microsoft hands Portal's service a sign-in that only works with Xbox Live. The service uses it once, to ask Minecraft's services which Minecraft account is yours, and does not keep it.{{/config.microsoft}}</p>
+<p>A Portal account is your Minecraft account: there is no password and no email address. Signing in proves to Portal that you own the Minecraft account, without your Microsoft or Minecraft sign-in ever being sent to Portal.{{#config.microsoft}} On the website you can also sign in with Microsoft, by typing a code at microsoft.com/link. Then Microsoft hands this website's server a sign-in that only works with Xbox Live. The server uses it once, to ask Minecraft's services which Minecraft account is yours, and does not keep it.{{/config.microsoft}}</p>
 <div class="table"><table>
 <thead><tr><th>What is stored</th><th>Why</th></tr></thead>
 <tbody>
@@ -93,7 +93,7 @@ css: pages
 <tr><td>A friend request to a player who has no account</td><td>90 days.</td></tr>
 <tr><td>The admin log</td><td>365 days.</td></tr>
 <tr><td>Friends, requests, blocks and what you sync</td><td>Until you remove them or delete your account.</td></tr>
-<tr><td>That you took somebody off your friends list, by ID only, so that an older yes of yours (such as bringing over your Modrinth friends) does not bring them back</td><td>Until you are friends again, or one of you deletes their account.</td></tr>
+<tr><td>That you took somebody off your friends list, blocked or declined them, by ID only, so that bringing over your Modrinth friends before that does not bring them back</td><td>Only while Modrinth friends you brought over are still waiting, until you are friends again, or until you delete your account.</td></tr>
 <tr><td>Play statistics</td><td>Until you delete them or delete your account.</td></tr>
 <tr><td>The account itself</td><td>Until you delete it.</td></tr>
 <tr><td>Daily totals</td><td>Kept. They are counts, with no names in them.</td></tr>
@@ -114,7 +114,7 @@ css: pages
 
 <h2>Removing it</h2>
 <p>In <a class="link" href="/account">your account</a>: download what is stored about you as one file, sign out any device, or delete the account. The file holds your account, your signed-in devices, a connected Modrinth account, your friends, requests and blocks, the lists you sync and your statistics. Synced config files are listed in it by fingerprint and size, not included.</p>
-<p>Deleting removes the account, its sign-ins, friends, requests, what you sync and your statistics at once, and cannot be undone. Four things stay: your Minecraft ID, without your name, on the block list of anybody who blocked you, your Modrinth ID and name on the list of a friend who brought their Modrinth friends over, until they disconnect Modrinth, lines in the admin log that hold your ID or a search for your name, until they are 365 days old, and the daily totals, which have no names in them.</p>
+<p>Deleting removes the account, its sign-ins, friends, requests, what you sync and your statistics at once, and cannot be undone. Four things stay: your Minecraft ID, without your name, with anybody who blocked you, or who turned you down while Modrinth friends of theirs are still waiting, your Modrinth ID and name on the list of a friend who brought their Modrinth friends over, until they disconnect Modrinth, lines in the admin log that hold your ID or a search for your name, until they are 365 days old, and the daily totals, which have no names in them.</p>
 <p>A suspended account cannot sign in, so it cannot download or delete its data by itself. Write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a> and it is done for you.</p>
 {{/accounts}}
 
