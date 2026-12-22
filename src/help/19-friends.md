@@ -11,7 +11,7 @@ The **Friends** page shows the people you are friends with on Modrinth, your sha
 
 Friends come from your Modrinth account. Press **Sign in with Modrinth** on the Friends page. The sign-in page opens in your browser, and Portal gets back a token that it keeps on your PC.
 
-Sign out again from the same page, or from **Settings**, then **Accounts**.
+Sign out again from the same page, or from **Settings**, then **Account**.
 
 ## Who is playing
 
