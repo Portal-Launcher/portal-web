@@ -1,4 +1,4 @@
-source: 759867a5
+source: df33eb38
 title: Portalについて
 seo: Portal Launcherと、それを作っている人について
 keywords: 作者, 開発者, 誰が作った, 制作者, zambied, 連絡先, メール, お問い合わせ, オープンソース, 無料, 寄付, 会社, discord
@@ -34,8 +34,8 @@ css: pages
 
 <h2 id="signing">コード署名</h2>
 {{#config.signPath}}<p>無料のコード署名は<a class="link" href="https://about.signpath.io">SignPath.io</a>が提供し、証明書は<a class="link" href="https://signpath.org">SignPath Foundation</a>が発行しています。どのファイルに署名するか、リリースをどうビルドするか、私が各リリースをどう承認するかは、<a class="link" href="/code-signing">コード署名ポリシー</a>にあります。</p>{{/config.signPath}}
-{{^config.signed}}<p>リリースにはまだ署名がないため、Windows SmartScreenはインストーラーを実行する前に確認してきます。ただし、今でも名前より確かなものを確認できます。1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開の場でビルドされ、各ファイルにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
-{{#config.signed}}<p>1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開の場でもビルドされ、各ファイルにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
+{{^config.signed}}<p>リリースにはまだ署名がないため、Windows SmartScreenはインストーラーを実行する前に確認してきます。ただし、今でも名前より確かなものを確認できます。1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開の場でビルドされ、完全版の各ダウンロードにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。小さなインストーラーには、代わりに<a class="link" href="/download">ダウンロードページ</a>にチェックサムがあります。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
+{{#config.signed}}<p>1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開の場でもビルドされ、完全版の各ダウンロードにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。小さなインストーラーには、代わりに<a class="link" href="/download">ダウンロードページ</a>にチェックサムがあります。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="Portalの概要">
 <dl>
