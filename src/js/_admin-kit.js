@@ -20,11 +20,14 @@ export const when = (ms) => (Date.now() - ms < 30 * DAY ? ago(ms) : date(ms));
 export const lasting = (ms) => ago(ms).replace(/^(.*) ago$/, "for $1");
 // The service keeps the moment somebody opened Portal first on their latest day, and its days start at midnight UTC. They
 // may have opened it again until that day was over, so where it spans two days on this clock, both are said.
-export const lastDay = (ms) => {
+export const LATE = "Games arrive hours later, or when the player next opens Portal, so the last days still grow.";
+export const lastDay = (ms, { exact = false } = {}) => {
   const midnight = (t) => new Date(t).setHours(0, 0, 0, 0),
     ago = (t) => Math.round((midnight(Date.now()) - midnight(t)) / DAY),
-    [n, least] = [ago(ms), ago(Math.min(Date.now(), Math.max(ms, Date.parse(iso(ms)) + DAY - 1)))],
+    end = Math.min(Date.now(), Math.max(ms, Date.parse(iso(ms)) + DAY - 1)),
+    [n, least] = [ago(ms), ago(end)],
     word = (d) => (d < 1 ? "today" : d === 1 ? "yesterday" : `${d} days ago`);
+  if (least >= 14 && exact) return `on ${dayOnly(ms)}${n === least ? "" : ` or ${dayOnly(end)}`}`;
   if (least >= 60) return `about ${Math.round(least / 30)} months ago`;
   if (least >= 14) return `about ${Math.round(least / 7)} weeks ago`;
   if (n === least) return word(n);
@@ -37,6 +40,9 @@ export const dayStarts = () => {
   const at = utcDay();
   return at.getHours() || at.getMinutes() ? at.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : null;
 };
+// the same for a day of a chart, which has the date it has in UTC
+export const eachStarts = () =>
+  dayStarts() ? `A day starts at ${dayStarts()}${utcDay().getTimezoneOffset() > 0 ? " the day before" : ""} on your clock.` : "";
 export const daySince = () => dayStarts() && `${dayStarts()}${utcDay().getDate() === new Date().getDate() ? "" : " yesterday"}`;
 // How a game ended, by the number its process left behind. Windows' own come as they are or without their sign.
 const ENDED = {
@@ -75,7 +81,8 @@ export const pct = (part, all) => {
   const p = all ? (part / all) * 100 : 0;
   return `${p && p < 9.95 ? p.toFixed(1) : Math.round(p)}%`;
 };
-export const share = (part, all) => (!all ? "Not known" : all < ENOUGH ? `${count(part)} of ${count(all)}` : pct(part, all));
+// "6 of 7" stays on one line
+export const share = (part, all) => (!all ? "Not known" : all < ENOUGH ? `${count(part)}\u00a0of\u00a0${count(all)}` : pct(part, all));
 
 // How a count or a share moved: 1 or -1 when it went up or down by a tenth or more and by more than such numbers swing
 // on their own, 0 when it moved by less than a tenth, and "?" when it moved but there is too little to tell by.

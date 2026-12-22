@@ -2,7 +2,9 @@
 import { bars } from "./_admin-charts.js";
 import { crashes, marks, settled, sum } from "./_admin-figures.js";
 import {
+  LATE,
   daySince,
+  eachStarts,
   DAY,
   change,
   count,
@@ -170,7 +172,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
         before = crashes(s.days.filter((d) => d.day >= from && d.day < start)),
         way = movedShare(since.n, since.of, before.n, before.of);
       rows.push([
-        old ? "Games crashed in the last 30 days" : "Games crashed since it came out",
+        `Games crashed ${start === end ? `on ${short(end)}` : `${short(start)} to ${short(end)}`}`,
         since.of ? share(since.n, since.of) : "None counted yet",
         since.of >= 50 ? `${count(since.n)} of ${count(since.of)}, any version` : since.of ? "on any version" : null,
       ]);
@@ -185,7 +187,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
           way > 0
             ? ["Crashing more than before", "is-bad"]
             : way < 0
-              ? ["Crashing less than before", "is-good"]
+              ? ["Crashing less so far", ""]
               : [way ? "No clear difference yet" : "About the same as before", ""];
     }
     release.hidden = false;
@@ -196,6 +198,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       all && last >= r.day ? h("div", { class: "meter", "aria-hidden": "true" }, h("i", { style: `width:${(its / all) * 100}%` })) : null,
       h("dl", {}, ...rows.map(([k, v, more]) => h("div", {}, h("dt", {}, k), h("dd", {}, v, more && h("small", {}, more))))),
       h("p", { class: `release__say ${verdict[1]}` }, verdict[0]),
+      h("p", { class: "release__late" }, LATE),
       h("a", { class: "link", href: "#statistics/crashes" }, "All crashes"),
     );
   }
@@ -217,7 +220,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
         { class: "bit__about" },
         ...say`About ${people(a / full.length)} opened Portal each day, `,
         change(moved(a, b), count(b / 30)),
-        ".",
+        `. ${eachStarts()}`,
       ),
       bars(
         shown.map((d) => ({

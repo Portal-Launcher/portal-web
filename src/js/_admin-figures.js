@@ -1,14 +1,15 @@
 // The figures behind Today and Statistics. Two kinds of day meet here. Who opened Portal, who is new, countries and PCs
 // go by UTC, as they happen. Games, hours, crashes and feature use go by each player's own day: launchers send them
-// every six hours, and the service adds up once a night (04:17 UTC) what came in before midnight UTC. An evening in
-// America is therefore in a night later, so a span ends two days back, on the last day that is in for everybody, and is
-// compared with the same number of such days before it.
+// six hours after the last time or when Portal is next opened, and the service adds up once a night (04:17 UTC) what came
+// in before midnight UTC. An evening in America is therefore in a night later, so a span ends two days back, and is
+// compared with the same number of days before it. Even those days still grow, by the games of people who have not opened
+// Portal since: LATE in _admin-kit.js says so wherever it matters.
 import { shaped } from "./_api.js";
 import { DAY, iso } from "./_admin-kit.js";
 
 const FRESH = 10 * 60_000,
   FULL = 50;
-// the last day whose games are in for every player, wherever they live
+// the last day whose games are in, wherever they were played, from everybody whose launcher has sent since
 export const settled = (now = Date.now()) => iso(now - 4.5 * 36e5 - 2 * DAY);
 const back = (day, n) => iso(Date.parse(day) - n * DAY);
 const between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
@@ -23,7 +24,8 @@ export function figures(call) {
   const kept = new Map();
   const once = (path, ...shape) => {
     const had = kept.get(path);
-    if (had && Date.now() - had.at < FRESH) return had.said;
+    // a new day has a count of its own: what was read before midnight UTC knows nothing of it
+    if (had && Date.now() - had.at < FRESH && iso(had.at) === iso(Date.now())) return had.said;
     const said = call(path).then((r) => shaped(r, ...shape));
     kept.set(path, { at: Date.now(), said });
     said.catch(() => kept.delete(path));

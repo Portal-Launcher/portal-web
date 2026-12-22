@@ -85,6 +85,7 @@
 .release dt { color: var(--muted); font-size: 14px; } .release dd { margin: 3px 0 0; font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; }
 .release dd small { display: block; margin-top: 2px; font: 400 13.5px/1.4 var(--sans); color: var(--muted); }
 .release__say { padding: 13px 0 14px; border-top: 1px solid var(--line); font-weight: 600; line-height: 1.4; }
+.release__late { margin: -8px 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 .release__say.is-good { color: var(--positive); } .release__say.is-bad { color: var(--danger); }
 .meter { display: block; height: 4px; border-radius: 2px; background: var(--pressed); overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 2px; background: var(--mark); }
@@ -219,7 +220,7 @@
   .adm__menu { margin-bottom: 20px; }
   .adm__top h1 { font-size: 34px; } .saying { font-size: 19px; } .lead-n .saying { font-size: 18px; padding: 0; border: 0; }
   .lead-n { grid-template-columns: minmax(0, 1fr); margin-top: 20px; } .lead-n__n { font-size: 56px; }
-  .adm__top:has(.face) h1 { font-size: 28px; } .adm__top:has(.face) .stamp { display: none; }
+  .adm__top:has(.face) h1 { font-size: 28px; } .adm__top:has(.face) .stamp:not(.is-word) { display: none; }
   .bit { margin-top: 40px; } .adm__menu small span { display: none; }
   .bit .yeartabs { max-width: 100%; } .bit .yeartabs button { padding-inline: 10px; white-space: nowrap; }
   .parts { gap: 20px; width: 100%; } .bar-l > div { max-width: 100%; }

@@ -8,7 +8,8 @@ import {
   change,
   choose,
   count,
-  dayStarts,
+  LATE,
+  eachStarts,
   empty,
   facts,
   fold,
@@ -97,7 +98,7 @@ export function statistics({ call, box, title, figures }) {
       if (t !== turn) return;
       // whose days these are: see _admin-figures.js
       const theirs = page in { features: 1, crashes: 1, games: 1 };
-      note.textContent = `${short(f.from)} to ${short(f.to)}${theirs ? ", by each player's own day" : dayStarts() ? `. A day starts at ${dayStarts()} on your clock` : ""}.${f.before ? ` Compared with the ${many(f.n, "day")} before.` : ""}${page === "players" ? "" : " Lists also have what came in since."}`;
+      note.textContent = `${short(f.from)} to ${short(f.to)}${theirs ? ", by each player's own day" : ""}.${theirs || !eachStarts() ? "" : ` ${eachStarts()}`}${f.before ? ` Compared with the ${many(f.n, "day")} before.` : ""} Lists also have what came in since.`;
       main.replaceChildren(...made.flat().filter(Boolean));
     } catch (e) {
       if (t === turn && !main.children.length) main.replaceChildren(empty("The statistics could not be read just now."));
@@ -143,7 +144,7 @@ export function statistics({ call, box, title, figures }) {
           "Every account, whether they played or not.",
           bars(all.map(day("active", people)), {
             ...{ caption: "People who opened Portal", height: 230, marks: marks(releases, all) },
-            about: (i) => dayOf(all[i], releases, f.to),
+            about: (i) => dayOf(all[i], releases, f.to, to("crashes")),
           }),
         ),
         adoption(f, daily?.days ?? []),
@@ -155,7 +156,7 @@ export function statistics({ call, box, title, figures }) {
           ),
           part(
             "Hours played each day",
-            `${KEEP} By their own day; a hollow one is still coming in.`,
+            `${KEEP} By their own day. ${LATE}`,
             bars(
               played.map((d) => ({
                 ...{ label: short(d.day), long: long(d.day), open: d.day > f.to },
@@ -168,8 +169,10 @@ export function statistics({ call, box, title, figures }) {
               "p",
               { class: "bit__about" },
               ...say`${hours(time)} in all, `,
-              change(moved(time, wasTime, { n: sum(days, "plays"), was: before && sum(before, "plays") }), before && hours(wasTime)) ??
-                "in this time",
+              change(
+                moved(time, wasTime, { n: sum(days, "plays"), was: before && sum(before, "plays"), slack: f.slack }),
+                before && hours(wasTime),
+              ) ?? "in this time",
               ".",
             ),
           ),
@@ -311,6 +314,7 @@ export function statistics({ call, box, title, figures }) {
               ...say`${count(c.n)} of ${count(c.of)} games`,
               ...(b?.of ? [", ", change(way, share(b.n, b.of), { better: -1 })] : []),
               ". ",
+              ...(causes[0] || s.sum.fixTried ? ["Counting what came in since, "] : []),
               ...(causes[0] ? say`${causes[0].title || causes[0].key} is blamed most, ${many(causes[0].n, "time")}. ` : []),
               ...(s.sum.fixTried
                 ? say`Fix it worked ${share(s.sum.fixed, s.sum.fixTried)}${words(s.sum.fixTried < 50 ? " times" : " of the time")}.`
@@ -318,7 +322,7 @@ export function statistics({ call, box, title, figures }) {
             ),
         part(
           "Crashes each day",
-          `${HELP}${alone ? ` ${many(alone, "more crash", "more crashes")} came from people who keep no statistics, and ${alone === 1 ? "is" : "are"} not in the share.` : ""}`,
+          `${HELP} ${LATE}${alone ? ` ${many(alone, "more crash", "more crashes")} came from people who keep no statistics, and ${alone === 1 ? "is" : "are"} not in the share.` : ""}`,
           bars(
             shown.map((d) => {
               const of = told(d, d.plays),
@@ -391,9 +395,12 @@ export function statistics({ call, box, title, figures }) {
           count(time / 3600),
           "hours played",
           ...say`in ${many(plays, "game")}, `,
-          change(moved(time, was, { n: plays, was: before && sum(before, "plays") }), before && hours(was)) ?? "in this time",
+          change(moved(time, was, { n: plays, was: before && sum(before, "plays"), slack: f.slack }), before && hours(was)) ??
+            "in this time",
           ". ",
-          ...(packs[0] && packs[0].n >= 10 ? say`${packs[0].title || packs[0].key} leads the packs with ${hours(packs[0].seconds)}.` : []),
+          ...(packs[0] && packs[0].n >= 10
+            ? say`Counting what came in since, ${packs[0].title || packs[0].key} leads the packs with ${hours(packs[0].seconds)}.`
+            : []),
         ),
         part(
           "Packs",
@@ -555,18 +562,23 @@ const changed = (f, list, r) => {
   return change(moved(r.n, was, { slack: f.slack }), was != null ? count(was) : null, { better: 0, short: true }) ?? "";
 };
 // These lists count a person once a day, so one who comes every day is many; the test goes by people (`visits`).
+// One who is new and comes every day moves a share by as much as the span has days, so three of them are no news yet.
 // a share moves on its own: when everybody plays more, no country's or mod's share has to
-const shifted = (n, of, was, before, visits) =>
+const shifted = (n, of, was, before, { visits, n: days }) =>
   was == null || !before
     ? ""
-    : change(movedShare(n / visits, of / visits, was / visits, before / visits), share(was, before), { better: 0, short: true });
+    : change(
+        Math.abs(n - (of * was) / before) <= 3 * days ? "?" : movedShare(n / visits, of / visits, was / visits, before / visits),
+        share(was, before),
+        { better: 0, short: true },
+      );
 // Everything known of one day, for the line under a chart. Games are added up the night after.
-function dayOf(d, releases, to) {
+function dayOf(d, releases, to, crashed) {
   const out = releases.filter((r) => r.day === d.day).map((r) => r.version),
     of = told(d, d.plays);
   return [
     h("b", {}, `${long(d.day)}. `),
-    ...say`${people(d.active ?? 0)} opened Portal, ${count(d.new ?? 0)} of them new. `,
+    ...say`${people(d.active ?? 0)} opened Portal${words(d.day === iso(Date.now()) ? " so far" : "")}, ${count(d.new ?? 0)} of them new. `,
     ...(d.plays
       ? [
           // who opened Portal goes by UTC, games by the day it was where they were played
@@ -578,8 +590,8 @@ function dayOf(d, releases, to) {
       : [d.day > to ? "Its games are still coming in. " : "No games counted. "]),
     out.length ? `${out.length > 1 ? `${out.slice(1).reverse().join(", ")} and ${out[0]}` : out[0]} came out. ` : "",
     // where to go on from here: the newest people first, and what crashed
-    d.new ? h("a", { class: "link", href: "#people/new" }, "Who is new") : "",
-    d.crashes ? [" ", h("a", { class: "link", href: "#statistics/crashes" }, "What crashes")] : "",
+    d.new ? h("a", { class: "link", href: "#people/new" }, "The newest people") : "",
+    d.crashes && crashed ? [" ", h("a", { class: "link", href: crashed }, "What crashes")] : "",
   ].flat();
 }
 // one of the service's lists as it is: a name, how many, what share of all of them, and how that moved. Where a
@@ -591,7 +603,7 @@ function counted(what, f, list, name, unit, nothing) {
     moves = (r) => {
       const was = f.was(list, r.key);
       if (unit) return changed(f, list, r);
-      return shifted(r.n, all, was, before, f.visits);
+      return shifted(r.n, all, was, before, f);
     };
   return sheet({
     label: what,
