@@ -520,7 +520,9 @@ async function held() {
       { class: "note-line" },
       "Friends, sign-ins and Modrinth can be changed on this page, statistics on ",
       h("a", { class: "link", href: "/stats" }, "your year"),
-      ", and what you sync in the launcher's settings. Deleting the account removes all of it.",
+      ", and what you sync in the launcher's settings. When an admin looks at one account, that look is written down. Deleting the account removes all of this; ",
+      h("a", { class: "link", href: "/privacy" }, "the privacy page"),
+      " names the few traces that stay with others.",
     ),
   );
 }
