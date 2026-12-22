@@ -101,6 +101,7 @@ async function atDoor(state) {
   const able = canPasskey(),
     has = state.keys.length > 0;
   $("[data-door-again]").hidden = true;
+  $("h2", door).textContent = has ? "Show your passkey" : "Add your passkey";
   $("[data-door-about]").textContent = !able
     ? "This page asks for a passkey, and this browser cannot use one. Open it in another browser or on another device."
     : has
