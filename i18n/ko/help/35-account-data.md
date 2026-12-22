@@ -1,0 +1,52 @@
+source: 1f664e8d
+title: 계정 데이터 다운로드하거나 삭제하기
+seo: Portal Launcher 데이터 다운로드하거나 삭제하기
+section: 도움말과 안전
+description: Portal이 내 계정에 대해 저장하는 모든 것을 파일 하나로 받거나, 통계만 삭제하거나, 계정 전체를 삭제하세요.
+keywords: 계정 삭제, 회원 탈퇴, 탈퇴, 계정 해지, 내 데이터 삭제, 지우기, 내 데이터 다운로드, 데이터 내보내기, 개인정보 열람, 데이터 요청, gdpr, 잊힐 권리, 통계 삭제, 저장되는 정보
+needs: accounts
+---
+여기 나오는 것은 모두 [내 계정 페이지](/account)의 **Your data**(내 데이터)에 있어요. 웹사이트에 로그인해야 해요. [내 Portal 계정](/help/portal-account#sign-in-to-the-website)을 보세요.
+
+## 저장된 것 보기
+
+[개인정보 보호 페이지](/privacy)에 계정 서비스가 보관하는 것이 나와 있고, [Portal이 보내는 것과 받는 곳](/help/what-is-sent#the-portal-account-service)에도 런처가 통신하는 다른 모든 것과 나란히 같은 목록이 있어요.
+
+## 내 데이터 다운로드하기
+
+**Download my data**(내 데이터 다운로드)를 누르세요. Portal이 나에 대해 저장하는 모든 것이 담긴 파일 하나를 브라우저가 저장해요.
+
+다운로드해도 아무것도 바뀌지 않아요. 원하는 만큼 몇 번이든 다운로드할 수 있어요.
+
+## 통계만 삭제하기
+
+플레이 기록만 지우고 싶다면 계정을 삭제하지 않아도 돼요.
+
+1. [나의 한 해](/stats)를 여세요.
+2. 맨 아래의 **Delete my statistics**(내 통계 삭제)를 누르세요.
+
+지금까지 모은 모든 해의 기록이 지워지고, 되돌릴 수 없어요. 새로 기록되는 것도 막으려면 **Turn statistics off**(통계 끄기)를 누르세요. [나의 한 해](/help/your-year)를 보세요.
+
+## 계정 삭제하기
+
+1. 계정 페이지의 **Your data**(내 데이터) 아래에서 **Delete my account**(내 계정 삭제)를 누르세요.
+2. 안내를 읽어 보세요. 확인을 위해 내 Minecraft 이름을 입력하세요.
+3. **Delete everything**(모두 삭제)을 누르세요.
+
+친구, 동기화한 설정, 통계가 모든 곳에서 한 번에 지워져요. 되돌릴 수 없어요.
+
+## 삭제해도 그대로인 것
+
+- **내 Minecraft 계정.** Microsoft와 Mojang의 것이라서 Portal이 바꿀 수 없어요.
+- **내 인스턴스와 세계.** 내 PC에 있는 파일이에요. 이것들도 지우고 싶다면 [Portal 업데이트하거나 제거하기](/help/update-or-remove)를 보세요.
+- **내 Modrinth 계정.** Modrinth의 친구와 공유 팩은 Modrinth가 보관해요. 계정 페이지에서 Modrinth 연결을 끊으면 Portal이 내 Modrinth ID와 이름을 잊고, Modrinth 자체에서는 아무것도 바뀌지 않아요.
+
+## 더 작은 방법
+
+아무것도 삭제할 필요가 없을 수도 있어요.
+
+- 친구에게 보이지 않으려면 **Show friends what I'm doing**(친구에게 내 활동 보여 주기)를 끄세요.
+- 요청을 막으려면 **Friend requests**(친구 요청)를 끄세요.
+- 더 이상 쓰지 않는 PC의 로그인을 끝내려면 **Where you're signed in**(로그인한 곳)을 이용하세요.
+
+세 가지 모두 계정 페이지에 있어요. [내 Portal 계정](/help/portal-account)에 자세히 나와 있어요.

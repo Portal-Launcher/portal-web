@@ -1,0 +1,3 @@
+/* site.css, for a page in Chinese, Japanese or Korean (i18n/README.md) */
+@import "./site.css";
+@import "./_cjk.css";

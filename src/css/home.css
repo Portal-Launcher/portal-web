@@ -36,7 +36,7 @@
 }
 /* the morning stays bright: only the air behind the words is a deeper blue */
 .beat--dawn .beat__in::before { content: ""; position: absolute; z-index: -1; left: -14vw; top: 50%; width: 74vw; height: 88vh; transform: translateY(-50%); background: radial-gradient(closest-side, rgb(18 28 66 / .3), rgb(20 32 74 / .2) 52%, transparent); pointer-events: none; }
-.beat--push h2 { font-size: clamp(36px, min(4.2vw, 8vh), 78px); line-height: 1.02; }
+.beat--push h2 { font-size: calc(var(--fit-push, 1) * clamp(36px, min(4.2vw, 8vh), 78px)); line-height: 1.02; }
 /* how long each part holds; words taller than the window scroll through it first (--tall, _night.js) */
 .beat { --hold: 100vh; } .beat--open { --hold: 135vh; } .beat--home { --hold: 100vh; } .beat--play { --hold: 114vh; } .beat--join { --hold: 112vh; }
 .beat--whole { --hold: 40vh; } .beat--push { --hold: 118vh; } .beat--crash { --hold: 118vh; } .beat--dawn { --hold: 150vh; }
@@ -64,7 +64,7 @@
 
 .step__copy { justify-content: center; }
 .step__copy > * { max-width: min(620px, 46vw); }
-.step__copy h1 { font-size: clamp(64px, min(11.4vw, 21vh), 196px); line-height: .94; margin-left: -.02em; }
+.step__copy h1 { font-size: calc(var(--fit, 1) * clamp(64px, min(11.4vw, 21vh), 196px)); line-height: .94; margin-left: -.02em; }
 /* what Portal is, in plain words, over the big line: the first thing a newcomer reads */
 .step__copy .lead { margin-top: 26px; color: var(--muted); }
 .step__go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
@@ -122,7 +122,7 @@
   .step__copy { justify-content: flex-end; padding-bottom: 66px; } .step__meta .wide { display: none; }
   .beat__in > *, .beat__in h2 { max-width: 100%; }
   /* small enough that the portal above keeps the top half of the window */
-  .step__copy h1 { font-size: clamp(50px, 14.5vw, 104px); }
+  .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(50px, 14.5vw, 104px)); }
   .step__copy .lead { margin-top: 14px; font-size: 15.5px; line-height: 1.5; }
   .step__go { margin-top: 22px; }
   .step__go .btn { flex: 1 1 auto; }
@@ -199,7 +199,7 @@
 .last__valley img { object-fit: cover; object-position: 60% 50%; transform-origin: 66% 42%; }
 .last .step__portal { transition-duration: 900ms; }
 .last__art { --bot: linear-gradient(#000 0 0) bottom / 100% var(--edge) no-repeat; }
-.last h2 { font-size: clamp(52px, min(7.4vw, 14vh), 132px); line-height: .96; }
+.last h2 { font-size: calc(var(--fit-last, 1) * clamp(52px, min(7.4vw, 14vh), 132px)); line-height: .96; }
 .home .foot { border-top: 0; }
 
 @media (max-width: 900px) {
@@ -259,7 +259,7 @@
 @media (max-width: 900px) { .mods__shot { mask-image: linear-gradient(90deg, #000 82%, transparent); } .mods__shot img { width: 160vw; } }
 /* A short window: the opening's words draw smaller and sit closer, so they still fit and the opening still plays. */
 @media (max-height: 640px) {
-  .step__copy h1 { font-size: clamp(40px, min(11.4vw, 17vh), 196px); }
+  .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(40px, min(11.4vw, 17vh), 196px)); }
   .step__copy .lead { margin-top: 14px; }
   .step__go { margin-top: 18px; } .step__meta { margin-top: 12px; }
 }
@@ -269,13 +269,13 @@
   /* the bar has the same switch */
   .step__sound { display: none; }
   .step__copy { padding-bottom: 20px; }
-  .step__copy h1 { font-size: clamp(38px, min(22vw, 10vh), 130px); }
+  .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(38px, min(22vw, 10vh), 130px)); }
   .step__copy .lead { margin-top: 8px; font-size: 14.5px; line-height: 1.42; }
   .step__go { gap: 8px; } .step__go .btn { padding-block: 12px; }
   .step__go { margin-top: 14px; } .step__meta { margin-top: 10px; font-size: 12.5px; }
 }
 @media (min-width: 861px) and (max-height: 520px) {
-  .step__copy h1 { font-size: clamp(40px, min(11.4vw, 13vh), 196px); }
+  .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(40px, min(11.4vw, 13vh), 196px)); }
   .step__copy .lead { margin-top: 10px; font-size: 16px; }
   .step__go { margin-top: 14px; } .step__meta { margin-top: 10px; }
 }
@@ -306,16 +306,16 @@
 @media (min-width: 861px) { .is-plain .beat::before, html:not(.js) .beat::before { background-attachment: fixed; } }
 /* short windows: the same scenes, set a little smaller, so each still fits */
 @media (min-width: 861px) {
-  .beat--push h2 { font-size: clamp(34px, min(3.9vw, 7.2vh), 76px); }
+  .beat--push h2 { font-size: calc(var(--fit-push, 1) * clamp(34px, min(3.9vw, 7.2vh), 76px)); }
   .beat--push .beat__in { padding-bottom: 22px; } .beat--push .piece--push { margin-top: 20px; } .beat--push .beat__fine { margin-top: 14px; } .beat--push .lead { margin-top: 14px; }
 }
 @media (min-width: 861px) and (max-height: 760px) {
-  .step__copy h1 { font-size: clamp(56px, min(10vw, 17vh), 130px); } .step__copy .lead { margin-top: 16px; font-size: 16px; line-height: 1.5; } .step__go { margin-top: 20px; } .step__copy .step__meta { margin-top: 12px; font-size: 13px; }
+  .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(56px, min(10vw, 17vh), 130px)); } .step__copy .lead { margin-top: 16px; font-size: 16px; line-height: 1.5; } .step__go { margin-top: 20px; } .step__copy .step__meta { margin-top: 12px; font-size: 13px; }
   .step__copy > * { max-width: 48vw; } .beat__in { padding-top: calc(var(--bar) + 6px); padding-bottom: 20px; }
   .beat__in h2 { font-size: clamp(38px, min(5vw, 9vh), 72px); } .beat__in .lead { margin-top: 12px; font-size: 16px; } .piece { margin-top: 18px; } .beat__fine { margin-top: 12px; font-size: 13.5px; }
 }
 @media (max-width: 860px) {
-  .home .last { padding-block: 70px 34px; align-items: flex-end; } .home .last h2 { font-size: clamp(30px, 10.6vw, 92px); white-space: nowrap; } .last .last__art { --edge: 42px; }
+  .home .last { padding-block: 70px 34px; align-items: flex-end; } .home .last h2 { font-size: calc(var(--fit-last, 1) * clamp(30px, 10.6vw, 92px)); white-space: nowrap; } .last .last__art { --edge: 42px; }
   /* a tablet held upright has room to spare: the launcher's pieces keep their size */
   .beat__in > .piece { max-width: 540px; }
 }
@@ -325,3 +325,21 @@
 }
 @media (min-width: 861px) and (max-height: 620px) { .is-live .beat--push .beat__fine { display: none; } }
 @media (min-width: 600px) and (max-width: 860px) { .beat__in > .piece--rows { grid-template-columns: 1fr 1fr; max-width: none; } }
+
+/* The three biggest lines are drawn for the English. A longer one in another language is drawn smaller, by as much as it
+   is longer, so its words stay whole and its scene still fits the window. */
+html:not([lang="en"]) .step__copy h1 { max-width: none; white-space: nowrap; }
+html:not([lang="en"]) .last h2 { hyphens: none; overflow-wrap: normal; }
+:root:lang(es) { --fit: .67; --fit-push: .94; }
+:root:lang(pt) { --fit: .88; --fit-push: .94; }
+:root:lang(fr) { --fit: .73; --fit-push: .79; --fit-last: .88; }
+:root:lang(de) { --fit: .91; --fit-push: .78; --fit-last: .79; }
+:root:lang(ru) { --fit: .79; --fit-push: .68; --fit-last: .88; }
+:root:lang(ja) { --fit: .93; --fit-push: .8; }
+:root:lang(zh), :root:lang(ko) { --fit: .92; }
+@media (min-width: 861px) and (max-height: 760px) { html:not([lang="en"]) .beat--push h2 { font-size: calc(var(--fit-push, 1) * clamp(38px, min(5vw, 9vh), 72px)); } }
+@media (max-width: 860px) {
+  :root:lang(es) { --fit: .9; } :root:lang(pt), :root:lang(fr), :root:lang(de), :root:lang(ru), :root:lang(ja), :root:lang(zh), :root:lang(ko) { --fit: 1; }
+  /* here every scene's line is one size, so the longest is set by itself */
+  html:not([lang="en"]) .beat--push h2 { font-size: calc(var(--fit-push, 1) * clamp(38px, 11.4vw, 68px)); }
+}

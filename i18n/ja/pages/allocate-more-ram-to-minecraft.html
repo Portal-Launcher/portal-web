@@ -1,0 +1,72 @@
+source: a891a0a1
+title: Minecraftに割り当てるメモリ（RAM）を増やす方法
+seo: Minecraftのメモリ割り当てを増やす方法と必要な量の目安
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: マイクラ メモリ 割り当て, マイクラ メモリ 増やす, minecraft メモリ 割り当て 増やす, マイクラ メモリ 何gb, Mod メモリ 目安, マイクラ メモリ不足, マイクラ out of memory, xmx, jvm 引数, マイクラ java バージョン, curseforge メモリ 割り当て, allocate more ram to minecraft
+description: Minecraftのメモリを増やす方法を、公式ランチャー、Portal、CurseForge、Modrinth、Prismごとに説明。Modパックに必要な量と、バージョンごとのJavaも。
+lead: Minecraftに割り当てるメモリを増やすには、ランチャーの設定で最大メモリを上げます。普通のMinecraftなら2～4 GB、ほとんどのModパックは4～6 GB、大きなパックは6～8 GBが目安です。パソコンのメモリの半分は超えないようにしましょう。ゲームに必要な量より多く割り当てても、速くはなりません。
+group: fix
+order: 2
+card: Minecraftのメモリを増やす
+say: Modパックに必要な量と、ランチャーごとの設定場所。
+pic: c-memory
+picalt: Portalのパックの詳細。メモリが4 GBに設定されています。
+go: /help/memory-and-java|Portalのメモリ設定
+end: 量はPortalに任せることもできます。
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="Minecraftに割り当てるメモリの量">
+<h2 id="how-much">Minecraftに必要なメモリの量</h2>
+<table><thead><tr><th scope="col">遊ぶもの</th><th scope="col">ゲームに割り当てる量</th><th scope="col">パソコンのメモリ</th></tr></thead><tbody>
+<tr><th scope="row">普通のMinecraft、またはModが数個</th><td>2～4 GB</td><td>8 GB</td></tr>
+<tr><th scope="row">ほとんどのModパック</th><td>4～6 GB</td><td>12～16 GB</td></tr>
+<tr><th scope="row">大きなパック、または描画距離が長いとき</th><td>6～8 GB</td><td>16 GB以上</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>ランチャーごとの設定場所</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>「設定」、「Minecraft」、<strong>「ゲームのメモリ」。</strong>1つのパックだけなら、そのパックの「設定」タブの「Javaとメモリ」です。横におすすめの量が表示されます。</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>「起動構成」、「編集」、「その他のオプション」、<strong>「JVMの引数」（JVM arguments）。</strong>4 GBにするには、<code>-Xmx2G</code>を<code>-Xmx4G</code>に変えます。</dd></div>
+<div><dt>CurseForgeアプリ</dt><dd>設定（Settings）、Minecraft、<strong>メモリの割り当て（Allocated memory）。</strong>プロファイルごとのオプションで、別の量にすることもできます。</dd></div>
+<div><dt>Modrinth App</dt><dd>設定（Settings）、起動構成の既定のオプション（Default instance options）、<strong>割り当てるメモリ（Memory allocated）。</strong>または、起動構成ごとの設定で変えます。</dd></div>
+<div><dt>Prism Launcher</dt><dd>設定（Settings）、Java、<strong>最大メモリ割り当て（Maximum memory allocation）。</strong>または、起動構成ごとの設定で変えます。</dd></div>
+</dl>
+<p class="compare__note">項目の名前は、バージョンによって少し変わることがあります。2026年12月時点。</p>
+
+<h2>Portalのメモリの扱い</h2>
+<dl class="points">
+<div><dt>ほどよい量から始める</dt><dd>初めて起動したときに、パソコンのメモリに合わせて控えめな量を設定し、その数字を表示します。大きなパックでは、パソコンのメモリの半分までを目安に増やしてください。</dd></div>
+<div><dt>必要なパックにだけ多く</dt><dd>重いModパック1つにだけ専用の上限を設定し、ほかはそのままにできます。</dd></div>
+<div><dt>クラッシュの後にはボタンを</dt><dd>パックがメモリ不足になったときは、Portalがそう伝え、メモリを増やすか聞きます。</dd></div>
+<div><dt>プレイの前に確認</dt><dd>パソコンにそれだけの空きがないときは、Portalが確認し、少ない量で起動することを提案します。</dd></div>
+</dl>
+
+<h2>メモリが少なすぎる？ 多すぎる？</h2>
+<p><strong>少なすぎる：</strong>ゲームが<code>java.lang.OutOfMemoryError</code>で止まったり、Javaが空きを作るたびに数秒おきに一瞬固まったりします。</p>
+<p><strong>多すぎる：</strong>パソコン全体が遅くなったり、Javaが「insufficient memory for the Java Runtime Environment」と出して止まったりします。割り当てを減らしてください。どちらかわからないときは、<a class="link" href="/fix-minecraft-modpack-crash#read">ログを貼り付けて確かめられます</a>。</p>
+
+<h2>Minecraftのバージョンごとに必要なJava</h2>
+<p>メモリ不足とJavaのバージョン違いは、どちらもパックが起動しなくなるので混同しがちです。</p>
+<div class="compare" role="region" aria-label="Minecraftのバージョンごとに必要なJava" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1以降</th><td>Java 25</td></tr>
+<tr><th scope="row">1.20.5～1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">1.18～1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17と1.17.1</th><td>Java 16以降</td></tr>
+<tr><th scope="row">1.16.5以前</th><td>Java 8（古いModもこれを前提にしている）</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note"><a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>より、2026年12月。Portalは、バージョンごとに合ったJavaを自動で取得します。</p>
+
+<h2>よくある質問</h2>
+<h3>メモリを増やすとMinecraftのFPSは上がる？</h3>
+<p>足りていなかった場合だけです。足りていれば、それ以上増やしても変わりません。FPSを上げるには、描画距離を短くし、Sodiumのような軽量化Modを入れます。<a class="link" href="/help/runtime-boost">Portalのランタイムブースト</a></p>
+<h3>Mod入りのMinecraftにメモリ8 GBは足りる？</h3>
+<p>多くのパックでは足ります。ゲームに3～4 GBを割り当て、遊んでいる間はブラウザーを閉じておきましょう。とても大きなパックは厳しいです。</p>
+<h3>-Xmxとは？</h3>
+<p>Javaが使えるメモリの上限です。<code>-Xmx4G</code>は4 GBで、<code>-Xmx4096M</code>は同じ量をメガバイトで書いたものです。</p>
+</div>

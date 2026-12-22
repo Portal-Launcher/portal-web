@@ -107,7 +107,7 @@ You can see all of it, download it and delete it. See [Download or delete your a
 
 ## This website
 
-The website runs no trackers. Its fonts, pictures and sounds come from the site itself. The color and theme you pick are remembered in your own browser, and nowhere else.{{#accounts}} If you sign in to the website, it keeps one cookie for that sign-in, which the page's own scripts cannot read.{{/accounts}}{{^accounts}} It keeps no cookies.{{/accounts}} More on the [privacy page](/privacy).
+The website runs no trackers. Its fonts, pictures and sounds come from the site itself. The color and theme you pick are remembered in your own browser, and nowhere else.{{#accounts}} If you sign in to the website, it keeps one cookie for that sign-in, which the page's own scripts cannot read, and one more for the language you choose, if you choose one.{{/accounts}}{{^accounts}} Its only cookie holds the language you choose, and only if you choose one.{{/accounts}} More on the [privacy page](/privacy).
 
 ## Reading the code
 

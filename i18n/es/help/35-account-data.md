@@ -1,0 +1,52 @@
+source: 1f664e8d
+title: Descargar o eliminar los datos de tu cuenta
+seo: Descargar o eliminar tus datos de Portal Launcher
+section: Ayuda y seguridad
+description: Consigue en un solo archivo todo lo que Portal guarda sobre tu cuenta, elimina solo tus estadísticas o elimina la cuenta entera.
+keywords: eliminar cuenta, borrar cuenta, cerrar cuenta, borrar mis datos, eliminar mis datos, descargar mis datos, exportar mis datos, solicitud de datos, rgpd, gdpr, derecho al olvido, borrar estadísticas, qué datos se guardan
+needs: accounts
+---
+Todo esto está en [la página de tu cuenta](/account), en **Your data** (Tus datos). Necesitas haber iniciado sesión en el sitio web: consulta [Tu cuenta de Portal](/help/portal-account#sign-in-to-the-website).
+
+## Ver qué se guarda
+
+La [página de privacidad](/privacy) enumera lo que guarda el servicio de cuentas, y [Qué envía Portal, y a quién](/help/what-is-sent#the-portal-account-service) tiene la misma lista junto a todo lo demás con lo que se comunica el launcher.
+
+## Descargar tus datos
+
+Pulsa **Download my data** (Descargar mis datos). Tu navegador guarda un archivo con todo lo que Portal guarda sobre ti.
+
+Hacer esto no cambia nada. Puedes descargarlo tantas veces como quieras.
+
+## Eliminar solo tus estadísticas
+
+Si lo que quieres borrar es el registro de lo que has jugado, no tienes que eliminar la cuenta.
+
+1. Abre [tu año](/stats).
+2. Pulsa **Delete my statistics** (Eliminar mis estadísticas) al final.
+
+Se borran todos los años reunidos hasta ahora, y no se puede deshacer. Para que tampoco se registren otros nuevos, pulsa **Turn statistics off** (Desactivar las estadísticas). Consulta [Tu año](/help/your-year).
+
+## Eliminar tu cuenta
+
+1. En la página de tu cuenta, en **Your data** (Tus datos), pulsa **Delete my account** (Eliminar mi cuenta).
+2. Lee lo que dice. Escribe tu nombre de Minecraft para confirmar.
+3. Pulsa **Eliminar todo**.
+
+Esto borra tus amigos, tus ajustes sincronizados y tus estadísticas, en todas partes y a la vez. No se puede deshacer.
+
+## Lo que no toca la eliminación
+
+- **Tu cuenta de Minecraft.** Pertenece a Microsoft y Mojang, y Portal no puede cambiarla.
+- **Tus instancias y mundos.** Son archivos en tu PC. Consulta [Actualizar o quitar Portal](/help/update-or-remove) si también quieres que desaparezcan.
+- **Tu cuenta de Modrinth.** Los amigos y los packs compartidos de Modrinth los guarda Modrinth. Desconectar Modrinth en la página de tu cuenta hace que Portal olvide tu ID y tu nombre de Modrinth, y no cambia nada en el propio Modrinth.
+
+## Pasos más pequeños
+
+Puede que no necesites eliminar nada:
+
+- Para que tus amigos dejen de verte, desactiva **Show friends what I'm doing** (Mostrar a mis amigos lo que hago).
+- Para dejar de recibir solicitudes, desactiva **Friend requests** (Solicitudes de amistad).
+- Para cerrar una sesión en un PC que ya no usas, usa **Where you're signed in** (Dónde has iniciado sesión).
+
+Las tres cosas están en la página de tu cuenta. [Tu cuenta de Portal](/help/portal-account) las describe.

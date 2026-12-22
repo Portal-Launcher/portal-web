@@ -14,7 +14,7 @@ css: pages
 <ul>
 <li>No ads, no trackers, and nothing is sold or shared with advertisers.</li>
 {{^accounts}}<li>The launcher has no telemetry. It does not report what you do.</li>
-<li>This website sets no cookies and runs no analytics.</li>{{/accounts}}
+<li>This website runs no analytics, and sets no cookies unless you choose a language.</li>{{/accounts}}
 {{#accounts}}<li>The launcher works without a Portal account. With one, Portal stores only what the features you use need, listed below.</li>
 <li>Play statistics are kept with your account until you turn them off. You and I can see them.</li>
 {{#release.asksHelp}}<li>What helps make Portal better, such as crashes and what kind of PC you have, is sent only after you say yes.</li>
@@ -35,7 +35,8 @@ css: pages
 {{#accounts}}<li><code>portal-in</code>: only the fact that this browser has signed in to Portal before, so that pages know whether to ask who you are. It is removed when you sign out, when you delete your account, or when the service says your sign-in has ended. If signing out fails because the service cannot be reached, you are still signed in and the note stays.</li>{{/accounts}}
 </ul>
 <p>They are never sent anywhere. Clearing the site's data in your browser removes them.</p>
-{{#accounts}}<p>If you sign in, one cookie keeps you signed in. It is set by the account service, page scripts cannot read it, and it is removed when you sign out. If you do not sign out, it ends 30 days after you signed in.</p>{{/accounts}}
+<p>The site comes in more than one language. When it has a page in the language your browser asks for first, it sends you to that page, from what every browser says with each request; nothing is kept for that. If you choose a language at the foot of a page, one cookie, <code>lang</code>, keeps your choice for a year, so pages open in that language wherever the site has them in it. It holds the language and nothing else, only this site can read it, and clearing the site's data removes it.</p>
+{{#accounts}}<p>If you sign in, another cookie keeps you signed in. It is set by the account service, page scripts cannot read it, and it is removed when you sign out. If you do not sign out, it ends 30 days after you signed in.</p>{{/accounts}}
 <p>The site is hosted by Vercel, which, like any web host, sees the IP address a request comes from in order to answer it. What Vercel does with it is in <a class="link" href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>.</p>
 {{#accounts}}<p>The account service runs on Cloudflare (Workers, Durable Objects and a D1 database) at api.portallauncher.com. Cloudflare sees your IP address in the same way, each time the launcher or this site talks to the service. The service uses that address to limit how often one address may call it, and does not write it to its database or its log. The site only talks to the service in a browser that has signed in, or on the sign-in and account pages. <a class="link" href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a></p>{{/accounts}}
 

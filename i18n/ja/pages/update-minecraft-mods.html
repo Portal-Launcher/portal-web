@@ -1,0 +1,59 @@
+source: ee64ba9e
+title: パックを壊さずにMinecraftのModをアップデートする方法
+seo: MinecraftのModを安全にアップデートする方法
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: マイクラ Mod アップデート, マイクラ Mod 更新 方法, Mod 一括アップデート, Mod 自動更新, Mod 管理, Mod バージョンアップ, Mod 前のバージョンに戻す, Mod アップデート クラッシュ, Modパック アップデート, modrinth Mod 更新, curseforge Mod 更新, update minecraft mods
+description: MinecraftのModを安全にアップデートする方法。ワールドをバックアップし、変更点を読み、試し、だめなら元に戻す。手動でも、Portalでまとめてでも。
+lead: MinecraftのModを安全にアップデートするには、ワールドをバックアップし、各アップデートの変更点を読み、同じMinecraftとModローダー用の新しいファイルに入れ替え、遊ぶ前に試します。Portal Launcherは、すべてのModを一度に確認して変更点を見せ、うまくいかなかったアップデートを元に戻せます。
+group: mods
+order: 3
+card: パックを壊さずにModをアップデート
+say: 先に読んで、ほしいものだけ受け取り、要らなければ元に戻す。
+pic: c-update
+picalt: パックに8件のアップデートが待っていて、その下にModの一覧があります。
+shot: c-update
+shotalt: Portalのパック。Modの一覧の上に、8件のアップデートが待っていると表示されています。
+go: /help/update-mods|Portalでのアップデート
+end: 安心してアップデートを。
+next: fix-minecraft-modpack-crash install-minecraft-modpacks play-modpacks-with-friends
+---
+<div class="gd">
+<h2>すべてのModを一度にアップデートする</h2>
+<ol class="steps">
+<li><strong>ワールドをバックアップする</strong>「ワールド」タブで「バックアップを作成」を押します。起動のたびに、先にPortalにバックアップさせることもできます。</li>
+<li><strong>「確認」を押す</strong>PortalはもうModrinthとCurseForgeを確認しています。アップデートごとに、今のバージョン、アップデート後のバージョン、作者が書いた変更点が表示されます。</li>
+<li><strong>見送りたいもののチェックを外す</strong>残りをアップデートします。全部まとめてでもかまいません。</li>
+<li><strong>プレイして、見て回る</strong>おかしなところがあれば、「履歴」を開いて元に戻します。Modは前のファイルに戻ります。</li>
+</ol>
+<figure class="fig"><div class="shot">{{img p-mods sizes="(max-width: 1100px) 92vw, 900px" alt="Modの一覧の上部。8件のアップデートが待っていると表示され、「確認」と「すべてアップデート（8）」のボタンがあります。"}}</div><figcaption>「Cherry Valley」には8件のアップデートが待っています。「確認」で、それぞれの変更点が見られます。</figcaption></figure>
+
+<h2>手動でModをアップデートする</h2>
+<ol class="steps">
+<li><strong>savesフォルダーを安全な場所にコピーする</strong>ワールドはこの中にあります。</li>
+<li><strong>Modのページを1つずつ確かめる</strong>同じMinecraftのバージョン、同じローダー用の新しいファイルを探し、変更履歴を読みます。</li>
+<li><strong>ファイルを入れ替える</strong>新しいjarを入れる前に、古いjarをmodsフォルダーから取り出します。同じModが2つのバージョンで入っていると、ゲームは起動しません。</li>
+<li><strong>前提Modもアップデートする</strong>新しいバージョンでは、ライブラリのModも新しいものが必要になることがよくあります。</li>
+</ol>
+
+<h2>Modごとに細かく決める</h2>
+<dl class="points">
+<div><dt>固定する</dt><dd>ちゃんと動くバージョンが見つかったら、Modをそこで固定します。解除するまで、Portalは新しいバージョンを提案しません。</dd></div>
+<div><dt>1つのバージョンを飛ばす</dt><dd>2.3に不具合があるなら、2.3だけをスキップします。2.4が出れば提案されます。</dd></div>
+<div><dt>履歴から元に戻す</dt><dd>追加、アップデート、削除はすべて記録され、取り消せます。</dd></div>
+<div><dt>動いていた状態に戻る</dt><dd>クラッシュの後、最後に動作したModの構成に戻れます。</dd></div>
+</dl>
+
+<h2>ほかの人が作ったModパックをアップデートする</h2>
+<p>中のModを1つずつアップデートせず、作者のアップデートを待ちましょう。バージョンは、組み合わせて動くように選ばれています。パックの新しいバージョンが出るとPortalが知らせ、ひとまとめにアップデートします。</p>
+<p>フレンドと共有しているパックなら、まず自分でアップデートを試してから配信しましょう。動くとわかっているバージョンが全員に届きます。<a class="link" href="/play-modpacks-with-friends">フレンドとパックを共有する</a></p>
+
+<h2>よくある質問</h2>
+<h3>遊んでいる途中のワールドでModをアップデートしてもいい？</h3>
+<p>先にバックアップしておけば、たいていは大丈夫です。ブロック、アイテム、ワールド生成を追加するModは、ワールドを変えてしまうことがあるので、変更履歴を読んでください。</p>
+<h3>Modを新しいMinecraftのバージョンに移すには？</h3>
+<p>Modごとに、そのバージョン用のファイルが必要です。Portalでは、起動構成を複製し、複製したほうの「設定」でMinecraftのバージョンを変えると、合わなくなったModの一覧が表示されます。新しいMinecraftで開いたワールドは、元のバージョンには戻せません。<a class="link" href="/help/manage-instances">起動構成のバージョンを変える</a></p>
+<h3>アップデートしたらゲームがクラッシュする。元に戻すには？</h3>
+<p>Portalでは、パックの「概要」から前回のアップデートを元に戻します。手動の場合は、古いjarに戻します。どのModが原因かを調べるには、<a class="link" href="/fix-minecraft-modpack-crash#read">クラッシュリーダー</a>を使ってください。</p>
+</div>

@@ -7,7 +7,6 @@ dist-*/
 .env
 .env.*
 .vercel/
-.claude/
 *.log
 npm-debug.log*
 
