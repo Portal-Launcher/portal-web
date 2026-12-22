@@ -93,7 +93,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
       }),
     );
     flag();
-    const last = h("span", {}, `Last opened Portal ${lastDay(u.seen)}.`);
+    const last = h("span", {}, `Last opened Portal ${lastDay(u.seen, { exact: true })}.`);
     about.append(last, ` Joined ${date(u.created)}.`);
     // whoever is here now is on the list Today shows
     here(call).then(

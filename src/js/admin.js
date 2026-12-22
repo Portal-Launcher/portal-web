@@ -234,7 +234,7 @@ async function go({ again = false, fresh = false } = {}) {
   if (moved && !again) scrollTo(0, 0);
   if (fresh) figures.forget();
   const doing = sections[name].open(rest, { again }),
-    slow = again ? 0 : setTimeout(() => t === turn && ($("[data-stamp]").textContent = "Reading the latest"), 300);
+    slow = again ? 0 : setTimeout(() => t === turn && stamp("Reading the latest"), 300);
   // after a press in the menu, a screen reader starts at the new heading
   if (moved && !again && read) heading.focus({ preventScroll: true });
   try {
@@ -243,14 +243,18 @@ async function go({ again = false, fresh = false } = {}) {
   } catch (e) {
     // what went wrong with the service is said at the top already; a slip in this page is for the console
     if (!e?.status) console.error(e);
+    if (t === turn) stamp("Could not be read");
   }
   clearTimeout(slow);
   read = Date.now();
   if (t === turn) later();
 }
-const stamp = () => {
-  $("[data-stamp]").textContent = `As of ${new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
-};
+// when what is shown was read, or that it is being read or could not be; those two show where the time has no room
+function stamp(words) {
+  const s = $("[data-stamp]");
+  s.classList.toggle("is-word", !!words);
+  s.textContent = words ?? `As of ${new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
+}
 // Who is here changes by the minute: those lists read themselves again every 30 seconds, while they are in front,
 // the page can be seen and no question is open.
 const live = () => {
