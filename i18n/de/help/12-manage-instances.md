@@ -1,5 +1,6 @@
-source: 1fab60ad
+source: cb7c73e6
 title: Deine Instanzen verwalten
+seo: Instanzen umbenennen, kopieren, ändern in Portal Launcher
 section: Dein Spiel
 description: Instanzen umbenennen, kopieren, gruppieren, anheften und löschen und bei einer vorhandenen Instanz die Minecraft-Version oder den Mod-Loader ändern.
 keywords: umbenennen, duplizieren, kopieren, klonen, löschen, entfernen, Papierkorb, rückgängig, Gruppen, anheften, Symbol, Titelbild, Minecraft-Version ändern, Mod-Loader ändern, Fabric, Forge, NeoForge, Quilt, upgraden, archivieren, Instanz

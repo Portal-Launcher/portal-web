@@ -1,5 +1,6 @@
-source: a8326dcb
+source: 74297341
 title: 新しいバージョンを早めに試す
+seo: Portal Launcherのベータ版チャンネル
 section: カスタマイズ
 description: Portalのアップデートチャンネルをベータ版に切り替えて、完成前の新機能を試す方法と、元に戻す方法。
 keywords: ベータ版, beta, アップデートチャンネル, 安定版, プレビュー, プレリリース, 先行体験, テスト版, 自動アップデート, アップデート 頻度, アップデート オフ, Portal Launcher ベータ

@@ -1,5 +1,6 @@
-source: a8326dcb
+source: 74297341
 title: 새 버전 먼저 받기
+seo: Portal Launcher 베타 채널
 section: 나만의 설정
 description: Portal을 베타 업데이트 채널로 바꿔 완성되기 전의 새 기능을 먼저 써 보고, 다시 되돌리는 방법이에요.
 keywords: 베타, beta, 업데이트 채널, 안정 버전, 미리 보기, 프리릴리스, 얼리 액세스, 테스트 버전, 자동 업데이트, 업데이트 주기, 업데이트 끄기

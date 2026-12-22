@@ -1,7 +1,8 @@
-source: 97952e12
+source: cce76ddb
 title: Portalをインストール
+seo: Portal LauncherをWindows、Mac、Linuxに入れる方法
 section: はじめに
-description: ダウンロードして、WindowsやMacの初回の警告を抜け、初めて起動するまで。
+description: Portal LauncherをWindows、macOS、Linuxにインストールする手順。初回の警告を抜け、Minecraftにサインインして、最初のパックを始めるまで。
 keywords: ダウンロード, セットアップ, インストーラー, インストール方法, smartscreen, WindowsによってPCが保護されました, 実行, 管理者, 管理者権限, zip, 初回起動, ファイルの場所, appdata, プレイ統計, オプション, 2.0.1, mac, macos, dmg, このまま開く, gatekeeper, 開けません, 確認できません, linux, appimage, chmod, steam deck, fuse, installer
 ---
 PortalはWindows 10とWindows 11{{#release.dmg}}、macOS 13以降{{/release.dmg}}{{#release.appimage}}、Linux{{/release.appimage}}で動き、無料です。Windowsでは、インストーラーは管理者権限なしで今のユーザーとして動き、Portalを自分のユーザーフォルダーに入れます。{{#release.dmg}}Macについては[Macの場合](#on-a-mac)を見てください。{{/release.dmg}}{{#release.appimage}}Linuxについては[Linuxの場合](#on-linux)を見てください。{{/release.appimage}}
@@ -19,7 +20,7 @@ PortalはWindows 10とWindows 11{{#release.dmg}}、macOS 13以降{{/release.dmg}
 
 {{#release.dmg}}## Macの場合
 
-PortalはmacOS 13 Ventura以降で、Apple siliconのMacでもIntelのMacでも動きます。どちらも同じ1つのアプリです。
+PortalはmacOS 13 Ventura以降で、AppleシリコンのMacでもIntelのMacでも動きます。どちらも同じ1つのアプリです。
 
 1. [ディスクイメージをダウンロード]({{release.dmg.url}})（{{release.dmgSize}}）して開きます。
 2. **Portal Launcher**を**アプリケーション**にドラッグします。

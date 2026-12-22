@@ -1,0 +1,71 @@
+source: 8069193f
+title: Comment installer des mods dans Minecraft Java
+seo: Comment installer des mods dans Minecraft Java
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: installer des mods minecraft, comment installer des mods minecraft java, mettre des mods sur minecraft, installer fabric, installer forge, mods fabric, mods forge, neoforge, quilt, dossier mods minecraft, où est le dossier mods, chargeur de mods, mod loader, how to install minecraft mods
+description: Installer des mods dans Minecraft Java, avec un launcher ou à la main : choisir un chargeur, la bonne version, et ajouter ce qu’il faut à chaque mod.
+lead: Pour installer des mods dans Minecraft: Java Edition, il vous faut un chargeur de mods, comme Fabric ou NeoForge, et des mods faits pour ce chargeur et votre version de Minecraft. Un launcher comme Portal installe le chargeur et ajoute ce dont chaque mod a besoin. À la main, vous lancez l’installateur du chargeur et copiez des fichiers dans le dossier mods.
+group: mods
+order: 2
+card: Installer des mods dans Minecraft Java
+say: Choisir un chargeur, la bonne version, puis les mods. La façon rapide et la façon manuelle.
+pic: c-library
+picalt: Six instances Minecraft dans la bibliothèque de Portal, chacune avec sa version de Minecraft et son chargeur de mods.
+shot: c-create
+shotalt: La fenêtre Nouvelle instance de Portal, avec un nom, une version de Minecraft et une rangée de chargeurs de mods au choix.
+go: #by-hand|Le faire à la main
+end: Votre premier monde moddé est à quelques minutes d’ici.
+next: install-minecraft-modpacks update-minecraft-mods fix-minecraft-modpack-crash
+---
+<div class="gd">
+<h2>Installer des mods avec un launcher</h2>
+<ol class="steps">
+<li><strong>Créez une instance</strong>Dans <a class="link" href="/download">Portal Launcher</a>, appuyez sur Nouvelle instance. Choisissez une version de Minecraft et un chargeur de mods. C’est une copie séparée du jeu : vos autres mondes ne risquent rien.</li>
+<li><strong>Ajoutez des mods</strong>Ouvrez son onglet Contenu et appuyez sur Ajouter du contenu. La recherche couvre Modrinth et CurseForge, et ne montre que les mods qui conviennent à votre version et à votre chargeur.</li>
+<li><strong>Appuyez sur Jouer</strong>Ce dont un mod a besoin, comme Fabric API, a été ajouté avec lui. Le bon Java a été téléchargé aussi.</li>
+</ol>
+
+<h2>Fabric, Forge, NeoForge ou Quilt ?</h2>
+<p>Un mod est fait pour un chargeur : ce sont donc les mods que vous voulez qui décident. La page de chaque mod dit lesquels il prend en charge.</p>
+<dl class="points">
+<div><dt>Fabric</dt><dd>Léger, et rapide à prendre en charge les nouvelles versions de Minecraft. On y trouve beaucoup de mods de performance, comme Sodium.</dd></div>
+<div><dt>NeoForge</dt><dd>C’est là que se trouvent la plupart des gros mods de contenu pour les versions récentes de Minecraft.</dd></div>
+<div><dt>Forge</dt><dd>Ce qu’utilisent les packs et les mods plus anciens.</dd></div>
+<div><dt>Quilt</dt><dd>Proche de Fabric, et capable de charger beaucoup de mods Fabric.</dd></div>
+</dl>
+
+<h2 id="by-hand">Installer des mods à la main</h2>
+<p>Cela marche avec le Minecraft Launcher officiel.</p>
+<ol class="steps">
+<li><strong>Installez le chargeur</strong>Téléchargez son installateur sur le site du chargeur, lancez-le pour votre version de Minecraft, et il ajoute un profil au Minecraft Launcher.</li>
+<li><strong>Lancez ce profil une fois</strong>Il crée le dossier mods. Fermez ensuite le jeu.</li>
+<li><strong>Téléchargez le mod</strong>Depuis sa page sur Modrinth ou CurseForge. La version de Minecraft et le chargeur doivent tous deux correspondre.</li>
+<li><strong>Prenez ce dont il a besoin</strong>La page liste les autres mods dont il dépend. Sur Fabric, c’est presque toujours Fabric API.</li>
+<li><strong>Copiez les fichiers .jar dans le dossier mods</strong>Ne les décompressez pas. Relancez le profil du chargeur.</li>
+</ol>
+
+<h2>Où se trouve le dossier mods de Minecraft</h2>
+<div class="compare" role="region" aria-label="Où se trouve le dossier mods" tabindex="0"><table>
+<thead><tr><th scope="col">Système</th><th scope="col">Launcher officiel</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td><code>%APPDATA%\.minecraft\mods</code></td></tr>
+<tr><th scope="row">macOS</th><td><code>~/Library/Application Support/minecraft/mods</code></td></tr>
+<tr><th scope="row">Linux</th><td><code>~/.minecraft/mods</code></td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Dans Portal et les autres launchers à instances, chaque instance a son propre dossier mods. Dans Portal, vous n’avez jamais besoin de l’ouvrir : faites glisser un <code>.jar</code> sur la liste Mods.</p>
+
+<h2>Questions fréquentes</h2>
+<h3>Pourquoi mes mods n’apparaissent-ils pas dans le jeu ?</h3>
+<p>Vous avez sans doute lancé Minecraft sans mods au lieu du profil du chargeur, ou le mod est fait pour un autre chargeur ou une autre version. Avec Forge et NeoForge, l’écran titre a un bouton Mods qui liste ce qui a été chargé.</p>
+<h3>Puis-je utiliser des mods Fabric et Forge ensemble ?</h3>
+<p>Normalement, non. Choisissez un chargeur par instance. Beaucoup de mods ont une version pour les deux.</p>
+<h3>Les mods Minecraft sont-ils sûrs ?</h3>
+<p>Les mods sont des programmes : l’endroit où vous les prenez compte donc beaucoup. Utilisez Modrinth, CurseForge ou la page de l’auteur, et évitez les sites qui les remettent en ligne.</p>
+<h3>Comment retirer un mod ?</h3>
+<p>Dans Portal, désactivez-le ou supprimez-le dans l’onglet Contenu, et annulez depuis l’Historique si vous changez d’avis. À la main, sortez son jar du dossier mods. Les blocs et les objets de ce mod disparaissent de votre monde : sauvegardez-le d’abord.</p>
+<h3>Puis-je ajouter des shaders de la même façon ?</h3>
+<p>Presque. Un pack de shaders a aussi besoin d’un mod de shaders, comme Iris. <a class="link" href="/help/shaders-and-resource-packs">Shaders et packs de ressources</a></p>
+</div>

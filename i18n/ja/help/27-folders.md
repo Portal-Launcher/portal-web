@@ -1,5 +1,6 @@
-source: 1183de5c
+source: 6d304df0
 title: 起動構成とデータを移動する
+seo: Portal Launcherのデータを別のドライブに移す
 section: カスタマイズ
 description: 起動構成を別のドライブに置く方法、Portalがすべてを保存している場所、データを横に置いてPortalを動かす方法。
 keywords: 起動構成 移動, 別のドライブ, Dドライブ, 2台目のドライブ, 外付けドライブ, USB, 起動構成フォルダー, データフォルダー, appdata, ファイルの場所, ポータブル, portable.txt, 保存場所 変更, Cドライブ 容量不足, OneDrive, マイクラ 保存場所

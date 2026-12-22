@@ -1,5 +1,6 @@
-source: 1fab60ad
+source: cb7c73e6
 title: 인스턴스 관리하기
+seo: 인스턴스 이름 변경, 복사, 버전 변경 - Portal Launcher
 section: 내 게임
 description: 인스턴스의 이름을 바꾸고, 복사하고, 그룹으로 묶고, 고정하고, 삭제하세요. 이미 있는 인스턴스의 Minecraft 버전이나 모드 로더도 바꿀 수 있어요.
 keywords: 이름 바꾸기, 복제, 복사, 인스턴스 복사, 삭제, 제거, 휴지통, 실행 취소, 그룹, 고정, 아이콘, 커버, 마인크래프트 버전 변경, 모드 로더 변경, fabric, forge, neoforge, quilt, 업그레이드, 보관

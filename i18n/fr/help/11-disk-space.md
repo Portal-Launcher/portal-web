@@ -1,5 +1,6 @@
-source: 3e49aa54
+source: 32184875
 title: Espace disque
+seo: Comment Portal Launcher économise l’espace disque
 section: Mods et packs
 description: Portal garde une seule copie d’un fichier que plusieurs instances utilisent. Voici comment ça marche, ce que ça vous a fait gagner, et comment récupérer encore de la place.
 keywords: stockage, espace, place, disque dur, ssd, disque plein, fichiers en double, doublons, fichiers partagés, liens, cache, vider le cache, archiver, onedrive, autre disque

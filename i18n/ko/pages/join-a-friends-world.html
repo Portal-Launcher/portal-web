@@ -1,46 +1,71 @@
-source: a4c1c6c6
-title: 서버 없이 친구의 Minecraft 세계에 참가하기
-keywords: 친구 세계 참가, 친구 월드 들어가기, 서버 없이 친구와 마인크래프트, 서버 없이 멀티, 마인크래프트 서버 없이, 친구에게 공개, 싱글플레이 친구와, 포트 포워딩 없이, 인터넷으로 lan, 마인크래프트 자바 친구 참가, 같이 하기, 마인크래프트 같이 하는 법, open to friends
-description: Portal Launcher를 쓰면 친구들이 런처에서 바로 내 싱글플레이 Minecraft 세계에 참가해요. 빌릴 서버도, 입력할 주소도 없어요. 두 PC가 서로 직접 연결돼요.
-css: pages
+source: 935648b5
+title: 서버 없이 친구와 Minecraft Java 플레이하기
+seo: 서버 없이 친구와 Minecraft 자바 플레이하기
+crumb: guides
+published: 2026-12-19
+ld: faq app
 needs: accounts
+keywords: 친구 세계 참가, 친구 월드 들어가기, 서버 없이 친구와 마인크래프트, 서버 없이 멀티, 마인크래프트 서버 없이, 싱글플레이 친구와, 포트 포워딩 없이, 인터넷으로 lan, 마인크래프트 자바 친구 참가, 마인크래프트 같이 하는 법, 친구에게 세계 열기, 마인크래프트 자바 친구 목록, open to friends
+description: 서버를 빌리지 않고 친구와 Minecraft: Java Edition을 플레이하세요. 싱글플레이 세계를 열거나 LAN, Realm, 모드를 쓰는 방법을 모두 비교했어요.
+lead: 싱글플레이 세계를 친구에게 열면 서버 없이도 친구와 Minecraft: Java Edition을 플레이할 수 있어요. Portal Launcher에서는 내 이름 옆에 세계가 나타나고, 친구는 한 번만 눌러 참가해요. LAN에 공개는 같은 집 네트워크에서 되고, Essential 같은 모드는 인터넷으로 연결해 줘요.
+group: together
+order: 2
+card: 서버 없이 친구 세계에 참가하기
+say: 싱글플레이 세계를 열면 친구가 한 번만 눌러 들어와요.
+pic: c-join
+picalt: 친구 두 명은 Cherry Valley SMP를, 한 명은 Cogs & Copper를 플레이 중이에요.
+shot: c-join
+shotalt: Portal의 친구 목록. Novaa와 KelpForest는 Cherry Valley SMP에, brickmason_은 Cogs & Copper에 있어요.
+go: /help/portal-friends|누가 참가할 수 있나요
+end: 내가 고른 사람에게만 열리는 내 세계.
+next: play-modpacks-with-friends best-minecraft-launcher-for-friends install-minecraft-modpacks
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">서버 없이 친구 세계에 참가하기</h1>
-<p class="lead">Portal Launcher를 쓰면 친구가 지금 플레이 중인 싱글플레이 Minecraft 세계를 친구들에게 열 수 있고, 나는 런처에서 그 세계에 참가하면 돼요. 빌릴 서버도, 입력할 주소도 없어요. Portal이 서로 친구인지 확인한 다음 두 PC를 직접 연결해요.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcher 다운로드</a><a class="btn btn--lg" href="/help/portal-friends">Portal의 친구</a></div>
-<p class="dl__meta">무료 오픈 소스. {{os.names}}{{#os.windowsOnly}} 10 및 11{{/os.windowsOnly}}. 버전 {{release.version}}.</p>
+<div class="gd">
+<h2>Portal에서 친구에게 세계 열기</h2>
+<p>나와 친구 모두 Portal이 필요하고, 모드를 쓴다면 같은 모드 팩도 필요해요.</p>
+<ol class="steps">
+<li><strong>Portal에서 친구 맺기</strong>Microsoft로 로그인하면 그게 곧 Portal 계정이에요. 서로를 Minecraft 이름으로 추가하세요.</li>
+<li><strong>세계 불러오기</strong>Portal에서 게임을 시작하고 싱글플레이 세계를 여세요. 직접 열기 전까지는 닫혀 있어요.</li>
+<li><strong>누가 들어올 수 있는지 고르기</strong>런처에서 친구가 바로 참가하게 하거나, 먼저 물어보게 하세요.</li>
+<li><strong>친구가 참가 누르기</strong>친구의 런처에서 내 이름 옆에 세계가 나와요. 친구에게 아직 팩이 없고 그 팩이 Modrinth 같은 사이트에서 온 것이라면, 버튼이 설치하고 참가로 나와요.</li>
+</ol>
+<p>세계 참가는 Portal 2.1부터 들어온 새 기능이에요. 친구가 들어오지 못한다면 <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a>에서 Minecraft 버전과 모드 로더를 알려 주세요.</p>
+<figure class="fig"><div class="shot">{{img c-play sizes="(max-width: 1100px) 92vw, 900px" alt="Portal 홈의 Cherry Valley SMP. 플레이 버튼 위에 Novaa와 KelpForest가 지금 플레이 중이라고 나와요."}}</div><figcaption>홈에도 나와요. Novaa와 KelpForest가 지금 Cherry Valley에 있어요.</figcaption></figure>
+
+<h2>누가 들어올 수 있고, 어떻게 연결되나요</h2>
+<dl class="points">
+<div><dt>언제나 친구만</dt><dd>Portal이 서로 친구인지 확인한 다음, 두 런처에 한 번만 쓸 수 있는 통행증을 줘요.</dd></div>
+<div><dt>둘 사이의 직접 연결</dt><dd>두 컴퓨터가 암호화된 연결로 서로 이어져요. 게임은 Portal을 거치지 않아요.</dd></div>
+<div><dt>설정할 것 없음</dt><dd>보낼 주소가 없어요. 직접 연결을 허용하지 않는 네트워크에서는 Cloudflare가 운영하는 릴레이가 연결을 전달할 수 있어요. 그래도 컴퓨터끼리 닿지 못하면 Portal이 알려 줘요.</dd></div>
+<div><dt>닫으면 정말 닫혀요</dt><dd>세계를 닫거나, 게임을 끝내거나, 친구를 삭제하면 들어올 길이 바로 끊겨요.</dd></div>
+</dl>
+<p>직접 연결하기 때문에, 중간에 서버 없이 하는 모든 게임처럼 나와 친구는 서로의 IP 주소를 볼 수 있어요. 처음 연결하기 전에 Portal이 이 사실을 알려 줘요. 아는 사람에게만 세계를 여세요.</p>
+
+<h2>함께 플레이하는 모든 방법 비교</h2>
+<div class="compare" role="region" aria-label="친구와 Minecraft Java를 플레이하는 방법" tabindex="0"><table>
+<thead><tr><th scope="col">방법</th><th scope="col">친구에게 필요한 것</th><th scope="col">내가 없을 때도 열려 있나요</th><th scope="col">비용</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">Portal로 여는 내 세계</th><td>Portal과 같은 팩</td><td>아니요</td><td>무료</td></tr>
+<tr><th scope="row">LAN에 공개</th><td>우리 집 네트워크에 있기</td><td>아니요</td><td>무료</td></tr>
+<tr><th scope="row">Essential이나 e4mc 같은 모드</th><td>누구에게 필요한지는 모드 페이지를 확인하세요</td><td>아니요</td><td>무료</td></tr>
+<tr><th scope="row">Realm</th><td>초대. Java의 Realms에서는 모드를 쓸 수 없어요</td><td>네</td><td>월 구독료</td></tr>
+<tr><th scope="row">서버</th><td>서버 주소와 같은 모드</td><td>네</td><td>호스팅 요금, 또는 계속 켜 두는 컴퓨터</td></tr>
+</tbody>
+</table></div>
+
+<h2>Minecraft 자체 친구 목록으로도 되나요?</h2>
+<p>아직은 안 돼요. Java Edition에는 26.2 버전부터 친구 목록이 생겼어요. 누가 온라인이고 누가 세계에 들어가 있는지 보여 줘요. 싱글플레이 세계에 친구를 초대하는 기능은 테스트 버전에서 시험하다가 출시 전에 빠졌고, 2026년 12월의 26.4.1에도 아직 돌아오지 않았어요.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>Java Edition에서 친구가 내 싱글플레이 세계에 참가할 수 있나요?</h3>
+<p>네, 세계를 친구에게 열면 돼요. 집에서는 LAN에 공개로, 인터넷으로는 Portal이나 Essential 같은 모드로 열 수 있어요.</p>
+<h3>모드나 모드 팩에서도 되나요?</h3>
+<p>그렇게 쓰도록 만들었어요. 둘 다 같은 팩이 있어야 해요. 세계를 여는 방식을 바꾸는 모드가 방해할 수도 있는데, 세계를 열지 못하면 Portal이 알려 줘요. 자주 함께 하는 팩이라면 공유해 두세요. 모두에게 똑같이 유지돼요. <a class="link" href="/play-modpacks-with-friends">친구와 모드 팩 플레이하기</a></p>
+<h3>공유기에서 포트를 열어야 하나요?</h3>
+<p>Portal에서는 필요 없어요. 두 런처가 서로를 찾고, 친구는 주소를 입력할 일이 없어요.</p>
+<h3>내가 오프라인일 때도 친구들이 플레이할 수 있나요?</h3>
+<p>아니요. 내 컴퓨터에 있는 내 세계라서, 내가 들어가 있는 동안만 열려 있어요. 늘 켜져 있는 세계를 원한다면 서버를 쓰세요. Portal은 서버 목록과 접속 중인 사람을 보여 주고, 한 번만 눌러 참가하게 해 줘요. <a class="link" href="/help/servers">Portal의 서버</a></p>
+
+<section class="srcs"><h2 class="srcs__h">출처</h2>
+<p>Minecraft Wiki의 <a class="link" href="https://minecraft.wiki/w/Friends_list" rel="noopener">Java Edition 친구 목록</a>, <a class="link" href="https://essential.gg/en/wiki/start-hosting" rel="noopener">Essential의 세계 호스팅 안내</a>, <a class="link" href="https://modrinth.com/mod/e4mc" rel="noopener">e4mc</a>. 2026년 12월에 확인했어요.</p></section>
 </div>
-<div class="wrap"><div class="legal">
-<h2>내 세계 열기</h2>
-<p>Portal에서 게임을 시작하고 세계를 불러오세요. 런처에서 누가 참가할 수 있는지 고르세요.</p>
-<ul>
-<li><strong>친구:</strong> 친구가 묻지 않고 들어와요.</li>
-<li><strong>나에게 묻기:</strong> 친구가 들어가도 되는지 요청하고, 매번 내가 답해요.</li>
-<li><strong>아무도 안 됨:</strong> 아무도 참가할 수 없고, 친구에게는 이 세계에 참가할 수 있다는 것도 보이지 않아요.</li>
-</ul>
-<p>무엇을 고르든 참가할 수 있는 사람은 Portal 친구 목록에 있는 사람뿐이에요. 언제든 누구든 내보낼 수 있어요.</p>
-
-<h2>친구에게 참가하기</h2>
-<p>세계를 열어 둔 친구는 이름 옆에 <strong>참가</strong>가 나와요. 먼저 묻는 친구는 <strong>참가 요청</strong>이 나오고, 답은 그 친구의 런처에서 와요. 버튼을 누르면 Portal이 게임을 시작하고 그 세계로 데려다줘요. 입력할 것은 없어요.</p>
-<p>친구와 같은 팩이 있어야 해요. 친구의 팩이 Modrinth 같은 팩 사이트에서 온 것이고 나에게 없다면, 버튼이 <strong>설치하고 참가</strong>로 나오고 Portal이 먼저 팩을 받아요. 그룹에서 늘 하는 팩이라면 모두에게 똑같이 유지되도록 <a class="link" href="/play-modpacks-with-friends">공유하세요</a>.</p>
-<div class="shot guide__shot">{{img p-friends sizes="(max-width: 900px) 92vw, 760px" alt="친구 목록. Novaa와 KelpForest가 Cherry Valley SMP에 있고, 참가 버튼이 있어요."}}</div>
-
-<h2>연결은 이렇게 작동해요</h2>
-<ul>
-<li>세계에는 주고받을 주소가 없어요. Portal이 서로 친구인지 확인한 다음, 두 런처에 한 번만 쓸 수 있는 통행증을 줘요.</li>
-<li>두 PC는 직접 연결되고, 연결은 암호화돼요. Portal이 아는 것은 세계가 열려 있다는 것과 누가 참가하는지뿐이고, 게임 자체는 절대 Portal을 거치지 않아요.</li>
-<li>직접 연결이기 때문에 중간에 서버 없이 하는 다른 게임처럼 서로의 IP 주소를 볼 수 있어요. 아는 사람과 이렇게 플레이하세요.</li>
-<li>직접 연결을 허용하지 않는 네트워크도 있어요. 그럴 때는 런처가 Cloudflare가 운영하는 릴레이로 연결을 전달할 수 있어요.</li>
-<li>참가하는 사람이 모두 게임을 가지고 있는지는 여전히 Minecraft가 확인해요.</li>
-<li>세계를 닫거나, 게임을 끝내거나, 친구를 삭제하거나 차단하면 그 친구의 접근은 바로 끝나요.</li>
-</ul>
-
-<h2>필요한 것</h2>
-<ul>
-<li>두 PC 모두에 Portal Launcher, 그리고 켜 둔 Portal 계정. Portal 계정은 곧 Minecraft 계정이라 따로 가입할 것이 없어요.</li>
-<li>서로의 Portal 친구 목록에 있을 것. 친구는 Minecraft 이름으로 추가해요.</li>
-<li>각자의 Microsoft 계정에 있는 Minecraft: Java Edition.</li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcher 다운로드</a><a class="btn btn--lg" href="/help/what-is-sent">Portal이 무엇을 누구에게 보내는지</a></div>
-</div></div>

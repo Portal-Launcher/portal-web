@@ -1,45 +1,50 @@
-source: 8727f3f8
-title: Amigos
+source: 4a368c2d
+title: Añade amigos y únete a ellos
+seo: Lista de amigos e invitaciones en Portal Launcher
 section: Cuentas y amigos
-description: Mira qué amigos están jugando y a qué, y únete a ellos en un pack que comparten.
+description: Añade amigos por su nombre de Minecraft en Portal Launcher, mira quién juega a qué pack, únete a sus mundos e invítalos a un pack o al tuyo.
 keywords: lista de amigos, añadir amigo, agregar amigo, solicitud de amistad, en línea, presencia, estado, quién está jugando, ocultar a qué juego, aparecer desconectado, cuenta de modrinth, discord, rich presence
 ---
-La página **Amigos** muestra a las personas con las que eres amigo en Modrinth, tus packs compartidos y las invitaciones que te están esperando.
+{{#accounts}}La página **Amigos** muestra quién está jugando y a qué. Desde ahí puedes unirte al mundo de un amigo, invitar a alguien a un pack o ver con quién has jugado últimamente.
 
-![La página Amigos, con los amigos ordenados según quién está en una partida, quién está en línea y quién no, un botón Añadir amigo, una solicitud de amistad pendiente y dos packs compartidos a la derecha.](friends)
+![La página Amigos. Hay dos packs que se están jugando ahora mismo, cada uno con un botón Unirse y con los amigos que están en él.](c-rows)
 
-## Iniciar sesión
+## Actívala
 
-Los amigos vienen de tu cuenta de Modrinth. Pulsa **Iniciar sesión con Modrinth** en la página Amigos. La página de inicio de sesión se abre en tu navegador, y Portal recibe un token que guarda en tu PC.
-
-Para cerrar sesión, hazlo desde la misma página o desde **Ajustes**, luego **Cuentas**.
-
-## Quién está jugando
-
-Los amigos se ordenan en **En el juego ahora**, **En línea** y **Sin conexión**. De un amigo que está en el juego ves el pack en el que está. Si es uno que comparten, pulsa **Unirse** y Portal inicia tu copia.
+Los amigos vienen con tu [cuenta de Portal](/help/portal-account), que es tu cuenta de Minecraft. No hay que registrarse otra vez ni hay contraseña. La primera vez, pulsa **Activar** en la página Amigos.
 
 ## Añadir a alguien
 
-Pulsa **Añadir amigo** y añádelo por su nombre de Modrinth. Le llega una solicitud, y son amigos en cuanto la acepta. Los amigos que ya tienes en Modrinth aparecen solos.
+Pulsa **Añadir amigo** y escribe su nombre de Minecraft. Si todavía no usa Portal, la solicitud se queda esperándolo. La gente con la que has coincidido en el juego aparece en **Jugaste con ellos hace poco**.
 
-## Que te vean
+## Unirte a un amigo
 
-Mientras tienes la sesión iniciada en Modrinth, tus amigos pueden ver cuándo está abierto Portal y el nombre de la instancia a la que juegas. Las dos cosas están activadas desde el momento en que inicias sesión.
+Un amigo que está jugando aparece primero en la lista, con el pack en el que está. Si ha abierto su mundo a sus amigos, el botón que tiene al lado dice una de estas cosas:
 
-- Para ocultar el nombre, desactiva **A qué estoy jugando** en **Ajustes**, en **Compartir y privacidad**. Así tus amigos solo ven que estás en línea.
-- Para que no te vean en absoluto, cierra sesión en Modrinth. El resto de Portal funciona igual sin ella.
+| Botón | Qué pasa |
+|---|---|
+| **Unirse** | Portal inicia el pack y te lleva a su mundo. |
+| **Pedir unirse** | A tu amigo le llega una solicitud, y entras cuando dice que sí. |
+| **Instalar y unirse** | Todavía no tienes el pack. Portal lo descarga primero del sitio del que vino. |
 
-## Discord
+[Cómo funciona unirse, y quién puede entrar](/help/portal-friends)
 
-Portal puede mostrar en Discord a qué estás jugando. Está desactivado a menos que actives **Mostrar en Discord que estoy jugando** en **Ajustes**, en **Compartir y privacidad**. No se muestra nada hasta que también pegues ahí un ID de aplicación de Discord. Solo se comunica con la aplicación de Discord de tu propio PC.
-{{#accounts}}
+## Invitar a alguien
 
-## Amigos en tu cuenta de Portal
+Abre el menú de la fila de un amigo. **Invitar a un pack** comparte con él uno de tus packs, e **Invitar a tu mundo** le propone entrar en el que estás jugando.
 
-Portal también tiene su propia lista de amigos, guardada con tu cuenta de Portal en lugar de con Modrinth. A esos amigos los añades por su nombre de Minecraft, y puedes verlos y gestionarlos en [la página de tu cuenta](/account) de este sitio web.
+## Ver un perfil
 
-- [Amigos en Portal](/help/portal-friends) explica las solicitudes, cómo quitar a alguien y cómo bloquearlo.
-- [Tu cuenta de Portal](/help/portal-account) explica quién puede enviarte solicitudes y qué ven tus amigos de ti.
+Elige **Ver perfil** para ver al jugador de un amigo en 3D, las skins y capas que ha llevado y los packs que comparten.
 
-Modrinth sigue siendo opcional. Conéctalo si quieres compartir packs a través de Modrinth o traerte a tus amigos de Modrinth. Los amigos de Modrinth que todavía no están en Portal esperan en una lista aparte, y se hacen amigos aquí en cuanto ellos también conectan Modrinth.
+## Packs compartidos
+
+Los packs que compartes, y aquellos de los que eres miembro, están en la misma página. Van a través de Modrinth, así que para compartir uno necesitas una cuenta gratuita de Modrinth. [Compartir un pack](/help/share-a-pack)
+
+## Amigos de Modrinth
+
+Conecta Modrinth y tus amigos de allí aparecen en **De Modrinth**. Se suman solos a tus amigos de aquí en cuanto inician sesión en Portal. Tus amigos de Modrinth pueden ver cuándo está abierto Portal y el nombre de la instancia a la que juegas. Para ocultar el nombre, desactiva **A qué estoy jugando** en **Ajustes**, en **Compartir y privacidad**. Para que no te vean allí en absoluto, cierra sesión en Modrinth.
+{{/accounts}}{{^accounts}}La página **Amigos** muestra a las personas con las que eres amigo en Modrinth, tus packs compartidos y las invitaciones que te están esperando.
+
+Pulsa **Iniciar sesión con Modrinth** en la página Amigos. La página de inicio de sesión se abre en tu navegador. Luego pulsa **Añadir amigo** y añade a alguien por su nombre de Modrinth.
 {{/accounts}}

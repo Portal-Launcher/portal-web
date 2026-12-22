@@ -1,7 +1,8 @@
-source: 6ea27f59
+source: 359ec727
 title: Entrar num pack
+seo: Entrar num modpack compartilhado no Portal Launcher
 section: Contas e amigos
-description: Aceite um convite para um pack compartilhado, e veja o que acontece quando o dono o atualiza.
+description: Abra um convite para um modpack compartilhado no Portal Launcher, veja o que tem nele antes de instalar e receba as atualizações do dono.
 keywords: convite, link de convite, modrinth.com/share, link portal, aceitar, shared instances, instâncias compartilhadas, atualização do pack, baixar atualização, sair de um pack, mods opcionais, modpack de um amigo, entrar no modpack do amigo
 ---
 ## Por um link

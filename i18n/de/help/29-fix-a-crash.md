@@ -1,5 +1,6 @@
-source: dd0a0fb6
+source: 666262d4
 title: Einen Absturz beheben
+seo: Hilfe bei Abstürzen: was jede Schaltfläche in Portal tut
 section: Hilfe und Sicherheit
 description: Was Portal tut, wenn das Spiel abstürzt, und wie du den schuldigen Mod findest, wenn das Log es nicht verrät.
 keywords: Absturz, abgestürzt, stürzt ab, Spiel startet nicht, Minecraft schließt sich, Exit Code, Fehler, Fehlercode, kaputter Mod, fehlende Abhängigkeit, zu wenig Arbeitsspeicher, out of memory, falsches Java, Bisect, schuldigen Mod finden, Absturzbericht, crash report, Log
@@ -33,3 +34,5 @@ Wenn es fertig ist, wird jeder Mod wieder eingeschaltet, auch der gefundene. Du 
 Ist in der Instanz der [Laufzeit-Boost](/help/runtime-boost) an, schalte ihn aus und versuch es noch einmal, um ihn auszuschließen.
 
 Der Reiter **Logs** enthält alles, was das Spiel ausgegeben hat. Wenn du [um Hilfe bittest](/help/get-help), macht genau dieses Log das Problem lösbar.
+
+Du nutzt Portal nicht oder willst das Log selbst lesen? [Füg es in den Absturzleser ein](/fix-minecraft-modpack-crash#read).

@@ -1,10 +1,13 @@
-source: d2bde68d
+source: 003ba861
 title: 다운로드 확인하기
+seo: Portal Launcher 다운로드가 진짜인지 확인하기
 section: 도움말과 안전
 description: 다운로드한 파일이 Portal의 공개 소스 코드로 빌드되었고 그 뒤로 바뀌지 않았다는 걸 직접 확인하세요.
 keywords: 안전한가요, 바이러스, 악성 코드, 멀웨어, 백신, 바이러스 오진, smartscreen, 스마트스크린, 체크섬, sha256, 해시, 검증, attestation, provenance, 서명, 서명되지 않음, 코드 서명, 가짜 다운로드, 안전, 신뢰, portal 안전한가요
 ---
-Portal 설치 파일에 무엇이 들어 있는지 누군가의 말을 믿을 필요는 없어요. 모든 릴리스는 누구나 읽을 수 있는 커밋에서 GitHub Actions로 공개적으로 빌드되고, 파일마다 그 사실을 담은 서명된 기록이 붙어 있어요. 이를 빌드 출처 증명(build provenance attestation)이라고 해요.
+Portal 설치 파일에 무엇이 들어 있는지 누군가의 말을 믿을 필요는 없어요. 모든 릴리스는 누구나 읽을 수 있는 커밋에서 GitHub Actions로 공개적으로 빌드되고, 릴리스에 있는 파일마다 그 사실을 담은 서명된 기록이 붙어 있어요. 이를 빌드 출처 증명(build provenance attestation)이라고 해요.
+
+다운로드 버튼으로 받는 작은 설치 파일 `{{config.installer.name}}`에는 아직 이런 기록이 없어요. 이 파일의 체크섬은 [다운로드 페이지](/download)에 있고, 이 파일은 받아 오는 모든 것을 설치하기 전에 확인해요. 직접 실행하는 파일에 기록이 있었으면 한다면 전체 설치 파일을 받으세요.
 
 ## GitHub CLI로 확인하기
 
@@ -18,13 +21,13 @@ gh attestation verify {{release.setup.name}} --repo {{config.repo}}
 
 ## 체크섬으로 확인하기
 
-GitHub의 [릴리스 페이지]({{release.url}})에 모든 파일의 SHA-256이 나와 있고, 전체 설치 파일의 SHA-256은 [다운로드 페이지](/download)에도 있어요. PowerShell에서는 이렇게 하세요.
+GitHub의 [릴리스 페이지]({{release.url}})에 모든 파일의 SHA-256이 나와 있고, 두 설치 파일의 SHA-256은 [다운로드 페이지](/download)에도 있어요. PowerShell에서 받은 파일의 이름을 넣어 이렇게 하세요.
 
 ```
-Get-FileHash {{release.setup.name}}
+Get-FileHash {{config.installer.name}}
 ```
 
-{{#release.dmg}}Mac에서는 터미널에서 `shasum -a 256 {{release.dmg.name}}`을 실행하세요. {{/release.dmg}}{{#release.appimage}}Linux에서는 `sha256sum {{release.appimage.name}}`을 실행하세요. {{/release.appimage}}결과가 같은 문자와 숫자여야 해요. 대소문자는 상관없어요. 체크섬은 파일이 온전히 도착했다는 것을 보여 줘요. 위의 출처 증명은 파일이 어디서 왔는지도 보여 주므로 더 확실한 확인 방법이에요.
+{{#release.dmg}}Mac에서는 터미널에서 `shasum -a 256 {{release.dmg.name}}`을 실행하세요. {{/release.dmg}}{{#release.appimage}}Linux에서는 `sha256sum {{release.appimage.name}}`을 실행하세요. {{/release.appimage}}결과가 같은 문자와 숫자여야 해요. 대소문자는 상관없어요. 체크섬은 파일이 온전히 도착했다는 것을 보여 줘요. 출처 증명이 있는 파일이라면 위의 출처 증명이 더 확실한 확인 방법이에요. 파일이 어디서 왔는지도 보여 주기 때문이에요.
 
 ## Windows 경고
 

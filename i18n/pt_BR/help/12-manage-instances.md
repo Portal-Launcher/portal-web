@@ -1,5 +1,6 @@
-source: 1fab60ad
+source: cb7c73e6
 title: Gerencie suas instâncias
+seo: Renomear, copiar e mudar instâncias no Portal Launcher
 section: Seu jogo
 description: Renomeie, copie, agrupe, fixe e exclua instâncias, e mude a versão do Minecraft ou o carregador de mods de uma que você já tem.
 keywords: renomear, duplicar, copiar, clonar, excluir, apagar, remover, lixeira, desfazer, grupos, fixar, ícone, capa, mudar versão do minecraft, trocar carregador de mods, fabric, forge, neoforge, quilt, atualizar, arquivar

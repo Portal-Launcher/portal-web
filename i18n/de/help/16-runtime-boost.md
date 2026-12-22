@@ -1,7 +1,8 @@
-source: ab1de574
+source: af6e48be
 title: Laufzeit-Boost
+seo: Laufzeit-Boost: schnellere Starts in Portal Launcher
 section: Dein Spiel
-description: Ein Schalter an jeder Instanz, der Java, die Wahl der Grafikkarte und den Prozess des Spiels abstimmt, Leistungs-Mods hinzufügen kann und misst, wie lange das Spiel zum Starten braucht.
+description: Ein Schalter an jeder Instanz stimmt Java, die Wahl der Grafikkarte und den Prozess des Spiels ab und misst, wie lange Minecraft zum Starten braucht.
 keywords: FPS, Lag, ruckelt, langsam, Ruckler, Leistung, Performance, optimieren, schneller, Sodium, Lithium, Performance Mods, Leistungs-Mods, Grafikkarte, GPU, Laptop, Startzeit, Garbage Collector, gleichmäßigere Bildrate, Portal Runtime, wenig FPS, mehr FPS
 ---
 Der **Laufzeit-Boost** ist ein Schalter, der aus ist, bis du ihn einschaltest. Ist er an, richtet Portal bei jedem Start des Spiels ein paar Dinge ein und misst, wie lange der Start dauert. Im Log heißt er Portal Runtime.

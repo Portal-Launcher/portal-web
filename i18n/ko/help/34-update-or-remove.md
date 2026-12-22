@@ -1,7 +1,8 @@
-source: 164574f9
+source: ed330f43
 title: Portal 업데이트하거나 제거하기
+seo: Portal Launcher 업데이트와 제거
 section: 도움말과 안전
-description: Portal이 스스로 업데이트하는 방식과, 세계를 잃지 않고 제거하는 방법이에요.
+description: Portal Launcher를 한 번 눌러 업데이트하고, 업데이트할 때를 정하고, Windows, Mac, Linux에서 Minecraft 세계를 잃지 않고 제거하세요.
 keywords: 업데이트, 업그레이드, 새 버전, 업데이트 확인, 자동 업데이트, 제거, 삭제, 언인스톨, uninstall, portal 삭제, 재설치, 다시 설치, 세계 유지, 남은 파일, mac, 맥, appimage, linux, 휴지통
 ---
 ## 업데이트

@@ -1,5 +1,6 @@
-source: 3e49aa54
+source: 32184875
 title: Espacio en disco
+seo: Cómo ahorra espacio en disco Portal Launcher
 section: Mods y packs
 description: Portal guarda una sola copia de un archivo que usan varias instancias. Así es como funciona, cuánto ha ahorrado y cómo recuperar más espacio.
 keywords: almacenamiento, espacio, disco duro, ssd, disco lleno, archivos duplicados, archivos compartidos, enlaces, caché, borrar caché, archivar, onedrive, otra unidad, liberar espacio

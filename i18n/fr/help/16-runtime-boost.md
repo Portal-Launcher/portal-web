@@ -1,7 +1,8 @@
-source: ab1de574
+source: af6e48be
 title: Boost d’exécution
+seo: Boost d’exécution : démarrer Minecraft plus vite
 section: Votre jeu
-description: Un interrupteur sur chaque instance qui règle Java, le choix de la carte graphique et le processus du jeu, peut ajouter des mods de performance, et mesure le temps de démarrage du jeu.
+description: Un interrupteur sur chaque instance règle Java, le choix de la carte graphique et le processus du jeu, et mesure le temps de démarrage de Minecraft.
 keywords: fps, lag, lent, saccades, ralentissements, performance, optimiser minecraft, plus rapide, sodium, lithium, mods de performance, carte graphique, gpu, pc portable, temps de démarrage, ramasse-miettes, garbage collector, images plus régulières, portal runtime, fps bas, plus de fps, augmenter fps minecraft
 ---
 Le **Boost d’exécution** est un interrupteur, désactivé tant que vous ne l’activez pas. Quand il est activé, Portal règle quelques éléments à chaque démarrage du jeu, et mesure la durée du démarrage. Le journal l’appelle Portal Runtime.

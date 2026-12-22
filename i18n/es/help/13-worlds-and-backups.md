@@ -1,5 +1,6 @@
-source: ccc6c1a1
+source: 2bc2e4a6
 title: Mundos y copias de seguridad
+seo: Copias de seguridad de mundos de Minecraft - Portal Launcher
 section: Tu juego
 description: Dónde están tus mundos, cómo hacer una copia de seguridad de uno y volver a una copia anterior, y cómo mover un mundo entre instancias.
 keywords: copia de seguridad, backup, saves, partidas guardadas, restaurar, mundo perdido, mundo corrupto, mundo dañado, mundo borrado, importar un mundo, copiar un mundo, carpeta del mundo, mapa, juego rápido, quick play

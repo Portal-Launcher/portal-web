@@ -1,5 +1,6 @@
-source: 00150124
+source: 1f664e8d
 title: Télécharger ou supprimer les données de votre compte
+seo: Télécharger ou supprimer vos données Portal Launcher
 section: Aide et sécurité
 description: Récupérez en un seul fichier tout ce que Portal conserve sur votre compte, supprimez uniquement vos statistiques, ou supprimez tout le compte.
 keywords: supprimer mon compte, fermer mon compte, supprimer mes données, effacer, télécharger mes données, exporter mes données, demande de données, rgpd, gdpr, droit à l’oubli, supprimer les statistiques, données conservées

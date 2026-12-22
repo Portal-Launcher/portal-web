@@ -1,5 +1,6 @@
-source: a2ea6dfa
+source: 9094e810
 title: Votre compte Portal
+seo: Compte Portal Launcher : confidentialité et appareils
 section: Comptes et amis
 description: Ce qu’est un compte Portal, comment vous connecter au site depuis le launcher, et les réglages de confidentialité et les appareils connectés de la page de votre compte.
 keywords: compte portal, connexion au site, se connecter au site, code de connexion, lien de connexion, confidentialité, demandes d’ami, montrer ce que je fais, appareils connectés, sessions, se déconnecter partout, associer modrinth, mot de passe, e-mail
@@ -30,7 +31,7 @@ Si un lien a expiré, la page propose **Get a code** (Obtenir un code) à la pla
 
 | Partie | Ce qu’on y trouve |
 |---|---|
-| **Friends** (Amis) | Vos amis, les demandes qui vous attendent, et celles que vous avez envoyées. Voir [Les amis sur Portal](/help/portal-friends). |
+| **Friends** (Amis) | Vos amis, les demandes qui vous attendent, et celles que vous avez envoyées. Voir [Demandes d’ami et confidentialité](/help/portal-friends). |
 | **Privacy** (Confidentialité) | Trois interrupteurs, décrits ci-dessous. |
 | **Modrinth** | Si un compte Modrinth est associé. |
 | **Where you're signed in** (Où vous êtes connecté) | Chaque launcher et chaque navigateur connecté à votre compte. |
@@ -43,7 +44,8 @@ Si un lien a expiré, la page propose **Get a code** (Obtenir un code) à la pla
 | **Friend requests** (Demandes d’ami) | N’importe qui connaissant votre nom peut vous demander en ami. | Les demandes sont mises de côté, hors de vue, et l’expéditeur n’en est pas informé. Elles apparaissent si vous le réactivez. |
 | **Show friends what I'm doing** (Montrer à mes amis ce que je fais) | Vos amis voient quand vous êtes en ligne et à quoi vous jouez. | Vos amis ne le voient pas. |
 | **Play statistics** (Statistiques de jeu) | Portal garde une trace de quand et à quoi vous jouez, pour votre bilan de l’année. C’est le réglage de départ d’un nouveau compte. | Rien n’est enregistré. |
-
+{{#release.asksHelp}}| **Help make Portal better** (Aider à améliorer Portal) | Portal envoie quelles fonctions vous utilisez, quel type de PC vous avez et ce qui a planté. | Rien de tout cela n’est envoyé. Cela reste ainsi tant que vous n’avez pas dit oui. |
+{{/release.asksHelp}}
 Désactiver **Play statistics** (Statistiques de jeu) arrête l’enregistrement. Ce qui a été recueilli jusque-là est gardé jusqu’à ce que vous le supprimiez. Voir [Votre année](/help/your-year).
 
 ## Modrinth

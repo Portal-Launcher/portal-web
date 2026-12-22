@@ -1,5 +1,6 @@
-source: 6b06df74
+source: ff7bf936
 title: Server
+seo: Minecraft-Serverliste und Schnellbeitritt: Portal Launcher
 section: Dein Spiel
 description: Führe für jede Instanz eine Serverliste, sieh vor dem Spielstart, welche Server erreichbar sind, und tritt einem bei, ohne über den Titelbildschirm zu gehen.
 keywords: Server, Mehrspieler, Multiplayer, Server beitreten, Serveradresse, IP, Ping, Server offline, Serverliste, servers.dat, Direktverbindung, Spieler online

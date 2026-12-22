@@ -1,5 +1,6 @@
-source: 5453bad4
+source: f8f5b750
 title: 光影和资源包
+seo: 在 Portal Launcher 里添加光影和资源包
 section: Mod 和整合包
 description: 为实例添加光影包和资源包，以及光影包要在游戏里显示出来之前需要什么。
 keywords: 光影, 光影包, 光影怎么装, iris, optifine, 高清修复, 材质包, 纹理包, 资源包, resourcepacks, shaderpacks, 数据包, zip

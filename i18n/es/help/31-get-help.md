@@ -1,7 +1,8 @@
-source: f51dcdcb
+source: e6870f7b
 title: Conseguir ayuda
+seo: Conseguir ayuda con Portal Launcher
 section: Ayuda y seguridad
-description: Dónde preguntar cuando algo no funciona, y qué enviar para que se pueda arreglar.
+description: Dónde pedir ayuda con Portal Launcher, en Discord o en GitHub, y qué registro y datos enviar para que se pueda arreglar a la primera.
 keywords: soporte, ayuda, contacto, reportar un error, informar de un error, bug, issue, github, comentarios, sugerencia, pedir una función, registro, log, número de versión, prism launcher, reporte, correo, email, privado
 ---
 ## Algo no funciona
@@ -11,7 +12,13 @@ keywords: soporte, ayuda, contacto, reportar un error, informar de un error, bug
 - **El registro del juego**, de la pestaña **Registros** de la instancia, si el juego se cerró inesperadamente o se comportó mal.
 - **La versión de Portal**, que está en **Ajustes**, en **Acerca de**. **Copiar detalles** la copia por ti.
 
+Si es el propio Portal el que se cerró inesperadamente o se comportó mal, **Guardar informe**, en **Informe de problema**, en el mismo sitio, crea un zip con los registros y los informes de error de Portal, sin nombres ni datos de inicio de sesión. Arrástralo al issue.
+
 Lee el registro antes de publicarlo. Puede contener tu nombre de usuario de Windows en las rutas de los archivos.
+
+## Los amigos, el inicio de sesión o compartir dejaron de funcionar
+
+La [página de estado de Portal](/status) dice si el servicio de cuentas de Portal, el inicio de sesión de Microsoft, Modrinth o las descargas están caídos para todo el mundo. Si alguno lo está, no hay nada que arreglar por tu parte: vuelve por sí solo, y tus juegos siguen funcionando mientras tanto.
 
 ## El juego se cerró inesperadamente
 

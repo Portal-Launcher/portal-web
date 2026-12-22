@@ -1,5 +1,6 @@
-source: 1fab60ad
+source: cb7c73e6
 title: 管理你的实例
+seo: 在 Portal 里重命名、复制和更改实例
 section: 你的游戏
 description: 重命名、复制、分组、固定和删除实例，以及更改已有实例的 Minecraft 版本或 Mod 加载器。
 keywords: 重命名, 复制实例, 克隆, 删除实例, 移除, 回收站, 撤销, 分组, 固定, 图标, 封面, 更改 minecraft 版本, 换 Mod 加载器, 切换版本, fabric, forge, neoforge, quilt, 升级, 归档

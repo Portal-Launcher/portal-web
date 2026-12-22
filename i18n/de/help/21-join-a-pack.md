@@ -1,7 +1,8 @@
-source: 6ea27f59
+source: 359ec727
 title: Einem Paket beitreten
+seo: Einem geteilten Modpack beitreten in Portal Launcher
 section: Konten und Freunde
-description: Eine Einladung zu einem geteilten Paket annehmen, und was passiert, wenn sein Besitzer es aktualisiert.
+description: Öffne in Portal Launcher eine Einladung zu einem geteilten Modpack, sieh vor dem Installieren, was drin ist, und bekomm die Updates des Besitzers.
 keywords: Einladung, Einladungslink, modrinth.com/share, Portal-Link, annehmen, Shared Instances, geteilte Instanz, Paket-Update, Update holen, Paket verlassen, optionale Mods, Modpaket eines Freundes, Modpack von Freund beitreten
 ---
 ## Über einen Link

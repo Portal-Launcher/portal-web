@@ -1,5 +1,6 @@
-source: 3c323899
+source: f0c7fc79
 title: 安全地更新 Mod
+seo: 在 Portal 里查看、锁定和撤销 Mod 更新
 section: Mod 和整合包
 description: 在接受更新之前看看它改了什么，把某个 Mod 锁定在当前版本，以及撤销让情况变糟的更新。
 keywords: 更新, 升级, 更新日志, 查看更新, 锁定, 锁定版本, 跳过, 撤销, 回滚, 降级, 历史记录, 整合包更新, 安全更新, mod 更新后崩溃
@@ -32,3 +33,5 @@ keywords: 更新, 升级, 更新日志, 查看更新, 锁定, 锁定版本, 跳�
 ## 共享整合包
 
 别人分享给你的整合包由它的所有者更新。见[加入整合包](/help/join-a-pack)。
+
+[如何更新 Minecraft Mod 而不弄坏整合包](/update-minecraft-mods)讲了更新前先看什么，用哪款启动器都适用。

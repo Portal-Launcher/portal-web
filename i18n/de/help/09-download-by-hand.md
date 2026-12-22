@@ -1,5 +1,6 @@
-source: 3d5bfc03
+source: d8add312
 title: Mods, die du von Hand herunterladen musst
+seo: CurseForge-Mods von Hand herunterladen - Portal Launcher
 section: Mods und Pakete
 description: Manche CurseForge-Mods kann ein Launcher nicht herunterladen. Portal bittet dich, sie in deinem Browser zu holen, und nimmt sie von dort auf.
 keywords: CurseForge, blockierte Mods, Downloads durch Dritte deaktiviert, third party downloads disabled, manueller Download, von Hand herunterladen, Browser, Downloads-Ordner, Modpack hängt, Modpaket hängt, wartet auf den Download

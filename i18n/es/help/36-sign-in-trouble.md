@@ -1,5 +1,6 @@
-source: 54797606
+source: a9e5434a
 title: Problemas para iniciar sesión
+seo: No puedo iniciar sesión en Minecraft con Portal: soluciones
 section: Ayuda y seguridad
 description: Qué hacer cuando Portal no puede iniciar sesión en tu cuenta de Microsoft, dice que la cuenta no tiene el juego o te pide que vuelvas a iniciar sesión.
 keywords: login, iniciar sesión, no puedo iniciar sesión, no me deja iniciar sesión, no se pudo iniciar sesión, cuenta de microsoft, xbox, perfil de xbox live, xsts, 2148916233, 2148916238, 2148916229, cuenta infantil, menor de edad, familia, tutor, game pass, bedrock, no tiene el juego, esta cuenta no tiene el juego, nombre de perfil, sin perfil de minecraft, código caducado, cuenta equivocada, microsoft.com/link, sin conexión, jugar sin conexión, offline, actualizar, comprobar inicio de sesión, la sesión caducó, volver a iniciar sesión

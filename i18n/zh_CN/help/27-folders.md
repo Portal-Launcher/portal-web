@@ -1,5 +1,6 @@
-source: 1183de5c
+source: 6d304df0
 title: 移动你的实例和数据
+seo: 把 Portal Launcher 的数据移到另一个硬盘
 section: 个性化
 description: 把实例放到另一个硬盘上，找到 Portal 存放所有东西的地方，以及让 Portal 带着它的数据一起运行。
 keywords: 移动实例, 换盘, 另一个硬盘, d 盘, 第二块硬盘, 移动硬盘, u 盘, usb, 实例文件夹, 数据文件夹, appdata, 我的文件在哪, 便携版, 绿色版, portable, portable.txt, 更改位置, c 盘满了, onedrive

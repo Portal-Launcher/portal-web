@@ -1,5 +1,6 @@
-source: 5453bad4
+source: f8f5b750
 title: 셰이더와 리소스 팩
+seo: Portal Launcher에서 셰이더와 리소스 팩 추가하기
 section: 모드와 팩
 description: 인스턴스에 셰이더 팩과 리소스 팩을 추가하는 방법, 그리고 셰이더 팩이 게임에 나타나려면 무엇이 필요한지 알려 드려요.
 keywords: 셰이더, 쉐이더, 셰이더 팩, 쉐이더 팩, iris, 아이리스, optifine, 옵티파인, 텍스처 팩, 텍스쳐, 리소스 팩, resourcepacks, shaderpacks, 데이터 팩, zip

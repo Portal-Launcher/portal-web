@@ -1,5 +1,6 @@
-source: 54797606
+source: a9e5434a
 title: Problèmes de connexion
+seo: Connexion à Minecraft impossible dans Portal Launcher
 section: Aide et sécurité
 description: Que faire quand Portal n’arrive pas à se connecter à votre compte Microsoft, dit que le compte n’a pas le jeu, ou vous demande de vous reconnecter.
 keywords: connexion, se connecter, login, impossible de se connecter, je n’arrive pas à me connecter, la connexion n’a pas abouti, compte microsoft, xbox, profil xbox live, xsts, 2148916233, 2148916238, 2148916229, compte enfant, mineur, famille, tuteur, parent, game pass, bedrock, ne possède pas minecraft, pas de jeu sur ce compte, nom de profil, pas de profil minecraft, code expiré, mauvais compte, microsoft.com/link, hors ligne, jouer hors ligne, actualiser, vérifier la connexion, connexion expirée, se reconnecter

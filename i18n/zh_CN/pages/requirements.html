@@ -1,13 +1,13 @@
-source: 34065292
+source: c387d86d
 title: 你需要什么
-seo: Portal Launcher 系统要求
+seo: Portal Launcher 系统要求：Windows、Mac 和 Linux
 keywords: 系统要求, 配置要求, 电脑配置, 最低配置, 推荐配置, 内存, ram, arm, arm64, 骁龙, 32 位, windows 7, windows 8, mac, macos, apple silicon, ventura, linux, appimage, steam deck, 安装包大小, 占多大空间, 磁盘空间, 联网, minecraft 启动器 配置要求
-description: Portal Launcher 运行需要什么：{{#os.windowsOnly}}64 位电脑上的 Windows 10 或 11{{/os.windowsOnly}}{{^os.windowsOnly}}64 位计算机上的 {{os.names}}{{/os.windowsOnly}}、网络连接，以及一个拥有 Minecraft: Java Edition 的 Microsoft 账户。
+description: Portal Launcher 运行需要什么：{{#os.windowsOnly}}64 位电脑上的 Windows 10 或 11{{/os.windowsOnly}}{{^os.windowsOnly}}64 位计算机上的 {{os.names}}{{/os.windowsOnly}}、网络连接，以及一个拥有 Minecraft: Java Edition 的账户。
 css: pages
 ---
 <div class="wrap page-head">
-<h1 class="display display--m">你需要什么</h1>
-<p class="lead">Portal 本身要求不高。游戏和你加进去的 Mod 要求更高。</p>
+<h1 class="display display--m">运行 Portal 需要什么</h1>
+<p class="lead">Portal Launcher 支持 {{os.names}}，任何能运行 Minecraft: Java Edition 的 64 位电脑都可以。你需要网络连接，以及一个拥有这款游戏的 Microsoft 账户。Java 不用你操心。</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>简短清单</h2>
@@ -16,7 +16,7 @@ css: pages
 <tbody>
 <tr><td>Windows</td><td>Windows 10 或 Windows 11。</td></tr>
 {{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura 或更新版本，Apple 芯片或 Intel 均可。</td></tr>
-{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>近几年的大多数发行版，以 AppImage 形式运行。Steam Deck 也可以。</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>近几年的大多数发行版，以 AppImage 形式运行。Steam Deck 也可以。<a class="link" href="/minecraft-steam-deck-controller">如何设置</a></td></tr>
 {{/release.appimage}}<tr><td>处理器</td><td>64 位，Intel 或 AMD。{{#release.dmg}}在 Mac 上，Apple 芯片也可以。{{/release.dmg}}Windows{{#release.appimage}} 和 Linux{{/release.appimage}} 没有 32 位版本，也没有 ARM 版本。</td></tr>
 <tr><td>下载</td><td>Windows 安装程序 {{release.setupSize}}{{#release.dmg}}，Mac 磁盘映像 {{release.dmgSize}}{{/release.dmg}}{{#release.appimage}}，Linux AppImage {{release.appimageSize}}{{/release.appimage}}。</td></tr>
 <tr><td>Java</td><td>什么都不用装。Portal 会为每个 Minecraft 版本下载合适的 Java。</td></tr>
@@ -47,8 +47,8 @@ css: pages
 <p>你不用安装 Java。不同的 Minecraft 版本需要不同版本的 Java，Portal 会在你第一次玩需要它的实例时下载合适的那个。如果你更想自己管理 Java，第一次启动时它会问你，之后也可以在“设置”里更改。</p>
 
 <h2 id="memory">内存</h2>
-<p>第一次启动时，Portal 会看看你的电脑有多少内存，并设定游戏可以用多少：8 GB 或 16 GB 内存的电脑分配 3 GB，32 GB 的分配 6 GB。它选的量永远不会超过电脑内存的四分之三，并且会把这个数字显示给你，方便你更改。</p>
-<p>大多数整合包在游戏内存少于 2 GB 时都启动不了，大型整合包可能需要比初始分配量更多的内存。在“设置”里更改，或者只针对某个实例，在那个实例的“设置”标签页里更改。如果游戏内存不足，Portal 会在崩溃后告诉你，并提出给这个实例更多内存。<a class="link" href="/help/fix-a-crash">修复崩溃</a></p>
+<p>第一次启动时，Portal 会看看你的电脑有多少内存，并设定游戏可以用多少：8 GB 或 16 GB 内存的电脑分配 3 GB，32 GB 的分配 6 GB。它选的量永远不会超过电脑内存的四分之三，并且会把这个数字显示给你，方便你更改。大型整合包需要更多：把它提高到 6 或 8 GB，最多到电脑内存的一半左右。<a class="link" href="/allocate-more-ram-to-minecraft">该分配多少</a></p>
+<p>大多数整合包在游戏内存少于 2 GB 时都启动不了。在“设置”里更改，或者只针对某个实例，在那个实例的“设置”标签页里更改。如果游戏内存不足，Portal 会在崩溃后告诉你，并提出给这个实例更多内存。<a class="link" href="/help/fix-a-crash">修复崩溃</a></p>
 
 <h2 id="graphics">显卡</h2>
 <p>启动器的窗口用 Direct3D 11 绘制，它是 Windows 10 和 11 自带的。如果新窗口在你的电脑上无法绘制，Portal 会改为打开经典窗口。</p>

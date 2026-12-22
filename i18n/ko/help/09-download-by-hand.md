@@ -1,5 +1,6 @@
-source: 3d5bfc03
+source: d8add312
 title: 직접 다운로드해야 하는 모드
+seo: 직접 다운로드하는 CurseForge 모드 - Portal Launcher
 section: 모드와 팩
 description: 일부 CurseForge 모드는 런처가 다운로드할 수 없어요. Portal이 브라우저에서 받아 달라고 요청하고, 받은 파일을 거기서 가져와요.
 keywords: curseforge, 커스포지, 차단된 모드, third party downloads disabled, 서드파티 다운로드, 수동 다운로드, 직접 다운로드, 브라우저, 다운로드 폴더, 모드 팩 멈춤, 다운로드 기다리는 중

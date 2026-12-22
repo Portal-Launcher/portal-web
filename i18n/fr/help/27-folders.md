@@ -1,5 +1,6 @@
-source: 1183de5c
+source: 6d304df0
 title: Déplacer vos instances et vos données
+seo: Déplacer les données de Portal Launcher sur un autre disque
 section: À votre façon
 description: Gardez vos instances sur un autre disque, trouvez où Portal range tout, et faites tourner Portal avec ses données à côté de lui.
 keywords: déplacer les instances, autre disque, disque d, deuxième disque, disque externe, clé usb, dossier des instances, dossier de données, appdata, où sont mes fichiers, portable, version portable, portable.txt, changer l’emplacement, disque c plein, onedrive

@@ -1,5 +1,6 @@
-source: 0444be42
+source: 1e99d84c
 title: Compartir un pack
+seo: Compartir un modpack con amigos en Portal Launcher
 section: Cuentas y amigos
 description: Comparte una instancia con tus amigos y publícales actualizaciones, para que todos tengan siempre los mismos mods.
 keywords: instancias compartidas, shared instances, modrinth, invitar, enlace de invitación, publicar actualización, miembros, mismos mods, jugar juntos, pack multijugador, compartir modpack, mods opcionales, archivos de configuración, dejar de compartir

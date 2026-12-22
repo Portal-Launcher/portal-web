@@ -1,5 +1,6 @@
-source: a2ea6dfa
+source: 9094e810
 title: Dein Portal-Konto
+seo: Dein Portal-Launcher-Konto: Datenschutz und Geräte
 section: Konten und Freunde
 description: Was ein Portal-Konto ist, wie du dich vom Launcher aus auf der Website anmeldest, und die Datenschutzschalter und angemeldeten Geräte auf deiner Kontoseite.
 keywords: Portal-Konto, Portal Konto, Website anmelden, Login Website, Anmeldecode, Anmeldelink, Datenschutz, Freundschaftsanfragen, zeigen was ich mache, angemeldete Geräte, Sitzungen, überall abmelden, Modrinth verbinden, Passwort, E-Mail, portal account
@@ -30,7 +31,7 @@ Wenn ein Link abgelaufen ist, bietet die Seite stattdessen **Get a code** an, um
 
 | Teil | Was dort ist |
 |---|---|
-| **Friends** (Freunde) | Deine Freunde, Anfragen, die auf dich warten, und Anfragen, die du geschickt hast. Siehe [Freunde auf Portal](/help/portal-friends). |
+| **Friends** (Freunde) | Deine Freunde, Anfragen, die auf dich warten, und Anfragen, die du geschickt hast. Siehe [Freundschaftsanfragen und Datenschutz](/help/portal-friends). |
 | **Privacy** (Datenschutz) | Drei Schalter, unten beschrieben. |
 | **Modrinth** | Ob ein Modrinth-Konto verbunden ist. |
 | **Where you're signed in** (Wo du angemeldet bist) | Jeder Launcher und jeder Browser, der bei deinem Konto angemeldet ist. |
@@ -43,7 +44,8 @@ Wenn ein Link abgelaufen ist, bietet die Seite stattdessen **Get a code** an, um
 | **Friend requests** (Freundschaftsanfragen) | Jeder, der deinen Namen kennt, kann dich als Freund anfragen. | Anfragen werden unsichtbar zurückgehalten, und der Absender erfährt es nicht. Sie erscheinen, wenn du das wieder einschaltest. |
 | **Show friends what I'm doing** (Freunden zeigen, was ich mache) | Freunde sehen, wann du online bist und was du spielst. | Freunde sehen das nicht. |
 | **Play statistics** (Spielstatistiken) | Portal hält fest, wann und was du spielst, für deinen Jahresrückblick. So beginnt ein neues Konto. | Es wird nichts festgehalten. |
-
+{{#release.asksHelp}}| **Help make Portal better** (Portal besser machen) | Portal sendet, welche Funktionen du nutzt, was für einen PC du hast und was abgestürzt ist. | Nichts davon wird gesendet. So bleibt es, bis du Ja sagst. |
+{{/release.asksHelp}}
 **Play statistics** (Spielstatistiken) auszuschalten, stoppt das Festhalten. Was bis dahin gesammelt wurde, bleibt gespeichert, bis du es löschst. Siehe [Dein Jahr](/help/your-year).
 
 ## Modrinth

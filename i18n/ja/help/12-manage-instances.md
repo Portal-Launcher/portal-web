@@ -1,5 +1,6 @@
-source: 1fab60ad
+source: cb7c73e6
 title: 起動構成の管理
+seo: Portal Launcherで起動構成の名前変更、コピー、変更
 section: ゲーム
 description: 起動構成の名前の変更、コピー、グループ分け、ピン留め、削除と、今ある起動構成のMinecraftのバージョンやModローダーの変更。
 keywords: 起動構成, 名前を変更, 複製, コピー, 削除, ごみ箱, 元に戻す, グループ, ピン留め, アイコン, カバー, Minecraft バージョン 変更, Modローダー 変更, fabric, forge, neoforge, quilt, アップグレード, アーカイブ, instance

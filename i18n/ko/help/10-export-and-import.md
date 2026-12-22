@@ -1,7 +1,8 @@
-source: 1c81a0f3
+source: 06ce829f
 title: 팩 내보내고 가져오기
+seo: 모드 팩이나 세계를 다른 PC로 옮기기 - Portal Launcher
 section: 모드와 팩
-description: 인스턴스를 파일 하나로 저장해 백업하거나 다른 사람에게 보내고, 받은 팩 파일, 링크, 공유 코드를 여세요.
+description: Minecraft 인스턴스를 세계까지 파일 하나로 저장해 다른 PC로 옮기고, .mrpack, CurseForge zip, 링크, 공유 코드를 Portal에서 여세요.
 keywords: 내보내기, 가져오기, export, import, mrpack, modrinth 팩, curseforge zip, 공유 코드, 팩 파일, 인스턴스 백업, 다른 pc로 옮기기, 새 컴퓨터, 모드 팩 보내기, 모드팩 공유, 링크
 ---
 인스턴스는 파일 하나로 저장할 수 있고, 팩 파일은 다시 인스턴스로 만들 수 있어요. 새 PC로 옮기거나, 사본을 보관하거나, [공유 팩](/help/share-a-pack)에 없는 사람에게 팩을 건넬 때 쓰세요.

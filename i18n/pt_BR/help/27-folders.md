@@ -1,5 +1,6 @@
-source: 1183de5c
+source: 6d304df0
 title: Mover suas instâncias e dados
+seo: Mover os dados do Portal Launcher para outro disco
 section: Do seu jeito
 description: Guarde instâncias em outro disco, descubra onde o Portal guarda tudo e rode o Portal com os dados ao lado dele.
 keywords: mover instâncias, outro disco, outro hd, disco d, segundo disco, hd externo, pendrive, usb, pasta de instâncias, pasta de dados, appdata, onde ficam meus arquivos, portátil, portable, portable.txt, mudar local, disco c cheio, onedrive

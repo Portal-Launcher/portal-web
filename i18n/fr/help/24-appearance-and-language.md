@@ -1,5 +1,6 @@
-source: b328a237
+source: be67cdf6
 title: Apparence et langue
+seo: Thèmes, couleurs et langues de Portal Launcher
 section: À votre façon
 description: Passez du thème sombre au thème clair, choisissez une couleur d’accentuation, agrandissez ou réduisez tout, et changez la langue de Portal.
 keywords: thème, mode sombre, mode clair, couleurs, accentuation, taille de police, taille du texte, zoom, échelle, trop petit, barre de titre, animations, réduire les animations, langue, traduction, français, anglais, grille, vue en liste, barre latérale, traduire, traductions, autres langues

@@ -1,5 +1,6 @@
-source: df5c3f98
+source: f01aefbd
 title: Contas do Minecraft
+seo: Contas do Minecraft e modo offline no Portal Launcher
 section: Contas e amigos
 description: Faça login com a conta Microsoft que tem o Minecraft, adicione uma segunda conta, jogue offline, e veja o que o Portal consegue e não consegue fazer sem uma.
 keywords: login, fazer login, entrar, sair da conta, conta microsoft, mojang, senha, código, trocar de conta, várias contas, conta alt, offline, conta offline, pirata, cracked, grátis, demo, lan, sem internet, comprar minecraft

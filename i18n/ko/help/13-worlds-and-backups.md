@@ -1,5 +1,6 @@
-source: ccc6c1a1
+source: 2bc2e4a6
 title: 세계와 백업
+seo: Minecraft 세계 백업과 복원 - Portal Launcher
 section: 내 게임
 description: 세계가 어디에 있는지, 세계를 백업하고 예전 복사본으로 돌아가는 방법, 세계를 다른 인스턴스로 옮기는 방법이에요.
 keywords: 백업, 세계 백업, 월드 백업, 마인크래프트 월드 백업, 세이브, 세이브 파일, saves, 복원, 세계가 사라졌어요, 월드 날아감, 손상된 세계, 삭제한 세계, 세계 가져오기, 월드 옮기기, 세계 복사, 세계 폴더, 맵, quick play

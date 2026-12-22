@@ -1,34 +1,102 @@
-source: a9010674
-title: Portal Launcher：和好友一起玩整合包的免费 Minecraft 启动器
+source: a714d7a0
+title: Portal Launcher：玩整合包的免费 Minecraft 启动器
 ld: home
-description: 一款免费、开源的 Minecraft: Java Edition 启动器，支持 {{os.names}}。从 Modrinth 和 CurseForge 安装整合包，和好友始终玩同一个整合包。
+description: 免费、没有广告的 Minecraft 启动器。从 Modrinth 和 CurseForge 安装整合包，加入好友的世界，让每个人用的 Mod 都一样。
 css: home
 js: home
 body: home
 ---
-<section class="step night" data-step data-bed="portal" aria-label="Portal Launcher">
-<div class="step__stage">
-<div class="step__back">
-<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Portal 的首页：“Cherry Valley SMP”已准备好开始游戏，下面是你最近在玩的其他整合包。"}}</div>
-<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="日落时分的 Minecraft 樱花树林村庄，粉色的樱花树立在河边，背后是群山。"}}</div>
+<section class="tale night" data-tale data-bed="tale" aria-label="Portal Launcher">
+<a class="skip" href="#tour">跳过这段故事</a>
+<div class="tale__stage" data-stage aria-hidden="true">
+<div class="tale__still">{{img valley-night sizes="100vw" alt="夜晚樱花树间的 Minecraft 村庄，每扇窗里都亮着灯，灯光倒映在河面上。"}}</div>
+<canvas class="tale__valley" data-valley></canvas>
+<div class="tale__first"></div>
+<div class="tale__tags" data-tags></div>
+<canvas class="tale__people" data-people></canvas>
+<canvas class="step__portal" data-portal></canvas>
 </div>
-<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
-<div class="step__copy" data-copy>
+<button class="btn btn--ghost step__sound" type="button" data-sound aria-pressed="false">{{icon volume-2}}<span class="off">打开声音</span><span class="on">声音已打开</span></button>
+<p class="sr" role="status" data-said></p>
+<div class="tale__beats">
+<div class="beat beat--open" data-beat="open">
+<div class="beat__in step__copy" data-copy>
 <h1 class="display"><span class="sr">Portal Launcher。</span>穿过<br>传送门。</h1>
 <p class="lead">Portal Launcher 是一款免费、开源的 Minecraft: Java Edition 启动器，支持 {{os.names}}，专为和好友一起玩整合包而做。从 Modrinth 和 CurseForge 安装整合包，谁分享了整合包，就由谁为所有人更新。</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>下载 Windows 版</span></a><a class="btn btn--lg" href="/download">其他下载</a></div>
-<p class="step__meta">免费开源，基于 Prism Launcher 打造。{{#os.windowsOnly}}支持 Windows 10 和 11，macOS 和 Linux 版即将回归{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}。版本 {{release.version}}。<a class="link" href="{{release.setup.url}}" data-download>完整安装程序</a>，{{release.setupSize}}。</p>
+<p class="step__meta">免费开源，基于 Prism Launcher 打造。<span class="wide">{{#os.windowsOnly}}支持 Windows 10 和 11，macOS 和 Linux 版即将回归{{/os.windowsOnly}}{{^os.windowsOnly}}支持 {{os.names}}{{/os.windowsOnly}}。版本 {{release.version}}。<a class="link" href="{{release.setup.url}}" data-download>完整安装程序</a>，{{release.setupSize}}。</span></p>
 {{^config.signed}}<p class="step__meta step__warn">第一次运行安装程序时，Windows 可能会发出警告。<a class="link" href="/help/check-your-download">为什么会这样，以及如何检查</a></p>{{/config.signed}}
 </div>
-<p class="step__line display display--m" data-line aria-hidden="true">你的世界<br>就在那边。</p>
+</div>
+
+<div class="beat beat--home" data-beat="home">
+<div class="beat__in">
+<h2 class="display display--m">一切<br>都还在</h2>
+<p class="lead">第一次启动时，Portal 会找到你已有的启动器，把你的实例连同世界一起复制过来。原来的保持原样。</p>
+<div class="piece">{{img n-import sizes="(max-width: 860px) 92vw, 520px" alt="Portal 的导入步骤，在 Prism Launcher、MultiMC、Modrinth App 和 Minecraft Launcher 里找到了实例。"}}</div>
+<p class="beat__fine">可以从 Prism Launcher、MultiMC、PolyMC、Modrinth App、CurseForge、Minecraft Launcher、GDLauncher、ATLauncher、XMCL 和 Technic 搬过来。<a class="link" href="/help/move-in">迁移是怎么运作的</a></p>
+</div>
+</div>
+
+<div class="beat beat--play" data-beat="play">
+<div class="beat__in">
+<h2 class="display display--m">开始游戏</h2>
+<p class="lead">合适的 Java、游戏和每个 Mod 都会替你下载好。你的灯亮了起来。</p>
+<div class="piece piece--play">{{img n-play sizes="(max-width: 860px) 92vw, 560px" alt="Portal 里的“Cherry Valley SMP”：Minecraft 1.21.1，使用 Fabric，有 23 个 Mod，上次游戏是 7 个月前。"}}<div class="piece__after" aria-hidden="true">{{img n-playing sizes="(max-width: 860px) 92vw, 560px" alt="正在玩“Cherry Valley SMP”。"}}</div><button type="button" class="piece__press" data-press="play"><span class="sr">开始玩“Cherry Valley SMP”</span></button></div>
+</div>
+</div>
+
+<div class="beat beat--join" data-beat="join">
+<div class="beat__in">
+<h2 class="display display--m">然后<br>有人来了</h2>
+<p class="lead">每一盏灯，都是一位正在玩的好友。看看谁在线，点一下就能进入同一个世界。</p>
+<div class="piece piece--rows">
+<div data-friend="1">{{img n-novaa sizes="(max-width: 860px) 92vw, 310px" alt="Novaa 正在玩“Cherry Valley SMP”。加入。"}}</div>
+<div data-friend="2">{{img n-kelpforest sizes="(max-width: 860px) 92vw, 310px" alt="KelpForest 正在玩“Cherry Valley SMP”。加入。"}}</div>
+<div data-friend="3">{{img n-brickmason sizes="(max-width: 860px) 92vw, 310px" alt="brickmason_ 正在玩“Cherry Valley SMP”。加入。"}}</div>
+<div data-friend="4">{{img n-juniper sizes="(max-width: 860px) 92vw, 310px" alt="Juniper 正在玩“Cherry Valley SMP”。加入。"}}</div>
+</div>
+</div>
+</div>
+
+<div class="beat beat--whole" data-beat="whole"><div class="beat__in"></div></div>
+
+<div class="beat beat--push" data-beat="push">
+<div class="beat__in">
+<h2 class="display display--m">一个人更新整合包，其他人什么都不用做。</h2>
+<p class="lead">推送一项改动，好友下次点“开始游戏”时就有了。</p>
+<div class="piece piece--push">
+<div class="piece__one"><p class="whose"><span class="face face--you"></span>Marlow（你）</p><div class="piece__card">{{img n-push sizes="(max-width: 860px) 92vw, 520px" alt="你的启动器：“Cherry Valley SMP”自版本 14 以来有三项改动，有一个把更新推送给 4 位成员的按钮。"}}<div class="piece__after" aria-hidden="true">{{img n-pushed sizes="(max-width: 860px) 92vw, 520px" alt="“Cherry Valley SMP”，刚刚推送。已全部推送。"}}</div><button type="button" class="piece__press" data-press="push"><span class="sr">把更新推送给 4 位成员</span></button></div></div>
+<div class="piece__two"><p class="whose"><span class="face face--novaa"></span>Novaa</p><div class="piece__card">{{img n-update sizes="(max-width: 860px) 92vw, 520px" alt="Novaa 的启动器：Marlow 推送了版本 15。下次玩的时候就会收到。"}}</div></div>
+</div>
+<p class="beat__fine">{{^accounts}}分享和好友功能使用免费的 Modrinth 账户。{{/accounts}}{{#accounts}}分享整合包使用免费的 Modrinth 账户。好友功能随你的 Portal 账户提供。{{/accounts}}<a class="link" href="/help/share-a-pack">分享是怎么运作的</a></p>
+</div>
+</div>
+
+<div class="beat beat--crash" data-beat="crash">
+<div class="beat__in">
+<h2 class="display display--m">崩溃了。<br>原因在这里。</h2>
+<p class="lead">你又试了一个 Mod，只装在自己这边。Portal 替你读日志，再把修复方法放在一个按钮上。</p>
+<div class="piece piece--crash">{{img n-crash sizes="(max-width: 860px) 92vw, 560px" alt="上次游戏时崩溃了。缺少或过时的必需 Mod：YetAnotherConfigLib。有一个按钮可以获取它。"}}<div class="piece__after" aria-hidden="true">{{img n-running sizes="(max-width: 860px) 92vw, 540px" alt="又在玩“Cherry Valley SMP”了。"}}</div><button type="button" class="piece__press" data-press="fix"><span class="sr">获取 YetAnotherConfigLib</span></button></div>
+<p class="beat__fine">日志也说不清的时候，Portal 会关掉一半的 Mod，你进游戏试一试，几轮下来就只剩一个名字。</p>
+</div>
+</div>
+
+<div class="beat beat--dawn" data-beat="dawn">
+<div class="beat__in">
+<h2 class="display display--m">明天<br>老时间？</h2>
+<p class="lead">衣橱保存着你的皮肤、披风和装扮。<span class="only-live">选一款，看看谁会穿着它出现。</span></p>
+<div class="dress__pick" role="radiogroup" aria-label="皮肤" data-skins></div>
+</div>
+</div>
 </div>
 </section>
 
-<section class="tour" id="tour" data-bed="cherry">
+<section class="tour" id="tour" data-bed="still">
 <div class="wrap">
 <div class="tour__head">
 <h2 class="display display--m arrive">五个地方。<br>一切各有其位。</h2>
-<p class="lead arrive i1">两局游戏之间你要做的一切，都在这五个地方之一。点一个，看看里面有什么。</p>
+<p class="lead arrive i1">两次游戏之间你要做的一切，都在这五个地方之一。点一个，看看里面有什么。</p>
 </div>
 <div class="tour__tabs" role="tablist" aria-label="启动器的各个部分">
 <button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}首页</button>
@@ -54,56 +122,18 @@ body: home
 </div>
 </section>
 
-<section class="world friends night" data-bed="winter">
-<div class="world__art" aria-hidden="true">{{img w-winter sizes="100vw" alt="夜晚积雪的 Minecraft 村庄，结冰的湖边是一排亮着灯的小屋，头顶是北极光。"}}</div>
-<div class="wrap friends__in">
-<div class="friends__copy">
-<h2 class="display display--m arrive">一个人更新整合包，其他人什么都不用做。</h2>
-<p class="lead arrive i1">分享一个实例，所有人的就会保持一致。推送一项改动，好友下次点“开始游戏”时就有了。</p>
-<p class="friends__fine arrive i2">{{^accounts}}分享和好友功能需要一个免费的 Modrinth 账户。{{/accounts}}{{#accounts}}分享整合包需要一个免费的 Modrinth 账户。好友功能随你的 Portal 账户提供。{{/accounts}}<a class="link" href="/help/share-a-pack">分享是怎么运作的</a></p>
-</div>
-<div class="friends__stack">
-<div class="shot friends__a pan arrive">{{img p-friends sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 720px" alt="好友列表。Novaa 和 KelpForest 正在“Cherry Valley SMP”里，旁边有一个“加入”按钮。"}}</div>
-<div class="shot friends__b arrive i2">{{img p-update sizes="(max-width: 900px) 80vw, 520px" alt="“Cogs and Copper”的一次更新，列出两个新 Mod 和两个更新了版本的 Mod，下面是“以后再说”和“现在升级”两个按钮。"}}</div>
-</div>
-</div>
-</section>
-
-<section class="world mods night" data-bed="copper">
-<div class="world__art" aria-hidden="true">{{img w-copper sizes="100vw" alt="用铜和木头搭成的 Minecraft 工坊，石头地面上摆着巨大的黄铜齿轮和一排灯笼。"}}</div>
+<section class="mods" data-bed="still">
 <div class="wrap mods__in">
 <div class="mods__copy">
 <h2 class="display display--m arrive">更新时不用提心吊胆</h2>
 <p class="lead arrive i1">在任何东西改变之前，Portal 会先告诉你哪些会变。如果新版本反而更糟，就换回旧的。</p>
 </div>
-<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="一个 Mod 列表，有八个更新等待处理，还有逐个查看或全部更新的按钮。"}}</div>
+<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="一个 Mod 列表，有八个更新在等着，还有逐个查看或全部更新的按钮。"}}</div>
 <dl class="trio">
 <div class="arrive"><dt>把某个 Mod 锁定在当前版本</dt><dd>或者只跳过那一个有问题的版本。Portal 不会再为它提醒你。</dd></div>
 <div class="arrive i1"><dt>从历史记录里撤销</dt><dd>每一次添加、更新和移除都会被记下来，都能撤回。</dd></div>
 <div class="arrive i2"><dt>每个文件只存一份</dt><dd>用到同一个 Mod 文件的整合包，共用同一份副本。</dd></div>
 </dl>
-</div>
-</section>
-
-<section class="world crash night" data-bed="nether">
-<div class="world__art" aria-hidden="true">{{img w-nether sizes="100vw" alt="Minecraft 下界里一座挂着灯笼的石桥横跨熔岩湖，周围是绯红森林。"}}</div>
-<div class="wrap crash__in">
-<h2 class="display arrive">崩溃了。<br>原因在这里。</h2>
-<p class="lead arrive i1">Portal 替你读日志，用一句话说清哪里出了问题，再把修复方法放在一个按钮上。</p>
-<div class="crash__panel shot pan arrive">{{img p-crash sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 820px" alt="上次游戏时崩溃了。缺少或过时的必需 Mod：YetAnotherConfigLib。一个按钮提供下载它。"}}</div>
-<p class="crash__more arrive">日志也说不清的时候，Portal 会帮你找出出问题的 Mod：它先关掉一半，你试着进游戏，几轮下来就只剩一个名字。</p>
-</div>
-</section>
-
-<section class="dress" data-bed="still">
-<div class="wrap dress__in">
-<div class="dress__stage" data-skin><canvas tabindex="0" role="application" aria-roledescription="3D 模型" aria-label="一个穿着所选皮肤的 Minecraft 玩家。拖动，或用左右方向键转动它。"></canvas><p class="dress__hint" data-hint>拖动以转动</p></div>
-<div class="dress__copy">
-<h2 class="display display--m arrive">开始游戏前，先试穿皮肤</h2>
-<p class="lead arrive i1">衣橱保存着你的皮肤和披风。转一圈看看，改一个像素，把装扮存起来。试着转转这一个。</p>
-<div class="dress__pick arrive i2" role="radiogroup" aria-label="皮肤" data-skins></div>
-<div class="dress__poses arrive i3" role="radiogroup" aria-label="姿势" data-poses></div>
-</div>
 </div>
 </section>
 
@@ -121,26 +151,10 @@ body: home
 </div>
 </section>
 
-<section class="world move night" data-bed="still">
-<div class="world__art" aria-hidden="true">{{img w-castle sizes="100vw" alt="日落时分山坡上的 Minecraft 城堡，有石桥、瀑布和一条点着灯笼的小路。"}}</div>
-<div class="wrap move__in">
-<div class="move__copy">
-<h2 class="display display--m arrive">什么都能带过来</h2>
-<p class="lead arrive i1">第一次启动时，Portal 会找到你已经装好的启动器，并提出把你的实例连同世界一起复制过来。原来的保持原样。</p>
-<ul class="move__list arrive" aria-label="Portal 可以从这些启动器导入">
-<li>Prism Launcher</li><li>MultiMC</li><li>PolyMC</li><li>Modrinth App</li><li>CurseForge</li><li>Minecraft Launcher</li><li>GDLauncher</li><li>ATLauncher</li><li>XMCL</li><li>Technic</li>
-</ul>
-<p class="arrive"><a class="link" href="/help/move-in">迁移是怎么运作的</a></p>
-</div>
-<div class="move__shot shot pan arrive i1" data-pan="0">{{img p-import sizes="(max-width: 700px) 150vw, (max-width: 900px) 92vw, 46vw" alt="Portal 首次启动时的导入步骤：在 Prism Launcher、MultiMC、Modrinth App 和 Minecraft Launcher 中找到 12 个实例，已全部选中，“导入 12 个实例”按钮可以点了。"}}</div>
-</div>
-</section>
-
 <section class="rest" data-bed="still">
 <div class="wrap rest__in">
-<h2 class="display display--s arrive">它还能做的八件事</h2>
+<h2 class="display display--s arrive">它还能做的七件事</h2>
 <dl class="rest__list">
-<div><dt>替你准备 Java</dt><dd>每个 Minecraft 版本对应的 Java，需要时自动下载。</dd></div>
 <div><dt>让你的选项保持一致</dt><dd>改一次按键绑定，所有实例都会用上。</dd></div>
 <div><dt>备份世界</dt><dd>点一下，就把世界的副本存起来，随时可以还原。</dd></div>
 <div><dt>检测你的服务器</dt><dd>开始游戏前，就能看到哪些服务器在线、人有多少。</dd></div>
@@ -148,8 +162,8 @@ body: home
 <div><dt>调校游戏的启动方式</dt><dd>运行加速会为实例挑选 Java 设置和更快的显卡，并记录每次启动的用时。在你打开之前，它是关闭的。</dd></div>
 <div><dt>什么都找得到</dt><dd>一次搜索就能覆盖你的实例、世界、服务器、Mod、设置，以及 Portal 能做的一切。</dd></div>
 <div><dt>告诉 Discord，如果你愿意</dt><dd>在你打开它并填入一个 Discord 应用 ID 之前，它是关闭的。打开后，那里的好友就能看到你在玩什么。</dd></div>
+<div><dt>还在挑？</dt><dd><a class="link" href="/best-minecraft-launcher">2026 年最好的 Minecraft 启动器</a>把六款启动器放在一起对比，你可以按自己的玩法来选。也可以看看 <a class="link" href="/features">Portal 能做的一切</a>。</dd></div>
 </dl>
-<p class="rest__more arrive">还在挑？<a class="link" href="/best-minecraft-launcher">2026 年最好的 Minecraft 启动器</a>把 Portal 和 Modrinth App、CurseForge App、Prism Launcher、GDLauncher 以及官方启动器放在一起比较，并说明各自在什么情况下更合适。</p>
 </div>
 </section>
 
@@ -163,7 +177,7 @@ body: home
 {{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}坦白说明那个警告</dt><dd>安装程序还没有代码签名，所以 Windows 会在运行前先问你。每个版本都附有校验和，可以拿来比对{{#config.signPath}}，代码签名政策也说明了签名将如何进行{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">检查你的下载</a>{{#config.signPath}} · <a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}已签名，可查验</dt><dd>{{#config.signPath}}免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 颁发。{{/config.signPath}}{{^config.signPath}}Portal 的 Windows 文件已签名。{{/config.signPath}}每个版本也都附有校验和，可以拿来比对。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">代码签名政策</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">检查你的下载</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
-{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> 次下载</span><span>GitHub 上 <strong data-gh="stars">{{github.starsText}}</strong> 颗星</span></p>{{/github}}
+{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> 次下载</span>{{#github.starry}}<span>GitHub 上 <strong data-gh="stars">{{github.starsText}}</strong> 颗星</span>{{/github.starry}}</p>{{/github}}
 <p class="proof__ask">喜欢吗？在 GitHub 上点一颗星，能帮其他玩家找到 Portal。想提问、分享整合包，或者说说接下来该做什么，就来 Discord。</p>
 <div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}在 GitHub 上点星</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}加入 Discord</a></div>
 </div>
@@ -177,8 +191,11 @@ body: home
 </div>
 </section>{{/said}}
 
-<section class="world last night" data-bed="night">
-<div class="world__art last__art" aria-hidden="true">{{img w-portal sizes="100vw" alt="夜晚黑暗森林中，一座石框下界传送门发出紫色的光。"}}</div>
+<section class="last night" data-bed="night" data-last>
+<div class="world__art last__art" aria-hidden="true">
+<div class="last__valley">{{img valley-night sizes="100vw" alt="夜晚樱花树间的 Minecraft 村庄，每扇窗里都亮着灯，灯光倒映在河面上。"}}</div>
+<canvas class="step__portal"></canvas>
+</div>
 <div class="wrap last__in">
 <h2 class="display arrive">传送门的另一边<br>见</h2>
 <div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>下载 Windows 版</span></a><a class="btn btn--lg" href="/help/install">如何安装</a></div>

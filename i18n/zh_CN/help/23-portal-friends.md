@@ -1,5 +1,6 @@
-source: 865808c4
-title: Portal 上的好友
+source: 50f3f7f8
+title: 好友请求与隐私
+seo: 好友请求、隐私和屏蔽 - Portal Launcher
 section: 账户与好友
 description: 按 Minecraft 名称添加好友、回应请求、删除或屏蔽某人，以及好友能看到你的哪些信息。
 keywords: 添加好友, 加好友, 好友请求, 接受, 拒绝, 删除好友, 删好友, 屏蔽, 拉黑, 取消屏蔽, minecraft 名称, 用户名, 在线状态, 加入好友, 好友的世界, ip 地址, 骚扰

@@ -1,5 +1,6 @@
-source: 4700a303
+source: 8e32085d
 title: {{#os.every}}Mac, Linux et autres systèmes{{/os.every}}{{^os.every}}Hors de Windows{{/os.every}}
+seo: Portal Launcher sur Mac, Linux, Bedrock et consoles
 section: Pour commencer
 description: Sur quels ordinateurs Portal tourne, ce que cela implique pour Bedrock, les consoles et les téléphones, et comment jouer avec des amis qui utilisent d’autres launchers.
 keywords: mac, macos, apple, linux, steam deck, chromebook, android, ios, téléphone, mobile, bedrock, console, xbox, playstation, switch, windows 10 edition, autres plateformes, portal launcher mac, portal launcher linux
@@ -10,7 +11,7 @@ keywords: mac, macos, apple, linux, steam deck, chromebook, android, ios, télé
 
 Il n’y a pas de Portal pour ChromeOS, ni pour Windows ou Linux sur processeurs ARM. Sur Mac, la même app tourne sur Apple silicon comme sur Intel.
 
-{{/os.every}}{{^os.every}}Depuis la version 2.0, Portal Launcher ne sort que pour Windows 10 et Windows 11. Les versions macOS et Linux reviennent bientôt, mais ne sont pas encore sorties. Les anciennes versions 1.0 pour Mac et Linux ne reçoivent plus de mises à jour, et la [page de téléchargement](/download) ne les propose pas.
+{{/os.every}}{{^os.every}}Depuis la version 2.0, Portal Launcher ne sort que pour Windows 10 et Windows 11. Les versions macOS et Linux vont revenir, mais ne sont pas encore sorties. Les anciennes versions 1.0 pour Mac et Linux ne reçoivent plus de mises à jour, et la [page de téléchargement](/download) ne les propose pas.
 
 ## Mac et Linux, en attendant
 
@@ -30,3 +31,5 @@ Votre compte Microsoft doit posséder la Java Edition. Voir [Comptes Minecraft](
 - **Envoyez un fichier.** Exportez l’instance en **Pack de mods de Modrinth**, un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir, ou en **Zip Portal**, que Prism Launcher et MultiMC peuvent importer. Voir [Exporter et importer un pack](/help/export-and-import).
 
 Minecraft lui-même se moque de savoir quel launcher l’a lancé. Des amis sur n’importe lequel d’entre eux peuvent rejoindre le même serveur, du moment qu’ils ont la même version de Minecraft et les mêmes mods.
+
+Sur un Steam Deck ? [Installez-y Minecraft avec des mods](/minecraft-steam-deck-controller), à la manette et depuis Steam.

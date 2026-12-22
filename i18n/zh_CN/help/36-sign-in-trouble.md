@@ -1,5 +1,6 @@
-source: 54797606
+source: a9e5434a
 title: 登录遇到问题
+seo: 在 Portal 里登录不了 Minecraft：解决办法
 section: 帮助与安全
 description: Portal 无法登录你的 Microsoft 账户、提示账户没有游戏，或者要求你重新登录时该怎么办。
 keywords: 登录, 登不上, 无法登录, 登录失败, 登录未完成, 微软账户, Microsoft 账户, xbox, xbox live 档案, xsts, 2148916233, 2148916238, 2148916229, 儿童账户, 未成年, 家庭组, 监护人, game pass, 基岩版, 没有购买, 此账户没有游戏, 档案名称, 没有 minecraft 档案, 代码过期, 登错账户, microsoft.com/link, 离线, 离线游玩, 刷新, 检查登录, 登录已过期, 重新登录

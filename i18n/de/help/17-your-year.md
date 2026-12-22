@@ -1,5 +1,6 @@
-source: b9e35de4
+source: 99899739
 title: Dein Jahr: Spielstatistiken
+seo: Deine Minecraft-Statistiken in Portal Launcher
 section: Dein Spiel
 description: Was Portal über dein Spielen speichert, in deinen Welten und auf Servern, wie du dein Jahr auf der Website siehst und wie du es ausschaltest oder löschst.
 keywords: Statistiken, Stats, Spielstatistiken, Jahresrückblick, Wrapped, Spielzeit, Stunden gespielt, Serie, abgebaute Blöcke, Server, Tracking, Statistiken ausschalten, Statistiken löschen, Minecraft Spielzeit
@@ -10,17 +11,19 @@ Portal führt mit deinem [Portal-Konto](/help/portal-account) Buch über dein Sp
 ## Was aufgezeichnet wird
 
 - Wann du gespielt hast und wie lange, in welchem Paket, mit welcher Minecraft-Version und welchem Mod-Loader, und die Mods des Pakets.
-- Wie weit die Uhr deines PCs von UTC abweicht, damit eine lange Nacht dort als Nacht zählt, wo du bist. Nicht, wo du bist.
-- Wie eine Sitzung geendet hat, auch mit einem Absturz.
-- Die öffentlichen Server, denen du beigetreten bist, und die Freunde, mit denen du gespielt hast.
+- Wie weit die Uhr deines PCs von UTC abweicht, damit eine lange Nacht dort als Nacht zählt, wo du bist. Wo das ist, wird nicht aufgezeichnet.
+{{^release.asksHelp}}- Wie eine Sitzung geendet hat, auch mit einem Absturz.
+{{/release.asksHelp}}- Die öffentlichen Server, denen du beigetreten bist, und die Freunde, mit denen du gespielt hast.
 - Die Zähler, die Minecraft für dich führt, etwa abgebaute Blöcke, gelaufene Strecke und erreichte Fortschritte, in deinen eigenen Welten und [auf Servern](#on-servers).
-- Welche Funktionen von Portal du nutzt und auf was für einem PC du spielst.
+{{^release.asksHelp}}- Welche Funktionen von Portal du nutzt und auf was für einem PC du spielst.{{/release.asksHelp}}
 
 Nie Weltnamen, Seeds, Koordinaten oder Chat.
 
 Du kannst alles davon auf dieser Website sehen. Der Admin von Portal auch, um herauszufinden, warum etwas kaputtgeht: Die [Datenschutzseite](/privacy) sagt, was der Admin sieht und wie jeder Blick festgehalten wird.
 
-Sitzungen, die ohne Verbindung gespielt wurden, warten auf deinem PC und werden mit der nächsten gesendet.
+{{#release.asksHelp}}Welche Funktionen von Portal du nutzt, was für einen PC du hast und was abgestürzt ist, gehört nicht dazu. Das ist [Portal besser machen](#help-make-portal-better), eine eigene Entscheidung.
+
+{{/release.asksHelp}}Sitzungen, die ohne Verbindung gespielt wurden, warten auf deinem PC und werden mit der nächsten gesendet.
 
 ## Auf Servern
 
@@ -44,7 +47,7 @@ Um den Helfer aus einer Instanz herauszulassen, schalte in den Einstellungen die
 
 ## Aus- oder einschalten
 
-- **Im Launcher:** **Einstellungen**, dann **Portal-Konto**, dann **Meine Spielstatistiken speichern**.
+- **Im Launcher:** **Einstellungen**, dann {{^release.asksHelp}}**Portal-Konto**{{/release.asksHelp}}{{#release.asksHelp}}**Konto**{{/release.asksHelp}}, dann **Meine Spielstatistiken speichern**.
 - **Auf dieser Website:** **Play statistics** (Spielstatistiken) auf [deiner Kontoseite](/account), unter **Privacy** (Datenschutz), oder die Schaltfläche unten auf [dein Jahr](/stats).
 {{#release.asksStatistics}}- **Beim Installieren:** Schalte **Spielstatistiken** in den **Optionen** des Installers aus oder entferne das Häkchen bei **Spielstatistiken** auf der Seite **Komponenten** des vollständigen Installers. Portal schaltet sie dann in deinem Konto aus, wenn es sich zum ersten Mal anmeldet, bevor irgendetwas gesendet wird.{{/release.asksStatistics}}
 
@@ -52,8 +55,19 @@ Ausschalten beendet die Aufzeichnung, und der Kontodienst lehnt alles über dein
 
 Ein Konto, das vor Portal 2.1.0 angelegt wurde, behält die Wahl, die es hatte, seine Statistiken bleiben also aus, bis du sie einschaltest.
 
-## Löschen, was gesammelt wurde
+{{#release.asksHelp}}## Portal besser machen
 
-Drück **Delete my statistics** (Meine Statistiken löschen) unten auf [dein Jahr](/stats) oder **Meine Statistiken entfernen** in den Einstellungen **Portal-Konto** des Launchers. Jedes bisher gesammelte Jahr wird entfernt, und das lässt sich nicht rückgängig machen. Der Schalter entscheidet, ob neue gespeichert werden, schalte ihn also auch aus, um aufzuhören.
+Portal fragt das ein einziges Mal, während der Einrichtung, und nichts ist vorausgewählt. Sagst du Ja, sendet es, wie oft du die Funktionen von Portal nutzt, was für einen PC du hast, wie jede Sitzung geendet hat und, wenn ein Spiel abstürzt, worauf es lief und welcher Mod schuld war. Bis du Ja sagst, wird nichts davon gesendet. Nie Dateien, Logs oder Chat.
+
+Mit deinen Spielstatistiken hat das nichts zu tun: Beides kann ohne das andere an sein. Ohne es weiß dein Jahr nicht, welche Sitzungen abgestürzt sind. Schalte es wieder aus, wann immer du willst: Dann wird nichts mehr gesendet, und was vorher gesendet wurde, bleibt, bis du [es löschst](#delete-what-was-gathered).
+
+- **Im Launcher:** **Einstellungen**, dann **Konto**, dann **Portal besser machen**.
+- **Auf dieser Website:** **Help make Portal better** (Portal besser machen) auf [deiner Kontoseite](/account), unter **Privacy** (Datenschutz).
+
+Ein Konto aus der Zeit, bevor Portal danach fragte, behält für beides, was sein einer Schalter sagte.
+
+{{/release.asksHelp}}## Löschen, was gesammelt wurde
+
+Drück **Delete my statistics** (Meine Statistiken löschen) unten auf [dein Jahr](/stats) oder **Meine Statistiken entfernen** im Launcher in den Einstellungen unter {{^release.asksHelp}}**Portal-Konto**{{/release.asksHelp}}{{#release.asksHelp}}**Konto**{{/release.asksHelp}}. Jedes bisher gesammelte Jahr wird entfernt, und das lässt sich nicht rückgängig machen. Der Schalter entscheidet, ob neue gespeichert werden, schalte ihn also auch aus, um aufzuhören.
 
 Wenn du dein ganzes Konto löschst, werden auch deine Statistiken entfernt. Siehe [Deine Kontodaten herunterladen oder löschen](/help/account-data).

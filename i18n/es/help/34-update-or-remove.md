@@ -1,7 +1,8 @@
-source: 164574f9
+source: ed330f43
 title: Actualizar o quitar Portal
+seo: Actualizar o desinstalar Portal Launcher
 section: Ayuda y seguridad
-description: Cómo se actualiza Portal solo, y cómo desinstalarlo sin perder tus mundos.
+description: Actualiza Portal Launcher con un clic, elige cuándo, y desinstálalo en Windows, Mac o Linux sin perder tus mundos de Minecraft.
 keywords: actualizar, actualización, nueva versión, buscar actualizaciones, actualización automática, desinstalar, quitar, eliminar portal, borrar portal, reinstalar, conservar mundos, no perder mundos, archivos sobrantes, mac, appimage, linux, papelera
 ---
 ## Actualizar

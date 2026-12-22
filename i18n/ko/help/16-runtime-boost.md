@@ -1,7 +1,8 @@
-source: ab1de574
+source: af6e48be
 title: 런타임 부스트
+seo: 런타임 부스트: 더 빠른 시작 - Portal Launcher
 section: 내 게임
-description: 인스턴스마다 있는 스위치예요. Java, 그래픽 카드 선택, 게임 프로세스를 조정하고, 성능 모드를 추가할 수 있으며, 게임이 시작되는 데 걸리는 시간을 재요.
+description: 인스턴스마다 있는 스위치 하나로 Java, 그래픽 카드 선택, 게임 프로세스를 조정하고, Minecraft가 시작되는 데 걸리는 시간을 재요.
 keywords: fps, 프레임, 렉, 랙, 느림, 끊김, 버벅임, 성능, 최적화, 빠르게, 프레임 올리기, sodium, 소듐, lithium, 성능 모드, 최적화 모드, 그래픽 카드, gpu, 노트북, 시작 시간, 가비지 컬렉터, 안정적인 프레임, portal runtime, fps 낮음, fps 높이기
 ---
 **런타임 부스트**는 직접 켜기 전까지 꺼져 있는 스위치예요. 켜 두면 게임을 시작할 때마다 Portal이 몇 가지를 준비하고, 시작하는 데 걸린 시간을 재요. 로그에서는 Portal Runtime이라고 불러요.

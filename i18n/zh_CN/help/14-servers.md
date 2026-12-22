@@ -1,5 +1,6 @@
-source: 6b06df74
+source: ff7bf936
 title: 服务器
+seo: Portal 的 Minecraft 服务器列表和快速加入
 section: 你的游戏
 description: 为每个实例保存一份服务器列表，开始游戏前就能看到哪些服务器在线，还能跳过标题画面直接加入。
 keywords: 服务器, 多人游戏, 加入服务器, 服务器地址, ip, 延迟, ping, 服务器离线, 服务器列表, servers.dat, 直接连接, 在线人数

@@ -1,5 +1,6 @@
-source: 84c5a687
+source: 26c6a3b3
 title: Mantenha seus ajustes iguais em todo lugar
+seo: Sincronizar ajustes entre instâncias - Portal Launcher
 section: Do seu jeito
 description: Copie entre as suas instâncias os controles, os ajustes de vídeo e de som, a ordem dos pacotes de recursos e a lista de servidores.
 keywords: sincronizar, sincronização, teclas, atalhos de teclado, controles, options.txt, ajustes de vídeo, configurações de vídeo, som, ajustes do jogo, mesmas configurações, lista de servidores, configurações de shader, copiar ajustes, keybinds

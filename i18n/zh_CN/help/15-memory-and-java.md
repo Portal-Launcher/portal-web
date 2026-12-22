@@ -1,5 +1,6 @@
-source: 137c6d68
+source: 264dc9a8
 title: 内存和 Java
+seo: Portal Launcher 的内存和 Java 设置
 section: 你的游戏
 description: 为所有实例或单个实例给 Minecraft 分配更多或更少的内存，让 Portal 选择合适的 Java，或者自己选。
 keywords: 内存, 分配内存, 加内存, 我的世界内存不足, out of memory, ram, xmx, xms, java, jdk, jre, java 版本, java 版本不对, temurin, zulu, jvm 参数, java 参数, 垃圾回收器, 卡顿
@@ -65,3 +66,7 @@ Portal 下载的 Java 会解压到 **Java 文件夹** 里。它在 **设置** �
 ## 调校
 
 **更稳定的帧率** 和 **垃圾回收器** 会改变 Java 在游戏运行时清理内存的方式。[运行加速](/help/runtime-boost)介绍了它们，以及替你设置它们的开关。
+
+## 给多少合适
+
+原版 Minecraft 有 2 到 4 GB 就够了，大型整合包需要 6 到 8 GB。[Minecraft 需要多少内存](/allocate-more-ram-to-minecraft)

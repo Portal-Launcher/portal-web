@@ -1,7 +1,8 @@
-source: 978508e2
+source: a853f468
 title: 从其他启动器搬过来
+seo: 把其他启动器的实例搬到 Portal Launcher
 section: 从这里开始
-description: 把你的实例连同 Mod、世界和设置，从你现在用的启动器里复制过来。
+description: 把实例连同 Mod、世界和设置复制到 Portal，支持 Prism、CurseForge、Modrinth App、GDLauncher 以及另外六款启动器。
 keywords: 导入, 迁移, 换启动器, 转移, 导入实例, prism launcher, multimc, polymc, modrinth app, curseforge app, minecraft launcher, 官方启动器, gdlauncher, atlauncher, xmcl, technic
 ---
 Portal 第一次启动时，会查找你已经装了的启动器，并列出找到的实例。选出你想要的，Portal 就会复制它们。另一个启动器会保留它自己的那份，原封不动，所以你随时可以回去。

@@ -1,5 +1,6 @@
-source: a8326dcb
+source: 74297341
 title: Neue Versionen früher bekommen
+seo: Der Beta-Kanal von Portal Launcher
 section: Mach es zu deinem
 description: Portal auf den Update-Kanal „Beta“ umstellen, um neue Funktionen auszuprobieren, bevor sie fertig sind, und wieder zurückwechseln.
 keywords: Beta, Update-Kanal, stabil, Vorschau, Vorabversion, Early Access, früher Zugang, Testversion, automatische Updates, wie oft, Updates ausschalten, beta channel

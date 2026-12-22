@@ -1,7 +1,8 @@
-source: ab1de574
+source: af6e48be
 title: Turbo de execução
+seo: Turbo de execução: jogo abre mais rápido - Portal Launcher
 section: Seu jogo
-description: Um botão em cada instância que ajusta o Java, a escolha da placa de vídeo e o processo do jogo, pode adicionar mods de performance e cronometra quanto tempo o jogo leva para abrir.
+description: Um só botão em cada instância ajusta o Java, a escolha da placa de vídeo e o processo do jogo, e cronometra quanto tempo o Minecraft leva para abrir.
 keywords: fps, lag, minecraft lento, travando, travadinhas, performance, desempenho, otimizar minecraft, mais rápido, sodium, lithium, mods de performance, placa de vídeo, gpu, notebook, tempo de inicialização, coletor de lixo, garbage collector, quadros mais estáveis, portal runtime, fps baixo, aumentar fps
 ---
 O **Turbo de execução** é um botão que fica desligado até você ligar. Com ele ligado, o Portal prepara algumas coisas toda vez que o jogo abre e mede quanto tempo a abertura leva. No registro, ele aparece como Portal Runtime.

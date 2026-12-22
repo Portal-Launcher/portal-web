@@ -1,69 +1,64 @@
-source: ca3964a5
-title: Minecraftランチャー比較
-seo: Portal LauncherとCurseForge、Modrinth、Prismを比較：Minecraftランチャー
-keywords: マイクラ ランチャー 比較, minecraft ランチャー おすすめ, CurseForgeアプリ Modrinth App 比較, prism launcher 比較, modrinth app 代わり, curseforge 代わり, マイクラ mod ランチャー, 公式ランチャー mod, compare minecraft launchers, best minecraft launcher
-description: Portal LauncherをCurseForgeアプリ、Modrinth App、Prism Launcher、Minecraft Launcherと並べて比較：価格、広告、対応システム、Modの入手元、フレンド機能。
-css: pages
+source: ff48f689
+title: CurseForge、Modrinth、Prism、Portalの比較
+seo: CurseForge、Modrinth、Prism、Portalを比較
+crumb: guides
+published: 2026-12-18
+ld: faq app
+js: compare
+keywords: マイクラ ランチャー 比較, curseforge modrinth 比較, curseforge modrinth 違い, curseforge modrinth どっち, prism launcher modrinth app 比較, prism launcher 比較, minecraft ランチャー おすすめ, gdlauncher 比較, curseforge vs modrinth, minecraft launcher comparison
+description: CurseForge、Modrinth、Prism、PortalのMinecraftランチャーを並べて比較。価格、広告、Modの入手元、フレンド、共有パック、対応OS、オープンソースかどうか。
+lead: CurseForgeアプリとModrinth Appは、それぞれ自分のカタログからインストールし、広告を表示します。Prism、GDLauncher、Portalは両方からインストールできます。その中でPortalは、無料で広告なしのまま、フレンドのパックを同じ状態に保ち、フレンドが自分のワールドに参加できるランチャーです。
+group: choose
+order: 4
+card: CurseForge、Modrinth、Prism、Portalの比較
+say: 6つのランチャーのすべての項目をひとつの表に。
+pic: c-library
+picalt: Portalのライブラリ。起動構成が6つあります。
+go: /best-minecraft-launcher|どれを使えばいい？
+end: 自分の目で確かめて。
+next: best-minecraft-launcher portal-vs-modrinth-app portal-vs-prism-launcher
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">Minecraftランチャー比較</h1>
-<p class="lead">Portal Launcherは、広告のない無料・オープンソースのMinecraft: Java Editionランチャーです。ModrinthとCurseForgeの両方からインストールでき、共有したModパックをフレンドのグループ全員で同じに保ちます。ここでは、CurseForgeアプリ、Modrinth App、Prism Launcher、公式のMinecraft Launcherと比べて、ほかのランチャーのほうが向いている場合も含めて紹介します。</p>
-</div>
-<div class="wrap">
-<div class="compare" role="region" aria-label="ランチャーの比較表" tabindex="0"><table>
-<thead><tr><th scope="col"><span class="sr">項目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">CurseForgeアプリ</th><th scope="col">Modrinth App</th><th scope="col">Prism Launcher</th><th scope="col">Minecraft Launcher</th></tr></thead>
+<div class="wrap cmp">
+<h2 class="sr" id="table">6つのMinecraftランチャーを並べて比較</h2>
+<p class="cmp__pick" hidden><label for="rival">Portalと比較</label><select id="rival"></select></p>
+<div class="compare compare--full" role="region" aria-label="ランチャーの比較表" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">項目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">CurseForgeアプリ</th><th scope="col">Modrinth App</th><th scope="col">Prism Launcher</th><th scope="col">GDLauncher</th><th scope="col">Minecraft Launcher</th></tr></thead>
 <tbody>
-<tr><th scope="row">価格</th><td>無料</td><td>無料。Premiumは任意</td><td>無料。Modrinth+は任意</td><td>無料</td><td>ゲームに付属</td></tr>
-<tr><th scope="row">広告</th><td>なし</td><td>あり（Premiumに課金しない場合）</td><td>あり（Modrinth+に課金しない場合）</td><td>なし</td><td>なし</td></tr>
-<tr><th scope="row">オープンソース</th><td>はい、GPL-3.0</td><td>いいえ</td><td>はい、GPL-3.0</td><td>はい、GPL-3.0</td><td>いいえ</td></tr>
-<tr><th scope="row">対応システム</th><td>{{#os.windowsOnly}}Windows 10と11。macOSとLinuxは対応を再開予定{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td></tr>
-<tr><th scope="row">ModとModパックの入手元</th><td>ModrinthとCurseForge。クラシックウィンドウではFTB、ATLauncher、Technicも</td><td>CurseForge</td><td>Modrinth</td><td>Modrinth、CurseForge、FTB、ATLauncher、Technic</td><td>内蔵なし</td></tr>
-<tr><th scope="row">Modローダー</th><td>Forge、NeoForge、Fabric、Quilt</td><td>Forge、NeoForge、Fabric、Quilt</td><td>Forge、NeoForge、Fabric、Quilt</td><td>Forge、NeoForge、Fabric、Quilt、LiteLoader</td><td>各ローダーのインストーラーで追加</td></tr>
-<tr><th scope="row">同じ状態に保たれる共有パック</th><td>はい、ModrinthのShared Instancesで</td><td>いいえ。「プロファイルを共有」はコピーをコードかファイルで送ります</td><td>はい、Shared Instances</td><td>いいえ。エクスポートはコピーをファイルで送ります</td><td>いいえ</td></tr>
-<tr><th scope="row">フレンドリスト</th><td>はい</td><td>いいえ</td><td>はい</td><td>いいえ</td><td>いいえ</td></tr>
-{{#accounts}}<tr><th scope="row">ランチャーからフレンドのワールドに参加</th><td>はい、サーバーなしで</td><td>いいえ</td><td>いいえ</td><td>いいえ</td><td>いいえ</td></tr>
-{{/accounts}}<tr><th scope="row">統合版（Bedrock Edition）</th><td>いいえ</td><td>いいえ</td><td>いいえ</td><td>いいえ</td><td>はい、Windowsで</td></tr>
+<tr><th scope="row">価格</th><td>無料</td><td>無料</td><td>無料</td><td>無料</td><td>無料</td><td>ゲームに付属</td></tr>
+<tr><th scope="row">広告</th><td>なし</td><td>あり。月2.99ドルのPremiumでなし</td><td>あり。月4.99ドルのModrinth+でなし</td><td>なし</td><td>バナー1つ</td><td>なし</td></tr>
+<tr><th scope="row">Modとパックの入手元</th><td>ModrinthとCurseForge</td><td>CurseForge</td><td>Modrinth</td><td>ModrinthとCurseForge</td><td>ModrinthとCurseForge</td><td>組み込みなし</td></tr>
+<tr><th scope="row">そのほかのパックの入手元</th><td>クラシックウィンドウでFTB、ATLauncher、Technic</td><td>なし</td><td>なし</td><td>FTB、ATLauncher、Technic</td><td>記載なし</td><td>なし</td></tr>
+<tr><th scope="row">Modローダー</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt、LiteLoader</td><td>Fabric、Forge、NeoForge、Quilt</td><td>各ローダーのインストーラーを使う</td></tr>
+<tr><th scope="row">共有パックが同じに保たれる</th><td>はい</td><td>いいえ、コピー</td><td>はい</td><td>いいえ、コピー</td><td>いいえ、コピー</td><td>いいえ</td></tr>
+<tr><th scope="row">フレンドリスト</th><td>あり</td><td>なし</td><td>あり</td><td>なし</td><td>なし</td><td>なし</td></tr>
+{{#accounts}}<tr><th scope="row">フレンドのワールドに参加</th><td>できる、サーバーなしで</td><td>できない</td><td>できない</td><td>できない</td><td>できない</td><td>できない</td></tr>
+{{/accounts}}<tr><th scope="row">サーバーを動かす</th><td>できない</td><td>記載なし</td><td>Modrinth Hostingで借りる</td><td>できない</td><td>できる</td><td>できない</td></tr>
+<tr><th scope="row">オープンソース</th><td>はい、GPL-3.0</td><td>いいえ</td><td>はい、GPL-3.0</td><td>はい、GPL-3.0</td><td>ソース閲覧可</td><td>いいえ</td></tr>
+<tr><th scope="row">統合版（Bedrock Edition）</th><td>非対応</td><td>非対応</td><td>非対応</td><td>非対応</td><td>非対応</td><td>対応、Windowsで</td></tr>
+<tr><th scope="row">対応OS</th><td>{{os.names}}</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux（一部のシステムで既知の問題あり）</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td></tr>
 </tbody>
 </table></div>
-<p class="compare__note">2026年12月に各ランチャーの公式サイトで確認しました。出典はページの最後にあります。{{#accounts}}どのランチャーでも、Essentialやe4mcなどのModを使えば、サーバーなしでワールドをフレンドに公開できます。{{/accounts}}</p>
+<p class="compare__note">2026年12月に、各ランチャーの公式サイトかソースコードで確認しました。「コピー」はフレンドに送れますが、あとから変更したらもう一度送る必要があります。</p>
 </div>
-<div class="wrap"><div class="legal">
-<h2>Portal Launcherが向いているのは</h2>
-<ul>
-<li>いつも同じフレンドのグループでModパックを遊んでいて、1人のアップデートをファイルを送り合わずに全員に届けたい場合。<a class="link" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ</a></li>
-<li>CurseForgeアプリやModrinth Appから乗り換えるところで、両方のカタログを広告なしで1か所にまとめたい場合。</li>
-<li>Modのアップデートで何が変わるかを、入れる前に読み、あとで元に戻したい場合。</li>
-<li>ゲームがクラッシュしたときに助けがほしい場合。Portalは原因を一文で伝えるか、原因のModを探します。</li>
-</ul>
-<p>選ぶ前に：Portalは{{#os.windowsOnly}}今のところWindows専用で、{{/os.windowsOnly}}1人が趣味で作っていて、インストーラーにはまだコード署名がないため、初回はWindowsが警告します。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>
-<div class="shot guide__shot">{{img home sizes="(max-width: 900px) 92vw, 760px" alt="Portalのホーム画面。「Cherry Valley SMP」がすぐにプレイでき、その下に最近遊んでいるほかのパックが並んでいます。"}}</div>
+<div class="wrap gd gd--plain"><div class="gd__main">
+<h2>自分に合うのはどれか</h2>
+<dl class="points">
+<div><dt>Portal Launcherが向いている場合</dt><dd>フレンドとModパックを遊ぶ、両方のカタログを広告なしで使いたい、またはパックがクラッシュした理由を知りたい。<a class="link" href="/features">Portalでできることすべて</a></dd></div>
+<div><dt>CurseForgeアプリが向いている場合</dt><dd>ほかのゲームにも使っている。Minecraftのパックのためだけなら、<a class="link" href="/curseforge-app-alternative">アプリは必要ありません</a>。</dd></div>
+<div><dt>Modrinth Appが向いている場合</dt><dd>Modrinthしか使わず、Modrinth自身のランチャーが気に入っている。パックはPortalとも共有できます。<a class="link" href="/portal-vs-modrinth-app">PortalとModrinth Appの比較</a></dd></div>
+<div><dt>Prism Launcherが向いている場合</dt><dd>クラシックなウィンドウが好き、またはFTBやTechnicのパックをすぐ使えるところに置きたい。<a class="link" href="/portal-vs-prism-launcher">PortalとPrism Launcherの比較</a></dd></div>
+<div><dt>GDLauncherが向いている場合</dt><dd>ランチャーからサーバーを動かしたい。<a class="link" href="/portal-vs-gdlauncher">PortalとGDLauncherの比較</a></dd></div>
+<div><dt>Minecraft Launcherが向いている場合</dt><dd>統合版を遊ぶ、またはModをまったく使わない。</dd></div>
+</dl>
 
-<h2>CurseForgeアプリ</h2>
-<p>CurseForgeアプリは、CurseForge自身が作ったランチャーで、Minecraft以外のゲームにも対応しています。インストールできるのはCurseForgeからだけで、CurseForge Premiumに課金しない限り広告が表示されます。プロファイルを共有するとフレンドにはコピーが渡るので、あとから変更したらもう一度共有する必要があります。</p>
-<p>対応しているほかのゲームも遊ぶ場合や、今すぐMac版やLinux版が必要な場合はこちらを選びましょう。そうでなければ、Portalでも同じCurseForgeのパックをインストールでき、CurseForgeの起動構成も移せます。<a class="link" href="/curseforge-app-alternative">CurseForgeアプリの代わりとしてのPortal Launcher</a></p>
+<h2>よくある質問</h2>
+<h3>CurseForgeとModrinthはどちらがいい？</h3>
+<p>カタログとしては、両方ほしくなります。片方にしかないパックやModがあるからです。ランチャーとしては、どちらも自分のサイトからしかインストールできません。Portal、Prism、GDLauncherは両方を検索できます。</p>
+<h3>Prism LauncherはModrinth Appよりいい？</h3>
+<p>Prismのほうがパックの入手元が多く、細かく調整でき、広告がありません。Modrinth Appにはフレンド機能と共有パックがあります。PortalはPrismがベースで、そのすべてを備えています。<a class="link" href="/best-minecraft-launcher">遊び方に合ったランチャー</a></p>
+<h3>パックを別のランチャーに移せる？</h3>
+<p>はい。Portalは10種類のランチャーから起動構成をコピーでき、Modrinthのパック、CurseForgeのzip、または完全なコピーとしてエクスポートできます。<a class="link" href="/help/move-in">ほかのランチャーから引っ越す</a></p>
 
-<h2>Modrinth App</h2>
-<p>Modrinth Appは、Modrinth自身のオープンソースのランチャーです。Modrinthからインストールでき、フレンドリストがあり、Shared Instancesにも対応しています。Portalがパックの共有に使うのと同じサービスなので、一方で共有したパックはもう一方でも開けます。Modrinth+に課金しない限り広告が表示されます。</p>
-<p>Modrinthしか使わない場合や、MacやLinuxのフレンドに今すぐ共有パックに参加してほしい場合はこちらを選びましょう。Portalと競合するのではなく、一緒に使えます。<a class="link" href="/portal-vs-modrinth-app">PortalとModrinth Appの比較</a></p>
-
-<h2>Prism Launcher</h2>
-<p>Prism Launcherは、Portalのベースになっているオープンソースのランチャーで、チームで開発されています。対応範囲がいちばん広く、Windows、macOS、Linuxで動き、パックの入手元が5つ、Modローダーが5つあります。フレンドリストや、同じ状態に保たれる共有パックはありません。</p>
-<p>MacやLinuxを使っている場合や、クラシックウィンドウだけでいい場合はこちらを選びましょう。Prismから移る場合、Portalは起動構成とアカウントを一度にコピーします。<a class="link" href="/portal-vs-prism-launcher">PortalとPrism Launcherの比較</a></p>
-
-<h2>公式のMinecraft Launcher</h2>
-<p>MojangのMinecraft Launcherはゲームに付属していて、Java Editionと、Windowsでは統合版も起動できます。Mod自体を探したりインストールしたりはしません。FabricやForgeなどのModローダーは専用のインストーラーでランチャーにプロファイルを追加し、Modは手作業でゲームフォルダーにコピーします。</p>
-<p>Modなしのマイクラや統合版を遊ぶならこちらです。ModやModパックなら、ほかの4つのどれでも手作業がいらなくなり、Portalならプロファイルを起動構成としてコピーできます。</p>
-
-<h2>そのほかのランチャー</h2>
-<p>GDLauncherは、Windows、macOS、LinuxでModrinthとCurseForgeからインストールでき、バナー広告が1つ表示されます。オープンソースではなく、ソースが公開されている（source available）ランチャーです。<a class="link" href="/portal-vs-gdlauncher">PortalとGDLauncherの比較</a></p>
-<p>まだ迷っていますか？<a class="link" href="/best-minecraft-launcher">2026年のおすすめMinecraftランチャー</a>では遊び方別に、<a class="link" href="/best-minecraft-launcher-for-friends">フレンドと遊ぶのにおすすめのランチャー</a>ではグループを同じパックにそろえる方法別に紹介しています。</p>
-
-<h2>出典</h2>
-<ul>
-<li>CurseForge：<a class="link" href="https://www.curseforge.com/download/app" rel="noopener">ダウンロードページ</a>、<a class="link" href="https://www.curseforge.com/premium" rel="noopener">Premium</a>、<a class="link" href="https://support.curseforge.com/support/solutions/articles/9000198501-exporting-modpacks" rel="noopener">プロファイルの共有</a>、<a class="link" href="https://support.curseforge.com/support/solutions/articles/9000202116" rel="noopener">Modローダー</a></li>
-<li>Modrinth：<a class="link" href="https://modrinth.com/app" rel="noopener">Modrinth App</a>、<a class="link" href="https://modrinth.com/plus" rel="noopener">Modrinth+</a>、<a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Shared Instances</a>、<a class="link" href="https://github.com/modrinth/code" rel="noopener">ソースコード</a></li>
-<li>Prism Launcher：<a class="link" href="https://prismlauncher.org" rel="noopener">ウェブサイト</a>、<a class="link" href="https://prismlauncher.org/wiki/getting-started/download-modpacks/" rel="noopener">パックの入手元</a>、<a class="link" href="https://prismlauncher.org/wiki/help-pages/loader-mods/" rel="noopener">Modローダー</a></li>
-<li>Minecraft：<a class="link" href="https://www.minecraft.net/en-us/article/java-or-bedrock-edition" rel="noopener">Java版か統合版か</a>、Fabricの<a class="link" href="https://wiki.fabricmc.net/player:tutorials:install_mcl:windows" rel="noopener">Minecraft Launcherのガイド</a></li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/faq">よくある質問</a></div>
+<section class="srcs"><h2 class="srcs__h">出典</h2>
+<p>CurseForge：<a class="link" href="https://www.curseforge.com/download/app" rel="noopener">ダウンロードページ</a>、<a class="link" href="https://www.curseforge.com/premium" rel="noopener">Premium</a>、<a class="link" href="https://support.curseforge.com/support/solutions/articles/9000198501-exporting-modpacks" rel="noopener">プロファイルの共有</a>、<a class="link" href="https://support.curseforge.com/support/solutions/articles/9000202116" rel="noopener">Modローダー</a>。Modrinth：<a class="link" href="https://modrinth.com/app" rel="noopener">Modrinth App</a>、<a class="link" href="https://modrinth.com/plus" rel="noopener">Modrinth+</a>、<a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Shared Instances</a>、<a class="link" href="https://github.com/modrinth/code" rel="noopener">ソースコード</a>。Prism Launcher：<a class="link" href="https://prismlauncher.org" rel="noopener">Webサイト</a>、<a class="link" href="https://prismlauncher.org/wiki/getting-started/download-modpacks/" rel="noopener">パックの入手元</a>、<a class="link" href="https://prismlauncher.org/wiki/help-pages/loader-mods/" rel="noopener">Modローダー</a>。GDLauncher：<a class="link" href="https://gdlauncher.com" rel="noopener">Webサイト</a>、<a class="link" href="https://github.com/gorilla-devs/GDLauncher-Carbon" rel="noopener">ソースコード</a>。Minecraft：<a class="link" href="https://www.minecraft.net/en-us/article/java-or-bedrock-edition" rel="noopener">Java版か統合版か</a>、Fabricの<a class="link" href="https://wiki.fabricmc.net/player:tutorials:install_mcl:windows" rel="noopener">Minecraft Launcherのガイド</a>。</p></section>
 </div></div>

@@ -1,5 +1,6 @@
-source: 3c323899
+source: f0c7fc79
 title: Mods sicher aktualisieren
+seo: Mod-Updates prüfen, festhalten, rückgängig machen in Portal
 section: Mods und Pakete
 description: Sehen, was ein Update ändert, bevor du es übernimmst, einen Mod auf seiner Version festhalten und ein Update rückgängig machen, das alles schlimmer gemacht hat.
 keywords: Updates, aktualisieren, upgraden, Changelog, Änderungen, prüfen, festhalten, Version anheften, überspringen, rückgängig machen, zurücksetzen, downgraden, ältere Version, Verlauf, Modpaket-Update, Rollback, sicher aktualisieren, update mods
@@ -32,3 +33,5 @@ Ein Modpaket, das du von Modrinth oder CurseForge installiert hast, sagt dir, we
 ## Geteilte Pakete
 
 Ein Paket, das jemand mit dir teilt, wird von seinem Besitzer aktualisiert. Siehe [Einem Paket beitreten](/help/join-a-pack).
+
+[Minecraft-Mods aktualisieren, ohne ein Paket kaputt zu machen](/update-minecraft-mods) erklärt, was du zuerst prüfen solltest, in jedem Launcher.

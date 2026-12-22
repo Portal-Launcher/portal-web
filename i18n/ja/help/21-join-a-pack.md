@@ -1,7 +1,8 @@
-source: 6ea27f59
+source: 359ec727
 title: パックに参加する
+seo: Portal Launcherで共有Modパックに参加する
 section: アカウントとフレンド
-description: 共有パックへの招待を受ける方法と、オーナーがパックをアップデートしたときに起きること。
+description: Portal Launcherで共有Modパックへの招待を開き、インストール前に中身を確かめ、オーナーからアップデートを受け取る方法。
 keywords: 招待, 招待リンク, modrinth.com/share, portal リンク, 承認, 共有起動構成, パック アップデート, アップデートを入手, パックから退出, 任意のMod, フレンドのModパック, マイクラ Modパック 一緒に
 ---
 ## リンクから

@@ -1,5 +1,6 @@
-source: ccc6c1a1
+source: 2bc2e4a6
 title: 世界和备份
+seo: 在 Portal 里备份和还原 Minecraft 世界
 section: 你的游戏
 description: 你的世界在哪里，怎么备份一个世界并回到较早的副本，以及怎么在实例之间移动世界。
 keywords: 备份, 存档, 存档文件, 还原, 世界丢了, 存档损坏, 世界被删除, 导入世界, 导入存档, 复制世界, 世界文件夹, 地图, 快速游戏

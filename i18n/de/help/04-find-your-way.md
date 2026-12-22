@@ -1,5 +1,6 @@
-source: dfb84894
+source: 62a89a9c
 title: Alles finden
+seo: Suche und Tastenkürzel in Portal Launcher
 section: Leg los
 description: Eine Suche für Instanzen, Welten, Server, Mods, Einstellungen und Aktionen, dazu die anderen Tasten, die du kennen solltest.
 keywords: Suche, suchen, Befehlspalette, Tastenkürzel, Tastenkombinationen, Hotkeys, Tasten, Strg P, Strg K, Navigation, Links, klassisches Fenster, alte Oberfläche

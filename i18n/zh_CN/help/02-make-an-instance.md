@@ -1,5 +1,6 @@
-source: 806236bf
+source: 90a784be
 title: 新建实例
+seo: 在 Portal Launcher 里新建 Minecraft 实例
 section: 从这里开始
 description: 一个实例就是一份独立的 Minecraft，有自己的 Mod、世界和设置。下面说说怎么新建一个。
 keywords: 新建实例, 创建实例, 配置文件, 版本隔离, minecraft 版本, 快照版, 旧版本, Mod 加载器, fabric, forge, neoforge, quilt, 原版, 整合包, 标签页
@@ -40,3 +41,5 @@ keywords: 新建实例, 创建实例, 配置文件, 版本隔离, minecraft 版�
 ## 让它们井井有条
 
 在游戏库里，把实例拖进分组，把玩得最多的固定到侧边，还可以一次选中多个，一起移动或删除。[管理你的实例](/help/manage-instances)里有其余的内容：重命名、复制、更改 Minecraft 版本和删除。
+
+还不知道选哪个 Mod 加载器？[如何安装 Mod](/install-minecraft-mods) 里有它们的对比。

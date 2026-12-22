@@ -1,7 +1,8 @@
-source: 1c81a0f3
+source: 06ce829f
 title: Ein Paket exportieren und importieren
+seo: Modpack oder Welt auf anderen PC umziehen - Portal Launcher
 section: Mods und Pakete
-description: Eine Instanz als eine Datei speichern, um sie zu sichern oder jemandem zu schicken, und eine Paketdatei, einen Link oder einen Freigabecode öffnen, den dir jemand geschickt hat.
+description: Eine Minecraft-Instanz samt Welten als eine Datei speichern, auf einen anderen PC umziehen und .mrpack, CurseForge-ZIP, Link oder Freigabecode öffnen.
 keywords: exportieren, importieren, mrpack, Modrinth-Paket, Modrinth Pack, CurseForge ZIP, Freigabecode, Share Code, Paketdatei, Instanz sichern, auf anderen PC umziehen, neuer Computer, Modpack verschicken, Modpaket schicken, Link, export, import
 ---
 Eine Instanz lässt sich als einzelne Datei speichern, und aus einer Paketdatei lässt sich wieder eine Instanz machen. Nutz das, um auf einen neuen PC umzuziehen, eine Kopie aufzubewahren oder ein Paket jemandem zu geben, der nicht in deinem [geteilten Paket](/help/share-a-pack) ist.

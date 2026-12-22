@@ -1,8 +1,8 @@
-source: 1a0a7fa5
+source: d347dbfe
 title: 隐私
 changed: 2026-12-21
 keywords: 隐私, 隐私政策, cookie, 跟踪, 追踪, 遥测, 统计分析, 数据, 个人数据, 个人信息, gdpr, 删除我的数据, 导出数据, ip 地址, 谁能看到
-description: Portal Launcher 和这个网站会存储你的哪些信息、为什么存储，以及怎样删除。
+description: Portal Launcher 和这个网站会存储你的哪些信息、为什么需要、谁能看到，以及怎样全部下载或删除。
 css: pages
 ---
 <div class="wrap page-head">
@@ -19,7 +19,8 @@ css: pages
 <li>这个网站不运行任何统计分析，除非你选择了一种语言，否则不设置任何 cookie。</li>{{/accounts}}
 {{#accounts}}<li>没有 Portal 账户，启动器也能用。有账户时，Portal 只存储你使用的功能所需要的东西，列在下面。</li>
 <li>游戏统计会和你的账户一起保存，直到你关掉它。你和我都能看到。</li>
-<li>你可以在<a class="link" href="/account">你的账户</a>中下载存储的关于你的信息，或者删除你的账户。</li>{{/accounts}}
+{{#release.asksHelp}}<li>帮助改进 Portal 的内容，比如崩溃情况和你的电脑是什么样的，只有在你同意之后才会发送。</li>
+{{/release.asksHelp}}<li>你可以在<a class="link" href="/account">你的账户</a>中下载存储的关于你的信息，或者删除你的账户。</li>{{/accounts}}
 </ul>
 
 <h2>谁在运营 Portal</h2>
@@ -49,13 +50,13 @@ css: pages
 
 {{#accounts}}
 <h2>你的 Portal 账户</h2>
-<p>Portal 账户就是你的 Minecraft 账户：没有密码，也没有电子邮件地址。登录是向 Portal 证明你拥有这个 Minecraft 账户，而你的 Microsoft 或 Minecraft 登录信息从不会发送给 Portal。{{#config.microsoft}}在网站上，你也可以在 microsoft.com/link 输入一个代码，用 Microsoft 登录。这时 Microsoft 会交给 Portal 的服务一个只能用于 Xbox Live 的登录凭据。服务只用它一次，向 Minecraft 的服务询问哪个 Minecraft 账户是你的，并且不会保留它。{{/config.microsoft}}</p>
+<p>Portal 账户就是你的 Minecraft 账户：没有密码，也没有电子邮件地址。登录是向 Portal 证明你拥有这个 Minecraft 账户，而你的 Microsoft 或 Minecraft 登录信息从不会发送给 Portal。{{#config.microsoft}}在网站上，你也可以在 microsoft.com/link 输入一个代码，用 Microsoft 登录。这时 Microsoft 会交给这个网站的服务器一个只能用于 Xbox Live 的登录凭据。服务器只用它一次，向 Minecraft 的服务询问哪个 Minecraft 账户是你的，并且不会保留它。{{/config.microsoft}}</p>
 <div class="table"><table>
 <thead><tr><th>存储的内容</th><th>原因</th></tr></thead>
 <tbody>
 <tr><td>你的 Minecraft ID 和名称</td><td>让好友能找到你，也让这个账户在每台电脑上都属于你。</td></tr>
 <tr><td>账户的创建时间和上次使用时间</td><td>用来统计有多少账户在使用。Portal 不会因为账户长期不用而删除它。</td></tr>
-<tr><td>每日签到</td><td>启动器每天报告一次它运行在哪个操作系统上、是哪个 Portal 版本。Portal 把这些加进当天的汇总数据，汇总数据里没有任何名字。</td></tr>
+<tr><td>每日上报</td><td>启动器每天报告一次它运行在哪个操作系统上、是哪个 Portal 版本。Portal 把这些加进当天的汇总数据，汇总数据里没有任何名字。</td></tr>
 <tr><td>账户是否被封禁</td><td>用来把被封禁的账户挡在外面。</td></tr>
 <tr><td>你的隐私选择</td><td>为了遵照执行。</td></tr>
 <tr><td>已登录的设备</td><td>每台电脑或每个浏览器的名称、登录时间和上次使用时间，方便你让其中某一个退出登录。登录令牌只以打乱后的形式保存。不存储 IP 地址。</td></tr>
@@ -65,7 +66,8 @@ css: pages
 <tr><td>你选择同步的内容</td><td>启动器在你的各台电脑上保持一致的六份列表（设置、外观、收藏、人、整合包和开放世界），以及你的整合包需要的小型配置文件，最多 8 MB。</td></tr>
 <tr><td>已连接的 Modrinth 账户</td><td>只有你连接了才会有：它的 ID 和名称。你的 Modrinth 登录凭据只用一次，用来向 Modrinth 询问它属于谁，不会被保留。如果你把 Modrinth 好友带过来，启动器会再发送它一次，Portal 会从 Modrinth 读取一次那份列表。</td></tr>
 <tr><td>游戏统计</td><td>除非你关掉了它。见下文。</td></tr>
-</tbody></table></div>
+{{#release.asksHelp}}<tr><td>帮助改进 Portal 的内容</td><td>只有你同意了才会有。见下文。</td></tr>
+{{/release.asksHelp}}</tbody></table></div>
 <p>一个账户最多可以有 500 位好友、200 条待处理的请求、500 个屏蔽，以及每种类型 10 个登录。</p>
 
 <h2>和好友一起玩</h2>
@@ -74,8 +76,9 @@ css: pages
 <p>有些网络不允许直接连接。这时启动器可以通过一个由 Cloudflare 运营的中继连接。游戏数据会经过这个中继，在你们两台电脑之间是加密的，所以 Cloudflare 无法读取。Cloudflare 能看到双方的 IP 地址，以及发送了多少数据。Portal 会记录中继每天被分配了多少次，包括总数和每个账户的次数。每个账户的次数会在第二天夜里删除。</p>
 
 <h2 id="statistics">统计</h2>
-<p>新账户默认打开，直到你关掉它。在 Portal 2.1.0 之前创建的账户保留它原来的选择。打开时，启动器会发送：你什么时候玩、玩了多久、你的时钟与 UTC 相差多少、在哪个整合包、哪个 Minecraft 版本和 Mod 加载器、装了哪些 Mod、游戏时段是怎样结束的、你加入的公共服务器和一起玩的好友、Minecraft 自己在你的世界里和服务器上记录的计数、你使用了 Portal 的哪些功能，以及你的电脑是什么配置，好让 Portal 向你展示你的这一年。它从不发送世界名称、种子、坐标或聊天内容。</p>
-<p>在服务器上，Minecraft 把你的计数保存在服务器上，所以启动器会往游戏里加一个它自己的小助手，用游戏的“统计信息”界面同样的方式向服务器请求这些计数：在你加入大约一分钟后请求一次，之后每 2 小时请求一次。它只和那个服务器通信。<a class="link" href="/help/your-year#on-servers">详细了解</a></p>
+<p>新账户默认打开，直到你关掉它。在 Portal 2.1.0 之前创建的账户保留它原来的选择。打开时，启动器会发送：你什么时候玩、玩了多久、你的时钟与 UTC 相差多少、在哪个整合包、哪个 Minecraft 版本和 Mod 加载器、装了哪些 Mod、{{#release.asksHelp}}游戏启动花了多久{{/release.asksHelp}}{{^release.asksHelp}}游戏时段是怎样结束的{{/release.asksHelp}}、你加入的公共服务器和一起玩的好友、Minecraft 自己在你的世界里和服务器上记录的计数{{^release.asksHelp}}、你使用了 Portal 的哪些功能、你的电脑是什么配置{{/release.asksHelp}}，好让 Portal 向你展示你的这一年。它从不发送世界名称、种子、坐标或聊天内容。</p>
+{{#release.asksHelp}}<p><strong>帮助改进 Portal</strong> 是另外单独的一项选择。启动器只在首次设置时问一次，不会替你预先选好，在你同意之前，这些内容都不会发送。同意之后，它会发送：你多久用一次 Portal 的各项功能，你的电脑是什么样的（系统、内存、处理器核心数、显卡品牌、屏幕数量及其缩放比例、游戏运行时使用的内存和 Java、Portal 的版本，以及你的连接来自哪个国家），每个游戏时段是怎样结束的；游戏崩溃时，还有崩溃的时间、Minecraft 版本、加载器、退出代码、最后查出是哪个 Mod 的问题，以及“修复”是否奏效。从不发送文件、日志或聊天内容。它不需要开着游戏统计，游戏统计也不需要开着它。关掉它就会停止发送；以前发送过的会一直保留，直到你删除你的统计。在 Portal 开始询问之前就有的账户，两项都沿用原来那一个开关的选择：你可以在启动器的设置中或在<a class="link" href="/account">你的账户</a>上更改其中任何一项。</p>
+{{/release.asksHelp}}<p>在服务器上，Minecraft 把你的计数保存在服务器上，所以启动器会往游戏里加一个它自己的小助手，用游戏的“统计信息”画面同样的方式向服务器请求这些计数：在你加入大约一分钟后请求一次，之后每 2 小时请求一次。它只和那个服务器通信。<a class="link" href="/help/your-year#on-servers">详细了解</a></p>
 <p>你随时可以在启动器的设置中、在<a class="link" href="/account">你的账户</a>上或在<a class="link" href="/stats">你的年度回顾</a>上关掉统计，并在后两处删除已经收集的数据。</p>
 {{#release.asksStatistics}}<p>安装程序会在安装任何东西之前说明这一切。在它的“选项”中，或者在完整安装程序的“组件”页面上，关掉 <strong>游戏统计</strong>，统计一开始就是关闭的：启动器第一次登录时，会在发送任何东西之前，为你的账户关掉统计。这个选择保存在你的电脑上，位于 Windows 注册表的 <code>HKEY_CURRENT_USER\Software\PortalLauncher\Privacy</code> 下，之后就跟随你账户自己的开关。{{#release.dmg}}Mac 应用没有安装程序：在那里，启动器会在你第一次登录时说明同样的内容，开关在设置中。{{/release.dmg}}{{^release.dmg}}{{#release.appimage}}Linux AppImage 没有安装程序：在那里，启动器会在你第一次登录时说明同样的内容，开关在设置中。{{/release.appimage}}{{/release.dmg}}</p>{{/release.asksStatistics}}
 
@@ -83,7 +86,7 @@ css: pages
 <p>Portal 只有一位管理员：我。我能看到不含任何名字的汇总数据：有多少账户、有多少活跃或新建的账户、在用的是哪些操作系统和启动器版本、有多少好友关系和待处理的请求，以及中继的使用频率。</p>
 <p>在管理页面上，我还能看到每个账户的 Minecraft ID 和名称、它的创建时间和上次使用时间，以及它是否被封禁。我能看到谁在线、在玩什么，哪些世界是开放的、对谁开放：所有好友、选定的好友，还是需要先询问的好友。这个视图也会显示选择了不让好友看到自己的人，并标为已隐藏。它的存在是为了处理滥用行为。</p>
 <p>在那里做的每一项改动，比如封禁一个账户或解除封禁，都会写入一份保留 365 天的日志。对某一个人的每次查看也是如此：一次搜索、一次查看某个账户，或者一次查看某人的统计。对每位管理员和每个人，查看每小时最多记录一次，这样开着不关的页面不会塞满日志。打开汇总数据、在线列表或开放的世界不会被记录。</p>
-<p>如果你保留了游戏统计，我能像你一样看到它们，连同启动器随之发送的内容：你电脑的配置、你的实例和你的崩溃记录。这是为了查明是什么出了问题。管理页面不显示你的好友、你同步的内容或你的设备，也没有人能看到你的游戏、你的世界或你电脑上的文件。在管理页面之外，服务的数据存放在一个由我控制的 Cloudflare 账户中，所以我能够读取存放在那里的内容，而这不会写入日志。</p>
+<p>如果你保留了游戏统计，我能像你一样看到它们，连同{{^release.asksHelp}}启动器随之发送的内容：你电脑的配置、你的实例和你的崩溃记录。{{/release.asksHelp}}{{#release.asksHelp}}你的实例。如果你帮助改进 Portal，我能看到你电脑的配置、你使用的功能和你的崩溃记录。{{/release.asksHelp}}这是为了查明是什么出了问题。管理页面不显示你的好友、你同步的内容或你的设备，也没有人能看到你的游戏、你的世界或你电脑上的文件。在管理页面之外，服务的数据存放在一个由我控制的 Cloudflare 账户中，所以我能够读取存放在那里的内容，而这不会写入日志。</p>
 
 <h2>保存多久</h2>
 <div class="table"><table>
@@ -96,7 +99,8 @@ css: pages
 <tr><td>发给没有账户的玩家的好友请求</td><td>90 天。</td></tr>
 <tr><td>管理日志</td><td>365 天。</td></tr>
 <tr><td>好友、请求、屏蔽和你同步的内容</td><td>直到你删除它们或删除你的账户。</td></tr>
-<tr><td>游戏统计</td><td>直到你删除它们或删除你的账户。</td></tr>
+<tr><td>你把某人从好友列表里删除、屏蔽了对方、拒绝了对方的请求或撤回了发给对方的请求，只按 ID 记录，这样你在那之前带过来的 Modrinth 好友就不会让对方重新出现</td><td>只在你带过来的 Modrinth 好友还有人在等待时保存，或者直到你删除你的账户。</td></tr>
+<tr><td>游戏统计{{#release.asksHelp}}，以及帮助改进 Portal 的内容{{/release.asksHelp}}</td><td>直到你删除它们或删除你的账户。</td></tr>
 <tr><td>账户本身</td><td>直到你删除它。</td></tr>
 <tr><td>每日汇总数据</td><td>保留。它们是计数，不含任何名字。</td></tr>
 <tr><td>服务的错误日志</td><td>最多 7 天，存放在 Cloudflare。每一行说明什么失败了，并带有一个请求编号。它按设计不包含任何名字、账户 ID 或 IP 地址。Cloudflare 自己对每个请求的记录会包含你的 IP 地址，这项记录是关闭的。</td></tr>
@@ -116,7 +120,7 @@ css: pages
 
 <h2>删除它</h2>
 <p>在<a class="link" href="/account">你的账户</a>中：把存储的关于你的信息下载成一个文件，让任何设备退出登录，或者删除账户。这个文件包含你的账户、你已登录的设备、已连接的 Modrinth 账户、你的好友、请求和屏蔽、你同步的列表，以及你的统计。同步的配置文件在其中按指纹和大小列出，不包含文件本身。</p>
-<p>删除会一次性移除账户、它的登录、好友、请求、你同步的内容和你的统计，无法撤销。有四样东西会保留：屏蔽过你的人的屏蔽列表上你的 Minecraft ID（不含你的名称）；把 Modrinth 好友带过来的好友的列表上你的 Modrinth ID 和名称，直到对方断开 Modrinth；管理日志中包含你的 ID 或对你名称的搜索的记录，直到它们满 365 天；以及不含任何名字的每日汇总数据。</p>
+<p>删除会一次性移除账户、它的登录、好友、请求、你同步的内容和你的统计，无法撤销。有四样东西会保留：你的 Minecraft ID（不含你的名称），保存在屏蔽过你的人那里，或者拒绝过你、而其 Modrinth 好友中还有人在等待的人那里；把 Modrinth 好友带过来的好友的列表上你的 Modrinth ID 和名称，直到对方断开 Modrinth；管理日志中包含你的 ID 或对你名称的搜索的记录，直到它们满 365 天；以及不含任何名字的每日汇总数据。</p>
 <p>被封禁的账户无法登录，所以它不能自己下载或删除数据。写信到 <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>，就会有人替你处理。</p>
 {{/accounts}}
 

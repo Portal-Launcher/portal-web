@@ -1,13 +1,13 @@
-source: 34065292
+source: c387d86d
 title: Was du brauchst
-seo: Systemanforderungen von Portal Launcher
+seo: Portal Launcher Systemanforderungen: Windows, Mac, Linux
 keywords: Systemanforderungen, Anforderungen, Voraussetzungen, Mindestanforderungen, empfohlen, RAM, Arbeitsspeicher, ARM, ARM64, Snapdragon, 32-Bit, Windows 7, Windows 8, Mac, macOS, Apple Silicon, Ventura, Linux, AppImage, Steam Deck, Größe, wie groß, Speicherplatz, Internet, system requirements
-description: Was Portal Launcher zum Laufen braucht: {{#os.windowsOnly}}Windows 10 oder 11 auf einem 64-Bit-PC{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}} auf einem 64-Bit-Computer{{/os.windowsOnly}}, eine Internetverbindung und ein Microsoft-Konto, dem Minecraft: Java Edition gehört.
+description: Was Portal Launcher zum Laufen braucht: {{#os.windowsOnly}}Windows 10 oder 11 auf einem 64-Bit-PC{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}} auf einem 64-Bit-Computer{{/os.windowsOnly}}, eine Verbindung und ein Konto, dem Minecraft: Java Edition gehört.
 css: pages
 ---
 <div class="wrap page-head">
-<h1 class="display display--m">Was du brauchst</h1>
-<p class="lead">Portal verlangt wenig. Das Spiel und die Mods, die du hinzufügst, verlangen mehr.</p>
+<h1 class="display display--m">Was du für Portal brauchst</h1>
+<p class="lead">Portal Launcher läuft unter {{os.names}}, auf jedem 64-Bit-Computer, auf dem Minecraft: Java Edition läuft. Du brauchst eine Internetverbindung und ein Microsoft-Konto, dem das Spiel gehört. Um Java kümmert sich Portal.</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>Die kurze Liste</h2>
@@ -16,7 +16,7 @@ css: pages
 <tbody>
 <tr><td>Windows</td><td>Windows 10 oder Windows 11.</td></tr>
 {{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura oder neuer, mit Apple Silicon oder Intel.</td></tr>
-{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>Die meisten Distributionen der letzten Jahre, als AppImage. Auch das Steam Deck.</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>Die meisten Distributionen der letzten Jahre, als AppImage. Auch das Steam Deck. <a class="link" href="/minecraft-steam-deck-controller">Richte es ein</a></td></tr>
 {{/release.appimage}}<tr><td>Prozessor</td><td>64-Bit, Intel oder AMD.{{#release.dmg}} Auf einem Mac auch Apple Silicon.{{/release.dmg}} Es gibt keine 32-Bit-Version und keine ARM-Version für Windows{{#release.appimage}} oder Linux{{/release.appimage}}.</td></tr>
 <tr><td>Download</td><td>{{release.setupSize}} für den Installer für Windows{{#release.dmg}}, {{release.dmgSize}} für das Festplattenabbild für den Mac{{/release.dmg}}{{#release.appimage}}, {{release.appimageSize}} für das AppImage für Linux{{/release.appimage}}.</td></tr>
 <tr><td>Java</td><td>Nichts zu installieren. Portal lädt für jede Minecraft-Version das richtige Java herunter.</td></tr>
@@ -47,8 +47,8 @@ css: pages
 <p>Du installierst kein Java. Verschiedene Minecraft-Versionen brauchen verschiedene Java-Versionen, und Portal lädt das richtige herunter, wenn du zum ersten Mal eine Instanz spielst, die es braucht. Wenn du dich lieber selbst um Java kümmerst, fragt dich der erste Start danach, und du kannst es später in den Einstellungen ändern.</p>
 
 <h2 id="memory">Arbeitsspeicher</h2>
-<p>Beim ersten Start schaut Portal, wie viel Arbeitsspeicher dein PC hat, und legt fest, wie viel das Spiel nutzen darf: 3 GB auf einem PC mit 8 GB oder 16 GB und 6 GB auf einem PC mit 32 GB. Es wählt nie mehr als drei Viertel dessen, was der PC hat, und zeigt dir die Zahl, damit du sie ändern kannst.</p>
-<p>Die meisten Modpakete starten nicht mit weniger als 2 GB für das Spiel, und ein großes Modpaket kann mehr wollen als die Startmenge. Ändere sie in den Einstellungen oder, für eine einzelne Instanz, im Reiter „Einstellungen“ dieser Instanz. Wenn dem Spiel der Arbeitsspeicher ausgeht, sagt Portal das nach dem Absturz und bietet an, der Instanz mehr zu geben. <a class="link" href="/help/fix-a-crash">Einen Absturz beheben</a></p>
+<p>Beim ersten Start schaut Portal, wie viel Arbeitsspeicher dein PC hat, und legt fest, wie viel das Spiel nutzen darf: 3 GB auf einem PC mit 8 GB oder 16 GB und 6 GB auf einem PC mit 32 GB. Es wählt nie mehr als drei Viertel dessen, was der PC hat, und zeigt dir die Zahl, damit du sie ändern kannst. Große Pakete wollen mehr: Erhöh sie auf 6 oder 8 GB, bis etwa zur Hälfte dessen, was der PC hat. <a class="link" href="/allocate-more-ram-to-minecraft">Wie viel du geben solltest</a></p>
+<p>Die meisten Modpakete starten nicht mit weniger als 2 GB für das Spiel. Ändere die Menge in den Einstellungen oder, für eine einzelne Instanz, im Reiter „Einstellungen“ dieser Instanz. Wenn dem Spiel der Arbeitsspeicher ausgeht, sagt Portal das nach dem Absturz und bietet an, der Instanz mehr zu geben. <a class="link" href="/help/fix-a-crash">Einen Absturz beheben</a></p>
 
 <h2 id="graphics">Grafik</h2>
 <p>Das Fenster des Launchers wird mit Direct3D 11 gezeichnet, das zu Windows 10 und 11 gehört. Wenn das neue Fenster auf deinem PC nicht gezeichnet werden kann, öffnet Portal stattdessen sein klassisches Fenster.</p>

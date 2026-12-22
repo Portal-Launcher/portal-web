@@ -1,8 +1,8 @@
-source: 1a0a7fa5
+source: d347dbfe
 title: Datenschutz
 changed: 2026-12-21
 keywords: Datenschutz, Cookies, Tracking, Telemetrie, Analyse, Daten, personenbezogene Daten, DSGVO, meine Daten löschen, Daten exportieren, IP-Adresse, wer kann was sehen, gdpr
-description: Was Portal Launcher und diese Website über dich speichern, warum, und wie du es entfernst.
+description: Was Portal Launcher und diese Website über dich speichern, warum sie es brauchen, wer es sehen kann und wie du alles herunterlädst oder löschst.
 css: pages
 ---
 <div class="wrap page-head">
@@ -19,7 +19,8 @@ css: pages
 <li>Diese Website nutzt keine Analyse und setzt keine Cookies, außer du wählst eine Sprache.</li>{{/accounts}}
 {{#accounts}}<li>Der Launcher funktioniert ohne Portal-Konto. Mit einem speichert Portal nur, was die Funktionen brauchen, die du nutzt; die Liste steht unten.</li>
 <li>Spielstatistiken werden mit deinem Konto gespeichert, bis du sie ausschaltest. Du und ich können sie sehen.</li>
-<li>Was über dich gespeichert ist, kannst du herunterladen, oder du löschst dein Konto, beides unter <a class="link" href="/account">deinem Konto</a>.</li>{{/accounts}}
+{{#release.asksHelp}}<li>Was hilft, Portal besser zu machen, etwa Abstürze und was für einen PC du hast, wird erst gesendet, wenn du Ja gesagt hast.</li>
+{{/release.asksHelp}}<li>Was über dich gespeichert ist, kannst du herunterladen, oder du löschst dein Konto, beides unter <a class="link" href="/account">deinem Konto</a>.</li>{{/accounts}}
 </ul>
 
 <h2>Wer Portal betreibt</h2>
@@ -49,7 +50,7 @@ css: pages
 
 {{#accounts}}
 <h2>Dein Portal-Konto</h2>
-<p>Ein Portal-Konto ist dein Minecraft-Konto: Es gibt kein Passwort und keine E-Mail-Adresse. Die Anmeldung beweist Portal, dass dir das Minecraft-Konto gehört, ohne dass deine Microsoft- oder Minecraft-Anmeldung je an Portal gesendet wird.{{#config.microsoft}} Auf der Website kannst du dich auch mit Microsoft anmelden, indem du einen Code auf microsoft.com/link eingibst. Dann übergibt Microsoft dem Dienst von Portal eine Anmeldung, die nur mit Xbox Live funktioniert. Der Dienst nutzt sie einmal, um bei den Diensten von Minecraft zu fragen, welches Minecraft-Konto deins ist, und behält sie nicht.{{/config.microsoft}}</p>
+<p>Ein Portal-Konto ist dein Minecraft-Konto: Es gibt kein Passwort und keine E-Mail-Adresse. Die Anmeldung beweist Portal, dass dir das Minecraft-Konto gehört, ohne dass deine Microsoft- oder Minecraft-Anmeldung je an Portal gesendet wird.{{#config.microsoft}} Auf der Website kannst du dich auch mit Microsoft anmelden, indem du einen Code auf microsoft.com/link eingibst. Dann übergibt Microsoft dem Server dieser Website eine Anmeldung, die nur mit Xbox Live funktioniert. Der Server nutzt sie einmal, um bei den Diensten von Minecraft zu fragen, welches Minecraft-Konto deins ist, und behält sie nicht.{{/config.microsoft}}</p>
 <div class="table"><table>
 <thead><tr><th>Was gespeichert wird</th><th>Warum</th></tr></thead>
 <tbody>
@@ -65,7 +66,8 @@ css: pages
 <tr><td>Was du synchronisieren lässt</td><td>Sechs Listen, die der Launcher auf deinen PCs gleich hält (Einstellungen, Aussehen, Favoriten, Personen, Pakete und Hosting), und kleine Konfigurationsdateien, die deine Pakete brauchen, bis zu 8 MB.</td></tr>
 <tr><td>Ein verbundenes Modrinth-Konto</td><td>Nur wenn du eins verbindest: seine ID und sein Name. Deine Modrinth-Anmeldung wird einmal genutzt, um Modrinth zu fragen, wem sie gehört, und wird nicht behalten. Wenn du deine Modrinth-Freunde herüberholst, sendet der Launcher sie noch einmal, und Portal liest diese Liste einmal bei Modrinth.</td></tr>
 <tr><td>Spielstatistiken</td><td>Außer du hast sie ausgeschaltet. Siehe unten.</td></tr>
-</tbody></table></div>
+{{#release.asksHelp}}<tr><td>Was hilft, Portal besser zu machen</td><td>Nur wenn du Ja gesagt hast. Siehe unten.</td></tr>
+{{/release.asksHelp}}</tbody></table></div>
 <p>Ein Konto kann bis zu 500 Freunde, 200 offene Anfragen, 500 Blockierungen und 10 Anmeldungen jeder Art enthalten.</p>
 
 <h2>Mit Freunden spielen</h2>
@@ -74,8 +76,9 @@ css: pages
 <p>Manche Netzwerke erlauben keine direkte Verbindung. Die Launcher können sich dann über ein Relay verbinden, das Cloudflare betreibt. Die Daten des Spiels laufen über dieses Relay, verschlüsselt zwischen euren beiden PCs, also kann Cloudflare sie nicht lesen. Cloudflare sieht beide IP-Adressen und wie viel gesendet wird. Portal zählt, wie oft das Relay an einem Tag vergeben wurde, insgesamt und für jedes Konto. Die Zählung für jedes Konto wird in der Nacht darauf verworfen.</p>
 
 <h2 id="statistics">Statistiken</h2>
-<p>Bei einem neuen Konto eingeschaltet, bis du sie ausschaltest. Ein Konto, das vor Portal 2.1.0 angelegt wurde, behält die Wahl, die es hatte. Solange sie eingeschaltet sind, sendet der Launcher, wann du gespielt hast, wie lange, wie weit deine Uhr von UTC abweicht, in welchem Paket, mit welcher Minecraft-Version und welchem Mod-Loader mit welchen Mods, wie die Sitzung endete, die öffentlichen Server, denen du beigetreten bist, und die Freunde, mit denen du gespielt hast, die Zähler, die Minecraft selbst in deinen Welten und auf Servern führt, welche Portal-Funktionen du nutzt und welche Art PC du hast, damit Portal dir dein Jahr zeigen kann. Er sendet nie Weltnamen, Seeds, Koordinaten oder Chat.</p>
-<p>Auf einem Server führt Minecraft deine Zähler auf dem Server, deshalb fügt der Launcher dem Spiel einen eigenen kleinen Helfer hinzu, der den Server danach fragt, so wie es der Statistik-Bildschirm des Spiels tut: etwa eine Minute nach dem Beitreten und danach alle 2 Stunden. Er spricht mit nichts außer diesem Server. <a class="link" href="/help/your-year#on-servers">Mehr dazu</a></p>
+<p>Bei einem neuen Konto eingeschaltet, bis du sie ausschaltest. Ein Konto, das vor Portal 2.1.0 angelegt wurde, behält die Wahl, die es hatte. Solange sie eingeschaltet sind, sendet der Launcher, wann du gespielt hast, wie lange, wie weit deine Uhr von UTC abweicht, in welchem Paket, mit welcher Minecraft-Version und welchem Mod-Loader mit welchen Mods, {{#release.asksHelp}}wie lange der Start gedauert hat{{/release.asksHelp}}{{^release.asksHelp}}wie die Sitzung endete{{/release.asksHelp}}, die öffentlichen Server, denen du beigetreten bist, und die Freunde, mit denen du gespielt hast, die Zähler, die Minecraft selbst in deinen Welten und auf Servern führt{{^release.asksHelp}}, welche Portal-Funktionen du nutzt und was für einen PC du hast{{/release.asksHelp}}, damit Portal dir dein Jahr zeigen kann. Er sendet nie Weltnamen, Seeds, Koordinaten oder Chat.</p>
+{{#release.asksHelp}}<p><strong>Portal besser machen</strong> ist eine eigene Wahl. Der Launcher fragt einmal, bei der Einrichtung, ohne dass etwas für dich ausgewählt ist, und bis du Ja sagst, wird nichts davon gesendet. Mit einem Ja sendet er, wie oft du die Funktionen von Portal nutzt, was für einen PC du hast (System, Arbeitsspeicher, Prozessorkerne, Marke der Grafikkarte, Zahl der Bildschirme und ihre Skalierung, den Arbeitsspeicher und das Java, mit denen das Spiel läuft, die Version von Portal und das Land, aus dem deine Verbindung kommt), wie jede Sitzung endete und, wenn ein Spiel abstürzt, wann das war, die Minecraft-Version, den Loader, den Exit-Code, den Mod, an dem es lag, und ob die angebotene Lösung geholfen hat. Nie Dateien, Logs oder Chat. Das funktioniert ohne Spielstatistiken, und sie funktionieren ohne das. Schaltest du es aus, wird nichts mehr gesendet; was vorher gesendet wurde, bleibt, bis du deine Statistiken löschst. Ein Konto aus der Zeit, bevor Portal gefragt hat, behält für beides, was sein einer Schalter gesagt hat: Ändere beides in den Einstellungen des Launchers oder unter <a class="link" href="/account">deinem Konto</a>.</p>
+{{/release.asksHelp}}<p>Auf einem Server führt Minecraft deine Zähler auf dem Server, deshalb fügt der Launcher dem Spiel einen eigenen kleinen Helfer hinzu, der den Server danach fragt, so wie es der Statistik-Bildschirm des Spiels tut: etwa eine Minute nach dem Beitreten und danach alle 2 Stunden. Er spricht mit nichts außer diesem Server. <a class="link" href="/help/your-year#on-servers">Mehr dazu</a></p>
 <p>Schalte die Statistiken jederzeit aus, in den Einstellungen des Launchers, unter <a class="link" href="/account">deinem Konto</a> oder auf <a class="link" href="/stats">deinem Jahr</a>, und lösch dort oder da, was gesammelt wurde.</p>
 {{#release.asksStatistics}}<p>Der Installer sagt all das, bevor er irgendetwas installiert. Schalte <strong>Spielstatistiken</strong> in seinen Optionen oder auf der Seite „Komponenten“ des vollständigen Installers aus, und sie starten ausgeschaltet: Der Launcher schaltet sie in deinem Konto aus, wenn er sich zum ersten Mal anmeldet, bevor irgendetwas gesendet wird. Diese Wahl wird auf deinem PC gespeichert, in der Windows-Registry unter <code>HKEY_CURRENT_USER\Software\PortalLauncher\Privacy</code>, und folgt danach dem Schalter deines Kontos.{{#release.dmg}} Die Mac-App hat keinen Installer: Dort sagt der Launcher dasselbe, wenn du dich zum ersten Mal anmeldest, und der Schalter ist in den Einstellungen.{{/release.dmg}}{{^release.dmg}}{{#release.appimage}} Das Linux-AppImage hat keinen Installer: Dort sagt der Launcher dasselbe, wenn du dich zum ersten Mal anmeldest, und der Schalter ist in den Einstellungen.{{/release.appimage}}{{/release.dmg}}</p>{{/release.asksStatistics}}
 
@@ -83,7 +86,7 @@ css: pages
 <p>Portal hat einen Admin: mich. Ich kann Summen ohne Namen darin sehen: wie viele Konten es gibt, wie viele aktiv oder neu waren, welche Betriebssysteme und Launcher-Versionen genutzt werden, wie viele Freundschaften und offene Anfragen es gibt und wie oft das Relay genutzt wurde.</p>
 <p>Auf der Admin-Seite kann ich außerdem die Minecraft-ID und den Namen jedes Kontos sehen, wann es angelegt und zuletzt genutzt wurde und ob es gesperrt ist. Ich kann sehen, wer online ist und was gespielt wird und welche Welten geöffnet sind und für wen: alle Freunde, ausgewählte Freunde oder Freunde, die fragen. Diese Ansicht zeigt auch Leute, die gewählt haben, ihren Freunden nicht angezeigt zu werden, als verborgen markiert. Das gibt es, um gegen Missbrauch vorzugehen.</p>
 <p>Jede Änderung dort, etwa das Sperren eines Kontos oder das Aufheben einer Sperre, wird in ein Log geschrieben, das 365 Tage aufbewahrt wird. Ebenso jeder Blick auf eine einzelne Person: eine Suche, ein Blick in ein Konto oder ein Blick auf die Statistiken von jemandem. Ein Blick wird einmal pro Stunde für jeden Admin und jede Person eingetragen, damit eine offen gelassene Seite das Log nicht füllt. Das Öffnen der Summen, der Liste, wer online ist, oder der geöffneten Welten wird nicht eingetragen.</p>
-<p>Wenn du Spielstatistiken speicherst, kann ich sie so sehen, wie du sie siehst, zusammen mit dem, was der Launcher daneben sendet: die Ausstattung deines PCs, deine Instanzen und deine Abstürze. Das dient dazu, herauszufinden, warum etwas kaputtgeht. Die Admin-Seite zeigt nicht deine Freunde, was du synchronisieren lässt oder deine Geräte, und niemand kann in dein Spiel, deine Welten oder die Dateien auf deinem PC sehen. Außerhalb der Admin-Seite liegen die Daten des Dienstes in einem Cloudflare-Konto, über das ich verfüge, ich kann also lesen, was dort gespeichert ist, und das wird nicht ins Log geschrieben.</p>
+<p>Wenn du Spielstatistiken speicherst, kann ich sie so sehen, wie du sie siehst, zusammen mit {{^release.asksHelp}}dem, was der Launcher daneben sendet: der Ausstattung deines PCs, deinen Instanzen und deinen Abstürzen.{{/release.asksHelp}}{{#release.asksHelp}}deinen Instanzen. Hilfst du, Portal besser zu machen, kann ich die Ausstattung deines PCs, die Funktionen, die du nutzt, und deine Abstürze sehen.{{/release.asksHelp}} Das dient dazu, herauszufinden, warum etwas kaputtgeht. Die Admin-Seite zeigt nicht deine Freunde, was du synchronisieren lässt oder deine Geräte, und niemand kann in dein Spiel, deine Welten oder die Dateien auf deinem PC sehen. Außerhalb der Admin-Seite liegen die Daten des Dienstes in einem Cloudflare-Konto, über das ich verfüge, ich kann also lesen, was dort gespeichert ist, und das wird nicht ins Log geschrieben.</p>
 
 <h2>Wie lange etwas aufbewahrt wird</h2>
 <div class="table"><table>
@@ -96,7 +99,8 @@ css: pages
 <tr><td>Eine Freundschaftsanfrage an einen Spieler ohne Konto</td><td>90 Tage.</td></tr>
 <tr><td>Das Admin-Log</td><td>365 Tage.</td></tr>
 <tr><td>Freunde, Anfragen, Blockierungen und was du synchronisieren lässt</td><td>Bis du sie entfernst oder dein Konto löschst.</td></tr>
-<tr><td>Spielstatistiken</td><td>Bis du sie löschst oder dein Konto löschst.</td></tr>
+<tr><td>Dass du jemanden von deiner Freundesliste entfernt, blockiert oder abgelehnt hast oder deine Anfrage an ihn zurückgezogen hast, nur mit der ID, damit er nicht zurückkommt, wenn du deine Modrinth-Freunde schon vorher herübergeholt hast</td><td>Nur solange Modrinth-Freunde, die du herübergeholt hast, noch warten, oder bis du dein Konto löschst.</td></tr>
+<tr><td>Spielstatistiken{{#release.asksHelp}} und was hilft, Portal besser zu machen{{/release.asksHelp}}</td><td>Bis du sie löschst oder dein Konto löschst.</td></tr>
 <tr><td>Das Konto selbst</td><td>Bis du es löschst.</td></tr>
 <tr><td>Tagessummen</td><td>Werden behalten. Es sind Zählungen, ohne Namen darin.</td></tr>
 <tr><td>Das Fehler-Log des Dienstes</td><td>Bis zu 7 Tage, bei Cloudflare. Eine Zeile sagt, was fehlgeschlagen ist, und trägt eine Anfragenummer. Sie soll keinen Namen, keine Konto-ID und keine IP-Adresse enthalten. Cloudflares eigene Aufzeichnung jeder Anfrage, die deine IP-Adresse enthalten würde, ist ausgeschaltet.</td></tr>
@@ -116,7 +120,7 @@ css: pages
 
 <h2>Es entfernen</h2>
 <p>Unter <a class="link" href="/account">deinem Konto</a>: Lade herunter, was über dich gespeichert ist, als eine Datei, melde ein beliebiges Gerät ab oder lösch das Konto. Die Datei enthält dein Konto, deine angemeldeten Geräte, ein verbundenes Modrinth-Konto, deine Freunde, Anfragen und Blockierungen, die Listen, die du synchronisieren lässt, und deine Statistiken. Synchronisierte Konfigurationsdateien sind darin mit Fingerabdruck und Größe aufgeführt, aber nicht enthalten.</p>
-<p>Das Löschen entfernt das Konto, seine Anmeldungen, Freunde, Anfragen, was du synchronisieren lässt, und deine Statistiken sofort und lässt sich nicht rückgängig machen. Vier Dinge bleiben: deine Minecraft-ID, ohne deinen Namen, auf der Blockierliste von jedem, der dich blockiert hat; deine Modrinth-ID und dein Name auf der Liste eines Freundes, der seine Modrinth-Freunde herübergeholt hat, bis er Modrinth trennt; Zeilen im Admin-Log, die deine ID oder eine Suche nach deinem Namen enthalten, bis sie 365 Tage alt sind; und die Tagessummen, in denen keine Namen stehen.</p>
+<p>Das Löschen entfernt das Konto, seine Anmeldungen, Freunde, Anfragen, was du synchronisieren lässt, und deine Statistiken sofort und lässt sich nicht rückgängig machen. Vier Dinge bleiben: deine Minecraft-ID, ohne deinen Namen, bei jedem, der dich blockiert hat oder der dich abgewiesen hat, solange seine Modrinth-Freunde noch warten; deine Modrinth-ID und dein Name auf der Liste eines Freundes, der seine Modrinth-Freunde herübergeholt hat, bis er Modrinth trennt; Zeilen im Admin-Log, die deine ID oder eine Suche nach deinem Namen enthalten, bis sie 365 Tage alt sind; und die Tagessummen, in denen keine Namen stehen.</p>
 <p>Ein gesperrtes Konto kann sich nicht anmelden, also kann es seine Daten nicht selbst herunterladen oder löschen. Schreib an <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>, und es wird für dich erledigt.</p>
 {{/accounts}}
 

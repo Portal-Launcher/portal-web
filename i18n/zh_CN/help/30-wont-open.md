@@ -1,5 +1,6 @@
-source: 8959561e
+source: df35a9cf
 title: Portal 装不上或打不开
+seo: Portal Launcher 无法安装或打开：解决办法
 section: 帮助与安全
 description: 当 Windows 或杀毒软件拦住安装程序、启动 Portal 后没有任何反应，或者它的窗口显示不正常时，该怎么办。
 keywords: 病毒, 报毒, 杀毒软件, defender, 恶意软件, 木马, 误报, smartscreen, 被拦截, 未知发布者, 打不开, 无法启动, 启动不了, 没反应, 空白窗口, 黑屏, 白屏, vcruntime140.dll, msvcp140.dll, 缺少 dll, 经典窗口, 启动器日志, 闪退, 一打开就关闭, won't open, doesn't start

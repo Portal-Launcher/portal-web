@@ -1,7 +1,8 @@
-source: 6ea27f59
+source: 359ec727
 title: 加入整合包
+seo: 在 Portal Launcher 里加入共享整合包
 section: 账户与好友
-description: 接受共享整合包的邀请，以及所有者更新它时会发生什么。
+description: 在 Portal Launcher 里打开共享整合包的邀请，安装前先看看里面有什么，之后从所有者那里获取更新。
 keywords: 邀请, 邀请链接, modrinth.com/share, portal 链接, 接受邀请, 共享实例, shared instances, 整合包更新, 获取更新, 退出整合包, 可选 Mod, 好友的整合包, 加入好友的整合包
 ---
 ## 通过链接

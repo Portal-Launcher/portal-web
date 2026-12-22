@@ -1,5 +1,6 @@
-source: 865808c4
-title: Les amis sur Portal
+source: 50f3f7f8
+title: Demandes d’ami et confidentialité
+seo: Demandes d’ami, confidentialité et blocage - Portal
 section: Comptes et amis
 description: Ajoutez des amis par leur nom Minecraft, répondez aux demandes, retirez ou bloquez quelqu’un, et ce que vos amis peuvent voir de vous.
 keywords: ajouter un ami, demande d’ami, accepter, refuser, retirer un ami, supprimer un ami, bloquer, débloquer, nom minecraft, pseudo, statut en ligne, rejoindre un ami, monde d’un ami, adresse ip, harcèlement

@@ -1,5 +1,6 @@
-source: 00150124
+source: 1f664e8d
 title: 下载或删除你的账户数据
+seo: 下载或删除你的 Portal Launcher 数据
 section: 帮助与安全
 description: 把 Portal 关于你账户存储的一切下载成一个文件，只删除你的统计，或者删除整个账户。
 keywords: 删除账户, 注销账户, 注销, 删除我的数据, 清除数据, 下载我的数据, 导出我的数据, 数据请求, gdpr, 被遗忘权, 删除统计, 存了什么, 个人信息

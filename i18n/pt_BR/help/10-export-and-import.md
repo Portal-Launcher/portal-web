@@ -1,7 +1,8 @@
-source: 1c81a0f3
+source: 06ce829f
 title: Exportar e importar um pack
+seo: Levar um modpack ou mundo para outro PC - Portal Launcher
 section: Mods e packs
-description: Salve uma instância como um só arquivo para fazer backup ou mandar para alguém, e abra um arquivo de pack, link ou código de compartilhamento que alguém mandou para você.
+description: Salve uma instância do Minecraft com os mundos num só arquivo, leve para outro PC e abra no Portal um .mrpack, zip do CurseForge, link ou código.
 keywords: exportar, importar, mrpack, pack do modrinth, zip do curseforge, código de compartilhamento, arquivo de pack, backup de instância, passar para outro pc, computador novo, mandar um modpack, link, exportar modpack, importar modpack
 ---
 Uma instância pode ser salva como um único arquivo, e um arquivo de pack pode virar uma instância de novo. Use isso para passar para um PC novo, para guardar uma cópia ou para entregar um pack a alguém que não está no seu [pack compartilhado](/help/share-a-pack).

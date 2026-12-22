@@ -1,55 +1,59 @@
-source: 18c742d7
-title: Jouer à des packs de mods Minecraft entre amis
-keywords: jouer à un modpack entre amis, pack de mods multijoueur, modpack multijoueur, mêmes mods que mes amis, partager un modpack, modpack entre amis, synchroniser les mods, mise à jour modpack amis, shared instances, modrinth app, modpack smp
-description: Portal Launcher garde un pack de mods Minecraft identique pour tout votre groupe. Celui qui a partagé le pack le met à jour, et tout le monde a la mise à jour à sa prochaine partie.
-css: pages
+source: 9e3a8749
+title: Comment jouer à des modpacks Minecraft entre amis
+seo: Comment jouer à des modpacks Minecraft entre amis
+crumb: guides
+published: 2026-12-18
+ld: faq app
+keywords: jouer à un modpack entre amis, modpack multijoueur, jouer à minecraft moddé entre amis, avoir les mêmes mods que ses amis, partager un modpack, pack de mods entre amis, synchroniser les mods, mettre à jour un modpack entre amis, shared instances, smp modpack, play modpacks with friends
+description: Pour jouer ensemble à un modpack Minecraft, il faut les mêmes mods dans les mêmes versions. Partagez le pack une fois et gardez tout le groupe dessus.
+lead: Pour jouer ensemble à un pack de mods, il faut à tout le monde les mêmes mods, dans les mêmes versions, sur le même Minecraft et le même chargeur de mods. Le plus simple est de partager le pack une fois depuis un launcher qui le garde identique pour tout le groupe, puis de jouer sur un serveur, un Realm ou le monde ouvert d’un ami.
+group: together
+order: 1
+card: Jouer à des packs de mods entre amis
+say: Partagez un pack une fois. Quand vous le modifiez, tout le monde a la modification la prochaine fois qu’il appuie sur Jouer.
+pic: c-play
+picalt: Cherry Valley SMP dans Portal, avec deux amis qui y jouent en ce moment.
+shot: c-shared
+shotalt: Deux packs partagés dans Portal. Cherry Valley SMP vous appartient, avec trois modifications à publier. brickmason_ a publié une mise à jour de Cogs & Copper, avec un bouton Mettre à jour maintenant.
+go: /help/share-a-pack|Partager un pack dans Portal
+end: Tout le monde sur le même pack, dès ce soir.
+next: join-a-friends-world install-minecraft-modpacks modrinth-shared-instances
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">Jouer à des packs de mods entre amis</h1>
-<p class="lead">Pour jouer ensemble à un pack moddé, tout le monde a besoin de la même version de Minecraft, du même chargeur de mods et des mêmes mods dans les mêmes versions. Portal Launcher, un launcher Minecraft gratuit, s’en occupe pour vous : partagez le pack une fois, et quand vous le modifiez, vos amis ont la modification la prochaine fois qu’ils appuient sur Jouer.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Télécharger Portal Launcher</a><a class="btn btn--lg" href="/help/share-a-pack">Comment fonctionne le partage</a></div>
-<p class="dl__meta">Gratuit et open source. {{os.names}}{{#os.windowsOnly}} 10 et 11{{/os.windowsOnly}}. Version {{release.version}}.</p>
-</div>
-<div class="wrap"><div class="legal">
-<div class="shot guide__shot">{{img p-friends sizes="(max-width: 900px) 92vw, 760px" alt="Une liste d’amis. Novaa et KelpForest sont dans Cherry Valley SMP, avec un bouton Rejoindre."}}</div>
-
-<h2>Comment ça marche</h2>
-<ol class="guide__steps">
-<li><strong>Partagez le pack.</strong> Ouvrez l’instance et appuyez sur Partager. Portal décrit le pack au service Shared Instances de Modrinth : les mods de Modrinth sont désignés par leur nom, et tout le reste, comme un jar ajouté à la main, est envoyé une seule fois.</li>
-<li><strong>Invitez vos amis.</strong> Invitez-les par leur nom Modrinth, ou copiez le lien d’invitation et envoyez-le comme vous voulez. Ils l’ouvrent dans Portal et le pack s’installe pour eux.</li>
-<li><strong>Modifiez-le quand vous voulez.</strong> Ajoutez, supprimez ou mettez à jour des mods comme d’habitude, puis appuyez sur Publier la mise à jour, avec une ligne sur ce qui a changé si vous le souhaitez.</li>
-<li><strong>Tout le monde suit.</strong> Chaque fois qu’un ami appuie sur Jouer, Portal vérifie le pack, et applique votre mise à jour avant le démarrage du jeu.</li>
+<div class="gd">
+<h2>Partager un pack de mods entre amis en trois étapes</h2>
+<ol class="steps">
+<li><strong>Partagez le pack</strong>Ouvrez-le dans Portal Launcher et appuyez sur Partager. Les mods de Modrinth sont seulement nommés, et tout le reste, comme un mod CurseForge ou un jar à vous, est envoyé une seule fois.</li>
+<li><strong>Invitez vos amis</strong>Par leur nom, ou avec un lien à poser dans votre groupe de discussion. Ils l’ouvrent dans Portal ou dans la Modrinth App, et tout le pack s’installe chez eux.</li>
+<li><strong>Publiez vos modifications</strong>Ajoutez, retirez ou mettez à jour des mods quand vous voulez, puis appuyez sur Publier la mise à jour. Le launcher de chaque ami récupère la modification la prochaine fois qu’il appuie sur Jouer.</li>
 </ol>
-<div class="shot guide__shot">{{img p-share sizes="(max-width: 900px) 92vw, 760px" alt="La fenêtre d’un pack partagé sur son onglet Mise à jour, qui liste trois modifications depuis la version 14, avec une zone pour une note et un bouton Publier la mise à jour pour 4 membres."}}</div>
+<figure class="fig"><div class="shot">{{img c-version sizes="(max-width: 1100px) 92vw, 900px" alt="La version 8 de Cogs & Copper, publiée par brickmason_ : deux mods ajoutés, deux mis à jour, avec les boutons Pas maintenant et Mettre à jour maintenant."}}</div><figcaption>Ce que voit un ami : brickmason_ a publié la version 8 de Cogs &amp; Copper, et voici ce qu’elle change.</figcaption></figure>
 
-<h2>Ce qui reste identique pour tout le monde</h2>
-<ul>
-<li>Les mods, dans les versions exactes que vous avez.</li>
-<li>La version de Minecraft et la version du chargeur de mods.</li>
-<li>Les packs de ressources et l’icône du pack.</li>
-<li>Vos fichiers de configuration, si vous activez <strong>Partager les fichiers de configuration</strong>.</li>
-</ul>
-<p>Les mods qui sont une question de goût, comme une minicarte ou des shaders, peuvent être marqués optionnels. Un ami peut les désactiver et recevoir quand même toutes les autres mises à jour.</p>
+<h2>Ce que tout le monde a à la fin</h2>
+<dl class="points">
+<div><dt>Exactement les mêmes mods</dt><dd>Les versions que vous avez, pas les plus récentes du moment.</dd></div>
+<div><dt>Le même jeu</dt><dd>Votre version de Minecraft, et votre chargeur de mods dans la version que vous utilisez.</dd></div>
+<div><dt>Les packs de ressources et l’icône</dt><dd>Pour que le pack ait la même allure sur tous les écrans.</dd></div>
+<div><dt>Vos configurations, si vous voulez</dt><dd>Activez Partager les fichiers de configuration, et vos réglages de mods suivent.</dd></div>
+<div><dt>De la place pour les goûts de chacun</dt><dd>Marquez une minicarte ou des shaders comme optionnels. Un ami peut les désactiver et recevoir quand même toutes les autres mises à jour.</dd></div>
+<div><dt>Leurs propres ajouts</dt><dd>Vos amis peuvent ajouter des mods par-dessus sans changer le pack des autres.</dd></div>
+</dl>
 
-<h2>Ce que font vos amis</h2>
-<p>Rien. Quand vous publiez une mise à jour, elle arrive à leur prochaine partie, et un message leur dit que le pack est à jour avec le vôtre. Ceux qui veulent regarder d’abord voient quels mods sont nouveaux, lesquels ont été mis à jour et lesquels ont été retirés, avec votre note.</p>
-<div class="shot guide__shot">{{img p-update sizes="(max-width: 900px) 92vw, 760px" alt="La fenêtre d’une mise à jour de pack. Elle indique qui a publié quelle version, liste deux mods ajoutés et deux mis à jour, et a les boutons Pas maintenant et Mettre à jour maintenant."}}</div>
-<p>Si une mise à jour apporte des fichiers qui ne viennent pas de Modrinth, Portal demande avant de les ajouter, parce que personne d’autre ne les a vérifiés.</p>
+<h2>Pourquoi envoyer un zip finit mal</h2>
+<p>Un zip ou un code de partage donne à vos amis une copie du pack tel qu’il était ce jour-là. Ça marche jusqu’à ce que quelqu’un ajoute un mod. Il faut alors renvoyer chaque copie, un ami la rate, et le serveur le refuse pour un mod qu’il n’a pas. Un pack partagé a un seul propriétaire et une seule version actuelle : il n’y a rien à comparer.</p>
+<p>Si vos amis utilisent un autre launcher, un fichier reste un bon moyen de les lancer. Portal exporte un <code>.mrpack</code>, un zip CurseForge ou une copie complète. <a class="link" href="/help/export-and-import">Exporter un pack</a></p>
 
-<h2>Des amis sur la Modrinth App</h2>
-<p>Le partage utilise le service Shared Instances de Modrinth lui-même : le même lien d’invitation fonctionne donc dans la Modrinth App, et un pack partagé depuis la Modrinth App s’ouvre dans Portal. Vos amis qui utilisent la Modrinth App, y compris sur Mac ou sous Linux, peuvent être dans le même pack que vous. <a class="link" href="/modrinth-shared-instances">Les Shared Instances de Modrinth dans un launcher à la Prism</a></p>
+<h2>Où jouer ensemble</h2>
+<p>Une fois le pack réglé, il vous faut un monde où vous retrouver. Un serveur ou un Realm est toujours ouvert. {{#accounts}}Pour une soirée ensemble, ouvrez plutôt votre propre monde solo : dans Portal, il apparaît à côté de votre nom, et vos amis le rejoignent d’une seule pression. <a class="link" href="/join-a-friends-world">Toutes les façons de rejoindre le monde d’un ami</a>{{/accounts}}</p>
 
-<h2>Ensuite, jouer dans le même monde</h2>
-{{^accounts}}<p>Un pack partagé prépare le jeu de tout le monde. Pour être ensemble dans un même monde, vous utilisez toujours ce que Minecraft propose : un serveur, un Realm, ou Ouvrir au LAN sur le même réseau. La page Amis de Portal montre quels amis jouent à quel pack, et pour un pack que vous partagez, une pression lance votre copie.</p>{{/accounts}}
-{{#accounts}}<p>Un pack partagé prépare le jeu de tout le monde. Ensuite, un ami peut ouvrir son monde à ses amis, et vous le rejoignez depuis votre launcher, sans serveur à louer. <a class="link" href="/join-a-friends-world">Rejoindre le monde d’un ami sans serveur</a></p>{{/accounts}}
-
-<h2>Ce qu’il vous faut</h2>
-<ul>
-<li>Un PC sous {{os.names}}{{#os.windowsOnly}} 10 ou 11. macOS et Linux reviennent bientôt{{/os.windowsOnly}}.</li>
-<li>Minecraft: Java Edition, sur le compte Microsoft avec lequel vous vous connectez.</li>
-<li>Un compte Modrinth gratuit pour partager un pack ou en rejoindre un. Vous vous connectez sur la page de Modrinth elle-même.</li>
-</ul>
-<p>Vous cherchez des joueurs avec qui jouer ? Le <a class="link" href="{{config.discord}}" rel="noopener">Discord de Portal</a> est un bon endroit pour trouver un groupe et partager votre pack.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Télécharger Portal Launcher</a><a class="btn btn--lg" href="/help/join-a-pack">Rejoindre un pack qu’on vous a envoyé</a></div>
-<p>Vous choisissez un launcher pour votre groupe ? <a class="link" href="/best-minecraft-launcher-for-friends">Le meilleur launcher Minecraft pour jouer entre amis</a></p>
-</div></div>
+<h2>Questions fréquentes</h2>
+<h3>Faut-il que tout le monde ait les mêmes mods pour jouer ensemble à Minecraft moddé ?</h3>
+<p>Presque toujours, et dans les mêmes versions. Quelques mods ne comptent que de votre côté, comme une minicarte, et ceux-là peuvent être marqués comme optionnels.</p>
+<h3>Puis-je partager un pack de mods CurseForge avec mes amis ?</h3>
+<p>Oui. Installez-le depuis CurseForge dans Portal et partagez-le comme n’importe quel autre. Les mods qui ne sont pas sur Modrinth sont envoyés une seule fois avec le pack, et vos amis doivent donner leur accord avant qu’ils soient ajoutés.</p>
+<h3>Mes amis doivent-ils utiliser le même launcher ?</h3>
+<p>Non. Un pack partagé depuis Portal s’ouvre aussi dans la Modrinth App, parce que les deux utilisent les Shared Instances de Modrinth. <a class="link" href="/modrinth-shared-instances">Comment marchent les Shared Instances</a></p>
+<h3>Combien ça coûte ?</h3>
+<p>Rien. Portal est gratuit, et partager ou rejoindre un pack passe par un compte Modrinth gratuit. Chacun joue avec son propre exemplaire de Minecraft: Java Edition.</p>
+<h3>Où trouver des gens avec qui jouer à des packs de mods ?</h3>
+<p>Le <a class="link" href="{{config.discord}}" rel="noopener">Discord de Portal</a> est un bon endroit pour trouver un groupe et pour montrer un pack.</p>
+</div>

@@ -1,5 +1,6 @@
-source: 54797606
+source: a9e5434a
 title: Problemas para fazer login
+seo: Não consegue fazer login no Portal Launcher? Soluções
 section: Ajuda e segurança
 description: O que fazer quando o Portal não consegue fazer login na sua conta Microsoft, diz que a conta não tem o jogo ou pede para você fazer login de novo.
 keywords: login, fazer login, entrar, não consigo fazer login, não consigo entrar, o login não funcionou, conta microsoft, xbox, perfil xbox live, xsts, 2148916233, 2148916238, 2148916229, conta infantil, menor de idade, família, responsável, game pass, bedrock, não tem o jogo, esta conta não tem o jogo, nome de perfil, sem perfil do minecraft, código expirou, conta errada, microsoft.com/link, offline, jogar offline, atualizar, verificar login, login expirado, fazer login de novo, sign in

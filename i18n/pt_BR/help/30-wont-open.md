@@ -1,7 +1,8 @@
-source: 8959561e
+source: df35a9cf
 title: O Portal não instala ou não abre
+seo: O Portal Launcher não instala ou não abre: soluções
 section: Ajuda e segurança
-description: O que fazer quando o Windows ou o seu antivírus bloqueia o instalador, quando nada acontece depois de abrir o Portal ou quando a janela dele não aparece direito.
+description: O que fazer quando o Windows ou o antivírus bloqueia o instalador, quando nada acontece ao abrir o Portal ou quando a janela dele não aparece direito.
 keywords: vírus, antivírus, defender, malware, trojan, falso positivo, smartscreen, bloqueado, editor desconhecido, não abre, não inicia, não executa, nada acontece, janela em branco, tela preta, vcruntime140.dll, msvcp140.dll, dll faltando, dll não encontrada, janela clássica, registro do launcher, tela branca, portal launcher não abre, fecha sozinho, fecha na hora
 ---
 Esta página é sobre o próprio launcher. Se o Portal abre mas o jogo não, veja [Resolver uma falha](/help/fix-a-crash).

@@ -1,7 +1,8 @@
-source: 9f197b08
+source: be6b4686
 title: Die Garderobe
+seo: Die Garderobe: Skins, Umhänge, Outfits - Portal Launcher
 section: Mach es zu deinem
-description: Wechsle deinen Skin, probier ihn in 3D mit Umhang oder Elytren an, mal darauf und speicher Outfits.
+description: Die Garderobe von Portal Launcher: Skins aus einer Datei oder per Name hinzufügen, in 3D mit Umhang oder Elytren anprobieren, bemalen, Outfits speichern.
 keywords: Skin, Skins, Skin ändern, Skin wechseln, Umhang, Umhänge, Cape, Elytren, schlank, klassisch, Alex, Steve, Skin-Editor, malen, Outfit, Skin-Verlauf, png, Minecraft Skin
 ---
 In der **Garderobe** wohnen deine Skins. Sie zeigt deinen Spieler in 3D: Zieh, um ihn zu drehen, und wähl eine Pose, um zu sehen, wie sich der Skin bewegt.
@@ -35,3 +36,5 @@ Portal merkt sich ab jetzt jeden Skin, den es an deinen Konten sieht, damit du z
 ## Farben und Design
 
 Wie der Launcher selbst aussieht, stellst du in den **Einstellungen** unter **Darstellung** ein: dunkel oder hell und eine von sieben Akzentfarben oder eine eigene Farbe. Siehe [Darstellung und Sprache](/help/appearance-and-language).
+
+Du nutzt einen anderen Launcher? [So änderst du einen Minecraft-Skin in der Java Edition](/minecraft-skins-and-capes)

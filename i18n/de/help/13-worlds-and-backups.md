@@ -1,5 +1,6 @@
-source: ccc6c1a1
+source: 2bc2e4a6
 title: Welten und Sicherungen
+seo: Minecraft-Welten sichern, wiederherstellen: Portal Launcher
 section: Dein Spiel
 description: Wo deine Welten liegen, wie du eine sicherst und zu einer früheren Kopie zurückkehrst und wie du eine Welt zwischen Instanzen verschiebst.
 keywords: Sicherung, Backup, Spielstände, Speicherstände, wiederherstellen, Welt verloren, Welt beschädigt, Welt gelöscht, Welt importieren, Welt kopieren, Weltordner, saves, Map, Schnellstart, Minecraft Welt sichern

@@ -1,5 +1,6 @@
-source: 6b06df74
+source: ff7bf936
 title: Serveurs
+seo: Liste de serveurs Minecraft dans Portal Launcher
 section: Votre jeu
 description: Gardez une liste de serveurs pour chaque instance, voyez quels serveurs sont en ligne avant de lancer le jeu, et rejoignez-en un sans passer par l’écran titre.
 keywords: serveur, multijoueur, rejoindre un serveur, adresse du serveur, ip, ping, serveur hors ligne, liste de serveurs, servers.dat, connexion directe, joueurs en ligne, serveur minecraft

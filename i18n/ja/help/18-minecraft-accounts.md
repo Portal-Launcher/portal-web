@@ -1,5 +1,6 @@
-source: df5c3f98
+source: f01aefbd
 title: Minecraftのアカウント
+seo: Portal LauncherのMinecraftアカウントとオフラインプレイ
 section: アカウントとフレンド
 description: Minecraftを持っているMicrosoftアカウントでサインインする方法、2つ目のアカウントの追加、オフラインでのプレイ、アカウントがなくてもできること・できないこと。
 keywords: ログイン, サインイン, サインアウト, Microsoftアカウント, Mojang, パスワード, コード, アカウント 切り替え, 複数アカウント, サブアカウント, オフライン, オフラインアカウント, 割れ, 無料, 体験版, LAN, インターネットなし, Minecraft 購入, マイクラ ログインできない

@@ -1,7 +1,8 @@
-source: f51dcdcb
+source: e6870f7b
 title: Obtenir de l’aide
+seo: Obtenir de l’aide avec Portal Launcher
 section: Aide et sécurité
-description: Où demander quand quelque chose ne marche pas, et quoi envoyer pour que ça puisse être corrigé.
+description: Où demander de l’aide pour Portal Launcher, sur Discord ou GitHub, et quel journal et quels détails envoyer pour une solution du premier coup.
 keywords: support, assistance, contact, signaler un bug, rapport de bug, bug, problème, issue, github, avis, suggestion, demande de fonctionnalité, journal, log, numéro de version, prism launcher, signaler, e-mail, privé
 ---
 ## Quelque chose ne marche pas
@@ -11,7 +12,13 @@ keywords: support, assistance, contact, signaler un bug, rapport de bug, bug, pr
 - **Le journal du jeu**, depuis l’onglet **Journaux** de l’instance, si le jeu a planté ou s’est mal comporté.
 - **La version de Portal**, qui se trouve dans **Paramètres**, sous **À propos**. **Copier les détails** la copie pour vous.
 
+Si c’est Portal lui-même qui a planté ou s’est mal comporté, **Enregistrer le rapport**, sous **Signaler un problème** au même endroit, réunit dans un seul zip les journaux et les rapports de plantage de Portal, sans les noms ni les données de connexion. Faites-le glisser dans l’issue.
+
 Lisez un journal avant de le publier. Il peut contenir votre nom d’utilisateur Windows dans les chemins de fichiers.
+
+## Les amis, la connexion ou le partage ne marchent plus
+
+La [page d’état de Portal](/status) dit si le service de comptes de Portal, la connexion Microsoft, Modrinth ou les téléchargements sont en panne pour tout le monde. Si c’est le cas, il n’y a rien à réparer de votre côté : ça revient tout seul, et vous pouvez continuer à jouer en attendant.
 
 ## Le jeu a planté
 

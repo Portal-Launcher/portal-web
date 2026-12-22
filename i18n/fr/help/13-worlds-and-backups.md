@@ -1,5 +1,6 @@
-source: ccc6c1a1
+source: 2bc2e4a6
 title: Mondes et sauvegardes
+seo: Sauvegarder et restaurer ses mondes Minecraft - Portal
 section: Votre jeu
 description: Où sont vos mondes, comment en sauvegarder un et revenir à une copie antérieure, et comment déplacer un monde d’une instance à une autre.
 keywords: sauvegarde, backup, saves, fichiers de sauvegarde, restaurer, monde perdu, monde corrompu, monde supprimé, importer un monde, copier un monde, dossier du monde, map, carte, partie rapide, quick play

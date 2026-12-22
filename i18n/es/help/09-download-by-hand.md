@@ -1,5 +1,6 @@
-source: 3d5bfc03
+source: d8add312
 title: Mods que tienes que descargar a mano
+seo: Mods de CurseForge que se descargan a mano - Portal Launcher
 section: Mods y packs
 description: Algunos mods de CurseForge no se pueden descargar desde un launcher. Portal te pide que los descargues en tu navegador y los recoge desde ahí.
 keywords: curseforge, mods bloqueados, descargas de terceros desactivadas, third party downloads disabled, descarga manual, descargar a mano, navegador, carpeta de descargas, modpack atascado, modpack no se instala, esperando la descarga

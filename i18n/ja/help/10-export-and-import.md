@@ -1,7 +1,8 @@
-source: 1c81a0f3
+source: 06ce829f
 title: パックのエクスポートとインポート
+seo: Modパックやワールドを別のPCに移す - Portal Launcher
 section: Modとパック
-description: 起動構成を1つのファイルに保存してバックアップしたり人に送ったりする方法と、送られてきたパックのファイル、リンク、共有コードを開く方法。
+description: Minecraftの起動構成をワールドごと1つのファイルに保存して別のPCに移す方法と、.mrpack、CurseForgeのzip、リンク、共有コードをPortalで開く方法。
 keywords: エクスポート, インポート, mrpack, Modrinth パック, CurseForge zip, 共有コード, パック ファイル, 起動構成 バックアップ, 別のPCに移す, 新しいパソコン, Modパック 送る, リンク, マイクラ Modパック 移行
 ---
 起動構成は1つのファイルとして保存でき、パックのファイルは起動構成に戻せます。新しいPCへの引っ越し、コピーの保管、[共有パック](/help/share-a-pack)に入っていない人にパックを渡すときに使います。

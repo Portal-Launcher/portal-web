@@ -1,5 +1,6 @@
-source: 84c5a687
+source: 26c6a3b3
 title: 어디서나 같은 게임 설정 유지하기
+seo: 인스턴스끼리 Minecraft 설정 동기화 - Portal Launcher
 section: 나만의 설정
 description: 조작, 비디오와 소리 설정, 리소스 팩 순서, 서버 목록을 인스턴스끼리 복사해요.
 keywords: 동기화, 키 설정, 키 바인딩, 조작 설정, options.txt, 비디오 설정, 소리 설정, 게임 설정, 같은 설정, 서버 목록, 셰이더 설정, 설정 복사, 마인크래프트 설정 옮기기, keybinds

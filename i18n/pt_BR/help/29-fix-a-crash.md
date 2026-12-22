@@ -1,5 +1,6 @@
-source: dd0a0fb6
+source: 666262d4
 title: Resolver uma falha
+seo: Falhas no Portal Launcher: o que cada botão faz
 section: Ajuda e segurança
 description: O que o Portal faz quando o jogo fecha inesperadamente, e como encontrar o mod com problema quando o registro não diz.
 keywords: falha, crash, minecraft fechou, jogo não abre, minecraft fecha sozinho, código de saída, exit code, erro, mod quebrado, dependência faltando, sem memória, java errado, encontrar o mod com problema, relatório de falha, crash report, log
@@ -33,3 +34,5 @@ Quando termina, todos os mods voltam a ficar habilitados, inclusive o que ele en
 Se a instância estiver com o [Turbo de execução](/help/runtime-boost) ligado, desligue e tente mais uma vez, para descartar essa causa.
 
 A aba **Logs** tem tudo o que o jogo escreveu. Se você [pedir ajuda](/help/get-help), é esse registro que torna o problema possível de resolver.
+
+Não usa o Portal, ou quer ler o registro você mesmo? [Cole-o no leitor de falhas](/fix-minecraft-modpack-crash#read).

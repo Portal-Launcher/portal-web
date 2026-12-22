@@ -1,75 +1,64 @@
-source: 7d18e140
-title: As Shared Instances do Modrinth num launcher no estilo do Prism
-seo: Shared Instances do Modrinth num launcher no estilo do Prism
+source: cf8219fc
+title: O Shared Instances do Modrinth, explicado
+seo: Shared Instances do Modrinth: como funciona e onde
 crumb: guides
-published: 2026-12-20
+published: 2026-12-19
 ld: faq app
-keywords: modrinth shared instances, shared instances, instâncias compartilhadas modrinth, compartilhar instância modrinth, prism launcher shared instances, shared instances prism launcher, link de compartilhamento modrinth, modrinth.com/share, publicar atualização modpack, modpack compartilhado, multimc instância compartilhada, alternativa ao packwiz, sincronizar instância com amigos
-description: O Portal Launcher leva as Shared Instances do Modrinth para um launcher feito a partir do Prism: compartilhe um pack uma vez, publique atualizações, e os amigos no Portal ou no Modrinth App acompanham.
-css: pages
+keywords: modrinth shared instances, shared instances, instâncias compartilhadas modrinth, compartilhar instância modrinth, prism launcher shared instances, modrinth app shared instances, sincronizar modpack com amigos, compartilhar instância minecraft, alternativa ao packwiz, link de compartilhamento modrinth
+description: O que é o Shared Instances do Modrinth, quais launchers aceitam, o que é compartilhado e o que não é, e a diferença para zips, códigos e packwiz.
+lead: O Shared Instances (instâncias compartilhadas) é um serviço do Modrinth que mantém um modpack igual para um grupo. O dono compartilha uma instância e publica atualizações, e todos os outros as recebem na próxima vez que jogarem. Ele funciona no Modrinth App, para o qual foi feito, e no Portal Launcher.
+group: together
+order: 3
+card: O Shared Instances do Modrinth, explicado
+say: O serviço por trás dos packs que continuam iguais, e os launchers que o têm.
+pic: c-shared
+picalt: Um pack seu com um botão Publicar atualização, e um de que você é membro com um botão Atualizar.
+go: /help/share-a-pack|Compartilhar um pack no Portal
+end: Compartilhe o seu primeiro pack.
+next: play-modpacks-with-friends portal-vs-modrinth-app portal-vs-prism-launcher
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">As Shared Instances do Modrinth num launcher no estilo do Prism</h1>
-<p class="lead">As Shared Instances são o serviço do Modrinth para manter um modpack igual para um grupo: o dono compartilha uma instância, publica atualizações, e todo mundo recebe na próxima vez que jogar. O Modrinth fez isso para o Modrinth App. O Prism Launcher não aceita. O Portal Launcher é feito a partir do Prism Launcher e aceita, então você tem as instâncias do Prism, todos os carregadores de mods e os mods do CurseForge, com as Shared Instances por cima.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Baixar o Portal Launcher</a><a class="btn btn--lg" href="/help/share-a-pack">Compartilhar um pack</a></div>
-<p class="dl__meta">Atualizado em {{updated}}, conferido no site de cada launcher.</p>
-<p class="dl__meta">Gratuito e de código aberto. {{os.names}}{{#os.windowsOnly}} 10 e 11{{/os.windowsOnly}}. Versão {{release.version}}.</p>
+<div class="gd">
+<h2>Como o Shared Instances funciona</h2>
+<p>O Modrinth anunciou o serviço em 24 de julho de 2026. Uma pessoa é dona do pack e convida as outras pelo nome no Modrinth ou com um link. Quando a cópia do dono muda, o launcher mostra que ela está à frente da de todos os outros, e o dono publica as mudanças. Os membros podem olhar o que há de novo, e recebem tudo na próxima vez que jogarem.</p>
+<p>Os membros não podem mudar o conteúdo do dono, mas podem acrescentar coisas próprias por cima. Todo mundo precisa de uma conta gratuita do Modrinth.</p>
+<figure class="fig"><div class="shot">{{img c-push sizes="(max-width: 1100px) 92vw, 900px" alt="A janela do Portal para um pack compartilhado, listando três mudanças desde a versão 14, com uma caixa para uma nota e um botão que publica a atualização para 4 membros."}}</div><figcaption>No Portal, o dono vê o que mudou desde a versão 14, escreve uma nota e publica para quatro amigos.</figcaption></figure>
+
+<h2>Quais launchers aceitam o Shared Instances</h2>
+<div class="compare" role="region" aria-label="Launchers e o Shared Instances" tabindex="0"><table>
+<thead><tr><th scope="col">Launcher</th><th scope="col">Shared Instances</th><th scope="col">O que ele tem para compartilhar</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">Portal Launcher</th><td>Sim</td><td>Packs compartilhados, com a pesquisa do CurseForge embutida</td></tr>
+<tr><th scope="row">Modrinth App</th><td>Sim</td><td>Packs compartilhados. É o launcher para o qual o serviço foi feito</td></tr>
+<tr><th scope="row">Prism Launcher 12</th><td>Não</td><td>Exporta um pack como arquivo. Há um pedido do Shared Instances no GitHub dele</td></tr>
+<tr><th scope="row">CurseForge app</th><td>Não</td><td>Compartilha um perfil como código ou arquivo, que é uma cópia</td></tr>
+<tr><th scope="row">GDLauncher</th><td>Não</td><td>Compartilha um código para uma cópia, que expira depois de 1 ou 7 dias</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Conferido em dezembro de 2026. Um pack compartilhado pelo Portal abre no Modrinth App, e vice-versa.</p>
+
+<h2>O que é compartilhado, e o que não é</h2>
+<dl class="points">
+<div><dt>Mods e pacotes de recursos</dt><dd>Nas versões exatas que o dono tem. Os mods que o dono desligou ficam de fora.</dd></div>
+<div><dt>O Minecraft e o carregador de mods</dt><dd>A mesma versão dos dois, configurada para cada membro.</dd></div>
+<div><dt>Arquivos de configuração, se o dono quiser</dt><dd>No Portal, ligue Compartilhar arquivos de configuração.</dd></div>
+<div><dt>Arquivos de fora do Modrinth</dt><dd>Enviados uma vez com o pack. Os membros são consultados antes, porque o Modrinth não os verificou.</dd></div>
+<div><dt>Os seus mundos, não</dt><dd>Cada um fica com os próprios. Para estar no mesmo mundo, vocês ainda precisam de um servidor ou de um mundo aberto.</dd></div>
+<div><dt>As suas teclas, não</dt><dd>Os controles e os ajustes de vídeo de cada jogador continuam sendo dele.</dd></div>
+</dl>
+
+<h2>Shared Instances ou packwiz?</h2>
+<p>O <a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a> é uma ferramenta de linha de comando que guarda um pack como arquivos que você mesmo hospeda, com um atualizador que roda no MultiMC e nos launchers feitos a partir dele. Combina com quem cria packs e gosta de guardar um pack no Git. O Shared Instances não precisa de hospedagem nem de linha de comando, o que é mais fácil para um grupo de amigos.</p>
+
+<h2>Perguntas comuns</h2>
+<h3>O Prism Launcher aceita o Shared Instances do Modrinth?</h3>
+<p>Não. Até o Prism Launcher 12.0.0, lançado em dezembro de 2026, ele não aceita. O Portal Launcher é feito a partir do Prism Launcher e aceita. <a class="link" href="/portal-vs-prism-launcher">Portal vs Prism Launcher</a></p>
+<h3>O Shared Instances é gratuito?</h3>
+<p>O anúncio do Modrinth não fala em preço, e para compartilhar um pack ou entrar num só é preciso uma conta gratuita do Modrinth. O Portal também é gratuito.</p>
+<h3>Uma instância compartilhada pode ter mods do CurseForge?</h3>
+<p>Sim, pelo Portal. Um mod que não está no Modrinth é enviado uma vez com o pack, e os membros são consultados antes de ele ser adicionado.</p>
+<h3>O que acontece se eu abrir um link de convite?</h3>
+<p>Um link <code>modrinth.com/share</code> abre o convite. No Portal, cole-o em qualquer lugar e o pack é oferecido a você. <a class="link" href="/help/join-a-pack">Entrar num pack</a></p>
+
+<section class="srcs"><h2 class="srcs__h">Fontes</h2>
+<p><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">O anúncio do Modrinth</a>, <a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a> e <a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">o pedido do recurso lá</a>, <a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">o CurseForge sobre compartilhar um perfil</a>, <a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">o GDLauncher sobre compartilhar uma instância</a>.</p></section>
 </div>
-<div class="wrap"><div class="legal">
-<div class="shot guide__shot">{{img p-share sizes="(max-width: 900px) 92vw, 760px" alt="A janela do Portal Launcher para um pack compartilhado, na aba Atualizar, listando três mudanças desde a versão 14, com uma caixa para uma nota e um botão Publicar atualização para 4 membros."}}</div>
-
-<h2>O que são as Shared Instances</h2>
-<p>O Modrinth anunciou as Shared Instances em 24 de julho de 2026. Uma instância ganha uma aba Compartilhar. Você convida as pessoas pelo nome no Modrinth ou com um link, e elas instalam o pack como qualquer outro. Quando a sua cópia muda, o app mostra que você está à frente delas, e você publica as mudanças. Os membros recebem as mudanças na próxima vez que iniciarem o pack, e podem ver antes o que mudou. Eles não podem mudar o seu conteúdo, mas podem acrescentar o deles por cima. Para compartilhar, é preciso uma conta gratuita do Modrinth.</p>
-
-<h2>Por que um launcher no estilo do Prism</h2>
-<p>O Prism Launcher, e o MultiMC antes dele, são o que muitos jogadores de mods usam: instâncias simples, qualquer carregador de mods em qualquer versão, Java e memória por instância, e packs de várias fontes. Até o Portal, usar as Shared Instances significava trocar isso pelo Modrinth App, que só instala do Modrinth. O Prism tem um pedido desse recurso no GitHub dele, e o Prism Launcher 12.0.0, lançado em dezembro de 2026, não o tem.</p>
-<p>O Portal Launcher é um fork do Prism Launcher. Ele conversa com o mesmo serviço de Shared Instances que o Modrinth App, então você continua com um launcher no estilo do Prism e ainda compartilha packs que ficam em dia. <a class="link" href="/portal-vs-prism-launcher">Portal vs Prism Launcher</a></p>
-
-<h2>Como funciona no Portal</h2>
-<ol class="guide__steps">
-<li><strong>Faça login no Modrinth.</strong> Na página Amigos. O login acontece na própria página do Modrinth, no seu navegador.</li>
-<li><strong>Compartilhe.</strong> Abra uma instância e aperte Compartilhar. Os mods do Modrinth são indicados pelo nome, não enviados. Todo o resto, como um mod do CurseForge ou um jar que você adicionou à mão, é enviado uma vez.</li>
-<li><strong>Convide.</strong> Pelo nome no Modrinth, ou copie o link de convite. Um link <code>modrinth.com/share</code> colado em qualquer lugar do Portal é reconhecido.</li>
-<li><strong>Publique atualizações.</strong> Mude o pack como sempre e aperte Publicar atualização, com uma linha sobre o que mudou, se quiser.</li>
-<li><strong>Os amigos acompanham.</strong> Cada vez que um amigo aperta Jogar, o Portal confere o pack e aplica a sua atualização antes de o jogo iniciar.</li>
-</ol>
-<p><a class="link" href="/help/share-a-pack">Compartilhar um pack, passo a passo</a> · <a class="link" href="/help/join-a-pack">Entrar num pack que mandaram para você</a></p>
-
-<h2>O que vai junto</h2>
-<ul>
-<li>Os mods, nas versões exatas que você tem. Os mods que você desabilitou ficam de fora.</li>
-<li>A versão do Minecraft e a versão do carregador de mods.</li>
-<li>Os pacotes de recursos e o ícone do pack.</li>
-<li>Os seus arquivos de configuração, se você ligar Compartilhar arquivos de configuração.</li>
-</ul>
-<p>Os mods que são questão de gosto, como um minimapa ou shaders, podem ser marcados como opcionais, e um amigo pode desligá-los e continuar recebendo todas as outras atualizações.</p>
-
-<h2>O Portal e o Modrinth App juntos</h2>
-<p>Como os dois usam o mesmo serviço, um pack compartilhado pelo Portal abre no Modrinth App, e um pack compartilhado pelo Modrinth App abre no Portal. Amigos no Mac ou no Linux podem usar o Modrinth App e ainda estar no seu pack. <a class="link" href="/portal-vs-modrinth-app">Portal vs o Modrinth App</a></p>
-
-<h2>Outros jeitos de manter um pack em dia</h2>
-<ul>
-<li><strong>Mandar um zip ou um código.</strong> A exportação do Prism, os códigos de perfil do CurseForge app e os códigos de compartilhamento do GDLauncher mandam todos uma cópia. Cada mudança precisa ser mandada de novo.</li>
-<li><strong>packwiz.</strong> Uma ferramenta de linha de comando que guarda um pack como arquivos que você mesmo hospeda, com um atualizador que roda no MultiMC e nos launchers feitos a partir dele. Funciona bem se você não se importa de rodá-la e hospedar os arquivos. As Shared Instances não precisam de nenhum dos dois.</li>
-</ul>
-
-<h2>O Prism Launcher aceita as Shared Instances do Modrinth?</h2>
-<p>Não. Até o Prism Launcher 12.0.0, lançado em dezembro de 2026, ele não aceita, e existe um pedido disso no GitHub do Prism. O Portal Launcher, um fork do Prism Launcher, aceita.</p>
-
-<h2>Quais launchers aceitam as Shared Instances do Modrinth?</h2>
-<p>O Modrinth App, para o qual o Modrinth fez o recurso, e o Portal Launcher. Um pack compartilhado por qualquer um dos dois abre no outro.</p>
-
-<h2>As Shared Instances do Modrinth são gratuitas?</h2>
-<p>O Portal é gratuito, e para compartilhar um pack ou entrar num só é preciso uma conta gratuita do Modrinth. O anúncio do Modrinth não fala em preço para o serviço.</p>
-
-<h2>Uma instância compartilhada pode ter mods do CurseForge?</h2>
-<p>Sim, no Portal. Um mod que não está no Modrinth é enviado uma vez com o pack, e os amigos são consultados antes de ele ser adicionado, porque o Modrinth não o verificou.</p>
-
-<h2>Fontes</h2>
-<ul>
-<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">O anúncio das Shared Instances pelo Modrinth</a></li>
-<li><a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a>, e <a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">o pedido para compartilhar packs pelo Modrinth</a> no GitHub do Prism</li>
-<li><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a></li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Baixar o Portal Launcher</a><a class="btn btn--lg" href="/play-modpacks-with-friends">Jogue modpacks com amigos</a></div>
-</div></div>

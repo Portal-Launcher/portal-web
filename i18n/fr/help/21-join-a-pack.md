@@ -1,7 +1,8 @@
-source: 6ea27f59
+source: 359ec727
 title: Rejoindre un pack
+seo: Rejoindre un modpack partagé dans Portal Launcher
 section: Comptes et amis
-description: Acceptez une invitation à un pack partagé, et ce qui se passe quand son propriétaire le met à jour.
+description: Ouvrez une invitation à un pack de mods partagé, voyez ce qu’il contient avant de l’installer, et recevez les mises à jour de son propriétaire.
 keywords: invitation, lien d’invitation, modrinth.com/share, lien portal, accepter, shared instances, instances partagées, mise à jour du pack, récupérer la mise à jour, quitter un pack, mods optionnels, modpack d’un ami, rejoindre un modpack
 ---
 ## Depuis un lien

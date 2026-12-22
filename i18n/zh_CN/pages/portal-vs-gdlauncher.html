@@ -1,71 +1,65 @@
-source: 4fb3fb25
+source: 74e6b36b
 title: Portal Launcher 对比 GDLauncher
-seo: Portal Launcher 对比 GDLauncher：广告、开源和分享
+seo: Portal 对比 GDLauncher：分享、广告和服务器
 crumb: guides
 published: 2026-12-20
 ld: faq app
-keywords: Portal Launcher 和 GDLauncher 对比, GDLauncher 替代, GDLauncher 怎么样, GDLauncher Carbon, GDLauncher 开源吗, GDLauncher 广告, GDLauncher 分享实例, GDLauncher 和好友玩整合包, 开源的 GDLauncher 替代, portal launcher vs gdlauncher
-description: Portal Launcher 和 GDLauncher 都能安装 Modrinth 和 CurseForge 的整合包。它们在广告、开源、和好友分享整合包以及支持的系统上有什么不同。
-css: pages
+keywords: Portal Launcher 对比 GDLauncher, GDLauncher 替代, GDLauncher 怎么样, GDLauncher Carbon, GDLauncher 开源吗, GDLauncher 广告, GDLauncher 分享实例, GDLauncher 和好友一起玩, gdlauncher alternative, portal launcher vs gdlauncher
+description: Portal Launcher 和 GDLauncher 都能安装 Modrinth 和 CurseForge 整合包。对比它们如何和好友分享整合包，以及广告、服务器和开源情况。
+lead: Portal Launcher 和 GDLauncher 都免费，也都能从 Modrinth 和 CurseForge 安装。如果你要和好友分享整合包、不想看广告，或者想用开源启动器，就选 Portal。如果你想在启动器里创建并运行 Minecraft 服务器，就选 GDLauncher。
+group: versus
+order: 3
+card: Portal 对比 GDLauncher
+say: 两个目录，两款都有。不同的是分享、广告和服务器。
+pic: c-play
+picalt: Portal 里的“Cherry Valley SMP”，好友正在玩。
+go: /compare|对比所有启动器
+end: 一个共享整合包，没有广告。
+next: best-minecraft-launcher play-modpacks-with-friends minecraft-launcher-without-ads
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">Portal Launcher 对比 GDLauncher</h1>
-<p class="lead">Portal Launcher 和 GDLauncher 都是免费的 Minecraft 启动器，都能从 Modrinth 和 CurseForge 安装 Mod 和整合包。Portal 开源、没有广告，你改动共享整合包时，它会让好友那边始终保持一致。GDLauncher {{#os.windowsOnly}}现在就支持 macOS 和 Linux，{{/os.windowsOnly}}有一个横幅广告，分享整合包的方式是给出一个代码，换来一份会过期的副本。</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/compare">对比所有启动器</a></div>
-<p class="dl__meta">更新于 {{updated}}，已对照各启动器的官网核实。</p>
-<p class="dl__meta">免费开源。{{os.names}}{{#os.windowsOnly}} 10 和 11{{/os.windowsOnly}}。版本 {{release.version}}。</p>
-</div>
-<div class="wrap"><div class="legal">
+<aside class="gtop__pick gtop__pick--two" aria-label="简短对比">
+<h2 id="short">简单来说</h2>
+<table><thead><tr><td></td><th scope="col">Portal</th><th scope="col">GDLauncher</th></tr></thead><tbody>
+<tr><th scope="row">广告</th><td>无</td><td>一条横幅</td></tr>
+<tr><th scope="row">共享整合包</th><td>保持一致</td><td>用代码得到一份副本</td></tr>
+<tr><th scope="row">运行服务器</th><td>不可以</td><td>可以</td></tr>
+<tr><th scope="row">开源</th><td>是，GPL-3.0</td><td>源代码可查看</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>所有项目并排对比</h2>
 <div class="compare" role="region" aria-label="Portal Launcher 和 GDLauncher 并排对比" tabindex="0"><table>
 <thead><tr><th scope="col"><span class="sr">项目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">GDLauncher</th></tr></thead>
 <tbody>
-<tr><th scope="row">价格</th><td>免费，没有要买的东西</td><td>免费，没有高级版</td></tr>
-<tr><th scope="row">广告</th><td>无</td><td>应用内有一个横幅广告</td></tr>
-<tr><th scope="row">源代码</th><td>开源，GPL-3.0</td><td>以 Business Source License 1.1 公开源代码，这不是开源许可</td></tr>
-<tr><th scope="row">系统</th><td>{{#os.windowsOnly}}Windows 10 和 11。macOS 和 Linux 版即将回归{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows、macOS、Linux</td></tr>
-<tr><th scope="row">Mod 和整合包的来源</th><td>Modrinth 和 CurseForge</td><td>Modrinth 和 CurseForge</td></tr>
+<tr><th scope="row">价格</th><td>免费</td><td>免费，没有付费版</td></tr>
+<tr><th scope="row">Mod 和整合包来源</th><td>Modrinth 和 CurseForge</td><td>Modrinth 和 CurseForge</td></tr>
 <tr><th scope="row">Mod 加载器</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt</td></tr>
-<tr><th scope="row">和好友分享整合包</th><td>保持同步的共享整合包。你的改动会在好友下次点“开始游戏”时送到他们那里</td><td>一个代码，换来整合包的一份副本。代码 1 天或 7 天后过期，有改动就需要新的代码</td></tr>
-<tr><th scope="row">好友列表</th><td>有</td><td>没有</td></tr>
-<tr><th scope="row">开服务器</th><td>不能</td><td>能，直接在启动器里</td></tr>
-<tr><th scope="row">基于</th><td>Prism Launcher</td><td>自己的代码，是旧版 GDLauncher 的重写</td></tr>
+<tr><th scope="row">你改动共享整合包之后</th><td>好友下次点“开始游戏”时就有了</td><td>你重新生成代码，好友重新安装</td></tr>
+<tr><th scope="row">好友列表</th><td>有</td><td>无</td></tr>
+<tr><th scope="row">基于</th><td>Prism Launcher</td><td>自己的代码，是对旧版 GDLauncher 的重写</td></tr>
+<tr><th scope="row">支持系统</th><td>{{os.names}}</td><td>Windows、macOS、Linux</td></tr>
 </tbody>
 </table></div>
-<p class="compare__note">2026 年 12 月在 GDLauncher 的官网和源代码上核对。来源列在页面末尾。</p>
+<p class="compare__note">2026 年 12 月对照 GDLauncher 自己的网站和源代码核实。</p>
 
-<h2>和好友分享整合包</h2>
-<p>这是最大的区别。在 GDLauncher 里，分享会为你实例的一个快照生成一个代码。好友粘贴这个代码，得到一份副本。代码一天后过期，你也可以选一周；你改动整合包后，要再生成一个新代码，所有人重新安装一遍。</p>
-<p>在 Portal 里，整合包通过 Modrinth 的共享实例（Shared Instances）只需分享一次。你添加、移除或更新一个 Mod 后，点“推送更新”，每位好友下次点“开始游戏”时就有了这些改动。他们可以先看看改了什么，谁都不用重复安装任何东西。用 Modrinth App 的好友也能加入同一个整合包。<a class="link" href="/play-modpacks-with-friends">和好友一起玩整合包</a></p>
+<h2>两者怎么分享整合包</h2>
+<p>在 GDLauncher 里，分享会为你的实例此刻的样子生成一个代码。它有效一天，你也可以选择一周。生成代码需要 GDLauncher 账户，好友使用它则不需要。想把整合包一次性交给别人，这个办法很快。</p>
+<p>在 Portal 里，共享整合包始终是最新的。加一个 Mod，点“推送更新”，每个人下次玩的时候就都有了。这需要每人有一个免费的 Modrinth 账户。<a class="link" href="/play-modpacks-with-friends">和好友一起玩整合包</a></p>
 
-<h2>开源</h2>
-<p>Portal Launcher 采用 GPL-3.0 许可，和 Prism Launcher 以及更早的 MultiMC 一样。任何人都可以阅读、构建和修改代码，每个版本都由 GitHub Actions 从一个你可以阅读的提交公开构建。现在的 GDLauncher 的代码以 Business Source License 1.1 发布。你可以阅读它，但这不是开源许可，而旧的开源版 GDLauncher 已经停止开发。</p>
-
-<h2>以下情况 GDLauncher 是更好的选择</h2>
-<ul>
-{{#os.windowsOnly}}<li>你用的是 Mac 或 Linux，Portal 在那里还没有推出。</li>{{/os.windowsOnly}}
-<li>你想直接在启动器里创建并运行 Minecraft 服务器。</li>
-<li>你想给别人发一份一次性的整合包副本，而你们俩都不需要账户。GDLauncher 导出为 zip 不需要账户。</li>
-</ul>
+<h2>运行服务器</h2>
+<p>GDLauncher 可以创建一个 Minecraft 服务器，并在你的电脑上运行。Portal 不行。{{#accounts}}它能做的是把你的单人世界对好友开放，一起玩一晚就够了，不用照看服务器。<a class="link" href="/join-a-friends-world">不用服务器一起玩</a>{{/accounts}}</p>
 
 <h2>从 GDLauncher 搬过来</h2>
-<p>Portal 第一次启动时，会查找 GDLauncher，并列出它数据文件夹里的实例，以及它们的 Minecraft 版本和 Mod 加载器。选出你想要的，Portal 就会把它们复制过来，连同 Mod、世界、资源包和设置。GDLauncher 会保留自己的那份。<a class="link" href="/help/move-in">从其他启动器搬过来</a></p>
+<p>Portal 第一次启动时会找到 GDLauncher，并列出你的实例。你选中的会连同 Mod、世界、资源包和设置一起复制过来，GDLauncher 保留它自己的那份。</p>
 
-<h2>GDLauncher 是开源的吗？</h2>
-<p>现在的 GDLauncher 以 Business Source License 1.1 公开源代码，这不是开源许可。较早的开源版 GDLauncher 已经停止开发。Portal Launcher 以 GPL-3.0 许可开源。</p>
+<h2>常见问题</h2>
+<h3>GDLauncher 是开源的吗？</h3>
+<p>按通常的含义来说，不是。它的代码可以查看，采用的是 Business Source License 1.1，而这不是开源许可证。更早的开源版 GDLauncher 已经停止维护。Portal 以 GPL-3.0 许可证开源。</p>
+<h3>GDLauncher 有广告吗？</h3>
+<p>它会显示一条横幅广告，没有付费版。Portal 没有广告。</p>
+<h3>GDLauncher 能让好友的整合包保持一致吗？</h3>
+<p>不能。它的代码生成的是副本，所以之后的改动必须重新分享。Portal 和 Modrinth App 可以。</p>
 
-<h2>GDLauncher 有广告吗？</h2>
-<p>GDLauncher 说它在应用内显示一个横幅广告，并且没有付费版本。Portal Launcher 没有广告。</p>
-
-<h2>GDLauncher 能让整合包和好友保持同步吗？</h2>
-<p>不能。GDLauncher 通过一个会过期的代码分享整合包的副本，所以之后的改动必须重新分享。Portal Launcher 通过 Modrinth 的共享实例让共享整合包保持同步。</p>
-
-<h2>来源</h2>
-<ul>
-<li><a class="link" href="https://gdlauncher.com" rel="noopener">GDLauncher 的官网</a>，关于价格、系统、内容来源、Mod 加载器和服务器</li>
-<li><a class="link" href="https://gdlauncher.com/best-minecraft-launcher/" rel="noopener">GDLauncher 自己的指南</a>，关于它的横幅广告和没有高级版</li>
-<li><a class="link" href="https://github.com/gorilla-devs/GDLauncher-Carbon" rel="noopener">GDLauncher 的源代码</a>，关于它的许可和旧版 GDLauncher</li>
-<li>GDLauncher 指南中的 <a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">Share an instance</a> 和 <a class="link" href="https://gdlauncher.com/guides/import-an-instance" rel="noopener">import an instance</a></li>
-<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinth 的共享实例</a></li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/best-minecraft-launcher">2026 年最好的启动器</a></div>
-</div></div>
+<section class="srcs"><h2 class="srcs__h">信息来源</h2>
+<p><a class="link" href="https://gdlauncher.com" rel="noopener">GDLauncher</a>、它的<a class="link" href="https://gdlauncher.com/best-minecraft-launcher/" rel="noopener">提到横幅广告的指南</a>、<a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">分享实例</a>，以及它的<a class="link" href="https://github.com/gorilla-devs/GDLauncher-Carbon" rel="noopener">源代码和许可证</a>。</p></section>
+</div>

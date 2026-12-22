@@ -1,7 +1,8 @@
-source: 6ea27f59
+source: 359ec727
 title: Unirte a un pack
+seo: Unirte a un modpack compartido en Portal Launcher
 section: Cuentas y amigos
-description: Acepta una invitación a un pack compartido, y qué pasa cuando su propietario lo actualiza.
+description: Abre una invitación a un modpack compartido en Portal Launcher, mira qué incluye antes de instalarlo y recibe las actualizaciones de su propietario.
 keywords: invitación, enlace de invitación, modrinth.com/share, enlace de portal, aceptar, instancias compartidas, actualización del pack, obtener actualización, salir de un pack, mods opcionales, modpack de un amigo, unirse a un modpack
 ---
 ## Desde un enlace

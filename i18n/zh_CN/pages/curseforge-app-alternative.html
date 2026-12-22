@@ -1,43 +1,65 @@
-source: 4a5a55b2
-title: 免费的 CurseForge App 替代品
-keywords: CurseForge App 替代, CurseForge 启动器替代, CurseForge 去广告, 没有广告的 CurseForge, CurseForge 整合包, Overwolf 替代, 安装 CurseForge 整合包, CurseForge 和 Modrinth, 开源 CurseForge, curseforge app alternative
-description: Portal Launcher 是一款免费、开源、没有广告的 Minecraft 启动器。它能安装 CurseForge 和 Modrinth 的整合包，还能把你在 CurseForge App 里的实例复制过来。
-css: pages
+source: 9d8a70bb
+title: 不用 CurseForge App，也能玩 CurseForge 整合包
+seo: 没有广告的 CurseForge App 替代品
+crumb: guides
+published: 2026-12-18
+ld: faq app
+keywords: CurseForge 替代, CurseForge App 替代品, 不用 CurseForge 安装整合包, CurseForge 去广告, 不用 Overwolf 的 CurseForge, 安装 CurseForge 整合包, CurseForge 和 Modrinth, 开源 CurseForge 启动器, 迁移 CurseForge 实例, curseforge app alternative, curseforge without overwolf
+description: 不用 CurseForge App 就能安装 CurseForge 整合包。Portal Launcher 免费、没有广告，还能把你已有的 CurseForge 配置复制过来。
+lead: 不用 CurseForge App，你也能安装和游玩 CurseForge 整合包。Portal Launcher 是一款免费、开源、没有广告的启动器，从 CurseForge 和 Modrinth 都能安装，还能把你已有的配置连同里面的世界一起复制过来。
+group: switch
+order: 1
+card: 不用 CurseForge App 也能玩 CurseForge 整合包
+say: 留下你的整合包和世界，甩掉广告，再加上 Modrinth。
+pic: c-install
+picalt: Portal 发现页面上的整合包，每个都有一个“安装”按钮。
+shot: c-install
+shotalt: Portal 里的整合包，下载量最高的几个中有 RLCraft 和 All the Mods 10。
+go: #move|搬走我的配置
+end: 你的 CurseForge 整合包，换个启动器接着玩。
+next: install-minecraft-modpacks minecraft-launcher-without-ads best-minecraft-launcher
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">免费的 CurseForge App 替代品</h1>
-<p class="lead">Portal Launcher 是一款免费、开源、没有广告的 Minecraft 启动器，能安装 CurseForge 的整合包和 Mod，和 Modrinth 的内容并排呈现。它第一次启动时，会提出把你在 CurseForge App 里已有的实例复制过来，所以试一试不会让你失去任何已经建好的东西。</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/compare">对比启动器</a></div>
-<p class="dl__meta">免费开源。{{os.names}}{{#os.windowsOnly}} 10 和 11{{/os.windowsOnly}}。版本 {{release.version}}。</p>
+<div class="gd">
+<h2>换过来之后有什么不同</h2>
+<div class="compare" role="region" aria-label="Portal Launcher 和 CurseForge App 并排对比" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">项目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">CurseForge App</th></tr></thead>
+<tbody>
+<tr><th scope="row">广告</th><td>无</td><td>有，除非付费购买 Premium</td></tr>
+<tr><th scope="row">安装来源</th><td>CurseForge 和 Modrinth</td><td>CurseForge</td></tr>
+<tr><th scope="row">和好友一起玩</th><td>共享整合包对每个人都保持一致</td><td>用代码或文件发送一份副本</td></tr>
+<tr><th scope="row">崩溃之后</th><td>说明原因，并给出一个修复按钮</td><td>其网站上没有说明</td></tr>
+<tr><th scope="row">源代码</th><td>开放，GPL-3.0</td><td>不开放</td></tr>
+<tr><th scope="row">其他游戏</th><td>不支持，只支持 Minecraft: Java Edition</td><td>支持</td></tr>
+<tr><th scope="row">支持系统</th><td>{{os.names}}</td><td>Windows、macOS、Linux</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026 年 12 月对照 CurseForge 自己的网站核实。</p>
+
+<h2 id="move">把你的 CurseForge 配置搬过来</h2>
+<ol class="steps">
+<li><strong>下载并打开 Portal</strong>它第一次启动时会查找其他启动器，其中就有 CurseForge App。</li>
+<li><strong>选出你的配置</strong>每个配置都会和它的 Mod 加载器一起列出来。</li>
+<li><strong>点“导入”</strong>Mod、世界、资源包、截图和游戏选项都会复制过来。CurseForge App 会保留它自己的那份，所以改变主意也不会丢任何东西。</li>
+</ol>
+<figure class="fig"><div class="shot">{{img c-move sizes="(max-width: 1100px) 92vw, 900px" alt="Portal 的导入步骤，在其他启动器里找到了十二个实例，已全部选中。"}}</div><figcaption>Portal 在这台电脑上找到的一切，随时可以复制。</figcaption></figure>
+<p>把 CurseForge 文件夹移到别处了？点<strong>在其他文件夹中查找</strong>。<a class="link" href="/help/move-in">更多关于搬过来的内容</a></p>
+
+<h2>在 Portal 里安装 CurseForge 整合包</h2>
+<p>打开“发现”，找到整合包，点“安装”。Portal 会装好 Forge、NeoForge、Fabric 或 Quilt，以及合适的 Java。作者发布新版本时，Portal 会告诉你，并把整合包作为一个整体更新。CurseForge App 的分享码也能用：把它粘贴到 Portal 的任何地方就行。</p>
+
+<h2>所有 CurseForge 上的 Mod 都能用吗？</h2>
+<p>能，少数几个要多一步。有些作者只允许通过 CurseForge 本身下载。遇到这种情况，Portal 会打开那个文件的页面，等你在浏览器里下载完，再从那里接手。<a class="link" href="/help/download-by-hand">具体怎么做</a></p>
+
+<h2>常见问题</h2>
+<h3>有没有不带 Overwolf、没有广告的 CurseForge 启动器？</h3>
+<p>Portal Launcher 和 Prism Launcher 都能安装 CurseForge 整合包，不需要 Overwolf，也没有广告。Portal 还能让你和好友的整合包保持一致。<a class="link" href="/minecraft-launcher-without-ads">没有广告的启动器</a></p>
+<h3>我的世界会丢吗？</h3>
+<p>不会。Portal 会把每个配置连同里面的世界一起复制，原来的那份留在原处。</p>
+<h3>用 CurseForge App 的好友能和我一起玩吗？</h3>
+<p>能，只要在同一个服务器上，并且他们的 Mod 和你的一致。你可以从 Portal 把整合包导出为 CurseForge zip，让他们导入。<a class="link" href="/help/export-and-import">导出整合包</a></p>
+<h3>什么时候该留着 CurseForge App？</h3>
+<p>如果你还用它来玩其他游戏。两个可以同时装着。</p>
+
+<section class="srcs"><h2 class="srcs__h">信息来源</h2>
+<p>CurseForge：<a class="link" href="https://www.curseforge.com/download/app" rel="noopener">下载页面</a>、<a class="link" href="https://www.curseforge.com/premium" rel="noopener">Premium</a>、<a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">分享配置</a>。</p></section>
 </div>
-<div class="wrap"><div class="legal">
-<div class="shot guide__shot">{{img discover sizes="(max-width: 900px) 92vw, 760px" alt="发现页面的“整合包”标签页，还有 Mod、资源包、光影、数据包和收藏几个标签页，侧边是筛选条件，每个整合包上都有一个“安装”按钮。"}}</div>
-
-<h2>CurseForge 整合包，照你现在的方式安装</h2>
-<p>打开“发现”，选择 CurseForge 或 Modrinth，找到一个整合包，点“安装”。Portal 会创建实例、装好内容，并设置正确的 Mod 加载器：Forge、NeoForge、Fabric 或 Quilt。整合包作者发布新版本时，Portal 会告诉你，整合包会作为一个整体更新。</p>
-<p>Mod、资源包和光影也是一样。在实例里，搜索只显示适合它的 Minecraft 版本和 Mod 加载器的内容，Mod 需要的其他东西也会一起装上。</p>
-
-<h2>把你的 CurseForge 实例带过来</h2>
-<p>Portal 在你的电脑上发现 CurseForge App 时，会列出这个应用的 Instances 文件夹里的每个实例，以及它的 Mod 加载器。选出你想要的，Portal 就会把它们复制过来，连同 Mod、世界、资源包、截图和游戏选项。CurseForge App 会保留自己的那份，原封不动。<a class="link" href="/help/move-in">从其他启动器搬过来</a></p>
-
-<h2>需要手动获取的 Mod</h2>
-<p>有些 CurseForge 作者不允许其他启动器下载他们的文件。对于这些文件，Portal 会在你的浏览器中打开文件的页面，等文件落到你的“下载”文件夹里时把它拿过来，然后继续。<a class="link" href="/help/download-by-hand">需要手动下载的 Mod</a></p>
-
-<h2>有什么不同</h2>
-<ul>
-<li><strong>没有广告，也没有要付费的东西。</strong>CurseForge App 会显示广告，除非你付费购买 <a class="link" href="https://www.curseforge.com/premium" rel="noopener">CurseForge Premium</a>。Portal 没有广告，也没有付费版本。<a class="link" href="/minecraft-launcher-without-ads">没有广告的启动器</a></li>
-<li><strong>开源。</strong>Portal 采用 GPL-3.0 许可。每个版本都用任何人都能阅读的代码公开构建。</li>
-<li><strong>也有 Modrinth。</strong>两个内容库在一次搜索里，所以只在其中一边有的整合包或 Mod，也只需点一下就能装上。</li>
-<li><strong>和好友保持一致的整合包。</strong>一个整合包只需分享一次，之后的改动会在好友下次点“开始游戏”时送到他们那里。分享通过 Modrinth 进行，需要一个免费的 Modrinth 账户。不在 Modrinth 上的 Mod 会随整合包一起上传，在添加之前会先询问好友。<a class="link" href="/play-modpacks-with-friends">和好友一起玩整合包</a></li>
-<li><strong>先看清楚再更新。</strong>看看每个 Mod 更新改了什么，把某个 Mod 固定在当前版本，还能从历史记录中撤销一次更新。</li>
-<li><strong>崩溃后有人帮忙。</strong>Portal 会用一句话说明出了什么问题，并把解决办法放在一个按钮上。<a class="link" href="/help/fix-a-crash">修复崩溃</a></li>
-</ul>
-
-<h2>值得知道的</h2>
-<ul>
-<li>Portal 只支持 Minecraft: Java Edition。CurseForge App 还能管理其他游戏。</li>
-<li>Portal 支持 {{os.names}}{{#os.windowsOnly}} 10 和 11，暂时只有这些。macOS 和 Linux 版即将回归{{/os.windowsOnly}}。CurseForge App 也能在 macOS 和 Linux 上运行。</li>
-<li>Portal 是一个人出于爱好做的，不是一家公司做的。</li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/help/add-mods">添加 Mod 是怎么运作的</a></div>
-</div></div>

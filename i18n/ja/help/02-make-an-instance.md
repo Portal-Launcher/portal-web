@@ -1,5 +1,6 @@
-source: 806236bf
+source: 90a784be
 title: 起動構成を作る
+seo: Portal LauncherでMinecraftの起動構成を作る
 section: はじめに
 description: 起動構成は、自分のMod、ワールド、設定を持つMinecraftのコピーの1つです。その作り方を紹介します。
 keywords: 起動構成 作成, 新しい起動構成, 作り方, プロファイル, Minecraft バージョン, スナップショット, 古いバージョン, Modローダー, fabric, forge, neoforge, quilt, バニラ, Modパック, タブ, new instance
@@ -40,3 +41,5 @@ keywords: 起動構成 作成, 新しい起動構成, 作り方, プロファイ
 ## 整理しておく
 
 ライブラリでは、起動構成をドラッグしてグループに入れたり、よく遊ぶものを横にピン留めしたり、いくつかを選んでまとめて移動や削除をしたりできます。名前の変更、コピー、Minecraftのバージョンの変更、削除など、ほかのことは[起動構成の管理](/help/manage-instances)にあります。
+
+どのModローダーを選べばいいか迷ったら、[Modの入れ方](/install-minecraft-mods)で比べています。

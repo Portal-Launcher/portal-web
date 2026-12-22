@@ -1,5 +1,6 @@
-source: 84c5a687
+source: 26c6a3b3
 title: 让各处的游戏选项保持一致
+seo: 在实例之间同步 Minecraft 选项 - Portal
 section: 个性化
 description: 在你的实例之间复制控制、视频和声音设置、资源包顺序和服务器列表。
 keywords: 同步, 同步设置, 键位, 按键绑定, 控制, options.txt, 视频设置, 声音, 游戏设置, 设置相同, 服务器列表, 光影设置, 复制选项, 复制键位

@@ -1,13 +1,13 @@
-source: 34065292
+source: c387d86d
 title: 필요한 것
-seo: Portal Launcher 시스템 요구 사항
+seo: Portal Launcher 요구 사양: Windows, Mac, Linux
 keywords: 시스템 요구 사항, 요구 사양, 사양, 최소 사양, 권장 사양, 램, ram, 메모리, arm, arm64, snapdragon, 32비트, windows 7, windows 8, 윈도우 7, mac, 맥, macos, apple silicon, 애플 실리콘, ventura, linux, 리눅스, appimage, steam deck, 스팀덱, 용량, 크기, 디스크 공간, 인터넷, 마인크래프트 런처 사양
-description: Portal Launcher를 실행하는 데 필요한 것: {{#os.windowsOnly}}64비트 PC의 Windows 10 또는 11{{/os.windowsOnly}}{{^os.windowsOnly}}64비트 컴퓨터의 {{os.names}}{{/os.windowsOnly}}, 인터넷 연결, Minecraft: Java Edition을 가진 Microsoft 계정이에요.
+description: Portal Launcher를 실행하는 데 필요한 것: {{#os.windowsOnly}}64비트 PC의 Windows 10 또는 11{{/os.windowsOnly}}{{^os.windowsOnly}}64비트 컴퓨터의 {{os.names}}{{/os.windowsOnly}}, 인터넷 연결, Minecraft: Java Edition을 가진 계정이에요.
 css: pages
 ---
 <div class="wrap page-head">
-<h1 class="display display--m">필요한 것</h1>
-<p class="lead">Portal은 필요한 게 많지 않아요. 더 많이 필요한 건 게임과 거기에 더하는 모드예요.</p>
+<h1 class="display display--m">Portal을 실행하는 데 필요한 것</h1>
+<p class="lead">Portal Launcher는 {{os.names}}에서, Minecraft: Java Edition을 실행할 수 있는 64비트 컴퓨터라면 어디서나 실행돼요. 인터넷 연결과 게임을 가진 Microsoft 계정이 필요해요. Java는 알아서 준비돼요.</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>한눈에 보기</h2>
@@ -16,7 +16,7 @@ css: pages
 <tbody>
 <tr><td>Windows</td><td>Windows 10 또는 Windows 11이에요.</td></tr>
 {{#release.dmg}}<tr><td>Mac</td><td>Apple 실리콘 또는 Intel의 macOS 13 Ventura 이상이에요.</td></tr>
-{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>최근 몇 년 안에 나온 대부분의 배포판에서 AppImage로 실행돼요. Steam Deck도 돼요.</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>최근 몇 년 안에 나온 대부분의 배포판에서 AppImage로 실행돼요. Steam Deck도 돼요. <a class="link" href="/minecraft-steam-deck-controller">설정하는 방법</a></td></tr>
 {{/release.appimage}}<tr><td>프로세서</td><td>64비트 Intel 또는 AMD예요.{{#release.dmg}} Mac에서는 Apple 실리콘도 돼요.{{/release.dmg}} Windows{{#release.appimage}}나 Linux{{/release.appimage}}용 32비트 빌드와 ARM 빌드는 없어요.</td></tr>
 <tr><td>다운로드</td><td>Windows 설치 파일은 {{release.setupSize}}{{#release.dmg}}, Mac 디스크 이미지는 {{release.dmgSize}}{{/release.dmg}}{{#release.appimage}}, Linux AppImage는 {{release.appimageSize}}{{/release.appimage}}예요.</td></tr>
 <tr><td>Java</td><td>설치할 건 없어요. Portal이 Minecraft 버전마다 맞는 Java를 다운로드해요.</td></tr>
@@ -47,8 +47,8 @@ css: pages
 <p>Java는 직접 설치하지 않아요. Minecraft 버전마다 필요한 Java 버전이 다르고, Portal은 그 Java가 필요한 인스턴스를 처음 플레이할 때 맞는 Java를 다운로드해요. Java를 직접 관리하고 싶다면 처음 시작할 때 물어보고, 나중에 설정에서 바꿀 수도 있어요.</p>
 
 <h2 id="memory">메모리</h2>
-<p>처음 시작할 때 Portal은 PC에 메모리가 얼마나 있는지 보고 게임이 쓸 수 있는 양을 정해요. 8GB나 16GB인 PC에서는 3GB, 32GB인 PC에서는 6GB예요. PC 메모리의 4분의 3을 넘게 고르지는 않고, 그 숫자를 보여 줘서 바꿀 수 있게 해요.</p>
-<p>대부분의 모드 팩은 게임에 2GB보다 적게 주면 시작되지 않고, 큰 모드 팩은 처음 양보다 더 필요할 수 있어요. 설정에서 바꾸거나, 인스턴스 하나만 바꾸려면 그 인스턴스의 설정 탭에서 바꾸세요. 게임에서 메모리가 부족해지면 크래시 뒤에 Portal이 그렇게 알려 주고, 인스턴스에 메모리를 더 주겠다고 제안해요. <a class="link" href="/help/fix-a-crash">크래시 해결하기</a></p>
+<p>처음 시작할 때 Portal은 PC에 메모리가 얼마나 있는지 보고 게임이 쓸 수 있는 양을 정해요. 8GB나 16GB인 PC에서는 3GB, 32GB인 PC에서는 6GB예요. PC 메모리의 4분의 3을 넘게 고르지는 않고, 그 숫자를 보여 줘서 바꿀 수 있게 해요. 큰 팩은 그보다 더 필요해요. 6GB나 8GB로 올리되, PC 메모리의 절반 정도까지만 주세요. <a class="link" href="/allocate-more-ram-to-minecraft">얼마나 주면 되나요</a></p>
+<p>대부분의 모드 팩은 게임에 2GB보다 적게 주면 시작되지 않아요. 설정에서 바꾸거나, 인스턴스 하나만 바꾸려면 그 인스턴스의 설정 탭에서 바꾸세요. 게임에서 메모리가 부족해지면 크래시 뒤에 Portal이 그렇게 알려 주고, 인스턴스에 메모리를 더 주겠다고 제안해요. <a class="link" href="/help/fix-a-crash">크래시 해결하기</a></p>
 
 <h2 id="graphics">그래픽</h2>
 <p>런처 창은 Windows 10과 11에 포함된 Direct3D 11로 그려요. PC에서 새 창을 그릴 수 없으면 Portal이 대신 클래식 창을 열어요.</p>

@@ -1,5 +1,6 @@
-source: dfb84894
+source: 62a89a9c
 title: 什么都找得到
+seo: Portal Launcher 的搜索和快捷键
 section: 从这里开始
 description: 一次搜索就能找到实例、世界、服务器、Mod、设置和操作，外加其他值得记住的快捷键。
 keywords: 搜索, 命令面板, 键盘快捷键, 快捷键, 热键, 按键, ctrl p, ctrl k, 导航, 链接, 经典窗口, 旧界面, 旧版界面

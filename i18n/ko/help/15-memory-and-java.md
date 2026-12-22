@@ -1,5 +1,6 @@
-source: 137c6d68
+source: 264dc9a8
 title: 메모리와 Java
+seo: Portal Launcher의 메모리와 Java 설정
 section: 내 게임
 description: 모든 인스턴스나 인스턴스 하나에 Minecraft 메모리를 늘리거나 줄이고, 맞는 Java를 Portal에 맡기거나 직접 고르세요.
 keywords: 램, ram, 메모리, 램 할당, 램 늘리기, 메모리 부족, out of memory, xmx, xms, java, 자바, jdk, jre, 자바 버전, 잘못된 자바, temurin, zulu, jvm 인수, 자바 인수, 가비지 컬렉터, 렉
@@ -65,3 +66,7 @@ Portal이 다운로드한 Java는 **Java 폴더**에 풀려요. 이 폴더는 **
 ## 튜닝
 
 **더 안정적인 프레임**과 **가비지 컬렉터**는 게임이 실행되는 동안 Java가 메모리를 정리하는 방식을 바꿔요. 이 둘과 함께 알아서 설정해 주는 스위치는 [런타임 부스트](/help/runtime-boost)에서 다뤄요.
+
+## 알맞은 메모리 양
+
+기본 Minecraft는 2~4GB면 충분하고, 큰 팩은 6~8GB가 필요해요. [Minecraft에 필요한 RAM](/allocate-more-ram-to-minecraft)

@@ -1,5 +1,6 @@
-source: 6b06df74
+source: ff7bf936
 title: Servidores
+seo: Lista de servidores de Minecraft en Portal Launcher
 section: Tu juego
 description: Ten una lista de servidores para cada instancia, mira cuáles están en línea antes de iniciar el juego y únete a uno sin pasar por la pantalla de título.
 keywords: servidor, multijugador, unirse a un servidor, dirección del servidor, ip, ping, servidor sin conexión, servidor caído, lista de servidores, servers.dat, conexión directa, jugadores en línea

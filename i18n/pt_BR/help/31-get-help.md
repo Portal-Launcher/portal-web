@@ -1,7 +1,8 @@
-source: f51dcdcb
+source: e6870f7b
 title: Pedir ajuda
+seo: Pedir ajuda com o Portal Launcher
 section: Ajuda e segurança
-description: Onde perguntar quando algo está quebrado, e o que mandar para que possa ser resolvido.
+description: Onde pedir ajuda com o Portal Launcher, no Discord ou no GitHub, e qual registro e quais detalhes mandar para resolver logo na primeira vez.
 keywords: suporte, ajuda, contato, relatar bug, reportar bug, bug report, issue, github, feedback, sugestão, pedido de recurso, feature request, log, registro, número da versão, prism launcher, denunciar, email, privado
 ---
 ## Algo está quebrado
@@ -11,7 +12,13 @@ keywords: suporte, ajuda, contato, relatar bug, reportar bug, bug report, issue,
 - **O registro do jogo**, da aba **Logs** da instância, se o jogo fechou inesperadamente ou se comportou mal.
 - **A versão do Portal**, que fica em **Configurações**, em **Sobre**. **Copiar detalhes** copia para você.
 
+Se foi o próprio Portal que fechou inesperadamente ou se comportou mal, **Salvar relatório**, em **Relatório de problema** no mesmo lugar, junta num só zip os registros e os relatórios de falha do Portal, sem nomes nem dados de login. Arraste o zip para a issue.
+
 Leia um registro antes de postar. Ele pode ter o seu nome de usuário do Windows nos caminhos de arquivos.
+
+## Os amigos, o login ou o compartilhamento pararam de funcionar
+
+A [página de status do Portal](/status) diz se o serviço de contas do Portal, o login da Microsoft, o Modrinth ou os downloads estão fora do ar para todo mundo. Se algum estiver, não há nada para resolver do seu lado: ele volta sozinho, e enquanto isso seus jogos continuam funcionando.
 
 ## O jogo fechou inesperadamente
 

@@ -1,5 +1,6 @@
-source: 4700a303
+source: 8e32085d
 title: {{#os.every}}Mac、Linux 和其他系统{{/os.every}}{{^os.every}}不用 Windows 的话{{/os.every}}
+seo: Mac、Linux、基岩版和主机上的 Portal Launcher
 section: 从这里开始
 description: Portal 能在哪些电脑上运行，这对基岩版、主机和手机意味着什么，以及如何和使用其他启动器的好友一起玩。
 keywords: mac, macos, 苹果, linux, steam deck, chromebook, 安卓, android, ios, 手机, 基岩版, 手机版, 主机, xbox, playstation, switch, windows 10 版, 其他平台, mac 能用吗, linux 能用吗
@@ -30,3 +31,5 @@ Portal 启动的是 Minecraft: Java Edition。它不启动基岩版，也就是�
 - **发送文件。** 把实例导出为 **Modrinth 整合包**，也就是一个 Modrinth 和其他启动器都能打开的 `.mrpack` 文件，或者导出为 **Portal zip**，Prism Launcher 和 MultiMC 都能导入它。见[导出和导入整合包](/help/export-and-import)。
 
 Minecraft 本身并不在乎是哪个启动器启动了它。只要运行的是同一个 Minecraft 版本和同样的 Mod，用任何启动器的好友都可以加入同一个服务器。
+
+用的是 Steam Deck？[在上面配置带 Mod 的 Minecraft](/minecraft-steam-deck-controller)，用手柄玩，还能从 Steam 启动。

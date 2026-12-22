@@ -1,7 +1,8 @@
-source: 978508e2
+source: a853f468
 title: Venir d’un autre launcher
+seo: Transférer ses instances vers Portal Launcher
 section: Pour commencer
-description: Copiez vos instances, avec leurs mods, leurs mondes et leurs paramètres, depuis le launcher que vous utilisez aujourd’hui.
+description: Copiez vos instances avec leurs mods, mondes et paramètres depuis Prism, CurseForge, la Modrinth App, GDLauncher et six autres launchers.
 keywords: importer, migrer, changer de launcher, transférer, prism launcher, multimc, polymc, modrinth app, app curseforge, minecraft launcher, launcher officiel, gdlauncher, atlauncher, xmcl, technic
 ---
 Au premier démarrage, Portal cherche les launchers que vous avez déjà et liste les instances qu’il a trouvées. Choisissez celles que vous voulez et Portal les copie. L’autre launcher garde sa propre copie, intacte : vous pouvez donc y revenir.

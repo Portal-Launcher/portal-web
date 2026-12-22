@@ -1,7 +1,8 @@
-source: 9f197b08
+source: be6b4686
 title: 衣橱
+seo: 衣橱：皮肤、披风和装扮 - Portal Launcher
 section: 个性化
-description: 更换皮肤，搭配披风或鞘翅在 3D 中试穿，在上面画画，并保存装扮。
+description: 使用 Portal Launcher 的衣橱：从文件或按名称添加皮肤，配上披风或鞘翅在 3D 里试穿，在上面绘制，并保存装扮。
 keywords: 皮肤, 换皮肤, 更换皮肤, 披风, 鞘翅, 纤细, 经典, alex, steve, 皮肤编辑器, 画皮肤, 装扮, 皮肤历史, png, 正版皮肤
 ---
 **衣橱** 是你的皮肤住的地方。它会用 3D 显示你的角色：拖动可以转动它，选一个姿势，看看皮肤动起来是什么样。
@@ -35,3 +36,5 @@ keywords: 皮肤, 换皮肤, 更换皮肤, 披风, 鞘翅, 纤细, 经典, alex,
 ## 颜色和主题
 
 启动器本身的外观在 **设置** 的 **外观** 下：深色或浅色，以及七种强调色之一或你自己的颜色。参见[外观和语言](/help/appearance-and-language)。
+
+用的是别的启动器？[如何在 Java 版里更换 Minecraft 皮肤](/minecraft-skins-and-capes)

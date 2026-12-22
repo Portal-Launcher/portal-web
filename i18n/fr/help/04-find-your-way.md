@@ -1,5 +1,6 @@
-source: dfb84894
+source: 62a89a9c
 title: Tout trouver
+seo: Recherche et raccourcis dans Portal Launcher
 section: Pour commencer
 description: Une seule recherche pour les instances, mondes, serveurs, mods, paramètres et actions, et les autres touches bonnes à connaître.
 keywords: recherche, rechercher, palette de commandes, raccourcis clavier, raccourcis, touches, ctrl k, ctrl p, navigation, liens, fenêtre classique, ancienne interface

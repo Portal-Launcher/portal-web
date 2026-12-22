@@ -1,5 +1,6 @@
-source: 865808c4
-title: Freunde auf Portal
+source: 50f3f7f8
+title: Freundschaftsanfragen und Datenschutz
+seo: Freundschaftsanfragen und Blockieren - Portal Launcher
 section: Konten und Freunde
 description: Füg Freunde über ihren Minecraft-Namen hinzu, beantworte Anfragen, entferne oder blockiere jemanden, und was Freunde von dir sehen können.
 keywords: Freund hinzufügen, Freundschaftsanfrage, annehmen, ablehnen, Freund entfernen, entfreunden, blockieren, Blockierung aufheben, Minecraft-Name, Minecraft Name, Benutzername, Online-Status, Freund beitreten, Welt eines Freundes, IP-Adresse, Belästigung

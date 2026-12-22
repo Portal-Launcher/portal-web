@@ -1,5 +1,6 @@
-source: 3c323899
+source: f0c7fc79
 title: Mettre à jour les mods sans risque
+seo: Examiner, figer et annuler les mises à jour de mods
 section: Mods et packs
 description: Voyez ce que change une mise à jour avant de l’accepter, figez un mod là où il est, et annulez une mise à jour qui a empiré les choses.
 keywords: mises à jour, mettre à jour les mods, changelog, notes de version, examiner, figer, bloquer une version, ignorer, passer, annuler, revenir en arrière, rétrograder, historique, mise à jour modpack, rollback, mise à jour sans risque
@@ -32,3 +33,5 @@ Un pack de mods installé depuis Modrinth ou CurseForge vous prévient quand son
 ## Les packs partagés
 
 Un pack que quelqu’un partage avec vous est mis à jour par son propriétaire. Voir [Rejoindre un pack](/help/join-a-pack).
+
+[Comment mettre à jour les mods Minecraft sans casser un pack](/update-minecraft-mods) explique ce qu’il faut vérifier d’abord, dans n’importe quel launcher.

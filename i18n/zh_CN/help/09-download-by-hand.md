@@ -1,5 +1,6 @@
-source: 3d5bfc03
+source: d8add312
 title: 需要手动下载的 Mod
+seo: 需要手动下载的 CurseForge Mod - Portal
 section: Mod 和整合包
 description: 有些 CurseForge 上的 Mod 不能由启动器下载。Portal 会让你在浏览器里下载它们，再从那里自动接手。
 keywords: curseforge, 被屏蔽的 Mod, 第三方下载已禁用, 手动下载, 浏览器下载, 下载文件夹, 整合包卡住, 整合包安装卡住, 等待下载

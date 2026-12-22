@@ -1,5 +1,6 @@
-source: a2ea6dfa
+source: 9094e810
 title: 你的 Portal 账户
+seo: 你的 Portal Launcher 账户：隐私和设备
 section: 账户与好友
 description: Portal 账户是什么，如何通过启动器登录网站，以及账户页面上的隐私开关和已登录设备。
 keywords: portal 账户, 网站登录, 登录网站, 登录代码, 登录链接, 隐私, 好友请求, 显示我在做什么, 已登录设备, 登录会话, 在所有设备上退出登录, 连接 modrinth, 密码, 邮箱, 注册
@@ -30,7 +31,7 @@ needs: accounts
 
 | 部分 | 里面有什么 |
 |---|---|
-| **Friends**（好友） | 你的好友、等你处理的好友请求，以及你发出的请求。见 [Portal 上的好友](/help/portal-friends)。 |
+| **Friends**（好友） | 你的好友、等你处理的好友请求，以及你发出的请求。见 [好友请求与隐私](/help/portal-friends)。 |
 | **Privacy**（隐私） | 三个开关，下面会介绍。 |
 | **Modrinth** | 是否连接了 Modrinth 账户。 |
 | **Where you're signed in**（你登录的位置） | 每一个登录了你账户的启动器和浏览器。 |
@@ -43,7 +44,8 @@ needs: accounts
 | **Friend requests**（好友请求） | 任何知道你名字的人都可以请求加你为好友。 | 请求会被暂时隐藏，发送者不会收到通知。你重新打开这个开关后，它们会出现。 |
 | **Show friends what I'm doing**（向好友显示我在做什么） | 好友能看到你什么时候在线、在玩什么。 | 好友看不到这些。 |
 | **Play statistics**（游戏统计） | Portal 会记录你什么时候玩、玩了什么，用于你的年度回顾。新账户默认是这样。 | 什么都不记录。 |
-
+{{#release.asksHelp}}| **Help make Portal better**（帮助改进 Portal） | Portal 会发送你用了哪些功能、你的电脑是什么样的，以及什么崩溃了。 | 这些都不会发送。在你同意之前，一直是这样。 |
+{{/release.asksHelp}}
 关掉 **Play statistics**（游戏统计）会停止记录。已经收集的内容会一直保留，直到你删除它。见[你的年度回顾](/help/your-year)。
 
 ## Modrinth

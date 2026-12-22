@@ -1,7 +1,8 @@
-source: 9f197b08
+source: be6b4686
 title: O guarda-roupa
+seo: O guarda-roupa: skins, capas e visuais - Portal Launcher
 section: Do seu jeito
-description: Troque a sua skin, experimente em 3D com uma capa ou élitros, pinte nela e salve visuais.
+description: Use o guarda-roupa do Portal Launcher: adicione skins de um arquivo ou nome, experimente em 3D com capa ou élitros, pinte e salve visuais.
 keywords: skin, skins, trocar skin, mudar skin, capa, capas, élitros, elytra, fino, slim, clássico, alex, steve, editor de skin, pintar, visual, histórico de skins, png
 ---
 O **Guarda-roupa** é onde ficam as suas skins. Ele mostra o seu jogador em 3D: arraste para girá-lo e escolha uma pose para ver como a skin se mexe.
@@ -35,3 +36,5 @@ O Portal lembra, daqui para a frente, cada skin que ele vê as suas contas usare
 ## Cores e tema
 
 A aparência do próprio launcher fica em **Configurações**, em **Aparência**: escuro ou claro, e uma de sete cores de destaque ou uma cor sua. Veja [Aparência e idioma](/help/appearance-and-language).
+
+Usa outro launcher? [Como mudar a skin do Minecraft na Java Edition](/minecraft-skins-and-capes)

@@ -1,5 +1,6 @@
-source: 1fab60ad
+source: cb7c73e6
 title: Gérer vos instances
+seo: Renommer, copier, modifier ses instances - Portal Launcher
 section: Votre jeu
 description: Renommez, copiez, regroupez, épinglez et supprimez des instances, et changez la version de Minecraft ou le chargeur de mods d’une instance existante.
 keywords: renommer, dupliquer, copier, cloner, supprimer, effacer, corbeille, annuler, groupes, épingler, icône, couverture, changer la version de minecraft, changer de chargeur de mods, fabric, forge, neoforge, quilt, mettre à niveau, archiver

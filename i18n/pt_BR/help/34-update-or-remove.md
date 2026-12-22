@@ -1,7 +1,8 @@
-source: 164574f9
+source: ed330f43
 title: Atualizar ou remover o Portal
+seo: Atualizar ou desinstalar o Portal Launcher
 section: Ajuda e segurança
-description: Como o Portal se atualiza, e como desinstalá-lo sem perder seus mundos.
+description: Atualize o Portal Launcher com um clique, escolha quando isso acontece e desinstale no Windows, Mac ou Linux sem perder seus mundos do Minecraft.
 keywords: atualizar, atualização, nova versão, verificar atualizações, atualização automática, desinstalar, remover, excluir portal, reinstalar, manter mundos, arquivos que sobram, mac, appimage, linux, lixeira, lixo, update, uninstall
 ---
 ## Atualizar

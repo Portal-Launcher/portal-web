@@ -1,5 +1,6 @@
-source: 5453bad4
+source: f8f5b750
 title: シェーダーとリソースパック
+seo: Portal Launcherでシェーダーとリソースパックを追加
 section: Modとパック
 description: 起動構成にシェーダーパックとリソースパックを追加する方法と、シェーダーパックをゲームに表示するために必要なもの。
 keywords: シェーダー, シェーダーパック, 影MOD, iris, optifine, テクスチャパック, リソースパック, テクスチャ, resourcepacks, shaderpacks, データパック, zip, shaders

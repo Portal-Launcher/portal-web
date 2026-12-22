@@ -1,7 +1,8 @@
-source: 9f197b08
+source: be6b4686
 title: El armario
+seo: El armario: skins, capas y atuendos - Portal Launcher
 section: Hazlo tuyo
-description: Cambia tu skin, pruébatela en 3D con una capa o con élitros, píntala y guarda atuendos.
+description: Usa el armario de Portal Launcher: añade skins desde un archivo o un nombre, pruébatelas en 3D con capa o élitros, píntalas y guarda atuendos.
 keywords: skin, skins, cambiar skin, aspecto, capa, capas, élitros, elytra, delgado, clásico, alex, steve, editor de skins, pintar, atuendo, historial de skins, png
 ---
 El **Armario** es donde viven tus skins. Muestra a tu jugador en 3D: arrástralo para girarlo y elige una pose para ver cómo se mueve la skin.
@@ -35,3 +36,5 @@ A partir de ahora, Portal recuerda cada skin que ve llevar a tus cuentas, así q
 ## Colores y tema
 
 El aspecto del propio launcher está en **Ajustes**, en **Apariencia**: oscuro o claro, y uno de siete colores de énfasis o un color propio. Consulta [Apariencia e idioma](/help/appearance-and-language).
+
+¿Usas otro launcher? [Cómo cambiar la skin en Minecraft Java Edition](/minecraft-skins-and-capes)

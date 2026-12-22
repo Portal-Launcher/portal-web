@@ -1,5 +1,6 @@
-source: 0444be42
+source: 1e99d84c
 title: Ein Paket teilen
+seo: Ein Modpack mit Freunden teilen in Portal Launcher
 section: Konten und Freunde
 description: Teile eine Instanz mit Freunden und veröffentliche Updates für sie, damit alle immer dieselben Mods haben.
 keywords: Modpack teilen, Paket teilen, Shared Instances, geteilte Instanzen, Modrinth, einladen, Einladungslink, Update veröffentlichen, Mitglieder, gleiche Mods, zusammen spielen, Multiplayer Modpack, optionale Mods, Konfigurationsdateien, Teilen beenden

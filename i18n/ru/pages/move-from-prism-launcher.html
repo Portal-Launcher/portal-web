@@ -1,49 +1,59 @@
-source: 2a894b87
-title: Переезд из Prism Launcher или MultiMC
-keywords: альтернатива prism launcher, замена prism launcher, альтернатива multimc, polymc, перейти с prism launcher, импорт экземпляров prism, импорт экземпляров multimc, форк prism launcher, перенести экземпляры, prism launcher друзья, prism launcher alternative
-description: Portal Launcher построен на Prism Launcher. При первом запуске он копирует ваши экземпляры из Prism Launcher, MultiMC или PolyMC, а у старого лаунчера остаются свои.
-css: pages
+source: b7c75ea7
+title: Импорт экземпляров из Prism Launcher и MultiMC
+seo: Как импортировать экземпляры Prism Launcher и MultiMC
+crumb: guides
+published: 2026-12-18
+ld: faq app
+keywords: импорт экземпляров prism launcher, импорт экземпляров multimc, перейти с prism launcher, перенести сборки в другой лаунчер, перенести экземпляры майнкрафт, polymc импорт, портативный multimc, альтернатива prism launcher, import prism launcher instances
+description: Перенесите экземпляры из Prism Launcher, MultiMC или PolyMC в Portal Launcher: моды, миры, настройки и учётные записи копируются, а оригиналы остаются.
+lead: Чтобы перенести экземпляры из Prism Launcher, MultiMC или PolyMC, откройте Portal Launcher и выберите их в списке, который он составит при первом запуске. Каждый копируется целиком, с модами, мирами и настройками, а у старого лаунчера остаются свои. Из Prism могут переехать и ваши учётные записи.
+group: switch
+order: 2
+card: Импорт из Prism Launcher или MultiMC
+say: Экземпляры целиком, миры и учётные записи — за один шаг.
+pic: c-move
+picalt: Portal нашёл экземпляры в Prism Launcher, MultiMC и Modrinth App.
+shot: c-move
+shotalt: Шаг импорта в Portal: найдены экземпляры в Prism Launcher, MultiMC и Modrinth App.
+go: /portal-vs-prism-launcher|Чем они отличаются
+end: Ваши экземпляры уже готовы в Portal.
+next: portal-vs-prism-launcher curseforge-app-alternative play-modpacks-with-friends
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">Переезд из Prism Launcher или MultiMC</h1>
-<p class="lead">Portal Launcher — лаунчер Minecraft на основе Prism Launcher, поэтому переезд занимает один шаг. При первом запуске он находит на вашем ПК Prism Launcher, MultiMC и PolyMC и копирует ваши экземпляры целиком, с модами, мирами и настройками. У старого лаунчера остаётся своя копия, так что можно вернуться.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Скачать Portal Launcher</a><a class="btn btn--lg" href="/help/move-in">Как устроен переезд</a></div>
-<p class="dl__meta">Бесплатно, с открытым исходным кодом. {{os.names}}{{#os.windowsOnly}} 10 и 11{{/os.windowsOnly}}. Версия {{release.version}}.</p>
+<div class="gd">
+<h2>Импортируйте свои экземпляры</h2>
+<ol class="steps">
+<li><strong>Закройте Prism Launcher или MultiMC</strong>Чтобы ничего не менялось во время копирования.</li>
+<li><strong>Откройте Portal</strong>При первом запуске он покажет, что нашёл, по лаунчерам. Вернуться к импорту позже можно через «Новый экземпляр» в Библиотеке.</li>
+<li><strong>Выберите нужные</strong>Сначала отмечены все.</li>
+<li><strong>Нажмите «Импорт»</strong>Когда всё закончится, они будут в Библиотеке, готовые к игре.</li>
+</ol>
+
+<h2>Что копируется</h2>
+<div class="compare" role="region" aria-label="Что копируется из каждого лаунчера" tabindex="0"><table>
+<thead><tr><th scope="col">Что</th><th scope="col">Prism Launcher</th><th scope="col">MultiMC, PolyMC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Моды, наборы ресурсов и шейдеры</th><td>Да</td><td>Да</td></tr>
+<tr><th scope="row">Миры и снимки экрана</th><td>Да</td><td>Да</td></tr>
+<tr><th scope="row">Настройки игры</th><td>Да</td><td>Да</td></tr>
+<tr><th scope="row">Собственные настройки Java и памяти экземпляра</th><td>Да</td><td>Да</td></tr>
+<tr><th scope="row">Учётные записи Minecraft</th><td>Да, если хотите</td><td>Нет, войдите один раз</td></tr>
+</tbody>
+</table></div>
+
+<h2>Если Portal не находит ваш лаунчер</h2>
+<p>Например, портативный MultiMC на другом диске. Нажмите <strong>Искать в другой папке</strong> и выберите папку лаунчера, его папку экземпляров или один экземпляр. Portal сам разберётся, что это.</p>
+
+<h2>Как перенести экземпляр на другой компьютер</h2>
+<p>На старом компьютере экспортируйте экземпляр вместе с мирами. Prism, MultiMC и Portal создают zip-архив, который Portal умеет открывать. На новом перетащите этот файл в окно Portal. <a class="link" href="/help/export-and-import">Экспорт и импорт</a></p>
+
+<h2>Как вернуться на Prism</h2>
+<p>В старом лаунчере всё осталось так, как было. Экземпляр, в который вы с тех пор играли в Portal, экспортируйте как архив Portal: его могут импортировать Prism Launcher и MultiMC.</p>
+
+<h2>Частые вопросы</h2>
+<h3>Можно ли пользоваться Prism Launcher и Portal одновременно?</h3>
+<p>Да. У каждого своя папка и свои копии. Мир, в который вы играете в одном, в другом не меняется.</p>
+<h3>Копии займут вдвое больше места?</h3>
+<p>Пока у вас оба лаунчера — да. Внутри Portal экземпляры с одним и тем же модом пользуются одним файлом. Удалите старые, когда будете уверены.</p>
+<h3>Из каких ещё лаунчеров можно импортировать?</h3>
+<p>Всего из десяти: Prism Launcher, MultiMC, PolyMC, Modrinth App, CurseForge, Minecraft Launcher, GDLauncher, ATLauncher, XMCL и Technic. <a class="link" href="/help/move-in">Что переносится из каждого</a></p>
 </div>
-<div class="wrap"><div class="legal">
-<div class="shot guide__shot">{{img p-import sizes="(max-width: 900px) 92vw, 760px" alt="Шаг импорта при первом запуске Portal: найдено 12 экземпляров в Prism Launcher, MultiMC, Modrinth App и Minecraft Launcher, все выбраны, кнопка «Импортировать 12 экземпляров» готова к нажатию."}}</div>
-
-<h2>На основе Prism Launcher</h2>
-<p>Portal — форк <a class="link" href="https://prismlauncher.org" rel="noopener">Prism Launcher</a>, и многое из того, что происходит внутри, от установки загрузчиков модов до управления Java, по-прежнему сделано Prism. Prism Launcher — форк PolyMC, а тот — форк MultiMC, с которого началось это семейство лаунчеров. Проект Prism Launcher и MultiMC не одобряют Portal и не связаны с ним. <a class="link" href="/credits">Благодарности и лицензии</a></p>
-
-<h2>Что переносится</h2>
-<ul>
-<li>Каждый выбранный вами экземпляр целиком: моды, миры, наборы ресурсов, наборы шейдеров, снимки экрана, настройки игры и собственные настройки экземпляра.</li>
-<li>Из Prism Launcher — ещё и ваши учётные записи Minecraft, если хотите, чтобы не входить заново. У Prism остаются свои.</li>
-</ul>
-<p>Из старого лаунчера ничего не забирается. Portal копирует и хранит свои экземпляры в собственной папке.</p>
-
-<h2>Лаунчер в необычном месте</h2>
-<p>Например, портативный MultiMC на другом диске. На экране импорта нажмите <strong>Искать в другой папке</strong> и укажите Portal на него. Он сам разберётся, что вы выбрали: папку данных лаунчера, его папку экземпляров или один экземпляр. Импортировать снова можно в любой момент через <strong>Новый экземпляр</strong> в Библиотеке.</p>
-
-<h2>Что нового вас ждёт</h2>
-<ul>
-<li><strong>Новое окно.</strong> Главная, Библиотека, Каталог, Гардероб и Друзья, а в Каталоге Modrinth и CurseForge бок о бок.</li>
-<li><strong>Сборки, которые остаются одинаковыми у друзей.</strong> Поделитесь экземпляром, и ваши изменения дойдут до друзей, когда они в следующий раз нажмут «Играть». <a class="link" href="/play-modpacks-with-friends">Сборки модов с друзьями</a></li>
-<li><strong>Обновления, которые можно сначала прочитать.</strong> Посмотрите, что меняет обновление мода, оставьте мод на месте, пропустите одну версию и отмените из истории.</li>
-<li><strong>Помощь после вылета.</strong> Portal говорит, что пошло не так, и предлагает исправление или находит мод, который ломает игру, отключая каждый раз половину.</li>
-<li><strong>Одна копия каждого файла.</strong> Экземпляры с одним и тем же файлом мода хранят на диске одну его копию на всех.</li>
-</ul>
-<div class="shot guide__shot">{{img library sizes="(max-width: 900px) 92vw, 760px" alt="Библиотека: экземпляры разложены по группам «Adventures» и «Building»."}}</div>
-
-<h2>Что отличается, если честно</h2>
-<ul>
-<li>Prism Launcher работает на Windows, macOS и Linux. Portal работает на {{os.names}}{{#os.windowsOnly}} 10 и 11 — пока, а macOS и Linux вернутся{{/os.windowsOnly}}.</li>
-<li>Prism Launcher делает команда. Portal делает один человек.</li>
-<li>Классическое окно Prism по-прежнему есть в Portal — для немногого, что есть только в нём, например для просмотра сборок Feed The Beast, ATLauncher и Technic. Запустите Portal с <code>--classic</code>, чтобы им пользоваться.</li>
-</ul>
-
-<h2>Как вернуться</h2>
-<p>У старого лаунчера по-прежнему есть своя копия всего. Экземпляр, который вы создали или изменили в Portal, экспортируйте как <strong>Архив Portal</strong> — его могут импортировать Prism Launcher и MultiMC. <a class="link" href="/help/export-and-import">Экспорт и импорт сборки</a></p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Скачать Portal Launcher</a><a class="btn btn--lg" href="/faq#prism">Portal и Prism Launcher коротко</a></div>
-</div></div>

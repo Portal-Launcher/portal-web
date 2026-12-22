@@ -1,5 +1,6 @@
-source: 6b06df74
+source: ff7bf936
 title: 서버
+seo: Minecraft 서버 목록과 바로 참가 - Portal Launcher
 section: 내 게임
 description: 인스턴스마다 서버 목록을 두고, 게임을 시작하기 전에 어느 서버가 열려 있는지 확인하고, 타이틀 화면 없이 바로 참가하세요.
 keywords: 서버, 마인크래프트 서버, 멀티플레이, 멀티, 서버 접속, 서버 참가, 서버 주소, 서버 아이피, ip, 핑, 서버 오프라인, 서버 목록, servers.dat, 직접 연결, 접속자 수

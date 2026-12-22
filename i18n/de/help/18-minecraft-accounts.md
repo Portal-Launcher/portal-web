@@ -1,5 +1,6 @@
-source: df5c3f98
+source: f01aefbd
 title: Minecraft-Konten
+seo: Minecraft-Konten und offline spielen in Portal Launcher
 section: Konten und Freunde
 description: Mit dem Microsoft-Konto anmelden, dem Minecraft gehört, ein zweites Konto hinzufügen, offline spielen, und was Portal ohne Konto kann und was nicht.
 keywords: Login, einloggen, anmelden, abmelden, Microsoft-Konto, Mojang, Passwort, Code, Konto wechseln, mehrere Konten, Zweitaccount, Alt, offline, Offline-Konto, gecrackt, cracked, kostenlos, Demo, LAN, kein Internet, Minecraft kaufen

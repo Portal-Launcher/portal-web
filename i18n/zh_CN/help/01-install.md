@@ -1,7 +1,8 @@
-source: 97952e12
+source: cce76ddb
 title: 安装 Portal
+seo: 如何在 Windows、Mac 和 Linux 上安装 Portal
 section: 从这里开始
-description: 下载它，在 Windows 或 Mac 上越过第一次运行时的警告，然后第一次启动它。
+description: 在 Windows、macOS 或 Linux 上安装 Portal Launcher：下载它，越过第一次运行的警告，登录 Minecraft，然后开始玩你的第一个整合包。
 keywords: 下载, 安装, 安装程序, 安装包, smartscreen, windows 已保护你的电脑, 仍要运行, 管理员, 管理员权限, zip, 绿色版, 第一次启动, 文件在哪里, appdata, 游戏统计, 选项, 2.0.1, mac, macos, dmg, 仍要打开, gatekeeper, 无法打开, 无法验证开发者, linux, appimage, chmod, steam deck, fuse
 ---
 Portal 可以在 Windows 10 和 Windows 11{{#release.dmg}}、macOS 13 或更新版本{{/release.dmg}}{{#release.appimage}}以及 Linux{{/release.appimage}} 上运行，而且免费。在 Windows 上，它的安装程序以你自己的身份运行，不需要管理员权限，会把 Portal 装在你自己的用户文件夹里。{{#release.dmg}}在 Mac 上，参见[在 Mac 上](#on-a-mac)。{{/release.dmg}}{{#release.appimage}}在 Linux 上，参见[在 Linux 上](#on-linux)。{{/release.appimage}}
