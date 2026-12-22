@@ -2,7 +2,7 @@
 // of. Players and Games come from people who keep statistics; Features, Crashes and PCs from people who help make
 // Portal better; how many opened Portal or are new counts every account.
 import { bars, spread, stack } from "./_admin-charts.js";
-import { newcomers, owned, trouble } from "./_admin-hardware.js";
+import { compare, newcomers, owned, trouble } from "./_admin-hardware.js";
 import { crashes, marks, sum, told, yearDays } from "./_admin-figures.js";
 import {
   byVersion,
@@ -162,7 +162,7 @@ export function statistics({ call, box, title, figures }) {
               played.map((d) => ({
                 ...{ label: short(d.day), long: long(d.day), open: d.day > f.to },
                 value: Math.round(d.seconds / 3600),
-                text: `${hours(d.seconds)} in ${many(d.plays ?? 0, "game")}${d.players ? ` by ${people(d.players)}` : ""}${d.day > f.to ? ", still coming in" : ""}`,
+                text: `${hours(d.seconds)} in ${many(d.plays ?? 0, "game")}${knowsPlayers(d) ? ` by ${people(d.players)}` : ""}${d.day > f.to ? ", still coming in" : ""}`,
               })),
               { caption: "Hours played", height: 170, blocks: false },
             ),
@@ -322,6 +322,7 @@ export function statistics({ call, box, title, figures }) {
                 ? say`Fix it worked ${share(s.sum.fixed, s.sum.fixTried)}${words(s.sum.fixTried < 50 ? " times" : " of the time")}.`
                 : []),
             ),
+        trouble(s),
         part(
           "Crashes each day",
           `${HELP} ${LATE}${alone ? ` ${many(alone, "more crash", "more crashes")} came from people who keep no statistics, and ${alone === 1 ? "is" : "are"} not in the share.` : ""}`,
@@ -368,7 +369,7 @@ export function statistics({ call, box, title, figures }) {
             ],
           }),
         ),
-        trouble(s),
+        compare(s),
         // once the service names enough versions with their loaders above, a second count of them only confuses
         (s.hardware?.game?.rows.length ?? 0) < 3 &&
           pair(
@@ -394,10 +395,10 @@ export function statistics({ call, box, title, figures }) {
         launch = f.s.sum.launch ?? {},
         packs = [...(top.pack ?? [])].sort((a, b) => b.seconds - a.seconds),
         g = f.s.game ?? {},
-        // the lists reach until now. A service from before it counted players has days with games and nobody who
-        // played them, and then a share of the players would be made up.
+        // the lists reach until now. Days from before the service counted players have games and nobody who played
+        // them, or only the one whose games came late, and then a share of the players would be made up.
         reach = [...days, ...f.open],
-        players = reach.some((d) => d.plays && !d.players) ? 0 : sum(reach, "players");
+        players = reach.some((d) => d.plays && !knowsPlayers(d)) ? 0 : sum(reach, "players");
       return [
         lead(
           count(time / 3600),
@@ -491,12 +492,45 @@ export function statistics({ call, box, title, figures }) {
 
     async pcs(f) {
       const { top } = f,
-        ram = (top.ram ?? []).map((r) => ({ gb: Number(r.key), n: r.n })).sort((a, b) => a.gb - b.gb),
+        // what people have now, each once; a service from before that only counts opens
+        now = owned(f.s),
         all = (list) => (list ?? []).reduce((t, r) => t + r.n, 0),
+        ram = (top.ram ?? []).map((r) => ({ gb: Number(r.key), n: r.n })).sort((a, b) => a.gb - b.gb),
         [memory, gpus, systems] = [all(ram), all(top.gpu), all(top.os)],
         little = ram.filter((r) => r.gb <= 8).reduce((t, r) => t + r.n, 0),
-        kind = (k) => (/^windows/i.test(k) ? "Windows" : /^mac/i.test(k) ? "macOS" : "Linux and others");
-      const oses = [...new Set((top.os ?? []).map((r) => kind(r.key)))].sort();
+        kind = (k) => (/^windows/i.test(k) ? "Windows" : /^mac/i.test(k) ? "macOS" : "Linux and others"),
+        oses = [...new Set((top.os ?? []).map((r) => kind(r.key)))].sort(),
+        daily = "Each person is counted once for every day they opened Portal.",
+        makers = part(
+          "Graphics",
+          "Who made the card.",
+          tally(
+            (top.gpu ?? []).map((r) => [maker(r.key), r.n]),
+            (n) => share(n, gpus),
+          ),
+        ),
+        java = part(
+          "Java",
+          "What games were started with.",
+          tally(
+            (top.java ?? []).map((r) => [`Java ${r.key}`, r.n]),
+            (n) => share(n, all(top.java)),
+          ),
+        ),
+        os = part(
+          "Systems",
+          null,
+          sheet({
+            label: "Systems",
+            rows: top.os ?? [],
+            group: (r) => kind(r.key),
+            groups: oses,
+            cols: [
+              { head: "Version", value: (r) => system(r.key) },
+              { head: "Share", value: (r) => r.n, show: (r) => share(r.n, systems) },
+            ],
+          }),
+        );
       return [
         h(
           "p",
@@ -505,70 +539,49 @@ export function statistics({ call, box, title, figures }) {
             ? say`${share(top.gpu[0].n, gpus)} have ${maker(top.gpu[0].key)} graphics, the most common. ${share(little, memory)} have 8 GB of memory or less.`
             : ["Nothing counted yet."]),
         ),
-        h("p", { class: "bit__about" }, `${HELP} Each person is counted once for every day they opened Portal.`),
-        ...(f.s.pcs?.people
+        ...(now
           ? [
-              pair(...owned(f.s)),
+              h("p", { class: "bit__about" }, HELP),
+              h("h2", { class: "over" }, "What people have now"),
               h(
                 "p",
                 { class: "bit__about" },
-                `Processors and cards: what ${people(f.s.pcs.people)} who share their PC have now, whatever the days chosen above.`,
+                `${people(f.s.pcs.people)} who share their PC, each counted once, whatever the days chosen above.`,
               ),
+              ...now,
+              h("h2", { class: "over" }, "What Portal was opened on"),
+              h("p", { class: "bit__about" }, daily),
+              pair(os, h("div", {}, makers, java)),
             ]
-          : []),
-        pair(
-          part(
-            "Memory",
-            null,
-            memory
-              ? bars(
-                  ram.map((r) => ({
-                    label: `${r.gb} GB`,
-                    value: r.n,
-                    text: `${share(r.n, memory)}${memory < 50 ? "" : `, ${count(r.n)} times`}`,
-                  })),
-                  { caption: "Memory in the PC", head: "Memory", height: 200 },
-                )
-              : empty("Nothing counted yet."),
-          ),
-          part(
-            "Graphics",
-            "Who made the card.",
-            tally(
-              (top.gpu ?? []).map((r) => [maker(r.key), r.n]),
-              (n) => share(n, gpus),
-            ),
-          ),
-        ),
-        pair(
-          part(
-            "Systems",
-            null,
-            sheet({
-              label: "Systems",
-              rows: top.os ?? [],
-              group: (r) => kind(r.key),
-              groups: oses,
-              cols: [
-                { head: "Version", value: (r) => system(r.key) },
-                { head: "Share", value: (r) => r.n, show: (r) => share(r.n, systems) },
-              ],
-            }),
-          ),
-          part(
-            "Java",
-            "What games were started with.",
-            tally(
-              (top.java ?? []).map((r) => [`Java ${r.key}`, r.n]),
-              (n) => share(n, all(top.java)),
-            ),
-          ),
-        ),
+          : [
+              h("p", { class: "bit__about" }, `${HELP} ${daily}`),
+              pair(
+                part(
+                  "Memory",
+                  null,
+                  memory
+                    ? bars(
+                        ram.map((r) => ({
+                          label: `${r.gb} GB`,
+                          value: r.n,
+                          text: `${share(r.n, memory)}${memory < 50 ? "" : `, ${count(r.n)} times`}`,
+                        })),
+                        { caption: "Memory in the PC", head: "Memory", height: 200 },
+                      )
+                    : empty("Nothing counted yet."),
+                ),
+                makers,
+              ),
+              pair(os, java),
+            ]),
       ];
     },
   };
   return { open };
 }
+
+// whether a day says how many played: with ten games each or more it only knows of some of them
+const knowsPlayers = (d) => d.players > 0 && d.plays / d.players < 10;
 
 const changed = (f, list, r) => {
   const was = f.was(list, r.key);
@@ -596,8 +609,8 @@ function dayOf(d, releases, to, crashed) {
       ? [
           // who opened Portal goes by UTC, games by the day it was where they were played
           "By the players' own day, ",
-          ...(d.players ? say`${people(d.players)} played ` : []),
-          ...say`${many(d.plays, "game")}${words(d.players ? " in" : " took")} ${hours(d.seconds)}`,
+          ...(knowsPlayers(d) ? say`${people(d.players)} played ` : []),
+          ...say`${many(d.plays, "game")}${words(knowsPlayers(d) ? " in" : " took")} ${hours(d.seconds)}`,
           ...(of ? say`, and ${count(d.crashes)} of ${count(of)} crashed` : [", and nobody says how they ended"]),
           d.day > to ? "; more are still coming in. " : ". ",
         ]

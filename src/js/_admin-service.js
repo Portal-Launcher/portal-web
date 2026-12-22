@@ -4,7 +4,7 @@ import { shaped } from "./_api.js";
 import { ask, clock, count, h, hold } from "./_dom.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
 import { DAY, ago, words, bytes, empty, facts, many, part, parts, say, sheet } from "./_admin-kit.js";
-import { gameName } from "./_admin-hardware.js";
+import { LOW, gameName } from "./_admin-hardware.js";
 
 const SLOW = 60,
   HOLD = 85;
@@ -78,7 +78,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
         quiet(call("/admin/trouble").then((r) => shaped(r, "trouble:list"))),
         quiet(call("/admin/relay")),
         quiet(call("/admin/stats-agent")),
-        quiet(figures.stats(33)),
+        quiet(figures.stats(31)),
       ]);
     if (t !== turn) return;
     const lost = (name) => part(name, null, empty("This could not be read just now."));
@@ -303,7 +303,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
           .map((key) => ({ key })),
       ],
       stopped = state.env === false || !(state.switch ?? state.on),
-      low = (r) => r.rate != null && r.rate < 90;
+      low = (r) => r.rate != null && r.rate < LOW;
     const toggle = (r) => {
       const name = gameName(r.key),
         b = h("button", {
@@ -355,7 +355,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
           },
           { head: "Games", value: (r) => r.starts ?? null, show: (r) => (r.starts == null ? "" : count(r.starts)) },
           { head: "People", value: (r) => r.people ?? null, show: (r) => (r.people == null ? "" : count(r.people)) },
-          { head: "On", value: (r) => (off.has(flip(r.key)) ? 0 : 1), show: toggle },
+          { head: "Switch", value: (r) => (off.has(flip(r.key)) ? 0 : 1), show: toggle },
         ],
       }),
     );

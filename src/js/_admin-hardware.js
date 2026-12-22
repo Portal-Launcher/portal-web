@@ -1,8 +1,9 @@
 // What PCs, versions and settings have to do with crashes and slow starts, how far new people get, and the names of
 // the parts people have. The service sends `hardware`, `pcs` and `start` for these; one from before it counted them
 // sends none, and then nothing here shows.
+import { bars } from "./_admin-charts.js";
 import { h, loader } from "./_dom.js";
-import { byVersion, choose, count, empty, many, maker, part, people, say, sheet, share, system, tally, words } from "./_admin-kit.js";
+import { byVersion, choose, count, empty, many, maker, pair, part, people, say, sheet, share, system, tally, words } from "./_admin-kit.js";
 
 // why somebody's game never opened, as their launcher says it
 export const STOPPED = {
@@ -38,10 +39,15 @@ const rowsOf = (s, key) => s.hardware?.[key]?.rows ?? [];
    person has. `rate` is percent. */
 const ALIKE = 0.15;
 const solid = (r) => r.starts / (1 + Math.max(0, r.starts / Math.max(1, r.people) - 1) * ALIKE);
-export function apart(a, b) {
+// how much the gap between two rates swings by chance, in percent
+function give(a, b) {
   const [x, y] = [solid(a), solid(b)],
     p = (a.rate * x + b.rate * y) / (x + y) / 100;
-  return p > 0 && p < 1 ? (a.rate - b.rate) / 100 / Math.sqrt(p * (1 - p) * (1 / x + 1 / y)) : 0;
+  return 100 * Math.sqrt(Math.max(0, p * (1 - p)) * (1 / x + 1 / y));
+}
+export function apart(a, b) {
+  const swing = give(a, b);
+  return swing ? (a.rate - b.rate) / swing : 0;
 }
 // everything else in the same list, as one
 function rest(rows, but, field) {
@@ -73,22 +79,40 @@ export function standing(s) {
   }
   return out.sort((a, b) => b.times - a.times || b.row.people - a.row.people);
 }
-// these lists are kept by month, six at most: the first day they count
+// these lists are kept by month, six at most: the first month they can reach back to
 function since(s) {
   const to = new Date(`${s.to.slice(0, 7)}-01T00:00Z`),
     most = new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth() - 5, 1)).toISOString().slice(0, 10),
     from = `${s.from.slice(0, 7)}-01`;
-  return new Date(`${from > most ? from : most}T00:00Z`).toLocaleDateString(undefined, { month: "long", day: "numeric", timeZone: "UTC" });
+  return new Date(`${from > most ? from : most}T00:00Z`).toLocaleDateString(undefined, { month: "long", timeZone: "UTC" });
 }
 const secs = (n) => `${n >= 10 ? Math.round(n) : n.toFixed(1)} s`;
 export const rated = (r) => `${r.rate.toFixed(1)}%`;
 
-// Crashes: which PCs and versions have more trouble than the others
+const wrong = (s) =>
+  `Went wrong: the game crashed, or never opened. From people who help make Portal better, by whole months back to ${since(s)} at most. Up to 20 starts count for each person.`;
+// Crashes: which PCs and versions have more trouble than the others, when some do
 export function trouble(s) {
+  const found = standing(s);
+  if (!found.length) return null;
+  return part(
+    "Which PCs and versions have more trouble",
+    wrong(s),
+    h("ul", { class: "stands" }, found.slice(0, 5).map(stand)),
+    found.length > 1
+      ? h(
+          "p",
+          { class: "bit__about" },
+          `One start counts under its card, its version and its memory, so these can be the same trouble.${found.length > 5 ? ` ${count(found.length - 5)} more stand out less.` : ""}`,
+        )
+      : null,
+  );
+}
+// Crashes: every name beside the others of its kind
+export function compare(s) {
   const kinds = KINDS.filter(([k]) => rowsOf(s, k).length);
   if (!kinds.length) return null;
-  const found = standing(s),
-    out = h("div", {}),
+  const out = h("div", {}),
     draw = (key) => {
       const [, head, name, label] = kind(key),
         { rows, few } = s.hardware[key];
@@ -115,19 +139,13 @@ export function trouble(s) {
       );
     };
   draw(kinds[0][0]);
+  const rates = kinds.some(([k]) => rowsOf(s, k).filter((r) => r.rate != null).length > 1);
   return part(
-    "Which PCs and versions have more trouble",
-    `Went wrong: the game crashed, or never opened. From people who help make Portal better, since ${since(s)}. Up to 20 starts count for each person.`,
-    found.length
-      ? h("ul", { class: "stands" }, found.slice(0, 5).map(stand))
-      : h("p", { class: "bit__say" }, "Nothing crashes or starts clearly worse than the rest."),
-    found.length > 1
-      ? h(
-          "p",
-          { class: "bit__about" },
-          `One start counts under its card, its version and its memory, so these can be the same trouble.${found.length > 5 ? ` ${count(found.length - 5)} more stand out less.` : ""}`,
-        )
-      : null,
+    "Compare PCs and versions",
+    standing(s).length ? "Each beside the others of its kind, counted as above." : wrong(s),
+    standing(s).length
+      ? null
+      : h("p", { class: "bit__say" }, rates ? "Nothing stands out for certain yet." : "Too few starts to compare yet."),
     choose(
       "Compare by",
       kinds.map(([k, name]) => [k, name]),
@@ -170,16 +188,21 @@ export function release(s, version) {
     now = rows.find((r) => r.key === version),
     was = rows.filter((r) => byVersion(r.key, version) > 0).sort((a, b) => byVersion(a.key, b.key))[0];
   if (!now) return null;
-  const z = was ? apart(now, was) : 0;
-  // two in a hundred is chance twice over; and a hair's difference is none, however sure
-  const clear = was && Math.abs(z) > 2 && Math.abs(now.rate - was.rate) >= Math.max(0.5, was.rate / 10);
-  return { now, was, way: !was ? null : clear ? Math.sign(z) : 0 };
+  if (!was) return { now, was, way: null };
+  const gap = Math.abs(now.rate - was.rate),
+    swing = give(now, was),
+    hair = gap < Math.max(0.5, was.rate / 10);
+  // a hair's difference is none, once the starts are enough to have shown half as many again; and a wide one is only
+  // told when chance would not make it. Everything else is not known yet, and says so.
+  if (hair) return { now, was, way: gap + 2 * swing <= Math.max(0.5, was.rate / 2) ? 0 : "?" };
+  return { now, was, way: gap > 2 * swing ? Math.sign(now.rate - was.rate) : "?" };
 }
 
 // Players: how far the people who joined in the last 30 days got
 export function newcomers(s) {
   const { signedIn = 0, instance = 0, play = 0, up = 0, stopped = {} } = s.start ?? {};
-  if (!signedIn) return null;
+  // a launcher from before it told how far somebody got says nothing, and that is not the same as having stopped
+  if (!signedIn || !instance) return null;
   const steps = [
       ["Signed in", signedIn],
       ["Made an instance", instance],
@@ -204,7 +227,7 @@ export function newcomers(s) {
             {},
             h("span", {}, name),
             h("b", {}, count(n)),
-            i ? h("small", {}, n < steps[i - 1][1] ? `${count(steps[i - 1][1] - n)} stopped here` : "Everybody went on") : null,
+            i ? h("small", {}, n < steps[i - 1][1] ? `${count(steps[i - 1][1] - n)} not yet` : "Everybody so far") : null,
             h("i", { style: `width:${(n / signedIn) * 100}%`, "aria-hidden": "true" }),
           ),
         ),
@@ -223,13 +246,11 @@ export function newcomers(s) {
   );
 }
 
-// PCs: the names of what people have now
+// PCs: what people have now, each person once
 export function owned(s) {
-  if (!s.pcs?.people) return [];
-  return [
-    ["gpu", "Graphics cards", "Card"],
-    ["cpu", "Processors", "Processor"],
-  ].map(([k, title, head]) => {
+  const all = s.pcs?.people;
+  if (!all) return null;
+  const list = ([k, title, head]) => {
     const { rows = [], few = 0 } = s.pcs[k] ?? {};
     return part(
       title,
@@ -239,15 +260,33 @@ export function owned(s) {
         cols: [
           { head, value: (r) => r.key },
           { head: "People", value: (r) => r.n },
-          { head: "Share", value: (r) => r.n, show: (r) => share(r.n, s.pcs.people) },
+          { head: "Share", value: (r) => r.n, show: (r) => share(r.n, all) },
         ],
       }),
       few
         ? h("p", { class: "bit__about" }, `${count(few)} more ${few === 1 ? "name has" : "names have"} fewer than five people each.`)
         : null,
     );
-  });
+  };
+  const ram = (s.pcs.ram?.rows ?? []).map((r) => ({ gb: Number(r.key), n: r.n })).sort((a, b) => a.gb - b.gb);
+  return [
+    pair(list(["gpu", "Graphics cards", "Card"]), list(["cpu", "Processors", "Processor"])),
+    part(
+      "Memory",
+      null,
+      ram.length
+        ? bars(
+            ram.map((r) => ({ label: `${r.gb} GB`, value: r.n, text: `${people(r.n)}, ${share(r.n, all)}` })),
+            { caption: "Memory in the PC", head: "Memory", height: 200 },
+          )
+        : empty("None is shared by five people yet."),
+    ),
+  ];
 }
+// the games on servers that lose their numbers too often, while the helper that counts is still on in them
+export const LOW = 90;
+export const losing = (s, off = []) =>
+  rowsOf(s, "server").filter((r) => r.rate != null && r.rate < LOW && !off.includes(r.key.split(" ").reverse().join(" ")));
 
 // the cards of one PC, by name where its owner said yes to that
 export const cardsOf = (st) =>

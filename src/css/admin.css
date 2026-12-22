@@ -173,6 +173,8 @@
 .stands__n { font: 400 38px/1 var(--display); font-variant-numeric: tabular-nums; } .stands__n small { display: block; margin-top: 7px; font: 500 13px/1.2 var(--sans); color: var(--muted); }
 .stands h3 { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; } .stands h3 + p { margin-top: 4px; max-width: 44em; color: var(--muted); font-size: 15px; text-wrap: pretty; } .stands b { font-weight: 600; color: var(--text); }
 .stands ~ .yeartabs, .bit__say ~ .yeartabs { margin-top: 22px; }
+/* one heading over several parts */
+.over { margin-top: 44px; font-size: 24px; } .over + .bit__about + .pair > .bit, .over + .bit__about + .pair > div > .bit:first-child { margin-top: 26px; }
 /* how far new people get, one step under the other */
 .steps { margin-top: 14px; }
 .steps li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0 13px; border-top: 1px solid var(--line); }

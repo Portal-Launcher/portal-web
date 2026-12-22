@@ -6,6 +6,7 @@ import { face } from "./_face.js";
 import { rove, svg, table, tip } from "./_plot.js";
 import {
   BAD,
+  DAY,
   ago,
   bytes,
   choose,
@@ -140,7 +141,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
     account.replaceChildren(info ? held(info) : part("Their account", null, empty("It could not be read just now.")));
     const { y, e } = played,
       a = y?.admin ?? {},
-      newest = [...(info?.devices ?? [])].filter((d) => d.pc).sort((p, q) => (q.pc.updated ?? 0) - (p.pc.updated ?? 0))[0]?.pc,
+      newest = knownOf(info)[0]?.pc,
       setup = { ...a.setup, ...newest },
       where = a.country ?? newest?.country;
     if (where) about.append(` ${region(where)}.`);
@@ -154,7 +155,8 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
     };
     if (e) {
       // no games ever is not the same as none kept: statistics that were deleted leave none either
-      const never = info?.vault?.counted?.plays === 0 && info.devices?.length && !info.devices.some((d) => d.pc?.steps?.up);
+      const never =
+        info?.vault?.counted?.plays === 0 && knownOf(info).some((d) => stuck(d.pc.steps)) && !knownOf(info).some((d) => d.pc.steps?.up);
       const said =
         e.code === "stats_off"
           ? "They keep no statistics, so there is nothing about what they play."
@@ -367,17 +369,23 @@ const uses = (a) =>
     rows: listOf(a.uses),
   });
 
+// the PCs something is known of, the one used last first
+const knownOf = (info) => (info?.devices ?? []).filter((d) => d.pc).sort((p, q) => (q.used ?? 0) - (p.used ?? 0));
+// a sign-in's last use is written down once a day, so it is never known to the hour
+const lately = (t) => (Date.now() - t < DAY ? "in the last day" : ago(t));
 /* Every PC somebody is signed in on, the one they used last first and large, whether they have played or not. `info` is
    the account as the service holds it; one from before it kept each PC names none, and then there is only what came
    with the games of a year (`setup`). A PC is known only of those who help make Portal better. */
 function machines(info, setup) {
   const prefs = info?.account?.prefs ?? {};
   if (!info?.devices) return setup ? pc(setup) : null;
-  const known = info.devices.filter((d) => d.pc).sort((p, q) => (q.pc.updated ?? 0) - (p.pc.updated ?? 0)),
+  const known = knownOf(info),
     first = known[0],
+    // without a game on record, how far they got says something; with one, only that the launcher is new to telling it
+    fresh = info.vault?.counted?.plays === 0 && prefs.stats !== false,
     // what is known of the others before what is not
     others = [...known.slice(1), ...info.devices.filter((d) => !d.pc)],
-    when = (d) => [d.used && `last used ${ago(d.used)}`, d.created && `signed in ${ago(d.created)}`].filter(Boolean).join(", "),
+    when = (d) => [d.used && `used ${lately(d.used)}`, d.created && `signed in ${ago(d.created)}`].filter(Boolean).join(", "),
     // why there is nothing about a PC
     why = prefs.help === true ? "Its launcher has sent nothing about it yet." : "They don't share what kind of PC it is.",
     unnamed =
@@ -394,7 +402,7 @@ function machines(info, setup) {
       facts(
         info.devices.map((d) => [
           h("span", { class: "as-written" }, d.device || "A PC"),
-          d.used ? `Last used ${ago(d.used)}` : "Not used yet",
+          d.used ? `Used ${lately(d.used)}` : "Not used yet",
         ]),
       ),
     );
@@ -402,10 +410,10 @@ function machines(info, setup) {
     "div",
     {},
     // the Java of the game played last comes with the games, not with the PC
-    pc({ java: setup?.java, ...first.pc }, { about: [first.device, when(first)].filter(Boolean).join(", "), unnamed }),
+    pc({ java: setup?.java, ...first.pc }, { about: [first.device, when(first)].filter(Boolean).join(", "), unnamed, fresh }),
     others.map((d) =>
       d.pc
-        ? more(`${d.device || "Another PC"}, ${when(d)}`, () => [pc(d.pc, { title: d.device || "Another PC", unnamed })])
+        ? more(`${d.device || "Another PC"}, ${when(d)}`, () => [pc(d.pc, { title: d.device || "Another PC", unnamed, fresh })])
         : h("p", { class: "pc__other" }, h("b", { class: "as-written" }, d.device || "Another PC"), ` ${when(d)}. ${why}`),
     ),
   );
@@ -420,15 +428,15 @@ const stuck = (steps) =>
         ? "They pressed Play, and no game has opened on it yet."
         : steps.instance
           ? "They made an instance, and have not pressed Play yet."
-          : "They have not made an instance on it yet.";
+          : null; // a launcher from before it told this says nothing either
 // the first letter small, unless the word is a name
 const lower = (t) => (/^(It|They|Not|No|Something|The|A) /.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
 
 /* One PC: the two parts people ask about large, the rest beside them. */
-function pc(st, { title = "Their PC", about, unnamed } = {}) {
+function pc(st, { title = "Their PC", about, unnamed, fresh } = {}) {
   const cards = cardsOf(st),
     cpu = st.cpu || st.cpuName,
-    no = stuck(st.steps),
+    no = fresh ? stuck(st.steps) : null,
     named = cpu || st.gpus?.length,
     // threads alone say little: until a processor has a name, memory has its place
     rest = [

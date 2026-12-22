@@ -25,7 +25,7 @@ import {
 } from "./_admin-kit.js";
 import { about, failure, limits } from "./_admin-service.js";
 import { shaped } from "./_api.js";
-import { rated, release as byRelease } from "./_admin-hardware.js";
+import { gameName, losing, rated, release as byRelease } from "./_admin-hardware.js";
 import { h } from "./_dom.js";
 
 const TO = { friends: "World open to friends", ask: "World open, asks first", list: "World open to chosen friends" };
@@ -99,11 +99,12 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
   // What somebody has to look at, the most pressing first. Each line says what it means and goes where it is dealt with.
   async function wants() {
     const quiet = (p) => p.catch(() => null);
-    const [trouble, relay, agent, door, ...others] = await Promise.all([
+    const [trouble, relay, agent, door, s, ...others] = await Promise.all([
       quiet(call("/admin/trouble")),
       quiet(call("/admin/relay")),
       quiet(call("/admin/stats-agent")),
       quiet(call("/admin/door")),
+      quiet(figures.stats(31)),
       ...waits.map((w) => quiet(w())),
     ]);
     const list = [],
@@ -124,6 +125,9 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     if (relay && !relay.on)
       list.push(["The relay is off. Friends whose networks block a direct connection can't join each other.", "#service", "Switches"]);
     if (agent && !agent.on) list.push(["Counting inside the game is off.", "#service", "Switches"]);
+    else if (agent && s)
+      for (const r of losing(s, agent.off))
+        list.push([`Only ${rated(r)} of games on servers in ${gameName(r.key)} came back with their numbers.`, "#service", "Switches"]);
     if (door?.on && door.keys.length === 1)
       list.push(["This page has one passkey. Add a second, so a lost device doesn't lock you out.", "#service/passkeys", "Add one"]);
     if (!trouble) list.push(["The list of failures could not be read just now.", "#service", "Try there"]);
@@ -175,10 +179,12 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       (s) => byRelease(s, r.version),
       () => null,
     );
-    if (own) {
+    // without a release to compare it with, everybody's games before and after say more
+    const capped = !!own?.was;
+    if (capped) {
       const line = (v) => [`Went wrong with ${v.key}`, rated(v), `of ${count(v.starts)} starts by ${people(v.people)}`];
-      rows.push(line(own.now), ...(own.was ? [line(own.was)] : []));
-      if (own.was) verdict = VERDICT(own.way);
+      rows.push(line(own.now), line(own.was));
+      verdict = VERDICT(own.way);
     } else if (n > 0) {
       const old = n > 60,
         k = old ? 30 : n,
@@ -209,7 +215,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       all && last >= r.day ? h("div", { class: "meter", "aria-hidden": "true" }, h("i", { style: `width:${(its / all) * 100}%` })) : null,
       h("dl", {}, ...rows.map(([k, v, more]) => h("div", {}, h("dt", {}, k), h("dd", {}, v, more && h("small", {}, more))))),
       h("p", { class: `release__say ${verdict[1]}` }, verdict[0]),
-      h("p", { class: "release__late" }, LATE),
+      h("p", { class: "release__late" }, `${capped ? "Up to 20 starts count for each person. " : ""}${LATE}`),
       h("a", { class: "link", href: "#statistics/crashes" }, "All crashes"),
     );
   }
