@@ -378,6 +378,9 @@ function trend(now, before, { better = "up", points = false } = {}) {
   );
 }
 const tile = ([k, v, t]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v), t ? h("dd", { class: "tile__trend" }, t) : null);
+// The games crashes are a share of: those of people who help make Portal better. The others do not say if a game
+// crashed. A service from before that choice counts every game.
+const told = (r, all) => r.told ?? all;
 // totals of a list of days: what the tiles and their trends are made of
 const totalOf = (days) => {
   const t = days.reduce(
@@ -387,6 +390,8 @@ const totalOf = (days) => {
       plays: o.plays + (d.plays ?? 0),
       seconds: o.seconds + d.seconds,
       crashes: o.crashes + (d.crashes ?? 0),
+      told: o.told + told(d, d.plays ?? 0),
+      alone: o.alone + (d.alone ?? 0),
     }),
     {
       active: 0,
@@ -394,9 +399,11 @@ const totalOf = (days) => {
       plays: 0,
       seconds: 0,
       crashes: 0,
+      told: 0,
+      alone: 0,
     },
   );
-  return { ...t, perDay: days.length ? t.active / days.length : 0, crashRate: t.plays ? t.crashes / t.plays : 0, days: days.length };
+  return { ...t, perDay: days.length ? t.active / days.length : 0, crashRate: t.told ? t.crashes / t.told : 0, days: days.length };
 };
 // the highest version number in a list, as Portal numbers its releases
 const newest = (keys) =>
@@ -433,7 +440,7 @@ async function stats() {
     prev = earlier.length ? totalOf(earlier) : null,
     from = s.from;
   $("[data-span-note]").textContent =
-    `${short(from)} to ${short(s.to)}. Counted once a night, from the players who keep statistics.${prev ? " Arrows compare with the same number of days before." : ""}`;
+    `${short(from)} to ${short(s.to)}. Counted once a night, from the players who keep statistics.${now.helping === undefined ? "" : " Crashes, features and PCs are from those who help make Portal better."}${prev ? " Arrows compare with the same number of days before." : ""}`;
   $("[data-stat-tiles]").replaceChildren(
     ...[
       ["Players today", count(now.activeDay)],
@@ -444,12 +451,21 @@ async function stats() {
       ["Hours played", count(cur.seconds / 3600), trend(cur.seconds, prev?.seconds)],
       [
         "Games crashed",
-        pct(cur.crashes, cur.plays),
-        prev?.plays ? trend(cur.crashRate, prev.crashRate, { better: "down", points: true }) : null,
+        cur.told ? pct(cur.crashes, cur.told) : "Not known",
+        cur.told && prev?.told ? trend(cur.crashRate, prev.crashRate, { better: "down", points: true }) : null,
       ],
       ["Fix it worked", pct(sum.fixed, sum.fixTried)],
       ["Launch time", sum.launch.p50 ? `${(sum.launch.p50 / 1000).toFixed(1)} s` : "Not counted"],
       ["Keep statistics", pct(now.statsOn, now.accounts), h("span", { class: "trend" }, `of ${count(now.accounts)} accounts`)],
+      ...(now.helping === undefined
+        ? []
+        : [
+            [
+              "Help make Portal better",
+              pct(now.helping, now.accounts),
+              h("span", { class: "trend" }, `of ${count(now.accounts)} accounts`),
+            ],
+          ]),
     ].map(tile),
   );
   line(
@@ -469,10 +485,16 @@ async function stats() {
   );
   line(
     $('[data-plot="s-crash"]'),
-    list.map((d) => ({ label: short(d.day), value: d.plays ? Math.round(((d.crashes ?? 0) / d.plays) * 1000) / 10 : 0 })),
+    list.map((d) => {
+      const of = told(d, d.plays ?? 0);
+      return { label: short(d.day), value: of ? Math.round(((d.crashes ?? 0) / of) * 1000) / 10 : null };
+    }),
     { unit: "% crashed" },
   );
-  $("[data-s-crash-note]").textContent = `${count(cur.crashes)} of ${count(cur.plays)} games crashed.`;
+  $("[data-s-crash-note]").textContent =
+    now.helping === undefined
+      ? `${count(cur.crashes)} of ${count(cur.plays)} games crashed.`
+      : `${count(cur.crashes)} of ${count(cur.told)} games crashed, from people who help make Portal better.${cur.alone ? ` ${count(cur.alone)} more came from people who keep no statistics, and are not in the share.` : ""}`;
 
   // Launcher health: who is on the newest launcher, what crashes, how fast the game starts
   const launchers = top.launcher ?? [],
@@ -485,9 +507,9 @@ async function stats() {
     const [site, id] = r.key.split(":");
     return SITE[site]?.(id);
   };
-  const rate = (r) => `${pct(r.crashes, r.n)} crashed`;
+  const rate = (r) => (told(r, r.n) ? `${pct(r.crashes, told(r, r.n))} crashed` : "Not known");
   ranks($('[data-s-ranks="crashCause"]'), top.crashCause, {
-    value: (r) => `${count(r.n)} · ${pct(r.n, sum.crashes)}`,
+    value: (r) => `${count(r.n)} · ${pct(r.n, sum.crashes + (sum.alone ?? 0))}`,
     link,
     empty: "No crashes.",
   });
@@ -628,20 +650,23 @@ async function player(u, year) {
   wait.textContent = "";
   body.hidden = false;
   const a = y.admin ?? {},
-    crashes = a.crashes ?? [];
+    crashes = a.crashes ?? [],
+    // the games that say how they ended: only those of somebody who helps make Portal better do
+    known = Object.values(y.ended ?? {}).reduce((sum, n) => sum + n, 0),
+    silent = !known && !crashes.length;
   const tiles = [
     ["Time played", hours(y.seconds)],
     ["Sessions", count(y.plays)],
     ["Longest sitting", span(y.longest)],
     ["Longest streak", `${y.streak?.days ?? 0} days`],
-    ["Crashed", pct(y.crashes, y.plays)],
-    ["Fix it worked", crashes.length ? pct(crashes.filter((c) => c.fixed).length, crashes.length) : "No crashes"],
+    ["Crashed", known ? pct(y.crashes, known) : "Not known"],
+    ["Fix it worked", silent ? "Not known" : crashes.length ? pct(crashes.filter((c) => c.fixed).length, crashes.length) : "No crashes"],
     ["Days played", count(y.days?.length ?? 0)],
     ["Late nights", count(y.nights?.late ?? 0)],
     ["Launch, median", y.launch?.p50 ? `${(y.launch.p50 / 1000).toFixed(1)} s` : "Not counted"],
     ["Screenshots", count(y.shots ?? 0)],
     ["Advancements", count(y.advancements?.count ?? 0)],
-    ["First played", y.first ? clock(y.first) : "Not this year"],
+    ["First played", y.first ? clock(y.first.start) : "Not this year"],
   ];
   $("[data-p-tiles]").replaceChildren(...tiles.map(([k, v]) => h("div", { class: "tile" }, h("dt", {}, k), h("dd", {}, v))));
   const months = y.months ?? [];
@@ -771,8 +796,8 @@ async function player(u, year) {
               ? [
                   ["Sessions", count(p.plays)],
                   ["Average session", span(p.seconds / Math.max(1, p.plays))],
-                  ["Crashed", `${count(p.crashes)}, ${pct(p.crashes, p.plays)}`],
-                  ["Fix it worked", p.crashes ? `${count(p.fixed)} of ${count(p.crashes)}` : "No crashes"],
+                  ["Crashed", silent ? "Not known" : `${count(p.crashes)}, ${pct(p.crashes, p.plays)}`],
+                  ["Fix it worked", silent ? "Not known" : p.crashes ? `${count(p.fixed)} of ${count(p.crashes)}` : "No crashes"],
                   ["Launch, average", p.launchMs ? `${(p.launchMs / 1000).toFixed(1)} s` : "Not counted"],
                   ["Memory given", p.memoryMb ? `${(p.memoryMb / 1024).toFixed(p.memoryMb % 1024 ? 1 : 0)} GB` : "Not sent"],
                   ["Screenshots", count(p.shots)],
@@ -824,7 +849,7 @@ async function player(u, year) {
       h("span", { class: "mono" }, String(c.code)),
       c.fixed ? "Yes" : "No",
     ]),
-    "No crashes.",
+    silent ? "Not known. They do not help make Portal better." : "No crashes.",
   );
 }
 $("[data-p-close]").addEventListener("click", () => {

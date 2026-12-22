@@ -536,6 +536,9 @@ export async function run() {
       // From 2.2.0 the installers say what a Portal account keeps and have a Play statistics switch. The pages that
       // tell people so wait for that release, and say it the moment it is out.
       asksStatistics: newer(rel.version, "2.2.0") >= 0,
+      // The release after 2.2.0 asks before it sends what helps make Portal better, and keeps it apart from play
+      // statistics. Until it is out, both go under the one switch, and the pages say that.
+      asksHelp: newer(rel.version, "2.2.0") > 0,
     },
     os: systems(rel),
   };
