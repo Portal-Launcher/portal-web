@@ -9,14 +9,31 @@ import gone from "../icons/trash-2.svg";
 const KINDS = { modpack: "Modpacks", mod: "Mods", resourcepack: "Resource packs", shader: "Shaders", datapack: "Data packs" };
 // The collections that are part of the launcher (launcher/discover/FrontPicks.cpp), so one can be taken off the page.
 const OWN = {
-  modpack: { "slow-days": "Slow days", "one-story": "One story to follow", gears: "Gears and rails", "lights-off": "Leave the light on", "still-minecraft": "Still Minecraft" },
-  mod: { "bigger-world": "A world worth walking", "at-home": "Make it a home", "sound-and-air": "Close your eyes", company: "Better company" },
+  modpack: {
+    "slow-days": "Slow days",
+    "one-story": "One story to follow",
+    gears: "Gears and rails",
+    "lights-off": "Leave the light on",
+    "still-minecraft": "Still Minecraft",
+  },
+  mod: {
+    "bigger-world": "A world worth walking",
+    "at-home": "Make it a home",
+    "sound-and-air": "Close your eyes",
+    company: "Better company",
+  },
   shader: { "light-touch": "Pretty on a small PC", moods: "Another mood" },
   resourcepack: { "same-but-new": "The same, and somehow new", alive: "Everything moves" },
   datapack: { "no-mods": "A new world without a mod" },
 };
 const ANSWERS = { 3: "Loved it", 2: "Liked it", 1: "Not for me" };
-const WHYS = { rude: "Rude or hateful", person: "About a person, not the project", spam: "Advertising or nonsense", untrue: "Has not played it", other: "Something else" };
+const WHYS = {
+  rude: "Rude or hateful",
+  person: "About a person, not the project",
+  spam: "Advertising or nonsense",
+  untrue: "Has not played it",
+  other: "Something else",
+};
 const DONE = { kept: "Kept", cleared: "Words removed", removed: "Review removed", muted: "Writer muted" };
 
 let call, stamp, changed;
@@ -37,7 +54,9 @@ const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).
 
 // titles for IDs that were chosen before, in one question for each hundred
 async function name(list) {
-  const ids = [...new Set(list.filter((one) => (one.site ?? "modrinth") === "modrinth" && !told.get(keyOf(one))?.pictures).map((one) => one.id))];
+  const ids = [
+    ...new Set(list.filter((one) => (one.site ?? "modrinth") === "modrinth" && !told.get(keyOf(one))?.pictures).map((one) => one.id)),
+  ];
   for (let i = 0; i < ids.length; i += 100)
     try {
       learn((await call(`/admin/discover/find?ids=${ids.slice(i, i + 100).join(",")}`)).projects);
@@ -51,7 +70,11 @@ const button = (text, run, more = {}) => {
   return b;
 };
 const small = (svg, label, run, more = {}) => {
-  const b = h("button", { class: "btn btn--icon btn--sm btn--quiet", type: "button", "aria-label": label, title: label, ...more }, icon(svg));
+  const b = h(
+    "button",
+    { class: "btn btn--icon btn--sm btn--quiet", type: "button", "aria-label": label, title: label, ...more },
+    icon(svg),
+  );
   b.addEventListener("click", hold(b, run));
   return b;
 };
@@ -83,7 +106,13 @@ const picture = (one) => {
 // A search that hands over a project: a name, an address on Modrinth, or a CurseForge project's number.
 // What `taken` knows is there already is shown, and not offered twice.
 function finder(label, choose, only = "", taken = () => false) {
-  const box = input("", { type: "search", maxlength: 120, spellcheck: "false", placeholder: "Name, Modrinth address or CurseForge number", "aria-label": label }),
+  const box = input("", {
+      type: "search",
+      maxlength: 120,
+      spellcheck: "false",
+      placeholder: only === "modrinth" ? "Name or Modrinth address" : "Name, Modrinth address or CurseForge number",
+      "aria-label": label,
+    }),
     out = h("div", { class: "pick__found", role: "status" });
   let turn = 0,
     wait = 0;
@@ -98,7 +127,13 @@ function finder(label, choose, only = "", taken = () => false) {
       return;
     }
     if (t !== turn) return;
-    if (/^\d{3,10}$/.test(typed) && only !== "modrinth") list.push({ site: "curseforge", id: typed, title: `CurseForge project ${typed}`, line: "Its number, from About Project on its page" });
+    if (/^\d{3,10}$/.test(typed) && only !== "modrinth")
+      list.push({
+        site: "curseforge",
+        id: typed,
+        title: `CurseForge project ${typed}`,
+        line: "Its number, from About Project on its page",
+      });
     learn(list);
     out.replaceChildren(
       ...(list.length
@@ -107,14 +142,26 @@ function finder(label, choose, only = "", taken = () => false) {
               "div",
               { class: "pick__hit" },
               picture(one),
-              h("span", {}, h("strong", {}, one.title), h("small", {}, [one.makerName && `by ${one.makerName}`, one.downloads && `${count(one.downloads)} downloads`].filter(Boolean).join(", ") || one.line)),
+              h(
+                "span",
+                {},
+                h("strong", {}, one.title),
+                h(
+                  "small",
+                  {},
+                  [one.makerName && `by ${one.makerName}`, one.downloads && `${count(one.downloads)} downloads`]
+                    .filter(Boolean)
+                    .join(", ") || one.line,
+                ),
+              ),
               taken(one)
                 ? h("span", { class: "tag" }, "Chosen")
                 : button("Choose", async () => {
-                    await choose(one);
+                    const onward = await choose(one);
                     box.value = "";
                     out.replaceChildren();
-                    box.focus();
+                    // `choose` may have moved on to another field by itself
+                    if (!onward) box.focus();
                   }),
             ),
           )
@@ -162,13 +209,23 @@ const order = (type, list, one) => {
     const there = $$(`[data-item="${type}:${one.id}"] .pick__order button:not(:disabled)`);
     (there.find((b) => b.dataset.by === String(by)) ?? there[0])?.focus();
   };
-  return h("div", { class: "pick__order" }, small(up, `Move ${title} up`, move(-1), { disabled: at === 0, "data-by": "-1" }), small(down, `Move ${title} down`, move(1), { disabled: at === list.length - 1, "data-by": "1" }));
+  return h(
+    "div",
+    { class: "pick__order" },
+    small(up, `Move ${title} up`, move(-1), { disabled: at === 0, "data-by": "-1" }),
+    small(down, `Move ${title} down`, move(1), { disabled: at === list.length - 1, "data-by": "1" }),
+  );
 };
 const of = (type) => items.filter((one) => one.kind === kind && one.what === type);
 // one choice as a line that opens for the rest
 function choice(one, title, pictured, body, isNew = false) {
   const [text, cls] = isNew ? ["Not saved yet", "tag"] : when(one);
-  return h("details", { class: "inst", open: isNew }, h("summary", {}, pictured, h("strong", {}, title), h("span", { class: cls }, text)), h("div", { class: "inst__body pick__form" }, ...body));
+  return h(
+    "details",
+    { class: "inst", open: isNew },
+    h("summary", {}, pictured, h("strong", {}, title), h("span", { class: cls }, text)),
+    h("div", { class: "inst__body pick__form" }, ...body),
+  );
 }
 const said = () => h("p", { class: "note-line is-bad", role: "alert" });
 
@@ -176,7 +233,8 @@ const said = () => h("p", { class: "note-line is-bad", role: "alert" });
 function leadCard() {
   const list = h("div", { class: "insts" }),
     all = of("lead");
-  const ordered = (one) => h("div", { class: "pick__row", "data-item": `lead:${one.id}` }, row(one), all.length > 1 ? order("lead", all, one) : null);
+  const ordered = (one) =>
+    h("div", { class: "pick__row", "data-item": `lead:${one.id}` }, row(one), all.length > 1 ? order("lead", all, one) : null);
   const row = (one, isNew) => {
     const line = input(one.body.line, { maxlength: 140, placeholder: "Why this one, in a few words" }),
       d = dates(one),
@@ -192,19 +250,34 @@ function leadCard() {
         h(
           "div",
           { class: "card__go" },
-          button("Save", () => put("lead", one.id, { ...one.body, line: line.value, from: d.from.value, to: d.to.value }).catch((e) => (wrong.textContent = e.message)), { class: "btn btn--sm btn--primary" }),
+          button(
+            "Save",
+            () =>
+              put("lead", one.id, { ...one.body, line: line.value, from: d.from.value, to: d.to.value }).catch(
+                (e) => (wrong.textContent = e.message),
+              ),
+            { class: "btn btn--sm btn--primary" },
+          ),
           button(isNew ? "Never mind" : "Take down", () => (isNew ? page() : drop("lead", one.id).catch(() => {}))),
         ),
       ],
       isNew,
     );
   };
-  list.replaceChildren(...(all.length ? all.map(ordered) : [h("p", { class: "empty" }, "Nothing chosen. The five places fill themselves from what is rising, new and loved.")]));
+  list.replaceChildren(
+    ...(all.length
+      ? all.map(ordered)
+      : [h("p", { class: "empty" }, "Nothing chosen. The five places fill themselves from what is rising, new and loved.")]),
+  );
   return h(
     "section",
     { class: "card" },
     h("h2", {}, "At the top"),
-    h("p", {}, "The large picture and the four beside it. What you choose comes first, and what is left fills itself. It needs a picture of its own on its page."),
+    h(
+      "p",
+      {},
+      "The large picture and the four beside it. What you choose comes first, and what is left fills itself. It needs a picture of its own on its page.",
+    ),
     list,
     finder(
       "Find a project for the top",
@@ -238,7 +311,16 @@ function collectionForm(one, isNew) {
     if (cover && !all.includes(cover)) all.unshift(cover);
     covers.replaceChildren(
       ...all.map((src, i) => {
-        const b = h("button", { type: "button", class: "pick__cover", "aria-pressed": String(src === cover), "aria-label": `Picture ${i + 1} of ${all.length}` }, h("img", { src, alt: "", width: 160, height: 90, loading: "lazy", referrerpolicy: "no-referrer" }));
+        const b = h(
+          "button",
+          {
+            type: "button",
+            class: "pick__cover",
+            "aria-pressed": String(src === cover),
+            "aria-label": `Picture ${i + 1} of ${all.length}`,
+          },
+          h("img", { src, alt: "", width: 160, height: 90, loading: "lazy", referrerpolicy: "no-referrer" }),
+        );
         b.addEventListener("click", () => {
           cover = src === cover ? "" : src;
           for (const other of $$(".pick__cover", covers)) other.setAttribute("aria-pressed", String(other === b && cover !== ""));
@@ -271,7 +353,9 @@ function collectionForm(one, isNew) {
           }),
         );
       }),
-      chosen.length < 3 ? h("p", { class: "empty" }, `A collection shows once it has three. ${chosen.length ? `This one has ${chosen.length}.` : ""}`) : "",
+      chosen.length < 3
+        ? h("p", { class: "empty" }, `A collection shows once it has three. ${chosen.length ? `This one has ${chosen.length}.` : ""}`)
+        : "",
     );
     drawCovers();
   };
@@ -281,7 +365,15 @@ function collectionForm(one, isNew) {
       wrong.textContent = "Give the collection a name.";
       return title.focus();
     }
-    await put("collection", one.id, { title: title.value, text: text.value, by: by.value, cover, items: chosen, from: d.from.value, to: d.to.value }).catch((e) => (wrong.textContent = e.message));
+    await put("collection", one.id, {
+      title: title.value,
+      text: text.value,
+      by: by.value,
+      cover,
+      items: chosen,
+      from: d.from.value,
+      to: d.to.value,
+    }).catch((e) => (wrong.textContent = e.message));
   };
   return [
     field("Name", title),
@@ -300,7 +392,12 @@ function collectionForm(one, isNew) {
     h("div", { class: "pick__field" }, h("span", {}, "Its picture"), covers),
     d.row,
     wrong,
-    h("div", { class: "card__go" }, button("Save", save, { class: "btn btn--sm btn--primary" }), button(isNew ? "Never mind" : "Take down", () => (isNew ? page() : drop("collection", one.id).catch(() => {})))),
+    h(
+      "div",
+      { class: "card__go" },
+      button("Save", save, { class: "btn btn--sm btn--primary" }),
+      button(isNew ? "Never mind" : "Take down", () => (isNew ? page() : drop("collection", one.id).catch(() => {}))),
+    ),
   ];
 }
 function collectionCard() {
@@ -335,7 +432,11 @@ function collectionCard() {
         $(".field", made).focus();
       }),
     ),
-    h("p", { class: "muted fine" }, "Three projects or more with something in common, each with a line that says why. The first three are on the front page, the rest one step further."),
+    h(
+      "p",
+      { class: "muted fine" },
+      "Three projects or more with something in common, each with a line that says why. The first three are on the front page, the rest one step further.",
+    ),
     list,
     parts.length
       ? h(
@@ -344,9 +445,28 @@ function collectionCard() {
           h("h3", {}, "Part of the launcher"),
           ...parts.map(([id, title]) => {
             const off = of("collection").some((one) => one.id === id);
-            const sw = h("button", { class: "switch", type: "button", role: "switch", "aria-checked": String(!off), "aria-label": `Show ${title}` });
-            sw.addEventListener("click", hold(sw, () => (off ? drop("collection", id) : put("collection", id, { title: "", items: [] })).catch(() => {})));
-            return h("div", { class: "opt" }, h("div", {}, h("strong", {}, title), h("span", {}, off ? "Off the page" : "Comes after yours. The launcher's own take turns, one step each day")), sw);
+            const sw = h("button", {
+              class: "switch",
+              type: "button",
+              role: "switch",
+              "aria-checked": String(!off),
+              "aria-label": `Show ${title}`,
+            });
+            sw.addEventListener(
+              "click",
+              hold(sw, () => (off ? drop("collection", id) : put("collection", id, { title: "", items: [] })).catch(() => {})),
+            );
+            return h(
+              "div",
+              { class: "opt" },
+              h(
+                "div",
+                {},
+                h("strong", {}, title),
+                h("span", {}, off ? "Off the page" : "Comes after yours. The launcher's own take turns, one step each day"),
+              ),
+              sw,
+            );
           }),
         )
       : null,
@@ -387,14 +507,29 @@ function creatorCard() {
         h(
           "div",
           { class: "card__go" },
-          button("Save", () => put("creator", one.id, { ...body, line: line.value, items: work.filter((it) => picks.has(it.id)).map((it) => it.id), from: d.from.value, to: d.to.value }).catch((e) => (wrong.textContent = e.message)), { class: "btn btn--sm btn--primary" }),
+          button(
+            "Save",
+            () =>
+              put("creator", one.id, {
+                ...body,
+                line: line.value,
+                items: work.filter((it) => picks.has(it.id)).map((it) => it.id),
+                from: d.from.value,
+                to: d.to.value,
+              }).catch((e) => (wrong.textContent = e.message)),
+            { class: "btn btn--sm btn--primary" },
+          ),
           button(isNew ? "Never mind" : "Take down", () => (isNew ? page() : drop("creator", one.id).catch(() => {}))),
         ),
       ],
       isNew,
     );
   };
-  const list = h("div", { class: "insts" }, all.length ? null : h("p", { class: "empty" }, "Nobody chosen. The section is not on the page."));
+  const list = h(
+    "div",
+    { class: "insts" },
+    all.length ? null : h("p", { class: "empty" }, "Nobody chosen. The section is not on the page."),
+  );
   Promise.all(all.map((one) => form(one, false))).then((made) => made.length && list.replaceChildren(...made));
   box.append(
     list,
@@ -410,7 +545,13 @@ function creatorCard() {
       "modrinth",
     ),
   );
-  return h("section", { class: "card" }, h("h2", {}, "A creator worth knowing"), h("p", {}, "One person or group at a time, with three or more of their projects. Find one of the projects, and choose from there."), box);
+  return h(
+    "section",
+    { class: "card" },
+    h("h2", {}, "A creator worth knowing"),
+    h("p", {}, "One person or group at a time, with three or more of their projects. Find one of the projects, and choose from there."),
+    box,
+  );
 }
 
 // ---- what rises ----
@@ -425,21 +566,42 @@ function risingCard() {
       "div",
       { class: `pick__item${off ? " is-off" : ""}` },
       picture(one),
-      h("div", {}, h("a", { class: "link", href: `https://modrinth.com/project/${one.slug ?? one.id}`, rel: "noopener", target: "_blank" }, one.title), h("small", {}, `by ${one.author}, ${count(one.size)} downloads`)),
+      h(
+        "div",
+        {},
+        h("a", { class: "link", href: `https://modrinth.com/project/${one.slug ?? one.id}`, rel: "noopener", target: "_blank" }, one.title),
+        h("small", {}, `by ${one.author}, ${count(one.size)} downloads`),
+      ),
       h("span", { class: "num" }, `${Math.round(one.times)} times as fast`),
       h("span", { class: off || now.has(one.id) ? "tag" : "tag tag--live" }, off ? "Left out" : now.has(one.id) ? "Out now" : "Tomorrow"),
-      button(off ? "Put back" : "Leave out", () => (off ? drop("strike", one.id) : put("strike", one.id, {})).catch(() => {}), { "aria-label": `${off ? "Put back" : "Leave out"} ${one.title}` }),
+      button(off ? "Put back" : "Leave out", () => (off ? drop("strike", one.id) : put("strike", one.id, {})).catch(() => {}), {
+        "aria-label": `${off ? "Put back" : "Leave out"} ${one.title}`,
+      }),
     );
   });
   return h(
     "section",
     { class: "card" },
     h("h2", {}, "Rising"),
-    h("p", {}, "Worked out every night from a week of downloads and followers, against others the same size. You see it a day before anybody else does, and can leave one out."),
+    h(
+      "p",
+      {},
+      "Worked out every night from a week of downloads and followers, against others the same size. You see it a day before anybody else does, and can leave one out.",
+    ),
     h(
       "div",
       { class: "pick__list" },
-      ...(rows.length ? rows : [h("p", { class: "empty" }, days < (state.needs ?? 0) ? `It needs ${state.needs} days of numbers and has ${days}.` : "Nothing outgrew its size this week.")]),
+      ...(rows.length
+        ? rows
+        : [
+            h(
+              "p",
+              { class: "empty" },
+              days < (state.needs ?? 0)
+                ? `It needs ${state.needs} days of numbers and has ${days}.`
+                : "Nothing outgrew its size this week.",
+            ),
+          ]),
     ),
     state.reading ? h("p", { class: "muted fine" }, `Tonight's numbers are being read: ${state.reading.left} lists to go.`) : null,
   );
@@ -450,7 +612,11 @@ async function page() {
   items = got.items;
   state = got;
   for (const list of [got.now?.[kind], got.next?.[kind]]) learn((list ?? []).filter((one) => !told.has(keyOf(one))));
-  await name(of("lead").map((one) => one.body).concat(of("collection").flatMap((one) => one.body.items ?? [])));
+  await name(
+    of("lead")
+      .map((one) => one.body)
+      .concat(of("collection").flatMap((one) => one.body.items ?? [])),
+  );
   if (view !== "page") return;
   $("[data-shelf]").replaceChildren(leadCard(), collectionCard(), creatorCard(), risingCard());
 }
@@ -493,7 +659,13 @@ async function reviews() {
         }),
       ),
     ),
-    h("p", { class: "muted fine" }, what === "latest" ? "The last hundred that everybody may read. Reviews for friends only are not shown here." : "What three different people report, a review or a maker's answer, is hidden until you decide. Judge what it says about the project, not whether you agree."),
+    h(
+      "p",
+      { class: "muted fine" },
+      what === "latest"
+        ? "The last hundred that everybody may read. Reviews for friends only are not shown here."
+        : "What three different people report, a review or a maker's answer, is hidden until you decide. Judge what it says about the project, not whether you agree.",
+    ),
     ...list.map((one) => {
       const name = one.name || "Somebody who left",
         reply = one.reply;
@@ -506,11 +678,26 @@ async function reviews() {
           h("h2", { class: "who" }, face({ id: one.account, name }, "xs"), h("span", { class: "as-written" }, name)),
           one.hidden ? h("span", { class: "tag tag--bad" }, "Hidden") : null,
           one.muted ? h("span", { class: "tag tag--bad" }, "Muted") : null,
-          h("span", { class: "tag" }, one.audience === "everyone" ? "Everyone" : one.audience === "friends" ? "Friends only" : "Nobody else"),
+          h(
+            "span",
+            { class: "tag" },
+            one.audience === "everyone" ? "Everyone" : one.audience === "friends" ? "Friends only" : "Nobody else",
+          ),
         ),
-        h("p", { class: "muted fine" }, `${projectName(one.project)}: ${ANSWERS[one.answer] ?? ""}, after ${time(one.minutes)}, ${ago(one.changed ?? one.at)}`),
+        h(
+          "p",
+          { class: "muted fine" },
+          `${projectName(one.project)}: ${ANSWERS[one.answer] ?? ""}, after ${time(one.minutes)}, ${ago(one.changed ?? one.at)}`,
+        ),
         h("blockquote", { class: "pick__words" }, one.words || "No words."),
-        reply ? h("blockquote", { class: "pick__words" }, h("small", {}, `${one.replyName || "The maker"} answered${one.reply_hidden ? ", hidden until you decide" : ""}`), reply) : null,
+        reply
+          ? h(
+              "blockquote",
+              { class: "pick__words" },
+              h("small", {}, `${one.replyName || "The maker"} answered${one.reply_hidden ? ", hidden until you decide" : ""}`),
+              reply,
+            )
+          : null,
         one.reports.length
           ? h(
               "ul",
@@ -523,7 +710,9 @@ async function reviews() {
                   ` ${r.what === "reply" ? "(the maker's answer) " : ""}reported by ${r.by.name || "somebody who left"}, ${clock(r.at)}`,
                   r.done ? h("span", { class: "tag" }, DONE[r.done] ?? r.done) : null,
                   // edited since: what the reporter saw is what counts
-                  r.words && r.words !== (r.what === "reply" ? reply : one.words) ? h("blockquote", { class: "pick__words" }, h("small", {}, "It said then"), r.words) : null,
+                  r.words && r.words !== (r.what === "reply" ? reply : one.words)
+                    ? h("blockquote", { class: "pick__words" }, h("small", {}, "It said then"), r.words)
+                    : null,
                 ),
               ),
             )
@@ -534,10 +723,48 @@ async function reviews() {
               "div",
               { class: "card__go" },
               waiting ? button("Keep it", decide(one, "keep"), { class: "btn btn--sm btn--primary" }) : null,
-              one.words ? button("Remove the words", decide(one, "clear", { title: `Remove what ${name} wrote?`, body: "Their answer still counts in the rating. This is written to the log.", yes: "Remove the words", danger: true })) : null,
-              reply ? button("Remove the maker's answer", decide(one, "clear_reply", { title: "Remove the maker's answer?", body: "The review stays as it is. This is written to the log.", yes: "Remove the answer", danger: true })) : null,
-              button("Remove the review", decide(one, "remove", { title: `Remove ${name}'s review?`, body: "Their answer no longer counts. They may write another. This is written to the log.", yes: "Remove", danger: true })),
-              one.muted ? null : button("Stop them from writing", decide(one, "mute", { title: `Stop ${name} from writing?`, body: "They can still say whether they liked something, without words, and the words of this review go. This is written to the log.", yes: "Stop them", danger: true })),
+              one.words
+                ? button(
+                    "Remove the words",
+                    decide(one, "clear", {
+                      title: `Remove what ${name} wrote?`,
+                      body: "Their answer still counts in the rating. This is written to the log.",
+                      yes: "Remove the words",
+                      danger: true,
+                    }),
+                  )
+                : null,
+              reply
+                ? button(
+                    "Remove the maker's answer",
+                    decide(one, "clear_reply", {
+                      title: "Remove the maker's answer?",
+                      body: "The review stays as it is. This is written to the log.",
+                      yes: "Remove the answer",
+                      danger: true,
+                    }),
+                  )
+                : null,
+              button(
+                "Remove the review",
+                decide(one, "remove", {
+                  title: `Remove ${name}'s review?`,
+                  body: "Their answer no longer counts. They may write another. This is written to the log.",
+                  yes: "Remove",
+                  danger: true,
+                }),
+              ),
+              one.muted
+                ? null
+                : button(
+                    "Stop them from writing",
+                    decide(one, "mute", {
+                      title: `Stop ${name} from writing?`,
+                      body: "They can still say whether they liked something, without words, and the words of this review go. This is written to the log.",
+                      yes: "Stop them",
+                      danger: true,
+                    }),
+                  ),
             ),
       );
     }),
@@ -552,7 +779,9 @@ async function makers() {
   if (view !== "makers") return;
   const person = input("", { maxlength: 36, spellcheck: "false", placeholder: "Minecraft name", "aria-label": "Minecraft name" }),
     wrong = said();
-  const give = async (project) => {
+  // Reviews of a project on both sites stand under Modrinth: naming somebody on CurseForge alone would leave them without an answer there.
+  const both = h("div", { hidden: "" });
+  const give = async (project, twin = null) => {
     const typed = person.value.trim();
     if (!typed) {
       wrong.textContent = "Type the maker's Minecraft name first.";
@@ -562,21 +791,46 @@ async function makers() {
       const { users } = await call(`/admin/users?q=${encodeURIComponent(typed)}`);
       const one = users.find((u) => u.name.toLowerCase() === typed.toLowerCase());
       if (!one) return void (wrong.textContent = `Nobody called ${typed} has a Portal account.`);
-      if (!(await ask({ title: `${one.name} makes ${project.title}?`, body: "They can answer its reviews once each, under the maker's mark, and a review of their own goes. Check that they really are who they say. This is written to the log.", yes: "Yes, they do" }))) return;
-      await call(`/admin/makers/${one.id}/${encodeURIComponent(`${project.site}:${project.id}`)}`, { method: "PUT" });
+      if (
+        !(await ask({
+          title: `${one.name} makes ${project.title}?`,
+          body: "They can answer its reviews once each, under the maker's mark, and a review of their own goes. Check that they really are who they say. This is written to the log.",
+          yes: "Yes, they do",
+        }))
+      )
+        return;
+      for (const it of [project, twin])
+        if (it) await call(`/admin/makers/${one.id}/${encodeURIComponent(`${it.site}:${it.id}`)}`, { method: "PUT" });
       changed();
       await makers();
     } catch (e) {
       wrong.textContent = e.message;
     }
   };
+  const chosen = async (project) => {
+    both.hidden = project.site !== "curseforge";
+    if (both.hidden) return give(project);
+    both.replaceChildren(
+      field(
+        `Is ${project.title} on Modrinth too? Choose it there`,
+        finder("Find it on Modrinth", (twin) => give(project, twin), "modrinth"),
+      ),
+      button("It is only on CurseForge", () => give(project)),
+    );
+    both.querySelector("input").focus();
+    return true;
+  };
   $("[data-shelf]").replaceChildren(
     h(
       "section",
       { class: "card" },
       h("h2", {}, "Makers who may answer reviews"),
-      h("p", {}, "Somebody who connected their Modrinth account to Portal can answer for their projects by themselves. For CurseForge, or a maker who doesn't want to connect, you say so here."),
-      h("div", { class: "pick__form" }, field("Who", person), field("Which project", finder("Find the project", give)), wrong),
+      h(
+        "p",
+        {},
+        "Somebody who connected their Modrinth account to Portal can answer for their projects by themselves. For CurseForge, or a maker who doesn't want to connect, you say so here.",
+      ),
+      h("div", { class: "pick__form" }, field("Who", person), field("Which project", finder("Find the project", chosen)), both, wrong),
       h(
         "div",
         { class: "pick__list" },
@@ -585,7 +839,12 @@ async function makers() {
               h(
                 "div",
                 { class: "pick__item" },
-                h("span", { class: "who" }, face({ id: one.id, name: one.name }, "xs"), h("span", { class: "as-written" }, one.name || "No name")),
+                h(
+                  "span",
+                  { class: "who" },
+                  face({ id: one.id, name: one.name }, "xs"),
+                  h("span", { class: "as-written" }, one.name || "No name"),
+                ),
                 h("div", {}, projectName(one.project)),
                 button(
                   "Take back",
@@ -617,7 +876,9 @@ function shown() {
 /** The tab. `use` hands over the page's own way to ask the service, its time stamp, and what to do when the log has more. */
 export function shelf(use) {
   ({ call, stamp, changed } = use);
-  $("[data-shelf-kind]").replaceChildren(...Object.entries(KINDS).map(([key, label]) => h("button", { type: "button", "data-kind": key }, label)));
+  $("[data-shelf-kind]").replaceChildren(
+    ...Object.entries(KINDS).map(([key, label]) => h("button", { type: "button", "data-kind": key }, label)),
+  );
   const press = (box, run) =>
     $(box).addEventListener("click", (e) => {
       const b = e.target.closest("button");
@@ -632,7 +893,11 @@ export function shelf(use) {
   shown();
   return async () => {
     // how many reports wait is worth knowing whichever part is open
-    if (view !== "reviews") call("/admin/reviews").then((got) => counted(got.reviews.length), () => {});
+    if (view !== "reviews")
+      call("/admin/reviews").then(
+        (got) => counted(got.reviews.length),
+        () => {},
+      );
     await VIEWS[view]();
   };
 }
