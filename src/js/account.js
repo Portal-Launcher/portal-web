@@ -34,13 +34,13 @@ const say = (f) => {
         f.game?.minecraft,
         f.game ? loader(f.game.loader) : "",
         f.join === "open" ? "World open to friends" : f.join === "ask" ? "World open, asks first" : "",
-        f.confirmed === false ? "Invite them from the launcher once to let them join your worlds" : "",
+        f.confirmed === false ? "Invite them once from the launcher to let them straight into your worlds" : "",
       ]
         .filter(Boolean)
         .join(" · "),
     ];
   // a friend made here, not yet in the launcher: friends in everything but one, and how to add that
-  const door = f.confirmed === false ? "Invite them from the launcher once to let them join your worlds" : "";
+  const door = f.confirmed === false ? "Invite them once from the launcher to let them straight into your worlds" : "";
   if (f.state === "idle" || f.state === "open") return ["Online", door];
   return ["Offline", door];
 };
@@ -234,12 +234,19 @@ let seen = "",
   latest = null,
   held = 0;
 const KEYS = ["friends:list", "incoming:list", "outgoing:list", "imported:list", "blocked:list"];
+/** The lists as they came, with something to call everybody: Portal knows some people only by their account. */
+function lists(data) {
+  const all = shaped(data, ...KEYS);
+  for (const key of ["friends", "incoming", "outgoing", "imported", "blocked"])
+    all[key] = all[key].map((one) => (one.name ? one : { ...one, name: "Minecraft player" }));
+  return all;
+}
 // `quiet` is a refresh nobody asked for.
 async function load(quiet = false) {
   const mine = ++asked;
   let next;
   try {
-    next = shaped(await api("/friends"), ...KEYS);
+    next = lists(await api("/friends"));
   } catch (e) {
     if (mine === asked && !friends) $("[data-friends]").replaceChildren(failed(e, () => load().catch(() => {})));
     throw e;
@@ -538,7 +545,7 @@ function heard(text) {
     const next = { ...latest };
     for (const key of ["friends", "incoming", "incomingNext", "outgoing", "imported", "blocked"]) if (key in m) next[key] = m[key];
     try {
-      show(shaped(next, ...KEYS), true);
+      show(lists(next), true);
     } catch {}
     return;
   }
