@@ -192,6 +192,11 @@ const HARDWARE = {
     ],
     74,
   ),
+  launcher: hard([
+    ["2.3.0", 1204, 3.1, 14],
+    ["2.2.0", 488, 3.4, 15],
+    ["2.1.1", 97, 4.9, 17],
+  ]),
   game: hard(
     [
       ["1.21.1 fabric", 402, 2.2, 11],
@@ -278,6 +283,8 @@ function admin(days) {
     rows.push({
       day: iso(t),
       active,
+      // whoever was active and also played
+      players: Math.round(active * 0.84),
       new: Math.round((14 + r() * 10) * growth * (wd === 6 ? 1.5 : 1)),
       plays,
       seconds: Math.round(plays * (3400 + r() * 1400)),
