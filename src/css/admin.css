@@ -275,6 +275,11 @@
 .pick__bar .yeartabs, .pick__review .yeartabs { flex-wrap: wrap; max-width: 100%; }
 .picks { display: grid; gap: 16px; }
 .picks > * { min-width: 0; }
+.picks .card__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.picks .card__bar h2 { font-size: 19px; margin-right: auto; }
+.pick__review .card__bar h2 { margin-right: 6px; }
+.picks .card__bar + .muted { margin-top: 8px; }
+.picks .opt { max-width: none; }
 .pick__icon { flex: none; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--raised); object-fit: cover; }
 .picks .inst > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
 .picks .inst > summary strong { flex: 1 1 200px; min-width: 0; }

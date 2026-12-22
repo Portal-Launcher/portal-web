@@ -1,4 +1,4 @@
-source: 9094e810
+source: e740d88d
 title: 你的 Portal 账户
 seo: 你的 Portal Launcher 账户：隐私和设备
 section: 账户与好友
@@ -32,7 +32,7 @@ needs: accounts
 | 部分 | 里面有什么 |
 |---|---|
 | **Friends**（好友） | 你的好友、等你处理的好友请求，以及你发出的请求。见 [好友请求与隐私](/help/portal-friends)。 |
-| **Privacy**（隐私） | 三个开关，下面会介绍。 |
+| **Privacy**（隐私） | 下面介绍的各个开关。 |
 | **Modrinth** | 是否连接了 Modrinth 账户。 |
 | **Where you're signed in**（你登录的位置） | 每一个登录了你账户的启动器和浏览器。 |
 | **Your data**（你的数据） | 下载 Portal 存储的关于你的一切，或者删除账户。见[下载或删除你的账户数据](/help/account-data)。 |
@@ -44,7 +44,8 @@ needs: accounts
 | **Friend requests**（好友请求） | 任何知道你名字的人都可以请求加你为好友。 | 请求会被暂时隐藏，发送者不会收到通知。你重新打开这个开关后，它们会出现。 |
 | **Show friends what I'm doing**（向好友显示我在做什么） | 好友能看到你什么时候在线、在玩什么。 | 好友看不到这些。 |
 | **Play statistics**（游戏统计） | Portal 会记录你什么时候玩、玩了什么，用于你的年度回顾。新账户默认是这样。 | 什么都不记录。 |
-{{#release.asksHelp}}| **Help make Portal better**（帮助改进 Portal） | Portal 会发送你用了哪些功能、你的电脑是什么样的，以及什么崩溃了。 | 这些都不会发送。在你同意之前，一直是这样。 |
+{{#release.asksHelp}}| **Help make Portal better**（帮助 Portal 变得更好） | Portal 会发送你用了哪些功能、你的电脑是什么样的，以及游戏启动和崩溃的情况。 | 这些都不会发送，以前发送过的也会删除。在你同意之前，一直是这样。 |
+| **Name my processor and graphics card**（注明我的处理器和显卡型号） | 你电脑的信息里会包含这些型号，比如 AMD Ryzen 7 5800X。 | 不发送这些型号，以前发送过的也会删除。 |
 {{/release.asksHelp}}
 关掉 **Play statistics**（游戏统计）会停止记录。已经收集的内容会一直保留，直到你删除它。见[你的年度回顾](/help/your-year)。
 
