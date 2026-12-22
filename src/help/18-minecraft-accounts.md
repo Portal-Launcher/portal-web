@@ -9,7 +9,7 @@ The **Play** button does not start the game without an account that owns it, and
 
 ## Sign in
 
-1. Open **Settings**, then **Accounts**, and press **Add account**. The first start offers the same thing as **Sign in with Microsoft**.
+1. Open **Settings**, then **Account**, and press **Add account**. The first start offers the same thing as **Sign in with Microsoft**.
 2. Portal shows a short code and opens Microsoft's own page in your browser.
 3. Type the code there and sign in to your Microsoft account.
 4. Go back to Portal. Your account is there, with your player's name.
@@ -28,7 +28,7 @@ The account button at the bottom of the sidebar shows who is signed in. When nob
 
 ## More than one account
 
-Add each one the same way. Then, in **Settings**, under **Accounts**:
+Add each one the same way. Then, in **Settings**, under **Account**:
 
 - **Set default** picks the account every instance starts with.
 - **Ask who is playing at every start** makes Portal ask each time instead.
@@ -46,11 +46,11 @@ If Microsoft cannot be reached when you press **Play**, the game starts offline 
 
 An offline account is a name with no sign-in behind it. It is for playing alone, on a LAN, or on a test server that does not check accounts. It cannot join ordinary servers.
 
-Portal only lets you add one after a Microsoft account that owns Minecraft is on this PC. To add one, switch on **Advanced settings** at the bottom of the Settings list, then use **Add an offline account** in **Settings**, under **Accounts**. The name can be up to 16 characters.
+Portal only lets you add one after a Microsoft account that owns Minecraft is on this PC. To add one, switch on **Advanced settings** at the bottom of the Settings list, then use **Add an offline account** in **Settings**, under **Account**. The name can be up to 16 characters.
 
 ## Modrinth is a different account
 
-**Settings**, under **Accounts**, also has **Sign in with Modrinth**. That one is optional and has nothing to do with owning the game. It is for [friends](/help/friends) and [shared packs](/help/share-a-pack).
+**Settings**, under **Account**, also has **Sign in with Modrinth**. That one is optional and has nothing to do with owning the game. It is for [friends](/help/friends) and [shared packs](/help/share-a-pack).
 {{#accounts}}
 
 ## Your Portal account

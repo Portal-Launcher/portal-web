@@ -1,0 +1,51 @@
+title: Your profile, badges and lifetime hours
+section: Accounts and friends
+description: What is on your profile, who can see each part, how your lifetime hours are counted, and how to follow, compare, block or report somebody.
+keywords: profile, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
+needs: accounts
+---
+Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs.
+
+## Who can see it
+
+Everything about you starts at **Friends only**. Press **Edit** on it to choose for each part: everybody, friends, or nobody. Only what you set to everybody can be seen by people you don't know.
+
+What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. Before your profile goes to your friends for the first time, Portal tells you, and you can choose then.
+
+People who are not your friends see your public numbers as they were last Monday, and rounded. So nobody can tell from them when you are playing.
+
+## Your hours
+
+The large number is all the Minecraft that Portal can find: every session it timed, what your instances had counted before that, and worlds you brought with you. **Where these hours come from** opens the parts.
+
+- An hour counts once. Copying an instance, restoring it or playing on two PCs does not count it again.
+- Deleting an instance does not take its hours away.
+- When Portal can't be sure an hour is yours, it asks you and leaves it out until you say.
+- Time you played in Minecraft's own launcher is only counted if you let Portal read that folder. It reads and changes nothing.
+
+It can't find what was played on another PC without Portal, or in worlds that are gone.
+
+**Hands on the game** and **Away** say how much of the time you were there. Away starts five minutes after your last key, click or stick, or while another window is in front. A fishing farm you watch over is still time you played, so both are counted, and only you see the difference.
+
+## Badges
+
+Portal gives badges and nobody can give one to themselves. **Early supporter** is for people who were here when Portal was new. **Staff** is for people who make or look after Portal, and everybody can see it. If somebody says they are from Portal and has no staff badge, don't believe them.
+
+## Capes and names
+
+Your capes come from Minecraft itself. Portal shows other people the ones you own if you allow it. For somebody who doesn't use Portal, it can only show the cape they are wearing.
+
+Mojang no longer tells anybody which names an account had. Portal shows the ones it has seen since you began to use it. **Look up on NameMC** opens a page in your browser, and NameMC then knows which player you looked up. Portal asks NameMC nothing itself.
+
+## Follow somebody
+
+**Follow** is for people who aren't your friends. You see what they made public, such as their reviews, and nothing more. They can see who follows them and can remove anybody.
+
+## Compare
+
+Press **Compare** on a friend's profile. They are asked, and nothing is compared until they say yes. Portal then shows what each of you is good at, and what you did together. If you both play the same pack, you can compare that pack too. Either of you can stop at any time.
+
+## If somebody bothers you
+
+- **Block** ends the friendship, following and comparing. Neither of you sees the other's profile or reviews. They are not told.
+- **Report** is for what somebody wrote on their profile. The owner of Portal reads every report, and the person is not told who sent it. A text that three people reported is hidden until then.

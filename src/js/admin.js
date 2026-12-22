@@ -6,6 +6,7 @@ import { $, $$, ago, ask, clock, count, h, hold, leave, loader, span, tabKeys } 
 import { columns, line } from "./_plot.js";
 import { face } from "./_face.js";
 import { shelf } from "./_shelf.js";
+import { profiles } from "./_profiles.js";
 
 const note = (text = "") => {
   $("[data-note]").textContent = text;
@@ -746,6 +747,13 @@ const ACTIONS = {
   review_mute: "Stopped from writing reviews:",
   maker_give: "Named as maker:",
   maker_take: "No longer a maker:",
+  badge_give: "Gave a badge:",
+  badge_take: "Took back a badge:",
+  badge_rule: "Changed who has the Early supporter badge",
+  words_keep: "Kept the profile text of",
+  words_clear: "Removed the profile text of",
+  mute: "Stopped from writing on their profile:",
+  unmute: "May write on their profile again:",
   search: "Searched for",
   inspect: "Looked into the account of",
   "stats.view": "Looked at the statistics of",
@@ -756,11 +764,13 @@ const ACTIONS = {
   stats: "Looked at the player base",
   retention: "Looked at who comes back",
 };
-let discover = null;
+let discover = null,
+  persons = null;
 const ACCOUNT_ACTIONS = new Set(["suspend", "unsuspend", "inspect", "stats.view"]);
 
 const load = {
   discover: () => (discover ??= shelf({ call, stamp, changed: () => seen.delete("log") }))(),
+  profiles: () => (persons ??= profiles({ call, stamp, changed: () => seen.delete("log") }))(),
   stats: () => stats(),
   async overview() {
     overview(await call("/admin/overview"));
@@ -910,9 +920,26 @@ function said(a) {
       h("span", { class: "said__end" }, what.slice(cut + 1), account(a.target)),
     );
   }
+  // a badge, and whose: "early 0123…"; for its rule, the day accounts must be older than
+  const badge = a.target.match(/^(early|staff) ([0-9a-f]{32}|\d+)$/);
+  if (badge) {
+    const name = badge[1] === "staff" ? "Staff" : "Early supporter";
+    if (a.action !== "badge_rule") return h("span", { class: "said" }, what, name, account(badge[2]));
+    return h(
+      "span",
+      { class: "said" },
+      what,
+      h(
+        "span",
+        { class: "muted" },
+        badge[2] === "0" ? "nobody by age any more" : `accounts from before ${short(new Date(+badge[2]).toISOString().slice(0, 10))}`,
+      ),
+    );
+  }
   // an account and what it was about
   const [first, ...rest] = a.target.split(" ");
-  if (/^[0-9a-f]{32}$/.test(first)) return h("span", { class: "said" }, what, account(first), h("span", { class: "muted" }, rest.join(" ")));
+  if (/^[0-9a-f]{32}$/.test(first))
+    return h("span", { class: "said" }, what, account(first), h("span", { class: "muted" }, rest.join(" ")));
   return h("span", { class: "said" }, what, h("span", {}, a.target));
 }
 // Looks one after another by the same admin at the same person on the same day are one line: "3 times".

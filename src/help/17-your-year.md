@@ -43,7 +43,7 @@ Open it at [your year](/stats). You need to be signed in: see [Your Portal accou
 
 ## Turn it off or on
 
-- **In the launcher:** **Settings**, then **Portal account**, then **Keep my play statistics**.
+- **In the launcher:** **Settings**, then **Account**, then **Keep my play statistics**.
 - **On this website:** **Play statistics** on [your account page](/account), under **Privacy**, or the button at the bottom of [your year](/stats).
 {{#release.asksStatistics}}- **While installing:** turn off **Play statistics** in the installer's **Options**, or clear **Play statistics** on the full installer's **Components** page. Portal then turns them off on your account the first time it signs in, before anything is sent.{{/release.asksStatistics}}
 
@@ -53,6 +53,6 @@ An account made before Portal 2.1.0 keeps the choice it had, so its statistics s
 
 ## Delete what was gathered
 
-Press **Delete my statistics** at the bottom of [your year](/stats), or **Remove my statistics** in the launcher's **Portal account** settings. Every year gathered so far is removed, and this cannot be undone. The switch decides whether new ones are kept, so turn it off as well to stop.
+Press **Delete my statistics** at the bottom of [your year](/stats), or **Remove my statistics** in the launcher, in **Settings** under **Account**. Every year gathered so far is removed, and this cannot be undone. The switch decides whether new ones are kept, so turn it off as well to stop.
 
 Deleting your whole account removes your statistics too. See [Download or delete your account data](/help/account-data).

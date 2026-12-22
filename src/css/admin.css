@@ -69,3 +69,13 @@
 .pick__reports strong { color: var(--text); font-weight: 600; } .pick__reports .tag { margin-left: 8px; }
 .pick__review .card__go { flex-wrap: wrap; }
 @media (max-width: 640px) { .pick__item { flex-wrap: wrap; } .pick__item > div { flex-basis: 60%; } .pick__dates { grid-template-columns: minmax(0, 1fr); } }
+
+/* the Profiles tab: a badge as large as it deserves, its words beside it */
+.badge { position: relative; }
+.badge__art { float: left; width: 96px; height: 96px; margin: -4px 20px 12px -6px; }
+.badge__head { min-height: 96px; }
+.badge__head p { max-width: 62ch; }
+.badge .pick__form { clear: both; }
+.badge__give { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.badge__give .field { flex: 0 1 220px; }
+@media (max-width: 640px) { .badge__art { width: 72px; height: 72px; margin-right: 14px; } .badge__head { min-height: 72px; } }

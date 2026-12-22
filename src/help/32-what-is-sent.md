@@ -58,7 +58,7 @@ This applies once you are signed in to Modrinth. Without a Modrinth sign-in, nob
 - **That Portal is open.** Always, while you are signed in.
 - **The name of the instance you are playing.** On by default. Turn off **What I am playing** in **Settings**, under **Sharing and privacy**. Friends then only see that you are online.
 
-To not be seen at all, sign out of Modrinth, on the Friends page or in **Settings**, under **Accounts**.
+To not be seen at all, sign out of Modrinth, on the Friends page or in **Settings**, under **Account**.
 
 ## What Portal adds to the game
 
@@ -95,6 +95,9 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. |
 | Reviews | What you answered, your words, who may read them, how long you had played and on which version. An answer nobody may read is kept too, because it counts in the rating. Who you marked as helpful or reported is kept, and not shown to others. |
 | Creators you follow | The list, so it is the same on all your PCs. |
+| Your profile | What you wrote, who may see each part, your badges, the names and capes Portal has seen, and a summary for your friends: lifetime hours for each year, your firsts, what you do most, and the packs you play most. The summary is sent every third day at most, and never says which hours you were away. See [Your profile](/help/your-profile). |
+| People | Who you follow, who follows you, and whom you agreed to compare with. |
+| Reports | If you report what somebody wrote: what it said, why, and that it was you. The person is not told. |
 | Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Also how long the game took to start, how much memory and which Java it was given, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. For a crash: its exit code, the mod the crash report blamed and whether Fix it worked. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
 
 Friends who join each other's world connect directly, so they can see each other's IP address. If a direct connection is not possible, the launcher may use a relay run by Cloudflare.
