@@ -158,33 +158,36 @@ const CHIPS = [
   ["Apple M2", 33],
 ];
 const rows2 = (list) => list.map(([key, n]) => ({ key, n }));
-// of how many people at least one start was counted: never more than there are
-const hitBy = (people, starts, rate) => Math.round(people * (1 - (1 - (rate ?? 0) / 100) ** (starts / people)));
 // people, share that crashed, seconds to start; the last ones too few to say
 const hard = (list, few = 0) => ({
-  rows: list.map(([key, people, rate, seconds, starts = people * 23]) => ({
+  rows: list.map(([key, people, rate, seconds, starts = people * 14]) => ({
     key,
     people,
     starts,
-    hit: hitBy(people, starts, rate),
-    down: Math.round(starts / 900),
+    // the crashes of one person come together
+    hit: Math.round(people * (1 - (1 - (rate ?? 0) / 100) ** ((starts / people) * 0.6))),
     rate,
     seconds,
   })),
   few,
 });
+// starts during which the whole PC went off
+const off = (list, down) => ({ ...list, rows: list.rows.map((r) => ({ ...r, down: down[r.key] ?? 0 })) });
 const HARDWARE = {
-  gpu: hard(
-    [
-      ["NVIDIA GeForce RTX 3060", 141, 2.8, 13],
-      ["NVIDIA GeForce RTX 4060", 122, 2.5, 11],
-      ["NVIDIA GeForce GTX 1650", 87, 3.4, 19],
-      ["AMD Radeon RX 6600", 71, 3.1, 14],
-      ["Intel UHD Graphics 620", 58, 9.6, 41],
-      ["Apple M2", 33, 2.1, 12],
-      ["AMD Radeon RX 580", 6, null, null, 44],
-    ],
-    61,
+  gpu: off(
+    hard(
+      [
+        ["NVIDIA GeForce RTX 3060", 141, 2.8, 13],
+        ["NVIDIA GeForce RTX 4060", 122, 2.5, 11],
+        ["NVIDIA GeForce GTX 1650", 87, 3.4, 19],
+        ["AMD Radeon RX 6600", 71, 3.1, 14],
+        ["Intel UHD Graphics 620", 58, 9.6, 41],
+        ["Apple M2", 33, 2.1, 12],
+        ["AMD Radeon RX 580", 6, null, null, 44],
+      ],
+      61,
+    ),
+    { "Intel UHD Graphics 620": 3, "NVIDIA GeForce RTX 4060": 1 },
   ),
   cpu: hard(
     [
@@ -195,24 +198,13 @@ const HARDWARE = {
     ],
     74,
   ),
-  launcher: hard([
-    ["2.3.0", 1204, 3.1, 14],
-    ["2.2.0", 488, 3.4, 15],
-    ["2.1.1", 97, 4.9, 17],
-  ]),
-  // which Java the game ran on, with what it ran
-  javaGame: hard([
-    ["21 1.21.1 fabric", 398, 2.1, 11],
-    ["17 1.20.1 forge", 369, 5.7, 48],
-    ["8 1.12.2 forge", 91, 9.4, 63],
-  ]),
   game: hard(
     [
       ["1.21.1 fabric", 402, 2.2, 11],
       ["1.20.1 forge", 377, 5.9, 48],
       ["1.21.1 neoforge", 214, 4.1, 39],
       ["26.1 vanilla", 160, 1.1, 8],
-      ["1.12.2 forge", 61, 7.4, 55],
+      ["1.12.2 forge", 61, 8.9, 55],
       ["1.7.10 forge", 19, 6.6, 33],
     ],
     22,
@@ -225,7 +217,7 @@ const HARDWARE = {
   java: hard([
     ["21", 1201, 3, 15],
     ["17", 644, 4.4, 31],
-    ["8", 122, 7.1, 50],
+    ["8", 84, 7.0, 52],
   ]),
   ram: hard([
     ["16", 902, 3.4, 18],
@@ -238,20 +230,26 @@ const HARDWARE = {
     ["8", 402, 2.8, 22],
     ["2", 77, 8.8, 25],
   ]),
+  // which Java the game ran on, with what it ran
+  javaGame: hard([
+    ["21 1.21.1 fabric", 398, 2.1, 11],
+    ["17 1.20.1 forge", 369, 5.7, 48],
+    ["8 1.12.2 forge", 61, 8.9, 55],
+  ]),
+  launcher: hard(
+    [
+      ["2.2.0", 612, 3.1, 15],
+      ["2.1.2", 1180, 4.2, 18],
+      ["2.1.1", 240, 4.6, 19],
+    ],
+    3,
+  ),
   server: {
     rows: [
       ["1.21.1 fabric", 201, 98.7],
       ["1.20.1 forge", 166, 97.2],
       ["1.12.2 forge", 24, 61.4],
-    ].map(([key, people, rate]) => ({
-      key,
-      people,
-      starts: people * 9,
-      hit: hitBy(people, people * 9, rate),
-      rate,
-      seconds: null,
-      down: 0,
-    })),
+    ].map(([key, people, rate]) => ({ key, people, starts: people * 9, hit: Math.round((people * 9 * rate) / 100), rate, seconds: null })),
     few: 4,
   },
 };
@@ -279,8 +277,8 @@ function account(id) {
   return {
     account: { id, prefs: { stats: true, help: yes, names: yes ? (kind === 3 ? null : true) : null } },
     devices: [
-      { device: yes ? "Windows PC" : null, created: ago(20), used: ago(0.1), pc: yes ? pc : null },
-      ...(kind === 0 ? [{ device: yes ? "Linux PC" : null, created: ago(9), used: ago(3), pc: null }] : []),
+      { device: "Windows PC", created: ago(20), used: ago(0.1), pc: yes ? pc : null },
+      ...(kind === 0 ? [{ device: "Linux PC", created: ago(9), used: ago(3), pc: null }] : []),
     ],
     vault: { counted: { plays: kind === 1 ? 0 : 60 } },
   };
@@ -300,9 +298,9 @@ function admin(days) {
     rows.push({
       day: iso(t),
       active,
-      // whoever was active and also played; the oldest days are from before that was counted
-      players: i > 24 ? null : Math.round(active * 0.84),
       new: Math.round((14 + r() * 10) * growth * (wd === 6 ? 1.5 : 1)),
+      // whoever was active and also played; not known before the service counted them
+      players: i > 24 ? null : Math.round(active * 0.72),
       plays,
       seconds: Math.round(plays * (3400 + r() * 1400)),
       // two in three help make Portal better: only their games say whether they crashed
@@ -361,12 +359,12 @@ function admin(days) {
       ...Object.fromEntries(Object.entries(SETUP).map(([k, list]) => [k, share(list, playerDays)])),
     },
     hardware: HARDWARE,
-    hardwareSince: rows[0].day,
+    hardwareSince: `${rows[0].day.slice(0, 7)}-01`,
     pcs: {
       people: 1912,
       gpu: { rows: rows2(CARDS), few: 61 },
       cpu: { rows: rows2(CHIPS), few: 74 },
-      ram: { rows: rows2(SETUP.ram), few: 3 },
+      ram: { rows: rows2(SETUP.ram).map((r) => ({ ...r, n: r.n * 19 })), few: 3 },
     },
     start: { signedIn: 412, instance: 371, play: 338, up: 311, stopped: { java: 4, download: 9, crash: 7, account: 3, cancelled: 4 } },
     launch: [4, 8, 12, 16, 20, 30, 45, 60, 90].map((s, i) => ({
@@ -458,7 +456,7 @@ function player(id, year) {
         });
       }
     }
-    days.push({ day: Math.round((t - start) / DAY) + 1, seconds: daySec, plays: n });
+    days.push({ day: iso(t), seconds: daySec, plays: n });
   }
   const top = (m) => [...m.values()].sort((a, b) => b.seconds - a.seconds);
   // every third player does not help make Portal better: nothing says that a game of theirs crashed
@@ -505,6 +503,21 @@ function player(id, year) {
         shader: r() > 0.5 ? "Complementary Reimagined" : "",
         created: start + Math.round(r() * 200) * DAY,
         updated: last - Math.round(r() * 30) * DAY,
+        played: {
+          seconds: Math.round(p.seconds ?? 90000 / (i + 1)),
+          plays: 40 - i * 9,
+          crashes: i ? 1 : 3,
+          fixed: 1,
+          launchMs: 14200 + i * 6100,
+          memoryMb: 6144,
+          last: Date.now() - (i * 6 + 1) * DAY,
+          hosts: i ? [] : [{ host: "mc.hypixel.net", plays: 5 }],
+        },
+        modList: ["Sodium", "Lithium", "Iris Shaders", "Fabric API", "Mod Menu", "Jade"].map((t) => ({
+          key: `modrinth:${t.toLowerCase()}`,
+          version: "",
+          title: t,
+        })),
       })),
       uses: Object.fromEntries(USES.map(([k, w]) => [k, Math.round(w * r() * 2)]).filter(([, n]) => n)),
       crashes: crashes.slice(-20).reverse(),

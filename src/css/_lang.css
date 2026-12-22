@@ -27,15 +27,13 @@
 /* a phone's bar has room for the three tools a thumb needs; the footer still has every language */
 @media (max-width: 460px) { .bar__lang { display: none; } }
 /* between a phone and a full bar the English has no room for it either */
-@media (min-width: 861px) and (max-width: 1010px) { html[lang="en"] .bar__lang { display: none; } }
+@media (min-width: 861px) and (max-width: 1120px) { html[lang="en"] .bar__lang { display: none; } }
 /* longer words fill the bar sooner. The two links that leave the site are in the footer as well, and an icon says the rest. */
 @media (min-width: 861px) and (max-width: 1100px) {
   html:not([lang="en"]) :is(.bar__nav a[rel="noopener"], .bar__tool > span:not(.face)) { display: none; }
 }
-@media (max-width: 460px) {
-  html:not([lang="en"]) .bar .btn { width: 34px; padding: 0; } html:not([lang="en"]) .bar .btn span { display: none; }
-}
 @media (max-width: 365px) { html:not([lang="en"]) .bar__nav a[data-nav][href$="/guides"] { display: none; } }
+@media (max-width: 430px) { html[lang="ru"] .bar__nav a[data-nav][href$="/guides"] { display: none; } }
 /* the changelog's release notes are GitHub's own English, and a translated page says so above them */
 .rels__note { color: var(--muted); font-size: 15px; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 /* a translated legal page says at its head that the English is the one that applies */

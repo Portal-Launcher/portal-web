@@ -1,4 +1,4 @@
-source: 759867a5
+source: df33eb38
 title: À propos de Portal
 seo: À propos de Portal Launcher et de la personne qui le fait
 keywords: qui a fait, qui fait, créateur, auteur, développeur, zambied, contact, e-mail, open source, gratuit, don, faire un don, entreprise, discord
@@ -34,8 +34,8 @@ css: pages
 
 <h2 id="signing">Signature de code</h2>
 {{#config.signPath}}<p>Signature de code gratuite fournie par <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificat de la <a class="link" href="https://signpath.org">SignPath Foundation</a>. Quels fichiers sont signés, comment une version est compilée, et comment j’approuve chacune : tout est dans la <a class="link" href="/code-signing">politique de signature de code</a>.</p>{{/config.signPath}}
-{{^config.signed}}<p>Les versions ne sont pas encore signées, donc Windows SmartScreen demande avant de lancer l’installateur. Ce que vous pouvez vérifier dès aujourd’hui vaut mieux qu’un nom : chaque version depuis la 1.0.6 est compilée publiquement par GitHub Actions à partir d’un commit que vous pouvez lire, et chaque fichier en porte une trace signée, appelée attestation de provenance de compilation. <a class="link" href="/help/check-your-download">Vérifiez votre téléchargement</a></p>{{/config.signed}}
-{{#config.signed}}<p>Chaque version depuis la 1.0.6 est aussi compilée publiquement par GitHub Actions à partir d’un commit que vous pouvez lire, et chaque fichier en porte une trace signée, appelée attestation de provenance de compilation. <a class="link" href="/help/check-your-download">Vérifiez votre téléchargement</a></p>{{/config.signed}}
+{{^config.signed}}<p>Les versions ne sont pas encore signées, donc Windows SmartScreen demande avant de lancer l’installateur. Ce que vous pouvez vérifier dès aujourd’hui vaut mieux qu’un nom : chaque version depuis la 1.0.6 est compilée publiquement par GitHub Actions à partir d’un commit que vous pouvez lire, et chaque téléchargement complet en porte une trace signée, appelée attestation de provenance de compilation. Le petit installateur a, lui, une somme de contrôle sur la <a class="link" href="/download">page de téléchargement</a>. <a class="link" href="/help/check-your-download">Vérifiez votre téléchargement</a></p>{{/config.signed}}
+{{#config.signed}}<p>Chaque version depuis la 1.0.6 est aussi compilée publiquement par GitHub Actions à partir d’un commit que vous pouvez lire, et chaque téléchargement complet en porte une trace signée, appelée attestation de provenance de compilation. Le petit installateur a, lui, une somme de contrôle sur la <a class="link" href="/download">page de téléchargement</a>. <a class="link" href="/help/check-your-download">Vérifiez votre téléchargement</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="Portal en bref">
 <dl>
