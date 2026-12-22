@@ -392,7 +392,10 @@ function machines(info, setup) {
       info.devices.length > 1 ? "Their PCs" : "Their PC",
       why,
       facts(
-        info.devices.map((d) => [h("span", { class: "as-written" }, d.device || "A PC"), d.used ? ago(d.used) : "Not known", "last used"]),
+        info.devices.map((d) => [
+          h("span", { class: "as-written" }, d.device || "A PC"),
+          d.used ? `Last used ${ago(d.used)}` : "Not used yet",
+        ]),
       ),
     );
   return h(
