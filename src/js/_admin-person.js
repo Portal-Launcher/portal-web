@@ -35,6 +35,7 @@ import {
   lastDay,
   playing,
 } from "./_admin-kit.js";
+import { STOPPED, cardsOf } from "./_admin-hardware.js";
 import { here } from "./_admin-today.js";
 
 const PLACE = { single: "Their own worlds", server: "Servers", realms: "Realms", lan: "LAN" };
@@ -109,6 +110,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
       () => {},
     );
     head.append(h("div", { class: "person__who" }, h("p", { class: "person__tags" }, status), about, h("p", { class: "mono" }, u.id)), act);
+    const account = h("div", {}, empty("Looking at their account."));
     box.replaceChildren(
       head,
       ...(years.length > 1
@@ -122,42 +124,49 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
           ]
         : []),
       main,
-      held(u),
+      account,
       story(u, logOf),
     );
-    let y;
-    try {
-      y = shaped(await call(`/admin/users/${u.id}/stats/${year}`, { quiet: [403, 404] }), "days:list");
-    } catch (e) {
-      if (t !== turn) return;
-      main.replaceChildren(
-        part(
-          "Their PC",
-          null,
-          empty(
-            e.code === "stats_off"
-              ? "They keep no statistics, so there is nothing about their PC or what they play."
-              : e.code === "empty"
-                ? "They keep statistics, but their launcher has sent nothing yet."
-                : e.message,
-          ),
-        ),
-      );
-      return;
-    }
+    // Both are written to the log, once an hour at most. Their PCs come with the account, so that they show for
+    // somebody who has not played too. Nothing of one person is drawn once another was opened.
+    const [info, played] = await Promise.all([
+      call(`/admin/users/${u.id}`).catch(() => null),
+      call(`/admin/users/${u.id}/stats/${year}`, { quiet: [403, 404] })
+        .then((r) => ({ y: shaped(r, "days:list") }))
+        .catch((e) => ({ e })),
+    ]);
     if (t !== turn) return;
     changed("log");
-    const a = y.admin ?? {};
-    if (a.country) about.append(` ${region(a.country)}.`);
-    main.replaceChildren(...theirs(u, y, a, year));
-    copy.hidden = false;
+    account.replaceChildren(info ? held(info) : part("Their account", null, empty("It could not be read just now.")));
+    const { y, e } = played,
+      a = y?.admin ?? {},
+      newest = [...(info?.devices ?? [])].filter((d) => d.pc).sort((p, q) => (q.pc.updated ?? 0) - (p.pc.updated ?? 0))[0]?.pc,
+      setup = { ...a.setup, ...newest },
+      where = a.country ?? newest?.country;
+    if (where) about.append(` ${region(where)}.`);
+    copy.hidden = !setup.launcher && !y;
     copy.onclick = async () => {
-      await navigator.clipboard.writeText(summary(u, y, a)).then(
+      await navigator.clipboard.writeText(summary(setup, a)).then(
         () => (copy.textContent = "Copied"),
         () => (copy.textContent = "Could not copy"),
       );
       setTimeout(() => (copy.textContent = "Copy for support"), 2500);
     };
+    if (e) {
+      // no games ever is not the same as none kept: statistics that were deleted leave none either
+      const never = info?.vault?.counted?.plays === 0 && info.devices?.length && !info.devices.some((d) => d.pc?.steps?.up);
+      const said =
+        e.code === "stats_off"
+          ? "They keep no statistics, so there is nothing about what they play."
+          : e.code === "empty"
+            ? never
+              ? "They haven't played yet."
+              : "No games recorded. Their launcher has sent nothing yet."
+            : e.message;
+      main.replaceChildren(machines(info) ?? "", part("What they play", null, empty(said)));
+      return;
+    }
+    main.replaceChildren(...[machines(info, a.setup ?? {}), ...theirs(y, a, year)].filter(Boolean));
   }
 
   async function setSuspended(u) {
@@ -183,64 +192,48 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
     return true;
   }
 
-  // What each part of the service holds about the account. Asked for by a press, because asking is written down.
-  function held(u) {
-    const out = h("div", {}),
-      b = h("button", { class: "btn btn--sm", type: "button" }, "Look into their account");
-    b.addEventListener(
-      "click",
-      hold(b, async () => {
-        const r = await call(`/admin/users/${u.id}`).catch(() => null);
-        if (!r) return;
-        changed("log");
-        b.remove();
-        const p = r.account?.prefs ?? {},
-          hub = r.hub ?? {},
-          v = r.vault,
-          yes = (x) => (x ? "Yes" : "No"),
-          full = v && Object.entries(v.budgets ?? {}).filter(([k, most]) => typeof v.spent?.[k] === "number" && v.spent[k] / most >= 0.8);
-        out.replaceChildren(
-          pair(
-            facts(
-              [
-                ["Keeps statistics", yes(p.stats)],
-                ["Helps make Portal better", yes(p.help ?? p.stats)],
-                ["Friends", count(hub.friends ?? 0)],
-                ["Requests sent and waiting", `${count(hub.requestsSent ?? 0)} and ${count(hub.requestsWaiting ?? 0)}`],
-                ["Has blocked", many(hub.blocks ?? 0, "person", "people")],
-                [
-                  "World open now",
-                  hub.world ? `Since ${ago(hub.world.opened)}${hub.world.connected ? "" : ", but its launcher is gone"}` : "No",
-                ],
-                ["Being deleted", r.account?.leaving ? "Yes" : null],
-              ].filter(([, x]) => x != null),
-            ),
-            facts([
-              ...(r.sessions ?? []).map((s) => [
-                `Signed in on ${s.kind === "web" ? "the website" : "a launcher"}`,
-                s.n > 1 ? `${count(s.n)} times` : "Once",
-                s.used && `last used ${ago(s.used)}`,
-              ]),
-              ["Live connections", count(hub.lines?.length ?? 0), hub.lines?.[0]?.heard && `last heard ${ago(hub.lines[0].heard)}`],
-              ["Relay passes handed out", count(hub.relay?.length ?? 0)],
-              v && ["Kept for them", bytes(v.stored ?? 0), v.documents?.length ? `${many(v.documents.length, "synced document")}` : null],
-              v && [
-                "Used up today",
-                full.length ? full.map(([k]) => k).join(", ") : "Nothing",
-                full.length ? "over 80% of a daily limit" : null,
-              ],
-              v?.closed && ["Their storage", "Closed"],
-            ]),
-          ),
-        );
-      }),
-    );
-    out.append(b);
-    return part(
-      "Their account",
-      "Sign-ins, connections and limits, for when somebody is stuck. Nothing of what they synced. Looking is written to the log.",
-      out,
-    );
+  // What each part of the service holds about the account, for when somebody is stuck.
+  function held(r) {
+    const p = r.account?.prefs ?? {},
+      hub = r.hub ?? {},
+      v = r.vault,
+      yes = (x) => (x ? "Yes" : "No"),
+      full = v && Object.entries(v.budgets ?? {}).filter(([k, most]) => typeof v.spent?.[k] === "number" && v.spent[k] / most >= 0.8);
+    return more("Their account", () => [
+      h("p", { class: "bit__about" }, "Sign-ins, connections and limits, for when they are stuck. Nothing of what they synced."),
+      pair(
+        facts(
+          [
+            ["Keeps statistics", yes(p.stats)],
+            ["Helps make Portal better", yes(p.help ?? p.stats)],
+            ["Friends", count(hub.friends ?? 0)],
+            ["Requests sent and waiting", `${count(hub.requestsSent ?? 0)} and ${count(hub.requestsWaiting ?? 0)}`],
+            ["Has blocked", many(hub.blocks ?? 0, "person", "people")],
+            [
+              "World open now",
+              hub.world ? `Since ${ago(hub.world.opened)}${hub.world.connected ? "" : ", but its launcher is gone"}` : "No",
+            ],
+            ["Being deleted", r.account?.leaving ? "Yes" : null],
+          ].filter(([, x]) => x != null),
+        ),
+        facts([
+          ...(r.sessions ?? []).map((s) => [
+            `Signed in on ${s.kind === "web" ? "the website" : "a launcher"}`,
+            s.n > 1 ? `${count(s.n)} times` : "Once",
+            s.used && `last used ${ago(s.used)}`,
+          ]),
+          ["Live connections", count(hub.lines?.length ?? 0), hub.lines?.[0]?.heard && `last heard ${ago(hub.lines[0].heard)}`],
+          ["Relay passes handed out", count(hub.relay?.length ?? 0)],
+          v && ["Kept for them", bytes(v.stored ?? 0), v.documents?.length ? `${many(v.documents.length, "synced document")}` : null],
+          v && [
+            "Used up today",
+            full.length ? full.map(([k]) => k).join(", ") : "Nothing",
+            full.length ? "over 80% of a daily limit" : null,
+          ],
+          v?.closed && ["Their storage", "Closed"],
+        ]),
+      ),
+    ]);
   }
   function story(u, logOf) {
     const out = h("div", {});
@@ -251,13 +244,12 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
 }
 
 // ---- their statistics ----
-function theirs(u, y, a, year) {
-  const st = a.setup ?? {},
-    crashes = a.crashes ?? [],
+function theirs(y, a, year) {
+  const crashes = a.crashes ?? [],
     // the games that say how they ended: only those of somebody who helps make Portal better do
     told = Object.values(y.ended ?? {}).reduce((t, n) => t + n, 0),
     silent = !told && !crashes.length,
-    out = [pc(st)];
+    out = [];
   if (!y.plays) {
     out.push(part(`Played in ${year}`, null, empty(`No games that Portal knows of in ${year}.`)));
     if (listOf(a.uses).length) out.push(part("What they use", "In the launcher, this year.", uses(a)));
@@ -375,26 +367,82 @@ const uses = (a) =>
     rows: listOf(a.uses),
   });
 
-/* The PC as it was last sent: the two parts people ask about large, the rest beside them. The service gives the
-   processor's threads and who made the graphics card; `cpu` and `gpus` ([{name, used}]) are their names, for when it
-   gives those too. */
-function pc(st) {
-  const cards = st.gpus?.length ? st.gpus : st.gpuName ? [{ name: st.gpuName }] : st.gpu ? [{ name: `${maker(st.gpu)} graphics` }] : [],
-    cpu = st.cpu ?? st.cpuName,
+/* Every PC somebody is signed in on, the one they used last first and large, whether they have played or not. `info` is
+   the account as the service holds it; one from before it kept each PC names none, and then there is only what came
+   with the games of a year (`setup`). A PC is known only of those who help make Portal better. */
+function machines(info, setup) {
+  const prefs = info?.account?.prefs ?? {};
+  if (!info?.devices) return setup ? pc(setup) : null;
+  const known = info.devices.filter((d) => d.pc).sort((p, q) => (q.pc.updated ?? 0) - (p.pc.updated ?? 0)),
+    first = known[0],
+    // what is known of the others before what is not
+    others = [...known.slice(1), ...info.devices.filter((d) => !d.pc)],
+    when = (d) => [d.used && `last used ${ago(d.used)}`, d.created && `signed in ${ago(d.created)}`].filter(Boolean).join(", "),
+    // why there is nothing about a PC
+    why = prefs.help === true ? "Its launcher has sent nothing about it yet." : "They don't share what kind of PC it is.",
+    unnamed =
+      prefs.names === true
+        ? "The names of its parts have not come yet."
+        : prefs.names === false
+          ? "They said no to naming its parts."
+          : "They have not been asked yet whether its parts may be named.";
+  if (!info.devices.length) return part("Their PC", null, empty("They are not signed in on any PC now."));
+  if (!first)
+    return part(
+      info.devices.length > 1 ? "Their PCs" : "Their PC",
+      why,
+      facts(
+        info.devices.map((d) => [h("span", { class: "as-written" }, d.device || "A PC"), d.used ? ago(d.used) : "Not known", "last used"]),
+      ),
+    );
+  return h(
+    "div",
+    {},
+    // the Java of the game played last comes with the games, not with the PC
+    pc({ java: setup?.java, ...first.pc }, { about: [first.device, when(first)].filter(Boolean).join(", "), unnamed }),
+    others.map((d) =>
+      d.pc
+        ? more(`${d.device || "Another PC"}, ${when(d)}`, () => [pc(d.pc, { title: d.device || "Another PC", unnamed })])
+        : h("p", { class: "pc__other" }, h("b", { class: "as-written" }, d.device || "Another PC"), ` ${when(d)}. ${why}`),
+    ),
+  );
+}
+// how somebody whose game never opened got as far as they did
+const stuck = (steps) =>
+  !steps || steps.up
+    ? null
+    : steps.stopped
+      ? `No game has opened on it yet. Last time: ${lower(STOPPED[steps.stopped] ?? steps.stopped)}.`
+      : steps.play
+        ? "They pressed Play, and no game has opened on it yet."
+        : steps.instance
+          ? "They made an instance, and have not pressed Play yet."
+          : "They have not made an instance on it yet.";
+// the first letter small, unless the word is a name
+const lower = (t) => (/^(It|They|Not|No|Something|The|A) /.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+
+/* One PC: the two parts people ask about large, the rest beside them. */
+function pc(st, { title = "Their PC", about, unnamed } = {}) {
+  const cards = cardsOf(st),
+    cpu = st.cpu || st.cpuName,
+    no = stuck(st.steps),
+    named = cpu || st.gpus?.length,
     // threads alone say little: until a processor has a name, memory has its place
     rest = [
       cpu ? ["Memory", st.ramGb && `${st.ramGb} GB`] : ["Processor", st.cores && `${st.cores} threads`],
       ["System", st.osBuild && system(String(st.osBuild))],
       ["Launcher", st.launcher],
       ["Java", st.java],
-      ["Screens", st.displays && `${st.displays} at ${Math.round((st.scale ?? 1) * 100)}%`],
+      ["Screens", st.displays && `${st.displays} at ${Math.round((st.scale || 1) * 100)}%`],
     ].filter(([, v]) => v);
-  if (!cards.length && !cpu && !st.ramGb && !rest.some(([, v]) => v))
-    return part("Their PC", null, empty("Their launcher has not sent anything about their PC."));
+  if (!cards.length && !cpu && !st.ramGb && !rest.length)
+    return part(title, about, empty("Their launcher has not sent anything about this PC."));
   return h(
     "section",
     { class: "card pc" },
-    h("h2", {}, "Their PC"),
+    h("h2", {}, title),
+    about && h("p", { class: "pc__about as-written" }, about),
+    no && h("p", { class: "pc__stuck" }, no),
     h(
       "div",
       { class: "pc__in" },
@@ -405,19 +453,20 @@ function pc(st) {
           "div",
           {},
           h("dt", {}, cpu ? "Processor" : "Memory"),
-          h("dd", {}, cpu ?? (st.ramGb ? `${st.ramGb} GB` : "Not sent"), cpu && st.cores ? h("small", {}, `${st.cores} threads`) : null),
+          h("dd", {}, cpu || (st.ramGb ? `${st.ramGb} GB` : "Not sent"), cpu && st.cores ? h("small", {}, `${st.cores} threads`) : null),
         ),
         h(
           "div",
           {},
           h("dt", {}, cards.length > 1 ? "Graphics cards" : "Graphics"),
           ...(cards.length
-            ? cards.map((c) => h("dd", {}, c.name, cards.length > 1 && c.used ? h("small", {}, "the game used this one") : null))
+            ? cards.map((c) => h("dd", {}, c.name, cards.length > 1 && c.used ? h("small", {}, "the game runs on this one") : null))
             : [h("dd", {}, "Not sent")]),
         ),
       ),
       facts(rest),
     ),
+    unnamed && !named && h("p", { class: "pc__note" }, unnamed),
   );
 }
 
@@ -601,9 +650,8 @@ function calendar(y) {
 }
 
 // What to paste into a support thread: their setup and their last crash, and no ID
-function summary(u, y, a) {
-  const st = a.setup ?? {},
-    c = a.crashes?.[0],
+function summary(st, a) {
+  const c = a.crashes?.[0],
     cards = (st.gpus ?? []).map((g) => g.name + (g.used ? " (used by the game)" : "")).join(", ");
   return [
     `Portal ${st.launcher ?? "not known"}${st.osBuild ? `, ${system(String(st.osBuild))}` : ""}`,

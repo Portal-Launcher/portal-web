@@ -140,6 +140,138 @@ const SETUP = {
   ],
 };
 
+const CARDS = [
+  ["NVIDIA GeForce RTX 3060", 141],
+  ["NVIDIA GeForce RTX 4060", 122],
+  ["NVIDIA GeForce GTX 1650", 87],
+  ["AMD Radeon RX 6600", 71],
+  ["Intel UHD Graphics 620", 58],
+  ["Apple M2", 33],
+  ["AMD Radeon RX 580", 27],
+];
+const CHIPS = [
+  ["AMD Ryzen 5 5600X", 118],
+  ["Intel Core i5-12400F", 109],
+  ["AMD Ryzen 7 5800X", 84],
+  ["Intel Core i7-9750H", 51],
+  ["AMD Ryzen 7 7800X3D", 49],
+  ["Apple M2", 33],
+];
+const rows2 = (list) => list.map(([key, n]) => ({ key, n }));
+// people, share that crashed, seconds to start; the last ones too few to say
+const hard = (list, few = 0) => ({
+  rows: list.map(([key, people, rate, seconds, starts = people * 23]) => ({
+    key,
+    people,
+    starts,
+    hit: Math.round((starts * (rate ?? 0)) / 100),
+    rate,
+    seconds,
+  })),
+  few,
+});
+const HARDWARE = {
+  gpu: hard(
+    [
+      ["NVIDIA GeForce RTX 3060", 141, 2.8, 13],
+      ["NVIDIA GeForce RTX 4060", 122, 2.5, 11],
+      ["NVIDIA GeForce GTX 1650", 87, 3.4, 19],
+      ["AMD Radeon RX 6600", 71, 3.1, 14],
+      ["Intel UHD Graphics 620", 58, 9.6, 41],
+      ["Apple M2", 33, 2.1, 12],
+      ["AMD Radeon RX 580", 6, null, null, 44],
+    ],
+    61,
+  ),
+  cpu: hard(
+    [
+      ["AMD Ryzen 5 5600X", 118, 2.7, 13],
+      ["Intel Core i5-12400F", 109, 3, 12],
+      ["AMD Ryzen 7 5800X", 84, 2.9, 12],
+      ["Intel Core i7-9750H", 51, 5.2, 27],
+    ],
+    74,
+  ),
+  game: hard(
+    [
+      ["1.21.1 fabric", 402, 2.2, 11],
+      ["1.20.1 forge", 377, 5.9, 48],
+      ["1.21.1 neoforge", 214, 4.1, 39],
+      ["26.1 vanilla", 160, 1.1, 8],
+      ["1.12.2 forge", 61, 7.4, 55],
+      ["1.7.10 forge", 19, 6.6, 33],
+    ],
+    22,
+  ),
+  os: hard([
+    ["windows", 1604, 3.4, 18],
+    ["linux", 171, 2.9, 16],
+    ["macos", 137, 3.8, 15],
+  ]),
+  java: hard([
+    ["21", 1201, 3, 15],
+    ["17", 644, 4.4, 31],
+    ["8", 122, 7.1, 50],
+  ]),
+  ram: hard([
+    ["16", 902, 3.4, 18],
+    ["32", 611, 2.6, 14],
+    ["8", 274, 6.8, 37],
+  ]),
+  memory: hard([
+    ["4", 720, 4.1, 21],
+    ["6", 512, 3, 19],
+    ["8", 402, 2.8, 22],
+    ["2", 77, 8.8, 25],
+  ]),
+  launcher: hard(
+    [
+      ["2.2.0", 612, 3.1, 15],
+      ["2.1.2", 1180, 4.2, 18],
+      ["2.1.1", 240, 4.6, 19],
+    ],
+    3,
+  ),
+  server: {
+    rows: [
+      ["1.21.1 fabric", 201, 98.7],
+      ["1.20.1 forge", 166, 97.2],
+      ["1.12.2 forge", 24, 61.4],
+    ].map(([key, people, rate]) => ({ key, people, starts: people * 9, hit: Math.round((people * 9 * rate) / 100), rate, seconds: null })),
+    few: 4,
+  },
+};
+
+// everybody the demo knows, each in one of the states a person can be in: played, never played, has not said yes
+function account(id) {
+  const kind = hash(id) % 4,
+    ago = (d) => Date.now() - d * DAY,
+    yes = kind !== 2;
+  const pc = {
+    tag: "a",
+    launcher: "2.3.0",
+    osBuild: "Windows 11 25H2",
+    ramGb: 32,
+    cores: 8,
+    gpu: "nvidia",
+    displays: 2,
+    scale: 1.25,
+    country: "DE",
+    updated: ago(1),
+    cpu: kind === 3 ? "" : "AMD Ryzen 7 5800X",
+    gpus: kind === 3 ? [] : [{ name: "NVIDIA GeForce RTX 3080", used: true }, { name: "AMD Radeon Graphics" }],
+    steps: kind === 1 ? { instance: ago(1), play: ago(1), stopped: "java" } : { instance: ago(40), play: ago(40), up: ago(40) },
+  };
+  return {
+    account: { id, prefs: { stats: true, help: yes, names: yes ? (kind === 3 ? null : true) : null } },
+    devices: [
+      { device: "Windows PC", created: ago(20), used: ago(0.1), pc: yes ? pc : null },
+      ...(kind === 0 ? [{ device: "Linux PC", created: ago(9), used: ago(3), pc: null }] : []),
+    ],
+    vault: { counted: { plays: kind === 1 ? 0 : 60 } },
+  };
+}
+
 function admin(days) {
   const to = Date.now() - (Date.now() % DAY),
     r = rng(7 + days),
@@ -155,6 +287,7 @@ function admin(days) {
       day: iso(t),
       active,
       new: Math.round((14 + r() * 10) * growth * (wd === 6 ? 1.5 : 1)),
+      players: Math.round(active * 0.72),
       plays,
       seconds: Math.round(plays * (3400 + r() * 1400)),
       // two in three help make Portal better: only their games say whether they crashed
@@ -212,6 +345,14 @@ function admin(days) {
       country: share(COUNTRIES, playerDays),
       ...Object.fromEntries(Object.entries(SETUP).map(([k, list]) => [k, share(list, playerDays)])),
     },
+    hardware: HARDWARE,
+    pcs: {
+      people: 1912,
+      gpu: { rows: rows2(CARDS), few: 61 },
+      cpu: { rows: rows2(CHIPS), few: 74 },
+      ram: { rows: rows2(SETUP.ram), few: 3 },
+    },
+    start: { signedIn: 412, instance: 371, play: 338, up: 311, stopped: { java: 4, download: 9, crash: 7, account: 3, cancelled: 4 } },
     launch: [4, 8, 12, 16, 20, 30, 45, 60, 90].map((s, i) => ({
       ms: s * 1000,
       n: Math.round(plays * [0.04, 0.17, 0.27, 0.19, 0.11, 0.11, 0.06, 0.03, 0.02][i]),
@@ -377,6 +518,12 @@ export function ahead(method, path) {
   if (u.pathname === "/admin/stats") return [200, admin(Math.min(366, Math.max(7, Number(u.searchParams.get("days")) || 30)))];
   if (u.pathname === "/admin/stats/retention") return [200, retention()];
   const m = u.pathname.match(/^\/admin\/users\/([\w-]+)\/stats\/(\d{4})$/);
-  if (m) return [200, player(m[1], Number(m[2]))];
+  if (m)
+    return hash(m[1]) % 4 === 1
+      ? [404, { error: "empty", message: "This player keeps no play statistics." }]
+      : [200, player(m[1], Number(m[2]))];
+  const one = u.pathname.match(/^\/admin\/users\/([\w-]+)$/);
+  if (one) return [200, account(one[1])];
+  if (u.pathname === "/admin/stats-agent") return [200, { on: true, off: ["forge 1.12.2"], switch: true, env: true }];
   return null;
 }

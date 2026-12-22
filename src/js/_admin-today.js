@@ -25,6 +25,7 @@ import {
 } from "./_admin-kit.js";
 import { about, failure, limits } from "./_admin-service.js";
 import { shaped } from "./_api.js";
+import { rated, release as byRelease } from "./_admin-hardware.js";
 import { h } from "./_dom.js";
 
 const TO = { friends: "World open to friends", ask: "World open, asks first", list: "World open to chosen friends" };
@@ -47,6 +48,13 @@ export const hereRow = (p) => {
     side: lasting(p.since),
   });
 };
+
+const VERDICT = (way) =>
+  way > 0
+    ? ["Crashing more than before", "is-bad"]
+    : way < 0
+      ? ["Crashing less so far", ""]
+      : [way ? "No clear difference yet" : "About the same as before", ""];
 
 export function today({ call, box, swap, title, figures, waits, badge }) {
   const saying = h("p", { class: "saying" }),
@@ -115,7 +123,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     list.push(...others.filter((w) => w?.n).map((w) => [w.words, w.href, w.go ?? "Look"]));
     if (relay && !relay.on)
       list.push(["The relay is off. Friends whose networks block a direct connection can't join each other.", "#service", "Switches"]);
-    if (agent && !agent.on) list.push(["The stats agent is off. Nothing from inside the game is being counted.", "#service", "Switches"]);
+    if (agent && !agent.on) list.push(["Counting inside the game is off.", "#service", "Switches"]);
     if (door?.on && door.keys.length === 1)
       list.push(["This page has one passkey. Add a second, so a lost device doesn't lock you out.", "#service/passkeys", "Add one"]);
     if (!trouble) list.push(["The list of failures could not be read just now.", "#service", "Try there"]);
@@ -162,7 +170,16 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       ],
     ];
     let verdict = ["Too early to tell", ""];
-    if (n > 0) {
+    // from the starts of each release, once the service counts them; until then from everybody's games
+    const own = await figures.stats(Math.max(31, Math.min(62, n * 2 + 3))).then(
+      (s) => byRelease(s, r.version),
+      () => null,
+    );
+    if (own) {
+      const line = (v) => [`Went wrong with ${v.key}`, rated(v), `of ${count(v.starts)} starts by ${people(v.people)}`];
+      rows.push(line(own.now), ...(own.was ? [line(own.was)] : []));
+      if (own.was) verdict = VERDICT(own.way);
+    } else if (n > 0) {
       const old = n > 60,
         k = old ? 30 : n,
         start = old ? iso(Date.parse(end) - (k - 1) * DAY) : r.day,
@@ -182,13 +199,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
           share(before.n, before.of),
           before.of >= 50 && `${count(before.n)} of ${count(before.of)}`,
         ]);
-      if (since.of >= 50 && before.of >= 50)
-        verdict =
-          way > 0
-            ? ["Crashing more than before", "is-bad"]
-            : way < 0
-              ? ["Crashing less so far", ""]
-              : [way ? "No clear difference yet" : "About the same as before", ""];
+      if (since.of >= 50 && before.of >= 50) verdict = VERDICT(way);
     }
     release.hidden = false;
     swap(

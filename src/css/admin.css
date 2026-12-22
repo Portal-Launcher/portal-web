@@ -127,6 +127,11 @@
 .facts-l dd small { margin-left: 9px; font: 400 14px/1.4 var(--sans); color: var(--muted); }
 .facts-l--tight dt { color: var(--text); } .facts-l--tight > div { padding: 9px 0; }
 .pc .facts-l { margin-top: 0; }
+.pc__about { margin-top: 4px; color: var(--muted); font-size: 15px; }
+.pc__stuck { margin-top: 12px; font-size: 17px; font-weight: 600; text-wrap: pretty; }
+.pc__note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.pc__other { padding: 16px 0; color: var(--muted); font-size: 15px; } .pc__other b { font-weight: 600; color: var(--text); }
+.pc + .fold { margin-top: 12px; }
 .plot--cal { max-width: 900px; } .adm .plot--cal text { font-size: 10.5px; }
 .insts { margin-top: 18px; }
 .inst { border-top: 1px solid var(--line); }
@@ -162,7 +167,20 @@
 .sheet__group th { padding: 26px 0 8px; text-align: left; font-size: 15px; font-weight: 600; color: var(--text); } .sheet__group:first-child th { padding-top: 12px; }
 .sheet__group + tr td { border-top: 0; }
 .sheet__find { width: min(280px, 100%); height: 38px; margin-bottom: 14px; }
-.sheet__foot { margin-top: 14px; } .sheet__foot:empty { display: none; }
+/* what stands out: how many times the usual, and where */
+.stands { margin-top: 18px; border-top: 1px solid var(--line); }
+.stands li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.stands__n { font: 400 38px/1 var(--display); font-variant-numeric: tabular-nums; } .stands__n small { display: block; margin-top: 7px; font: 500 13px/1.2 var(--sans); color: var(--muted); }
+.stands h3 { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; } .stands h3 + p { margin-top: 4px; max-width: 44em; color: var(--muted); font-size: 15px; text-wrap: pretty; } .stands b { font-weight: 600; color: var(--text); }
+.stands ~ .yeartabs, .bit__say ~ .yeartabs { margin-top: 22px; }
+/* how far new people get, one step under the other */
+.steps { margin-top: 14px; }
+.steps li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0 13px; border-top: 1px solid var(--line); }
+.steps b { font-weight: 600; font-variant-numeric: tabular-nums; } .steps small { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.steps i { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--mark); }
+.steps__why { margin-top: 14px; padding-bottom: 11px; font-size: 15px; font-weight: 600; } .steps__why + .facts-l { margin-top: 0; }
+.sheet td .switch { vertical-align: middle; } .sheet b.is-bad { color: var(--danger); font-weight: 600; }
+.sheet__foot { margin-top: 14px; } .sheet + .bit__about, .stands + .bit__about { margin-top: 14px; } .sheet__foot:empty { display: none; }
 
 /* ---- charts: square blocks, whole numbers, and a day that isn't over drawn as an outline ---- */
 .plot--days { margin-top: 16px; }
@@ -229,6 +247,8 @@
   .prow__side { align-self: start; padding-top: 3px; font-size: 13px; }
   .person { flex-wrap: wrap; gap: 14px; } .person__who { flex-basis: 60%; } .adm__face .face { width: 44px; height: 44px; font-size: 24px; } .person__act { width: 100%; justify-content: flex-start; }
   .pc__big small { display: block; margin: 2px 0 0; }
+  .stands li { grid-template-columns: minmax(0, 1fr); } .stands__n { display: flex; align-items: baseline; gap: 10px; font-size: 32px; } .stands__n small { margin: 0; }
+  .bit .yeartabs { flex-wrap: wrap; }
   .inst > summary { grid-template-columns: minmax(0, 1fr) auto; } .inst__time { grid-column: 1; grid-row: 2; text-align: left; } .inst__what { grid-column: 1 / -1; grid-row: 3; } .inst > summary::after { grid-column: 2; grid-row: 1; }
   .fails li { grid-template-columns: minmax(0, 1fr) auto; } .fails time { grid-column: 1; } .fails li > div { grid-column: 1 / -1; grid-row: 2; }
   .log li { grid-template-columns: minmax(0, 1fr) auto; } .log time { grid-column: 2; grid-row: 1; } .log .said { grid-column: 1 / -1; }

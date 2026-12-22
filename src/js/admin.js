@@ -267,7 +267,11 @@ function later() {
   timer = setTimeout(() => ($("dialog[open]") ? later() : go({ again: true })), Math.max(1000, read + EVERY - Date.now()));
 }
 document.addEventListener("visibilitychange", later);
-addEventListener("hashchange", () => go());
+addEventListener("hashchange", () => {
+  // a question about what was open before does not wait over the next page
+  document.querySelector("dialog.ask[open]")?.close("no");
+  go();
+});
 $("[data-refresh]").addEventListener(
   "click",
   hold($("[data-refresh]"), () => go({ fresh: true })),
