@@ -11,7 +11,7 @@ const WHYS = {
   pretending: "Pretends to be somebody else",
   other: "Something else",
 };
-const DONE = { kept: "Kept", cleared: "Text removed", muted: "Writer stopped" };
+const DONE = { kept: "Kept", cleared: "Text removed", muted: "Writer stopped", closed: "Closed, the text was gone" };
 const BADGES = {
   early: {
     name: "Early supporter",
@@ -28,6 +28,8 @@ const SEES = { everyone: "Everybody can read it", friends: "Only their friends c
 
 let call, stamp, changed, open;
 let view = "waiting";
+// what somebody's card has to say once the page has been read again
+let told = null;
 
 const who = (id, name, size = "xs") =>
   h("span", { class: "who" }, face({ id, name: name || "?" }, size), h("span", { class: "as-written" }, name || "Somebody who left"));
@@ -77,10 +79,15 @@ async function reports() {
 }
 // What was decided about somebody before: whoever is here for the third time is looked at differently.
 function history(before) {
-  const parts = Object.entries({ kept: "kept", cleared: "removed", muted: "ended in stopping them" })
+  const parts = Object.entries({
+    kept: "kept",
+    cleared: "removed",
+    muted: "ended in stopping them",
+    closed: "closed because the text was gone",
+  })
     .filter(([key]) => before[key])
     .map(([key, word]) => `${before[key]} ${word}`);
-  return parts.length ? `Decided before: ${parts.join(", ")}.` : "Nothing was decided about them before.";
+  return parts.length ? h("p", { class: "muted fine" }, `Decided before: ${parts.join(", ")}.`) : null;
 }
 function reported(one) {
   const name = one.name || "Somebody who left",
@@ -95,15 +102,20 @@ function reported(one) {
       changed();
       await show();
     } catch (e) {
-      if (e.code === "changed") await show();
-      wrong.textContent = e.message;
+      if (e.code !== "changed") return void (wrong.textContent = e.message);
+      told = { id: one.id, message: e.message };
+      await show();
+      told = null;
     }
   };
+  if (told?.id === one.id) wrong.textContent = told.message;
   // the same words reported by several people are shown once, with everybody under them
   const said = new Map();
   for (const r of one.reports) said.set(r.wordsAt, [...(said.get(r.wordsAt) ?? []), r]);
   // kept words that still stand can go back to those that wait, and be removed from there
   const kept = decided && one.now && one.reports.some((r) => r.done === "kept" && r.wordsAt === one.nowAt);
+  // nobody reported what it says now, and it is not hidden either: there is nothing to decide about it
+  const gone = !one.hidden && !(one.now && said.has(one.nowAt));
   const state = one.hidden ? "Hidden until you decide" : one.suspended ? "Nobody sees them while they are suspended" : SEES[one.sees];
   return h(
     "article",
@@ -119,7 +131,7 @@ function reported(one) {
         ? button("Their account", () => open(one.id), { class: "btn btn--sm btn--quiet", "aria-label": `The account of ${name}` })
         : null,
     ),
-    h("p", { class: "muted fine" }, history(one.before)),
+    history(one.before),
     ...[...said]
       .map(([at, list]) => [
         // what the reporter saw is what counts, so an edit since then is pointed out and hides nothing
@@ -157,8 +169,12 @@ function reported(one) {
     h(
       "div",
       { class: "card__go" },
-      decided ? null : button(one.now ? "Keep it" : "Nothing to do", decide("keep")),
-      one.now && !decided
+      decided
+        ? null
+        : gone
+          ? button(one.reports.length > 1 ? "Close the reports" : "Close the report", decide("close"))
+          : button("Keep it", decide("keep")),
+      one.now && !decided && !gone
         ? button(
             "Remove the text",
             decide("clear", {
@@ -369,7 +385,9 @@ function everybody(badge, words, rule) {
       await send(0);
       changed();
       await show();
-    } catch {}
+    } catch (e) {
+      wrong.textContent = e.message;
+    }
   };
   return h(
     "div",

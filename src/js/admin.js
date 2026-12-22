@@ -908,6 +908,7 @@ const ACTIONS = {
   badge_rule: "Changed who has the Early supporter badge",
   words_keep: "Kept the profile text of",
   words_clear: "Removed the profile text of",
+  words_close: "Closed reports about a profile text that was gone already:",
   words_again: "Took back a decision about the profile text of",
   mute: "Stopped from writing on their profile:",
   unmute: "May write on their profile again:",
