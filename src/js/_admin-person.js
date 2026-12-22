@@ -98,17 +98,18 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
     const last = h("span", {}, `Last opened Portal ${lastDay(u.seen, { exact: true })}.`);
     about.append(last, ` Joined ${date(u.created)}.`);
     // whoever is here now is on the list Today shows
-    here(call).then(
+    const live = here(call).then(
       ({ online }) => {
         const p = online.find((o) => o.id === u.id),
           g = p && playing(p.game);
-        if (!p || t !== turn) return;
+        if (!p || t !== turn) return null;
         last.replaceChildren(
           h("strong", {}, "Online now"),
           p.state === "playing" ? `, playing ${g ? [g[0], g[1]].filter(Boolean).join(" on ") : "Minecraft"}.` : ", in the launcher.",
         );
+        return p;
       },
-      () => {},
+      () => null,
     );
     head.append(h("div", { class: "person__who" }, h("p", { class: "person__tags" }, status), about, h("p", { class: "mono" }, u.id)), act);
     const account = h("div", {}, empty("Looking at their account."));
@@ -130,16 +131,18 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
     );
     // Both are written to the log, once an hour at most. Their PCs come with the account, so that they show for
     // somebody who has not played too. Nothing of one person is drawn once another was opened.
-    const [info, played] = await Promise.all([
+    const [info, played, line] = await Promise.all([
       call(`/admin/users/${u.id}`).catch(() => null),
       call(`/admin/users/${u.id}/stats/${year}`, { quiet: [403, 404] })
         .then((r) => ({ y: shaped(r, "days:list") }))
         .catch((e) => ({ e })),
+      live,
     ]);
     if (t !== turn) return;
     changed("log");
     account.replaceChildren(info ? held(info) : part("Their account", null, empty("It could not be read just now.")));
-    const { y, e } = played,
+    const inGame = line?.state === "playing",
+      { y, e } = played,
       a = y?.admin ?? {},
       newest = knownOf(info)[0]?.pc,
       setup = { ...a.setup, ...newest },
@@ -161,14 +164,16 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
         e.code === "stats_off"
           ? "They keep no statistics, so there is nothing about what they play."
           : e.code === "empty"
-            ? never
-              ? "They haven't played yet."
-              : "No games recorded. Their launcher has sent nothing yet."
+            ? inGame
+              ? "No games recorded yet. The one they are in shows here some hours after it ends."
+              : never
+                ? "They haven't played yet."
+                : "No games recorded yet."
             : e.message;
-      main.replaceChildren(machines(info) ?? "", part("What they play", null, empty(said)));
+      main.replaceChildren(machines(info, null, inGame) ?? "", part("What they play", null, empty(said)));
       return;
     }
-    main.replaceChildren(...[machines(info, a.setup ?? {}), ...theirs(y, a, year)].filter(Boolean));
+    main.replaceChildren(...[machines(info, a.setup ?? {}, inGame), ...theirs(y, a, year)].filter(Boolean));
   }
 
   async function setSuspended(u) {
@@ -372,20 +377,22 @@ const uses = (a) =>
 // the PCs something is known of, the one used last first
 const knownOf = (info) => (info?.devices ?? []).filter((d) => d.pc).sort((p, q) => (q.used ?? 0) - (p.used ?? 0));
 // a sign-in's last use is written down once a day, so it is never known to the hour
-const lately = (t) => (Date.now() - t < DAY ? "in the last day" : ago(t));
+const lately = (t) =>
+  Date.now() - t < DAY ? "used in the last day" : Date.now() - t < 2 * DAY ? "used today or yesterday" : `last used ${ago(t)}`;
 /* Every PC somebody is signed in on, the one they used last first and large, whether they have played or not. `info` is
    the account as the service holds it; one from before it kept each PC names none, and then there is only what came
    with the games of a year (`setup`). A PC is known only of those who help make Portal better. */
-function machines(info, setup) {
+function machines(info, setup, playing) {
   const prefs = info?.account?.prefs ?? {};
   if (!info?.devices) return setup ? pc(setup) : null;
   const known = knownOf(info),
     first = known[0],
     // without a game on record, how far they got says something; with one, only that the launcher is new to telling it
-    fresh = info.vault?.counted?.plays === 0 && prefs.stats !== false,
+    // and the game they are in now is on record only hours after it ends
+    fresh = !playing && info.vault?.counted?.plays === 0 && prefs.stats !== false,
     // what is known of the others before what is not
     others = [...known.slice(1), ...info.devices.filter((d) => !d.pc)],
-    when = (d) => [d.used && `used ${lately(d.used)}`, d.created && `signed in ${ago(d.created)}`].filter(Boolean).join(", "),
+    when = (d) => [d.used && lately(d.used), d.created && `signed in ${ago(d.created)}`].filter(Boolean).join(", "),
     // why there is nothing about a PC
     why = prefs.help === true ? "Its launcher has sent nothing about it yet." : "They don't share what kind of PC it is.",
     unnamed =
@@ -400,10 +407,7 @@ function machines(info, setup) {
       info.devices.length > 1 ? "Their PCs" : "Their PC",
       why,
       facts(
-        info.devices.map((d) => [
-          h("span", { class: "as-written" }, d.device || "A PC"),
-          d.used ? `Used ${lately(d.used)}` : "Not used yet",
-        ]),
+        info.devices.map((d) => [h("span", { class: "as-written" }, d.device || "A PC"), d.used ? upper(lately(d.used)) : "Not used yet"]),
       ),
     );
   return h(
@@ -428,7 +432,8 @@ const stuck = (steps) =>
         ? "They pressed Play, and no game has opened on it yet."
         : steps.instance
           ? "They made an instance, and have not pressed Play yet."
-          : null; // a launcher from before it told this says nothing either
+          : "They have not made an instance on it yet."; // without steps at all, their launcher does not say
+const upper = (t) => t[0].toUpperCase() + t.slice(1);
 // the first letter small, unless the word is a name
 const lower = (t) => (/^(It|They|Not|No|Something|The|A) /.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
 

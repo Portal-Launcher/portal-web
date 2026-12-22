@@ -3,7 +3,25 @@
 // sends none, and then nothing here shows.
 import { bars } from "./_admin-charts.js";
 import { h, loader } from "./_dom.js";
-import { byVersion, choose, count, empty, many, maker, pair, part, people, say, sheet, share, system, tally, words } from "./_admin-kit.js";
+import {
+  byVersion,
+  choose,
+  count,
+  empty,
+  many,
+  maker,
+  movedShare,
+  pair,
+  part,
+  people,
+  say,
+  sheet,
+  share,
+  swing,
+  system,
+  tally,
+  words,
+} from "./_admin-kit.js";
 
 // why somebody's game never opened, as their launcher says it
 export const STOPPED = {
@@ -39,22 +57,33 @@ const rowsOf = (s, key) => s.hardware?.[key]?.rows ?? [];
    person has. `rate` is percent. */
 const ALIKE = 0.15;
 const solid = (r) => r.starts / (1 + Math.max(0, r.starts / Math.max(1, r.people) - 1) * ALIKE);
-// how much the gap between two rates swings by chance, in percent
-function give(a, b) {
-  const [x, y] = [solid(a), solid(b)],
-    p = (a.rate * x + b.rate * y) / (x + y) / 100;
-  return 100 * Math.sqrt(Math.max(0, p * (1 - p)) * (1 / x + 1 / y));
-}
-export function apart(a, b) {
-  const swing = give(a, b);
-  return swing ? (a.rate - b.rate) / swing : 0;
-}
+const cases = (r) => (r.rate / 100) * solid(r);
+export const apart = (a, b) => (a.rate - b.rate) / 100 / swing(cases(a), solid(a), cases(b), solid(b));
 // everything else in the same list, as one
 function rest(rows, but, field) {
   const of = rows.filter((r) => r !== but && r[field] != null),
     add = (f) => of.reduce((t, r) => t + f(r), 0),
     starts = add((r) => r.starts);
   return starts ? { starts, people: add((r) => r.people), [field]: add((r) => r[field] * r.starts) / starts } : null;
+}
+/* A Java that stands out is often one version of Minecraft under another name. Where most of what went wrong on it went
+   wrong in one, the version keeps the place and says so; and when only the Java stands out, it names the version. */
+function together(s, found) {
+  const wrong = (r) => (r.starts * (r.rate ?? 0)) / 100,
+    gone = new Set();
+  for (const f of found.filter((f) => f.key === "java" && f.rate != null)) {
+    const [most] = rowsOf(s, "javaGame")
+      .filter((r) => r.rate != null && r.key.startsWith(`${f.row.key} `))
+      .sort((a, b) => wrong(b) - wrong(a));
+    if (!most || wrong(most) < 0.6 * wrong(f.row)) continue;
+    const game = most.key.slice(f.row.key.length + 1),
+      same = found.find((x) => x.key === "game" && x.rate != null && x.row.key === game);
+    if (same) {
+      same.note = `${f.name} stands out for the same reason: most of its trouble is with this version.`;
+      gone.add(f);
+    } else f.note = `Most of it is with ${gameName(game)}.`;
+  }
+  return found.filter((f) => !gone.has(f));
 }
 /* The names that crash clearly more than the others in their list, or take clearly longer to start. There are some
    hundred names, so one has to stand out by more than one alone would: three times what is chance, half as many again,
@@ -77,20 +106,25 @@ export function standing(s) {
         });
     }
   }
-  return out.sort((a, b) => b.times - a.times || b.row.people - a.row.people);
+  return together(
+    s,
+    out.sort((a, b) => b.times - a.times || b.row.people - a.row.people),
+  );
 }
-// these lists are kept by month, six at most: the first month they can reach back to
-function since(s) {
+// the first day these lists count from; a service that does not say keeps them by month, six at most
+export function since(s) {
+  if (s.hardwareSince)
+    return `since ${new Date(`${s.hardwareSince}T00:00Z`).toLocaleDateString(undefined, { month: "long", day: "numeric", timeZone: "UTC" })}`;
   const to = new Date(`${s.to.slice(0, 7)}-01T00:00Z`),
     most = new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth() - 5, 1)).toISOString().slice(0, 10),
     from = `${s.from.slice(0, 7)}-01`;
-  return new Date(`${from > most ? from : most}T00:00Z`).toLocaleDateString(undefined, { month: "long", timeZone: "UTC" });
+  return `by whole months back to ${new Date(`${from > most ? from : most}T00:00Z`).toLocaleDateString(undefined, { month: "long", timeZone: "UTC" })} at most`;
 }
 const secs = (n) => `${n >= 10 ? Math.round(n) : n.toFixed(1)} s`;
 export const rated = (r) => `${r.rate.toFixed(1)}%`;
 
 const wrong = (s) =>
-  `Went wrong: the game crashed, or never opened. From people who help make Portal better, by whole months back to ${since(s)} at most. Up to 20 starts count for each person.`;
+  `Went wrong: the game crashed, or never opened. Slow: half as long again to start as the others, or more. From people who help make Portal better, ${since(s)}. Up to 20 starts count for each person.`;
 // Crashes: which PCs and versions have more trouble than the others, when some do
 export function trouble(s) {
   const found = standing(s);
@@ -177,6 +211,7 @@ const stand = (f) =>
           ? say`${rated(f.row)} of starts went wrong, and ${words(`${f.rate.toFixed(1)}%`)} with the others. It happened to ${`${count(f.row.hit)} of ${count(f.row.people)}`} people. `
           : []),
         ...(f.seconds != null ? say`It takes ${secs(f.row.seconds)} to start, and ${words(secs(f.seconds))} with the others.` : []),
+        f.note ? ` ${f.note}` : null,
       ),
     ),
   );
@@ -189,20 +224,17 @@ export function release(s, version) {
     was = rows.filter((r) => byVersion(r.key, version) > 0).sort((a, b) => byVersion(a.key, b.key))[0];
   if (!now) return null;
   if (!was) return { now, was, way: null };
-  const gap = Math.abs(now.rate - was.rate),
-    swing = give(now, was),
-    hair = gap < Math.max(0.5, was.rate / 10);
-  // a hair's difference is none, once the starts are enough to have shown half as many again; and a wide one is only
-  // told when chance would not make it. Everything else is not known yet, and says so.
-  if (hair) return { now, was, way: gap + 2 * swing <= Math.max(0.5, was.rate / 2) ? 0 : "?" };
-  return { now, was, way: gap > 2 * swing ? Math.sign(now.rate - was.rate) : "?" };
+  const way = movedShare(cases(now), solid(now), cases(was), solid(was)),
+    // one person's broken pack is no news about a release
+    met = way > 0 ? now.hit : was.hit;
+  return { now, was, way: (way === 1 || way === -1) && met < 3 ? "?" : way };
 }
 
 // Players: how far the people who joined in the last 30 days got
 export function newcomers(s) {
   const { signedIn = 0, instance = 0, play = 0, up = 0, stopped = {} } = s.start ?? {};
-  // a launcher from before it told how far somebody got says nothing, and that is not the same as having stopped
-  if (!signedIn || !instance) return null;
+  // only of launchers that say how far somebody got
+  if (!signedIn) return null;
   const steps = [
       ["Signed in", signedIn],
       ["Made an instance", instance],
@@ -213,7 +245,7 @@ export function newcomers(s) {
     unsaid = Math.max(0, play - up - why.reduce((t, [, n]) => t + n, 0));
   return part(
     "Do new people get to play?",
-    "People who joined in the last 30 days and share their PC, whatever the days chosen above.",
+    "People who joined in the last 30 days and share their PC, whatever the days chosen above. Only from launchers new enough to say.",
     h("p", { class: "bit__say" }, ...say`${share(up, signedIn)}${words(signedIn < 50 ? " people" : " of people")} got a game to open.`),
     h(
       "div",
@@ -284,9 +316,10 @@ export function owned(s) {
   ];
 }
 // the games on servers that lose their numbers too often, while the helper that counts is still on in them
-export const LOW = 90;
+// than one in ten, by more than chance
+export const losesCount = (r) => r.rate != null && 90 - r.rate > 200 * Math.sqrt((0.9 * 0.1) / solid(r));
 export const losing = (s, off = []) =>
-  rowsOf(s, "server").filter((r) => r.rate != null && r.rate < LOW && !off.includes(r.key.split(" ").reverse().join(" ")));
+  rowsOf(s, "server").filter((r) => losesCount(r) && !off.includes(r.key.split(" ").reverse().join(" ")));
 
 // the cards of one PC, by name where its owner said yes to that
 export const cardsOf = (st) =>

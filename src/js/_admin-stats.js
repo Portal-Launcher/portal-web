@@ -395,8 +395,8 @@ export function statistics({ call, box, title, figures }) {
         launch = f.s.sum.launch ?? {},
         packs = [...(top.pack ?? [])].sort((a, b) => b.seconds - a.seconds),
         g = f.s.game ?? {},
-        // the lists reach until now. Days from before the service counted players have games and nobody who played
-        // them, or only the one whose games came late, and then a share of the players would be made up.
+        // the lists reach until now. Days from before the service counted players don't say who played their games,
+        // and then a share of the players would be made up.
         reach = [...days, ...f.open],
         players = reach.some((d) => d.plays && !knowsPlayers(d)) ? 0 : sum(reach, "players");
       return [
@@ -536,7 +536,12 @@ export function statistics({ call, box, title, figures }) {
           "p",
           { class: "saying" },
           ...(gpus && memory
-            ? say`${share(top.gpu[0].n, gpus)} have ${maker(top.gpu[0].key)} graphics, the most common. ${share(little, memory)} have 8 GB of memory or less.`
+            ? now && f.s.pcs.ram?.rows.length
+              ? say`${share(
+                  f.s.pcs.ram.rows.reduce((t, r) => t + (Number(r.key) <= 8 ? r.n : 0), 0),
+                  f.s.pcs.people,
+                )} of people have 8 GB of memory or less. ${maker(top.gpu[0].key)} makes the graphics in ${share(top.gpu[0].n, gpus)} of visits, the most.`
+              : say`${share(top.gpu[0].n, gpus)} have ${maker(top.gpu[0].key)} graphics, the most common. ${share(little, memory)} have 8 GB of memory or less.`
             : ["Nothing counted yet."]),
         ),
         ...(now
@@ -580,8 +585,8 @@ export function statistics({ call, box, title, figures }) {
   return { open };
 }
 
-// whether a day says how many played: with ten games each or more it only knows of some of them
-const knowsPlayers = (d) => d.players > 0 && d.plays / d.players < 10;
+// whether a day says how many played: not before the service counted them
+const knowsPlayers = (d) => d.players > 0;
 
 const changed = (f, list, r) => {
   const was = f.was(list, r.key);

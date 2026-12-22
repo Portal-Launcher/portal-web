@@ -4,7 +4,7 @@ import { shaped } from "./_api.js";
 import { ask, clock, count, h, hold } from "./_dom.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
 import { DAY, ago, words, bytes, empty, facts, many, part, parts, say, sheet } from "./_admin-kit.js";
-import { LOW, gameName } from "./_admin-hardware.js";
+import { gameName, losesCount } from "./_admin-hardware.js";
 
 const SLOW = 60,
   HOLD = 85;
@@ -302,8 +302,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
           .filter((key) => !rows.some((r) => r.key === key))
           .map((key) => ({ key })),
       ],
-      stopped = state.env === false || !(state.switch ?? state.on),
-      low = (r) => r.rate != null && r.rate < LOW;
+      stopped = state.env === false || !(state.switch ?? state.on);
     const toggle = (r) => {
       const name = gameName(r.key),
         b = h("button", {
@@ -343,7 +342,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       "Counting on servers, by version",
       stopped
         ? "Counting inside the game is off, so these switches do nothing until it is on again."
-        : "Of the games on a server, how many came back with their numbers. Turn a version off when it does badly.",
+        : "Of the games on a server, how many kept their count of blocks, mobs and the like. Turn a version off when it does badly.",
       sheet({
         ...{ label: "Counting on servers, by version", nothing: "Nobody has played on a server with it yet.", rows: list, limit: 12 },
         cols: [
@@ -351,7 +350,8 @@ export function service({ call, box, title, changed, person, log, waiting, figur
           {
             head: "Counted",
             value: (r) => r.rate ?? null,
-            show: (r) => (r.rate == null ? "Too few to say" : low(r) ? h("b", { class: "is-bad" }, `Only ${r.rate}%`) : `${r.rate}%`),
+            show: (r) =>
+              r.rate == null ? "Too few to say" : losesCount(r) ? h("b", { class: "is-bad" }, `Only ${r.rate}%`) : `${r.rate}%`,
           },
           { head: "Games", value: (r) => r.starts ?? null, show: (r) => (r.starts == null ? "" : count(r.starts)) },
           { head: "People", value: (r) => r.people ?? null, show: (r) => (r.people == null ? "" : count(r.people)) },

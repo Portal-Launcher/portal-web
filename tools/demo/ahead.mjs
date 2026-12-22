@@ -212,7 +212,7 @@ const HARDWARE = {
   java: hard([
     ["21", 1201, 3, 15],
     ["17", 644, 4.4, 31],
-    ["8", 122, 7.1, 50],
+    ["8", 84, 7.0, 52],
   ]),
   ram: hard([
     ["16", 902, 3.4, 18],
@@ -224,6 +224,12 @@ const HARDWARE = {
     ["6", 512, 3, 19],
     ["8", 402, 2.8, 22],
     ["2", 77, 8.8, 25],
+  ]),
+  // which Java the game ran on, with what it ran
+  javaGame: hard([
+    ["21 1.21.1 fabric", 398, 2.1, 11],
+    ["17 1.20.1 forge", 369, 5.7, 48],
+    ["8 1.12.2 forge", 61, 7.4, 55],
   ]),
   launcher: hard(
     [
@@ -288,6 +294,7 @@ function admin(days) {
       day: iso(t),
       active,
       new: Math.round((14 + r() * 10) * growth * (wd === 6 ? 1.5 : 1)),
+      // whoever was active and also played
       players: Math.round(active * 0.72),
       plays,
       seconds: Math.round(plays * (3400 + r() * 1400)),
@@ -347,6 +354,7 @@ function admin(days) {
       ...Object.fromEntries(Object.entries(SETUP).map(([k, list]) => [k, share(list, playerDays)])),
     },
     hardware: HARDWARE,
+    hardwareSince: `${rows[0].day.slice(0, 7)}-01`,
     pcs: {
       people: 1912,
       gpu: { rows: rows2(CARDS), few: 61 },
