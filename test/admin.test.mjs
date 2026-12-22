@@ -48,6 +48,9 @@ test("one person's broken pack does not make a release worse", () => {
   // three were hit, and one of them in everything
   const t = by("launcher", { ...row("2.3.0", 10, 140, 12), hit: 3 }, row("2.2.0", 60, 900, 4.2));
   assert.equal(release(t, "2.3.0").way, "?");
+  // one person pressed Play twenty times, and each of them failed
+  const u = by("launcher", { ...row("2.3.0", 10, 60, 33.3), hit: 1 }, row("2.2.0", 200, 2800, 2.5));
+  assert.equal(release(u, "2.3.0").way, "?");
 });
 
 test("a Java that only stands out by one version of Minecraft is not listed twice", () => {
@@ -76,6 +79,10 @@ test("a Java that only stands out by one version of Minecraft is not listed twic
       .sort(),
     ["1.12.2 Forge", "Java 8"],
   );
+  // the same people on two versions, whose starts stop counting at twenty each
+  const both = s([row("8 1.12.2 forge", 60, 1200, 9), row("8 1.7.10 forge", 60, 1200, 8.8)]);
+  both.hardware.java.rows[1] = row("8", 60, 1200, 9);
+  assert.ok(standing(both).some((f) => f.name === "Java 8"));
 });
 
 test("a release is compared with the one before it, and with nothing when there is none", () => {
@@ -111,4 +118,5 @@ test("a version that loses its numbers is named while it is still on", () => {
   assert.deepEqual(losing(s, ["forge 1.12.2"]), []);
   assert.deepEqual(losing(by("server", row("1.20.1 forge", 5, 52, 88.5))), []);
   assert.deepEqual(losing(by("server", row("1.20.1 forge", 5, 60, 66.7))), []);
+  assert.deepEqual(losing(by("server", row("1.20.1 forge", 10, 60, 66.7))), []);
 });

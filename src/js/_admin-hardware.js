@@ -58,10 +58,10 @@ const rowsOf = (s, key) => s.hardware?.[key]?.rows ?? [];
 const ALIKE = 0.15;
 const solid = (r) => r.starts / (1 + Math.max(0, r.starts / Math.max(1, r.people) - 1) * ALIKE);
 const cases = (r) => (r.rate / 100) * solid(r);
-// the same without one person whose every start went wrong: what still holds then is not one broken pack
-function without(r) {
-  const own = r.starts / Math.max(1, r.people),
-    starts = Math.max(1, r.starts - own);
+// the same without one person whose every start went wrong: what still holds then is not one broken pack. `own` is how
+// many starts they had, as many as the others when left out.
+function without(r, own = r.starts / Math.max(1, r.people)) {
+  const starts = Math.max(1, r.starts - own);
   return { people: Math.max(1, r.people - 1), starts, rate: (100 * Math.max(0, (r.starts * r.rate) / 100 - own)) / starts };
 }
 const against = (a, b) => movedShare(cases(a), solid(a), cases(b), solid(b));
@@ -80,12 +80,16 @@ function together(s, found) {
   const wrong = (r) => (r.starts * (r.rate ?? 0)) / 100,
     gone = new Set();
   for (const f of found.filter((f) => f.key === "java" && f.rate != null)) {
-    const [most] = rowsOf(s, "javaGame")
-      .filter((r) => r.rate != null && r.key.startsWith(`${f.row.key} `))
-      .sort((a, b) => wrong(b) - wrong(a));
+    const pairs = rowsOf(s, "javaGame")
+        .filter((r) => r.rate != null && r.key.startsWith(`${f.row.key} `))
+        .sort((a, b) => wrong(b) - wrong(a)),
+      most = pairs[0];
     if (!most || wrong(most) < 0.6 * wrong(f.row)) continue;
-    const left = f.row.starts - most.starts;
-    if (left >= 50 && (100 * (wrong(f.row) - wrong(most))) / left >= f.rate * TIMES) continue;
+    // its other versions by themselves; only where too few people have those, what is left of the whole
+    const other = rest(pairs, most, "rate"),
+      left = f.row.starts - most.starts,
+      still = other?.starts >= 50 ? other.rate : left >= 50 ? (100 * (wrong(f.row) - wrong(most))) / left : 0;
+    if (still >= f.rate * TIMES) continue;
     const game = most.key.slice(f.row.key.length + 1),
       same = found.find((x) => x.key === "game" && x.rate != null && x.row.key === game);
     if (same && (f.seconds == null || same.seconds != null)) {
@@ -176,6 +180,10 @@ export function compare(s) {
               show: (r) => `${count(r.hit)} of ${count(r.people)}`,
             },
             { head: "Starts", value: (r) => r.starts },
+            // a freeze, a power cut: no crash report tells of it
+            ...((key === "cpu" || key === "gpu") && rows.some((r) => r.down)
+              ? [{ head: "The PC went off", value: (r) => r.down ?? 0 }]
+              : []),
             { head: "Takes to start", value: (r) => r.seconds, show: (r) => (r.seconds == null ? "Too few to say" : secs(r.seconds)) },
           ],
         }),
@@ -235,9 +243,11 @@ export function release(s, version) {
   if (!now) return null;
   if (!was) return { now, was, way: null };
   const way = against(now, was),
-    // one person's broken pack is no news about a release
-    sure = way > 0 ? against(without(now), was) : way < 0 ? against(now, without(was)) : way;
-  return { now, was, way: sure === way ? way : "?" };
+    // one person's broken pack is no news about a release, and they press Play again and again: it has to hold without
+    // them, and for how many people it happened to as well
+    sure = way > 0 ? against(without(now), was) : way < 0 ? against(now, without(was)) : way,
+    people = movedShare(now.hit, now.people, was.hit, was.people);
+  return { now, was, way: sure === way && (!way || way === "?" || people === way) ? way : "?" };
 }
 
 // Players: how far the people who joined in the last 30 days got
@@ -325,15 +335,16 @@ export function owned(s) {
     ),
   ];
 }
-// the games on servers that lose their numbers too often, while the helper that counts is still on in them
-// than one in ten, by more than chance
+// games on servers that lose their numbers more often than one in ten, by more than chance
 const low = (r) => 90 - r.rate > 200 * Math.sqrt((0.9 * 0.1) / solid(r));
 export function losesCount(r) {
   if (r.rate == null || r.people < 2) return false;
-  // and not by one person's games alone
-  const others = without({ ...r, rate: 100 - r.rate });
+  // and not by one person's games alone, of whom up to 20 count
+  const lost = (r.starts * (100 - r.rate)) / 100,
+    others = without({ ...r, rate: 100 - r.rate }, Math.min(20, lost));
   return low(r) && low({ ...others, rate: 100 - others.rate });
 }
+// those where the helper that counts is still on
 export const losing = (s, off = []) =>
   rowsOf(s, "server").filter((r) => losesCount(r) && !off.includes(r.key.split(" ").reverse().join(" ")));
 
