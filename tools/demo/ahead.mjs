@@ -301,7 +301,7 @@ function player(id, year) {
         });
       }
     }
-    days.push({ day: Math.round((t - start) / DAY) + 1, seconds: daySec, plays: n });
+    days.push({ day: iso(t), seconds: daySec, plays: n });
   }
   const top = (m) => [...m.values()].sort((a, b) => b.seconds - a.seconds);
   // every third player does not help make Portal better: nothing says that a game of theirs crashed
@@ -348,6 +348,21 @@ function player(id, year) {
         shader: r() > 0.5 ? "Complementary Reimagined" : "",
         created: start + Math.round(r() * 200) * DAY,
         updated: last - Math.round(r() * 30) * DAY,
+        played: {
+          seconds: Math.round(p.seconds ?? 90000 / (i + 1)),
+          plays: 40 - i * 9,
+          crashes: i ? 1 : 3,
+          fixed: 1,
+          launchMs: 14200 + i * 6100,
+          memoryMb: 6144,
+          last: Date.now() - (i * 6 + 1) * DAY,
+          hosts: i ? [] : [{ host: "mc.hypixel.net", plays: 5 }],
+        },
+        modList: ["Sodium", "Lithium", "Iris Shaders", "Fabric API", "Mod Menu", "Jade"].map((t) => ({
+          key: `modrinth:${t.toLowerCase()}`,
+          version: "",
+          title: t,
+        })),
       })),
       uses: Object.fromEntries(USES.map(([k, w]) => [k, Math.round(w * r() * 2)]).filter(([, n]) => n)),
       crashes: crashes.slice(-20).reverse(),
