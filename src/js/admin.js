@@ -4,6 +4,7 @@
 import { api, guard, hinted, me, shaped, signOut } from "./_api.js";
 import { $, $$, ago, ask, clock, count, h, hold, leave, loader, span, tabKeys } from "./_dom.js";
 import { columns, line } from "./_plot.js";
+import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
 import { face } from "./_face.js";
 import { shelf } from "./_shelf.js";
 
@@ -11,7 +12,10 @@ const note = (text = "") => {
   $("[data-note]").textContent = text;
 };
 let open = false,
-  mine = "";
+  mine = "",
+  myName = "";
+// what the service says when the passkey is what is missing, not the right to be here
+const DOOR = ["key_needed", "key_again"];
 async function begin() {
   if (!hinted()) return; // never signed in here: stay a 404, ask nothing
   let who;
@@ -22,13 +26,14 @@ async function begin() {
   }
   if (!who?.admin) return;
   mine = who.id;
+  myName = who.name;
   let first;
   let wrong;
   try {
     first = await api("/admin/overview");
   } catch (e) {
     // only "you are not an admin" keeps this a missing page; a service that is down says so
-    if ([401, 403, 404].includes(e.status) && e.code !== "sign_in_again") return;
+    if ([401, 403, 404].includes(e.status) && e.code !== "sign_in_again" && !DOOR.includes(e.code)) return;
     wrong = e;
   }
   document.title = "Admin - Portal Launcher";
@@ -36,6 +41,7 @@ async function begin() {
   document.body.classList.remove("bar-clear");
   $("[data-app]").hidden = false;
   open = true;
+  if (!first && DOOR.includes(wrong.code)) return atDoor();
   if (!first && wrong.code !== "sign_in_again") {
     note(wrong.message);
     return;
@@ -48,6 +54,7 @@ async function begin() {
   }
   overview(first);
   days().catch(() => {});
+  keys();
 }
 // signs this sign-in out, then in again, and comes back here
 $("[data-out]").addEventListener("click", () => leave(signOut, "/signin?next=/admin"));
@@ -58,15 +65,162 @@ guard(() => location.reload());
 async function call(path, opt) {
   try {
     note();
-    return await api(path, opt);
+    try {
+      return await api(path, opt);
+    } catch (e) {
+      // what changes something wants the passkey once more: shown here and now, and then the change goes through
+      if (e.code !== "key_again") throw e;
+      keysDrawn(await showPasskey());
+      return await api(path, opt);
+    }
   } catch (e) {
-    if (e.code === "sign_in_again") {
+    if (e.code === "key_needed") atDoor();
+    else if (e.code === "sign_in_again") {
       $("[data-again]").hidden = false;
       $("[data-body]").hidden = true;
     } else note(e.message);
     throw e;
   }
 }
+// ---- the passkey: a second lock on this page, when it is switched on (src/keys.ts in portal-api)
+
+const door = $("[data-door]");
+// The page is locked: what to do next depends on whether there is a passkey, and whether a one-time code is set.
+async function atDoor(state) {
+  $("[data-body]").hidden = true;
+  $("[data-refresh]").hidden = true;
+  door.hidden = false;
+  const said = $("[data-door-said]");
+  try {
+    state ??= await api("/admin/door");
+  } catch (e) {
+    said.textContent = e.message;
+    $("[data-door-again]").hidden = false;
+    return;
+  }
+  if (state.open || !state.on) return location.reload();
+  const able = canPasskey(),
+    has = state.keys.length > 0;
+  $("[data-door-again]").hidden = true;
+  $("h2", door).textContent = has ? "Show your passkey" : "Add your passkey";
+  $("[data-door-about]").textContent = !able
+    ? "This page asks for a passkey, and this browser cannot use one. Open it in another browser or on another device."
+    : has
+      ? "Confirm it's you with the passkey you added for this page."
+      : state.code
+        ? "This page asks for a passkey, and there is none yet. Add one on this device with your one-time code."
+        : "This page asks for a passkey, and there is none yet. To add one, first set a one-time code for the service (ADMIN_ENROL, in its README), then open this page again.";
+  $("[data-door-show]").hidden = !able || !has;
+  const lost = $("[data-door-lost]");
+  lost.hidden = !able || !state.code;
+  lost.open = !has;
+  $("summary", lost).hidden = !has;
+  $("[data-door-alone]").hidden = !has;
+  if (able && has) $("[data-door-show]").focus({ preventScroll: true });
+}
+const passed = async (run) => {
+  const said = $("[data-door-said]");
+  said.textContent = "";
+  try {
+    await run();
+    location.reload();
+  } catch (e) {
+    said.textContent = e.message;
+  }
+};
+$("[data-door-show]").addEventListener(
+  "click",
+  hold($("[data-door-show]"), () => passed(showPasskey)),
+);
+$("[data-door-again]").addEventListener("click", () => location.reload());
+const adding = $("[data-door-form]");
+adding.addEventListener("submit", (e) => e.preventDefault());
+adding.addEventListener(
+  "submit",
+  hold($("button", adding), () =>
+    passed(async () => {
+      const { code, name, alone } = adding.elements;
+      if (!code.value.trim()) throw new Error("Type the one-time code first.");
+      await addPasskey({
+        person: myName,
+        name: name.value,
+        code: code.value.trim(),
+        alone: !$("[data-door-alone]").hidden && alone.checked,
+      });
+    }),
+  ),
+);
+
+// The passkeys there are, on the overview: add one more, take one away.
+async function keys() {
+  try {
+    keysDrawn(await api("/admin/door"));
+  } catch {
+    // the rest of the page does not wait for this card
+  }
+}
+function keysDrawn(state) {
+  const card = $("[data-keys]");
+  card.hidden = !state.on;
+  if (!state.on) return;
+  $("[data-keys-list]").replaceChildren(
+    ...state.keys.map((key) =>
+      h(
+        "li",
+        {},
+        h("span", { class: "as-written" }, key.name),
+        h("span", { class: "muted" }, `Added ${ago(key.created)}${key.used ? `, last used ${ago(key.used)}` : ""}`),
+        state.keys.length > 1
+          ? h(
+              "button",
+              { class: "btn btn--sm btn--ghost", type: "button", "aria-label": `Remove ${key.name}`, onclick: () => dropKey(key) },
+              "Remove",
+            )
+          : "",
+      ),
+    ),
+  );
+  $("[data-keys-one]").hidden = state.keys.length !== 1;
+  $("[data-keys-form]").hidden = !canPasskey() || state.keys.length >= state.most;
+}
+async function dropKey(key) {
+  const sure = await ask({
+    title: `Remove ${key.name}?`,
+    body: "It no longer opens the admin page, and every other browser has to show a passkey again. This is written to the log.",
+    yes: "Remove",
+    danger: true,
+    back: $("[data-keys] h2"),
+  });
+  if (!sure) return;
+  try {
+    keysDrawn(await call("/admin/door/keys", { method: "DELETE", body: { id: key.id } }));
+    seen.delete("log");
+  } catch {}
+}
+const addForm = $("[data-keys-form]");
+addForm.addEventListener("submit", (e) => e.preventDefault());
+addForm.addEventListener(
+  "submit",
+  hold($("button", addForm), async () => {
+    const said = $("[data-keys-said]");
+    said.textContent = "";
+    const add = () => addPasskey({ person: myName, name: addForm.elements.name.value });
+    try {
+      keysDrawn(
+        await add().catch(async (e) => {
+          if (e.code !== "key_again") throw e;
+          await showPasskey();
+          return add();
+        }),
+      );
+      addForm.reset();
+      seen.delete("log");
+    } catch (e) {
+      said.textContent = e.message;
+    }
+  }),
+);
+
 const stamp = () => {
   $("[data-stamp]").textContent = `As of ${new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
 };
@@ -731,6 +885,8 @@ const who = (p) => h("span", { class: "who" }, face(p, "xs"), h("span", { class:
 // What each line of the log means. A change is always written down; a look at one person once an hour, and those
 // have a list of their own so the rest of the log stays about what matters.
 const ACTIONS = {
+  key_added: "Added a passkey:",
+  key_removed: "Removed the passkey",
   suspend: "Suspended",
   unsuspend: "Lifted the suspension of",
   close_lines: "Closed everybody's live connections",

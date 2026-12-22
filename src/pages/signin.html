@@ -33,10 +33,10 @@ needs: accounts
 {{/config.microsoft}}
 
 <div data-state="ticket" hidden>
-<h1 class="display display--s">Sign in to Portal in this browser?</h1>
-<p class="muted">The launcher on your PC sent you here. Say yes only if you just pressed the button in Portal yourself.</p>
+<h1 class="display display--s" data-ticket-title>Sign in to Portal in this browser?</h1>
+<p class="muted" data-ticket-who>The launcher on your PC sent you here. Say yes only if you just pressed the button in Portal yourself.</p>
 <p class="muted" data-now hidden></p>
-<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-yes>Sign in</button><a class="btn btn--lg" href="/">Not now</a></div>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-yes>Sign in</button><a class="btn btn--lg" href="/" data-no>Not now</a></div>
 </div>
 
 <div data-state="code" hidden>
@@ -61,7 +61,7 @@ needs: accounts
 <div data-state="down" hidden>
 <h1 class="display display--s" data-down-title>Couldn't reach Portal</h1>
 <p class="muted" data-down-body></p>
-<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again>Try again</button></div>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again data-down-again>Try again</button></div>
 </div>
 </section>
 <p class="gate__foot">Don't have Portal yet? <a class="link" href="/download">Download it</a> · <a class="link" href="/privacy">What an account stores</a></p>
