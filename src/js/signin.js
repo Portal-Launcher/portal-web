@@ -142,9 +142,9 @@ async function here(path, body) {
 }
 
 // Signing in with Microsoft, the way the launcher does. The person types Microsoft's code at microsoft.com/link and
-// signs in there. This site's server then signs in to Portal as the launcher would, and hands back the same
-// one-minute ticket as the launcher's own link, which this page trades for its sign-in. Nothing from Microsoft
-// reaches this page but the code itself.
+// signs in there. This site's server then proves to Portal whose Minecraft account it is, by signing the challenge this
+// page asked Portal for, and this page trades that proof for its sign-in. Nothing from Microsoft reaches this page but
+// the code itself.
 async function withMicrosoft() {
   again = withMicrosoft;
   stop();
@@ -172,17 +172,25 @@ async function withMicrosoft() {
   tick = setInterval(say, 1000);
   const pace = Math.min(15, Math.max(3, Number(ms.interval) || 5)) * 1000;
   const ranOut = (body) => late("That code ran out", body);
+  // Portal's challenge is good for two minutes and a person takes longer: a new one before the last runs out
+  let challenge = "",
+    since = 0;
   let asking = false;
   const ask = async () => {
     if (asking) return;
     asking = true;
     clearTimeout(poll);
     try {
-      const r = await here("/api/microsoft/finish", { device: ms.device });
+      if (Date.now() - since > 60_000) {
+        challenge = shaped(await api("/auth/challenge", { method: "POST" }), "challenge:text").challenge;
+        since = Date.now();
+        if (mine !== round) return;
+      }
+      const r = await here("/api/microsoft/finish", { device: ms.device, challenge });
       if (mine !== round) return;
       if (!r.waiting) {
         line.textContent = "Signing you in";
-        await api("/auth/web/finish", { method: "POST", body: { ticket: shaped(r, "ticket:text").ticket } });
+        await api("/auth/web/proof", { method: "POST", body: shaped(r, "proof").proof });
         stop();
         return done();
       }
@@ -226,7 +234,29 @@ if (MICROSOFT) {
   });
 }
 
+// Whose account a ticket signs in to: its fourth part, signed with the rest of it by Portal, so a link cannot say
+// one name and sign in to another. "" for a link from before links said so.
+function owner(t) {
+  const parts = t.split(".");
+  if (parts.length !== 5) return "";
+  try {
+    const bytes = Uint8Array.from(atob(parts[3].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    const name = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return /^\w{1,16}$/.test(name) ? name : "";
+  } catch {
+    return "";
+  }
+}
+
 if (ticket) {
+  const name = owner(ticket);
+  if (name) {
+    $("[data-ticket-title]").textContent = `Sign in as ${name}?`;
+    $("[data-ticket-who]").textContent =
+      `This link signs this browser in to ${name}'s Portal account. If that isn't you, choose Not now: whoever sent it could see what you do here.`;
+    $("[data-ticket-who]").hidden = false;
+    $("[data-yes]").textContent = `Sign in as ${name}`;
+  }
   show("ticket");
   // somebody is signed in here already: say who, because a link changes whose account this browser is on
   let before = null;
