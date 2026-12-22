@@ -115,7 +115,7 @@ function reported(one) {
   // kept words that still stand can go back to those that wait, and be removed from there
   const kept = decided && one.now && one.reports.some((r) => r.done === "kept" && r.wordsAt === one.nowAt);
   // nobody reported what it says now, and it is not hidden either: there is nothing to decide about it
-  const gone = !one.hidden && !(one.now && said.has(one.nowAt));
+  const gone = !one.now || (!one.hidden && !said.has(one.nowAt));
   const state = one.hidden ? "Hidden until you decide" : one.suspended ? "Nobody sees them while they are suspended" : SEES[one.sees];
   return h(
     "article",
@@ -174,7 +174,7 @@ function reported(one) {
         : gone
           ? button(one.reports.length > 1 ? "Close the reports" : "Close the report", decide("close"))
           : button("Keep it", decide("keep")),
-      one.now && !decided && !gone
+      one.now && !decided
         ? button(
             "Remove the text",
             decide("clear", {

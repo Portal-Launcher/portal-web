@@ -1224,7 +1224,14 @@ function drawPeople() {
     ["Name", "Status", "Last seen", "Joined", "Minecraft ID", "Actions"],
     people.map((u) => [
       who(u),
-      u.suspended ? h("span", { class: "tag tag--bad" }, "Suspended") : "",
+      u.suspended || u.muted
+        ? h(
+            "span",
+            { class: "acts" },
+            u.suspended ? h("span", { class: "tag tag--bad" }, "Suspended") : null,
+            u.muted ? h("span", { class: "tag tag--bad" }, "May not write") : null,
+          )
+        : "",
       ago(u.seen),
       new Date(u.created).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }),
       id(u.id),
@@ -1235,6 +1242,16 @@ function drawPeople() {
           player(u, new Date().getFullYear()),
         ),
         press(h("button", { class: "btn btn--sm", type: "button", "aria-label": `Log entries about ${u.name}` }, "Log"), () => only(u.id)),
+        u.muted
+          ? press(
+              h(
+                "button",
+                { class: "btn btn--sm btn--quiet", type: "button", "aria-label": `Let ${u.name} write on their profile again` },
+                "Let them write",
+              ),
+              () => unmute(u),
+            )
+          : null,
         u.id === mine
           ? h("span", { class: "tag" }, "You")
           : press(
@@ -1264,6 +1281,20 @@ async function more() {
   people = [...people, ...users];
   $("[data-older]").hidden = users.length < 50;
   drawPeople();
+}
+async function unmute(u) {
+  const sure = await ask({
+    title: `Let ${u.name} write again?`,
+    body: "They can write on their profile again, for whoever they choose. This is written to the log.",
+    yes: "Let them write",
+  });
+  if (!sure) return;
+  try {
+    await call(`/admin/reports/${u.id}`, { method: "PATCH", body: { what: "unmute" } });
+    u.muted = 0;
+    drawPeople();
+    seen.delete("log");
+  } catch {}
 }
 async function suspend(u) {
   const on = !u.suspended;
