@@ -160,11 +160,12 @@ const CHIPS = [
 const rows2 = (list) => list.map(([key, n]) => ({ key, n }));
 // people, share that crashed, seconds to start; the last ones too few to say
 const hard = (list, few = 0) => ({
-  rows: list.map(([key, people, rate, seconds, starts = people * 23]) => ({
+  rows: list.map(([key, people, rate, seconds, starts = people * 14]) => ({
     key,
     people,
     starts,
-    hit: Math.round((starts * (rate ?? 0)) / 100),
+    // the crashes of one person come together
+    hit: Math.round(people * (1 - (1 - (rate ?? 0) / 100) ** ((starts / people) * 0.6))),
     rate,
     seconds,
   })),
@@ -350,7 +351,7 @@ function admin(days) {
       people: 1912,
       gpu: { rows: rows2(CARDS), few: 61 },
       cpu: { rows: rows2(CHIPS), few: 74 },
-      ram: { rows: rows2(SETUP.ram), few: 3 },
+      ram: { rows: rows2(SETUP.ram).map((r) => ({ ...r, n: r.n * 19 })), few: 3 },
     },
     start: { signedIn: 412, instance: 371, play: 338, up: 311, stopped: { java: 4, download: 9, crash: 7, account: 3, cancelled: 4 } },
     launch: [4, 8, 12, 16, 20, 30, 45, 60, 90].map((s, i) => ({

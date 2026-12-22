@@ -110,7 +110,7 @@ export function movedShare(a, of, b, before) {
 export function change(way, before, { better = 1, short = false } = {}) {
   if (before == null) return null;
   if (way !== 1 && way !== -1)
-    return h("span", { class: "chg" }, short ? before : way ? `${before} before, too few to tell` : `about the same as before (${before})`);
+    return h("span", { class: "chg" }, short ? before : way ? `${before} before, no clear change` : `about the same as before (${before})`);
   return h(
     "span",
     { class: "chg" },
