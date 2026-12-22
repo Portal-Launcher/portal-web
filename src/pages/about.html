@@ -33,8 +33,8 @@ css: pages
 
 <h2 id="signing">Code signing</h2>
 {{#config.signPath}}<p>Free code signing provided by <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate by <a class="link" href="https://signpath.org">SignPath Foundation</a>. Which files are signed, how a release is built, and how I approve each one, is in the <a class="link" href="/code-signing">Code signing policy</a>.</p>{{/config.signPath}}
-{{^config.signed}}<p>Releases are not signed yet, so Windows SmartScreen asks before it runs the installer. What you can check today is stronger than a name: every release since 1.0.6 is built in public by GitHub Actions from a commit you can read, and each file carries a signed record of that, called a build provenance attestation. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
-{{#config.signed}}<p>Every release since 1.0.6 is also built in public by GitHub Actions from a commit you can read, and each file carries a signed record of that, called a build provenance attestation. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
+{{^config.signed}}<p>Releases are not signed yet, so Windows SmartScreen asks before it runs the installer. What you can check today is stronger than a name: every release since 1.0.6 is built in public by GitHub Actions from a commit you can read, and each full download carries a signed record of that, called a build provenance attestation. The small installer has a checksum on the <a class="link" href="/download">download page</a> instead. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
+{{#config.signed}}<p>Every release since 1.0.6 is also built in public by GitHub Actions from a commit you can read, and each full download carries a signed record of that, called a build provenance attestation. The small installer has a checksum on the <a class="link" href="/download">download page</a> instead. <a class="link" href="/help/check-your-download">Check your download</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="Portal in short">
 <dl>

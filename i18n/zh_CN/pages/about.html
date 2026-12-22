@@ -1,4 +1,4 @@
-source: 759867a5
+source: df33eb38
 title: 关于 Portal
 seo: 关于 Portal Launcher 和制作它的人
 keywords: 谁做的, 作者, 开发者, 制作者, zambied, 联系方式, 邮箱, 开源, 免费, 捐赠, 赞助, 公司, discord
@@ -34,8 +34,8 @@ css: pages
 
 <h2 id="signing">代码签名</h2>
 {{#config.signPath}}<p>免费代码签名由 <a class="link" href="https://about.signpath.io">SignPath.io</a> 提供，证书由 <a class="link" href="https://signpath.org">SignPath Foundation</a> 颁发。哪些文件经过签名、一个版本如何构建、我如何逐个批准，都写在<a class="link" href="/code-signing">代码签名政策</a>里。</p>{{/config.signPath}}
-{{^config.signed}}<p>目前的版本还没有签名，所以 Windows SmartScreen 会在运行安装程序之前先问你。你现在就能查验的东西，比一个名字更有力：从 1.0.6 起的每个版本都由 GitHub Actions 从你能读到的提交公开构建，每个文件都带有一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
-{{#config.signed}}<p>从 1.0.6 起的每个版本也都由 GitHub Actions 从你能读到的提交公开构建，每个文件都带有一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
+{{^config.signed}}<p>目前的版本还没有签名，所以 Windows SmartScreen 会在运行安装程序之前先问你。你现在就能查验的东西，比一个名字更有力：从 1.0.6 起的每个版本都由 GitHub Actions 从你能读到的提交公开构建，每个完整下载都带有一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。小型安装程序则在<a class="link" href="/download">下载页面</a>上提供校验和。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
+{{#config.signed}}<p>从 1.0.6 起的每个版本也都由 GitHub Actions 从你能读到的提交公开构建，每个完整下载都带有一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。小型安装程序则在<a class="link" href="/download">下载页面</a>上提供校验和。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="Portal 简介">
 <dl>
