@@ -8,9 +8,9 @@ Click your face at the bottom of the sidebar, then your name, to see your profil
 
 ## Who can see it
 
-Everything about you starts at **Friends only**. Press **Edit** on it to choose for each part: everybody, friends, or nobody. Only what you set to everybody can be seen by people you don't know.
+Nobody sees your profile until you say so: Portal asks you once, on your own page. After that everything on it starts at **Friends only**. Press **Edit** on it to choose for each part: everybody, friends, or nobody. Only what you set to everybody can be seen by people you don't know.
 
-What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. Before your profile goes to your friends for the first time, Portal tells you, and you can choose then.
+What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. If you delete your Portal account and come back later, Portal asks again.
 
 People who are not your friends see your public numbers as they were last Monday, and rounded. So nobody can tell from them when you are playing.
 
@@ -25,7 +25,9 @@ The large number is all the Minecraft that Portal can find: every session it tim
 
 It can't find what was played on another PC without Portal, or in worlds that are gone.
 
-**Hands on the game** and **Away** say how much of the time you were there. Away starts five minutes after your last key, click or stick, or while another window is in front. A fishing farm you watch over is still time you played, so both are counted, and only you see the difference.
+**Hands on the game** and **Away** say how much of the time you were there. Away starts five minutes after your last key, click or stick, or while another window is in front. A fishing farm you watch over is still time you played, so both are counted, and no other player sees the difference.
+
+With a controller Portal can't read, a long quiet counts as neither: on Windows that is one the game reads by itself, such as some PlayStation controllers, and on a Mac any controller. On Linux, Portal can't tell at all and shows neither.
 
 ## Badges
 
@@ -33,7 +35,7 @@ Portal gives badges and nobody can give one to themselves. **Early supporter** i
 
 ## Capes and names
 
-Your capes come from Minecraft itself. Portal shows other people the ones you own if you allow it. For somebody who doesn't use Portal, it can only show the cape they are wearing.
+Your capes come from Minecraft itself. Wear one once while you play with Portal, and it joins your profile: that is how Portal knows it is really yours. For somebody who doesn't use Portal, it can only show the cape they are wearing.
 
 Mojang no longer tells anybody which names an account had. Portal shows the ones it has seen since you began to use it. **Look up on NameMC** opens a page in your browser, and NameMC then knows which player you looked up. Portal asks NameMC nothing itself.
 
