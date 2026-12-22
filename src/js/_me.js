@@ -1,6 +1,7 @@
 // On every page: if this browser has signed in before, show whose account it is in the bar.
 import { hinted, me } from "./_api.js";
 import { face } from "./_face.js";
+import { t } from "./_say.js";
 export default function () {
   const link = document.querySelector("[data-me]");
   if (!link) return;
@@ -16,7 +17,7 @@ export default function () {
       old.replaceWith(head);
     }
     text().textContent = who.name;
-    link.setAttribute("aria-label", `Your account, ${who.name}`);
+    link.setAttribute("aria-label", t("bar.yourAccount", who.name));
   };
   // asked directly, not heard as an event: the page's own script may have asked before this one loaded
   addEventListener("portal-me", (e) => paint(e.detail));

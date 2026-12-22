@@ -2,6 +2,7 @@ import { own } from "./_dom.js";
 import { look, setLook } from "./_look.js";
 import * as sound from "./_sound.js";
 import { norm, prep, score } from "./_find.js";
+import { at as address, plural, t } from "./_say.js";
 import search from "../icons/search.svg";
 import file from "../icons/file-text.svg";
 import arrow from "../icons/arrow-right.svg";
@@ -13,29 +14,33 @@ import info from "../icons/info.svg";
 import user from "../icons/user-plus.svg";
 import book from "../icons/life-buoy.svg";
 const ico = (s) => s.replace("<svg", '<svg class="icon" aria-hidden="true"');
+// what each kind of row is called, in the order the kinds are shown
+const KINDS = { pages: t("pal.pages"), help: t("bar.help"), actions: t("pal.actions") };
+const order = Object.keys(KINDS);
+// the pages, each at its address in this page's language where it has one
 const pages = [
-  ["Home", "What Portal is", "/", arrow],
-  ["Download", "Windows 10 and 11", "/download", dl],
-  ["Help", "Every article", "/help", book],
-  ...(ACCOUNTS ? [["Your account", "Friends, stats and sign-ins", "/account", user]] : []),
-  ["Privacy", "What is stored, and where", "/privacy", info],
-  ["Source code", "GitHub", `https://github.com/${REPO}`, git],
-].map(([t, d, u, i]) => ({ t, d, u, i, s: "Pages" }));
+  [t("pal.home"), t("pal.homeAbout"), address("/"), arrow],
+  [t("bar.download"), t("pal.downloadAbout"), address("/download"), dl],
+  [t("bar.help"), t("pal.helpAbout"), address("/help"), book],
+  ...(ACCOUNTS ? [[t("foot.account"), t("pal.accountAbout"), address("/account"), user]] : []),
+  [t("foot.privacy"), t("pal.privacyAbout"), address("/privacy"), info],
+  [t("foot.source"), "GitHub", `https://github.com/${REPO}`, git],
+].map(([t, d, u, i]) => ({ t, d, u, i, s: "pages" }));
 const acts = [
   {
-    t: "Switch theme",
-    d: "Dark or light",
+    t: t("pal.theme"),
+    d: t("pal.themeAbout"),
     i: sun,
-    s: "Actions",
-    k: "light dark mode appearance",
+    s: "actions",
+    k: t("pal.themeWords"),
     go: () => setLook({ theme: look().theme === "light" ? "dark" : "light" }),
   },
   {
-    t: "Turn sound on or off",
-    d: "Ambience and presses",
+    t: t("pal.sound"),
+    d: t("pal.soundAbout"),
     i: vol,
-    s: "Actions",
-    k: "mute audio music",
+    s: "actions",
+    k: t("pal.soundWords"),
     go: () => document.querySelector("[data-sound]").click(),
   },
 ];
@@ -52,17 +57,17 @@ let help = null,
 function gather() {
   const more = help ?? [];
   all = [
-    ...pages.map((p) => prep({ ...(more.find((a) => a.p && a.u === p.u) ?? {}), ...p })),
-    ...acts.map(prep),
+    ...pages.map((p) => prep({ ...(more.find((a) => a.p && a.u === p.u) ?? {}), ...p }, LANG)),
+    ...acts.map((a) => prep(a, LANG)),
     ...more
       .filter((a) => !a.p || !pages.some((p) => p.u === a.u))
       .sort((a, b) => (b.p ?? 0) - (a.p ?? 0))
-      .map((a) => prep(a.p ? { ...a, i: arrow, s: "Pages" } : { ...a, i: file, sec: a.s, s: "Help" })),
+      .map((a) => prep(a.p ? { ...a, i: arrow, s: "pages" } : { ...a, i: file, sec: a.s, s: "help" }, LANG)),
   ];
 }
 function fill() {
   if (!all) gather();
-  const whole = norm(input.value.trim()),
+  const whole = norm(input.value.trim(), LANG),
     words = whole.split(/\s+/).filter(Boolean);
   const found = words.length
     ? all
@@ -74,7 +79,7 @@ function fill() {
     : all.filter((it) => pages.some((p) => p.u && p.u === it.u) || it.go);
   // shown by kind, but the row that is ready to open is the best match, wherever it sits
   const best = found[0];
-  if (words.length) found.sort((a, b) => ["Pages", "Help", "Actions"].indexOf(a.s) - ["Pages", "Help", "Actions"].indexOf(b.s));
+  if (words.length) found.sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s));
   rows = found.map((it) => {
     if (it.h && words.length && !words.every((w) => it.n.t.includes(w))) {
       const i = it.n.h.findIndex((x) => words.every((w) => x.includes(w)));
@@ -90,9 +95,9 @@ function fill() {
       s = it.s;
       part = document.createElement("div");
       part.setAttribute("role", "group");
-      part.setAttribute("aria-label", s);
+      part.setAttribute("aria-label", KINDS[s]);
       const h = document.createElement("h3");
-      h.textContent = s;
+      h.textContent = KINDS[s];
       h.setAttribute("aria-hidden", "true");
       part.append(h);
       list.append(part);
@@ -104,6 +109,8 @@ function fill() {
     r.tabIndex = -1;
     if (it.u) r.href = it.u;
     else r.type = "button";
+    // a page this language does not have yet is listed in English, and read out as English
+    if (it.l) r.lang = it.l;
     r.innerHTML = own(ico(it.i));
     const b = document.createElement("strong"),
       d = document.createElement("span");
@@ -121,9 +128,7 @@ function fill() {
     part.append(r);
   });
   // without the help index only the pages and actions were searched: say so, rather than "nothing"
-  const none = lost
-    ? "The help pages couldn't be searched just now. Check your connection and open search again."
-    : "Nothing here by that name.";
+  const none = lost ? t("pal.lost") : t("pal.none");
   if (!rows.length || (lost && words.length)) {
     const p = document.createElement("p");
     p.className = "pal__none";
@@ -133,7 +138,9 @@ function fill() {
   said.textContent = !words.length
     ? ""
     : rows.length
-      ? `${rows.length} ${rows.length === 1 ? "result" : "results"}${lost ? ". " + none : ""}`
+      ? lost
+        ? t("pal.resultsLost", plural("pal.results", rows.length), none)
+        : plural("pal.results", rows.length)
       : none;
   mark(Math.max(0, found.indexOf(best)));
 }
@@ -145,9 +152,9 @@ function mark(i) {
 function make() {
   box = document.createElement("dialog");
   box.className = "pal";
-  box.setAttribute("aria-label", "Search");
+  box.setAttribute("aria-label", t("bar.search"));
   box.innerHTML = own(
-    `<div class="pal__head">${ico(search)}<input type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="pal-list" aria-label="Search pages, help and actions" placeholder="Search pages, help and actions" autocomplete="off" spellcheck="false" enterkeyhint="go"></div><div class="pal__list" id="pal-list" role="listbox" aria-label="Results"></div><p class="sr" role="status"></p>`,
+    `<div class="pal__head">${ico(search)}<input type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="pal-list" aria-label="${t("pal.input")}" placeholder="${t("pal.input")}" autocomplete="off" spellcheck="false" enterkeyhint="go"></div><div class="pal__list" id="pal-list" role="listbox" aria-label="${t("pal.list")}"></div><p class="sr" role="status"></p>`,
   );
   input = box.querySelector("input");
   list = box.querySelector(".pal__list");
@@ -171,7 +178,7 @@ function make() {
 // The help index, asked for once; a press near the search button starts it early.
 let asking = null;
 export const warm = () =>
-  (asking ??= fetch("/search.json")
+  (asking ??= fetch(address("/search.json"))
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();

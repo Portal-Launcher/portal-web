@@ -1,0 +1,63 @@
+source: c387d86d
+title: 必要なもの
+seo: Portal Launcherの動作環境：Windows、Mac、Linux
+keywords: 動作環境, 必要スペック, スペック, 最低スペック, 推奨スペック, RAM, メモリ, ARM, ARM64, Snapdragon, 32ビット, Windows 7, Windows 8, Mac, macOS, Appleシリコン, Ventura, Linux, AppImage, Steam Deck, 容量, サイズ, ディスク容量, インターネット, マイクラ 動作環境, system requirements
+description: Portal Launcherを動かすのに必要なもの：{{#os.windowsOnly}}64ビットPCのWindows 10または11{{/os.windowsOnly}}{{^os.windowsOnly}}64ビットのコンピューターの{{os.names}}{{/os.windowsOnly}}、インターネット接続、Minecraft: Java Editionを持っているアカウント。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portalを動かすのに必要なもの</h1>
+<p class="lead">Portal Launcherは、{{os.names}}に対応し、Minecraft: Java Editionを動かせる64ビットのコンピューターならどれでも動きます。インターネット接続と、ゲームを持っているMicrosoftアカウントが必要です。JavaはPortalが用意します。</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>早見表</h2>
+<div class="table"><table>
+<thead><tr><th>項目</th><th>Portalに必要なもの</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>Windows 10またはWindows 11。</td></tr>
+{{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura以降。AppleシリコンでもIntelでも。</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>ここ数年のほとんどのディストリビューション。AppImageとして動きます。Steam Deckも。<a class="link" href="/minecraft-steam-deck-controller">設定のしかた</a></td></tr>
+{{/release.appimage}}<tr><td>プロセッサー</td><td>64ビットのIntelまたはAMD。{{#release.dmg}}MacではAppleシリコンも。{{/release.dmg}}Windows{{#release.appimage}}とLinux{{/release.appimage}}向けには、32ビット版もARM版もありません。</td></tr>
+<tr><td>ダウンロード</td><td>Windowsのインストーラーは{{release.setupSize}}{{#release.dmg}}、Macのディスクイメージは{{release.dmgSize}}{{/release.dmg}}{{#release.appimage}}、LinuxのAppImageは{{release.appimageSize}}{{/release.appimage}}。</td></tr>
+<tr><td>Java</td><td>インストール不要。Minecraftのバージョンごとに合うJavaをPortalがダウンロードします。</td></tr>
+<tr><td>メモリ</td><td>PCにあるメモリから、Portalがゲームに使う最初の量を決めます。詳しくは下で。</td></tr>
+<tr><td>グラフィック</td><td>ランチャーには特別なものは要りません。Windowsでは、ウィンドウはWindowsに含まれるDirect3D 11で描かれます{{#release.dmg}}。MacではMetalで描かれます{{/release.dmg}}。</td></tr>
+<tr><td>インターネット</td><td>サインインと、ゲーム、Java、Modのダウンロードに必要です。</td></tr>
+<tr><td>アカウント</td><td>Minecraft: Java Editionを持っているMicrosoftアカウント。</td></tr>
+</tbody></table></div>
+
+<h2 id="windows">Windows</h2>
+<p>Portalは、64ビットのIntelとAMDのプロセッサーで動くWindows 10とWindows 11向けに作られています。それより古いWindowsには対応していません。{{#os.windowsOnly}}MacとLinux向けのPortalはまだありませんが、どちらも戻ってくる予定です。<a class="link" href="/faq#mac-linux">それまでに使えるもの</a>{{/os.windowsOnly}}</p>
+<p>インストーラーはPortalを自分のユーザーフォルダー<code>%LOCALAPPDATA%\Programs\PortalLauncher</code>に入れるので、Portal自体に管理者権限は要りません。<a class="link" href="/help/install">Portalをインストールする</a></p>
+<p>Portalには、多くのWindowsプログラムが共通で使うMicrosoftのVisual C++ランタイムも必要です。<strong>Visual Studio Runtime</strong>のチェックを外さない限り、インストーラーがMicrosoftからダウンロードして実行します。この部分はMicrosoft自身のインストーラーなので、管理者権限を求められることがあります。zip版はこれを取得しません。zip版のPortalを起動したときに<code>vcruntime140.dll</code>などのファイルが見つからないとWindowsに表示されたら、<a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">Microsoftからランタイムを入手してください</a>。</p>
+
+{{#release.dmg}}<h2 id="mac">Mac</h2>
+<p>PortalはmacOS 13 Ventura以降で動きます。1つのアプリが、AppleシリコンのMacでもIntel Macでもネイティブに動きます。まだAppleの公証を受けていないため、初めて開くときにmacOSが「システム設定」で許可するよう求めます。<a class="link" href="/help/install#on-a-mac">MacにPortalをインストールする</a></p>
+<p>起動構成とワールドは<code>~/Library/Application Support/PortalLauncher</code>に保存されます。</p>
+
+{{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
+<p>Linux版のPortalは、64ビットx86のPC向けのAppImageです。必要なライブラリを内蔵しているので、ほとんどのディストリビューションで動き、デスクトップモードのSteam Deckでも動きます。X11かWaylandのデスクトップが必要です。<a class="link" href="/help/install#on-linux">LinuxにPortalをインストールする</a></p>
+<p>起動構成とワールドは<code>~/.local/share/PortalLauncher</code>に保存されます。</p>
+
+{{/release.appimage}}<h2 id="disk">ディスク容量</h2>
+<p>インストーラーのダウンロードは{{release.setupSize}}です。そのほかにMinecraft、Java、Modが加わり、起動構成が初めて必要としたときにダウンロードされます。Windowsでは、起動構成とワールドは<code>%APPDATA%\PortalLauncher</code>に保存されます。</p>
+<p>Portalは、いくつの起動構成が使っていても、Modファイルを1つずつしか持ちません。同じModを使う10個のパックも、1個分の容量で済みます。<a class="link" href="/help/disk-space">ディスク容量</a></p>
+
+<h2 id="java">Java</h2>
+<p>Javaをインストールする必要はありません。Minecraftのバージョンによって必要なJavaのバージョンが違いますが、それを必要とする起動構成を初めてプレイするときに、Portalが合うものをダウンロードします。Javaを自分で管理したい場合は、初回の起動時に尋ねられ、後から設定で変えることもできます。</p>
+
+<h2 id="memory">メモリ</h2>
+<p>初回の起動時に、PortalはPCのメモリ量を調べ、ゲームが使ってよい量を決めます。8 GBか16 GBのPCでは3 GB、32 GBのPCでは6 GBです。PCにあるメモリの4分の3を超える量を選ぶことはなく、決めた数値を表示するので、変えることもできます。大きなパックにはそれより多く必要です。PCにあるメモリの半分くらいまでを目安に、6～8 GBに増やしてください。<a class="link" href="/allocate-more-ram-to-minecraft">どれくらい割り当てるか</a></p>
+<p>ほとんどのModパックは、ゲームに2 GB未満しか割り当てないと起動しません。割り当ては設定で変えるか、1つの起動構成だけならその起動構成の「設定」タブで変えます。ゲームのメモリが足りなくなったら、クラッシュの後にPortalがそう伝え、その起動構成のメモリを増やすよう提案します。<a class="link" href="/help/fix-a-crash">クラッシュを直す</a></p>
+
+<h2 id="graphics">グラフィック</h2>
+<p>ランチャーのウィンドウは、Windows 10と11に含まれるDirect3D 11で描かれます。PCで新しいウィンドウを描けない場合は、代わりにクラシックウィンドウが開きます。</p>
+<p>ゲームがグラフィックカードに何を求めるかは、Portalではなく、Minecraftと追加するModによって決まります。</p>
+
+<h2 id="internet">インターネット</h2>
+<p>サインインと、ゲーム、Java、Mod、アップデートのダウンロードには接続が必要です。一度サインインして起動構成をダウンロードしておけば、Microsoftにつながらないときもオフラインモードで起動できます。<a class="link" href="/help/what-is-sent">Portalが送るものと送り先</a></p>
+
+<h2 id="account">Minecraftのアカウント</h2>
+<p>Minecraft: Java Editionを持っているMicrosoftアカウントが必要です。サインインはブラウザーでMicrosoft自身のページで行い、Portalがパスワードを見ることはありません。Portalはゲームを販売しておらず、ゲームを持っていないアカウントでは製品版のゲームを起動しません。<a class="link" href="/faq#own-minecraft">アカウントについて詳しく</a></p>
+<p>{{^accounts}}無料のModrinthアカウントが必要なのは、パックを共有するときとフレンドリストを使うときだけです。{{/accounts}}{{#accounts}}無料のModrinthアカウントが必要なのは、パックを共有するときだけです。Portalアカウントも任意です。{{/accounts}}<a class="link" href="/faq#modrinth-account">アカウントは必要？</a></p>
+</div></div>

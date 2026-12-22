@@ -1,19 +1,20 @@
 <header class="bar" data-bar>
 <div class="bar__in">
-<a class="brand" href="/" aria-label="Portal Launcher, home"><img src="/static/logo-72.webp" width="30" height="30" alt="Portal Launcher logo"><span>PORTAL</span></a>
-<nav class="bar__nav" aria-label="Site">
-<a href="/download" data-nav>Download</a>
-<a href="/features" data-nav>Features</a>
-<a class="keep" href="/guides" data-nav>Guides</a>
-<a class="keep" href="/help" data-nav>Help</a>
+<a class="brand" href="/" aria-label="{{t.brand.home}}"><img src="/static/logo-72.webp" width="30" height="30" alt="{{t.brand.logo}}"><span>PORTAL</span></a>
+<nav class="bar__nav" aria-label="{{t.bar.site}}">
+<a href="/download" data-nav>{{t.bar.download}}</a>
+<a href="/features" data-nav>{{t.bar.features}}</a>
+<a class="keep" href="/guides" data-nav>{{t.bar.guides}}</a>
+<a class="keep" href="/help" data-nav>{{t.bar.help}}</a>
 <a href="{{config.discord}}" rel="noopener">Discord</a>
-<a href="https://github.com/{{config.repo}}" rel="noopener">GitHub{{#github.starry}}<span class="bar__stars" title="Stars on GitHub">{{icon star}}<span data-gh="stars">{{github.starsText}}</span></span>{{/github.starry}}</a>
+<a href="https://github.com/{{config.repo}}" rel="noopener">GitHub{{#github.starry}}<span class="bar__stars" title="{{t.bar.stars}}">{{icon star}}<span data-gh="stars">{{github.starsText}}</span></span>{{/github.starry}}</a>
 </nav>
 <div class="bar__end">
-<button class="bar__tool" type="button" data-palette aria-label="Search" aria-keyshortcuts="Control+K">{{icon search}}</button>
-<button class="bar__tool" type="button" data-sound aria-pressed="false" aria-label="Sound">{{icon volume-x class="off"}}{{icon volume-2 class="on"}}</button>
-{{#accounts}}<a class="bar__tool" href="/signin" data-me aria-label="Sign in">{{icon log-in}}<span>Sign in</span></a>{{/accounts}}
-<a class="btn btn--primary btn--sm" href="{{release.web}}" data-download aria-label="Download Portal">{{icon download}}<span>Download</span></a>
+{{langMenu}}
+<button class="bar__tool" type="button" data-palette aria-label="{{t.bar.search}}" aria-keyshortcuts="Control+K">{{icon search}}</button>
+<button class="bar__tool" type="button" data-sound aria-pressed="false" aria-label="{{t.bar.sound}}">{{icon volume-x class="off"}}{{icon volume-2 class="on"}}</button>
+{{#accounts}}<a class="bar__tool" href="/signin" data-me aria-label="{{t.bar.signin}}">{{icon log-in}}<span>{{t.bar.signin}}</span></a>{{/accounts}}
+<a class="btn btn--primary btn--sm" href="{{release.web}}" data-download aria-label="{{t.bar.downloadPortal}}">{{icon download}}<span>{{t.bar.download}}</span></a>
 </div>
 </div>
 </header>

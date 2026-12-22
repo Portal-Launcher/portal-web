@@ -1,0 +1,63 @@
+source: c387d86d
+title: Was du brauchst
+seo: Portal Launcher Systemanforderungen: Windows, Mac, Linux
+keywords: Systemanforderungen, Anforderungen, Voraussetzungen, Mindestanforderungen, empfohlen, RAM, Arbeitsspeicher, ARM, ARM64, Snapdragon, 32-Bit, Windows 7, Windows 8, Mac, macOS, Apple Silicon, Ventura, Linux, AppImage, Steam Deck, Größe, wie groß, Speicherplatz, Internet, system requirements
+description: Was Portal Launcher zum Laufen braucht: {{#os.windowsOnly}}Windows 10 oder 11 auf einem 64-Bit-PC{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}} auf einem 64-Bit-Computer{{/os.windowsOnly}}, eine Verbindung und ein Konto, dem Minecraft: Java Edition gehört.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Was du für Portal brauchst</h1>
+<p class="lead">Portal Launcher läuft unter {{os.names}}, auf jedem 64-Bit-Computer, auf dem Minecraft: Java Edition läuft. Du brauchst eine Internetverbindung und ein Microsoft-Konto, dem das Spiel gehört. Um Java kümmert sich Portal.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Die kurze Liste</h2>
+<div class="table"><table>
+<thead><tr><th>Was</th><th>Was Portal braucht</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>Windows 10 oder Windows 11.</td></tr>
+{{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura oder neuer, mit Apple Silicon oder Intel.</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>Die meisten Distributionen der letzten Jahre, als AppImage. Auch das Steam Deck. <a class="link" href="/minecraft-steam-deck-controller">Richte es ein</a></td></tr>
+{{/release.appimage}}<tr><td>Prozessor</td><td>64-Bit, Intel oder AMD.{{#release.dmg}} Auf einem Mac auch Apple Silicon.{{/release.dmg}} Es gibt keine 32-Bit-Version und keine ARM-Version für Windows{{#release.appimage}} oder Linux{{/release.appimage}}.</td></tr>
+<tr><td>Download</td><td>{{release.setupSize}} für den Installer für Windows{{#release.dmg}}, {{release.dmgSize}} für das Festplattenabbild für den Mac{{/release.dmg}}{{#release.appimage}}, {{release.appimageSize}} für das AppImage für Linux{{/release.appimage}}.</td></tr>
+<tr><td>Java</td><td>Nichts zu installieren. Portal lädt für jede Minecraft-Version das richtige Java herunter.</td></tr>
+<tr><td>Arbeitsspeicher</td><td>Portal wählt anhand dessen, was dein PC hat, eine Startmenge für das Spiel. Mehr dazu unten.</td></tr>
+<tr><td>Grafik</td><td>Nichts Zusätzliches für den Launcher. Unter Windows wird sein Fenster mit Direct3D 11 gezeichnet, das zu Windows gehört{{#release.dmg}}, und auf einem Mac mit Metal{{/release.dmg}}.</td></tr>
+<tr><td>Internet</td><td>Zum Anmelden und um das Spiel, Java und Mods herunterzuladen.</td></tr>
+<tr><td>Konto</td><td>Ein Microsoft-Konto, dem Minecraft: Java Edition gehört.</td></tr>
+</tbody></table></div>
+
+<h2 id="windows">Windows</h2>
+<p>Portal ist für Windows 10 und Windows 11 auf 64-Bit-Prozessoren von Intel und AMD gebaut. Ältere Versionen von Windows werden nicht unterstützt.{{#os.windowsOnly}} Für Mac oder Linux gibt es Portal noch nicht: Beide kommen zurück. <a class="link" href="/faq#mac-linux">Was du bis dahin nutzen kannst</a>{{/os.windowsOnly}}</p>
+<p>Der Installer legt Portal in deinem eigenen Benutzerordner ab, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, deshalb braucht Portal selbst keine Administratorrechte. <a class="link" href="/help/install">Portal installieren</a></p>
+<p>Portal braucht außerdem die Visual-C++-Laufzeit von Microsoft, die sich viele Windows-Programme teilen. Der Installer lädt sie von Microsoft herunter und führt sie aus, außer du entfernst das Häkchen bei <strong>Visual Studio Runtime</strong>. Dieser Teil ist der eigene Installer von Microsoft, und er fragt vielleicht nach Administratorrechten. Die ZIP-Datei holt sie nicht: Wenn Windows beim Start von Portal aus der ZIP-Datei meldet, dass eine Datei wie <code>vcruntime140.dll</code> fehlt, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">hol dir die Laufzeit von Microsoft</a>.</p>
+
+{{#release.dmg}}<h2 id="mac">Mac</h2>
+<p>Portal läuft unter macOS 13 Ventura und neuer. Die eine App läuft nativ auf Macs mit Apple Silicon und auf Intel-Macs. Sie ist noch nicht von Apple notarisiert, deshalb bittet dich macOS beim ersten Öffnen, sie in den Systemeinstellungen zuzulassen. <a class="link" href="/help/install#on-a-mac">Portal auf einem Mac installieren</a></p>
+<p>Deine Instanzen und Welten liegen in <code>~/Library/Application Support/PortalLauncher</code>.</p>
+
+{{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
+<p>Portal für Linux ist ein AppImage für 64-Bit-x86-PCs. Es bringt seine eigenen Bibliotheken mit, läuft also auf den meisten Distributionen und auf dem Steam Deck im Desktopmodus. Es braucht einen Desktop mit X11 oder Wayland. <a class="link" href="/help/install#on-linux">Portal unter Linux installieren</a></p>
+<p>Deine Instanzen und Welten liegen in <code>~/.local/share/PortalLauncher</code>.</p>
+
+{{/release.appimage}}<h2 id="disk">Speicherplatz</h2>
+<p>Der Installer ist ein Download von {{release.setupSize}}. Minecraft, Java und deine Mods kommen dazu und werden heruntergeladen, wenn eine Instanz sie zum ersten Mal braucht. Unter Windows liegen deine Instanzen und Welten in <code>%APPDATA%\PortalLauncher</code>.</p>
+<p>Portal behält von jeder Mod-Datei eine einzige Kopie, egal wie viele Instanzen sie nutzen, zehn Pakete mit demselben Mod brauchen also den Platz von einem. <a class="link" href="/help/disk-space">Speicherplatz</a></p>
+
+<h2 id="java">Java</h2>
+<p>Du installierst kein Java. Verschiedene Minecraft-Versionen brauchen verschiedene Java-Versionen, und Portal lädt das richtige herunter, wenn du zum ersten Mal eine Instanz spielst, die es braucht. Wenn du dich lieber selbst um Java kümmerst, fragt dich der erste Start danach, und du kannst es später in den Einstellungen ändern.</p>
+
+<h2 id="memory">Arbeitsspeicher</h2>
+<p>Beim ersten Start schaut Portal, wie viel Arbeitsspeicher dein PC hat, und legt fest, wie viel das Spiel nutzen darf: 3 GB auf einem PC mit 8 GB oder 16 GB und 6 GB auf einem PC mit 32 GB. Es wählt nie mehr als drei Viertel dessen, was der PC hat, und zeigt dir die Zahl, damit du sie ändern kannst. Große Pakete wollen mehr: Erhöh sie auf 6 oder 8 GB, bis etwa zur Hälfte dessen, was der PC hat. <a class="link" href="/allocate-more-ram-to-minecraft">Wie viel du geben solltest</a></p>
+<p>Die meisten Modpakete starten nicht mit weniger als 2 GB für das Spiel. Ändere die Menge in den Einstellungen oder, für eine einzelne Instanz, im Reiter „Einstellungen“ dieser Instanz. Wenn dem Spiel der Arbeitsspeicher ausgeht, sagt Portal das nach dem Absturz und bietet an, der Instanz mehr zu geben. <a class="link" href="/help/fix-a-crash">Einen Absturz beheben</a></p>
+
+<h2 id="graphics">Grafik</h2>
+<p>Das Fenster des Launchers wird mit Direct3D 11 gezeichnet, das zu Windows 10 und 11 gehört. Wenn das neue Fenster auf deinem PC nicht gezeichnet werden kann, öffnet Portal stattdessen sein klassisches Fenster.</p>
+<p>Was das Spiel von deiner Grafikkarte braucht, hängt von Minecraft und den Mods ab, die du hinzufügst, nicht von Portal.</p>
+
+<h2 id="internet">Internet</h2>
+<p>Du brauchst eine Verbindung, um dich anzumelden und um das Spiel, Java, Mods und Updates herunterzuladen. Wenn du dich einmal angemeldet hast und eine Instanz heruntergeladen ist, startet sie auch dann, wenn Microsoft nicht erreichbar ist, im Offlinemodus. <a class="link" href="/help/what-is-sent">Was Portal sendet, und an wen</a></p>
+
+<h2 id="account">Ein Minecraft-Konto</h2>
+<p>Du brauchst ein Microsoft-Konto, dem Minecraft: Java Edition gehört. Du meldest dich in deinem Browser auf der eigenen Seite von Microsoft an, und Portal sieht dein Passwort nie. Portal verkauft das Spiel nicht und startet das vollständige Spiel nicht für ein Konto, dem es nicht gehört. <a class="link" href="/faq#own-minecraft">Mehr zu Konten</a></p>
+<p>{{^accounts}}Ein kostenloses Modrinth-Konto brauchst du nur, um Pakete zu teilen und die Freundesliste zu nutzen.{{/accounts}}{{#accounts}}Ein kostenloses Modrinth-Konto brauchst du nur, um Pakete zu teilen. Auch ein Portal-Konto ist optional.{{/accounts}} <a class="link" href="/faq#modrinth-account">Brauche ich eins?</a></p>
+</div></div>
