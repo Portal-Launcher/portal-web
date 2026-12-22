@@ -20,7 +20,7 @@ Never world names, seeds, coordinates or chat.
 
 You can see all of it on this website. So can Portal's admin, to find out why something breaks: the [privacy page](/privacy) says what the admin sees and how each look is written down.
 
-{{#release.asksHelp}}Which Portal features you use, what kind of PC you have and what crashed are not part of this. They are [Help make Portal better](#help-make-portal-better), a choice of its own.
+{{#release.asksHelp}}Which Portal features you use, what kind of PC you have, how games start and what crashed are not part of this. They are [Help make Portal better](#help-make-portal-better), a choice of its own.
 
 {{/release.asksHelp}}Sessions played without a connection wait on your PC and are sent with the next one.
 
@@ -56,9 +56,11 @@ An account made before Portal 2.1.0 keeps the choice it had, so its statistics s
 
 {{#release.asksHelp}}## Help make Portal better
 
-Portal asks this once, during setup, with nothing chosen for you. Say yes, and it sends how often you use Portal's features, what kind of PC you have, how each session ended, and when a game crashes, what it ran on and which mod it came down to. Until you say yes, none of it is sent. Never files, logs or chat.
+Portal asks this once, during setup, with nothing chosen for you. Say yes, and it sends how often you use Portal's features, what kind of PC you have with the names of its processor and graphics cards, how each start of the game went and how long it took, how each session ended, and when a game crashes, what it ran on and which mod it came down to. Your PC's details are sent when you sign in, before you have played anything. Until you say yes, none of it is sent. Never files, logs or chat, and never a serial number or the name of your PC.
 
-It has nothing to do with your play statistics: either can be on without the other. Without it, your year does not know which sessions crashed. Turn it off again whenever you like: nothing more is sent, and what was sent before stays until you [delete it](#delete-what-was-gathered).
+The names of your processor and graphics cards can be turned off alone, with **Name my processor and graphics card** right below. If you said yes before Portal asked for those names, they are not sent until you turn that on.
+
+It has nothing to do with your play statistics: either can be on without the other. Without it, your year does not know which sessions crashed. Turn it off again whenever you like: nothing more is sent, and what was sent before is deleted at once.
 
 - **In the launcher:** **Settings**, then **Account**, then **Help make Portal better**.
 - **On this website:** **Help make Portal better** on [your account page](/account), under **Privacy**.

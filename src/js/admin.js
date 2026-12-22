@@ -327,6 +327,17 @@ const USE = {
   "theme.light": "Light theme",
 };
 const GPU = { nvidia: "NVIDIA", amd: "AMD", intel: "Intel", other: "Other" };
+const SYSTEM = { windows: "Windows", macos: "macOS", linux: "Linux" };
+// why somebody's game never came up, as their launcher says it
+const STOPPED = {
+  download: "A download failed",
+  java: "No Java that fits",
+  memory: "Not enough memory",
+  crash: "The game crashed before its window",
+  account: "The Minecraft sign-in failed",
+  cancelled: "They stopped it themselves",
+  other: "Something else",
+};
 const region = (code) => {
   try {
     return new Intl.DisplayNames(undefined, { type: "region" }).of(code) ?? code;
@@ -539,8 +550,145 @@ async function stats() {
   const g = s.game ?? {};
   for (const k of ["mined", "killed", "killedBy", "crafted", "adv", "custom"])
     ranks($(`[data-s-game="${k}"]`), listOf(g[k]), { name: (r) => nice(r.key), empty: "Nothing counted yet." });
+  hardware(s);
   retention().catch(() => {});
   clicks(days).catch(() => $("[data-clicks]").replaceChildren(h("p", { class: "empty" }, "The counts could not be read just now.")));
+}
+// "1.21.1 fabric" as people say it
+const gameName = (key) => {
+  const [version, kind] = key.split(" ");
+  return `${version} ${kind === "vanilla" ? "vanilla" : loader(kind)}`;
+};
+// Which PCs, versions and settings have trouble, each against what is usual for its list; and how far new people got.
+// A service from before this was counted sends none of it, and then none of it shows.
+const HEAD = { gpu: "Graphics card", cpu: "Processor", game: "Version", os: "System", java: "Java", ram: "Memory", memory: "Memory" };
+function hardware(s) {
+  $("[data-s-hardware]").hidden = !s.hardware;
+  for (const box of $$("[data-owned]")) box.hidden = !s.pcs;
+  if (s.pcs) {
+    ranks($('[data-s-ranks="gpus"]'), s.pcs.gpu.rows);
+    ranks($('[data-s-ranks="cpus"]'), s.pcs.cpu.rows);
+  }
+  if (!s.hardware) return;
+  const name = { game: gameName, os: (k) => SYSTEM[k] ?? k, java: (k) => `Java ${k}`, ram: (k) => `${k} GB`, memory: (k) => `${k} GB` };
+  for (const [kind, head] of Object.entries(HEAD)) {
+    const { rows: found = [], few = 0 } = s.hardware[kind] ?? {},
+      // sizes and numbers in their own order, everything else by how many people have it
+      rows = ["java", "ram", "memory"].includes(kind) ? [...found].sort((a, b) => a.key - b.key) : found,
+      rated = rows.filter((r) => r.rate != null),
+      starts = rated.reduce((t, r) => t + r.starts, 0),
+      usual = starts ? rated.reduce((t, r) => t + r.rate * r.starts, 0) / starts : 0;
+    table(
+      `h-${kind}`,
+      [head, "People", "Starts", "Crashed", "Time to start"],
+      rows.map((r) => [
+        (name[kind] ?? String)(r.key),
+        count(r.people),
+        count(r.starts),
+        r.rate == null
+          ? h("span", { class: "muted" }, "Too few to say")
+          : h(
+              "span",
+              {},
+              `${r.rate}%`,
+              // said only where there is something to compare with, and the difference is not a hair
+              rated.length > 1 && usual > 0 && r.rate >= usual * 1.5 && r.rate - usual >= 1
+                ? h("span", { class: "trend trend--bad beside" }, `${(r.rate / usual).toFixed(1)} times the usual ${usual.toFixed(1)}%`)
+                : null,
+            ),
+        r.seconds == null ? h("span", { class: "muted" }, "Too few to say") : `${r.seconds} s`,
+      ]),
+      few ? "Fewer than five people for each one so far." : "Nothing counted yet.",
+      "grid-t--rates",
+    );
+    const note = $(`[data-few="${kind}"]`);
+    if (note)
+      note.textContent =
+        few && rows.length
+          ? `${count(few)} more ${few === 1 ? "has" : "have"} fewer than five people, and ${few === 1 ? "is" : "are"} not named.`
+          : "";
+  }
+  const { signedIn = 0, instance = 0, play = 0, up = 0, stopped = {} } = s.start ?? {};
+  ranks(
+    $('[data-s-ranks="steps"]'),
+    signedIn
+      ? [
+          { key: "Signed in", n: signedIn },
+          { key: "Has an instance", n: instance },
+          { key: "Pressed Play", n: play },
+          { key: "The game came up", n: up },
+        ]
+      : [],
+    { value: (r) => `${count(r.n)} · ${pct(r.n, signedIn)}`, empty: "Nobody new shares their PC yet." },
+  );
+  ranks($('[data-s-ranks="stopped"]'), listOf(stopped), { name: (r) => STOPPED[r.key] ?? r.key, empty: "Nothing stopped anybody." });
+  agent(s.hardware.server?.rows ?? []).catch(() => {});
+}
+// The helper that counts on servers: where it goes, whether the numbers came back, and the switch for one game or all.
+async function agent(rows) {
+  const box = $("[data-agent]"),
+    state = await call("/admin/stats-agent");
+  // a service from before single games could be switched off
+  box.hidden = !Array.isArray(state.off);
+  if (box.hidden) return;
+  const set = async (body, title, text, yes) => {
+    if (!(await ask({ title, body: `${text} This is written to the log.`, yes, back: $("h2", box) }))) return;
+    try {
+      await call("/admin/stats-agent", { method: "PUT", body });
+      seen.delete("log");
+      await agent(rows);
+    } catch {}
+  };
+  const all = $("[data-agent-all]"),
+    off = new Set(state.off.map((pair) => pair.split(" ").reverse().join(" "))),
+    list = [...rows, ...[...off].filter((key) => !rows.some((r) => r.key === key)).map((key) => ({ key }))];
+  $("[data-agent-about]").textContent = state.on
+    ? "Of the games played on a server, how many brought the player's in-game statistics back. Switched off for one version, launchers start it without the helper from the next game on."
+    : "Switched off: every launcher starts games without the helper, and nothing is counted on servers.";
+  all.textContent = state.on ? "Switch off everywhere" : "Switch on";
+  // with STATS_AGENT "off" in the service's settings no switch here changes anything
+  all.disabled = !state.env;
+  all.onclick = () =>
+    state.on
+      ? set({ on: false }, "Stop counting on servers?", "Every launcher starts games without the helper from now on.", "Switch off")
+      : set({ on: true }, "Count on servers again?", "Launchers add the helper to the games it was tested with.", "Switch on");
+  table(
+    "h-server",
+    ["Version", "People", "Games on a server", "Counted", "Helper"],
+    list.map((r) => {
+      const out = off.has(r.key),
+        pair = r.key.split(" ").reverse().join(" "),
+        said = gameName(r.key);
+      return [
+        said,
+        r.people == null ? "" : count(r.people),
+        r.starts == null ? "" : count(r.starts),
+        r.rate == null ? h("span", { class: "muted" }, "Too few to say") : `${r.rate}%`,
+        press(
+          h(
+            "button",
+            { class: "btn btn--sm", type: "button", "aria-label": `${out ? "Switch on" : "Switch off"} for ${said}` },
+            out ? "Switch on" : "Switch off",
+          ),
+          () =>
+            out
+              ? set(
+                  { on: state.switch, off: state.off.filter((x) => x !== pair) },
+                  `Count on servers in ${said} again?`,
+                  "Launchers add the helper to this version again.",
+                  "Switch on",
+                )
+              : set(
+                  { on: state.switch, off: [...state.off, pair] },
+                  `Stop counting in ${said}?`,
+                  "Launchers start this version without the helper from now on.",
+                  "Switch off",
+                ),
+        ),
+      ];
+    }),
+    "Nobody has played on a server with the helper yet.",
+  );
 }
 // The short links in vercel.json, by what each one is on
 const PLACES = {
@@ -611,8 +759,81 @@ $("[data-span]").addEventListener("click", (e) => {
 
 // ---- one player's statistics: the same year they see, and what only an admin sees. Each look is logged ----
 let viewing = null;
+// What is known of each PC somebody is signed in on, whether they have played or not.
+function pcs(u, about, setup) {
+  const prefs = about?.account?.prefs ?? {},
+    // a service from before it kept each PC says only what the newest one was, and only beside a year that was played
+    devices = about?.devices ?? (setup ? [{ device: "Their newest PC", pc: setup }] : []);
+  const why =
+    prefs.help === true
+      ? "Nothing about this PC yet. It comes when an up-to-date launcher next connects."
+      : "They have not said yes to sharing their PC.";
+  const unnamed = !about?.devices
+    ? ""
+    : prefs.names === true
+      ? "name not known"
+      : prefs.names === false
+        ? "they said no to naming it"
+        : "not named: they have not been asked yet";
+  const first = (steps = {}) =>
+    steps.up
+      ? `Came up ${ago(steps.up)}`
+      : steps.stopped
+        ? `Not yet. ${STOPPED[steps.stopped] ?? steps.stopped}`
+        : steps.play
+          ? "Pressed Play, and it has not come up"
+          : steps.instance
+            ? "Has an instance, has not pressed Play"
+            : "No instance yet";
+  $("[data-p-pcs]").replaceChildren(
+    ...(devices.length
+      ? devices.map((d) => {
+          const pc = d.pc,
+            cards = pc?.gpus ?? [],
+            facts = !pc
+              ? []
+              : [
+                  ["Launcher", pc.launcher],
+                  ["System", pc.osBuild],
+                  ["Processor", [pc.cpu, pc.cores && `${pc.cores} cores`, !pc.cpu && unnamed].filter(Boolean).join(", ")],
+                  [
+                    "Graphics",
+                    cards.length
+                      ? cards.map((c) => (c.used && cards.length > 1 ? `${c.name} (the game runs on it)` : c.name)).join(", ")
+                      : [GPU[pc.gpu] ?? pc.gpu, unnamed].filter(Boolean).join(", "),
+                  ],
+                  ["Memory", pc.ramGb && `${pc.ramGb} GB`],
+                  ["Screens", pc.displays && `${pc.displays} at ${Math.round((pc.scale || 1) * 100)}%`],
+                  ["Country", pc.country && region(pc.country)],
+                  about?.devices ? ["First game", first(pc.steps)] : ["Java", pc.java],
+                ];
+          return h(
+            "div",
+            { class: "mach" },
+            h(
+              "div",
+              { class: "mach__head" },
+              h("strong", { class: "as-written" }, d.device || "A PC"),
+              d.used ? h("span", {}, `Last seen ${ago(d.used)}, signed in ${ago(d.created)}`) : null,
+            ),
+            pc
+              ? h(
+                  "dl",
+                  { class: "facts" },
+                  ...facts.map(([k, v]) =>
+                    h("div", { class: "fact" }, h("dt", {}, k), h("dd", { class: "note" }, v ? String(v) : "Not sent")),
+                  ),
+                )
+              : h("p", { class: "empty" }, why),
+          );
+        })
+      : [h("p", { class: "empty" }, about ? "Not signed in on any PC now." : "Not known.")]),
+  );
+}
 async function player(u, year) {
-  viewing = { u, year };
+  // the PCs are the same for every year: asked for once, as each look at one account is written down
+  const about = viewing?.u === u ? viewing.about : call(`/admin/users/${u.id}`).catch(() => null);
+  viewing = { u, year, about };
   const box = $("[data-player]"),
     body = $("[data-p-body]"),
     wait = $("[data-p-wait]");
@@ -621,7 +842,7 @@ async function player(u, year) {
   head.dataset.pFace = "";
   $("[data-p-face]").replaceWith(head);
   $("[data-p-name]").textContent = u.name;
-  $("[data-p-note]").textContent = "Their statistics as they see them, and their setup. Looking is written to the log, once an hour.";
+  $("[data-p-note]").textContent = "Their PCs, and their statistics as they see them. Looking is written to the log, once an hour.";
   const first = new Date(u.created).getFullYear(),
     years = Array.from({ length: new Date().getFullYear() - first + 1 }, (_, i) => first + i).reverse();
   $("[data-p-years]").replaceChildren(
@@ -632,18 +853,29 @@ async function player(u, year) {
   wait.textContent = "Counting";
   $("[data-p-name]").focus();
   box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const info = await about;
+  if (viewing.u !== u || viewing.year !== year) return;
+  pcs(u, info);
+  const never = info?.vault?.counted?.plays === 0;
   let y;
   try {
     y = shaped(await call(`/admin/users/${u.id}/stats/${year}`), "days:list");
   } catch (e) {
-    wait.textContent = e.status === 404 || e.code === "stats_off" ? `${u.name} keeps no statistics.` : e.message;
+    if (viewing.u !== u || viewing.year !== year) return;
+    wait.textContent =
+      e.code === "stats_off"
+        ? `${u.name} keeps no play statistics.`
+        : e.status === 404 || never
+          ? `${u.name} hasn't played yet.`
+          : e.message;
     body.hidden = true;
     return;
   }
   if (viewing.u !== u || viewing.year !== year) return;
   seen.delete("log");
   if (!y.plays) {
-    wait.textContent = `Nothing played in ${year}.`;
+    wait.textContent = never ? `${u.name} hasn't played yet.` : `Nothing played in ${year}.`;
+    if (!info?.devices) pcs(u, info, y.admin?.setup && { ...y.admin.setup, country: y.admin.country });
     body.hidden = true;
     return;
   }
@@ -663,7 +895,7 @@ async function player(u, year) {
     ["Fix it worked", silent ? "Not known" : crashes.length ? pct(crashes.filter((c) => c.fixed).length, crashes.length) : "No crashes"],
     ["Days played", count(y.days?.length ?? 0)],
     ["Late nights", count(y.nights?.late ?? 0)],
-    ["Launch, median", y.launch?.p50 ? `${(y.launch.p50 / 1000).toFixed(1)} s` : "Not counted"],
+    ["Time to start, median", y.launch?.p50 ? `${(y.launch.p50 / 1000).toFixed(1)} s` : "Not counted"],
     ["Screenshots", count(y.shots ?? 0)],
     ["Advancements", count(y.advancements?.count ?? 0)],
     ["First played", y.first ? clock(y.first.start) : "Not this year"],
@@ -757,20 +989,7 @@ async function player(u, year) {
       ),
     ),
   );
-  const st = a.setup ?? {};
-  const facts = [
-    ["Launcher", st.launcher],
-    ["Windows", st.osBuild],
-    ["Memory", st.ramGb && `${st.ramGb} GB`],
-    ["Processor", st.cores && `${st.cores} cores`],
-    ["Graphics", GPU[st.gpu] ?? st.gpu],
-    ["Java", st.java],
-    ["Screens", st.displays && `${st.displays} at ${Math.round((st.scale ?? 1) * 100)}%`],
-    ["Country", a.country && region(a.country)],
-  ];
-  $("[data-p-setup]").replaceChildren(
-    ...facts.map(([k, v]) => h("div", { class: "fact" }, h("dt", {}, k), h("dd", { class: "note" }, v ? String(v) : "Not sent"))),
-  );
+  if (!info?.devices) pcs(u, info, a.setup && { ...a.setup, country: a.country });
   const from = (i) =>
     i.site && SITE[i.site]
       ? h("a", { href: SITE[i.site](i.project), target: "_blank", rel: "noopener" }, i.title || i.project)
@@ -863,6 +1082,14 @@ const NAMES = {
   people: "Accounts",
   log: "What admins did",
   "p-crashes": "Their crashes",
+  "h-gpu": "Graphics cards: how often the game crashed and how long it took to start",
+  "h-cpu": "Processors: how often the game crashed and how long it took to start",
+  "h-game": "Versions and loaders: how often the game crashed and how long it took to start",
+  "h-os": "Systems: how often the game crashed and how long it took to start",
+  "h-java": "Java versions: how often the game crashed and how long it took to start",
+  "h-ram": "Memory in the PC: how often the game crashed and how long it took to start",
+  "h-memory": "Memory the game got: how often it crashed and how long it took to start",
+  "h-server": "Counting on servers, by version",
 };
 function table(key, heads, rows, empty, cls = "") {
   const box = $(`[data-table="${key}"]`);

@@ -24,7 +24,9 @@ If the record of your play is what you want gone, you do not have to delete the 
 1. Open [your year](/stats).
 2. Press **Delete my statistics** at the bottom.
 
-Every year gathered so far is removed, and this cannot be undone. To stop new ones being recorded as well, press **Turn statistics off**. See [Your year](/help/your-year).
+Every year gathered so far is removed, and this cannot be undone. To stop new ones being recorded as well, press **Turn statistics off**. See [Your year](/help/your-year).{{#release.asksHelp}}
+
+This also removes what you sent to help make Portal better. To remove only that, turn **Help make Portal better** off on your account page: what was sent is deleted at once.{{/release.asksHelp}}
 
 ## Delete your account
 
