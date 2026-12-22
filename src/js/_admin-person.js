@@ -381,14 +381,15 @@ const uses = (a) =>
 function pc(st) {
   const cards = st.gpus?.length ? st.gpus : st.gpuName ? [{ name: st.gpuName }] : st.gpu ? [{ name: `${maker(st.gpu)} graphics` }] : [],
     cpu = st.cpu ?? st.cpuName,
+    // threads alone say little: until a processor has a name, memory has its place
     rest = [
-      ["Memory", st.ramGb && `${st.ramGb} GB`],
+      cpu ? ["Memory", st.ramGb && `${st.ramGb} GB`] : ["Processor", st.cores && `${st.cores} threads`],
       ["System", st.osBuild && system(String(st.osBuild))],
       ["Launcher", st.launcher],
       ["Java", st.java],
       ["Screens", st.displays && `${st.displays} at ${Math.round((st.scale ?? 1) * 100)}%`],
     ].filter(([, v]) => v);
-  if (!cards.length && !cpu && !st.cores && !rest.length)
+  if (!cards.length && !cpu && !st.ramGb && !rest.some(([, v]) => v))
     return part("Their PC", null, empty("Their launcher has not sent anything about their PC."));
   return h(
     "section",
@@ -403,13 +404,8 @@ function pc(st) {
         h(
           "div",
           {},
-          h("dt", {}, "Processor"),
-          h(
-            "dd",
-            {},
-            cpu ?? (st.cores ? `${st.cores} threads` : "Not sent"),
-            cpu && st.cores ? h("small", {}, `${st.cores} threads`) : null,
-          ),
+          h("dt", {}, cpu ? "Processor" : "Memory"),
+          h("dd", {}, cpu ?? (st.ramGb ? `${st.ramGb} GB` : "Not sent"), cpu && st.cores ? h("small", {}, `${st.cores} threads`) : null),
         ),
         h(
           "div",

@@ -1,18 +1,21 @@
-// The figures behind Today and Statistics. The service adds games, hours and crashes up once a night (04:17 UTC), so
-// a span here ends on the last day that is counted, and is compared with the same number of full days before it.
+// The figures behind Today and Statistics. Two kinds of day meet here. Who opened Portal, who is new, countries and PCs
+// go by UTC, as they happen. Games, hours, crashes and feature use go by each player's own day: launchers send them
+// every six hours, and the service adds up once a night (04:17 UTC) what came in before midnight UTC. An evening in
+// America is therefore in a night later, so a span ends two days back, on the last day that is in for everybody, and is
+// compared with the same number of such days before it.
 import { shaped } from "./_api.js";
 import { DAY, iso } from "./_admin-kit.js";
 
 const FRESH = 10 * 60_000,
   FULL = 50;
-// the last day whose games are in: until a while after the nightly run, yesterday's are not
-export const counted = (now = Date.now()) => iso(now - 4.5 * 36e5 - DAY);
+// the last day whose games are in for every player, wherever they live
+export const settled = (now = Date.now()) => iso(now - 4.5 * 36e5 - 2 * DAY);
 const back = (day, n) => iso(Date.parse(day) - n * DAY);
 const between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 
 // how many full days of this year are counted; the service adds up seven days at least, so fewer are no year yet
 export const yearDays = () => {
-  const to = counted();
+  const to = settled();
   return to.slice(0, 4) === iso(Date.now()).slice(0, 4) ? between(`${to.slice(0, 4)}-01-01`, to) + 1 : 0;
 };
 
@@ -29,10 +32,12 @@ export function figures(call) {
   const stats = (days) => once(`/admin/stats?days=${Math.min(366, Math.max(7, days))}`, "days:list");
 
   /* `span` is 7, 30, 90 or "year". Gives {from, to, n, days, open, before, now, top, was, s}: `days` are full days,
-     `open` the ones still being counted, `before` the full days before them or null. */
+     `open` the ones after them, whose games are still coming in, `before` the full days before them or null. The lists
+     in `top` reach from the first of `days` until now, so they hold a little more than a span: `slack` is how much a
+     count of theirs has to move beyond the usual for it to mean something. */
   async function span(span) {
     const today = iso(Date.now()),
-      to = counted(),
+      to = settled(),
       n = span === "year" ? Math.max(1, between(`${to.slice(0, 4)}-01-01`, to) + 1) : span,
       from = back(to, n - 1),
       gap = between(to, today),
@@ -43,6 +48,9 @@ export function figures(call) {
     return {
       ...{ from, to, n, days, s, now: s.now, top: s.top, open: s.days.filter((d) => d.day > to) },
       before: before?.length ? before : null,
+      slack: 1 / n,
+      // on how many days one person was here, about: in a list that counts a person once a day, so many are one
+      visits: Math.max(1, sum(days, "active") / Math.max(1, (n <= 7 ? s.now.activeWeek : s.now.activeMonth) || 1)),
       // what the same thing was counted at in the days before; null when nobody can say
       wasAll: (list) => Math.max(0, all(w, list) - all(s, list)),
       was(list, key, field = "n") {
@@ -82,7 +90,13 @@ export const sum = (days, field) => days.reduce((t, d) => t + (d[field] ?? 0), 0
 export const crashes = (days) => ({ n: sum(days, "crashes"), of: days.reduce((t, d) => t + told(d, d.plays), 0) });
 export const marks = (releases, days) =>
   releases
-    .map((r) => ({ at: days.findIndex((d) => d.day === r.day), label: r.version }))
+    .map((r) => ({
+      ...{ at: days.findIndex((d) => d.day === r.day), label: r.version },
+      all: releases
+        .filter((o) => o.day === r.day)
+        .map((o) => o.version)
+        .join(", "),
+    }))
     // several on one day are the newest of them
     .filter((m, i, all) => m.at >= 0 && all.findIndex((o) => o.at === m.at) === i)
     .sort((a, b) => a.at - b.at);

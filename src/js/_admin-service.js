@@ -35,6 +35,11 @@ const ABOUT = [
   [/ \/(sync|files)/, "synced files"],
   [/ \/links\/modrinth/, "Modrinth"],
   [/ \/admin/, "this page"],
+  [/ \/live/, "live connections"],
+  [/ \/relay/, "the relay"],
+  [/ \/status/, "whether the service is up"],
+  [/ \/go\b/, "the short links"],
+  [/ \/community/, "what everybody plays"],
   [/ \/me\b/, "accounts"],
 ];
 export const about = (what) => ABOUT.find(([is]) => is.test(what))?.[1] ?? what;
@@ -228,22 +233,26 @@ export function service({ call, box, title, changed, person, log, waiting }) {
         changed("log");
       }),
     );
+    const unread = (name) =>
+      h("div", { class: "opt" }, h("div", {}, h("strong", {}, name), h("span", {}, "Whether it is on could not be read just now.")));
     return part(
       "Switches",
       null,
-      relay &&
-        line(
-          "The relay",
-          "Carries a friend's game when their networks won't connect directly.",
-          relay.on,
-          relay.on
-            ? `On. ${count(relay.live)} in use now, ${count(relay.today)} handed out today.`
-            : `Off.${relay.cancelling ? ` ${count(relay.cancelling)} still being cancelled.` : ""}`,
-          "/admin/relay",
-          "Friends who are playing through it are cut off, and nobody new gets it.",
-        ),
-      agent &&
-        (agent.env === "off"
+      !relay
+        ? unread("The relay")
+        : line(
+            "The relay",
+            "Carries a friend's game when their networks won't connect directly.",
+            relay.on,
+            relay.on
+              ? `On. ${count(relay.live)} in use now, ${count(relay.today)} handed out today.`
+              : `Off.${relay.cancelling ? ` ${count(relay.cancelling)} still being cancelled.` : ""}`,
+            "/admin/relay",
+            "Friends who are playing through it are cut off, and nobody new gets it.",
+          ),
+      !agent
+        ? unread("The stats agent")
+        : agent.env === "off"
           ? h(
               "div",
               { class: "opt" },
@@ -256,7 +265,7 @@ export function service({ call, box, title, changed, person, log, waiting }) {
               agent.on ? "On" : "Off",
               "/admin/stats-agent",
               "Games started from now on don't count anything inside them.",
-            )),
+            ),
       h(
         "div",
         { class: "opt" },
@@ -265,7 +274,7 @@ export function service({ call, box, title, changed, person, log, waiting }) {
           {},
           h("strong", {}, "Live connections"),
           h("span", {}, "One for each launcher or page that is open."),
-          h("small", {}, `${count(o?.lines ?? 0)} open`),
+          h("small", {}, o ? `${count(o.lines ?? 0)} open` : "How many are open is not known just now."),
         ),
         all,
       ),

@@ -58,7 +58,7 @@ const frame = (W, H, label) =>
 export function bars(rows, { caption, head = "Day", height = 190, marks = [], blocks = true, unit = "", about }) {
   const told = about && h("p", { class: "plot__day", role: "status" }, "Press a day to read about it.");
   let picked = -1;
-  const out = new Map(marks.map((m) => [m.at, `${m.label} came out`]));
+  const out = new Map(marks.map((m) => [m.at, `${m.all ?? m.label} came out`]));
   const chart = plot((box, W) => {
     const max = top(Math.max(0, ...rows.map((r) => r.value ?? 0))),
       over = marks.length ? 26 : 8,
