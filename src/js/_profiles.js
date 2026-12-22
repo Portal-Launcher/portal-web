@@ -126,7 +126,7 @@ function reported(one) {
         h(
           "blockquote",
           { class: "pick__words" },
-          h("small", {}, at === one.nowAt && one.now ? `On their profile now. ${state}.` : "What it said then. It is gone now"),
+          h("small", {}, at === one.nowAt && one.now ? `On their profile now. ${state}.` : "What it said then. It is gone now."),
           list[0].words || "No words.",
         ),
         h(

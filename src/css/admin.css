@@ -73,7 +73,7 @@
 /* the Profiles tab: a badge as large as it deserves, its words beside it */
 .badge { position: relative; }
 .badge__art { float: left; width: 96px; height: 96px; margin: -4px 20px 12px -6px; }
-.badge__head { min-height: 96px; }
+.badge__head { display: flow-root; min-height: 96px; }
 .badge__head p { max-width: 62ch; }
 .badge .pick__form { clear: both; }
 .badge__give { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
