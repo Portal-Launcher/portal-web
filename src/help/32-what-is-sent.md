@@ -1,4 +1,5 @@
 title: What Portal sends, and to whom
+seo: What Portal Launcher Sends, and to Whom
 section: Help and safety
 description: Every place the launcher talks to, what each one is told, what your friends can see, and how to turn the optional parts off.
 keywords: privacy, telemetry, tracking, analytics, data collection, network, hosts, firewall, servers contacted, spyware, presence, what friends see, token, password, cloudflare, open source

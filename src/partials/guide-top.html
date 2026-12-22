@@ -1,0 +1,14 @@
+<header class="gtop{{#shot}} has-shot{{/shot}}">
+<div class="wrap">
+{{#crumb}}<p class="gtop__trail"><a href="/guides">{{icon chevron-right}}Guides</a></p>{{/crumb}}
+<h1 class="display">{{title}}</h1>
+<div class="gtop__in">
+<div class="gtop__copy">
+<p class="gtop__lead">{{lead}}</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Download Portal Launcher</a>{{#goTo}}<a class="btn btn--lg" href="{{goTo}}">{{goText}}</a>{{/goTo}}</div>
+<p class="gtop__by">{{#updated}}Updated {{updated}}, by <a href="/about">Tinsley Devers</a>, who makes Portal.{{/updated}}{{^updated}}By <a href="/about">Tinsley Devers</a>, who makes Portal.{{/updated}}</p>
+</div>
+{{topShot}}
+</div>
+</div>
+</header>

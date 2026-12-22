@@ -1,4 +1,5 @@
 title: Your year: play statistics
+seo: Your Minecraft Statistics in Portal Launcher
 section: Your game
 description: What Portal keeps about your play, in your worlds and on servers, how to see your year on the website, and how to turn it off or delete it.
 keywords: statistics, stats, year in review, wrapped, play time, hours played, streak, blocks mined, servers, tracking, turn off statistics, delete statistics

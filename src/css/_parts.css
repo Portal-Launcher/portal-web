@@ -65,8 +65,8 @@
 .pal__row[aria-selected="true"] { background: var(--hover); outline: 2px solid var(--mark); outline-offset: -2px; }
 .pal__none { padding: 28px 12px 34px; color: var(--muted); text-align: center; }
 
-.page-head { padding-top: calc(var(--bar) + clamp(48px, 9vh, 110px)); padding-bottom: clamp(28px, 5vh, 56px); }
-.page-head .lead { margin-top: 18px; }
+.page-head { padding-top: calc(var(--bar) + clamp(28px, 4.5vh, 48px)); padding-bottom: clamp(32px, 5vh, 52px); } .page-head h1 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.06; }
+.page-head .lead { margin-top: 18px; font-size: clamp(17.5px, 1.3vw, 19px); line-height: 1.6; color: var(--read); max-width: 36em; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 6px 20px; } .foot__links a:hover { color: var(--text); }
 /* On a light page a dark world dithered into white reads as a hard checker. There it fades where it
    meets the page, and keeps the dither (over a dark strip) where one world meets the next. */
@@ -78,6 +78,7 @@
 /* narrow phones: the logo keeps its size, and Download becomes its icon */
 .brand img { flex: none; }
 @media (max-width: 400px) { .bar .btn { width: 34px; padding: 0; } .bar .btn span { display: none; } .bar__nav a { padding: 0 7px; } }
+@media (max-width: 359px) { .bar__nav a[href="/guides"] { display: none; } }
 @media (max-width: 340px) { .bar__tool { width: 34px; } }
 .foot li a { padding: 7px 0; } .foot__links a { padding: 6px 0; }
 /* the footer's rule is as wide as what is in the footer */

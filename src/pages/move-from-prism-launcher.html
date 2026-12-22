@@ -1,48 +1,58 @@
-title: Moving from Prism Launcher or MultiMC
-keywords: prism launcher alternative, multimc alternative, polymc, switch from prism launcher, import prism instances, import multimc instances, prism launcher fork, migrate instances, prism launcher friends
-description: Portal Launcher is built on Prism Launcher. On its first start it copies your Prism Launcher, MultiMC or PolyMC instances, and your old launcher keeps its own.
-css: pages
+title: Import Prism Launcher and MultiMC instances
+seo: How to Import Prism Launcher & MultiMC Instances
+crumb: guides
+published: 2026-12-18
+ld: faq app
+keywords: import prism launcher instances, import multimc instances, switch from prism launcher, polymc import, migrate instances, move minecraft instances to another launcher, transfer modpacks between launchers, portable multimc
+description: Move your Prism Launcher, MultiMC or PolyMC instances to Portal Launcher: mods, worlds, settings and accounts are copied, and the old launcher keeps its own.
+lead: To move instances from Prism Launcher, MultiMC or PolyMC, open Portal Launcher and choose them from the list it finds on its first start. Each one is copied whole, with its mods, worlds and settings, and your old launcher keeps its own. From Prism, your accounts can come too.
+group: switch
+order: 2
+card: Import from Prism Launcher or MultiMC
+say: Whole instances, worlds and accounts, copied in one step.
+pic: c-move
+picalt: Portal found instances in Prism Launcher, MultiMC and the Modrinth App.
+shot: c-move
+shotalt: Portal's import step, with instances found in Prism Launcher, MultiMC and the Modrinth App.
+go: /portal-vs-prism-launcher|What is different
+end: Your instances, ready in Portal.
+next: portal-vs-prism-launcher curseforge-app-alternative play-modpacks-with-friends
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">Moving from Prism Launcher or MultiMC</h1>
-<p class="lead">Portal Launcher is a Minecraft launcher built on Prism Launcher, so moving over is one step. The first time it starts, it finds Prism Launcher, MultiMC and PolyMC on your PC and copies your instances whole, with their mods, worlds and settings. Your old launcher keeps its own copy, so you can go back.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Download Portal Launcher</a><a class="btn btn--lg" href="/help/move-in">How moving works</a></div>
-<p class="dl__meta">Free and open source. {{os.names}}{{#os.windowsOnly}} 10 and 11{{/os.windowsOnly}}. Version {{release.version}}.</p>
+<div class="gd">
+<h2>Import your instances</h2>
+<ol class="steps">
+<li><strong>Close Prism Launcher or MultiMC</strong>So nothing changes while it is copied.</li>
+<li><strong>Open Portal</strong>The first start lists what it found, by launcher. Later on, press New instance in the Library to get back to importing.</li>
+<li><strong>Choose the ones you want</strong>All of them are ticked to begin with.</li>
+<li><strong>Press Import</strong>They are in your Library when it is done, ready to play.</li>
+</ol>
+
+<h2>What is copied</h2>
+<div class="compare" role="region" aria-label="What is copied from each launcher" tabindex="0"><table>
+<thead><tr><th scope="col">What</th><th scope="col">Prism Launcher</th><th scope="col">MultiMC, PolyMC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mods, resource packs and shaders</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Worlds and screenshots</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Game options</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">The instance's own Java and memory settings</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Minecraft accounts</th><td>Yes, if you want them</td><td>No, sign in once</td></tr>
+</tbody>
+</table></div>
+
+<h2>If Portal doesn't find your launcher</h2>
+<p>A portable MultiMC on another drive, for example. Press <strong>Look in another folder</strong> and choose the launcher's folder, its instances folder, or a single instance. Portal works out which it is.</p>
+
+<h2>Move an instance to another computer</h2>
+<p>On the old computer, export the instance with its worlds. Prism, MultiMC and Portal all make a zip that Portal can open. On the new one, drop that file on Portal's window. <a class="link" href="/help/export-and-import">Export and import</a></p>
+
+<h2>Going back to Prism</h2>
+<p>Your old launcher still has everything as you left it. For an instance you have played in Portal since, export it as a Portal zip, which Prism Launcher and MultiMC can import.</p>
+
+<h2>Common questions</h2>
+<h3>Can I use Prism Launcher and Portal at the same time?</h3>
+<p>Yes. Each keeps its own folder and its own copies. A world you play in one doesn't change in the other.</p>
+<h3>Will the copies take up twice the room?</h3>
+<p>While you keep both launchers, yes. Within Portal, instances that use the same mod share one file. Delete the old ones once you're sure.</p>
+<h3>Which other launchers can I import from?</h3>
+<p>Ten in all: Prism Launcher, MultiMC, PolyMC, the Modrinth App, CurseForge, the Minecraft Launcher, GDLauncher, ATLauncher, XMCL and Technic. <a class="link" href="/help/move-in">What each brings over</a></p>
 </div>
-<div class="wrap"><div class="legal">
-<div class="shot guide__shot">{{img p-import sizes="(max-width: 900px) 92vw, 760px" alt="The import step of Portal's first start: it found 12 instances in Prism Launcher, MultiMC, the Modrinth App and the Minecraft Launcher, all chosen, with Import 12 instances ready to press."}}</div>
-
-<h2>Built on Prism Launcher</h2>
-<p>Portal is a fork of <a class="link" href="https://prismlauncher.org" rel="noopener">Prism Launcher</a>, and much of what happens underneath, from installing mod loaders to managing Java, is still Prism's work. Prism Launcher is a fork of PolyMC, which is a fork of MultiMC, where this family of launchers began. Portal is not endorsed by or affiliated with the Prism Launcher project or MultiMC. <a class="link" href="/credits">Credits and licenses</a></p>
-
-<h2>What comes across</h2>
-<ul>
-<li>Every instance you pick, whole: mods, worlds, resource packs, shader packs, screenshots, game options and the instance's own settings.</li>
-<li>From Prism Launcher, your Minecraft accounts too, if you want them, so you do not have to sign in again. Prism keeps its own.</li>
-</ul>
-<p>Nothing is moved out of the old launcher. Portal copies, and keeps its instances in a folder of its own.</p>
-
-<h2>A launcher somewhere unusual</h2>
-<p>A portable MultiMC on another drive, for example. On the import screen, press <strong>Look in another folder</strong> and point Portal at it. It works out whether you chose the launcher's data folder, its instances folder, or one instance. You can import again at any time from <strong>New instance</strong> in the Library.</p>
-
-<h2>What is new when you arrive</h2>
-<ul>
-<li><strong>A new window.</strong> Home, Library, Discover, Wardrobe and Friends, with Modrinth and CurseForge side by side in Discover.</li>
-<li><strong>Packs that stay the same for friends.</strong> Share an instance, and your changes reach your friends the next time they press Play. <a class="link" href="/play-modpacks-with-friends">Play modpacks with friends</a></li>
-<li><strong>Updates you can read first.</strong> Review what a mod update changes, hold a mod, skip one version, and undo from the history.</li>
-<li><strong>Help after a crash.</strong> Portal says what went wrong and offers the fix, or finds the mod that breaks the game by turning off half at a time.</li>
-<li><strong>One copy of each file.</strong> Instances that use the same mod file share one copy on disk.</li>
-</ul>
-<div class="shot guide__shot">{{img library sizes="(max-width: 900px) 92vw, 760px" alt="The library, with instances sorted into Adventures and Building."}}</div>
-
-<h2>What is different, honestly</h2>
-<ul>
-<li>Prism Launcher runs on Windows, macOS and Linux. Portal runs on {{os.names}}{{#os.windowsOnly}} 10 and 11 for now, and macOS and Linux are coming back{{/os.windowsOnly}}.</li>
-<li>Prism Launcher is made by a team. Portal is made by one person.</li>
-<li>Prism's classic window still ships with Portal, for the few things only it has, such as browsing Feed The Beast, ATLauncher and Technic packs. Start Portal with <code>--classic</code> to use it.</li>
-</ul>
-
-<h2>Going back</h2>
-<p>Your old launcher still has its own copy of everything. For an instance you made or changed in Portal, export it as a <strong>Portal zip</strong>, which Prism Launcher and MultiMC can import. <a class="link" href="/help/export-and-import">Export and import a pack</a></p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Download Portal Launcher</a><a class="btn btn--lg" href="/faq#prism">Portal and Prism Launcher, in short</a></div>
-</div></div>

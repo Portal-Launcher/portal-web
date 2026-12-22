@@ -1,4 +1,5 @@
 title: Check your download
+seo: Check That Your Portal Launcher Download Is Genuine
 section: Help and safety
 description: Prove that the file you downloaded was built from Portal's public source code, and has not been changed since.
 keywords: is it safe, virus, malware, antivirus, smartscreen, checksum, sha256, hash, verify, attestation, provenance, signature, unsigned, code signing, fake download, safe, trust, is portal safe

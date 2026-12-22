@@ -607,9 +607,12 @@ export async function run() {
       "Mods and modpacks from Modrinth and CurseForge in one search",
       "Fabric, Forge, NeoForge and Quilt",
       "Downloads the right Java for each Minecraft version",
-      "A friends list showing who is playing which pack",
+      "A friends list showing who is playing which pack, and joining a friend's world without a server",
       "Says why the game crashed, with the fix on a button, or finds the mod at fault",
       "Mod updates you can review, hold, skip and undo",
+      "World backups before every launch, and a server list with ping",
+      "A 3D wardrobe for skins, capes and outfits",
+      "Works with a controller, on Steam Deck and from Steam Big Picture",
       "Imports instances from Prism Launcher, MultiMC, the Modrinth App, CurseForge, GDLauncher, ATLauncher and more",
       "No ads, no paid tier",
     ],
@@ -706,25 +709,27 @@ export async function run() {
     data.head = meta.head ? render(read(`partials/${meta.head}.html`), data) : "";
     // every plain heading can be linked to, and searched for
     data.content = render(body, data).replace(
-      /<h2>(.*?)<\/h2>/g,
-      (m, t) =>
-        `<h2 id="${t
+      extra.guide ? /<(h[23])>(.*?)<\/h[23]>/g : /<(h2)>(.*?)<\/h2>/g,
+      (m, h, t) =>
+        `<${h} id="${t
           .replace(/<[^>]+>|&\w+;/g, "")
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "")}">${t}</h2>`,
+          .replace(/^-|-$/g, "")}">${t}</${h}>`,
     );
     // Each cell of a comparison carries its column's name, which a phone shows beside the value once the table is stacked
-    data.content = data.content.replace(/<div class="compare"[^>]*>\s*<table>[^]*?<\/table>/g, (box) => {
+    data.content = data.content.replace(/<div class="compare[^"]*"[^>]*>\s*<table>[^]*?<\/table>/g, (box) => {
       const head = box.match(/<thead>([^]*?)<\/thead>/)?.[1] ?? "",
         cols = [...head.matchAll(/<th([^>]*)>([^]*?)<\/th>/g)].map((m) => ({ name: text(m[2]), us: /compare__us/.test(m[1]) }));
       return box.replace(/<tr>([^]*?)<\/tr>/g, (row, cells) => {
         let i = 0;
-        return `<tr>${cells.replace(/<(td|th)([^>]*)>/g, (cell, tag, attrs) => {
-          const col = cols[i++];
-          if (tag !== "td" || !col?.name) return cell;
-          return `<td data-label="${esc(col.name)}"${col.us ? ' class="is-us"' : ""}${attrs}>`;
-        })}</tr>`;
+        return `<tr>${cells
+          .replace(/(<td[^>]*>)([^]*?)<\/td>/g, "$1<span>$2</span></td>")
+          .replace(/<(td|th)([^>]*)>/g, (cell, tag, attrs) => {
+            const col = cols[i++];
+            if (tag !== "td" || !col?.name) return cell;
+            return `<td data-label="${esc(col.name)}"${col.us ? ' class="is-us"' : ""}${attrs}>`;
+          })}</tr>`;
       });
     });
     // a long page of plain text gets a list of its headings beside it
@@ -735,13 +740,40 @@ export async function run() {
         () =>
           `<div class="wrap legal-wrap"><nav class="toc" aria-label="On this page"><p class="toc__h">On this page</p>${heads.map((m) => `<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, "")}</a>`).join("")}</nav><div class="legal">`,
       );
+    // A guide's "gd" block: the headings under it in a list beside the text. A short verdict
+    // ("gtop__pick") written before the block belongs beside the answer at the top.
+    const pick = data.content.match(/<aside class="gtop__pick[^]*?<\/aside>\s*/)?.[0];
+    if (pick)
+      data.content = data.content
+        .replace(pick, "")
+        .replace("<!--shot-->", () => pick)
+        .replace('<header class="gtop', '<header class="has-shot gtop');
+    // a table of five launchers shows one rival at a time on a phone, chosen from a menu
+    data.content = data.content.replace(
+      '<div class="compare compare--five"',
+      (m) => `<p class="cmp__pick" hidden><label for="rival">Compare Portal with</label><select id="rival"></select></p>\n${m}`,
+    );
+    let boxed = false;
+    data.content = data.content.replace("<!--shot-->", "").replace(/<div class="gd">/, (m, at) => {
+      boxed = true;
+      const own = [...data.content.slice(at).matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].filter((h) => h[1] !== "keep-reading"),
+        list = own.map((h) => `<a href="#${h[1]}">${h[2].replace(/<[^>]+>/g, "")}</a>`).join("");
+      return `<div class="wrap gd legal-wrap"><nav class="toc" aria-label="On this page"><p class="toc__h">On this page</p>${list}</nav><div class="gd__main">`;
+    });
+    // the "gd" block is two boxes once built, and the page closes one of them
+    if (boxed) data.content = data.content.replace('\n<section class="gend">', '</div>\n<section class="gend">');
+    for (const tag of ["div", "section", "figure", "dl", "ul", "ol", "table", "aside"]) {
+      const opened = data.content.split(new RegExp(`<${tag}[\\s>]`)).length,
+        closed = data.content.split(`</${tag}>`).length;
+      if (opened !== closed) throw new Error(`${path}: ${opened - 1} <${tag}> opened and ${closed - 1} closed`);
+    }
     // a page's questions are its headings that end in a question mark, each answered by the paragraphs under it
     const kinds = (meta.ld ?? "").split(" ").filter(Boolean);
     if (kinds.includes("faq"))
       data.head += ld({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: [...data.content.matchAll(/<h2 id="[^"]+">([^<]*?\?)<\/h2>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
+        mainEntity: [...data.content.matchAll(/<h[23] id="[^"]+">([^<]*?\?)<\/h[23]>\s*((?:<p>.*?<\/p>\s*)+)/gs)].map((m) => ({
           "@type": "Question",
           name: text(m[1]),
           // the answer as it reads, without the "more on this" link that ends a paragraph
@@ -918,6 +950,32 @@ export async function run() {
     )
     .join("");
 
+  // The guides: every page with a line for its card ("say:"). Each is listed on /guides under its "group:", as a picture
+  // card when it has one ("pic:"), and at the foot of the pages that name it in "next:".
+  const guides = {};
+  for (const f of readdirSync(join(src, "pages"))) {
+    const [head] = parts(read(`pages/${f}`));
+    if (head.say && wanted(head)) guides[f.replace(/\.html$/, "")] = head;
+  }
+  // a card is a picture with its words under it; a row is only the words, for longer lists and the foot of a guide
+  const guideCard = (slug, as = "gcard") => {
+    const g = guides[slug];
+    if (!g) throw new Error(`no guide called ${slug}`);
+    const words = `<span class="gcard__in"><strong>${esc(g.card ?? g.title)}</strong><span>${esc(g.say)}</span></span>`,
+      sizes = as === "gcard" ? "(max-width: 620px) 92vw, (max-width: 1100px) 46vw, 400px" : "(max-width: 900px) 92vw, 760px";
+    if (as === "grow") return `<a class="grow" href="/${slug}">${words}</a>`;
+    return `<a class="${as}" href="/${slug}"><span class="gcard__pic">${picture(g.pic, { alt: g.picalt, sizes })}</span>${words}</a>`;
+  };
+  const guideGroup = (name) =>
+    Object.keys(guides)
+      .filter((s) => guides[s].group === name)
+      .sort((a, b) => (guides[a].order ?? 50) - (guides[b].order ?? 50))
+      .map((s, i) =>
+        guideCard(s, name === "choose" || name === "versus" ? "grow" : name === "together" && i === 0 ? "gcard gcard--lead" : "gcard"),
+      )
+      .join("");
+  base.guides = Object.fromEntries([...new Set(Object.values(guides).map((g) => g.group))].filter(Boolean).map((n) => [n, guideGroup(n)]));
+
   const notes = await history();
   for (const f of readdirSync(join(src, "pages"))) {
     // a page's title and description may name what the release has, such as {{os.names}}
@@ -925,7 +983,21 @@ export async function run() {
       meta = Object.fromEntries(Object.entries(head).map(([k, v]) => [k, v.includes("{{") ? render(v, base) : v])),
       name = f.replace(/\.html$/, "");
     if (!wanted(meta)) continue;
-    const html = write(name, meta, body, {
+    // a guide's top, its contents list and its foot are the same on every one, so a page holds only what it has to say
+    const guide = !!meta.lead,
+      next = (meta.next ?? "").split(" ").filter((s) => guides[s]);
+    if (guide) meta.css ??= "pages guide";
+    const html = write(name, meta, guide ? `{{> guide-top}}\n${body}\n{{> guide-end}}` : body, {
+      guide,
+      topShot: meta.shot
+        ? `<figure class="gtop__shot">${meta.close ? `<div class="shot is-close">${picture(meta.close, { alt: meta.shotalt, sizes: "92vw" })}</div>` : ""}<div class="shot shot--${meta.shot}">${picture(meta.shot, { alt: meta.shotalt, sizes: "(max-width: 900px) 92vw, 640px", eager: "" })}</div></figure>`
+        : guide
+          ? "<!--shot-->"
+          : "",
+      goText: meta.go?.split("|")[1] ?? "",
+      goTo: meta.go?.split("|")[0] ?? "",
+      endText: meta.end ?? "",
+      nextCards: next.map((s) => guideCard(s, "grow")).join(""),
       source: `src/pages/${f}`,
       // a guide or a comparison sits under the guides page, for the trail search results show above its title
       crumbs:
@@ -948,7 +1020,7 @@ export async function run() {
         d: meta.description ?? "",
         k: meta.keywords ?? "",
         p: 1,
-        h: name === "index" ? [] : [...html.matchAll(/<h2 id="([^"]+)"[^>]*>(.*?)<\/h2>/gs)].map((m) => [strip(m[2]), m[1]]),
+        h: name === "index" ? [] : [...html.matchAll(/<h[23] id="([^"]+)"[^>]*>(.*?)<\/h[23]>/gs)].map((m) => [strip(m[2]), m[1]]),
         x: name === "changelog" ? "" : strip(html).slice(0, 12000),
       });
   }

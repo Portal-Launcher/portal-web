@@ -1,4 +1,5 @@
 title: Minecraft accounts
+seo: Minecraft Accounts and Offline Play in Portal Launcher
 section: Accounts and friends
 description: Sign in with the Microsoft account that owns Minecraft, add a second account, play offline, and what Portal can and cannot do without one.
 keywords: login, log in, sign in, sign out, microsoft account, mojang, password, code, switch account, multiple accounts, alt, offline, offline account, cracked, free, demo, lan, no internet, buy minecraft

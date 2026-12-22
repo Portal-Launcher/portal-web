@@ -1,4 +1,5 @@
 title: Make an instance
+seo: Make a Minecraft Instance in Portal Launcher
 section: Start here
 description: An instance is one copy of Minecraft with its own mods, worlds and settings. Here is how to make one.
 keywords: new instance, create, profile, minecraft version, snapshot, old versions, mod loader, fabric, forge, neoforge, quilt, vanilla, modpack, tabs
@@ -39,3 +40,5 @@ Open an instance to see its page. Each tab is one thing:
 ## Keeping them in order
 
 In the Library, drag instances into groups, pin the ones you play most to the side, and select several at once to move or delete them together. [Manage your instances](/help/manage-instances) has the rest: renaming, copying, changing the Minecraft version and deleting.
+
+Not sure which mod loader to pick? [How to install mods](/install-minecraft-mods) compares them.

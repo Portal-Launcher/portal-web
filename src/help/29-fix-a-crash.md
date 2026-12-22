@@ -1,4 +1,5 @@
 title: Fix a crash
+seo: Crash Help in Portal Launcher: What Each Button Does
 section: Help and safety
 description: What Portal does when the game crashes, and how to find the mod that breaks it when the log does not say.
 keywords: crash, crashed, game won't start, minecraft closes, exit code, error, broken mod, missing dependency, out of memory, wrong java, bisect, find the bad mod, crash report, log
@@ -32,3 +33,5 @@ When it is done, every mod is switched back on, the one it found included. You c
 If the instance has [Runtime boost](/help/runtime-boost) on, turn it off and try once more, to rule it out.
 
 The **Logs** tab has everything the game printed. If you [ask for help](/help/get-help), that log is what makes the problem fixable.
+
+Not using Portal, or want to read the log yourself? [Paste it into the crash reader](/fix-minecraft-modpack-crash#read).

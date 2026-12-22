@@ -1,4 +1,5 @@
 title: Add mods
+seo: Add Mods and Modpacks in Portal Launcher
 section: Mods and packs
 description: Find mods, resource packs and shaders on Modrinth and CurseForge, and keep lists of the ones you always use.
 keywords: install mods, modrinth, curseforge, discover, browse, jar, favorites, lists, tags, disable a mod, turn off, dependencies, data packs, remove mod, delete mod, uninstall mod, datapack
@@ -36,3 +37,5 @@ Each row has a switch. A mod that is switched off stays in the instance but is n
 ## Tags
 
 In a big pack, tag mods with names of your own, such as Performance or Library. Then search for a tag, sort by tag, or put the list under headings by tag. Tags stay with a mod when it updates.
+
+New to mods? [How to install mods in Minecraft Java](/install-minecraft-mods) explains loaders and versions.

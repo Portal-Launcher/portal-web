@@ -1,4 +1,5 @@
 title: Mods you have to download by hand
+seo: CurseForge Mods You Download by Hand - Portal Launcher
 section: Mods and packs
 description: Some CurseForge mods cannot be downloaded by a launcher. Portal asks you to fetch them in your browser and picks them up from there.
 keywords: curseforge, blocked mods, third party downloads disabled, manual download, download by hand, browser, downloads folder, modpack stuck, waiting for the download
