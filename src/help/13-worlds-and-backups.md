@@ -64,3 +64,9 @@ A world cannot be deleted while the game has it open.
 **Open folder** in a world's menu goes straight to it. Because backups are inside the instance, deleting the instance deletes them as well. For a copy that is safe from that, [export the instance](/help/export-and-import) with its worlds, or copy the backup zips somewhere else.
 
 **Settings**, then **Storage**, shows how much room all your backups take.
+{{#config.accounts}}{{#config.sharedWorlds}}
+
+## Share a world with friends
+
+Friends can take turns with one world, without a server. See [Keep a world going together](/help/shared-worlds).
+{{/config.sharedWorlds}}{{/config.accounts}}

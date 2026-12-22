@@ -370,9 +370,9 @@ function parts(text) {
     rest.join("\n---\n"),
   ];
 }
-// A page or article with "needs: accounts" or "needs: signpath" in its first lines is built only while that part of
+// A page or article with "needs: accounts", "needs: shared-worlds" or "needs: signpath" in its first lines is built only while that part of
 // the site is on (site.config.mjs).
-const wanted = (meta) => ({ accounts: config.accounts, signpath: config.signPath })[meta.needs] ?? true;
+const wanted = (meta) => ({ accounts: config.accounts, "shared-worlds": config.accounts && config.sharedWorlds, signpath: config.signPath })[meta.needs] ?? true;
 
 // Fonts are kept for a year by browsers, so their address has to change when they do.
 const preload = {};
