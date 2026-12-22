@@ -1,0 +1,83 @@
+source: 3effda92
+title: 下载
+seo: 下载 Portal Launcher：免费 Minecraft 启动器
+ld: app
+keywords: Minecraft 启动器下载, 我的世界启动器下载, 安装程序, 安装包, exe, zip, 绿色版, 便携版, mac, macos, dmg, apple silicon, linux, appimage, steam deck, 大小, 校验和, sha256, 旧版本, 历史版本, 最新版本
+description: 下载没有广告的免费 Minecraft 启动器 Portal Launcher，支持 {{os.names}}。CurseForge 和 Modrinth 整合包，和好友一起玩。
+css: pages
+---
+<div class="wrap page-head dl{{#release.dmg}} has-mac{{/release.dmg}}{{#release.appimage}} has-linux{{/release.appimage}}">
+<div class="dl__main">
+<h1 class="display display--m">下载 Portal Launcher</h1>
+<div class="on-win">
+<p class="lead">Portal Launcher 可以安装 Minecraft: Java Edition，以及来自 Modrinth 和 CurseForge 的 Mod 和整合包，还能让你和好友始终玩同一个整合包。它是免费的，没有广告。<span class="for-win">适用于 Windows 10 和 Windows 11，64 位。要开始游戏，你需要一个拥有 Minecraft: Java Edition 的 Microsoft 账户。</span><span class="for-phone">Portal 适用于{{#os.windowsOnly}} Windows 电脑{{/os.windowsOnly}}{{^os.windowsOnly}}电脑：{{os.names}}{{/os.windowsOnly}}。在电脑上打开这个页面来获取它，或者在这里下载，再拷到电脑上。</span><span class="for-other">Portal 适用于 {{#os.windowsOnly}}Windows 10 和 Windows 11{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}。这是 Windows 版的下载{{^os.windowsOnly}}，其他版本在下面{{/os.windowsOnly}}。</span><span class="for-oldwin">Portal 需要 64 位的 Windows 10 或 Windows 11，所以这个安装程序无法在 Windows 7 或 8 上运行。要开始游戏，你需要一个拥有 Minecraft: Java Edition 的 Microsoft 账户。</span><span class="for-arm">Portal 可以在使用 64 位 Intel 和 AMD 处理器的电脑{{#release.dmg}}以及 Mac {{/release.dmg}}上运行，所以暂时还不能在树莓派（Raspberry Pi）这样的 ARM 电脑上运行。想把 Portal 装到另一台电脑上，它的下载就在这里{{^os.windowsOnly}}或下面{{/os.windowsOnly}}。</span></p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}">{{icon download}}下载安装程序</a></div>
+<p class="dl__meta">版本 {{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">完整安装程序</a>，{{release.setupSize}} · <a class="link" href="/changelog">新内容</a>{{#github}} · 已下载 <span data-gh="downloads">{{github.downloadsText}}</span> 次{{/github}}</p>
+</div>
+{{#release.dmg}}<div class="on-mac">
+<p class="lead">Portal Launcher 可以安装 Minecraft: Java Edition，以及来自 Modrinth 和 CurseForge 的 Mod 和整合包，还能让你和好友始终玩同一个整合包。它是免费的，没有广告。适用于 macOS 13 Ventura 或更高版本，支持 Apple 芯片和 Intel 芯片的 Mac。要开始游戏，你需要一个拥有 Minecraft: Java Edition 的 Microsoft 账户。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.dmg.url}}">{{icon download}}下载 Mac 版</a></div>
+<p class="dl__meta">版本 {{release.version}} · {{release.day}} · 磁盘映像，{{release.dmgSize}}，同一个应用支持 Apple 芯片和 Intel · <a class="link" href="/changelog">新内容</a></p>
+</div>{{/release.dmg}}
+{{#release.appimage}}<div class="on-linux">
+<p class="lead">Portal Launcher 可以安装 Minecraft: Java Edition，以及来自 Modrinth 和 CurseForge 的 Mod 和整合包，还能让你和好友始终玩同一个整合包。它是免费的，没有广告。一个 AppImage，适用于 64 位 x86 电脑，包括 Steam Deck，能在大多数发行版上运行。要开始游戏，你需要一个拥有 Minecraft: Java Edition 的 Microsoft 账户。</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.appimage.url}}">{{icon download}}下载 Linux 版</a></div>
+<p class="dl__meta">版本 {{release.version}} · {{release.day}} · AppImage，{{release.appimageSize}} · <a class="link" href="/changelog">新内容</a></p>
+</div>{{/release.appimage}}
+<p class="dl__meta">有问题，或者想找好友一起玩？<a class="link" href="{{config.discord}}" rel="noopener">加入 Portal 的 Discord</a></p>
+</div>
+<ol class="dl__steps">
+<li class="on-win"><strong>打开文件。</strong>Portal 只为你自己安装。如果你的电脑缺少 Microsoft 的 Visual C++ 运行库，安装程序会去下载它，这一步可能需要管理员权限。</li>
+{{^config.signed}}<li class="on-win"><strong>Windows 可能会警告你。</strong>点<em>更多信息</em>，再点<em>仍要运行</em>。这是因为安装程序还没有代码签名。<a class="link" href="/help/check-your-download">自己检查一下</a></li>{{/config.signed}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>选择它保存什么。</strong>有 Portal 账户时，启动器会保存游戏统计，用来为你展示你这一年。安装程序会说明这一点，“选项”里有关掉它的开关。<a class="link" href="/privacy#statistics">会保存什么</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#release.dmg}}<li class="on-mac"><strong>打开磁盘映像。</strong>把 <em>Portal Launcher</em> 拖进<em>应用程序</em>。</li>
+<li class="on-mac"><strong>第一次打开时 macOS 会询问。</strong>Portal 还没有经过 Apple 公证，所以 macOS 会说无法检查它。点<em>完成</em>，打开<em>系统设置</em>，再进入<em>隐私与安全性</em>，在 Portal Launcher 旁边点<em>仍要打开</em>。在 macOS 13 和 14 上，改为按住 Control 键点按这个应用，选择<em>打开</em>。<a class="link" href="/help/install#on-a-mac">分步说明</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="on-linux"><strong>允许它运行。</strong>在文件管理器里打开这个文件的<em>属性</em>，允许它作为程序运行，或者运行 <code>chmod +x {{release.appimage.name}}</code>。</li>
+<li class="on-linux"><strong>打开它。</strong>不用安装：Portal 会把自己加到你的应用程序菜单里，并在同一个文件里自动保持最新。<a class="link" href="/help/install#on-linux">分步说明</a></li>{{/release.appimage}}
+<li><strong>登录 Minecraft。</strong>在 Microsoft 自己的页面上登录。之后 Portal 会提出把你的实例从其他启动器搬过来。</li>
+<li><strong>来打个招呼。</strong>想提问、找人一起玩，就去 <a class="link" href="{{config.discord}}" rel="noopener">Portal 的 Discord</a>。</li>
+</ol>
+</div>
+<div class="wrap dl__shot"><div class="shot dl__close">{{img c-play sizes="92vw" alt="Portal 里的“Cherry Valley SMP”，已准备好开始游戏。"}}</div><div class="shot dl__wide">{{img home sizes="(max-width: 1300px) 92vw, 1234px" alt="Portal Launcher 的首页：“Cherry Valley SMP”已准备好开始游戏，下面是其他整合包。"}}</div></div>
+<div class="wrap dl__rest">
+<section class="panel dl__card">
+<h2>其他获取方式</h2>
+<ul class="dl__files">
+<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>完整安装程序</strong><span>所有内容都在一个文件里，安装时不用再边装边下载 Portal。{{release.setupSize}}。</span></span>{{icon download}}</a></li>
+{{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Zip 压缩包</strong><span>解压到任意位置，运行 portallauncher.exe。你的实例仍然保存在你的用户文件夹里。{{release.zipSize}}。</span></span>{{icon download}}</a></li>{{/release.zip}}
+<li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Windows 版</strong><span>适用于 Windows 10 和 11 的安装程序。安装时会下载最新的 Portal。</span></span>{{icon download}}</a></li>
+{{#release.dmg}}<li class="not-mac"><a href="{{release.dmg.url}}">{{icon apple}}<span><strong>Mac 版</strong><span>适用于 macOS 13 或更高版本的磁盘映像，支持 Apple 芯片和 Intel。{{release.dmgSize}}。</span></span>{{icon download}}</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="not-linux"><a href="{{release.appimage.url}}">{{icon terminal}}<span><strong>Linux 版</strong><span>适用于 64 位 x86 电脑和 Steam Deck 的 AppImage。{{release.appimageSize}}。</span></span>{{icon download}}</a></li>{{/release.appimage}}
+<li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>旧版本</strong><span>每一个版本，附带更新说明。</span></span>{{icon arrow-right}}</a></li>
+<li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>源代码</strong><span>GPL-3.0。自己构建，或者点一颗星，帮别人找到 Portal。</span></span>{{icon arrow-right}}</a></li>
+<li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>提问、分享整合包、认识其他玩家。</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>
+<div class="dl__stack"><section class="panel dl__card">
+<h2>检查文件</h2>
+<p class="muted">每个版本都用你能读到的代码公开构建。<a class="link" href="/help/check-your-download">一步步检查你的下载</a></p>
+<details class="dl__sums"><summary>SHA-256 校验和{{icon chevron-down}}</summary>
+<p><code>{{config.installer.name}}</code></p><p class="dl__hash"><code>{{release.webSum}}</code></p>
+<p><code>{{release.setup.name}}</code></p><p class="dl__hash"><code>{{release.sum}}</code></p>
+{{#release.dmg}}<p><code>{{release.dmg.name}}</code></p><p class="dl__hash"><code>{{release.dmgSum}}</code></p>
+{{/release.dmg}}{{#release.appimage}}<p><code>{{release.appimage.name}}</code></p><p class="dl__hash"><code>{{release.appimageSum}}</code></p>
+{{/release.appimage}}</details>
+{{#config.signPath}}<p class="muted">免费代码签名由 <a class="link" href="https://about.signpath.io">SignPath.io</a> 提供，证书由 <a class="link" href="https://signpath.org">SignPath Foundation</a> 颁发。哪些文件经过签名、每个版本由谁批准，都写在<a class="link" href="/code-signing">代码签名政策</a>里。</p>{{/config.signPath}}
+</section>
+{{#os.every}}<section class="panel dl__card">
+<h2>Windows、Mac 和 Linux</h2>
+<p class="muted">Portal 在这三个系统上都一样，用任何一个系统的好友都能分享整合包，也能加入彼此的游戏。你的实例留在它所在的电脑上：想带走一个，就把它导出，再在另一台电脑上打开。</p>
+<ul class="dl__files dl__files--after">
+<li><a href="/features">{{icon star}}<span><strong>Portal 能做什么</strong><span>所有功能都在一个页面上，配有图片。</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>你需要什么</strong><span>各个系统、Java，以及需要多少空间。</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/help/update-or-remove">{{icon refresh-cw}}<span><strong>更新</strong><span>Portal 在各个系统上如何保持最新。</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>{{/os.every}}{{^os.every}}<section class="panel dl__card">
+<h2>Mac 和 Linux</h2>
+<p class="muted">{{#os.windowsOnly}}Portal 目前只有 Windows 版，macOS 和 Linux 版即将回归。{{/os.windowsOnly}}{{#os.mac}}Portal 已推出 Windows 和 macOS 版，Linux 版即将回归。{{/os.mac}}{{#os.linux}}Portal 已推出 Windows 和 Linux 版，macOS 版即将回归。{{/os.linux}}在那之前，Portal 所基于的 <a class="link" href="https://prismlauncher.org">Prism Launcher</a> 在这两个系统上都能运行，而从 Portal 分享的整合包可以在 <a class="link" href="https://modrinth.com/app">Modrinth App</a> 中打开，所以用其他系统的好友依然可以和你一起玩。</p>
+<ul class="dl__files dl__files--after">
+<li><a href="/help/not-on-windows">{{icon laptop}}<span><strong>不用 Windows</strong><span>现在能用什么，以及怎么一起玩。</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>你需要什么</strong><span>Windows、Java，以及需要多少空间。</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>{{/os.every}}
+</div></div>

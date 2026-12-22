@@ -1,0 +1,64 @@
+source: cf8219fc
+title: Modrinth 共享实例详解
+seo: Modrinth 共享实例：怎么运作，哪里能用
+crumb: guides
+published: 2026-12-19
+ld: faq app
+keywords: modrinth 共享实例, 共享实例, modrinth shared instances, shared instances, modrinth 分享实例, prism launcher 共享实例, modrinth app 共享实例, 和好友同步整合包, 整合包同步, packwiz 替代, modrinth 分享链接, modrinth.com/share
+description: Modrinth 共享实例是什么、哪些启动器支持它、会分享什么和不会分享什么，以及它和 zip、分享码、packwiz 有什么不同。
+lead: 共享实例（Shared Instances）是 Modrinth 的一项服务，让一群人的同一个整合包保持一致。所有者分享一个实例并推送更新，其他人下次玩的时候就会收到。它最初是为 Modrinth App 而做的，在那里能用，在 Portal Launcher 里也能用。
+group: together
+order: 3
+card: Modrinth 共享实例详解
+say: 让整合包保持一致的那项服务，以及支持它的启动器。
+pic: c-shared
+picalt: 一个你拥有的整合包，带有“推送更新”按钮；另一个你是成员，带有“现在升级”按钮。
+go: /help/share-a-pack|在 Portal 里分享整合包
+end: 分享你的第一个整合包。
+next: play-modpacks-with-friends portal-vs-modrinth-app portal-vs-prism-launcher
+---
+<div class="gd">
+<h2>共享实例是怎么运作的</h2>
+<p>Modrinth 在 2026 年 7 月 24 日发布了这项服务。一个人拥有整合包，按 Modrinth 名称或用链接邀请其他人。所有者的那份有了改动时，启动器会显示它比其他人的新，然后由所有者推送这些改动。成员可以先看看有什么新内容，并在下次玩的时候收到它。</p>
+<p>成员不能更改所有者的内容，但可以在上面加上自己的东西。每个人都需要一个免费的 Modrinth 账户。</p>
+<figure class="fig"><div class="shot">{{img c-push sizes="(max-width: 1100px) 92vw, 900px" alt="Portal 中一个共享整合包的窗口，列出了自版本 14 以来的三项改动，有一个写备注的输入框，还有一个把更新推送给 4 位成员的按钮。"}}</div><figcaption>在 Portal 里，所有者能看到自版本 14 以来改了什么，写上备注，再推送给四位好友。</figcaption></figure>
+
+<h2>哪些启动器支持共享实例</h2>
+<div class="compare" role="region" aria-label="各启动器与共享实例" tabindex="0"><table>
+<thead><tr><th scope="col">启动器</th><th scope="col">共享实例</th><th scope="col">用什么来分享</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">Portal Launcher</th><td>支持</td><td>共享整合包，并内置 CurseForge 搜索</td></tr>
+<tr><th scope="row">Modrinth App</th><td>支持</td><td>共享整合包。这项服务就是为它而做的</td></tr>
+<tr><th scope="row">Prism Launcher 12</th><td>不支持</td><td>把整合包导出为文件。它的 GitHub 上有一个请求支持共享实例的 issue</td></tr>
+<tr><th scope="row">CurseForge App</th><td>不支持</td><td>用代码或文件分享配置，得到的是一份副本</td></tr>
+<tr><th scope="row">GDLauncher</th><td>不支持</td><td>分享一个代码，对应一份副本，1 天或 7 天后失效</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026 年 12 月核实。从 Portal 分享的整合包能在 Modrinth App 里打开，反过来也一样。</p>
+
+<h2>会分享什么，不会分享什么</h2>
+<dl class="points">
+<div><dt>Mod 和资源包</dt><dd>版本和所有者的完全一样。所有者关掉的 Mod 不会包括在内。</dd></div>
+<div><dt>Minecraft 和 Mod 加载器</dt><dd>两者的版本都一样，并为每位成员装好。</dd></div>
+<div><dt>配置文件，如果所有者愿意</dt><dd>在 Portal 里，打开“分享配置文件”。</dd></div>
+<div><dt>来自 Modrinth 以外的文件</dt><dd>随整合包上传一次。添加之前会先问成员，因为 Modrinth 没有检查过它们。</dd></div>
+<div><dt>不包括你的世界</dt><dd>每个人保留自己的世界。想进同一个世界，仍然需要一个服务器或一个开放的世界。</dd></div>
+<div><dt>不包括你的按键绑定</dt><dd>每位玩家的控制和视频设置都还是自己的。</dd></div>
+</dl>
+
+<h2>共享实例还是 packwiz？</h2>
+<p><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a> 是一个命令行工具，把整合包保存成你自己托管的文件，并配有一个能在 MultiMC 及基于它的启动器里运行的更新程序。它适合喜欢把整合包放在 Git 里的整合包作者。共享实例不需要托管，也不需要命令行，对一群好友来说更省事。</p>
+
+<h2>常见问题</h2>
+<h3>Prism Launcher 支持 Modrinth 共享实例吗？</h3>
+<p>不支持。截至 2026 年 12 月发布的 Prism Launcher 12.0.0，它还不支持。Portal Launcher 基于 Prism Launcher 打造，并且支持它。<a class="link" href="/portal-vs-prism-launcher">Portal 对比 Prism Launcher</a></p>
+<h3>共享实例免费吗？</h3>
+<p>Modrinth 的公告没有提到价格，分享或加入整合包只需要一个免费的 Modrinth 账户。Portal 也是免费的。</p>
+<h3>共享实例里可以有 CurseForge 上的 Mod 吗？</h3>
+<p>从 Portal 分享时可以。不在 Modrinth 上的 Mod 会随整合包上传一次，添加之前会先问成员。</p>
+<h3>打开邀请链接会怎么样？</h3>
+<p><code>modrinth.com/share</code> 链接会打开邀请。在 Portal 里，把它粘贴到任何地方，就会显示这个整合包，让你决定要不要加入。<a class="link" href="/help/join-a-pack">加入整合包</a></p>
+
+<section class="srcs"><h2 class="srcs__h">信息来源</h2>
+<p><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinth 的公告</a>、<a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a> 及<a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">请求这项功能的 issue</a>、<a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">CurseForge 关于分享配置的说明</a>、<a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">GDLauncher 关于分享实例的说明</a>。</p></section>
+</div>

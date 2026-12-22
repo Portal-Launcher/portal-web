@@ -1,0 +1,74 @@
+source: 4d277931
+title: Portal LauncherとPrism Launcherの比較
+seo: Portal LauncherとPrism Launcherの違いを比較
+crumb: guides
+published: 2026-12-20
+ld: faq app
+keywords: prism launcher 代わり, prism launcher 比較, portal launcher prism launcher 違い, prism launcher フォーク, prism launcher フレンド, prism launcher 共有, prism launcher 使い方, multimc 代わり, polymc 代わり, prism launcher alternative
+description: Portal LauncherはPrism Launcherがベースです。画面、フレンド、共有パック、クラッシュの手助け、パックの入手元を比べて、どちらが合うかを紹介します。
+lead: Portal LauncherはPrism Launcherがベースなので、どちらも無料・オープンソースで広告がなく、起動構成を扱う機能も同じようにしっかりしています。共有パック、フレンド機能、クラッシュの手助け、新しい画面がほしいならPortal。クラシックなウィンドウがいい、またはFTB、ATLauncher、Technicのパックをすぐ使えるところに置きたいならPrismを選びましょう。
+group: versus
+order: 2
+card: PortalとPrism Launcherの比較
+say: 土台は同じ。その上にフレンド、共有パック、クラッシュの手助けがあります。
+pic: c-library
+picalt: Portalのライブラリ。起動構成が6つあります。
+go: /move-from-prism-launcher|Prismからインポート
+end: Prismの機能に、フレンドを加えて。
+next: move-from-prism-launcher best-minecraft-launcher modrinth-shared-instances
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="かんたんな比較">
+<h2 id="short">ひと目で</h2>
+<table><thead><tr><td></td><th scope="col">Portal</th><th scope="col">Prism</th></tr></thead><tbody>
+<tr><th scope="row">価格と広告</th><td>無料、広告なし</td><td>無料、広告なし</td></tr>
+<tr><th scope="row">共有パック</th><td>あり</td><td>なし</td></tr>
+<tr><th scope="row">フレンドリスト</th><td>あり</td><td>なし</td></tr>
+{{#accounts}}<tr><th scope="row">フレンドのワールドに参加</th><td>できる</td><td>できない</td></tr>
+{{/accounts}}</tbody></table>
+</aside>
+<div class="gd">
+<h2>すべての項目を並べて比較</h2>
+<div class="compare" role="region" aria-label="Portal LauncherとPrism Launcherの比較" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">項目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Prism Launcher</th></tr></thead>
+<tbody>
+<tr><th scope="row">画面</th><td>ホーム、ライブラリ、探す、クローゼット、フレンド。クラシックウィンドウも残っている</td><td>クラシックウィンドウ、テーマあり</td></tr>
+<tr><th scope="row">Modとパックの入手元</th><td>ModrinthとCurseForgeを1回の検索で。クラシックウィンドウではFTB、ATLauncher、Technicも</td><td>Modrinth、CurseForge、FTB、ATLauncher、Technic</td></tr>
+<tr><th scope="row">Modローダー</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt、LiteLoader</td></tr>
+<tr><th scope="row">クラッシュの後</th><td>理由と直し方、または原因のModの検索</td><td>ゲームのログ</td></tr>
+<tr><th scope="row">Modのアップデート</th><td>内容を読む、固定する、飛ばす、履歴から元に戻す</td><td>確認する、受け取るものを選ぶ、Modをロックする</td></tr>
+<tr><th scope="row">スキンとマント</th><td>コーデとペイント機能のある3Dのクローゼット</td><td>スキンとマントの変更</td></tr>
+<tr><th scope="row">10個のパックに入った同じMod</th><td>1つだけ保存</td><td>それぞれに保存</td></tr>
+<tr><th scope="row">コントローラー</th><td>すべてのページで使える</td><td>公式サイトに記載なし</td></tr>
+<tr><th scope="row">対応OS</th><td>{{os.names}}</td><td>Windows、macOS、Linux</td></tr>
+<tr><th scope="row">ライセンス</th><td>GPL-3.0</td><td>GPL-3.0</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Prism Launcher 12.0.0、2026年12月。</p>
+
+<h2>Prism Launcherのいいところ</h2>
+<p>Prismは、ボランティアのチームが丁寧に手入れしている、MultiMCの流れをくむ人気のランチャーです。ウィンドウには起動構成と操作の列が並び、隠れているものはほとんどありません。起動構成ごとにJava、メモリ、起動コマンドを設定でき、ローダーはどのバージョンでも入れられ、5つのパックの入手元を見て回れます。多くのLinuxディストリビューションのパッケージマネージャーにも入っています。</p>
+<p>Prismは起動構成の管理に徹しています。フレンドリストも、グループで同じに保たれるパックもありません。クラッシュした後は、自分でログを読みます。</p>
+
+<h2>Portalで加わるもの</h2>
+<dl class="points">
+<div><dt>グループ全員で1つのパック</dt><dd>変更を配信すれば、フレンドには次に「プレイ」を押したときに届きます。<a class="link" href="/play-modpacks-with-friends">フレンドと遊ぶ</a></dd></div>
+{{#accounts}}<div><dt>フレンドと、そのワールド</dt><dd>Minecraftの名前でフレンドを追加し、公開しているワールドに参加できます。<a class="link" href="/join-a-friends-world">参加のしくみ</a></dd></div>
+{{/accounts}}<div><dt>クラッシュの手助け</dt><dd>理由を一文で伝え、次の一手をボタンにし、200個の中から原因のMod1つを見つける検索もあります。<a class="link" href="/fix-minecraft-modpack-crash">クラッシュの原因のModを探す</a></dd></div>
+<div><dt>新しい画面</dt><dd>パックのカバー画像、両方のカタログがひとつになった「探す」ページ、スキンのためのクローゼット。<a class="link" href="/features">すべて見る</a></dd></div>
+</dl>
+<figure class="fig"><div class="shot">{{img library sizes="(max-width: 1100px) 92vw, 900px" alt="Portalのライブラリ。パックがカバー画像で、「Adventures」と「Building」の2つのグループに並んでいます。"}}</div><figcaption>Prismと同じ種類の起動構成に、自分のスクリーンショットから作ったカバーが付きます。</figcaption></figure>
+
+<h2>変わらないもの</h2>
+<p>別々の起動構成、どのMinecraftのバージョンでも、どのローダーのバージョンでも使えること、起動構成ごとのJavaとメモリ。すべてここにもあります。クラシックウィンドウも残っていて、<code>--classic</code>を付けて起動すると使えます。Portalは別のプロジェクトで、Prismのチームが作ったりサポートしたりしているものではありません。Portalの問題はPortalのほうに知らせてください。<a class="link" href="/credits">クレジットとライセンス</a></p>
+
+<h2>よくある質問</h2>
+<h3>Portal LauncherはPrism Launcherのフォーク？</h3>
+<p>はい。Prism自体はPolyMCから、PolyMCはMultiMCから生まれました。Portalは、その上に独自の画面と機能を加えています。</p>
+<h3>Prism Launcherにフレンドリストや共有パックはある？</h3>
+<p>いいえ。バージョン12.0.0の時点ではどちらもありませんが、GitHubにはModrinthのShared Instancesへの要望が出ています。</p>
+<h3>Prismを残したままPortalを試せる？</h3>
+<p>はい。Portalは起動構成をコピーし、Prismのものには手を触れません。<a class="link" href="/move-from-prism-launcher">起動構成をインポートする</a></p>
+
+<section class="srcs"><h2 class="srcs__h">出典</h2>
+<p><a class="link" href="https://prismlauncher.org" rel="noopener">Prism Launcher</a>、その<a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">12.0.0のリリースノート</a>、<a class="link" href="https://prismlauncher.org/wiki/getting-started/download-modpacks/" rel="noopener">パックの入手元</a>、<a class="link" href="https://prismlauncher.org/wiki/help-pages/loader-mods/" rel="noopener">Modローダー</a>、<a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">Shared Instancesへの要望</a>。</p></section>
+</div>

@@ -133,7 +133,7 @@
   .rels-wrap { display: grid; grid-template-columns: minmax(0, 920px) 180px; justify-content: space-between; gap: 0 64px; }
   .rels-wrap > .rels { grid-column: 1; grid-row: 1; }
   .rels__index { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--bar) + 32px); align-self: start; flex-direction: column; gap: 0; margin: 32px 0 0; padding: 0; overflow: visible; mask: none; }
-  .rels__index::before { content: "Versions"; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding-bottom: 10px; }
+  .rels__index::before { content: attr(data-label); font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding-bottom: 10px; }
   .rels__index a { min-height: 0; padding: 5px 0 5px 14px; border-radius: 0; box-shadow: none; border-left: 1px solid var(--line-strong); font-size: 13px; }
   .rels__index a:hover { background: none; }
   .rels__index a.is-here { background: none; border-left-color: var(--accent); }

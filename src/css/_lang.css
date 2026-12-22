@@ -1,0 +1,42 @@
+/* The language picker, on every page, and what a translated page adds to the English one. What each script needs
+   is in _latn.css, _cyrl.css and _cjk.css, which only that language's pages load (site-latn.css and the others). */
+
+/* The language picker: in the footer as a row of names, and in the bar as a globe that opens the same list. Each
+   name is in its own language and script, so it reads to the person it is for. */
+.langs { margin-top: 22px; }
+.langs__h { font-size: 13px; color: var(--dim); margin-bottom: 6px; font-weight: 500; }
+.langs ul { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.langs a { display: inline-block; padding: 5px 0; transition: color var(--fast) var(--ease); }
+.langs a:hover, .langs a[aria-current] { color: var(--text); }
+.langs a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 5px; }
+/* a language this page is not in yet still takes you there, to the page in English; its name says so, quietly */
+.langs .is-later, .bar__langs .is-later { color: var(--dim); }
+.bar__lang { position: relative; }
+.bar__lang > summary { list-style: none; cursor: pointer; user-select: none; }
+.bar__lang > summary::-webkit-details-marker { display: none; }
+.bar__lang > summary > span { font: 500 12.5px/1 var(--mono); letter-spacing: .04em; }
+.bar__lang[open] > summary { color: var(--text); background: var(--hover); }
+.bar__langs { position: absolute; right: 0; top: calc(100% + 8px); z-index: 2; min-width: 216px; padding: 6px; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong), var(--shade); color-scheme: inherit; }
+.bar__langs a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 38px; padding: 0 12px; border-radius: var(--r); color: var(--muted); font-size: 14.5px; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.bar__langs a:hover, .bar__langs a:focus-visible { background: var(--hover); color: var(--text); }
+.bar__langs a[aria-current] { color: var(--text); }
+/* the language the page is in is ticked */
+.bar__langs a[aria-current]::after { content: "\2713"; content: "\2713" / ""; color: var(--accent-text); font-weight: 600; }
+.bar__langs small { color: var(--dim); font: 500 11px/1 var(--mono); }
+@media (pointer: coarse) { .bar__langs a { min-height: 44px; } .langs a { padding: 8px 0; } }
+/* a phone's bar has room for the three tools a thumb needs; the footer still has every language */
+@media (max-width: 460px) { .bar__lang { display: none; } }
+/* between a phone and a full bar the English has no room for it either */
+@media (min-width: 861px) and (max-width: 1010px) { html[lang="en"] .bar__lang { display: none; } }
+/* longer words fill the bar sooner. The two links that leave the site are in the footer as well, and an icon says the rest. */
+@media (min-width: 861px) and (max-width: 1100px) {
+  html:not([lang="en"]) :is(.bar__nav a[rel="noopener"], .bar__tool > span:not(.face)) { display: none; }
+}
+@media (max-width: 460px) {
+  html:not([lang="en"]) .bar .btn { width: 34px; padding: 0; } html:not([lang="en"]) .bar .btn span { display: none; }
+}
+@media (max-width: 365px) { html:not([lang="en"]) .bar__nav a[data-nav][href$="/guides"] { display: none; } }
+/* the changelog's release notes are GitHub's own English, and a translated page says so above them */
+.rels__note { color: var(--muted); font-size: 15px; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+/* a translated legal page says at its head that the English is the one that applies */
+.legal-note { margin-top: 22px; max-width: 46em; padding: 14px 18px; border-radius: var(--r-md); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent-line); color: var(--text); font-size: 15px; line-height: 1.5; }
