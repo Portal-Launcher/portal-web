@@ -1,5 +1,6 @@
-source: 1fab60ad
+source: cb7c73e6
 title: Gestiona tus instancias
+seo: Renombrar, copiar y cambiar instancias en Portal Launcher
 section: Tu juego
 description: Cambia el nombre de las instancias, cópialas, agrúpalas, fíjalas y elimínalas, y cambia la versión de Minecraft o el loader de mods de una que ya tengas.
 keywords: renombrar, cambiar nombre, duplicar, copiar, clonar, eliminar, borrar, quitar, papelera de reciclaje, deshacer, grupos, fijar, icono, portada, cambiar versión de minecraft, cambiar loader de mods, fabric, forge, neoforge, quilt, actualizar versión, archivar

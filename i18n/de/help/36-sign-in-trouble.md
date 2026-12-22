@@ -1,5 +1,6 @@
-source: 54797606
+source: a9e5434a
 title: Probleme beim Anmelden
+seo: Minecraft-Anmeldung klappt nicht in Portal Launcher: Hilfe
 section: Hilfe und Sicherheit
 description: Was du tust, wenn Portal dich nicht bei deinem Microsoft-Konto anmelden kann, sagt, dass auf dem Konto kein Spiel ist, oder dich bittet, dich erneut anzumelden.
 keywords: Login, einloggen, anmelden, kann mich nicht anmelden, Anmeldung hat nicht geklappt, Anmeldung fehlgeschlagen, Microsoft-Konto, Xbox, Xbox-Live-Profil, XSTS, 2148916233, 2148916238, 2148916229, Kinderkonto, minderjährig, Familie, Vormund, Eltern, Game Pass, Bedrock, besitzt Minecraft nicht, kein Spiel auf diesem Konto, Profilname, kein Minecraft-Profil, Code abgelaufen, falsches Konto, microsoft.com/link, offline, offline spielen, Anmeldung abgelaufen, erneut anmelden, sign in

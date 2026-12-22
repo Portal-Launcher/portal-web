@@ -1,5 +1,6 @@
-source: 806236bf
+source: 90a784be
 title: Criar uma instância
+seo: Criar uma instância do Minecraft no Portal Launcher
 section: Comece por aqui
 description: Uma instância é uma cópia do Minecraft com os próprios mods, mundos e configurações. Veja como criar uma.
 keywords: nova instância, criar, perfil, versão do minecraft, snapshot, versões antigas, carregador de mods, fabric, forge, neoforge, quilt, vanilla, modpack, abas, criar instância minecraft
@@ -40,3 +41,5 @@ Abra uma instância para ver a página dela. Cada aba é uma coisa:
 ## Mantendo tudo em ordem
 
 Na Biblioteca, arraste instâncias para grupos, fixe ao lado as que você mais joga e selecione várias de uma vez para movê-las ou excluí-las juntas. [Gerencie suas instâncias](/help/manage-instances) tem o resto: renomear, copiar, mudar a versão do Minecraft e excluir.
+
+Não sabe qual carregador de mods escolher? [Como instalar mods](/install-minecraft-mods) compara todos eles.

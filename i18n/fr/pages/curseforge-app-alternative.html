@@ -1,43 +1,65 @@
-source: 4a5a55b2
-title: Une alternative gratuite à l’app CurseForge
-keywords: alternative app curseforge, alternative launcher curseforge, curseforge sans pub, modpack curseforge, packs de mods curseforge, alternative overwolf, installer un modpack curseforge, curseforge et modrinth, curseforge open source, curseforge app alternative
-description: Portal Launcher est un launcher Minecraft gratuit et open source, sans publicité. Il installe les packs de mods CurseForge et Modrinth, et récupère vos instances de l’app CurseForge.
-css: pages
+source: 9d8a70bb
+title: Jouer aux modpacks CurseForge sans l’app CurseForge
+seo: Alternative à l’app CurseForge, gratuite et sans pub
+crumb: guides
+published: 2026-12-18
+ld: faq app
+keywords: alternative curseforge, alternative app curseforge, launcher curseforge, modpack curseforge sans l’app, curseforge sans overwolf, installer un modpack curseforge, curseforge et modrinth, curseforge open source, transférer instances curseforge, curseforge app alternative
+description: Installez des modpacks CurseForge sans l’app CurseForge. Portal Launcher est gratuit, sans pub, et copie les profils CurseForge que vous avez déjà.
+lead: Vous pouvez installer des packs de mods CurseForge et y jouer sans l’app CurseForge. Portal Launcher est un launcher gratuit, open source et sans pub qui installe depuis CurseForge et Modrinth, et qui copie les profils que vous avez déjà, avec leurs mondes.
+group: switch
+order: 1
+card: Les packs CurseForge sans l’app CurseForge
+say: Gardez vos packs et vos mondes, laissez les pubs, et gagnez Modrinth.
+pic: c-install
+picalt: Des packs de mods sur la page Découvrir de Portal, chacun avec un bouton Installer.
+shot: c-install
+shotalt: Des packs de mods dans Portal, avec RLCraft et All the Mods 10 parmi les plus téléchargés.
+go: #move|Transférer mes profils
+end: Vos packs CurseForge, dans un autre launcher.
+next: install-minecraft-modpacks minecraft-launcher-without-ads best-minecraft-launcher
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">Une alternative gratuite à l’app CurseForge</h1>
-<p class="lead">Portal Launcher est un launcher Minecraft gratuit et open source, sans publicité, qui installe les packs de mods et les mods de CurseForge, à côté de ceux de Modrinth. Au premier démarrage, il propose de copier les instances que vous avez déjà dans l’app CurseForge : l’essayer ne vous coûte rien de ce que vous avez construit.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Télécharger Portal Launcher</a><a class="btn btn--lg" href="/compare">Comparer les launchers</a></div>
-<p class="dl__meta">Gratuit et open source. {{os.names}}{{#os.windowsOnly}} 10 et 11{{/os.windowsOnly}}. Version {{release.version}}.</p>
+<div class="gd">
+<h2>Ce qui change quand vous passez à Portal</h2>
+<div class="compare" role="region" aria-label="Portal Launcher et l’app CurseForge côte à côte" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">Critère</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">App CurseForge</th></tr></thead>
+<tbody>
+<tr><th scope="row">Publicités</th><td>Aucune</td><td>Oui, sauf si vous payez Premium</td></tr>
+<tr><th scope="row">Installe depuis</th><td>CurseForge et Modrinth</td><td>CurseForge</td></tr>
+<tr><th scope="row">Jouer entre amis</th><td>Un pack partagé reste identique pour tout le monde</td><td>Un code ou un fichier envoie une copie</td></tr>
+<tr><th scope="row">Après un plantage</th><td>La raison, et un bouton qui corrige</td><td>Rien d’indiqué sur son site</td></tr>
+<tr><th scope="row">Code source</th><td>Ouvert, GPL-3.0</td><td>Fermé</td></tr>
+<tr><th scope="row">Autres jeux</th><td>Non, Minecraft: Java Edition uniquement</td><td>Oui</td></tr>
+<tr><th scope="row">Fonctionne sous</th><td>{{os.names}}</td><td>Windows, macOS, Linux</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Vérifié sur le site de CurseForge en décembre 2026.</p>
+
+<h2 id="move">Transférez vos profils CurseForge</h2>
+<ol class="steps">
+<li><strong>Téléchargez Portal et ouvrez-le</strong>Au premier démarrage, il cherche les autres launchers, dont l’app CurseForge.</li>
+<li><strong>Choisissez vos profils</strong>Chacun est listé avec son chargeur de mods.</li>
+<li><strong>Appuyez sur Importer</strong>Les mods, mondes, packs de ressources, captures d’écran et options du jeu sont copiés. L’app CurseForge garde les siens : rien n’est perdu si vous changez d’avis.</li>
+</ol>
+<figure class="fig"><div class="shot">{{img c-move sizes="(max-width: 1100px) 92vw, 900px" alt="L’étape d’importation de Portal, avec douze instances trouvées dans d’autres launchers, toutes sélectionnées."}}</div><figcaption>Tout ce que Portal a trouvé sur cet ordinateur, prêt à être copié.</figcaption></figure>
+<p>Vous avez déplacé le dossier de CurseForge ? Appuyez sur <strong>Chercher dans un autre dossier</strong>. <a class="link" href="/help/move-in">En savoir plus sur le transfert</a></p>
+
+<h2>Installer un pack de mods CurseForge dans Portal</h2>
+<p>Ouvrez Découvrir, trouvez le pack et appuyez sur Installer. Portal installe Forge, NeoForge, Fabric ou Quilt et le bon Java. Quand l’auteur publie une nouvelle version, Portal vous prévient et met le pack à jour d’un seul bloc. Un code de partage de l’app CurseForge marche aussi : collez-le n’importe où dans Portal.</p>
+
+<h2>Tous les mods CurseForge marchent-ils ?</h2>
+<p>Oui, avec une étape de plus pour quelques-uns. Certains auteurs n’autorisent le téléchargement que par CurseForge lui-même. Pour ceux-là, Portal ouvre la page du fichier, attend que vous le téléchargiez dans votre navigateur, et le récupère de là. <a class="link" href="/help/download-by-hand">Comment ça marche</a></p>
+
+<h2>Questions fréquentes</h2>
+<h3>Existe-t-il un launcher CurseForge sans Overwolf ni pub ?</h3>
+<p>Portal Launcher et Prism Launcher installent tous les deux des packs CurseForge, sans Overwolf et sans pub. Portal peut en plus garder un pack identique pour vos amis. <a class="link" href="/minecraft-launcher-without-ads">Les launchers sans pub</a></p>
+<h3>Vais-je perdre mes mondes ?</h3>
+<p>Non. Portal copie chaque profil avec ses mondes, et laisse l’original où il est.</p>
+<h3>Mes amis sur l’app CurseForge peuvent-ils jouer avec moi ?</h3>
+<p>Oui, sur le même serveur, si leurs mods sont les mêmes que les vôtres. Vous pouvez exporter le pack depuis Portal en zip CurseForge pour qu’ils l’importent. <a class="link" href="/help/export-and-import">Exporter un pack</a></p>
+<h3>Quand vaut-il mieux garder l’app CurseForge ?</h3>
+<p>Si vous l’utilisez pour d’autres jeux. Les deux peuvent être installés en même temps.</p>
+
+<section class="srcs"><h2 class="srcs__h">Sources</h2>
+<p>CurseForge : <a class="link" href="https://www.curseforge.com/download/app" rel="noopener">page de téléchargement</a>, <a class="link" href="https://www.curseforge.com/premium" rel="noopener">Premium</a>, <a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">partager un profil</a>.</p></section>
 </div>
-<div class="wrap"><div class="legal">
-<div class="shot guide__shot">{{img discover sizes="(max-width: 900px) 92vw, 760px" alt="La page Découvrir sur son onglet Packs de mods, avec des onglets pour les mods, les packs de ressources, les shaders, les packs de données et les favoris, des filtres sur le côté, et un bouton Installer sur chaque pack."}}</div>
-
-<h2>Les packs CurseForge, comme vous les installez aujourd’hui</h2>
-<p>Ouvrez Découvrir, choisissez CurseForge ou Modrinth, trouvez un pack de mods et appuyez sur Installer. Portal crée l’instance, la remplit, et met en place le bon chargeur de mods : Forge, NeoForge, Fabric ou Quilt. Quand l’auteur du pack publie une nouvelle version, Portal vous le dit, et le pack se met à jour d’un seul bloc.</p>
-<p>Les mods, les packs de ressources et les shaders fonctionnent de la même façon. Dans une instance, la recherche n’affiche que ce qui convient à sa version de Minecraft et à son chargeur de mods, et tout ce dont un mod a besoin vient avec lui.</p>
-
-<h2>Récupérez vos instances CurseForge</h2>
-<p>Quand Portal trouve l’app CurseForge sur votre PC, il liste toutes les instances du dossier Instances de l’app, avec leur chargeur de mods. Choisissez celles que vous voulez et Portal les copie, avec les mods, les mondes, les packs de ressources, les captures d’écran et les options du jeu. L’app CurseForge garde sa propre copie, intacte. <a class="link" href="/help/move-in">Venir d’un autre launcher</a></p>
-
-<h2>Les mods à récupérer à la main</h2>
-<p>Certains auteurs CurseForge n’autorisent pas les autres launchers à télécharger leurs fichiers. Pour ceux-là, Portal ouvre la page du fichier dans votre navigateur, récupère le fichier dans votre dossier Téléchargements dès qu’il y arrive, puis continue. <a class="link" href="/help/download-by-hand">Les mods à télécharger à la main</a></p>
-
-<h2>Ce qui change</h2>
-<ul>
-<li><strong>Pas de publicité, et rien à payer.</strong> L’app CurseForge affiche des publicités, sauf si vous payez <a class="link" href="https://www.curseforge.com/premium" rel="noopener">CurseForge Premium</a>. Portal n’a ni publicité ni offre payante. <a class="link" href="/minecraft-launcher-without-ads">Les launchers sans publicité</a></li>
-<li><strong>Open source.</strong> Portal est sous GPL-3.0. Chaque version est compilée publiquement à partir d’un code que tout le monde peut lire.</li>
-<li><strong>Modrinth aussi.</strong> Les deux catalogues dans une seule recherche : un pack ou un mod qui n’est que sur l’un des deux reste à une pression de vous.</li>
-<li><strong>Des packs qui restent identiques pour vos amis.</strong> Partagez un pack une fois, et les modifications suivantes arrivent chez vos amis la prochaine fois qu’ils appuient sur Jouer. Le partage passe par Modrinth et demande un compte Modrinth gratuit. Un mod qui n’est pas sur Modrinth est envoyé avec le pack, et on demande à vos amis avant de l’ajouter. <a class="link" href="/play-modpacks-with-friends">Jouer à des packs de mods entre amis</a></li>
-<li><strong>Des mises à jour que vous pouvez lire d’abord.</strong> Voyez ce que change chaque mise à jour de mod, figez un mod là où il est, et annulez une mise à jour depuis l’historique.</li>
-<li><strong>De l’aide après un plantage.</strong> Portal dit en une phrase ce qui s’est mal passé et met la solution sur un bouton. <a class="link" href="/help/fix-a-crash">Résoudre un plantage</a></li>
-</ul>
-
-<h2>Bon à savoir</h2>
-<ul>
-<li>Portal est uniquement pour Minecraft: Java Edition. L’app CurseForge gère aussi d’autres jeux.</li>
-<li>Portal tourne sur {{os.names}}{{#os.windowsOnly}} 10 et 11 pour l’instant. macOS et Linux reviennent bientôt{{/os.windowsOnly}}. L’app CurseForge tourne aussi sur macOS et Linux.</li>
-<li>Portal est fait par une seule personne sur son temps libre, pas par une entreprise.</li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Télécharger Portal Launcher</a><a class="btn btn--lg" href="/help/add-mods">Comment ajouter des mods</a></div>
-</div></div>

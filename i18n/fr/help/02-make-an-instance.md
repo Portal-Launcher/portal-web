@@ -1,5 +1,6 @@
-source: 806236bf
+source: 90a784be
 title: Créer une instance
+seo: Créer une instance Minecraft dans Portal Launcher
 section: Pour commencer
 description: Une instance est une copie de Minecraft avec ses propres mods, mondes et paramètres. Voici comment en créer une.
 keywords: nouvelle instance, créer, profil, version de minecraft, snapshot, anciennes versions, chargeur de mods, fabric, forge, neoforge, quilt, vanilla, vanille, pack de mods, modpack, onglets
@@ -40,3 +41,5 @@ Ouvrez une instance pour voir sa page. Chaque onglet a son rôle :
 ## Les garder en ordre
 
 Dans la Bibliothèque, faites glisser les instances dans des groupes, épinglez sur le côté celles auxquelles vous jouez le plus, et sélectionnez-en plusieurs à la fois pour les déplacer ou les supprimer ensemble. [Gérer vos instances](/help/manage-instances) explique le reste : renommer, copier, changer la version de Minecraft et supprimer.
+
+Vous ne savez pas quel chargeur de mods choisir ? [Comment installer des mods](/install-minecraft-mods) les compare.

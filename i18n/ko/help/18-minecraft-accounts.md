@@ -1,5 +1,6 @@
-source: df5c3f98
+source: f01aefbd
 title: Minecraft 계정
+seo: Minecraft 계정과 오프라인 플레이 - Portal Launcher
 section: 계정과 친구
 description: Minecraft를 가진 Microsoft 계정으로 로그인하고, 두 번째 계정을 추가하고, 오프라인으로 플레이하는 방법과 계정 없이 Portal이 할 수 있는 것과 없는 것이에요.
 keywords: 로그인, 로그아웃, microsoft 계정, 마이크로소프트 계정, mojang, 모장, 비밀번호, 코드, 계정 전환, 계정 바꾸기, 여러 계정, 부계정, 오프라인, 오프라인 계정, 복돌, 무료, 데모, lan, 랜, 인터넷 없이, 마인크래프트 구매

@@ -1,13 +1,13 @@
-source: 34065292
+source: c387d86d
 title: Ce qu’il vous faut
-seo: Configuration requise pour Portal Launcher
+seo: Portal Launcher, configuration requise : Windows, Mac, Linux
 keywords: configuration requise, configuration minimale, configuration recommandée, prérequis, spécifications, minimum, recommandé, ram, mémoire, arm, arm64, snapdragon, 32 bits, windows 7, windows 8, mac, macos, apple silicon, ventura, linux, appimage, steam deck, taille, poids, espace disque, internet, system requirements
-description: Ce dont Portal Launcher a besoin pour fonctionner : {{#os.windowsOnly}}Windows 10 ou 11 sur un PC 64 bits{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}} sur un ordinateur 64 bits{{/os.windowsOnly}}, une connexion Internet, et un compte Microsoft qui possède Minecraft: Java Edition.
+description: Ce dont Portal Launcher a besoin : {{#os.windowsOnly}}Windows 10 ou 11 sur un PC 64 bits{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}} sur un ordinateur 64 bits{{/os.windowsOnly}}, une connexion, et un compte qui possède Minecraft: Java Edition.
 css: pages
 ---
 <div class="wrap page-head">
-<h1 class="display display--m">Ce qu’il vous faut</h1>
-<p class="lead">Portal demande peu. Le jeu, et les mods que vous y ajoutez, demandent davantage.</p>
+<h1 class="display display--m">Ce qu’il vous faut pour utiliser Portal</h1>
+<p class="lead">Portal Launcher fonctionne sous {{os.names}}, sur tout ordinateur 64 bits capable de faire tourner Minecraft: Java Edition. Il vous faut une connexion Internet et un compte Microsoft qui possède le jeu. Pour Java, tout est prévu.</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>En bref</h2>
@@ -16,7 +16,7 @@ css: pages
 <tbody>
 <tr><td>Windows</td><td>Windows 10 ou Windows 11.</td></tr>
 {{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura ou plus récent, sur Apple silicon ou Intel.</td></tr>
-{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>La plupart des distributions de ces dernières années, sous forme d’AppImage. Le Steam Deck aussi.</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>La plupart des distributions de ces dernières années, sous forme d’AppImage. Le Steam Deck aussi. <a class="link" href="/minecraft-steam-deck-controller">L’installer</a></td></tr>
 {{/release.appimage}}<tr><td>Processeur</td><td>64 bits, Intel ou AMD.{{#release.dmg}} Sur Mac, Apple silicon aussi.{{/release.dmg}} Il n’y a pas de version 32 bits ni de version ARM pour Windows{{#release.appimage}} ou Linux{{/release.appimage}}.</td></tr>
 <tr><td>Téléchargement</td><td>{{release.setupSize}} pour l’installateur Windows{{#release.dmg}}, {{release.dmgSize}} pour l’image disque Mac{{/release.dmg}}{{#release.appimage}}, {{release.appimageSize}} pour l’AppImage Linux{{/release.appimage}}.</td></tr>
 <tr><td>Java</td><td>Rien à installer. Portal télécharge le bon Java pour chaque version de Minecraft.</td></tr>
@@ -27,7 +27,7 @@ css: pages
 </tbody></table></div>
 
 <h2 id="windows">Windows</h2>
-<p>Portal est fait pour Windows 10 et Windows 11 sur des processeurs Intel et AMD 64 bits. Les versions plus anciennes de Windows ne sont pas prises en charge.{{#os.windowsOnly}} Il n’y a pas encore de Portal pour Mac ou Linux : les deux reviennent bientôt. <a class="link" href="/faq#mac-linux">Que choisir en attendant</a>{{/os.windowsOnly}}</p>
+<p>Portal est fait pour Windows 10 et Windows 11 sur des processeurs Intel et AMD 64 bits. Les versions plus anciennes de Windows ne sont pas prises en charge.{{#os.windowsOnly}} Il n’y a pas encore de Portal pour Mac ou Linux : les deux vont revenir. <a class="link" href="/faq#mac-linux">Que choisir en attendant</a>{{/os.windowsOnly}}</p>
 <p>L’installateur place Portal dans votre propre dossier utilisateur, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code> : Portal lui-même n’a donc pas besoin de droits d’administrateur. <a class="link" href="/help/install">Installer Portal</a></p>
 <p>Portal a aussi besoin du runtime Visual C++ de Microsoft, que de nombreux programmes Windows partagent. L’installateur le télécharge depuis Microsoft et le lance, sauf si vous décochez <strong>Visual Studio Runtime</strong>. Cette partie est l’installateur de Microsoft lui-même, et il peut demander des droits d’administrateur. Le zip ne le récupère pas : si Windows indique qu’un fichier comme <code>vcruntime140.dll</code> manque quand vous lancez Portal depuis le zip, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">récupérez le runtime auprès de Microsoft</a>.</p>
 
@@ -47,8 +47,8 @@ css: pages
 <p>Vous n’installez pas Java. Les différentes versions de Minecraft ont besoin de différentes versions de Java, et Portal télécharge la bonne la première fois que vous jouez à une instance qui en a besoin. Si vous préférez vous occuper de Java vous-même, le premier démarrage vous le demande, et vous pouvez changer cela plus tard dans les Paramètres.</p>
 
 <h2 id="memory">Mémoire</h2>
-<p>Au premier démarrage, Portal regarde combien de mémoire a votre PC et règle la quantité que le jeu peut utiliser : 3 Go sur un PC avec 8 Go ou 16 Go, et 6 Go sur un PC avec 32 Go. Il ne choisit jamais plus des trois quarts de ce que possède le PC, et il vous montre le chiffre pour que vous puissiez le changer.</p>
-<p>La plupart des packs de mods ne démarrent pas avec moins de 2 Go pour le jeu, et un gros pack de mods peut en vouloir plus que la quantité de départ. Changez-la dans les Paramètres, ou pour une seule instance dans son onglet Paramètres. Si le jeu manque de mémoire, Portal le dit après le plantage et propose d’en donner plus à l’instance. <a class="link" href="/help/fix-a-crash">Résoudre un plantage</a></p>
+<p>Au premier démarrage, Portal regarde combien de mémoire a votre PC et règle la quantité que le jeu peut utiliser : 3 Go sur un PC avec 8 Go ou 16 Go, et 6 Go sur un PC avec 32 Go. Il ne choisit jamais plus des trois quarts de ce que possède le PC, et il vous montre le chiffre pour que vous puissiez le changer. Les gros packs en veulent plus : montez à 6 ou 8 Go, jusqu’à environ la moitié de ce que possède le PC. <a class="link" href="/allocate-more-ram-to-minecraft">Combien en donner</a></p>
+<p>La plupart des packs de mods ne démarrent pas avec moins de 2 Go pour le jeu. Changez la quantité dans les Paramètres, ou pour une seule instance dans son onglet Paramètres. Si le jeu manque de mémoire, Portal le dit après le plantage et propose d’en donner plus à l’instance. <a class="link" href="/help/fix-a-crash">Résoudre un plantage</a></p>
 
 <h2 id="graphics">Graphismes</h2>
 <p>La fenêtre du launcher est dessinée avec Direct3D 11, qui fait partie de Windows 10 et 11. Si la nouvelle fenêtre ne peut pas être dessinée sur votre PC, Portal ouvre sa fenêtre classique à la place.</p>

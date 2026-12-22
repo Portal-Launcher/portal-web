@@ -1,5 +1,6 @@
-source: df5c3f98
+source: f01aefbd
 title: Minecraft 账户
+seo: Portal 里的 Minecraft 账户和离线游戏
 section: 账户与好友
 description: 用拥有 Minecraft 的 Microsoft 账户登录、添加第二个账户、离线游玩，以及没有账户时 Portal 能做什么、不能做什么。
 keywords: 登录, 登不上, 退出登录, 微软账户, Microsoft 账户, mojang, 密码, 代码, 切换账户, 多个账户, 小号, 离线, 离线账户, 离线登录, 盗版, 免费, 试玩版, 局域网, lan, 没有网络, 购买 minecraft

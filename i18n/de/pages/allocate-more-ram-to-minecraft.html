@@ -1,0 +1,72 @@
+source: a891a0a1
+title: Minecraft mehr RAM zuweisen
+seo: Minecraft mehr RAM zuweisen, und wie viel es braucht
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: Minecraft mehr RAM zuweisen, Minecraft RAM erhöhen, wie viel RAM für Minecraft mit Mods, Minecraft zu wenig Arbeitsspeicher, Minecraft Arbeitsspeicher, out of memory, Xmx, Java Argumente, Minecraft Java Version, RAM für Modpacks, allocate more ram to minecraft
+description: So gibst du Minecraft mehr RAM: im offiziellen Launcher, in Portal, CurseForge, Modrinth und Prism, wie viel Modpacks brauchen, und welches Java wozu passt.
+lead: Um Minecraft mehr RAM zuzuweisen, erhöh in den Einstellungen deines Launchers den maximalen Arbeitsspeicher. Minecraft ohne Mods kommt mit 2 bis 4 GB gut aus, die meisten Modpakete wollen 4 bis 6 GB und große Pakete 6 bis 8 GB. Geh nicht über die Hälfte dessen, was dein Computer hat: Mehr, als das Spiel braucht, macht es nicht schneller.
+group: fix
+order: 2
+card: Minecraft mehr RAM zuweisen
+say: Wie viel ein Modpaket braucht und wo du es in jedem Launcher einstellst.
+pic: c-memory
+picalt: Die Details eines Pakets in Portal, mit 4 GB Arbeitsspeicher.
+go: /help/memory-and-java|Arbeitsspeicher in Portal
+end: Oder lass Portal die Zahl wählen.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="Wie viel Arbeitsspeicher du Minecraft geben solltest">
+<h2 id="how-much">Wie viel RAM Minecraft braucht</h2>
+<table><thead><tr><th scope="col">Was du spielst</th><th scope="col">Gib dem Spiel</th><th scope="col">Bei so viel im Computer</th></tr></thead><tbody>
+<tr><th scope="row">Minecraft ohne Mods oder mit ein paar Mods</th><td>2 bis 4 GB</td><td>8 GB</td></tr>
+<tr><th scope="row">Die meisten Modpakete</th><td>4 bis 6 GB</td><td>12 bis 16 GB</td></tr>
+<tr><th scope="row">Große Pakete oder eine hohe Sichtweite</th><td>6 bis 8 GB</td><td>16 GB oder mehr</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>Wo du es in jedem Launcher änderst</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>Einstellungen, Minecraft, <strong>Arbeitsspeicher für das Spiel.</strong> Für ein einzelnes Paket: sein Reiter „Einstellungen“, unter „Java und Arbeitsspeicher“. Portal zeigt daneben eine empfohlene Menge.</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>Installationen, Bearbeiten, Mehr Optionen, <strong>JVM-Argumente.</strong> Ändere <code>-Xmx2G</code> zu <code>-Xmx4G</code> für 4 GB.</dd></div>
+<div><dt>CurseForge-App</dt><dd>Settings, Minecraft, <strong>Allocated memory.</strong> In den Optionen eines Profils kann eine andere Menge stehen.</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings, Default instance options, <strong>Memory allocated.</strong> Oder in den Einstellungen einer einzelnen Instanz.</dd></div>
+<div><dt>Prism Launcher</dt><dd>Einstellungen, Java, <strong>Maximale Speicherzuweisung.</strong> Oder in den Einstellungen einer einzelnen Instanz.</dd></div>
+</dl>
+<p class="compare__note">Die Namen können sich zwischen Versionen und je nach Sprache etwas unterscheiden. Dezember 2026.</p>
+
+<h2>Wie Portal sich um den Arbeitsspeicher kümmert</h2>
+<dl class="points">
+<div><dt>Ein vernünftiger Anfang</dt><dd>Beim ersten Start legt Portal anhand dessen, was dein Computer hat, eine vorsichtige Menge fest und zeigt dir die Zahl. Für ein großes Paket erhöh sie, bis zur Hälfte dessen, was der Computer hat.</dd></div>
+<div><dt>Mehr für die Pakete, die es brauchen</dt><dd>Gib einem schweren Modpaket sein eigenes Limit und lass den Rest, wie er ist.</dd></div>
+<div><dt>Eine Schaltfläche nach einem Absturz</dt><dd>Ist einem Paket der Arbeitsspeicher ausgegangen, sagt Portal das und bietet an, ihm mehr zu geben.</dd></div>
+<div><dt>Eine Prüfung vor dem Spielen</dt><dd>Hat der Computer nicht so viel frei, fragt Portal nach und bietet an, mit weniger zu starten.</dd></div>
+</dl>
+
+<h2>Ist es zu wenig Arbeitsspeicher oder zu viel?</h2>
+<p><strong>Zu wenig:</strong> Das Spiel bricht mit <code>java.lang.OutOfMemoryError</code> ab oder friert alle paar Sekunden kurz ein, während Java Platz schafft.</p>
+<p><strong>Zu viel:</strong> Der Rest des Computers wird langsamer, oder Java bricht mit „insufficient memory for the Java Runtime Environment“ ab. Verringere die Zahl. Nicht sicher, was davon es ist? <a class="link" href="/fix-minecraft-modpack-crash#read">Füg das Log ein und sieh nach</a>.</p>
+
+<h2>Welches Java jede Minecraft-Version braucht</h2>
+<p>Zu wenig Arbeitsspeicher und das falsche Java verwechselt man leicht, denn beides hält ein Paket vom Starten ab.</p>
+<div class="compare" role="region" aria-label="Java für jede Minecraft-Version" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 und neuer</th><td>Java 25</td></tr>
+<tr><th scope="row">1.20.5 bis 1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">1.18 bis 1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17 und 1.17.1</th><td>Java 16 oder neuer</td></tr>
+<tr><th scope="row">1.16.5 und älter</th><td>Java 8, das auch ältere Mods erwarten</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Aus dem <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>, Dezember 2026. Portal holt für jede Version von selbst das richtige Java.</p>
+
+<h2>Häufige Fragen</h2>
+<h3>Bringt mehr RAM in Minecraft mehr FPS?</h3>
+<p>Nur, wenn es vorher zu knapp war. Darüber hinaus macht es keinen Unterschied. Für mehr Bilder pro Sekunde verringere die Sichtweite und füg einen Performance-Mod wie Sodium hinzu. <a class="link" href="/help/runtime-boost">Der Laufzeit-Boost in Portal</a></p>
+<h3>Reichen 8 GB RAM für Minecraft mit Mods?</h3>
+<p>Für viele Pakete ja. Gib dem Spiel 3 bis 4 GB und schließ beim Spielen deinen Browser. Mit sehr großen Paketen wird es schwierig.</p>
+<h3>Was bedeutet -Xmx?</h3>
+<p>Es ist der meiste Arbeitsspeicher, den Java nutzen darf. <code>-Xmx4G</code> sind 4 GB, und <code>-Xmx4096M</code> ist dieselbe Menge in Megabyte.</p>
+</div>

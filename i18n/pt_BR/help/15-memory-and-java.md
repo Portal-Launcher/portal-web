@@ -1,5 +1,6 @@
-source: 137c6d68
+source: 264dc9a8
 title: Memória e Java
+seo: Memória e Java nas configurações do Portal Launcher
 section: Seu jogo
 description: Dê mais ou menos memória ao Minecraft, para todas as instâncias ou para uma só, e deixe o Portal escolher o Java certo ou escolha o seu.
 keywords: ram, memória, alocar mais ram, aumentar ram minecraft, sem memória, out of memory, xmx, xms, java, jdk, jre, versão do java, java errado, temurin, zulu, argumentos jvm, argumentos do java, coletor de lixo, garbage collector, lag
@@ -65,3 +66,7 @@ As versões do Java que o Portal baixa são descompactadas na **Pasta do Java**.
 ## Ajuste fino
 
 **Quadros mais estáveis** e **Coletor de lixo** mudam como o Java limpa a memória enquanto o jogo roda. O [Turbo de execução](/help/runtime-boost) explica os dois, junto com o botão que configura tudo para você.
+
+## Quanto dar ao jogo
+
+O Minecraft puro vai bem com 2 a 4 GB, e packs grandes pedem de 6 a 8 GB. [De quanta RAM o Minecraft precisa](/allocate-more-ram-to-minecraft)

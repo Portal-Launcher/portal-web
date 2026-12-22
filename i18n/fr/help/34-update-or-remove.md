@@ -1,7 +1,8 @@
-source: 164574f9
+source: ed330f43
 title: Mettre à jour ou désinstaller Portal
+seo: Mettre à jour ou désinstaller Portal Launcher
 section: Aide et sécurité
-description: Comment Portal se met à jour lui-même, et comment le désinstaller sans perdre vos mondes.
+description: Mettez Portal Launcher à jour d’une pression, choisissez quand, et désinstallez-le sous Windows, Mac ou Linux sans perdre vos mondes Minecraft.
 keywords: mise à jour, mettre à jour, nouvelle version, rechercher des mises à jour, mise à jour automatique, désinstaller, supprimer, supprimer portal, réinstaller, garder mes mondes, fichiers restants, mac, appimage, linux, corbeille
 ---
 ## Mettre à jour

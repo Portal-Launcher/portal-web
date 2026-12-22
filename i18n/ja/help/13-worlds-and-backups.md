@@ -1,5 +1,6 @@
-source: ccc6c1a1
+source: 2bc2e4a6
 title: ワールドとバックアップ
+seo: Minecraftのワールドのバックアップと復元 - Portal Launcher
 section: ゲーム
 description: ワールドの場所、バックアップの作り方と以前のコピーへの戻し方、起動構成の間でワールドを移す方法。
 keywords: バックアップ, セーブデータ, saves, 復元, ワールド 消えた, ワールド 壊れた, ワールド 削除, ワールド インポート, ワールド コピー, ワールド フォルダー, 配布ワールド, マップ, クイックプレイ, backup

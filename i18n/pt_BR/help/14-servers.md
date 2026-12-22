@@ -1,5 +1,6 @@
-source: 6b06df74
+source: ff7bf936
 title: Servidores
+seo: Lista de servidores e entrada rápida no Portal Launcher
 section: Seu jogo
 description: Tenha uma lista de servidores para cada instância, veja quais servidores estão no ar antes de abrir o jogo e entre num deles sem passar pela tela de título.
 keywords: servidor, servidor de minecraft, multijogador, multiplayer, entrar num servidor, endereço do servidor, ip do servidor, ping, servidor offline, lista de servidores, servers.dat, conexão direta, jogadores online

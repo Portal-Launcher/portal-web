@@ -1,5 +1,6 @@
-source: 3d5bfc03
+source: d8add312
 title: 手動でダウンロードが必要なMod
+seo: 手動でダウンロードするCurseForgeのMod - Portal Launcher
 section: Modとパック
 description: CurseForgeの一部のModは、ランチャーからダウンロードできません。Portalはブラウザーで取得するよう案内し、そこからファイルを拾い上げます。
 keywords: curseforge, ダウンロードできない Mod, 手動ダウンロード, サードパーティ ダウンロード 無効, ブラウザー, ダウンロードフォルダー, Modパック 止まる, ダウンロードを待っています, blocked mods, manual download

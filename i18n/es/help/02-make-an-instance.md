@@ -1,5 +1,6 @@
-source: 806236bf
+source: 90a784be
 title: Crea una instancia
+seo: Crear una instancia de Minecraft en Portal Launcher
 section: Primeros pasos
 description: Una instancia es una copia de Minecraft con sus propios mods, mundos y ajustes. Así es como se crea una.
 keywords: nueva instancia, crear, perfil, versión de minecraft, snapshot, versiones antiguas, loader de mods, fabric, forge, neoforge, quilt, vanilla, modpack, pestañas
@@ -40,3 +41,5 @@ Abre una instancia para ver su página. Cada pestaña es una cosa:
 ## Mantenerlas en orden
 
 En la Biblioteca, arrastra las instancias a grupos, fija a un lado las que más juegas y selecciona varias a la vez para moverlas o eliminarlas juntas. [Gestiona tus instancias](/help/manage-instances) tiene el resto: renombrar, copiar, cambiar la versión de Minecraft y eliminar.
+
+¿No sabes qué loader de mods elegir? [Cómo instalar mods](/install-minecraft-mods) los compara.

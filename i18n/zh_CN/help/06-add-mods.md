@@ -1,5 +1,6 @@
-source: b6e65912
+source: 6331c582
 title: 添加 Mod
+seo: 在 Portal Launcher 里添加 Mod 和整合包
 section: Mod 和整合包
 description: 在 Modrinth 和 CurseForge 上查找 Mod、资源包和光影，并把你常用的那些整理成列表。
 keywords: 安装 Mod, 装 Mod, 下载 Mod, modrinth, curseforge, 发现, 浏览, jar, 收藏, 列表, 标签, 禁用 Mod, 关闭 Mod, 前置 Mod, 依赖, 数据包, 删除 Mod, 移除 Mod, 卸载 Mod, datapack
@@ -37,3 +38,5 @@ keywords: 安装 Mod, 装 Mod, 下载 Mod, modrinth, curseforge, 发现, 浏览,
 ## 标签
 
 在大型整合包里，可以用你自己起的名字给 Mod 打标签，比如“性能”或“前置库”。之后就能搜索标签、按标签排序，或者让列表按标签分组显示。Mod 更新时，标签会保留。
+
+刚接触 Mod？[如何在 Minecraft Java 版里安装 Mod](/install-minecraft-mods) 讲解了加载器和版本。

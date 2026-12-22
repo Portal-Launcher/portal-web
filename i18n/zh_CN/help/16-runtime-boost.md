@@ -1,7 +1,8 @@
-source: ab1de574
+source: af6e48be
 title: 运行加速
+seo: 运行加速：让游戏启动更快 - Portal Launcher
 section: 你的游戏
-description: 每个实例上的一个开关，可以调整 Java、显卡选择和游戏进程，可以添加性能 Mod，还会记录游戏启动用了多久。
+description: 每个实例上的一个开关，调校 Java、显卡的选择和游戏进程，并记录 Minecraft 启动用了多久。
 keywords: fps, 帧数, 掉帧, 卡顿, 卡, 慢, 性能, 优化, 提升帧数, 变快, sodium, 钠, lithium, 锂, 性能 Mod, 优化 Mod, 显卡, 独显, gpu, 笔记本, 启动时间, 垃圾回收器, 更稳定的帧率, portal runtime, 帧数低, 提高 fps
 ---
 **运行加速** 是一个开关，在你打开之前一直是关着的。打开后，Portal 会在每次游戏启动时设置几样东西，并测量启动用了多久。日志里把它叫作 Portal Runtime。

@@ -1,5 +1,6 @@
-source: b6e65912
+source: 6331c582
 title: 모드 추가하기
+seo: Portal Launcher에서 모드와 모드 팩 추가하기
 section: 모드와 팩
 description: Modrinth와 CurseForge에서 모드, 리소스 팩, 셰이더를 찾고, 늘 쓰는 것들을 목록으로 모아 두세요.
 keywords: 모드 설치, 마인크래프트 모드 설치, 모드 까는 법, modrinth, 모드린스, curseforge, 커스포지, 탐색, jar, 즐겨찾기, 목록, 태그, 모드 끄기, 모드 비활성화, 선행 모드, 의존성, 데이터 팩, 모드 삭제, 모드 제거, datapack
@@ -37,3 +38,5 @@ CurseForge 모드 중에는 브라우저에서 받아야 하는 것도 있어요
 ## 태그
 
 큰 팩에서는 모드에 성능이나 라이브러리처럼 직접 정한 이름으로 태그를 붙여 보세요. 그러면 태그로 검색하고, 태그로 정렬하고, 태그별로 제목을 달아 목록을 나눌 수 있어요. 모드를 업데이트해도 태그는 그대로 남아요.
+
+모드가 처음이라면 로더와 버전을 설명하는 [Minecraft Java에 모드 설치하는 방법](/install-minecraft-mods)을 읽어 보세요.

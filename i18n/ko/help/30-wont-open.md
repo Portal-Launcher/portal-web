@@ -1,5 +1,6 @@
-source: 8959561e
+source: df35a9cf
 title: Portal이 설치되지 않거나 열리지 않아요
+seo: Portal Launcher가 설치되지 않거나 열리지 않을 때
 section: 도움말과 안전
 description: Windows나 백신 프로그램이 설치 파일을 막을 때, Portal을 실행해도 아무 일도 일어나지 않을 때, 창이 제대로 보이지 않을 때 할 일이에요.
 keywords: 바이러스, 백신, 백신 오진, 디펜더, defender, 악성 코드, 트로이 목마, 오탐, false positive, smartscreen, PC 보호, 차단됨, 알 수 없는 게시자, 안 열려요, 실행 안 됨, 안 켜져요, 아무 반응 없음, 빈 창, 검은 화면, 흰 화면, vcruntime140.dll, msvcp140.dll, dll 없음, 클래식 창, 런처 로그, 켜자마자 꺼져요, 바로 꺼짐, 런처 안 열림

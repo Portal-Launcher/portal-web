@@ -1,7 +1,8 @@
-source: 97952e12
+source: cce76ddb
 title: Instalar o Portal
+seo: Como instalar o Portal Launcher no Windows, Mac e Linux
 section: Comece por aqui
-description: Baixe, passe pelo aviso da primeira vez no Windows ou no Mac e abra o Portal pela primeira vez.
+description: Instale o Portal Launcher no Windows, no macOS ou no Linux: baixe, passe pelo aviso da primeira vez, faça login no Minecraft e abra seu primeiro pack.
 keywords: baixar, download, instalação, instalador, smartscreen, o windows protegeu o computador, executar assim mesmo, administrador, permissão de administrador, zip, primeira vez, onde ficam os arquivos, appdata, estatísticas de jogo, opções, 2.0.1, mac, macos, dmg, abrir mesmo assim, gatekeeper, não foi aberto, a apple não pôde verificar, linux, appimage, chmod, steam deck, fuse
 ---
 O Portal roda no Windows 10 e no Windows 11{{#release.dmg}}, no macOS 13 ou mais novo{{/release.dmg}}{{#release.appimage}}, no Linux{{/release.appimage}}, e é gratuito. No Windows, o instalador roda como você, sem permissão de administrador, e coloca o Portal na sua própria pasta de usuário.{{#release.dmg}} No Mac, veja [No Mac](#on-a-mac).{{/release.dmg}}{{#release.appimage}} No Linux, veja [No Linux](#on-linux).{{/release.appimage}}

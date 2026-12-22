@@ -1,7 +1,8 @@
-source: 97952e12
+source: cce76ddb
 title: Instala Portal
+seo: Cómo instalar Portal Launcher en Windows, Mac y Linux
 section: Primeros pasos
-description: Descárgalo, supera el aviso de la primera vez en Windows o en un Mac, e inícialo por primera vez.
+description: Instala Portal Launcher en Windows, macOS o Linux: descárgalo, supera el aviso de la primera vez, inicia sesión en Minecraft y abre tu primer pack.
 keywords: descargar, instalar, instalador, smartscreen, windows protegió su pc, ejecutar de todas formas, administrador, permisos de administrador, zip, primer inicio, dónde están los archivos, appdata, estadísticas de juego, opciones, 2.0.1, mac, macos, dmg, abrir igualmente, gatekeeper, no se puede abrir, apple no pudo verificar, linux, appimage, chmod, steam deck, fuse
 ---
 Portal funciona en Windows 10 y Windows 11{{#release.dmg}}, en macOS 13 o posterior{{/release.dmg}}{{#release.appimage}}, en Linux{{/release.appimage}}, y es gratis. En Windows, su instalador se ejecuta con tu usuario, sin permisos de administrador, y pone Portal en tu propia carpeta de usuario.{{#release.dmg}} En un Mac, consulta [En un Mac](#on-a-mac).{{/release.dmg}}{{#release.appimage}} En Linux, consulta [En Linux](#on-linux).{{/release.appimage}}
@@ -24,7 +25,7 @@ Portal funciona en macOS 13 Ventura o posterior, en Mac con Apple silicon y en M
 1. [Descarga la imagen de disco]({{release.dmg.url}}) ({{release.dmgSize}}) y ábrela.
 2. Arrastra **Portal Launcher** a **Aplicaciones**.
 3. Abre Portal desde **Aplicaciones**. La primera vez, macOS dice que no puede comprobar que Portal no tenga malware, porque Apple todavía no ha notarizado Portal. Pulsa **Listo**.
-4. Abre **Configuración del Sistema** y luego **Privacidad y seguridad**. Cerca del final, junto a la línea sobre Portal Launcher, pulsa **Abrir igualmente** y confirma con tu contraseña o con Touch ID. A partir de ahí, Portal se abre como cualquier otra app.
+4. Abre **Ajustes del Sistema** y luego **Privacidad y seguridad**. Cerca del final, junto a la línea sobre Portal Launcher, pulsa **Abrir igualmente** y confirma con tu contraseña o con Touch ID. A partir de ahí, Portal se abre como cualquier otra app.
 
 En macOS 13 y 14 hay un camino más corto: haz Control-clic en Portal Launcher en **Aplicaciones**, elige **Abrir** y luego **Abrir** otra vez.
 

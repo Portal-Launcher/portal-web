@@ -1,5 +1,6 @@
-source: 4700a303
+source: 8e32085d
 title: {{#os.every}}Mac, Linux и другие системы{{/os.every}}{{^os.every}}Не на Windows{{/os.every}}
+seo: Portal Launcher на Mac, Linux, Bedrock и консолях
 section: С чего начать
 description: На каких компьютерах работает Portal, что это значит для Bedrock, консолей и телефонов и как играть с друзьями, у которых другие лаунчеры.
 keywords: mac, macos, apple, linux, steam deck, chromebook, хромбук, android, ios, телефон, bedrock, бедрок, консоль, xbox, playstation, switch, windows 10 edition, другие платформы, майнкрафт на mac, майнкрафт на linux
@@ -30,3 +31,5 @@ Portal запускает Minecraft: Java Edition. Он не запускает 
 - **Отправьте файл.** Экспортируйте экземпляр как **Сборка Modrinth** — файл `.mrpack`, который открывают Modrinth и другие лаунчеры, — или как **Архив Portal**, который могут импортировать Prism Launcher и MultiMC. См. [Экспорт и импорт сборки](/help/export-and-import).
 
 Самому Minecraft всё равно, какой лаунчер его запустил. Друзья из любого из них могут зайти на один и тот же сервер, если у них одна и та же версия Minecraft и одни и те же моды.
+
+Играете на Steam Deck? [Настройте на нём Minecraft с модами](/minecraft-steam-deck-controller) — с контроллером и запуском из Steam.

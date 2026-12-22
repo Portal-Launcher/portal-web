@@ -1,5 +1,6 @@
-source: dd0a0fb6
+source: 666262d4
 title: クラッシュを直す
+seo: Portal Launcherのクラッシュ対処：各ボタンの働き
 section: ヘルプと安全
 description: ゲームがクラッシュしたときにPortalがすることと、ログに原因が書かれていないときに原因のModを探す方法。
 keywords: クラッシュ, 落ちる, マイクラ 起動しない, Minecraft 勝手に閉じる, 終了コード, exit code, エラー, 壊れたMod, 前提Mod 不足, メモリ不足, Java 違う, 二分探索, 原因のMod 探す, クラッシュレポート, ログ, crash
@@ -33,3 +34,5 @@ Minecraftがクラッシュしたら、起動構成を開いてください。�
 起動構成で[ランタイムブースト](/help/runtime-boost)がオンになっている場合は、原因から外すために、オフにしてもう一度試してください。
 
 **ログ**タブには、ゲームが出力したすべてが記録されています。[助けを求める](/help/get-help)ときは、このログがあると問題を解決できます。
+
+Portalを使っていない場合や、自分でログを読みたい場合は、[クラッシュリーダーに貼り付けてください](/fix-minecraft-modpack-crash#read)。

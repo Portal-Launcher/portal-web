@@ -1,5 +1,6 @@
-source: dfb84894
+source: 62a89a9c
 title: 何でも見つける
+seo: Portal Launcherの検索とショートカット
 section: はじめに
 description: 起動構成、ワールド、サーバー、Mod、設定、操作をひとつで探せる検索と、覚えておくと便利なほかのキー。
 keywords: 検索, コマンドパレット, キーボードショートカット, ショートカットキー, ホットキー, ctrl p, ctrl k, 移動, リンク, クラシックウィンドウ, 旧画面, search, command palette

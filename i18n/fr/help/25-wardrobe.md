@@ -1,7 +1,8 @@
-source: 9f197b08
+source: be6b4686
 title: La garde-robe
+seo: La garde-robe : skins, capes et tenues - Portal Launcher
 section: À votre façon
-description: Changez de skin, essayez-le en 3D avec une cape ou des élytres, peignez dessus, et enregistrez des tenues.
+description: La garde-robe de Portal : ajoutez des skins depuis un fichier ou un nom, essayez-les en 3D avec cape ou élytres, peignez-les, gardez vos tenues.
 keywords: skin, skins, changer de skin, cape, capes, élytres, elytra, fin, slim, classique, alex, steve, éditeur de skin, peindre, tenue, historique des skins, png
 ---
 La **Garde-robe** est l’endroit où vivent vos skins. Elle montre votre joueur en 3D : faites-le glisser pour le tourner, et choisissez une pose pour voir comment le skin bouge.
@@ -35,3 +36,5 @@ Une tenue, c’est un skin et une cape, enregistrés sous un nom. Une tenue peut
 ## Couleurs et thème
 
 L’apparence du launcher lui-même se règle dans les **Paramètres**, sous **Apparence** : sombre ou claire, et l’une des sept couleurs d’accentuation ou une couleur à vous. Voir [Apparence et langue](/help/appearance-and-language).
+
+Vous utilisez un autre launcher ? [Comment changer de skin dans Minecraft Java Edition](/minecraft-skins-and-capes)

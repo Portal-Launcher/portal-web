@@ -1,5 +1,6 @@
-source: 806236bf
+source: 90a784be
 title: 인스턴스 만들기
+seo: Portal Launcher에서 Minecraft 인스턴스 만들기
 section: 시작하기
 description: 인스턴스는 모드, 세계, 설정을 따로 가진 Minecraft 하나예요. 만드는 방법을 알려 드려요.
 keywords: 새 인스턴스, 인스턴스 만들기, 인스턴스란, 프로필, 마인크래프트 버전, 스냅샷, 구버전, 옛날 버전, 모드 로더, fabric, 패브릭, forge, 포지, neoforge, 네오포지, quilt, 바닐라, 모드 팩, 탭
@@ -40,3 +41,5 @@ keywords: 새 인스턴스, 인스턴스 만들기, 인스턴스란, 프로필, 
 ## 정리하기
 
 라이브러리에서 인스턴스를 끌어 그룹에 넣고, 가장 많이 하는 인스턴스는 옆에 고정하고, 여러 개를 한꺼번에 선택해 함께 옮기거나 삭제하세요. 이름 바꾸기, 복사, Minecraft 버전 바꾸기, 삭제 같은 나머지는 [인스턴스 관리하기](/help/manage-instances)에 있어요.
+
+어떤 모드 로더를 골라야 할지 모르겠다면 [모드 설치 방법](/install-minecraft-mods)에서 비교해 보세요.

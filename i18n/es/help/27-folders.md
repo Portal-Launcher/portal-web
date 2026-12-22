@@ -1,5 +1,6 @@
-source: 1183de5c
+source: 6d304df0
 title: Mover tus instancias y tus datos
+seo: Mover los datos de Portal Launcher a otra unidad
 section: Hazlo tuyo
 description: Guarda las instancias en otra unidad, descubre dónde guarda Portal cada cosa y ejecuta Portal con sus datos al lado.
 keywords: mover instancias, otra unidad, otro disco, disco d, segundo disco, disco externo, usb, carpeta de instancias, carpeta de datos, appdata, dónde están mis archivos, portable, portátil, portable.txt, cambiar ubicación, disco c lleno, onedrive

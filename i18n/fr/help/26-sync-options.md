@@ -1,5 +1,6 @@
-source: 84c5a687
+source: 26c6a3b3
 title: Garder les mêmes options partout
+seo: Synchroniser les options Minecraft entre instances
 section: À votre façon
 description: Copiez les commandes, les réglages graphiques et sonores, l’ordre des packs de ressources et la liste des serveurs d’une instance à l’autre.
 keywords: synchroniser, synchronisation, touches, raccourcis clavier, commandes, keybinds, options.txt, réglages graphiques, son, paramètres du jeu, mêmes paramètres, liste des serveurs, réglages des shaders, copier les options

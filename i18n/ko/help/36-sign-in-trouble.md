@@ -1,5 +1,6 @@
-source: 54797606
+source: a9e5434a
 title: 로그인 문제
+seo: Portal Launcher에서 Minecraft 로그인이 안 될 때
 section: 도움말과 안전
 description: Portal이 Microsoft 계정에 로그인하지 못하거나, 계정에 게임이 없다고 하거나, 다시 로그인하라고 할 때 할 일이에요.
 keywords: 로그인, 로그인 안 됨, 로그인이 안 돼요, 로그인 오류, 로그인 실패, microsoft 계정, 마이크로소프트 계정, xbox, xbox live 프로필, xsts, 2148916233, 2148916238, 2148916229, 자녀 계정, 미성년자, 가족, 보호자, game pass, 게임 패스, bedrock, 베드락, 게임 없음, 이 계정에 게임이 없어요, 프로필 이름, minecraft 프로필 없음, 코드 만료, 잘못된 계정, microsoft.com/link, 오프라인, 오프라인으로 플레이, 새로 고침, 로그인 확인, 로그인 만료, 다시 로그인

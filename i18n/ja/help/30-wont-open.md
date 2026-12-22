@@ -1,5 +1,6 @@
-source: 8959561e
+source: df35a9cf
 title: Portalがインストールできない、開かない
+seo: Portal Launcherがインストールできない、開かないとき
 section: ヘルプと安全
 description: Windowsやウイルス対策ソフトがインストーラーをブロックするとき、Portalを起動しても何も起きないとき、ウィンドウが正しく表示されないときにすること。
 keywords: ウイルス, ウイルス対策, defender, マルウェア, トロイの木馬, 誤検知, smartscreen, ブロック, 不明な発行元, 開かない, 起動しない, 立ち上がらない, 何も起きない, 真っ白, 画面が黒い, vcruntime140.dll, msvcp140.dll, dll が見つからない, クラシックウィンドウ, ランチャーのログ, すぐ閉じる, 起動時に落ちる, won't open, false positive

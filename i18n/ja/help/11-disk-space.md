@@ -1,5 +1,6 @@
-source: 3e49aa54
+source: 32184875
 title: ディスク容量
+seo: Portal Launcherがディスク容量を節約するしくみ
 section: Modとパック
 description: Portalは、いくつもの起動構成で使うファイルを1つだけ保存します。そのしくみ、節約できた容量、さらに空き容量を増やす方法。
 keywords: ストレージ, 容量, 空き容量, ディスク容量 足りない, ハードディスク, ssd, ディスクがいっぱい, 重複ファイル, 共有ファイル, リンク, キャッシュ, キャッシュ 削除, アーカイブ, onedrive, 別のドライブ, disk space

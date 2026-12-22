@@ -1,7 +1,8 @@
-source: 164574f9
+source: ed330f43
 title: Portalのアップデートと削除
+seo: Portal Launcherのアップデートとアンインストール
 section: ヘルプと安全
-description: Portalが自分をアップデートするしくみと、ワールドを失わずにアンインストールする方法。
+description: Portal Launcherをワンクリックでアップデートし、その時期を選ぶ方法と、Minecraftのワールドを失わずにWindows、Mac、Linuxからアンインストールする方法。
 keywords: Portal アップデート, 更新, 新しいバージョン, アップデートを確認, 自動アップデート, アンインストール, 削除, Portal 消し方, 再インストール, ワールド 残す, 残ったファイル, Mac, AppImage, Linux, ゴミ箱, uninstall
 ---
 ## アップデート

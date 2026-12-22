@@ -1,5 +1,6 @@
-source: dd0a0fb6
+source: 666262d4
 title: Solucionar un cierre inesperado
+seo: Cierres inesperados en Portal Launcher: qué hace cada botón
 section: Ayuda y seguridad
 description: Qué hace Portal cuando el juego se cierra inesperadamente, y cómo buscar el mod problemático cuando el registro no lo dice.
 keywords: crash, crashea, cierre inesperado, se cierra, minecraft se cierra solo, minecraft no abre, el juego no inicia, código de salida, exit code, error, mod roto, dependencia que falta, sin memoria, out of memory, java incorrecto, bisección, encontrar el mod que falla, informe de error, crash report, registro, log
@@ -33,3 +34,5 @@ Cuando termina, todos los mods vuelven a estar activados, incluido el que encont
 Si la instancia tiene activada la [Mejora de rendimiento](/help/runtime-boost), desactívala y prueba una vez más, para descartarla.
 
 La pestaña **Registros** tiene todo lo que escribió el juego. Si [pides ayuda](/help/get-help), ese registro es lo que permite solucionar el problema.
+
+¿No usas Portal, o prefieres leer el registro por tu cuenta? [Pégalo en el lector de cierres inesperados](/fix-minecraft-modpack-crash#read).

@@ -1,7 +1,8 @@
-source: 97952e12
+source: cce76ddb
 title: Portal 설치하기
+seo: Portal Launcher 설치 방법: Windows, Mac, Linux
 section: 시작하기
-description: 다운로드하고, Windows나 Mac에서 처음 실행할 때 나오는 경고를 넘기고, 처음으로 시작해 보세요.
+description: Windows, macOS, Linux에 Portal Launcher를 설치하세요. 다운로드부터 첫 실행 경고, Minecraft 로그인, 첫 팩 시작까지 알려 드려요.
 keywords: 다운로드, 마인크래프트 런처 다운로드, 설치, 설치 파일, 설치 방법, smartscreen, windows의 pc 보호, windows protected your pc, 추가 정보, 실행, 관리자, 관리자 권한, zip, 처음 실행, 파일 위치, appdata, 플레이 통계, 옵션, 2.0.1, mac, 맥, macos, dmg, 그래도 열기, gatekeeper, 열 수 없음, 확인할 수 없음, linux, 리눅스, appimage, chmod, steam deck, 스팀덱, fuse
 ---
 Portal은 Windows 10과 Windows 11{{#release.dmg}}, macOS 13 이상{{/release.dmg}}{{#release.appimage}}, Linux{{/release.appimage}}에서 실행되고, 무료예요. Windows에서는 설치 파일이 관리자 권한 없이 내 계정으로 실행되고, Portal을 내 사용자 폴더에 설치해요.{{#release.dmg}} Mac은 [Mac에서](#on-a-mac)를 참고하세요.{{/release.dmg}}{{#release.appimage}} Linux는 [Linux에서](#on-linux)를 참고하세요.{{/release.appimage}}

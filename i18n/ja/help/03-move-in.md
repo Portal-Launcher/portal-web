@@ -1,7 +1,8 @@
-source: 978508e2
+source: a853f468
 title: ほかのランチャーから引っ越す
+seo: ほかのランチャーからPortal Launcherへ起動構成を移す
 section: はじめに
-description: 今使っているランチャーから、起動構成をMod、ワールド、設定ごとコピーする方法。
+description: Prism、CurseForge、Modrinth App、GDLauncherなど10種類のランチャーから、起動構成をMod、ワールド、設定ごとPortalへコピーする方法。
 keywords: インポート, 移行, 引っ越し, 乗り換え, 移す, prism launcher, multimc, polymc, modrinth app, curseforge アプリ, minecraft launcher, 公式ランチャー, gdlauncher, atlauncher, xmcl, technic, import
 ---
 Portalは初めて起動したとき、すでにあるランチャーを探し、見つかった起動構成を一覧にします。移したいものを選ぶと、Portalがコピーします。元のランチャーには手を付けずに元のものが残るので、いつでも戻れます。

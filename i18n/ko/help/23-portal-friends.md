@@ -1,5 +1,6 @@
-source: 865808c4
-title: Portal 친구
+source: 50f3f7f8
+title: 친구 요청과 개인정보 보호
+seo: 친구 요청, 개인정보 보호, 차단 - Portal Launcher
 section: 계정과 친구
 description: Minecraft 이름으로 친구를 추가하고, 요청에 답하고, 누군가를 삭제하거나 차단하는 방법, 그리고 친구에게 내가 어떻게 보이는지 알려 드려요.
 keywords: 친구 추가, 친추, 친구 요청, 수락, 거절, 친구 삭제, 친삭, 차단, 차단 해제, minecraft 이름, 마인크래프트 닉네임, 사용자 이름, 온라인 상태, 친구 참가, 친구 세계, ip 주소, 괴롭힘

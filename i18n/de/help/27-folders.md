@@ -1,5 +1,6 @@
-source: 1183de5c
+source: 6d304df0
 title: Deine Instanzen und Daten verschieben
+seo: Portal-Launcher-Daten auf ein anderes Laufwerk verschieben
 section: Mach es zu deinem
 description: Instanzen auf einem anderen Laufwerk speichern, herausfinden, wo Portal alles ablegt, und Portal mit seinen Daten direkt daneben starten.
 keywords: Instanzen verschieben, anderes Laufwerk, Laufwerk D, zweite Festplatte, externe Festplatte, USB-Stick, Instanzordner, Datenordner, AppData, wo sind meine Dateien, Speicherort ändern, portabel, portable, portable.txt, Laufwerk C voll, OneDrive

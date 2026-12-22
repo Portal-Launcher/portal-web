@@ -1,5 +1,6 @@
-source: 137c6d68
+source: 264dc9a8
 title: Arbeitsspeicher und Java
+seo: Arbeitsspeicher und Java in Portal Launcher einstellen
 section: Dein Spiel
 description: Gib Minecraft mehr oder weniger Arbeitsspeicher, für alle Instanzen oder für eine, und lass Portal das richtige Java wählen oder wähl dein eigenes.
 keywords: RAM, Arbeitsspeicher, mehr RAM zuweisen, RAM erhöhen, zu wenig Arbeitsspeicher, out of memory, Xmx, Xms, Java, JDK, JRE, Java-Version, falsches Java, Temurin, Zulu, JVM-Argumente, Java-Argumente, Garbage Collector, Lag, ruckelt
@@ -65,3 +66,7 @@ Die Java-Versionen, die Portal herunterlädt, werden im **Java-Ordner** entpackt
 ## Feineinstellung
 
 **Gleichmäßigere Bildrate** und **Garbage Collector** ändern, wie Java Arbeitsspeicher aufräumt, während das Spiel läuft. [Laufzeit-Boost](/help/runtime-boost) erklärt sie, zusammen mit dem Schalter, der sie für dich einstellt.
+
+## Wie viel du geben solltest
+
+Minecraft ohne Mods kommt mit 2 bis 4 GB gut aus, und große Pakete wollen 6 bis 8 GB. [Wie viel RAM Minecraft braucht](/allocate-more-ram-to-minecraft)

@@ -1,7 +1,8 @@
-source: ab1de574
+source: af6e48be
 title: ランタイムブースト
+seo: ランタイムブースト：Portal Launcherで起動を速く
 section: ゲーム
-description: 起動構成ごとのスイッチで、Java、使うグラフィックカード、ゲームのプロセスを調整し、パフォーマンス向上Modを追加でき、ゲームの起動にかかる時間も計ります。
+description: 起動構成ごとのスイッチ1つで、Java、使うグラフィックカード、ゲームのプロセスを調整し、Minecraftの起動にかかる時間も計ります。
 keywords: fps, 重い, ラグ, カクつき, 軽量化, 最適化, 高速化, fps 上げる, Sodium, Lithium, 軽量化Mod, グラフィックカード, GPU, ノートPC, 起動時間, ガベージコレクター, フレームの安定化, portal runtime, fps 低い, performance
 ---
 **ランタイムブースト**はスイッチで、オンにするまではオフです。オンにすると、Portalはゲームを起動するたびにいくつかの設定を行い、起動にかかった時間を計ります。ログではPortal Runtimeと呼ばれています。

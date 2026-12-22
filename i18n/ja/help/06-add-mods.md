@@ -1,5 +1,6 @@
-source: b6e65912
+source: 6331c582
 title: Modを追加
+seo: Portal LauncherでModとModパックを追加
 section: Modとパック
 description: ModrinthとCurseForgeでMod、リソースパック、シェーダーを見つけ、いつも使うもののリストを作っておく方法。
 keywords: Mod 入れ方, Mod インストール, Mod 導入, modrinth, curseforge, 探す, jar, お気に入り, リスト, タグ, Mod 無効化, オフ, 前提Mod, データパック, Mod 削除, Mod アンインストール, datapack, install mods
@@ -37,3 +38,5 @@ CurseForgeのModの中には、ブラウザーで取ってくる必要がある�
 ## タグ
 
 大きなパックでは、「軽量化」や「ライブラリ」など、自分で付けた名前のタグをModに付けられます。それからタグで検索したり、タグで並べ替えたり、タグごとの見出しの下にリストを分けたりできます。タグは、Modをアップデートしても残ります。
+
+Modが初めてなら、[Minecraft Java版のModの入れ方](/install-minecraft-mods)でローダーとバージョンについて説明しています。

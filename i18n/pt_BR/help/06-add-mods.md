@@ -1,5 +1,6 @@
-source: b6e65912
+source: 6331c582
 title: Adicionar mods
+seo: Adicionar mods e modpacks no Portal Launcher
 section: Mods e packs
 description: Encontre mods, pacotes de recursos e shaders no Modrinth e no CurseForge, e guarde listas dos que você sempre usa.
 keywords: instalar mods, como instalar mods, modrinth, curseforge, descobrir, navegar, jar, favoritos, listas, tags, desabilitar um mod, desligar mod, dependências, pacotes de dados, remover mod, excluir mod, desinstalar mod, datapack
@@ -37,3 +38,5 @@ Cada linha tem uma chave. Um mod desligado continua na instância, mas não é c
 ## Tags
 
 Num pack grande, marque os mods com tags de nomes seus, como Desempenho ou Biblioteca. Depois pesquise por uma tag, ordene por tag ou separe a lista em títulos por tag. As tags ficam com o mod quando ele atualiza.
+
+É sua primeira vez com mods? [Como instalar mods no Minecraft Java](/install-minecraft-mods) explica os carregadores e as versões.

@@ -1,45 +1,50 @@
-source: 8727f3f8
-title: Amis
+source: 4a368c2d
+title: Ajouter et rejoindre des amis
+seo: Liste d’amis et invitations dans Portal Launcher
 section: Comptes et amis
-description: Voyez quels amis jouent et à quoi, et rejoignez-les dans un pack que vous partagez.
+description: Ajoutez des amis par leur nom Minecraft, voyez qui joue à quel pack, rejoignez leurs mondes, et invitez-les dans un pack ou dans votre monde.
 keywords: liste d’amis, ajouter un ami, demande d’ami, en ligne, présence, statut, qui joue, masquer ce à quoi je joue, apparaître hors ligne, compte modrinth, discord, rich presence, statut discord
 ---
-La page **Amis** montre les personnes dont vous êtes ami sur Modrinth, vos packs partagés, et les invitations qui vous attendent.
+{{#accounts}}La page **Amis** montre qui joue, et à quoi. De là, vous pouvez rejoindre le monde d’un ami, inviter quelqu’un dans un pack, ou voir avec qui vous avez joué dernièrement.
 
-![La page Amis, avec les amis triés selon qui est en jeu, qui est en ligne et qui est hors ligne, un bouton Ajouter un ami, une demande d’ami en attente, et deux packs partagés à droite.](friends)
+![La page Amis. Deux packs sont en cours de jeu, chacun avec un bouton Rejoindre et les amis qui y sont.](c-rows)
 
-## Se connecter
+## L’activer
 
-Les amis viennent de votre compte Modrinth. Appuyez sur **Se connecter avec Modrinth** sur la page Amis. La page de connexion s’ouvre dans votre navigateur, et Portal récupère un jeton qu’il garde sur votre PC.
-
-Déconnectez-vous depuis la même page, ou depuis **Paramètres**, puis **Comptes**.
-
-## Qui joue
-
-Les amis sont classés en **En jeu**, **En ligne** et **Hors-ligne**. Pour un ami en jeu, vous voyez le pack dans lequel il est. Si c’est un pack que vous partagez, appuyez sur **Rejoindre** et Portal lance votre copie.
+Les amis viennent avec votre [compte Portal](/help/portal-account), qui est votre compte Minecraft. Pas de deuxième inscription, pas de mot de passe. La première fois, appuyez sur **Activer** sur la page Amis.
 
 ## Ajouter quelqu’un
 
-Appuyez sur **Ajouter un ami** et ajoutez la personne par son nom Modrinth. Elle reçoit une demande, et vous êtes amis dès qu’elle l’accepte. Les amis que vous avez déjà sur Modrinth apparaissent d’eux-mêmes.
+Appuyez sur **Ajouter un ami** et tapez son nom Minecraft. S’il n’utilise pas encore Portal, la demande l’attend. Les personnes que vous avez croisées en jeu sont listées sous **Joueurs récents**.
 
-## Être visible
+## Rejoindre un ami
 
-Tant que vous êtes connecté à Modrinth, vos amis peuvent voir quand Portal est ouvert, et le nom de l’instance à laquelle vous jouez. Les deux sont activés dès votre connexion.
+Un ami en train de jouer passe en tête de la liste, avec le pack dans lequel il est. S’il a ouvert son monde à ses amis, le bouton à côté de lui affiche l’un de ces textes :
 
-- Pour masquer le nom, désactivez **Ce à quoi je joue** dans **Paramètres**, sous **Partage et confidentialité**. Vos amis voient alors seulement que vous êtes en ligne.
-- Pour ne pas être vu du tout, déconnectez-vous de Modrinth. Le reste de Portal fonctionne de la même façon sans lui.
+| Bouton | Ce qui se passe |
+|---|---|
+| **Rejoindre** | Portal lance le pack et vous emmène dans son monde. |
+| **Demander à rejoindre** | Votre ami reçoit une demande, et vous entrez quand il dit oui. |
+| **Installer et rejoindre** | Vous n’avez pas encore le pack. Portal le récupère d’abord sur le site d’où il vient. |
 
-## Discord
+[Comment on rejoint un monde, et qui peut y entrer](/help/portal-friends)
 
-Portal peut afficher dans Discord ce à quoi vous jouez. C’est désactivé, sauf si vous activez **Montrer sur Discord que je joue** dans **Paramètres**, sous **Partage et confidentialité**. Rien ne s’affiche tant que vous n’y avez pas aussi collé un ID d’application Discord. Il ne communique qu’avec l’app Discord de votre propre PC.
-{{#accounts}}
+## Inviter quelqu’un
 
-## Les amis de votre compte Portal
+Ouvrez le menu sur la ligne d’un ami. **Inviter dans un pack** partage l’un de vos packs avec lui, et **Inviter dans votre monde** lui propose de venir dans celui où vous jouez.
 
-Portal a aussi sa propre liste d’amis, gardée avec votre compte Portal plutôt qu’avec Modrinth. Vous ajoutez ces amis par leur nom Minecraft, et vous pouvez les voir et les gérer sur [la page de votre compte](/account) sur ce site.
+## Regarder un profil
 
-- [Les amis sur Portal](/help/portal-friends) explique les demandes, comment retirer et bloquer quelqu’un.
-- [Votre compte Portal](/help/portal-account) explique qui peut vous envoyer des demandes et ce que vos amis voient de vous.
+Choisissez **Voir le profil** pour voir le joueur de votre ami en 3D, les skins et les capes qu’il a portés, et les packs que vous partagez.
 
-Modrinth reste facultatif. Associez-le si vous voulez partager des packs via Modrinth ou récupérer vos amis Modrinth. Les amis de Modrinth qui ne sont pas encore sur Portal attendent dans une liste à part, et vous devenez amis ici dès qu’ils associent Modrinth eux aussi.
+## Les packs partagés
+
+Les packs que vous partagez, et ceux dont vous êtes membre, sont sur la même page. Ils passent par Modrinth : pour en partager un, il faut donc un compte Modrinth gratuit. [Partager un pack](/help/share-a-pack)
+
+## Les amis de Modrinth
+
+Connectez Modrinth, et vos amis de là-bas sont listés sous **Depuis Modrinth**. Ils rejoignent d’eux-mêmes vos amis ici dès qu’ils se connectent à Portal. Vos amis Modrinth peuvent voir quand Portal est ouvert et le nom de l’instance à laquelle vous jouez. Pour masquer le nom, désactivez **Ce à quoi je joue** dans **Paramètres**, sous **Partage et confidentialité**. Pour ne pas y être vu du tout, déconnectez-vous de Modrinth.
+{{/accounts}}{{^accounts}}La page **Amis** montre les personnes dont vous êtes ami sur Modrinth, vos packs partagés, et les invitations qui vous attendent.
+
+Appuyez sur **Se connecter avec Modrinth** sur la page Amis. La page de connexion s’ouvre dans votre navigateur. Appuyez ensuite sur **Ajouter un ami** et ajoutez quelqu’un par son nom Modrinth.
 {{/accounts}}

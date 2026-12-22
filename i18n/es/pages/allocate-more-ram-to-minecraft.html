@@ -1,0 +1,72 @@
+source: a891a0a1
+title: Cómo asignar más RAM a Minecraft
+seo: Cómo asignar más RAM a Minecraft (y cuánta)
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: asignar más ram a minecraft, dar más ram a minecraft, cuánta ram para minecraft con mods, minecraft sin memoria, out of memory minecraft, memoria minecraft, xmx, argumentos java, versión de java minecraft, ram para modpacks, más memoria launcher minecraft, allocate more ram to minecraft
+description: Cómo dar más RAM a Minecraft en el launcher oficial, Portal, CurseForge, Modrinth y Prism, cuánta piden los modpacks y qué Java usa cada versión.
+lead: Para asignar más RAM a Minecraft, sube la memoria máxima en los ajustes de tu launcher. A Minecraft sin mods le bastan de 2 a 4 GB, la mayoría de los modpacks piden de 4 a 6 GB, y los packs grandes, de 6 a 8 GB. No pases de la mitad de lo que tiene tu PC: más de lo que el juego necesita no lo hace más rápido.
+group: fix
+order: 2
+card: Asigna más RAM a Minecraft
+say: Cuánta necesita un modpack, y dónde se cambia en cada launcher.
+pic: c-memory
+picalt: Los detalles de un pack en Portal, con la memoria en 4 GB.
+go: /help/memory-and-java|La memoria en Portal
+end: O deja que Portal elija la cifra.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="Cuánta memoria dar a Minecraft">
+<h2 id="how-much">Cuánta RAM necesita Minecraft</h2>
+<table><thead><tr><th scope="col">A qué juegas</th><th scope="col">Dale al juego</th><th scope="col">Con esta RAM en el PC</th></tr></thead><tbody>
+<tr><th scope="row">Minecraft sin mods, o con unos pocos</th><td>De 2 a 4 GB</td><td>8 GB</td></tr>
+<tr><th scope="row">La mayoría de los modpacks</th><td>De 4 a 6 GB</td><td>De 12 a 16 GB</td></tr>
+<tr><th scope="row">Packs grandes, o una distancia de renderizado alta</th><td>De 6 a 8 GB</td><td>16 GB o más</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>Dónde se cambia en cada launcher</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>Ajustes, Minecraft, <strong>Memoria para el juego.</strong> Para un solo pack: su pestaña Ajustes, en Java y memoria. Portal muestra al lado una cantidad recomendada.</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>Instalaciones, Editar, Más opciones, <strong>Argumentos de JVM.</strong> Cambia <code>-Xmx2G</code> por <code>-Xmx4G</code> para tener 4 GB.</dd></div>
+<div><dt>App de CurseForge</dt><dd>Settings (Ajustes), Minecraft, <strong>Allocated memory (memoria asignada).</strong> Las opciones de un perfil pueden tener una cantidad distinta.</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings (Ajustes), Default instance options (opciones predeterminadas de las instancias), <strong>Memory allocated (memoria asignada).</strong> O en los ajustes de una sola instancia.</dd></div>
+<div><dt>Prism Launcher</dt><dd>Ajustes, Java, <strong>Asignación de memoria máxima.</strong> O en los ajustes de una sola instancia.</dd></div>
+</dl>
+<p class="compare__note">Los nombres pueden cambiar un poco entre versiones. Diciembre de 2026.</p>
+
+<h2>Cómo cuida Portal la memoria</h2>
+<dl class="points">
+<div><dt>Un comienzo sensato</dt><dd>La primera vez que se abre, Portal fija una cantidad prudente según lo que tiene tu PC, y te muestra la cifra. Para un pack grande, súbela, hasta la mitad de lo que tiene el PC.</dd></div>
+<div><dt>Más para los packs que lo necesitan</dt><dd>Dale a un modpack pesado su propio límite y deja los demás como están.</dd></div>
+<div><dt>Un botón después de un cierre inesperado</dt><dd>Si un pack se quedó sin memoria, Portal lo dice y te ofrece darle más.</dd></div>
+<div><dt>Una comprobación antes de jugar</dt><dd>Si el PC no tiene tanta memoria libre, Portal te pregunta y te ofrece empezar con menos.</dd></div>
+</dl>
+
+<h2>¿Es poca memoria, o demasiada?</h2>
+<p><strong>Poca:</strong> el juego se detiene con <code>java.lang.OutOfMemoryError</code>, o se congela un momento cada pocos segundos mientras Java libera espacio.</p>
+<p><strong>Demasiada:</strong> el resto del PC va lento, o Java se detiene con “insufficient memory for the Java Runtime Environment”. Baja la cifra. ¿No sabes cuál de los dos es tu caso? <a class="link" href="/fix-minecraft-modpack-crash#read">Pega el registro y lo verás</a>.</p>
+
+<h2>Qué Java necesita cada versión de Minecraft</h2>
+<p>Es fácil confundir la falta de memoria con un Java equivocado, porque las dos cosas impiden que un pack se inicie.</p>
+<div class="compare" role="region" aria-label="Java para cada versión de Minecraft" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 y posteriores</th><td>Java 25</td></tr>
+<tr><th scope="row">De la 1.20.5 a la 1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">De la 1.18 a la 1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17 y 1.17.1</th><td>Java 16 o posterior</td></tr>
+<tr><th scope="row">1.16.5 y anteriores</th><td>Java 8, que también esperan los mods antiguos</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Según la <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>, diciembre de 2026. Portal descarga por sí solo el Java adecuado para cada versión.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Más RAM le da más FPS a Minecraft?</h3>
+<p>Solo si le faltaba. A partir de ahí no se nota. Para tener más fotogramas, baja la distancia de renderizado y añade un mod de rendimiento como Sodium. <a class="link" href="/help/runtime-boost">Mejora de rendimiento en Portal</a></p>
+<h3>¿Bastan 8 GB de RAM para Minecraft con mods?</h3>
+<p>Para muchos packs, sí. Dale al juego de 3 a 4 GB y cierra el navegador mientras juegas. A los packs muy grandes les costará.</p>
+<h3>¿Qué significa -Xmx?</h3>
+<p>Es la memoria máxima que Java puede usar. <code>-Xmx4G</code> son 4 GB, y <code>-Xmx4096M</code> es la misma cantidad en megabytes.</p>
+</div>

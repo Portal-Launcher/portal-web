@@ -1,5 +1,6 @@
-source: a8326dcb
+source: 74297341
 title: Recevoir les nouvelles versions en avance
+seo: Le canal Bêta de Portal Launcher
 section: À votre façon
 description: Passez Portal sur le canal de mise à jour Bêta pour essayer les nouvelles fonctions avant qu’elles soient terminées, et revenez en arrière.
 keywords: bêta, beta, canal de mise à jour, stable, aperçu, préversion, accès anticipé, version de test, mises à jour automatiques, fréquence, désactiver les mises à jour

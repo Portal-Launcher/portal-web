@@ -1,77 +1,74 @@
-source: 59d0da1c
+source: ef8a30cb
 title: Portal Launcher ou la Modrinth App
-seo: Portal Launcher ou Modrinth App : pubs, CurseForge et partage
+seo: Portal Launcher vs Modrinth App : CurseForge, pubs, amis
 crumb: guides
 published: 2026-12-20
 ld: faq app
-keywords: portal launcher vs modrinth app, portal launcher ou modrinth app, alternative à la modrinth app, modrinth app alternative, alternative au launcher modrinth, modrinth app sans pub, modrinth app curseforge, modrinth app shared instances, modrinth plus, avis modrinth app, meilleur launcher pour modrinth
-description: Portal Launcher et la Modrinth App gardent tous deux un pack partagé synchronisé via Modrinth. Leurs différences côté pubs, mods CurseForge et systèmes, et ce que Portal ajoute.
-css: pages
+keywords: portal launcher vs modrinth app, alternative modrinth app, alternative launcher modrinth, modrinth app sans pub, modrinth app curseforge, modrinth app shared instances, modrinth plus, modrinth app avis, meilleur launcher modrinth
+description: Portal Launcher et la Modrinth App partagent les packs par le même service. Comparez-les : mods CurseForge, pubs, amis, mondes, plantages et importation.
+lead: La Modrinth App et Portal Launcher sont tous deux gratuits et open source, et un pack partagé depuis l’un s’ouvre dans l’autre. Choisissez Portal si vous voulez aussi les mods CurseForge, pas de pub, vos amis dans votre monde ou de l’aide en cas de plantage. Choisissez la Modrinth App si vous voulez le launcher de Modrinth lui-même et n’utilisez que Modrinth.
+group: versus
+order: 1
+card: Portal ou la Modrinth App
+say: Les mêmes packs partagés. CurseForge, les pubs et les mondes à rejoindre font la différence.
+pic: c-shared
+picalt: Deux packs partagés dans Portal, dont un avec une mise à jour en attente.
+go: /modrinth-shared-instances|En savoir plus sur les Shared Instances
+end: Les packs partagés, plus tout ce qui est sur CurseForge.
+next: modrinth-shared-instances minecraft-launcher-without-ads best-minecraft-launcher-for-friends
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">Portal Launcher ou la Modrinth App</h1>
-<p class="lead">Portal Launcher et la Modrinth App sont tous deux des launchers Minecraft gratuits et open source, avec une liste d’amis et les Shared Instances de Modrinth : un pack partagé depuis l’un s’ouvre donc dans l’autre. Les différences : Portal installe depuis CurseForge en plus de Modrinth et n’a pas de publicité, tandis que la Modrinth App {{#os.windowsOnly}}fonctionne déjà sous macOS et Linux et {{/os.windowsOnly}}est faite par Modrinth lui-même.</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Télécharger Portal Launcher</a><a class="btn btn--lg" href="/compare">Comparer tous les launchers</a></div>
-<p class="dl__meta">Mis à jour le {{updated}}, vérifié sur le site de chaque launcher.</p>
-<p class="dl__meta">Gratuit et open source. {{os.names}}{{#os.windowsOnly}} 10 et 11{{/os.windowsOnly}}. Version {{release.version}}.</p>
-</div>
-<div class="wrap"><div class="legal">
+<aside class="gtop__pick gtop__pick--two" aria-label="Le comparatif en bref">
+<h2 id="short">En bref</h2>
+<table><thead><tr><td></td><th scope="col">Portal</th><th scope="col">Modrinth App</th></tr></thead><tbody>
+<tr><th scope="row">Publicités</th><td>Aucune</td><td>Oui, ou 4,99 $ par mois</td></tr>
+<tr><th scope="row">Mods depuis</th><td>Modrinth et CurseForge</td><td>Modrinth</td></tr>
+<tr><th scope="row">Packs partagés</th><td>Oui</td><td>Oui</td></tr>
+{{#accounts}}<tr><th scope="row">Rejoindre le monde d’un ami</th><td>Oui</td><td>Non</td></tr>
+{{/accounts}}</tbody></table>
+</aside>
+<div class="gd">
+<h2>Tout, côte à côte</h2>
 <div class="compare" role="region" aria-label="Portal Launcher et la Modrinth App côte à côte" tabindex="0"><table>
-<thead><tr><th scope="col"><span class="sr">Quoi</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Modrinth App</th></tr></thead>
+<thead><tr><th scope="col"><span class="sr">Critère</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Modrinth App</th></tr></thead>
 <tbody>
-<tr><th scope="row">Prix</th><td>Gratuit, rien à acheter</td><td>Gratuit. Modrinth+ coûte 4,99 $ par mois</td></tr>
-<tr><th scope="row">Publicité</th><td>Aucune</td><td>Oui, sauf si vous payez Modrinth+</td></tr>
-<tr><th scope="row">Open source</th><td>Oui, GPL-3.0</td><td>Oui, GPL-3.0</td></tr>
-<tr><th scope="row">Systèmes</th><td>{{#os.windowsOnly}}Windows 10 et 11. macOS et Linux reviennent bientôt{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}</td><td>Windows, macOS et Linux, en bêta</td></tr>
-<tr><th scope="row">Mods et packs depuis</th><td>Modrinth et CurseForge, dans une seule recherche</td><td>Modrinth</td></tr>
+<tr><th scope="row">Liste d’amis</th><td>{{#accounts}}Des amis par leur nom Minecraft, et vos amis Modrinth{{/accounts}}{{^accounts}}Vos amis Modrinth{{/accounts}}</td><td>Vos amis Modrinth</td></tr>
 <tr><th scope="row">Chargeurs de mods</th><td>Fabric, Forge, NeoForge, Quilt</td><td>Fabric, Forge, NeoForge, Quilt</td></tr>
-<tr><th scope="row">Shared Instances</th><td>Oui</td><td>Oui</td></tr>
-<tr><th scope="row">Liste d’amis</th><td>Oui, vos amis Modrinth</td><td>Oui</td></tr>
-<tr><th scope="row">Récupère les instances de</th><td>Dix launchers, Modrinth App comprise</td><td>MultiMC, Prism, CurseForge, GDLauncher, ATLauncher</td></tr>
-<tr><th scope="row">Fait par</th><td>Une seule personne, sur son temps libre</td><td>Modrinth, une entreprise</td></tr>
+<tr><th scope="row">Après un plantage</th><td>La raison et une solution, ou une recherche du mod fautif</td><td>Les journaux du jeu</td></tr>
+<tr><th scope="row">Reprend les instances de</th><td>Dix launchers, Modrinth App comprise</td><td>MultiMC, Prism, CurseForge, GDLauncher, ATLauncher</td></tr>
+<tr><th scope="row">Partager un serveur</th><td>Une liste de serveurs dans chaque instance</td><td>Partagez un serveur, et vos amis reçoivent l’instance qu’il lui faut</td></tr>
+<tr><th scope="row">Fonctionne sous</th><td>{{os.names}}</td><td>Windows, macOS, Linux (problèmes connus sur certains systèmes)</td></tr>
+<tr><th scope="row">Licence</th><td>GPL-3.0</td><td>GPL-3.0</td></tr>
+<tr><th scope="row">Fait par</th><td><a class="link" href="/about">Tinsley Devers</a>, à partir de Prism Launcher</td><td>Modrinth</td></tr>
 </tbody>
 </table></div>
-<p class="compare__note">Vérifié sur les pages de Modrinth elles-mêmes en décembre 2026. Les sources sont en bas de la page.</p>
+<p class="compare__note">Vérifié sur les pages de Modrinth en décembre 2026.</p>
 
-<h2>Ce qu’ils ont en commun</h2>
-<p>Les deux launchers utilisent le même service Shared Instances, que Modrinth a lancé en juillet 2026. Partagez une instance et invitez vos amis par leur nom Modrinth ou avec un lien. Quand vous modifiez le pack, ils reçoivent la modification à leur prochaine partie, et peuvent d’abord lire ce qui a changé. Comme c’est le même service, un ami sur la Modrinth App et un ami sur Portal peuvent être dans le même pack. Les deux demandent un compte Modrinth gratuit pour partager ou rejoindre. <a class="link" href="/modrinth-shared-instances">Les Shared Instances de Modrinth dans un launcher à la Prism</a></p>
+<h2>Ce que la Modrinth App fait bien</h2>
+<p>C’est le launcher de ceux qui font tourner Modrinth : les nouveautés de Modrinth y arrivent donc souvent en premier. C’était le cas des Shared Instances, en juillet 2026. Elle a une bibliothèque bien rangée, une liste d’amis et le partage de serveurs : envoyez un serveur à vos amis, et ils reçoivent l’instance qu’il leur faut pour le rejoindre.</p>
+<p>Ses limites viennent du même endroit. Elle n’installe que depuis Modrinth. Un mod qui n’est que sur CurseForge doit être téléchargé et ajouté à la main. Et elle affiche des pubs sauf si vous payez Modrinth+.</p>
 
-<h2>Là où Portal Launcher est différent</h2>
-<ul>
-<li><strong>CurseForge aussi.</strong> Portal cherche dans Modrinth et CurseForge côte à côte : un mod qui n’existe que sur CurseForge entre donc dans un pack partagé comme n’importe quel autre. Il est envoyé une fois avec le pack, et vos amis sont consultés avant qu’il soit ajouté.</li>
-<li><strong>Pas de publicité, et pas de formule payante pour la retirer.</strong></li>
-<li><strong>Construit sur Prism Launcher.</strong> Les outils d’instance de Prism viennent avec : Java et la mémoire par instance, n’importe quelle version de chargeur de mods, et la fenêtre classique quand vous la voulez.</li>
-<li><strong>De l’aide en cas de plantage.</strong> Après un plantage, Portal dit en une phrase ce qui n’a pas marché et met la solution sur un bouton. Quand le journal ne dit rien, il trouve le mod qui casse le jeu en désactivant la moitié des mods à chaque fois. <a class="link" href="/help/fix-a-crash">Résoudre un plantage</a></li>
-<li><strong>Des mises à jour que vous contrôlez.</strong> Lisez ce que change la mise à jour d’un mod avant de la prendre, gardez un mod dans une version, et annulez une mise à jour depuis l’historique. <a class="link" href="/help/update-mods">Mettre à jour les mods</a></li>
-<li><strong>Une seule copie de chaque fichier.</strong> Un mod, un pack de ressources ou un shader utilisé par plusieurs instances n’est gardé qu’une fois sur le disque.</li>
-</ul>
+<h2>Ce que Portal ajoute</h2>
+<dl class="points">
+<div><dt>CurseForge dans la même recherche</dt><dd>Et dans le même pack partagé. Un mod CurseForge est envoyé une seule fois, et vos amis doivent donner leur accord avant qu’il soit ajouté.</dd></div>
+{{#accounts}}<div><dt>Vos amis dans votre propre monde</dt><dd>Ouvrez votre monde solo, et ils le rejoignent depuis leur launcher. <a class="link" href="/join-a-friends-world">Comment ça marche</a></dd></div>
+{{/accounts}}<div><dt>De l’aide après un plantage</dt><dd>Ce qui s’est mal passé en une phrase, et un bouton pour l’étape suivante. <a class="link" href="/fix-minecraft-modpack-crash">Trouver un mod qui plante</a></dd></div>
+<div><dt>Des mises à jour que vous pouvez annuler</dt><dd>Lisez une modification avant de l’accepter, figez un mod là où il est, et revenez en arrière depuis l’historique. <a class="link" href="/update-minecraft-mods">Mettre à jour les mods sans risque</a></dd></div>
+</dl>
 
-<h2>Là où la Modrinth App est le meilleur choix</h2>
-<ul>
-{{#os.windowsOnly}}<li>Vous êtes sur Mac ou sous Linux, où Portal n’est pas encore sorti.</li>{{/os.windowsOnly}}
-<li>Tout ce à quoi vous jouez est sur Modrinth, et vous voulez le launcher fait par Modrinth lui-même.</li>
-<li>Vous voulez ses fonctions pour les serveurs, comme partager un serveur pour que vos amis reçoivent l’instance dont il a besoin.</li>
-</ul>
-<p>Comme les deux utilisent Shared Instances, un groupe n’a pas à choisir l’un ou l’autre : certains amis peuvent utiliser l’un, et d’autres l’autre.</p>
+<h2>Utilisez les deux dans un même groupe</h2>
+<p>Vous n’avez pas à tous vous mettre d’accord. Les deux launchers utilisent les Shared Instances de Modrinth : le même lien d’invitation s’ouvre donc dans l’un ou l’autre, et une mise à jour publiée depuis l’un arrive dans l’autre. Tout le monde a besoin d’un compte Modrinth gratuit.</p>
 
-<h2>Quitter la Modrinth App</h2>
-<p>Au premier démarrage, Portal trouve la Modrinth App et liste vos profils. Choisissez ceux que vous voulez et Portal les copie. La Modrinth App garde sa propre copie. Un pack que vous partagez déjà continue de fonctionner, parce qu’il vit sur Modrinth, pas dans l’une ou l’autre app. <a class="link" href="/help/move-in">Venir d’un autre launcher</a></p>
+<h2>Venir de la Modrinth App</h2>
+<p>Au premier démarrage, Portal trouve la Modrinth App et liste vos profils. Choisissez ceux que vous voulez : ils sont copiés. Un pack que vous partagez déjà continue de marcher, parce qu’il se trouve chez Modrinth et dans aucune des deux apps.</p>
 
-<h2>Portal Launcher est-il une bonne alternative à la Modrinth App ?</h2>
-<p>{{#os.windowsOnly}}Oui, si vous êtes sous Windows.{{/os.windowsOnly}}{{^os.windowsOnly}}Oui, sur {{os.names}}.{{/os.windowsOnly}} Il a les mêmes Shared Instances et une liste d’amis Modrinth, ajoute les mods CurseForge, et n’a pas de publicité. Les packs partagés dans l’une ou l’autre app s’ouvrent dans l’autre.</p>
+<h2>Questions fréquentes</h2>
+<h3>La Modrinth App peut-elle installer des mods CurseForge ?</h3>
+<p>Pas par elle-même. Elle installe depuis Modrinth, et peut importer des instances venues de l’app CurseForge. Portal installe depuis les deux.</p>
+<h3>La Modrinth App a-t-elle des pubs ?</h3>
+<p>Oui, sauf si vous payez Modrinth+, à 4,99 $ par mois. Portal n’en a aucune. <a class="link" href="/minecraft-launcher-without-ads">Les launchers sans pub</a></p>
+<h3>Portal est-il fait par Modrinth ?</h3>
+<p>Non. Portal est un projet à part qui utilise les services publics de Modrinth.</p>
 
-<h2>La Modrinth App a-t-elle de la publicité ?</h2>
-<p>Oui. La Modrinth App affiche de la publicité, sauf si vous payez Modrinth+, qui coûte 4,99 $ par mois. Portal Launcher n’a pas de publicité et rien à payer.</p>
-
-<h2>La Modrinth App peut-elle installer des mods CurseForge ?</h2>
-<p>Non. La Modrinth App n’installe que depuis Modrinth, même si elle peut importer des instances venues de l’app CurseForge. Portal Launcher installe à la fois depuis Modrinth et depuis CurseForge.</p>
-
-<h2>Sources</h2>
-<ul>
-<li><a class="link" href="https://modrinth.com/app" rel="noopener">La Modrinth App</a>, et son <a class="link" href="https://modrinth.com/news/article/modrinth-app-beta" rel="noopener">annonce de la bêta</a> sur les sources, les imports et sa licence</li>
-<li><a class="link" href="https://modrinth.com/plus" rel="noopener">Modrinth+</a>, et le <a class="link" href="https://modrinth.com/news/article/design-refresh/" rel="noopener">billet qui a introduit la publicité dans l’app</a></li>
-<li><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Shared Instances</a></li>
-<li><a class="link" href="https://modrinth.com/news/changelog?filter=app" rel="noopener">Le journal des modifications de la Modrinth App</a>, sur sa liste d’amis</li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Télécharger Portal Launcher</a><a class="btn btn--lg" href="/play-modpacks-with-friends">Jouer à des packs de mods entre amis</a></div>
-</div></div>
+<section class="srcs"><h2 class="srcs__h">Sources</h2>
+<p><a class="link" href="https://modrinth.com/app" rel="noopener">La Modrinth App</a>, l’<a class="link" href="https://modrinth.com/news/article/modrinth-app-beta" rel="noopener">annonce de sa bêta</a>, <a class="link" href="https://modrinth.com/plus" rel="noopener">Modrinth+</a>, <a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Shared Instances</a> et le <a class="link" href="https://modrinth.com/news/changelog?filter=app" rel="noopener">journal des modifications de l’app</a>.</p></section>
+</div>

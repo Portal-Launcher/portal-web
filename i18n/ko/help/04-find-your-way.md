@@ -1,5 +1,6 @@
-source: dfb84894
+source: 62a89a9c
 title: 무엇이든 찾기
+seo: Portal Launcher의 검색과 단축키
 section: 시작하기
 description: 인스턴스, 세계, 서버, 모드, 설정, 동작을 한 번에 찾는 검색, 그리고 알아 두면 좋은 다른 단축키예요.
 keywords: 검색, 명령 팔레트, 키보드 단축키, 단축키, 핫키, 키, ctrl p, ctrl k, 이동, 링크, 클래식 창, 예전 화면, 옛날 인터페이스

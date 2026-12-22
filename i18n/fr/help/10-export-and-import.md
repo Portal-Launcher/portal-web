@@ -1,7 +1,8 @@
-source: 1c81a0f3
+source: 06ce829f
 title: Exporter et importer un pack
+seo: Passer un modpack ou un monde sur un autre PC
 section: Mods et packs
-description: Enregistrez une instance en un seul fichier pour la sauvegarder ou l’envoyer à quelqu’un, et ouvrez un fichier de pack, un lien ou un code de partage qu’on vous a envoyé.
+description: Enregistrez une instance Minecraft et ses mondes en un fichier, passez-la sur un autre PC, et ouvrez un .mrpack, un zip CurseForge, un lien ou un code.
 keywords: exporter, importer, mrpack, pack modrinth, zip curseforge, code de partage, fichier de pack, sauvegarder une instance, passer à un autre pc, nouvel ordinateur, envoyer un modpack, envoyer un pack de mods, lien
 ---
 Une instance peut être enregistrée en un seul fichier, et un fichier de pack peut redevenir une instance. Servez-vous-en pour passer à un nouveau PC, pour garder une copie, ou pour donner un pack à quelqu’un qui ne fait pas partie de votre [pack partagé](/help/share-a-pack).

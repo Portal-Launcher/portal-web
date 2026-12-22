@@ -1,5 +1,6 @@
-source: 3e49aa54
+source: 32184875
 title: 磁盘空间
+seo: Portal Launcher 如何节省磁盘空间
 section: Mod 和整合包
 description: 几个实例都用到的文件，Portal 只保留一份。下面说说它是怎么做的、省下了多少，以及怎么腾出更多空间。
 keywords: 存储, 空间, 占用空间, 硬盘, ssd, 磁盘满了, 重复文件, 共享文件, 链接, 缓存, 清理缓存, 归档, onedrive, 另一个硬盘

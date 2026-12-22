@@ -1,5 +1,6 @@
-source: 3e49aa54
+source: 32184875
 title: Speicherplatz
+seo: So spart Portal Launcher Speicherplatz
 section: Mods und Pakete
 description: Portal behält nur eine Kopie einer Datei, die mehrere Instanzen nutzen. So funktioniert das, so viel hat es gespart, und so holst du dir mehr Platz zurück.
 keywords: Speicherplatz, Speicher, Festplatte, SSD, Festplatte voll, doppelte Dateien, geteilte Dateien, Links, Cache, Cache leeren, archivieren, OneDrive, anderes Laufwerk, Minecraft Speicherplatz

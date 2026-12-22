@@ -1,46 +1,71 @@
-source: a4c1c6c6
-title: 不开服务器也能加入好友的 Minecraft 世界
-keywords: 加入好友的世界, 不开服务器和好友联机, 我的世界联机, minecraft 联机, 不用服务器联机, 对好友开放, 单人世界联机, 不用端口转发, 局域网联机, 远程联机, minecraft java 联机, 一起玩, join friend's world
-description: 有了 Portal Launcher，好友可以直接从自己的启动器加入你的 Minecraft 单人世界。不用租服务器，也不用输入地址：你们的电脑会直接相连。
-css: pages
+source: 935648b5
+title: 不用服务器，和好友一起玩 Minecraft Java 版
+seo: 不用服务器，和好友联机玩 Minecraft Java 版
+crumb: guides
+published: 2026-12-19
+ld: faq app
 needs: accounts
+keywords: 加入好友的世界, 不开服务器和好友联机, 我的世界联机, 我的世界怎么联机, minecraft 联机, 对好友开放, 单人世界联机, 不用端口转发, 内网穿透, 局域网联机, 远程联机, 开房间, minecraft java 联机, 好友列表, play minecraft with friends without server
+description: 不租服务器，也能和好友一起玩 Minecraft: Java Edition。把单人世界对好友开放，或者用局域网、Realm 或 Mod。各种方式一一对比。
+lead: 不用服务器也能和好友一起玩 Minecraft: Java Edition：把你的单人世界对他们开放就行。在 Portal Launcher 里，你的世界会显示在你的名字旁边，好友点一下就能加入。在同一个家庭网络里可以用“对局域网开放”，Essential 这样的 Mod 则能通过互联网联机。
+group: together
+order: 2
+card: 不用服务器，加入好友的世界
+say: 开放你的单人世界，好友点一下就进来。
+pic: c-join
+picalt: 两位好友在玩“Cherry Valley SMP”，一位在玩“Cogs & Copper”。
+shot: c-join
+shotalt: Portal 的好友列表。Novaa 和 KelpForest 在“Cherry Valley SMP”里，brickmason_ 在“Cogs & Copper”里。
+go: /help/portal-friends|谁能加入你
+end: 你的世界，对你选的人开放。
+next: play-modpacks-with-friends best-minecraft-launcher-for-friends install-minecraft-modpacks
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">不开服务器，也能加入好友的世界</h1>
-<p class="lead">有了 Portal Launcher，好友可以把自己正在玩的 Minecraft 单人世界对好友开放，你从自己的启动器就能加入。不用租服务器，也不用输入地址：Portal 会确认你们是好友，然后把你们的两台电脑直接连起来。</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/help/portal-friends">Portal 上的好友</a></div>
-<p class="dl__meta">免费开源。{{os.names}}{{#os.windowsOnly}} 10 和 11{{/os.windowsOnly}}。版本 {{release.version}}。</p>
+<div class="gd">
+<h2>在 Portal 里把你的世界对好友开放</h2>
+<p>你和好友都需要 Portal；如果玩的是带 Mod 的，还需要同一个整合包。</p>
+<ol class="steps">
+<li><strong>在 Portal 上成为好友</strong>用 Microsoft 登录后，那就是你的 Portal 账户。按 Minecraft 名称互相添加。</li>
+<li><strong>载入你的世界</strong>从 Portal 启动游戏，打开一个单人世界。在你另作决定之前，它一直是关闭的。</li>
+<li><strong>选择谁能进来</strong>在启动器里，让好友直接加入，或者让他们先问你。</li>
+<li><strong>好友点“加入”</strong>在他们的启动器里，你的世界就在你的名字旁边。如果他们还没有这个整合包，而它来自 Modrinth 这样的网站，按钮会写着“安装并加入”。</li>
+</ol>
+<p>加入世界是 Portal 2.1 才有的新功能。如果有好友进不来，到 <a class="link" href="{{config.discord}}" rel="noopener">Portal 的 Discord</a> 告诉我们你的 Minecraft 版本和 Mod 加载器。</p>
+<figure class="fig"><div class="shot">{{img c-play sizes="(max-width: 1100px) 92vw, 900px" alt="Portal 首页上的“Cherry Valley SMP”。上面写着 Novaa 和 KelpForest 正在玩它，下面是“开始游戏”按钮。"}}</div><figcaption>首页也会告诉你：Novaa 和 KelpForest 此刻就在“Cherry Valley SMP”里。</figcaption></figure>
+
+<h2>谁能进来，以及怎么连接</h2>
+<dl class="points">
+<div><dt>始终只有好友</dt><dd>Portal 会确认你们是好友，然后给两边的启动器各发一张只能用一次的通行证。</dd></div>
+<div><dt>你们之间直接相连</dt><dd>你们的两台电脑直接连接，而且是加密的。游戏不经过 Portal。</dd></div>
+<div><dt>什么都不用设置</dt><dd>不用发送地址。如果网络不允许直接连接，可能会由一个 Cloudflare 运营的中继来传输。如果你们的电脑还是连不上，Portal 会告诉你。</dd></div>
+<div><dt>关了就是关了</dt><dd>关闭世界、退出游戏或删除好友，对方的访问都会立刻结束。</dd></div>
+</dl>
+<p>因为是直接连接，你和好友能看到彼此的 IP 地址，和任何中间没有服务器的游戏一样。第一次之前，Portal 会说明这一点。只对你认识的人开放你的世界。</p>
+
+<h2>一起玩的各种方式，一一对比</h2>
+<div class="compare" role="region" aria-label="和好友一起玩 Minecraft Java 版的方式" tabindex="0"><table>
+<thead><tr><th scope="col">方式</th><th scope="col">好友需要什么</th><th scope="col">你不在时也开着</th><th scope="col">费用</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">通过 Portal 开放你的世界</th><td>Portal，以及同一个整合包</td><td>否</td><td>免费</td></tr>
+<tr><th scope="row">对局域网开放</th><td>和你在同一个家庭网络里</td><td>否</td><td>免费</td></tr>
+<tr><th scope="row">Essential 或 e4mc 这样的 Mod</th><td>谁需要安装，见该 Mod 的页面</td><td>否</td><td>免费</td></tr>
+<tr><th scope="row">Realm</th><td>一份邀请。Java 版的 Realms 不能装 Mod</td><td>是</td><td>按月订阅</td></tr>
+<tr><th scope="row">服务器</th><td>它的地址，以及同样的 Mod</td><td>是</td><td>托管商的费用，或者一台一直开着的电脑</td></tr>
+</tbody>
+</table></div>
+
+<h2>Minecraft 自己的好友列表能做到吗？</h2>
+<p>还不能。Java 版在 26.2 版本里有了好友列表。它会显示谁在线、谁在世界里。邀请好友进入单人世界的功能在它的测试版本里试过，正式发布前又被拿掉了；截至 2026 年 12 月的 26.4.1，它还没有回来。</p>
+
+<h2>常见问题</h2>
+<h3>在 Java 版里，好友能加入我的单人世界吗？</h3>
+<p>能，只要你把它对好友开放：在家里用“对局域网开放”，或者通过 Portal 或 Essential 这样的 Mod 在互联网上开放。</p>
+<h3>带 Mod 和整合包时能用吗？</h3>
+<p>它就是为此而做的。你们双方需要同一个整合包。改变世界打开方式的 Mod 可能会造成妨碍，如果你的世界没能开放，Portal 会告诉你。如果你们一群人常玩这个整合包，就把它分享出来，让每个人的都保持一致。<a class="link" href="/play-modpacks-with-friends">和好友一起玩整合包</a></p>
+<h3>我需要在路由器上开放端口吗？</h3>
+<p>用 Portal 不需要。两边的启动器会自己找到对方，好友也从来不用输入地址。</p>
+<h3>我不在线时，好友能玩吗？</h3>
+<p>不能。这是你电脑上你自己的世界，所以只有你在里面时它才开着。想要一直开着的世界，就用服务器。Portal 会把你的服务器列在一起，显示谁在线，点一下就能加入。<a class="link" href="/help/servers">Portal 里的服务器</a></p>
+
+<section class="srcs"><h2 class="srcs__h">信息来源</h2>
+<p>Minecraft Wiki 的 <a class="link" href="https://minecraft.wiki/w/Friends_list" rel="noopener">Java 版好友列表</a>条目、<a class="link" href="https://essential.gg/en/wiki/start-hosting" rel="noopener">Essential 关于开放世界的说明</a>，以及 <a class="link" href="https://modrinth.com/mod/e4mc" rel="noopener">e4mc</a>。2026 年 12 月核实。</p></section>
 </div>
-<div class="wrap"><div class="legal">
-<h2>开放你的世界</h2>
-<p>从 Portal 启动游戏，载入你的世界。在启动器里，选择谁可以加入：</p>
-<ul>
-<li><strong>好友：</strong>好友不用询问就能进来。</li>
-<li><strong>询问我：</strong>好友可以请求进来，每次都由你来答复。</li>
-<li><strong>没有人：</strong>谁都不能加入，好友也看不到这个世界可以加入。</li>
-</ul>
-<p>无论你怎么选，只有你 Portal 好友列表里的人才可能加入。你随时可以让任何人离开。</p>
-
-<h2>加入好友</h2>
-<p>世界开放着的好友，名字旁边会显示<strong>加入</strong>。需要先询问的，会显示<strong>请求加入</strong>，答复来自对方的启动器。点一下，Portal 就会启动游戏并把你带进去。什么都不用输入。</p>
-<p>你需要和好友用同一个整合包。如果对方的整合包来自 Modrinth 这样的整合包网站，而你还没有，按钮会写着<strong>安装并加入</strong>，Portal 会先把它装好。如果是你们一群人一直在玩的整合包，就<a class="link" href="/play-modpacks-with-friends">分享它</a>，让每个人的都保持一致。</p>
-<div class="shot guide__shot">{{img p-friends sizes="(max-width: 900px) 92vw, 760px" alt="好友列表。Novaa 和 KelpForest 正在“Cherry Valley SMP”里，旁边有一个“加入”按钮。"}}</div>
-
-<h2>连接是怎么运作的</h2>
-<ul>
-<li>这个世界没有需要传来传去的地址。Portal 会确认你们是好友，然后给两边的启动器各发一张只能用一次的通行证。</li>
-<li>你们的两台电脑直接相连，而且连接是加密的。Portal 只知道这个世界开放着、谁在加入它，游戏本身从不经过 Portal。</li>
-<li>因为是直接连接，你们双方都能看到对方的 IP 地址，和任何中间没有服务器的游戏一样。这种玩法，就和你认识的人一起玩。</li>
-<li>有些网络不允许直接连接。这时启动器可能会用一个由 Cloudflare 运行的中继来传输。</li>
-<li>Minecraft 仍然会检查每个加入的人是否拥有这款游戏。</li>
-<li>关闭世界、退出游戏、删除好友或屏蔽对方，都会立刻结束对方的访问。</li>
-</ul>
-
-<h2>你需要什么</h2>
-<ul>
-<li>两台电脑上都装有 Portal Launcher，并开启了 Portal 账户。你的 Portal 账户就是你的 Minecraft 账户，所以不用再注册别的。</li>
-<li>你们都在彼此的 Portal 好友列表里。添加好友用的是对方的 Minecraft 名称。</li>
-<li>你们各自的 Microsoft 账户上都有 Minecraft: Java Edition。</li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}下载 Portal Launcher</a><a class="btn btn--lg" href="/help/what-is-sent">Portal 会发送什么，发给谁</a></div>
-</div></div>

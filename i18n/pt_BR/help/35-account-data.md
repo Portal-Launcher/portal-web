@@ -1,5 +1,6 @@
-source: 00150124
+source: 1f664e8d
 title: Baixar ou excluir os dados da sua conta
+seo: Baixar ou excluir seus dados do Portal Launcher
 section: Ajuda e segurança
 description: Receba num arquivo só tudo o que o Portal guarda sobre a sua conta, exclua só as suas estatísticas ou exclua a conta inteira.
 keywords: excluir conta, apagar conta, encerrar conta, remover meus dados, apagar meus dados, baixar meus dados, exportar meus dados, solicitação de dados, lgpd, gdpr, direito ao esquecimento, excluir estatísticas, o que fica guardado

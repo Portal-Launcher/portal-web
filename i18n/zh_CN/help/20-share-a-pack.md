@@ -1,5 +1,6 @@
-source: 0444be42
+source: 1e99d84c
 title: 分享整合包
+seo: 在 Portal Launcher 里和好友分享整合包
 section: 账户与好友
 description: 和好友分享一个实例并向他们推送更新，让所有人始终用着相同的 Mod。
 keywords: 共享实例, 分享整合包, modrinth, 邀请, 邀请链接, 推送更新, 成员, 相同的 Mod, 一起玩, 联机整合包, 多人整合包, 可选 Mod, 配置文件, 停止共享

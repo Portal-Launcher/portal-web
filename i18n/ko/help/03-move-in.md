@@ -1,7 +1,8 @@
-source: 978508e2
+source: a853f468
 title: 다른 런처에서 옮겨 오기
+seo: 다른 런처의 인스턴스를 Portal Launcher로 옮기기
 section: 시작하기
-description: 지금 쓰는 런처에서 인스턴스를 모드, 세계, 설정과 함께 그대로 복사해 와요.
+description: Prism, CurseForge, Modrinth App, GDLauncher와 그 밖의 런처 여섯 개에서 인스턴스를 모드, 세계, 설정까지 Portal로 복사해 오세요.
 keywords: 가져오기, 런처 옮기기, 런처 이전, 런처 바꾸기, 인스턴스 옮기기, 프리즘 런처, prism launcher, multimc, polymc, modrinth app, curseforge 앱, 커스포지, 마인크래프트 런처, 공식 런처, gdlauncher, atlauncher, xmcl, technic, import
 ---
 Portal을 처음 실행하면 이미 설치된 런처를 찾아서 발견한 인스턴스를 보여 줘요. 원하는 것을 고르면 Portal이 복사해요. 다른 런처에는 원래 복사본이 손대지 않은 채 남아 있어서 언제든 돌아갈 수 있어요.

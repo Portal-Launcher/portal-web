@@ -1,5 +1,6 @@
-source: dd0a0fb6
+source: 666262d4
 title: 修复崩溃
+seo: Portal 的崩溃帮助：每个按钮的作用
 section: 帮助与安全
 description: 游戏崩溃时 Portal 会做什么，以及日志说不清时如何找出出问题的 Mod。
 keywords: 崩溃, 我的世界崩溃, 游戏闪退, 闪退, 游戏打不开, 启动不了, minecraft 自动关闭, 退出代码, exit code, 报错, 错误, Mod 冲突, 坏掉的 Mod, 缺少前置, 缺少依赖, 内存不足, java 版本不对, 二分法, 找出有问题的 Mod, 崩溃报告, 日志
@@ -33,3 +34,5 @@ Minecraft 崩溃后，打开这个实例。**概览** 会写着 **上次游戏�
 如果这个实例开着[运行加速](/help/runtime-boost)，把它关掉再试一次，排除它的影响。
 
 **日志** 标签页里有游戏输出的所有内容。如果你要[寻求帮助](/help/get-help)，有了这份日志，问题才有办法解决。
+
+没在用 Portal，或者想自己读日志？[把它粘贴到崩溃日志阅读器里](/fix-minecraft-modpack-crash#read)。

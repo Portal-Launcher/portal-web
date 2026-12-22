@@ -1,43 +1,65 @@
-source: 4a5a55b2
-title: CurseForgeアプリの無料の代わり
-keywords: curseforge 代わり, curseforgeアプリ 代わり, curseforge ランチャー 代わり, curseforge 広告なし, curseforge 広告 消す, curseforge Modパック, overwolf 代わり, curseforge Modパック インストール, curseforge modrinth, オープンソース curseforge, curseforge app alternative
-description: Portal Launcherは、広告のない無料・オープンソースのMinecraftランチャーです。CurseForgeとModrinthのModパックをインストールでき、CurseForgeアプリの起動構成もコピーできます。
-css: pages
+source: 9d8a70bb
+title: CurseForgeアプリなしでCurseForgeのModパックを遊ぶ
+seo: 広告なしで使えるCurseForgeアプリの代わり
+crumb: guides
+published: 2026-12-18
+ld: faq app
+keywords: curseforge 代わり, curseforgeアプリ 代わり, curseforge ランチャー 代わり, curseforge 広告なし, curseforge 広告 消す, curseforge Modパック, curseforgeアプリなし, overwolf なし curseforge, curseforge Modパック インストール, curseforge modrinth, curseforge 移行, curseforge app alternative
+description: CurseForgeアプリなしでCurseForgeのModパックをインストール。Portal Launcherは無料で広告がなく、今あるCurseForgeのプロファイルもコピーできます。
+lead: CurseForgeのModパックは、CurseForgeアプリがなくてもインストールして遊べます。Portal Launcherは、CurseForgeとModrinthからインストールできる、広告のない無料・オープンソースのランチャーです。今あるプロファイルも、ワールドごとコピーできます。
+group: switch
+order: 1
+card: CurseForgeアプリなしでCurseForgeのパックを
+say: パックとワールドはそのまま、広告をなくして、Modrinthも加えます。
+pic: c-install
+picalt: Portalの「探す」ページのModパック。それぞれに「インストール」ボタンがあります。
+shot: c-install
+shotalt: PortalのModパック。ダウンロード数の多いものの中に、RLCraftとAll the Mods 10があります。
+go: #move|プロファイルを移す
+end: CurseForgeのパックを、別のランチャーで。
+next: install-minecraft-modpacks minecraft-launcher-without-ads best-minecraft-launcher
 ---
-<div class="wrap page-head">
-<h1 class="display display--m">CurseForgeアプリの無料の代わり</h1>
-<p class="lead">Portal Launcherは、広告のない無料・オープンソースのMinecraftランチャーで、CurseForgeのModパックやModを、Modrinthのものと並べてインストールできます。初回起動時に、CurseForgeアプリにすでにある起動構成をコピーすることを提案するので、試してみても、これまでに作ったものは何も失いません。</p>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/compare">ランチャーを比較</a></div>
-<p class="dl__meta">無料・オープンソース。{{os.names}}{{#os.windowsOnly}} 10と11{{/os.windowsOnly}}。バージョン{{release.version}}。</p>
+<div class="gd">
+<h2>乗り換えると変わること</h2>
+<div class="compare" role="region" aria-label="Portal LauncherとCurseForgeアプリの比較" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">項目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">CurseForgeアプリ</th></tr></thead>
+<tbody>
+<tr><th scope="row">広告</th><td>なし</td><td>あり（Premiumに課金しない場合）</td></tr>
+<tr><th scope="row">インストール元</th><td>CurseForgeとModrinth</td><td>CurseForge</td></tr>
+<tr><th scope="row">フレンドと遊ぶ</th><td>共有パックが全員で同じに保たれる</td><td>コードかファイルでコピーを送る</td></tr>
+<tr><th scope="row">クラッシュの後</th><td>理由と、直すためのボタン</td><td>公式サイトに説明なし</td></tr>
+<tr><th scope="row">ソースコード</th><td>公開、GPL-3.0</td><td>非公開</td></tr>
+<tr><th scope="row">ほかのゲーム</th><td>非対応、Minecraft: Java Editionのみ</td><td>対応</td></tr>
+<tr><th scope="row">対応OS</th><td>{{os.names}}</td><td>Windows、macOS、Linux</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026年12月にCurseForgeの公式サイトで確認しました。</p>
+
+<h2 id="move">CurseForgeのプロファイルを移す</h2>
+<ol class="steps">
+<li><strong>Portalをダウンロードして開く</strong>初めて起動したとき、CurseForgeアプリを含むほかのランチャーを探します。</li>
+<li><strong>プロファイルを選ぶ</strong>それぞれがModローダーと一緒に一覧に並びます。</li>
+<li><strong>「インポート」を押す</strong>Mod、ワールド、リソースパック、スクリーンショット、ゲームの設定がコピーされます。CurseForgeアプリのものはそのまま残るので、気が変わっても何も失いません。</li>
+</ol>
+<figure class="fig"><div class="shot">{{img c-move sizes="(max-width: 1100px) 92vw, 900px" alt="Portalのインポート画面。ほかのランチャーで見つかった12個の起動構成が、すべて選ばれています。"}}</div><figcaption>Portalがこのパソコンで見つけたものすべて。あとはコピーするだけです。</figcaption></figure>
+<p>CurseForgeのフォルダーを別の場所に移してある場合は、<strong>別のフォルダーを探す</strong>を押します。<a class="link" href="/help/move-in">引っ越しについて詳しく</a></p>
+
+<h2>PortalでCurseForgeのModパックをインストールする</h2>
+<p>「探す」を開き、パックを見つけて「インストール」を押します。Forge、NeoForge、Fabric、Quiltと、合ったJavaはPortalが用意します。作者が新しいバージョンを公開すると、Portalが知らせ、パックをひとまとめにアップデートします。CurseForgeアプリの共有コードも使えます。Portalのどこにでも貼り付けてください。</p>
+
+<h2>CurseForgeのModは全部使える？</h2>
+<p>はい。ただし、いくつかはひと手間かかります。作者によっては、CurseForge自体からのダウンロードしか許可していません。その場合、Portalはファイルのページを開き、ブラウザーでダウンロードするのを待って、そこからファイルを拾い上げます。<a class="link" href="/help/download-by-hand">そのしくみ</a></p>
+
+<h2>よくある質問</h2>
+<h3>Overwolfも広告もないCurseForge用のランチャーはある？</h3>
+<p>Portal LauncherとPrism Launcherは、どちらもOverwolfなし、広告なしでCurseForgeのパックをインストールできます。Portalはさらに、パックをフレンドと同じに保てます。<a class="link" href="/minecraft-launcher-without-ads">広告のないランチャー</a></p>
+<h3>ワールドは消えない？</h3>
+<p>消えません。Portalはプロファイルをワールドごとコピーし、元のものはその場所に残します。</p>
+<h3>CurseForgeアプリを使うフレンドと一緒に遊べる？</h3>
+<p>はい、Modがそろっていれば、同じサーバーで遊べます。PortalからパックをCurseForgeのzipとしてエクスポートすれば、フレンドがそれをインポートできます。<a class="link" href="/help/export-and-import">パックをエクスポートする</a></p>
+<h3>CurseForgeアプリを残したほうがいいのはどんなとき？</h3>
+<p>ほかのゲームにも使っている場合です。両方を同時に入れておいてもかまいません。</p>
+
+<section class="srcs"><h2 class="srcs__h">出典</h2>
+<p>CurseForge：<a class="link" href="https://www.curseforge.com/download/app" rel="noopener">ダウンロードページ</a>、<a class="link" href="https://www.curseforge.com/premium" rel="noopener">Premium</a>、<a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">プロファイルの共有</a>。</p></section>
 </div>
-<div class="wrap"><div class="legal">
-<div class="shot guide__shot">{{img discover sizes="(max-width: 900px) 92vw, 760px" alt="「探す」ページの「Modパック」タブ。Mod、リソースパック、シェーダー、データパック、お気に入りのタブがあり、横に絞り込みが並び、各パックに「インストール」ボタンがあります。"}}</div>
-
-<h2>CurseForgeのパックを、今と同じ手順で</h2>
-<p>「探す」を開いてCurseForgeかModrinthを選び、Modパックを見つけて「インストール」を押します。Portalが起動構成を作り、中身をそろえ、正しいModローダー（Forge、NeoForge、Fabric、Quilt）を設定します。パックの作者が新しいバージョンを公開するとPortalが知らせてくれて、パックはまとめてアップデートされます。</p>
-<p>Mod、リソースパック、シェーダーも同じです。起動構成の中では、そのMinecraftのバージョンとModローダーに合うものだけが検索に表示され、Modが必要とするものも一緒に入ります。</p>
-
-<h2>CurseForgeの起動構成を持ってくる</h2>
-<p>PCにCurseForgeアプリが見つかると、Portalはアプリの「Instances」フォルダーにあるすべての起動構成を、Modローダーと一緒に一覧にします。移したいものを選ぶと、PortalがMod、ワールド、リソースパック、スクリーンショット、ゲームの設定ごとコピーします。CurseForgeアプリは自分のコピーをそのまま、手を付けずに持っています。<a class="link" href="/help/move-in">ほかのランチャーから引っ越す</a></p>
-
-<h2>手動でダウンロードが必要なMod</h2>
-<p>CurseForgeの作者の中には、ほかのランチャーからファイルをダウンロードすることを許可していない人もいます。その場合、Portalはファイルのページをブラウザーで開き、ファイルが「ダウンロード」フォルダーに届いたところで拾って、続きを進めます。<a class="link" href="/help/download-by-hand">手動でダウンロードが必要なMod</a></p>
-
-<h2>違うところ</h2>
-<ul>
-<li><strong>広告なし、支払うものもなし。</strong>CurseForgeアプリは、<a class="link" href="https://www.curseforge.com/premium" rel="noopener">CurseForge Premium</a>に課金しない限り広告が表示されます。Portalには広告も有料プランもありません。<a class="link" href="/minecraft-launcher-without-ads">広告のないランチャー</a></li>
-<li><strong>オープンソース。</strong>PortalはGPL-3.0です。どのリリースも、誰でも読めるコードから公開の場でビルドされています。</li>
-<li><strong>Modrinthも。</strong>2つのカタログをまとめて検索できるので、どちらか一方にしかないパックやModも、ワンクリックで手に入ります。</li>
-<li><strong>フレンドと同じ状態に保たれるパック。</strong>パックを一度共有すれば、あとの変更はフレンドが次に「プレイ」を押したときに届きます。共有はModrinthを通して行われ、無料のModrinthアカウントが必要です。ModrinthにないModはパックと一緒にアップロードされ、追加される前にフレンドに確認が入ります。<a class="link" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ</a></li>
-<li><strong>先に内容を読めるアップデート。</strong>Modのアップデートごとに何が変わるかを確認し、Modを今のバージョンに固定し、履歴からアップデートを元に戻せます。</li>
-<li><strong>クラッシュ後の手助け。</strong>何が起きたかを一文で伝え、直し方をボタンで示します。<a class="link" href="/help/fix-a-crash">クラッシュを直す</a></li>
-</ul>
-
-<h2>知っておきたいこと</h2>
-<ul>
-<li>PortalはMinecraft: Java Edition専用です。CurseForgeアプリはほかのゲームにも対応しています。</li>
-<li>Portalが動くのは{{os.names}}{{#os.windowsOnly}} 10と11だけで、macOSとLinuxは対応を再開予定{{/os.windowsOnly}}です。CurseForgeアプリはmacOSとLinuxでも動きます。</li>
-<li>Portalは会社ではなく、1人が趣味で作っています。</li>
-</ul>
-<div class="step__go"><a class="btn btn--primary btn--lg" href="/download">{{icon download}}Portal Launcherをダウンロード</a><a class="btn btn--lg" href="/help/add-mods">Modを追加するしくみ</a></div>
-</div></div>

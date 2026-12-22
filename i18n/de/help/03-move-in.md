@@ -1,7 +1,8 @@
-source: 978508e2
+source: a853f468
 title: Aus einem anderen Launcher umziehen
+seo: Instanzen aus anderen Launchern zu Portal Launcher umziehen
 section: Leg los
-description: Kopier deine Instanzen samt Mods, Welten und Einstellungen aus dem Launcher, den du jetzt benutzt.
+description: Kopier Instanzen samt Mods, Welten und Einstellungen aus Prism, CurseForge, der Modrinth App, GDLauncher und sechs weiteren Launchern zu Portal.
 keywords: importieren, migrieren, wechseln, übertragen, umziehen, Prism Launcher, MultiMC, PolyMC, Modrinth App, CurseForge-App, Minecraft Launcher, offizieller Launcher, GDLauncher, ATLauncher, XMCL, Technic, import
 ---
 Beim ersten Start sucht Portal nach Launchern, die du schon hast, und listet die Instanzen auf, die es gefunden hat. Wähl die aus, die du willst, und Portal kopiert sie. Der andere Launcher behält seine eigene Kopie, unberührt, du kannst also zurück.

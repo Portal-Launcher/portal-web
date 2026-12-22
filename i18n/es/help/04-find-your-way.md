@@ -1,5 +1,6 @@
-source: dfb84894
+source: 62a89a9c
 title: Encuentra lo que sea
+seo: Búsqueda y atajos en Portal Launcher
 section: Primeros pasos
 description: Una sola búsqueda para instancias, mundos, servidores, mods, ajustes y acciones, y las demás teclas que vale la pena conocer.
 keywords: buscar, búsqueda, paleta de comandos, atajos de teclado, teclas rápidas, hotkeys, teclas, ctrl p, ctrl k, navegación, enlaces, ventana clásica, interfaz antigua

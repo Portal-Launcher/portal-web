@@ -1,5 +1,6 @@
-source: a8326dcb
+source: 74297341
 title: 抢先体验新版本
+seo: Portal Launcher 的测试版渠道
 section: 个性化
 description: 把 Portal 切换到 Beta 更新渠道，在新功能完成之前先试用，以及如何切换回来。
 keywords: beta, 测试版, 更新渠道, 稳定版, 预览版, 预发布版, 抢先体验, 测试版本, 自动更新, 多久检查一次, 关闭更新

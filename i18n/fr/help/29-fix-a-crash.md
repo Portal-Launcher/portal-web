@@ -1,5 +1,6 @@
-source: dd0a0fb6
+source: 666262d4
 title: Résoudre un plantage
+seo: Plantages dans Portal Launcher : à quoi sert chaque bouton
 section: Aide et sécurité
 description: Ce que fait Portal quand le jeu plante, et comment trouver le mod fautif quand le journal ne dit rien.
 keywords: plantage, crash, minecraft plante, le jeu ne se lance pas, minecraft se ferme, code de sortie, exit code, erreur, mod cassé, dépendance manquante, manque de mémoire, out of memory, mauvais java, bisect, trouver le mod fautif, rapport de plantage, crash report, journal, log
@@ -33,3 +34,5 @@ Quand c’est fini, tous les mods sont réactivés, y compris celui qu’il a tr
 Si l’instance a le [Boost d’exécution](/help/runtime-boost) activé, désactivez-le et réessayez une fois, pour l’écarter.
 
 L’onglet **Journaux** contient tout ce que le jeu a affiché. Si vous [demandez de l’aide](/help/get-help), c’est ce journal qui permet de résoudre le problème.
+
+Vous n’utilisez pas Portal, ou vous préférez lire le journal vous-même ? [Collez-le dans le lecteur de plantages](/fix-minecraft-modpack-crash#read).

@@ -1,7 +1,8 @@
-source: 164574f9
+source: ed330f43
 title: 更新或卸载 Portal
+seo: 更新或卸载 Portal Launcher
 section: 帮助与安全
-description: Portal 如何自我更新，以及如何在不丢失世界的情况下卸载它。
+description: 点一下就能更新 Portal Launcher，自己决定什么时候更新；在 Windows、Mac 或 Linux 上卸载它，也不会丢掉你的 Minecraft 世界。
 keywords: 更新, 升级, 新版本, 检查更新, 自动更新, 卸载, 移除, 删除 portal, 重新安装, 重装, 保留世界, 残留文件, mac, appimage, linux, 废纸篓
 ---
 ## 更新

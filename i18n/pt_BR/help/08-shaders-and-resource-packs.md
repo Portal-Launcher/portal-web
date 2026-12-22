@@ -1,5 +1,6 @@
-source: 5453bad4
+source: f8f5b750
 title: Shaders e pacotes de recursos
+seo: Adicionar shaders e pacotes de recursos no Portal Launcher
 section: Mods e packs
 description: Adicione pacotes de shaders e pacotes de recursos a uma instância, e veja do que um pacote de shaders precisa para aparecer no jogo.
 keywords: shaders, pacotes de shaders, iris, optifine, texturas, pacotes de textura, texture packs, pacotes de recursos, resourcepacks, shaderpacks, pacotes de dados, data packs, zip

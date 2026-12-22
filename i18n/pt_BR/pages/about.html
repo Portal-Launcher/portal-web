@@ -1,4 +1,4 @@
-source: 7d4cd83e
+source: 759867a5
 title: Sobre o Portal
 seo: Sobre o Portal Launcher e a pessoa que o faz
 keywords: quem fez, quem faz, autor, desenvolvedor, criador, zambied, contato, email, código aberto, open source, grátis, gratuito, doação, doar, empresa, discord
@@ -8,21 +8,20 @@ css: pages
 ---
 <div class="wrap page-head">
 <h1 class="display display--m">Sobre o Portal</h1>
-<p class="lead">O Portal é um launcher de Minecraft gratuito e de código aberto para {{os.names}}, feito por uma pessoa só, como hobby.</p>
+<p class="lead">O Portal Launcher é um launcher de Minecraft gratuito e de código aberto para {{os.names}}. Eu sou Tinsley Devers, e sou eu que faço o Portal.</p>
 </div>
-<div class="wrap"><div class="legal">
-<h2>Quem faz</h2>
-<p>Eu sou Tinsley Devers. Na internet, uso o nome ZambieD, e faço o Portal sozinho. É um projeto de hobby. Não tem empresa por trás, nem anúncios, nem versão paga, nada para comprar e nenhum link de doação.</p>
-<p>O Portal é de código aberto, sob a licença GPL-3.0, então você não precisa acreditar na minha palavra sobre o que ele faz. <a class="link" href="https://github.com/{{config.repo}}">Leia o código-fonte</a></p>
-
-<p>Eu também faço mods de Minecraft. Eles estão no <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> e no <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
-
+<div class="wrap letters"><div class="legal letter">
 <h2>Por que ele existe</h2>
-<p>O Prism Launcher é um ótimo launcher. Mas jogar o mesmo modpack com os amigos ainda significava ficar mandando zips de um lado para o outro, ou todo mundo atualizando à mão e torcendo para as versões baterem.</p>
-<p>O Modrinth criou um serviço de packs compartilhados para o próprio app. O Portal leva esse mesmo serviço para um launcher feito a partir do Prism, com uma lista de amigos e as ferramentas que mantêm um pack compartilhado funcionando. Quem compartilhou o pack o atualiza, e todos os outros recebem a atualização na próxima vez que apertarem Jogar. <a class="link" href="/play-modpacks-with-friends">Jogue modpacks com os amigos</a></p>
+<p>Jogar um modpack com os amigos costumava significar mandar zips de um lado para o outro, ou todo mundo atualizando à mão e torcendo para as versões baterem. Metade da noite ia embora até todos entrarem no mesmo mundo.</p>
+<p>O Portal começou por aí. Uma pessoa muda o pack, e todos os outros têm a mudança na próxima vez que apertarem Jogar. <a class="link" href="/play-modpacks-with-friends">Como funcionam os packs compartilhados</a></p>
+<p>O resto cresceu da mesma ideia: a parte chata deve ficar com o launcher. {{#accounts}}Seus amigos podem entrar no seu mundo sem servidor. {{/accounts}}Quando o jogo fecha inesperadamente, você recebe um motivo e um botão. Quando a atualização de um mod dá errado, você pode voltar atrás. <a class="link" href="/features">Tudo o que o Portal faz</a></p>
+
+<h2>Quem faz</h2>
+<p>Na internet, uso o nome ZambieD. Eu também faço mods de Minecraft, que estão no <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> e no <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
+<p>O Portal é um projeto pessoal. Não tem anúncios, nem versão paga, nem nada para comprar. O código é público, sob a GPL-3.0, então você mesmo pode ver o que ele faz. <a class="link" href="https://github.com/{{config.repo}}">Leia o código-fonte</a></p>
 
 <h2>Do que ele é feito</h2>
-<p>O Portal é um fork do <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, que descende do PolyMC e do MultiMC. É um projeto separado, e não é endossado pelo projeto Prism Launcher nem afiliado a ele. <a class="link" href="/credits">Créditos e licenças</a></p>
+<p>O Portal é feito a partir do <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, que vem do PolyMC e do MultiMC. Anos de trabalho cuidadoso desses projetos estão por baixo de tudo aqui. O Portal é separado deles, e não é endossado pelo projeto Prism Launcher nem afiliado a ele. <a class="link" href="/credits">Créditos e licenças</a></p>
 
 <h2 id="contact">Como falar comigo</h2>
 <ul>
@@ -31,20 +30,27 @@ css: pages
 <li><strong>Qualquer coisa particular.</strong> Escreva para <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>: uma dúvida sobre os seus dados, um problema com a sua conta, ou qualquer outra coisa que você não colocaria numa issue pública.</li>
 <li><strong>Problemas de segurança.</strong> Avise em particular, pela página <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> do GitHub, ou escreva para o endereço acima. Não coloque esses problemas numa issue pública.</li>
 </ul>
-<p>A comunidade do Portal fica no <a class="link" href="{{config.discord}}" rel="noopener">Discord</a>: um lugar para perguntar, compartilhar packs e encontrar gente para jogar junto. Não peça ajuda com o Portal à comunidade do Prism Launcher: se algo aqui está quebrado, a culpa é do Portal, e eles não têm como consertar.</p>
+<p>Traga os problemas do Portal para o Portal, não para a comunidade do Prism Launcher. Eles não têm como consertar.</p>
 
 <h2 id="signing">Assinatura de código</h2>
 {{#config.signPath}}<p>Assinatura de código gratuita fornecida pela <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado da <a class="link" href="https://signpath.org">SignPath Foundation</a>. Quais arquivos são assinados, como uma versão é gerada e como eu aprovo cada uma estão na <a class="link" href="/code-signing">Política de assinatura de código</a>.</p>{{/config.signPath}}
-{{^config.signed}}<p>Nenhuma versão é assinada ainda, e é por isso que o SmartScreen do Windows avisa você quando você abre o instalador. Até que uma seja, é isto que você pode conferir. Todas as versões desde a 1.0.6 são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada arquivo leva um registro assinado disso, chamado atestado de procedência da build (build provenance attestation). As versões até a 1.0.5 foram geradas no meu próprio PC e não têm esse registro. <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
-{{#config.signed}}<p>Todas as versões desde a 1.0.6 também são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada arquivo leva um registro assinado disso, chamado atestado de procedência da build (build provenance attestation). <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
-
-<h2>Mais</h2>
-<ul class="links">
+{{^config.signed}}<p>As versões ainda não são assinadas, então o SmartScreen do Windows pergunta antes de abrir o instalador. O que você já pode conferir hoje vale mais do que um nome: todas as versões desde a 1.0.6 são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada arquivo leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation). <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
+{{#config.signed}}<p>Todas as versões desde a 1.0.6 também são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada arquivo leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation). <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
+</div>
+<aside class="facts" aria-label="O Portal em resumo">
+<dl>
+<div><dt>Versão</dt><dd><a class="link" href="/changelog">{{release.version}}</a>, {{release.day}}</dd></div>
+<div><dt>Preço</dt><dd>Gratuito, sem anúncios</dd></div>
+<div><dt>Licença</dt><dd><a class="link" href="https://github.com/{{config.repo}}">GPL-3.0, código aberto</a></dd></div>
+<div><dt>Roda em</dt><dd>{{os.names}}</dd></div>
+</dl>
+<ul>
+<li><a class="link" href="/download">Download</a></li>
+<li><a class="link" href="/press">Kit de imprensa e logos</a></li>
 <li><a class="link" href="/credits">Créditos e licenças</a></li>
 <li><a class="link" href="/privacy">Privacidade</a></li>
 {{#config.signPath}}<li><a class="link" href="/code-signing">Política de assinatura de código</a></li>
 {{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Regras da conta</a></li>
-{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}">Código-fonte</a></li>
-<li><a class="link" href="https://github.com/{{config.repo}}/releases">Todas as versões</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}/releases">Todas as versões</a></li>
 </ul>
-</div></div>
+</aside></div>

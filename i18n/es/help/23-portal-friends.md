@@ -1,5 +1,6 @@
-source: 865808c4
-title: Amigos en Portal
+source: 50f3f7f8
+title: Solicitudes de amistad y privacidad
+seo: Solicitudes de amistad, privacidad y bloqueos en Portal
 section: Cuentas y amigos
 description: Añade amigos por su nombre de Minecraft, responde a solicitudes, quita o bloquea a alguien, y qué pueden ver tus amigos de ti.
 keywords: añadir amigo, agregar amigo, solicitud de amistad, aceptar, rechazar, quitar amigo, eliminar amigo, bloquear, desbloquear, nombre de minecraft, nombre de usuario, estado en línea, unirse a un amigo, mundo de un amigo, dirección ip, acoso

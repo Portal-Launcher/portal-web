@@ -1,5 +1,6 @@
-source: 137c6d68
+source: 264dc9a8
 title: メモリとJava
+seo: Portal LauncherのメモリとJavaの設定
 section: ゲーム
 description: Minecraftに割り当てるメモリを、すべての起動構成でも1つだけでも増減できます。合うJavaはPortalに選ばせることも、自分で選ぶこともできます。
 keywords: メモリ, ram, メモリ 割り当て 増やす, メモリ不足, out of memory, xmx, xms, java, jdk, jre, java バージョン, java 違う, temurin, zulu, jvm 引数, java 引数, ガベージコレクター, ラグ, 重い
@@ -65,3 +66,7 @@ Portalがダウンロードした各Javaは**Javaフォルダー**に展開さ�
 ## 調整
 
 **フレームの安定化**と**ガベージコレクター**は、ゲームの実行中にJavaがメモリを片付ける方法を変えます。これらは、自動で設定するスイッチとあわせて[ランタイムブースト](/help/runtime-boost)で説明しています。
+
+## どれくらい割り当てるか
+
+普通のMinecraftなら2～4 GBで足り、大きなパックには6～8 GBが必要です。[MinecraftにRAMはどれくらい必要か](/allocate-more-ram-to-minecraft)

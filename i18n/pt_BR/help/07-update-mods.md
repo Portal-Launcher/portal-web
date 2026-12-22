@@ -1,5 +1,6 @@
-source: 3c323899
+source: f0c7fc79
 title: Atualizar mods com segurança
+seo: Revisar, manter e desfazer mods no Portal Launcher
 section: Mods e packs
 description: Veja o que uma atualização muda antes de aceitá-la, mantenha um mod onde ele está e desfaça uma atualização que piorou as coisas.
 keywords: atualizações, atualizar mods, changelog, notas de versão, revisar, manter, fixar uma versão, pular, desfazer, voltar versão, downgrade, histórico, atualização de modpack, rollback, atualização segura
@@ -32,3 +33,5 @@ Um modpack que você instalou do Modrinth ou do CurseForge avisa quando o autor 
 ## Packs compartilhados
 
 Um pack que alguém compartilha com você é atualizado pelo dono. Veja [Entrar num pack](/help/join-a-pack).
+
+[Como atualizar mods do Minecraft sem quebrar um pack](/update-minecraft-mods) mostra o que conferir antes, em qualquer launcher.

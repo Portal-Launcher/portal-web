@@ -1,10 +1,13 @@
-source: d2bde68d
+source: 003ba861
 title: 检查你的下载
+seo: 确认你下载的 Portal Launcher 是真的
 section: 帮助与安全
 description: 证明你下载的文件是用 Portal 公开的源代码构建的，而且之后没有被改动过。
 keywords: 安全吗, 有没有病毒, 病毒, 恶意软件, 杀毒软件, 报毒, smartscreen, 校验和, sha256, 哈希, 校验, 验证, attestation, provenance, 签名, 未签名, 代码签名, 假下载, 安全, 可信, portal 安全吗
 ---
-Portal 的安装程序里有什么，你不必听信任何人的话。每个版本都由 GitHub Actions 公开构建，来自一个你可以阅读的提交，而且每个文件都带着一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。
+Portal 的安装程序里有什么，你不必听信任何人的话。每个版本都由 GitHub Actions 公开构建，来自一个你可以阅读的提交，而且其中每个文件都带着一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。
+
+“下载”按钮给你的小安装程序 `{{config.installer.name}}` 目前还没有这份记录。它的校验和在[下载页面](/download)上，而且它获取的每样东西，都会先检查再安装。如果你想让自己运行的文件也有这份记录，就下载完整安装程序。
 
 ## 用 GitHub CLI
 
@@ -18,13 +21,13 @@ gh attestation verify {{release.setup.name}} --repo {{config.repo}}
 
 ## 用校验和
 
-GitHub 在[发布页面]({{release.url}})上为每个文件列出了 SHA-256，完整安装程序的校验和也在[下载页面](/download)上。在 PowerShell 中：
+GitHub 在[发布页面]({{release.url}})上为每个文件列出了 SHA-256，两个安装程序的校验和也都在[下载页面](/download)上。在 PowerShell 中，用你手上那个文件的名称：
 
 ```
-Get-FileHash {{release.setup.name}}
+Get-FileHash {{config.installer.name}}
 ```
 
-{{#release.dmg}}在 Mac 上，打开终端：`shasum -a 256 {{release.dmg.name}}`。{{/release.dmg}}{{#release.appimage}}在 Linux 上：`sha256sum {{release.appimage.name}}`。{{/release.appimage}}得到的结果应该是同样的字母和数字，大小写不影响。校验和能说明文件完整地到了你手上。上面的来源证明是更强的检查，因为它还能说明文件是从哪里来的。
+{{#release.dmg}}在 Mac 上，打开终端：`shasum -a 256 {{release.dmg.name}}`。{{/release.dmg}}{{#release.appimage}}在 Linux 上：`sha256sum {{release.appimage.name}}`。{{/release.appimage}}得到的结果应该是同样的字母和数字，大小写不影响。校验和能说明文件完整地到了你手上。对于带有来源证明的文件，上面的来源证明是更强的检查，因为它还能说明文件是从哪里来的。
 
 ## Windows 的警告
 

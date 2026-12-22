@@ -1,5 +1,6 @@
-source: 8959561e
+source: df35a9cf
 title: Portal ne s’installe pas ou ne s’ouvre pas
+seo: Portal Launcher ne s’installe pas ou ne s’ouvre pas
 section: Aide et sécurité
 description: Que faire quand Windows ou votre antivirus bloque l’installateur, quand rien ne se passe après avoir lancé Portal, ou quand sa fenêtre ne s’affiche pas correctement.
 keywords: virus, antivirus, defender, logiciel malveillant, cheval de troie, trojan, faux positif, smartscreen, bloqué, éditeur inconnu, ne s’ouvre pas, ne démarre pas, ne se lance pas, rien ne se passe, fenêtre vide, écran noir, écran blanc, vcruntime140.dll, msvcp140.dll, dll manquante, fenêtre classique, journal du launcher, se ferme tout de suite, plante au démarrage, won't open, not launching

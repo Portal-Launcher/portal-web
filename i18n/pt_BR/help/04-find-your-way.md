@@ -1,5 +1,6 @@
-source: dfb84894
+source: 62a89a9c
 title: Encontre qualquer coisa
+seo: Pesquisa e atalhos no Portal Launcher
 section: Comece por aqui
 description: Uma só pesquisa para instâncias, mundos, servidores, mods, configurações e ações, e as outras teclas que vale a pena conhecer.
 keywords: pesquisar, paleta de comandos, atalhos de teclado, teclas de atalho, ctrl p, navegação, links, janela clássica, interface antiga, command palette, hotkeys

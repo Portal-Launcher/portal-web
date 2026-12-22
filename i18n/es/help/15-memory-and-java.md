@@ -1,5 +1,6 @@
-source: 137c6d68
+source: 264dc9a8
 title: Memoria y Java
+seo: Ajustes de memoria y Java en Portal Launcher
 section: Tu juego
 description: Dale a Minecraft más o menos memoria, para todas las instancias o para una, y deja que Portal elija el Java adecuado o elige el tuyo.
 keywords: ram, memoria, asignar más ram, dar más ram a minecraft, sin memoria, out of memory, xmx, xms, java, jdk, jre, versión de java, java incorrecto, temurin, zulu, argumentos jvm, argumentos de java, recolector de basura, garbage collector, lag, minecraft va lento
@@ -65,3 +66,7 @@ Las versiones de Java que descarga Portal se descomprimen en la **Carpeta de Jav
 ## Ajuste fino
 
 **Fotogramas más estables** y **Recolector de basura** cambian cómo limpia Java la memoria mientras el juego está en marcha. [Mejora de rendimiento](/help/runtime-boost) los explica, junto con el interruptor que los configura por ti.
+
+## Cuánta darle
+
+A Minecraft sin mods le bastan de 2 a 4 GB, y los packs grandes piden de 6 a 8 GB. [Cuánta RAM necesita Minecraft](/allocate-more-ram-to-minecraft)

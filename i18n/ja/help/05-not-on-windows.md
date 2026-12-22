@@ -1,5 +1,6 @@
-source: 4700a303
+source: 8e32085d
 title: {{#os.every}}Mac、Linux、そのほかのOS{{/os.every}}{{^os.every}}Windows以外で使う{{/os.every}}
+seo: Portal LauncherとMac、Linux、統合版、ゲーム機
 section: はじめに
 description: Portalが動くパソコン、統合版・ゲーム機・スマホとの関係、ほかのランチャーを使うフレンドと遊ぶ方法。
 keywords: Mac, macOS, Apple, Linux, Steam Deck, Chromebook, Android, iOS, スマホ, 統合版, Bedrock, ゲーム機, Switch, Xbox, PlayStation, Windows 10 Edition, マイクラ Java版 Mac, ほかのOS
@@ -30,3 +31,5 @@ MicrosoftアカウントでJava Editionを持っている必要があります�
 - **ファイルを送る**。起動構成を、Modrinthやほかのランチャーで開ける`.mrpack`ファイルの**Modrinthのパック**としてエクスポートするか、Prism LauncherとMultiMCでインポートできる**Portal zip**としてエクスポートします。[パックのエクスポートとインポート](/help/export-and-import)をご覧ください。
 
 Minecraft自体は、どのランチャーで起動されたかを気にしません。同じMinecraftのバージョンと同じModを使っていれば、どのランチャーのフレンドとも同じサーバーに入れます。
+
+Steam Deckなら、[Mod入りのMinecraftを設定する手順](/minecraft-steam-deck-controller)があります。コントローラーで、Steamから遊べます。

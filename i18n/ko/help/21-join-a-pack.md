@@ -1,7 +1,8 @@
-source: 6ea27f59
+source: 359ec727
 title: 팩에 참가하기
+seo: 공유 모드 팩에 참가하기 - Portal Launcher
 section: 계정과 친구
-description: 공유 팩 초대를 받는 방법과, 소유자가 팩을 업데이트하면 어떻게 되는지예요.
+description: Portal Launcher에서 공유 모드 팩 초대를 열고, 설치하기 전에 무엇이 들어 있는지 보고, 소유자의 업데이트를 받으세요.
 keywords: 초대, 초대 링크, modrinth.com/share, portal 링크, 수락, 공유 인스턴스, shared instances, 팩 업데이트, 업데이트 받기, 팩 나가기, 선택 모드, 친구 모드 팩, 친구 모드팩 같이
 ---
 ## 링크로

@@ -1,7 +1,8 @@
-source: ab1de574
+source: af6e48be
 title: Mejora de rendimiento
+seo: Mejora de rendimiento: inicios más rápidos en Portal
 section: Tu juego
-description: Un interruptor en cada instancia que ajusta Java, la elección de tarjeta gráfica y el proceso del juego, puede añadir mods de rendimiento y mide cuánto tarda el juego en iniciarse.
+description: Un interruptor en cada instancia ajusta Java, la elección de tarjeta gráfica y el proceso del juego, y mide cuánto tarda Minecraft en iniciarse.
 keywords: fps, lag, va lento, tirones, rendimiento, optimizar, más rápido, minecraft va lento, sodium, lithium, mods de rendimiento, mods de optimización, tarjeta gráfica, gpu, portátil, laptop, tiempo de inicio, recolector de basura, garbage collector, fotogramas más estables, portal runtime, pocos fps, más fps
 ---
 **Mejora de rendimiento** es un interruptor, desactivado hasta que lo actives. Cuando está activado, Portal prepara algunas cosas cada vez que se inicia el juego, y mide cuánto tarda el inicio. En el registro se llama Portal Runtime.

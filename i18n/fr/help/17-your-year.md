@@ -1,5 +1,6 @@
-source: b9e35de4
+source: 99899739
 title: Votre année : les statistiques de jeu
+seo: Vos statistiques Minecraft dans Portal Launcher
 section: Votre jeu
 description: Ce que Portal garde de vos parties, dans vos mondes et sur les serveurs, comment voir votre année sur le site, et comment le désactiver ou le supprimer.
 keywords: statistiques, stats, bilan de l’année, rétrospective, wrapped, temps de jeu, heures de jeu, série, blocs minés, serveurs, suivi, désactiver les statistiques, supprimer les statistiques
@@ -11,16 +12,18 @@ Portal garde une trace de vos parties avec votre [compte Portal](/help/portal-ac
 
 - Quand vous avez joué et combien de temps, dans quel pack, quelle version de Minecraft et quel chargeur de mods, et les mods du pack.
 - L’écart entre l’horloge de votre PC et l’UTC, pour qu’une soirée tardive compte comme la nuit là où vous êtes. Pas l’endroit où vous êtes.
-- La façon dont une session s’est terminée, y compris par un plantage.
-- Les serveurs publics que vous avez rejoints, et les amis avec qui vous avez joué.
+{{^release.asksHelp}}- La façon dont une session s’est terminée, y compris par un plantage.
+{{/release.asksHelp}}- Les serveurs publics que vous avez rejoints, et les amis avec qui vous avez joué.
 - Les compteurs que Minecraft tient pour vous, comme les blocs minés, la distance parcourue à pied et les progrès obtenus, dans vos propres mondes et [sur les serveurs](#on-servers).
-- Les fonctions de Portal que vous utilisez, et le type de PC sur lequel vous jouez.
+{{^release.asksHelp}}- Les fonctions de Portal que vous utilisez, et le type de PC sur lequel vous jouez.{{/release.asksHelp}}
 
 Jamais les noms de mondes, les graines, les coordonnées ni le chat.
 
 Vous pouvez tout voir sur ce site. L’admin de Portal aussi, pour comprendre pourquoi quelque chose ne marche pas : la [page de confidentialité](/privacy) dit ce que voit l’admin et comment chaque consultation est consignée.
 
-Les sessions jouées sans connexion attendent sur votre PC et sont envoyées avec la suivante.
+{{#release.asksHelp}}Les fonctions de Portal que vous utilisez, le type de PC que vous avez et ce qui a planté n’en font pas partie. Cela relève de [Aider à améliorer Portal](#help-make-portal-better), un choix à part.
+
+{{/release.asksHelp}}Les sessions jouées sans connexion attendent sur votre PC et sont envoyées avec la suivante.
 
 ## Sur les serveurs
 
@@ -44,7 +47,7 @@ Ouvrez-la sur [votre année](/stats). Vous devez être connecté : voir [Votre 
 
 ## Désactiver ou activer
 
-- **Dans le launcher :** **Paramètres**, puis **Compte Portal**, puis **Garder mes statistiques de jeu**.
+- **Dans le launcher :** **Paramètres**, puis {{^release.asksHelp}}**Compte Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Compte**{{/release.asksHelp}}, puis **Garder mes statistiques de jeu**.
 - **Sur ce site :** **Play statistics** (Statistiques de jeu) sur [la page de votre compte](/account), sous **Privacy** (Confidentialité), ou le bouton en bas de [votre année](/stats).
 {{#release.asksStatistics}}- **Pendant l’installation :** désactivez **Statistiques de jeu** dans les **Options** de l’installateur, ou décochez **Play statistics** sur la page **Components** de l’installateur complet. Portal les désactive alors sur votre compte la première fois qu’il s’y connecte, avant que quoi que ce soit soit envoyé.{{/release.asksStatistics}}
 
@@ -52,8 +55,19 @@ Les désactiver arrête l’enregistrement, et le service des comptes refuse tou
 
 Un compte créé avant Portal 2.1.0 garde le choix qu’il avait : ses statistiques restent donc désactivées jusqu’à ce que vous les activiez.
 
-## Supprimer ce qui a été réuni
+{{#release.asksHelp}}## Aider à améliorer Portal
 
-Appuyez sur **Delete my statistics** (Supprimer mes statistiques) en bas de [votre année](/stats), ou sur **Supprimer mes statistiques** dans les paramètres **Compte Portal** du launcher. Toutes les années réunies jusqu’ici sont effacées, et c’est irréversible. L’interrupteur décide si les nouvelles sont gardées : désactivez-le aussi pour arrêter.
+Portal pose la question une seule fois, pendant la configuration, sans rien choisir à votre place. Si vous dites oui, il envoie combien de fois vous utilisez les fonctions de Portal, le type de PC que vous avez, la façon dont chaque session s’est terminée et, quand un jeu plante, sur quoi il tournait et quel mod était en cause. Tant que vous n’avez pas dit oui, rien de tout cela n’est envoyé. Jamais de fichiers, de journaux ni de chat.
+
+Cela n’a rien à voir avec vos statistiques de jeu : l’un peut être activé sans l’autre. Sans ces envois, votre année ne sait pas quelles sessions ont planté. Désactivez-le quand vous voulez : plus rien n’est envoyé, et ce qui l’a déjà été reste jusqu’à ce que vous [le supprimiez](#delete-what-was-gathered).
+
+- **Dans le launcher :** **Paramètres**, puis **Compte**, puis **Aider à améliorer Portal**.
+- **Sur ce site :** **Help make Portal better** (Aider à améliorer Portal) sur [la page de votre compte](/account), sous **Privacy** (Confidentialité).
+
+Un compte créé avant que Portal pose la question garde, pour les deux, ce que disait son unique interrupteur.
+
+{{/release.asksHelp}}## Supprimer ce qui a été réuni
+
+Appuyez sur **Delete my statistics** (Supprimer mes statistiques) en bas de [votre année](/stats), ou sur **Supprimer mes statistiques** dans les paramètres {{^release.asksHelp}}**Compte Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Compte**{{/release.asksHelp}} du launcher. Toutes les années réunies jusqu’ici sont effacées, et c’est irréversible. L’interrupteur décide si les nouvelles sont gardées : désactivez-le aussi pour arrêter.
 
 Supprimer tout votre compte supprime aussi vos statistiques. Voir [Télécharger ou supprimer les données de votre compte](/help/account-data).

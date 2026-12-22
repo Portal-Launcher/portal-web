@@ -1,5 +1,6 @@
-source: a8326dcb
+source: 74297341
 title: Recibir las versiones nuevas antes
+seo: Canal Beta de Portal Launcher
 section: Hazlo tuyo
 description: Cambia Portal al canal de actualizaciones Beta para probar funciones nuevas antes de que estén terminadas, y vuelve atrás.
 keywords: beta, canal de actualizaciones, estable, versión preliminar, prelanzamiento, acceso anticipado, versión de prueba, actualizaciones automáticas, cada cuánto, desactivar actualizaciones

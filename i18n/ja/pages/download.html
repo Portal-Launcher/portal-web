@@ -1,43 +1,44 @@
-source: 27887fad
+source: 3effda92
 title: ダウンロード
-seo: 無料のMinecraftランチャー、Portal Launcherをダウンロード
+seo: Portal Launcherをダウンロード：無料のMinecraftランチャー
 ld: app
 keywords: インストーラー, セットアップ, exe, zip, ポータブル版, mac, macos, dmg, apple silicon, linux, appimage, steam deck, 容量, サイズ, チェックサム, sha256, 旧バージョン, 最新版, ダウンロード方法, installer
-description: 無料のMinecraftランチャー、Portal Launcherの{{os.names}}版をダウンロード。オープンソースで、すべてのファイルは公開の場でビルドされ、検証できます。
+description: 広告なしの無料Minecraftランチャー、Portal Launcherをダウンロード。{{os.names}}対応。CurseForgeとModrinthのパックをフレンドと共有できます。
 css: pages
 ---
 <div class="wrap page-head dl{{#release.dmg}} has-mac{{/release.dmg}}{{#release.appimage}} has-linux{{/release.appimage}}">
 <div class="dl__main">
-<h1 class="display display--m">{{#release.dmg}}<span class="on-mac">Mac版</span>{{/release.dmg}}{{#release.appimage}}<span class="on-linux">Linux版</span>{{/release.appimage}}Portalをダウンロード</h1>
+<h1 class="display display--m">Portal Launcherをダウンロード</h1>
 <div class="on-win">
-<p class="lead">Portalは、ModrinthとCurseForgeのModやModパックを入れたMinecraft: Java Editionをインストールし、共有したパックをフレンド全員で同じに保ちます。<span class="for-win">Windows 10とWindows 11の64ビット版に対応。無料・オープンソースです。プレイするには、Minecraft: Java Editionを持っているMicrosoftアカウントが必要です。</span><span class="for-phone">Portalは{{#os.windowsOnly}}WindowsのPC{{/os.windowsOnly}}{{^os.windowsOnly}}パソコン（{{os.names}}）{{/os.windowsOnly}}向けです。パソコンでこのページを開いて入手するか、ここでダウンロードしてパソコンにコピーしてください。</span><span class="for-other">Portalは{{#os.windowsOnly}}Windows 10とWindows 11{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}向けです。こちらはWindows版のダウンロードです{{^os.windowsOnly}}。ほかの版は下にあります{{/os.windowsOnly}}。</span></p>
+<p class="lead">Portal Launcherは、ModrinthとCurseForgeのModやModパックを入れたMinecraft: Java Editionをインストールし、フレンド全員のパックを同じにそろえます。無料で、広告はありません。<span class="for-win">Windows 10とWindows 11の64ビット版に対応。プレイするには、Minecraft: Java Editionを持っているMicrosoftアカウントが必要です。</span><span class="for-phone">Portalは{{#os.windowsOnly}}WindowsのPC{{/os.windowsOnly}}{{^os.windowsOnly}}パソコン（{{os.names}}）{{/os.windowsOnly}}向けです。パソコンでこのページを開いて入手するか、ここでダウンロードしてパソコンにコピーしてください。</span><span class="for-other">Portalは{{#os.windowsOnly}}Windows 10とWindows 11{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}向けです。こちらはWindows版のダウンロードです{{^os.windowsOnly}}。ほかの版は下にあります{{/os.windowsOnly}}。</span><span class="for-oldwin">Portalには64ビット版のWindows 10かWindows 11が必要なので、このインストーラーはWindows 7や8では動きません。プレイするには、Minecraft: Java Editionを持っているMicrosoftアカウントが必要です。</span><span class="for-arm">Portalは64ビットのIntelとAMDのプロセッサーを積んだPC{{#release.dmg}}とMac{{/release.dmg}}で動くため、Raspberry PiのようなARMのコンピューターではまだ動きません。別のコンピューターに入れる場合のダウンロードは、ここ{{^os.windowsOnly}}か下{{/os.windowsOnly}}にあります。</span></p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}">{{icon download}}インストーラーをダウンロード</a></div>
 <p class="dl__meta">バージョン{{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">フルインストーラー</a>、{{release.setupSize}} · <a class="link" href="/changelog">新着情報</a>{{#github}} · これまでに<span data-gh="downloads">{{github.downloadsText}}</span>ダウンロード{{/github}}</p>
 </div>
 {{#release.dmg}}<div class="on-mac">
-<p class="lead">Portalは、ModrinthとCurseForgeのModやModパックを入れたMinecraft: Java Editionをインストールし、共有したパックをフレンド全員で同じに保ちます。macOS 13 Ventura以降、Appleシリコン搭載MacとIntel搭載Macに対応。無料・オープンソースです。プレイするには、Minecraft: Java Editionを持っているMicrosoftアカウントが必要です。</p>
+<p class="lead">Portal Launcherは、ModrinthとCurseForgeのModやModパックを入れたMinecraft: Java Editionをインストールし、フレンド全員のパックを同じにそろえます。無料で、広告はありません。macOS 13 Ventura以降、Appleシリコン搭載MacとIntel搭載Macに対応。プレイするには、Minecraft: Java Editionを持っているMicrosoftアカウントが必要です。</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.dmg.url}}">{{icon download}}Mac版をダウンロード</a></div>
 <p class="dl__meta">バージョン{{release.version}} · {{release.day}} · ディスクイメージ、{{release.dmgSize}}、AppleシリコンとIntelの両方で動く1つのアプリ · <a class="link" href="/changelog">新着情報</a></p>
 </div>{{/release.dmg}}
 {{#release.appimage}}<div class="on-linux">
-<p class="lead">Portalは、ModrinthとCurseForgeのModやModパックを入れたMinecraft: Java Editionをインストールし、共有したパックをフレンド全員で同じに保ちます。64ビットx86のPC向けのAppImageが1つで、Steam Deckも含め、ほとんどのディストリビューションで動きます。無料・オープンソースです。プレイするには、Minecraft: Java Editionを持っているMicrosoftアカウントが必要です。</p>
+<p class="lead">Portal Launcherは、ModrinthとCurseForgeのModやModパックを入れたMinecraft: Java Editionをインストールし、フレンド全員のパックを同じにそろえます。無料で、広告はありません。64ビットx86のPC向けのAppImageが1つで、Steam Deckも含め、ほとんどのディストリビューションで動きます。プレイするには、Minecraft: Java Editionを持っているMicrosoftアカウントが必要です。</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.appimage.url}}">{{icon download}}Linux版をダウンロード</a></div>
 <p class="dl__meta">バージョン{{release.version}} · {{release.day}} · AppImage、{{release.appimageSize}} · <a class="link" href="/changelog">新着情報</a></p>
 </div>{{/release.appimage}}
-<p class="dl__meta">質問がある、または一緒に遊ぶフレンドを探している？<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscordに参加</a></p>
+<p class="dl__meta">質問したいとき、一緒に遊ぶ人を探したいときは、<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscordに参加</a></p>
 </div>
 <ol class="dl__steps">
 <li class="on-win"><strong>ファイルを開きます。</strong>Portalは自分のユーザーにだけインストールされます。PCにMicrosoftのVisual C++ランタイムがない場合はインストーラーが取得し、その部分だけ管理者の許可を求めることがあります。</li>
-{{^config.signed}}<li class="on-win"><strong>Windowsが警告することがあります。</strong><em>詳細情報</em>を押してから<em>実行</em>を押します。インストーラーにはまだコード署名がありません。<a class="link" href="/help/check-your-download">自分で確認する</a></li>{{/config.signed}}
-{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>記録する内容を選びます。</strong>Portalアカウントがあると、ランチャーは1年の振り返りを見せるためにプレイ統計を保存します。インストーラーでもそう説明され、「設定」にオフにするスイッチがあります。<a class="link" href="/privacy#statistics">保存される内容</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{^config.signed}}<li class="on-win"><strong>Windowsが警告することがあります。</strong><em>詳細情報</em>を押してから<em>実行</em>を押します。インストーラーにまだコード署名がないためです。<a class="link" href="/help/check-your-download">自分で確認する</a></li>{{/config.signed}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>記録する内容を選びます。</strong>Portalアカウントがあると、ランチャーは1年の振り返りを見せるためにプレイ統計を保存します。インストーラーでもそう説明され、「オプション」にオフにするスイッチがあります。<a class="link" href="/privacy#statistics">保存される内容</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>ディスクイメージを開きます。</strong><em>Portal Launcher</em>を<em>アプリケーション</em>にドラッグします。</li>
-<li class="on-mac"><strong>初回はmacOSが確認してきます。</strong>PortalはまだAppleの公証を受けていないため、macOSは「検証できません」と表示します。<em>完了</em>を押し、<em>システム設定</em>を開いて<em>プライバシーとセキュリティ</em>に進み、Portal Launcherの横の<em>このまま開く</em>を押します。macOS 13と14では、代わりにアプリをControlキーを押しながらクリックして<em>開く</em>を選びます。<a class="link" href="/help/install#on-a-mac">手順を詳しく見る</a></li>{{/release.dmg}}
+<li class="on-mac"><strong>初回はmacOSが確認してきます。</strong>PortalはまだAppleの公証を受けていないため、macOSは確認できないと表示します。<em>完了</em>を押し、<em>システム設定</em>を開いて<em>プライバシーとセキュリティ</em>に進み、Portal Launcherの横の<em>このまま開く</em>を押します。macOS 13と14では、代わりにアプリをControlキーを押しながらクリックして<em>開く</em>を選びます。<a class="link" href="/help/install#on-a-mac">手順を詳しく見る</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="on-linux"><strong>実行を許可します。</strong>ファイルマネージャーでファイルの<em>プロパティ</em>を開いてプログラムとしての実行を許可するか、<code>chmod +x {{release.appimage.name}}</code>を実行します。</li>
 <li class="on-linux"><strong>開きます。</strong>インストールは不要です。Portalは自分でアプリケーションメニューに追加され、同じファイルのまま最新の状態に保たれます。<a class="link" href="/help/install#on-linux">手順を詳しく見る</a></li>{{/release.appimage}}
 <li><strong>Minecraftにサインインします。</strong>Microsoft自身のページで行います。そのあと、Portalがほかのランチャーから起動構成を移すか聞いてきます。</li>
 <li><strong>あいさつしに来てください。</strong>質問をしたり、一緒に遊ぶ人を見つけたりするなら<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>へ。</li>
 </ol>
 </div>
+<div class="wrap dl__shot"><div class="shot dl__close">{{img c-play sizes="92vw" alt="Portalの「Cherry Valley SMP」。すぐにプレイできます。"}}</div><div class="shot dl__wide">{{img home sizes="(max-width: 1300px) 92vw, 1234px" alt="Portal Launcherのホーム。「Cherry Valley SMP」がすぐにプレイでき、その下にほかのパックが並んでいます。"}}</div></div>
 <div class="wrap dl__rest">
 <section class="panel dl__card">
 <h2>ほかの入手方法</h2>
@@ -52,17 +53,22 @@ css: pages
 <li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>質問したり、パックを共有したり、ほかのプレイヤーと出会ったり。</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>
-<section class="panel dl__card">
+<div class="dl__stack"><section class="panel dl__card">
 <h2>ファイルを確認</h2>
-<p class="muted">どのリリースも、誰でも読めるコミットから公開の場でビルドされています。フルインストーラーのSHA-256：</p>
-<p class="dl__hash"><code>{{release.sum}}</code></p>
-<p class="muted">PowerShellで<code>Get-FileHash {{release.setup.name}}</code>を実行すると、同じ値になるはずです。{{#release.dmg}}Macのディスクイメージは、ターミナルで<code>shasum -a 256</code>を実行すると<code>{{release.dmgSum}}</code>になるはずです。{{/release.dmg}}{{#release.appimage}}AppImageは、<code>sha256sum</code>で<code>{{release.appimageSum}}</code>になるはずです。{{/release.appimage}}<a class="link" href="/help/check-your-download">より確実な確認方法</a></p>
+<p class="muted">どのリリースも、誰でも読めるコードから公開の場でビルドされています。<a class="link" href="/help/check-your-download">ダウンロードを確認する手順</a></p>
+<details class="dl__sums"><summary>SHA-256の値{{icon chevron-down}}</summary>
+<p><code>{{config.installer.name}}</code></p><p class="dl__hash"><code>{{release.webSum}}</code></p>
+<p><code>{{release.setup.name}}</code></p><p class="dl__hash"><code>{{release.sum}}</code></p>
+{{#release.dmg}}<p><code>{{release.dmg.name}}</code></p><p class="dl__hash"><code>{{release.dmgSum}}</code></p>
+{{/release.dmg}}{{#release.appimage}}<p><code>{{release.appimage.name}}</code></p><p class="dl__hash"><code>{{release.appimageSum}}</code></p>
+{{/release.appimage}}</details>
 {{#config.signPath}}<p class="muted">無料のコード署名は<a class="link" href="https://about.signpath.io">SignPath.io</a>が提供し、証明書は<a class="link" href="https://signpath.org">SignPath Foundation</a>が発行しています。どのファイルに署名するか、各リリースを誰が承認するかは<a class="link" href="/code-signing">コード署名ポリシー</a>にあります。</p>{{/config.signPath}}
 </section>
 {{#os.every}}<section class="panel dl__card">
 <h2>Windows、Mac、Linux</h2>
 <p class="muted">Portalは3つとも同じで、どのシステムのフレンドとでもパックを共有し、互いのゲームに参加できます。起動構成は、それがあるパソコンに残ります。持っていくには、エクスポートしてもう一方のパソコンで開きます。</p>
 <ul class="dl__files dl__files--after">
+<li><a href="/features">{{icon star}}<span><strong>Portalでできること</strong><span>すべての機能を1ページに、画像付きで。</span></span>{{icon arrow-right}}</a></li>
 <li><a href="/requirements">{{icon hard-drive}}<span><strong>必要なもの</strong><span>システムごとの要件、Java、必要な空き容量。</span></span>{{icon arrow-right}}</a></li>
 <li><a href="/help/update-or-remove">{{icon refresh-cw}}<span><strong>アップデート</strong><span>システムごとに、Portalがどうやって自分を最新に保つか。</span></span>{{icon arrow-right}}</a></li>
 </ul>
@@ -74,5 +80,4 @@ css: pages
 <li><a href="/requirements">{{icon hard-drive}}<span><strong>必要なもの</strong><span>Windows、Java、必要な空き容量。</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>{{/os.every}}
-</div>
-<div class="wrap dl__shot"><div class="shot">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1500px) 92vw, 1360px" alt="Portal Launcherのライブラリ。起動構成がグループに分かれ、それぞれに画像、Minecraftのバージョン、Modローダーが表示されています。"}}</div></div>
+</div></div>

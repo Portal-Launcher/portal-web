@@ -1,7 +1,8 @@
-source: 1c81a0f3
+source: 06ce829f
 title: 导出和导入整合包
+seo: 把整合包或世界搬到另一台电脑 - Portal
 section: Mod 和整合包
-description: 把实例保存成一个文件，用来备份或发给别人，以及打开别人发给你的整合包文件、链接或分享码。
+description: 把 Minecraft 实例连同世界存成一个文件，搬到另一台电脑；也可以在 Portal 里打开 .mrpack、CurseForge zip、链接或分享码。
 keywords: 导出, 导入, mrpack, modrinth 整合包, curseforge zip, 分享码, 整合包文件, 备份实例, 换电脑, 搬到新电脑, 发送整合包, 导入整合包, 链接
 ---
 实例可以保存成一个文件，整合包文件也可以变回实例。用它来搬到新电脑、留一份副本，或者把整合包交给不在你[共享整合包](/help/share-a-pack)里的人。

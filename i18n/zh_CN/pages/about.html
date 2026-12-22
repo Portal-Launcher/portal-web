@@ -1,4 +1,4 @@
-source: 7d4cd83e
+source: 759867a5
 title: 关于 Portal
 seo: 关于 Portal Launcher 和制作它的人
 keywords: 谁做的, 作者, 开发者, 制作者, zambied, 联系方式, 邮箱, 开源, 免费, 捐赠, 赞助, 公司, discord
@@ -8,21 +8,20 @@ css: pages
 ---
 <div class="wrap page-head">
 <h1 class="display display--m">关于 Portal</h1>
-<p class="lead">Portal 是一款免费、开源的 Minecraft 启动器，支持 {{os.names}}，由一个人业余制作。</p>
+<p class="lead">Portal Launcher 是一款免费、开源的 Minecraft 启动器，支持 {{os.names}}。我是 Tinsley Devers，它由我制作。</p>
 </div>
-<div class="wrap"><div class="legal">
-<h2>谁在做它</h2>
-<p>我是 Tinsley Devers，网名 ZambieD，Portal 由我一个人制作。这是一个业余项目。它背后没有公司，里面没有广告，没有付费版，没有要买的东西，也没有捐赠链接。</p>
-<p>Portal 以 GPL-3.0 许可证开源，所以它做了什么，你不必只听我说。<a class="link" href="https://github.com/{{config.repo}}">阅读源代码</a></p>
-
-<p>我也做 Minecraft Mod，它们发布在 <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> 和 <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a> 上。</p>
-
+<div class="wrap letters"><div class="legal letter">
 <h2>它为什么存在</h2>
-<p>Prism Launcher 是一款很棒的启动器。但和好友玩同一个整合包，仍然意味着要互相传压缩包，或者每个人手动更新，祈祷版本能对上。</p>
-<p>Modrinth 为自己的应用做了一个共享整合包的服务。Portal 把这个服务带到了一款基于 Prism 的启动器里，还加上了好友列表，以及让共享整合包顺利运转的工具。谁分享了整合包就由谁更新，其他人下次点“开始游戏”时就有了这次更新。<a class="link" href="/play-modpacks-with-friends">和好友一起玩整合包</a></p>
+<p>以前和好友一起玩整合包，要么互相传压缩包，要么每个人自己手动更新，再祈祷版本能对上。半个晚上都花在进同一个世界上了。</p>
+<p>Portal 就是从这里开始的。一个人改动整合包，其他人下次点“开始游戏”时就都有了这个改动。<a class="link" href="/play-modpacks-with-friends">共享整合包是怎么运作的</a></p>
+<p>其余的功能都出自同一个想法：麻烦的部分应该由启动器来做。{{#accounts}}不用服务器，好友就能走进你的世界。{{/accounts}}游戏崩溃时，你会得到一个原因和一个按钮。Mod 更新出了问题，你可以把它撤回。<a class="link" href="/features">Portal 能做的一切</a></p>
+
+<h2>谁在做它</h2>
+<p>我的网名是 ZambieD。我也做 Minecraft Mod，它们发布在 <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> 和 <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a> 上。</p>
+<p>Portal 是一个个人项目。它没有广告，没有付费版，也没有要买的东西。代码以 GPL-3.0 许可证公开，所以它做了什么，你可以自己去看。<a class="link" href="https://github.com/{{config.repo}}">阅读源代码</a></p>
 
 <h2>它基于什么</h2>
-<p>Portal 是 <a class="link" href="https://prismlauncher.org">Prism Launcher</a> 的分支，而 Prism Launcher 源自 PolyMC 和 MultiMC。Portal 是一个独立的项目，没有得到 Prism Launcher 项目的认可，也与它没有关联。<a class="link" href="/credits">致谢与许可证</a></p>
+<p>Portal 基于 <a class="link" href="https://prismlauncher.org">Prism Launcher</a> 打造，而 Prism Launcher 源自 PolyMC 和 MultiMC。这里的一切，底下都是这些项目多年的用心工作。Portal 独立于它们，没有得到 Prism Launcher 项目的认可，也与它没有关联。<a class="link" href="/credits">致谢与许可证</a></p>
 
 <h2 id="contact">如何联系我</h2>
 <ul>
@@ -31,20 +30,27 @@ css: pages
 <li><strong>任何私人的事。</strong>写信到 <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>：关于你的数据的问题、你账户的问题，或者其他任何你不想写在公开 issue 里的事。</li>
 <li><strong>安全问题。</strong>私下报告：使用 GitHub 的<a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">报告漏洞</a>页面，或者写信到上面的地址。别把它们写在公开的 issue 里。</li>
 </ul>
-<p>Portal 的社区在 <a class="link" href="{{config.discord}}" rel="noopener">Discord</a> 上：可以提问、分享整合包、找人一起玩。别去 Prism Launcher 的社区寻求 Portal 的帮助：如果这里有什么坏了，那是 Portal 的问题，他们也修不了。</p>
+<p>Portal 的问题，来找 Portal，别去找 Prism Launcher 的社区。他们修不了。</p>
 
 <h2 id="signing">代码签名</h2>
 {{#config.signPath}}<p>免费代码签名由 <a class="link" href="https://about.signpath.io">SignPath.io</a> 提供，证书由 <a class="link" href="https://signpath.org">SignPath Foundation</a> 颁发。哪些文件经过签名、一个版本如何构建、我如何逐个批准，都写在<a class="link" href="/code-signing">代码签名政策</a>里。</p>{{/config.signPath}}
-{{^config.signed}}<p>目前还没有任何版本经过签名，这就是你运行安装程序时 Windows SmartScreen 会发出警告的原因。在有签名之前，你可以查验的是这些：从 1.0.6 起的每个版本都由 GitHub Actions 从你能读到的提交公开构建，每个文件都带有一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。1.0.5 及更早的版本是在我自己的电脑上构建的，没有这份证明。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
+{{^config.signed}}<p>目前的版本还没有签名，所以 Windows SmartScreen 会在运行安装程序之前先问你。你现在就能查验的东西，比一个名字更有力：从 1.0.6 起的每个版本都由 GitHub Actions 从你能读到的提交公开构建，每个文件都带有一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
 {{#config.signed}}<p>从 1.0.6 起的每个版本也都由 GitHub Actions 从你能读到的提交公开构建，每个文件都带有一份关于这一点的签名记录，叫作构建来源证明（build provenance attestation）。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
-
-<h2>更多</h2>
-<ul class="links">
+</div>
+<aside class="facts" aria-label="Portal 简介">
+<dl>
+<div><dt>版本</dt><dd><a class="link" href="/changelog">{{release.version}}</a>，{{release.day}}</dd></div>
+<div><dt>价格</dt><dd>免费，没有广告</dd></div>
+<div><dt>许可证</dt><dd><a class="link" href="https://github.com/{{config.repo}}">GPL-3.0，开源</a></dd></div>
+<div><dt>支持系统</dt><dd>{{os.names}}</dd></div>
+</dl>
+<ul>
+<li><a class="link" href="/download">下载</a></li>
+<li><a class="link" href="/press">媒体资料包和标志</a></li>
 <li><a class="link" href="/credits">致谢与许可证</a></li>
 <li><a class="link" href="/privacy">隐私</a></li>
 {{#config.signPath}}<li><a class="link" href="/code-signing">代码签名政策</a></li>
 {{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">账户规则</a></li>
-{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}">源代码</a></li>
-<li><a class="link" href="https://github.com/{{config.repo}}/releases">所有版本</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}/releases">所有版本</a></li>
 </ul>
-</div></div>
+</aside></div>

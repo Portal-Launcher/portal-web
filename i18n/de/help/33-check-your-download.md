@@ -1,10 +1,13 @@
-source: d2bde68d
+source: 003ba861
 title: Deinen Download prüfen
+seo: Prüfen, ob dein Download von Portal Launcher echt ist
 section: Hilfe und Sicherheit
 description: Beweise, dass die Datei, die du heruntergeladen hast, aus dem öffentlichen Quellcode von Portal gebaut und seitdem nicht verändert wurde.
 keywords: ist es sicher, ist Portal sicher, Virus, Malware, Antivirus, SmartScreen, Prüfsumme, SHA256, Hash, prüfen, verifizieren, Attestation, Provenance, Signatur, nicht signiert, Codesignierung, gefälschter Download, sicher, vertrauenswürdig, checksum
 ---
-Du musst niemandem einfach glauben, was in Portals Installer steckt. Jede Version wird öffentlich von GitHub Actions aus einem Commit gebaut, den du lesen kannst, und jede Datei trägt einen signierten Nachweis darüber, eine sogenannte Build Provenance Attestation.
+Du musst niemandem einfach glauben, was in Portals Installer steckt. Jede Version wird öffentlich von GitHub Actions aus einem Commit gebaut, den du lesen kannst, und jede Datei darin trägt einen signierten Nachweis darüber, eine sogenannte Build Provenance Attestation.
+
+Der kleine Installer hinter der Download-Schaltfläche, `{{config.installer.name}}`, hat noch keinen solchen Nachweis. Seine Prüfsumme steht auf der [Download-Seite](/download), und er prüft alles, was er holt, bevor er es installiert. Willst du den Nachweis für die Datei, die du ausführst, nimm den vollständigen Installer.
 
 ## Mit der GitHub CLI
 
@@ -18,13 +21,13 @@ Sie antwortet mit dem Commit und dem Workflow, die die Datei gebaut haben, oder 
 
 ## Mit einer Prüfsumme
 
-GitHub nennt für jede Datei auf der [Release-Seite]({{release.url}}) eine SHA-256-Prüfsumme, und die des vollständigen Installers steht auf der [Download-Seite](/download). In PowerShell:
+GitHub nennt für jede Datei auf der [Release-Seite]({{release.url}}) eine SHA-256-Prüfsumme, und die der beiden Installer stehen auf der [Download-Seite](/download). In PowerShell, mit dem Namen der Datei, die du hast:
 
 ```
-Get-FileHash {{release.setup.name}}
+Get-FileHash {{config.installer.name}}
 ```
 
-{{#release.dmg}}Auf einem Mac, im Terminal: `shasum -a 256 {{release.dmg.name}}`. {{/release.dmg}}{{#release.appimage}}Unter Linux: `sha256sum {{release.appimage.name}}`. {{/release.appimage}}Die Antwort sollte aus denselben Buchstaben und Ziffern bestehen. Groß- und Kleinschreibung spielt keine Rolle. Eine Prüfsumme zeigt, dass die Datei vollständig angekommen ist. Die Attestation oben ist die stärkere Prüfung, weil sie auch zeigt, woher die Datei kommt.
+{{#release.dmg}}Auf einem Mac, im Terminal: `shasum -a 256 {{release.dmg.name}}`. {{/release.dmg}}{{#release.appimage}}Unter Linux: `sha256sum {{release.appimage.name}}`. {{/release.appimage}}Die Antwort sollte aus denselben Buchstaben und Ziffern bestehen. Groß- und Kleinschreibung spielt keine Rolle. Eine Prüfsumme zeigt, dass die Datei vollständig angekommen ist. Die Attestation oben ist bei einer Datei, die eine hat, die stärkere Prüfung, weil sie auch zeigt, woher die Datei kommt.
 
 ## Die Warnung von Windows
 

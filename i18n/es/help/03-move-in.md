@@ -1,7 +1,8 @@
-source: 978508e2
+source: a853f468
 title: Trae tus instancias de otro launcher
+seo: Pasar instancias de otro launcher a Portal Launcher
 section: Primeros pasos
-description: Copia tus instancias, con sus mods, mundos y ajustes, desde el launcher que usas ahora.
+description: Copia a Portal instancias con sus mods, mundos y ajustes desde Prism, CurseForge, la Modrinth App, GDLauncher y seis launchers más.
 keywords: importar, migrar, cambiar de launcher, pasar instancias, transferir, prism launcher, multimc, polymc, modrinth app, curseforge app, app de curseforge, minecraft launcher, launcher oficial, gdlauncher, atlauncher, xmcl, technic
 ---
 La primera vez que Portal se inicia, busca los launchers que ya tienes y muestra las instancias que encontró. Elige las que quieras y Portal las copia. El otro launcher conserva su propia copia, intacta, así que puedes volver.

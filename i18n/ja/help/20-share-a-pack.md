@@ -1,5 +1,6 @@
-source: 0444be42
+source: 1e99d84c
 title: パックを共有する
+seo: Portal Launcherでフレンドとパックを共有する
 section: アカウントとフレンド
 description: 起動構成をフレンドと共有してアップデートを配信し、全員がいつも同じModを持てるようにします。
 keywords: shared instances, Modrinth, 招待, 招待リンク, アップデートを配信, メンバー, 同じMod, 一緒に遊ぶ, マルチプレイ パック, 任意のMod, 設定ファイル, 共有を停止, Modパック 共有, 友達

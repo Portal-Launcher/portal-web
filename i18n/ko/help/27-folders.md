@@ -1,5 +1,6 @@
-source: 1183de5c
+source: 6d304df0
 title: 인스턴스와 데이터 옮기기
+seo: Portal Launcher 데이터를 다른 드라이브로 옮기기
 section: 나만의 설정
 description: 인스턴스를 다른 드라이브에 두고, Portal이 모든 걸 어디에 저장하는지 찾고, 데이터를 옆에 두고 Portal을 실행하세요.
 keywords: 인스턴스 옮기기, 다른 드라이브, d 드라이브, 두 번째 드라이브, 외장 드라이브, 외장 하드, usb, 인스턴스 폴더, 데이터 폴더, appdata, 파일 위치, 내 파일 어디, 포터블, portable, portable.txt, 위치 변경, c 드라이브 용량 부족, onedrive, 원드라이브

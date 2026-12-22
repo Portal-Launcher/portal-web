@@ -1,5 +1,6 @@
-source: b328a237
+source: be67cdf6
 title: Aparência e idioma
+seo: Temas, cores e idiomas no Portal Launcher
 section: Do seu jeito
 description: Alterne entre escuro e claro, escolha uma cor de destaque, deixe tudo maior ou menor e mude o idioma do Portal.
 keywords: tema, modo escuro, modo claro, dark mode, cores, cor de destaque, tamanho da fonte, tamanho do texto, zoom, escala, muito pequeno, barra de título, animações, reduzir movimento, idioma, tradução, português, inglês, grade, lista, barra lateral, traduzir, traduções, outros idiomas

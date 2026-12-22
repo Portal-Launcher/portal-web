@@ -1,5 +1,6 @@
-source: 84c5a687
+source: 26c6a3b3
 title: Las mismas opciones en todas partes
+seo: Sincronizar opciones de Minecraft entre instancias
 section: Hazlo tuyo
 description: Copia los controles, los ajustes de gráficos y sonido, el orden de los paquetes de recursos y la lista de servidores entre tus instancias.
 keywords: sincronizar, sincronización, teclas, asignación de teclas, controles, options.txt, ajustes de gráficos, sonido, opciones del juego, mismos ajustes, lista de servidores, ajustes de shaders, copiar opciones, keybinds

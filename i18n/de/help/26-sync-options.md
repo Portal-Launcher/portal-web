@@ -1,5 +1,6 @@
-source: 84c5a687
+source: 26c6a3b3
 title: Deine Optionen überall gleich halten
+seo: Minecraft-Optionen zwischen Instanzen gleich halten - Portal
 section: Mach es zu deinem
 description: Steuerung, Grafik- und Toneinstellungen, die Reihenfolge der Ressourcenpakete und die Serverliste zwischen deinen Instanzen kopieren.
 keywords: synchronisieren, Tastenbelegung, Steuerung, options.txt, Grafikeinstellungen, Ton, Spieleinstellungen, gleiche Einstellungen, Serverliste, Shader-Einstellungen, Optionen kopieren, keybinds, Minecraft Einstellungen übertragen

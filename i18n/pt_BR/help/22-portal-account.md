@@ -1,5 +1,6 @@
-source: a2ea6dfa
+source: 9094e810
 title: Sua conta do Portal
+seo: Sua conta do Portal Launcher: privacidade e dispositivos
 section: Contas e amigos
 description: O que é uma conta do Portal, como fazer login no site a partir do launcher, e as opções de privacidade e os dispositivos conectados na página da sua conta.
 keywords: conta do portal, login no site, entrar no site, código de login, link de login, privacidade, solicitações de amizade, mostrar o que estou fazendo, dispositivos conectados, sessões, sair de todos os lugares, conectar modrinth, senha, e-mail, portal account
@@ -30,7 +31,7 @@ A [sua conta](/account) tem tudo num só lugar.
 
 | Parte | O que tem lá |
 |---|---|
-| **Friends** (Amigos) | Seus amigos, as solicitações esperando por você e as solicitações que você enviou. Veja [Amigos no Portal](/help/portal-friends). |
+| **Friends** (Amigos) | Seus amigos, as solicitações esperando por você e as solicitações que você enviou. Veja [Solicitações de amizade e privacidade](/help/portal-friends). |
 | **Privacy** (Privacidade) | Três opções, descritas abaixo. |
 | **Modrinth** | Se uma conta do Modrinth está conectada. |
 | **Where you're signed in** (Onde você está com login) | Todos os launchers e navegadores logados na sua conta. |
@@ -43,7 +44,8 @@ A [sua conta](/account) tem tudo num só lugar.
 | **Friend requests** (Solicitações de amizade) | Qualquer pessoa que saiba o seu nome pode enviar uma solicitação de amizade para você. | As solicitações ficam guardadas fora de vista, e quem enviou não é avisado. Elas aparecem se você ligar isto de novo. |
 | **Show friends what I'm doing** (Mostrar aos amigos o que estou fazendo) | Os amigos veem quando você está online e o que está jogando. | Os amigos não veem isso. |
 | **Play statistics** (Estatísticas de jogo) | O Portal guarda um registro de quando e do que você joga, para a sua retrospectiva do ano. É assim que uma conta nova começa. | Nada é registrado. |
-
+{{#release.asksHelp}}| **Help make Portal better** (Ajudar a melhorar o Portal) | O Portal envia quais recursos você usa, que tipo de PC você tem e o que causou uma falha. | Nada disso é enviado. Fica assim até você dizer sim. |
+{{/release.asksHelp}}
 Desligar **Play statistics** (Estatísticas de jogo) para o registro. O que foi coletado até ali fica guardado até você excluir. Veja [Seu ano](/help/your-year).
 
 ## Modrinth

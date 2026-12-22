@@ -1,7 +1,8 @@
-source: f51dcdcb
+source: e6870f7b
 title: 获取帮助
+seo: 获取 Portal Launcher 的帮助
 section: 帮助与安全
-description: Portal 出了问题时该去哪里求助，以及该附上哪些信息，好让别人帮你把它修好。
+description: 在哪里寻求 Portal Launcher 的帮助：Discord 或 GitHub，以及发送哪些日志和信息，才能一次就修好。
 keywords: 支持, 联系, 反馈 bug, 报告 bug, bug report, issue, github, 反馈, 建议, 功能请求, 日志, 版本号, prism launcher, 举报, 邮箱, 私密
 ---
 ## 有东西坏了
@@ -11,11 +12,17 @@ keywords: 支持, 联系, 反馈 bug, 报告 bug, bug report, issue, github, 反
 - **游戏日志**，在实例的 **日志** 标签页里，如果游戏崩溃了或者表现不对的话。
 - **Portal 的版本**，在 **设置** 的 **关于** 下面。**复制详细信息** 会替你把它复制下来。
 
+如果是 Portal 本身崩溃了或者表现不对，同一个地方的 **问题报告** 下有 **保存报告**，它会把 Portal 的日志和崩溃报告打包成一个 zip，里面的名字和登录信息已经去掉。把它拖进 issue 里就行。
+
 发日志之前先读一遍。文件路径里可能会有你的 Windows 用户名。
 
 ## 游戏崩溃了
 
 先试试[修复崩溃](/help/fix-a-crash)。Portal 常常能自己指出原因。
+
+## 好友、登录或分享突然用不了
+
+[Portal 的状态页面](/status)会告诉你，Portal 的账户服务、Microsoft 登录、Modrinth 或者下载是不是所有人都用不了。如果是，你这边没什么要修的：它会自己恢复，这期间你的游戏照样能玩。
 
 ## Portal 本身打不开
 

@@ -1,5 +1,6 @@
-source: 84c5a687
+source: 26c6a3b3
 title: どこでも同じ設定にする
+seo: 起動構成の間でMinecraftの設定を同期 - Portal Launcher
 section: カスタマイズ
 description: 操作設定、ビデオとサウンドの設定、リソースパックの順番、サーバーリストを起動構成の間でコピーする方法。
 keywords: 同期, 設定の同期, キー割り当て, キー設定, 操作設定, options.txt, ビデオ設定, 音量, サウンド, ゲームの設定, 同じ設定, サーバーリスト, シェーダー 設定, 設定 コピー, sync, keybinds

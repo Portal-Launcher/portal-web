@@ -1,7 +1,8 @@
-source: a2ea6dfa
+source: 9094e810
 title: Tu cuenta de Portal
+seo: Tu cuenta de Portal Launcher: privacidad y dispositivos
 section: Cuentas y amigos
-description: Qué es una cuenta de Portal, cómo iniciar sesión en el sitio web desde el launcher, y los interruptores de privacidad y los dispositivos con sesión iniciada de la página de tu cuenta.
+description: Qué es una cuenta de Portal, cómo iniciar sesión en la web desde el launcher, y los interruptores de privacidad y los dispositivos de la página de tu cuenta.
 keywords: cuenta de portal, iniciar sesión en la web, login en el sitio web, código de inicio de sesión, enlace de inicio de sesión, privacidad, solicitudes de amistad, mostrar lo que estoy haciendo, dispositivos con sesión iniciada, sesiones, cerrar sesión en todas partes, conectar modrinth, contraseña, correo
 needs: accounts
 ---
@@ -30,7 +31,7 @@ Si un enlace caducó, la página te ofrece **Get a code** (conseguir un código)
 
 | Parte | Qué hay |
 |---|---|
-| **Friends** (Amigos) | Tus amigos, las solicitudes que te esperan y las que enviaste. Consulta [Amigos en Portal](/help/portal-friends). |
+| **Friends** (Amigos) | Tus amigos, las solicitudes que te esperan y las que enviaste. Consulta [Solicitudes de amistad y privacidad](/help/portal-friends). |
 | **Privacy** (Privacidad) | Tres interruptores, que se describen abajo. |
 | **Modrinth** | Si hay una cuenta de Modrinth conectada. |
 | **Where you're signed in** (Dónde has iniciado sesión) | Cada launcher y navegador con la sesión de tu cuenta iniciada. |
@@ -43,7 +44,8 @@ Si un enlace caducó, la página te ofrece **Get a code** (conseguir un código)
 | **Friend requests** (Solicitudes de amistad) | Cualquiera que sepa tu nombre puede pedirte ser tu amigo. | Las solicitudes se quedan fuera de la vista, y a quien la envía no se le avisa. Aparecen si vuelves a activarlo. |
 | **Show friends what I'm doing** (Mostrar a mis amigos lo que hago) | Tus amigos ven cuándo estás en línea y a qué juegas. | Tus amigos no ven eso. |
 | **Play statistics** (Estadísticas de juego) | Portal lleva un registro de cuándo y a qué juegas, para tu resumen del año. Así empieza una cuenta nueva. | No se registra nada. |
-
+{{#release.asksHelp}}| **Help make Portal better** (Ayudar a mejorar Portal) | Portal envía qué funciones usas, qué tipo de PC tienes y qué se cerró inesperadamente. | No se envía nada de eso. Se queda así hasta que digas que sí. |
+{{/release.asksHelp}}
 Desactivar **Play statistics** (Estadísticas de juego) detiene el registro. Lo que se haya reunido hasta entonces se conserva hasta que lo elimines. Consulta [Tu año](/help/your-year).
 
 ## Modrinth

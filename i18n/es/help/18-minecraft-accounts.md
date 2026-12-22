@@ -1,5 +1,6 @@
-source: df5c3f98
+source: f01aefbd
 title: Cuentas de Minecraft
+seo: Cuentas de Minecraft y juego sin conexión - Portal Launcher
 section: Cuentas y amigos
 description: Inicia sesión con la cuenta de Microsoft que tiene Minecraft, añade una segunda cuenta, juega sin conexión, y qué puede y qué no puede hacer Portal sin una.
 keywords: login, iniciar sesión, cerrar sesión, cuenta de microsoft, mojang, contraseña, código, cambiar de cuenta, varias cuentas, cuenta secundaria, alt, sin conexión, offline, cuenta sin conexión, cuenta offline, no premium, pirata, gratis, demo, lan, sin internet, comprar minecraft

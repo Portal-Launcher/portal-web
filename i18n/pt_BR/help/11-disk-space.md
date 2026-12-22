@@ -1,5 +1,6 @@
-source: 3e49aa54
+source: 32184875
 title: Espaço em disco
+seo: Como o Portal Launcher economiza espaço em disco
 section: Mods e packs
 description: O Portal guarda uma só cópia de um arquivo que várias instâncias usam. Veja como isso funciona, quanto economizou e como recuperar mais espaço.
 keywords: armazenamento, espaço, espaço em disco, disco cheio, hd, ssd, arquivos duplicados, arquivos compartilhados, links, cache, limpar cache, arquivar, onedrive, outro disco, liberar espaço

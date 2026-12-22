@@ -1,5 +1,6 @@
-source: 8959561e
+source: df35a9cf
 title: Portal no se instala o no se abre
+seo: Portal Launcher no se instala o no se abre: soluciones
 section: Ayuda y seguridad
 description: Qué hacer cuando Windows o tu antivirus bloquea el instalador, cuando no pasa nada al iniciar Portal o cuando su ventana no se ve bien.
 keywords: virus, antivirus, defender, malware, troyano, falso positivo, smartscreen, bloqueado, editor desconocido, no se abre, no arranca, no inicia, no pasa nada, ventana en blanco, pantalla negra, vcruntime140.dll, msvcp140.dll, falta dll, ventana clásica, registro del launcher, pantalla blanca, no abre, se cierra al abrir, se cierra solo, won't open
@@ -34,7 +35,7 @@ Si al iniciar Portal aparece un mensaje sobre `VCRUNTIME140.dll` o `MSVCP140.dll
 
 {{#release.dmg}}## En un Mac: dice que no se puede abrir
 
-La primera vez, macOS dice que no puede comprobar que Portal Launcher no tenga malware, porque Apple todavía no ha notarizado Portal. Pulsa **Listo**, abre **Configuración del Sistema** y luego **Privacidad y seguridad**, y pulsa **Abrir igualmente** junto a Portal Launcher. En macOS 13 y 14, haz Control-clic en la app en **Aplicaciones** y elige **Abrir**. Solo tienes que hacerlo una vez. Consulta [Instala Portal](/help/install#on-a-mac).
+La primera vez, macOS dice que no puede comprobar que Portal Launcher no tenga malware, porque Apple todavía no ha notarizado Portal. Pulsa **Listo**, abre **Ajustes del Sistema** y luego **Privacidad y seguridad**, y pulsa **Abrir igualmente** junto a Portal Launcher. En macOS 13 y 14, haz Control-clic en la app en **Aplicaciones** y elige **Abrir**. Solo tienes que hacerlo una vez. Consulta [Instala Portal](/help/install#on-a-mac).
 
 {{/release.dmg}}{{#release.appimage}}## En Linux: el AppImage no hace nada
 

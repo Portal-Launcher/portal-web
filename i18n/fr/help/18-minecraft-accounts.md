@@ -1,5 +1,6 @@
-source: df5c3f98
+source: f01aefbd
 title: Comptes Minecraft
+seo: Comptes Minecraft et jeu hors ligne - Portal Launcher
 section: Comptes et amis
 description: Connectez-vous avec le compte Microsoft qui possède Minecraft, ajoutez un deuxième compte, jouez hors ligne, et ce que Portal peut faire ou non sans compte.
 keywords: connexion, se connecter, login, se déconnecter, compte microsoft, mojang, mot de passe, code, changer de compte, plusieurs comptes, double compte, alt, hors ligne, compte hors ligne, crack, gratuit, démo, lan, sans internet, acheter minecraft

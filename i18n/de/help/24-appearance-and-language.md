@@ -1,5 +1,6 @@
-source: b328a237
+source: be67cdf6
 title: Darstellung und Sprache
+seo: Designs, Farben und Sprachen in Portal Launcher
 section: Mach es zu deinem
 description: Zwischen dunkel und hell wechseln, eine Akzentfarbe wählen, alles größer oder kleiner machen und die Sprache ändern, die Portal spricht.
 keywords: Design, Dark Mode, dunkler Modus, Light Mode, heller Modus, Farben, Akzentfarbe, Schriftgröße, Textgröße, Zoom, Skalierung, zu klein, Titelleiste, Animationen, Bewegung reduzieren, Sprache, Übersetzung, Deutsch, Englisch, Raster, Listenansicht, Seitenleiste, übersetzen, andere Sprachen, theme, language

@@ -1,5 +1,6 @@
-source: ccc6c1a1
+source: 2bc2e4a6
 title: Mundos e backups
+seo: Backup e restauração de mundos no Portal Launcher
 section: Seu jogo
 description: Onde ficam os seus mundos, como fazer backup de um e voltar para uma cópia anterior, e como passar um mundo de uma instância para outra.
 keywords: backup, cópia de segurança, saves, arquivos de save, restaurar, mundo perdido, mundo corrompido, mundo excluído, mundo apagado, importar um mundo, copiar um mundo, pasta do mundo, mapa, quick play, jogo rápido
