@@ -5,6 +5,7 @@ import { api, guard, hinted, me, shaped, signOut } from "./_api.js";
 import { $, $$, ago, ask, clock, count, h, hold, leave, loader, span, tabKeys } from "./_dom.js";
 import { columns, line } from "./_plot.js";
 import { face } from "./_face.js";
+import { shelf } from "./_shelf.js";
 
 const note = (text = "") => {
   $("[data-note]").textContent = text;
@@ -737,6 +738,14 @@ const ACTIONS = {
   relay_off: "Turned the relay off",
   agent_on: "Turned the stats agent on",
   agent_off: "Turned the stats agent off",
+  shelf_put: "Changed Discover:",
+  shelf_drop: "Took off Discover:",
+  review_keep: "Kept the review by",
+  review_clear: "Removed the words of a review by",
+  review_remove: "Removed the review by",
+  review_mute: "Stopped from writing reviews:",
+  maker_give: "Named as maker:",
+  maker_take: "No longer a maker:",
   search: "Searched for",
   inspect: "Looked into the account of",
   "stats.view": "Looked at the statistics of",
@@ -747,9 +756,11 @@ const ACTIONS = {
   stats: "Looked at the player base",
   retention: "Looked at who comes back",
 };
+let discover = null;
 const ACCOUNT_ACTIONS = new Set(["suspend", "unsuspend", "inspect", "stats.view"]);
 
 const load = {
+  discover: () => (discover ??= shelf({ call, stamp, changed: () => seen.delete("log") }))(),
   stats: () => stats(),
   async overview() {
     overview(await call("/admin/overview"));
@@ -899,6 +910,9 @@ function said(a) {
       h("span", { class: "said__end" }, what.slice(cut + 1), account(a.target)),
     );
   }
+  // an account and what it was about
+  const [first, ...rest] = a.target.split(" ");
+  if (/^[0-9a-f]{32}$/.test(first)) return h("span", { class: "said" }, what, account(first), h("span", { class: "muted" }, rest.join(" ")));
   return h("span", { class: "said" }, what, h("span", {}, a.target));
 }
 // Looks one after another by the same admin at the same person on the same day are one line: "3 times".

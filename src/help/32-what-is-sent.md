@@ -18,7 +18,8 @@ The tables below are everything the launcher contacts, as of version 2.1.0.
 | GitHub | `api.github.com`, `github.com` | Checking for a new version of Portal, and downloading it. |
 | Modrinth | `api.modrinth.com`, `cdn.modrinth.com` | Searching and downloading mods and packs, and asking which of your mods have updates. |
 | CurseForge | `api.curseforge.com`, `edge.forgecdn.net`, `mediafilez.forgecdn.net` | The same, for CurseForge. |
-| Whoever hosts a project's pictures | Any address | A project's page in Discover shows the description its author wrote. Pictures in it load from wherever the author put them, and videos from YouTube or Vimeo. |
+{{#accounts}}| Portal | `api.portallauncher.com` | Discover's front page for the day, when you open Discover. It is one list, the same for everybody. The launcher does not say who asks. |
+{{/accounts}}| Whoever hosts a project's pictures | Any address | A project's page in Discover shows the description its author wrote. Pictures in it load from wherever the author put them, and videos from YouTube or Vimeo. |
 
 Asking about updates means telling Modrinth and CurseForge which mod files you have. You can turn off the check at start in **Settings**, under **Mods and packs**, and Portal's own update check under **General**.
 
@@ -92,6 +93,8 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | An open world | That a world is open and who is joining it, only while it is open. Portal holds no address for it, and the game itself does not pass through Portal. |
 | What you sync | The settings and lists you choose to keep in step between PCs. |
 | Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. |
+| Reviews | What you answered, your words, who may read them, how long you had played and on which version. An answer nobody may read is kept too, because it counts in the rating. Who you marked as helpful or reported is kept, and not shown to others. |
+| Creators you follow | The list, so it is the same on all your PCs. |
 | Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Also how long the game took to start, how much memory and which Java it was given, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. For a crash: its exit code, the mod the crash report blamed and whether Fix it worked. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
 
 Friends who join each other's world connect directly, so they can see each other's IP address. If a direct connection is not possible, the launcher may use a relay run by Cloudflare.
