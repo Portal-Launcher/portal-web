@@ -45,7 +45,13 @@ Mojang no longer tells anybody which names an account had. Portal shows the ones
 
 ## Compare
 
-Press **Compare** on a friend's profile. They are asked, and nothing is compared until they say yes. Portal then shows what each of you is good at, and what you did together. If you both play the same pack, you can compare that pack too. Either of you can stop at any time.
+Press **Compare** on a friend's profile. They are asked, and nothing is compared until they say yes. Then you stand on one side and your friend on the other, with every number you both show between you: hours, blocks, distances, monsters, your first times and more. Point at one to see it large.
+
+- **For every hour** makes it fair when one of you has played much longer. It goes by the hours in your own worlds, because servers keep their numbers to themselves.
+- If you both play the same pack, pick it at the top to compare only that pack.
+- What either of you hides from friends is not there.
+
+Either of you can stop at any time.
 
 ## If somebody bothers you
 
