@@ -197,6 +197,12 @@ const HARDWARE = {
     ["2.2.0", 488, 3.4, 15],
     ["2.1.1", 97, 4.9, 17],
   ]),
+  // which Java the game ran on, with what it ran
+  javaGame: hard([
+    ["21 1.21.1 fabric", 398, 2.1, 11],
+    ["17 1.20.1 forge", 369, 5.7, 48],
+    ["8 1.12.2 forge", 91, 9.4, 63],
+  ]),
   game: hard(
     [
       ["1.21.1 fabric", 402, 2.2, 11],
@@ -283,8 +289,8 @@ function admin(days) {
     rows.push({
       day: iso(t),
       active,
-      // whoever was active and also played
-      players: Math.round(active * 0.84),
+      // whoever was active and also played; the oldest days are from before that was counted
+      players: i > 24 ? null : Math.round(active * 0.84),
       new: Math.round((14 + r() * 10) * growth * (wd === 6 ? 1.5 : 1)),
       plays,
       seconds: Math.round(plays * (3400 + r() * 1400)),
@@ -344,6 +350,7 @@ function admin(days) {
       ...Object.fromEntries(Object.entries(SETUP).map(([k, list]) => [k, share(list, playerDays)])),
     },
     hardware: HARDWARE,
+    hardwareSince: rows[0].day,
     pcs: {
       people: 1912,
       gpu: { rows: rows2(CARDS), few: 61 },
