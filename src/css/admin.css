@@ -78,4 +78,6 @@
 .badge .pick__form { clear: both; }
 .badge__give { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .badge__give .field { flex: 0 1 220px; }
+.badge__person { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; min-width: 0; } .badge__person > div { min-width: 0; }
+.badge__person strong, .badge__person small { display: block; overflow-wrap: anywhere; } .badge__person small { color: var(--muted); font-size: 14px; line-height: 1.5; }
 @media (max-width: 640px) { .badge__art { width: 72px; height: 72px; margin-right: 14px; } .badge__head { min-height: 72px; } }
