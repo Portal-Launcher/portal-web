@@ -84,32 +84,6 @@ needs: accounts
 <section class="card"><h2>Mod loaders</h2><p>The most played, and how often each crashed.</p><div class="ranks" data-s-ranks="loader"></div></section>
 </div>
 
-<div data-s-hardware hidden>
-<h2 class="stat-head">Which PCs have trouble?</h2>
-<p class="stat-about">From people who help make Portal better, over whole months. A name shows once five people stand behind it, and a share once there are 50 starts.</p>
-<div class="stat-grid">
-<section class="card wide"><h2>Graphics cards</h2><p>The card the game ran on.</p><div class="scroll-x" data-table="h-gpu"></div><p class="muted fine" data-few="gpu"></p></section>
-<section class="card wide"><h2>Processors</h2><div class="scroll-x" data-table="h-cpu"></div><p class="muted fine" data-few="cpu"></p></section>
-<section class="card wide"><h2>Versions and loaders</h2><p>Every start, also one that never got to a window.</p><div class="scroll-x" data-table="h-game"></div><p class="muted fine" data-few="game"></p></section>
-</div>
-<details class="more">
-<summary>By system, memory and Java</summary>
-<div class="stat-grid">
-<section class="card"><h2>System</h2><div class="scroll-x" data-table="h-os"></div></section>
-<section class="card"><h2>Java</h2><div class="scroll-x" data-table="h-java"></div></section>
-<section class="card"><h2>Memory in the PC</h2><div class="scroll-x" data-table="h-ram"></div></section>
-<section class="card"><h2>Memory the game got</h2><div class="scroll-x" data-table="h-memory"></div></section>
-</div>
-</details>
-
-<h2 class="stat-head">Do new people get to play?</h2>
-<div class="stat-grid">
-<section class="card"><h2>How far they got</h2><p>Accounts made in the last 30 days that share their PC.</p><div class="ranks" data-s-ranks="steps"></div></section>
-<section class="card"><h2>What stopped the others</h2><p>The last thing that went wrong for those whose game never came up.</p><div class="ranks" data-s-ranks="stopped"></div></section>
-<section class="card wide" data-agent hidden><div class="card__bar"><h2 tabindex="-1">Counting on servers</h2><button class="btn btn--sm" type="button" data-agent-all></button></div><p data-agent-about></p><div class="scroll-x" data-table="h-server"></div></section>
-</div>
-</div>
-
 <h2 class="stat-head">What people do in Portal</h2>
 <dl class="tiles tiles--small" data-s-features></dl>
 <div class="stat-grid">
@@ -127,11 +101,9 @@ needs: accounts
 <summary>Players' PCs and countries</summary>
 <div class="stat-grid">
 <section class="card"><h2>Countries</h2><p>Where people sign in from, by player days.</p><div class="ranks" data-s-ranks="country"></div></section>
-<section class="card"><h2>Systems</h2><div class="ranks" data-s-ranks="os"></div></section>
+<section class="card"><h2>Windows</h2><div class="ranks" data-s-ranks="os"></div></section>
 <section class="card"><h2>Memory in the PC</h2><div class="ranks" data-s-ranks="ram"></div></section>
 <section class="card"><h2>Graphics</h2><div class="ranks" data-s-ranks="gpu"></div></section>
-<section class="card" data-owned hidden><h2>Graphics cards</h2><p>What people have now, from those who said yes to naming it.</p><div class="ranks" data-s-ranks="gpus"></div></section>
-<section class="card" data-owned hidden><h2>Processors</h2><p>The same.</p><div class="ranks" data-s-ranks="cpus"></div></section>
 <section class="card"><h2>Java</h2><div class="ranks" data-s-ranks="java"></div></section>
 </div>
 </details>
@@ -166,7 +138,6 @@ needs: accounts
 <div><h2 class="display display--s as-written" id="player-name" tabindex="-1" data-p-name></h2><p data-p-note></p></div>
 <div class="app__tools"><div class="yeartabs" data-p-years></div><button class="btn" type="button" data-p-close>{{icon x}}Close</button></div>
 </header>
-<section class="card pcs"><h2>Their PCs</h2><div data-p-pcs></div></section>
 <p class="note-line" data-p-wait role="status"></p>
 <div data-p-body hidden>
 <dl class="tiles" data-p-tiles></dl>
@@ -174,7 +145,8 @@ needs: accounts
 <section class="card wide"><h2>Each month</h2><p>Hours played.</p><div class="plot" data-plot="p-months"></div></section>
 <section class="card"><h2>Packs</h2><div class="ranks" data-p-ranks="packs"></div></section>
 <section class="card"><h2>Minecraft versions</h2><div class="ranks" data-p-ranks="versions"></div></section>
-<section class="card wide"><h2>What they use</h2><div class="ranks" data-p-ranks="uses"></div></section>
+<section class="card"><h2>Their PC</h2><dl class="facts facts--2" data-p-setup></dl></section>
+<section class="card"><h2>What they use</h2><div class="ranks" data-p-ranks="uses"></div></section>
 <section class="card wide"><h2>Instances</h2><p>What each one was played for this year. Open one for its servers, mods and packs.</p><div class="insts" data-p-instances></div></section>
 <section class="card wide"><h2>In the game</h2><dl class="facts" data-p-game></dl></section>
 <section class="card"><h2>Mod loaders</h2><div class="ranks" data-p-ranks="loaders"></div></section>
