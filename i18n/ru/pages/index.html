@@ -1,0 +1,204 @@
+source: a714d7a0
+title: Portal Launcher: бесплатный лаунчер Minecraft для сборок
+ld: home
+description: Бесплатный лаунчер Minecraft без рекламы. Ставьте сборки из Modrinth и CurseForge, заходите в миры друзей и держите у всех одни и те же моды.
+css: home
+js: home
+body: home
+---
+<section class="tale night" data-tale data-bed="tale" aria-label="Portal Launcher">
+<a class="skip" href="#tour">Пропустить историю</a>
+<div class="tale__stage" data-stage aria-hidden="true">
+<div class="tale__still">{{img valley-night sizes="100vw" alt="Деревня Minecraft среди цветущих вишен ночью: в каждом окне горит свет, фонари отражаются в реке."}}</div>
+<canvas class="tale__valley" data-valley></canvas>
+<div class="tale__first"></div>
+<div class="tale__tags" data-tags></div>
+<canvas class="tale__people" data-people></canvas>
+<canvas class="step__portal" data-portal></canvas>
+</div>
+<button class="btn btn--ghost step__sound" type="button" data-sound aria-pressed="false">{{icon volume-2}}<span class="off">Включить звук</span><span class="on">Звук включён</span></button>
+<p class="sr" role="status" data-said></p>
+<div class="tale__beats">
+<div class="beat beat--open" data-beat="open">
+<div class="beat__in step__copy" data-copy>
+<h1 class="display"><span class="sr">Portal Launcher. </span>Шагните<br>в портал.</h1>
+<p class="lead">Portal Launcher — бесплатный лаунчер Minecraft: Java Edition с открытым исходным кодом для {{os.names}}, созданный для игры в сборки модов с друзьями. Устанавливайте сборки из Modrinth и CurseForge, а тот, кто поделился сборкой, обновляет её сразу для всех.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Скачать для Windows</span></a><a class="btn btn--lg" href="/download">Другие версии</a></div>
+<p class="step__meta">Бесплатный, с открытым исходным кодом, на основе Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 и 11, а macOS и Linux скоро вернутся{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Версия {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Полный установщик</a>, {{release.setupSize}}.</span></p>
+{{^config.signed}}<p class="step__meta step__warn">При первом запуске установщика Windows может показать предупреждение. <a class="link" href="/help/check-your-download">Почему и как проверить файл</a></p>{{/config.signed}}
+</div>
+</div>
+
+<div class="beat beat--home" data-beat="home">
+<div class="beat__in">
+<h2 class="display display--m">Всё ваше<br>на месте</h2>
+<p class="lead">При первом запуске Portal находит лаунчеры, которые у вас уже есть, и копирует ваши экземпляры вместе с мирами. Старые остаются как были.</p>
+<div class="piece">{{img n-import sizes="(max-width: 860px) 92vw, 520px" alt="Шаг импорта в Portal: найдены экземпляры в Prism Launcher, MultiMC, Modrinth App и Minecraft Launcher."}}</div>
+<p class="beat__fine">Из Prism Launcher, MultiMC, PolyMC, Modrinth App, CurseForge, Minecraft Launcher, GDLauncher, ATLauncher, XMCL и Technic. <a class="link" href="/help/move-in">Как устроен переезд</a></p>
+</div>
+</div>
+
+<div class="beat beat--play" data-beat="play">
+<div class="beat__in">
+<h2 class="display display--m">Нажмите «Играть»</h2>
+<p class="lead">Нужная Java, сама игра и все моды скачаются за вас. И ваш огонёк загорится.</p>
+<div class="piece piece--play">{{img n-play sizes="(max-width: 860px) 92vw, 560px" alt="«Cherry Valley SMP» в Portal: Minecraft 1.21.1 с Fabric и 23 модами, последняя игра 7 месяцев назад."}}<div class="piece__after" aria-hidden="true">{{img n-playing sizes="(max-width: 860px) 92vw, 560px" alt="В «Cherry Valley SMP» сейчас играют."}}</div><button type="button" class="piece__press" data-press="play"><span class="sr">Играть в «Cherry Valley SMP»</span></button></div>
+</div>
+</div>
+
+<div class="beat beat--join" data-beat="join">
+<div class="beat__in">
+<h2 class="display display--m">А потом кто-то<br>заходит</h2>
+<p class="lead">Каждый огонёк — это друг, который сейчас играет. Смотрите, кто в игре, и заходите в тот же мир одним нажатием.</p>
+<div class="piece piece--rows">
+<div data-friend="1">{{img n-novaa sizes="(max-width: 860px) 92vw, 310px" alt="Novaa играет в «Cherry Valley SMP». Присоединиться."}}</div>
+<div data-friend="2">{{img n-kelpforest sizes="(max-width: 860px) 92vw, 310px" alt="KelpForest играет в «Cherry Valley SMP». Присоединиться."}}</div>
+<div data-friend="3">{{img n-brickmason sizes="(max-width: 860px) 92vw, 310px" alt="brickmason_ играет в «Cherry Valley SMP». Присоединиться."}}</div>
+<div data-friend="4">{{img n-juniper sizes="(max-width: 860px) 92vw, 310px" alt="Juniper играет в «Cherry Valley SMP». Присоединиться."}}</div>
+</div>
+</div>
+</div>
+
+<div class="beat beat--whole" data-beat="whole"><div class="beat__in"></div></div>
+
+<div class="beat beat--push" data-beat="push">
+<div class="beat__in">
+<h2 class="display display--m">Сборку обновляет один. Остальным ничего делать не нужно.</h2>
+<p class="lead">Опубликуйте изменение, и друзья получат его, когда в следующий раз нажмут «Играть».</p>
+<div class="piece piece--push">
+<div class="piece__one"><p class="whose"><span class="face face--you"></span>Marlow (вы)</p><div class="piece__card">{{img n-push sizes="(max-width: 860px) 92vw, 520px" alt="Ваш лаунчер: в «Cherry Valley SMP» три изменения с версии 14 и кнопка, чтобы опубликовать обновление для 4 участников."}}<div class="piece__after" aria-hidden="true">{{img n-pushed sizes="(max-width: 860px) 92vw, 520px" alt="«Cherry Valley SMP», обновление опубликовано только что. Всё опубликовано."}}</div><button type="button" class="piece__press" data-press="push"><span class="sr">Опубликовать обновление для 4 участников</span></button></div></div>
+<div class="piece__two"><p class="whose"><span class="face face--novaa"></span>Novaa</p><div class="piece__card">{{img n-update sizes="(max-width: 860px) 92vw, 520px" alt="Лаунчер Novaa: от Marlow вышла версия 15. Она установится при следующей игре."}}</div></div>
+</div>
+<p class="beat__fine">{{^accounts}}Для общего доступа и друзей нужна бесплатная учётная запись Modrinth.{{/accounts}}{{#accounts}}Чтобы поделиться сборкой, нужна бесплатная учётная запись Modrinth. Друзья — часть вашей учётной записи Portal.{{/accounts}} <a class="link" href="/help/share-a-pack">Как устроен общий доступ</a></p>
+</div>
+</div>
+
+<div class="beat beat--crash" data-beat="crash">
+<div class="beat__in">
+<h2 class="display display--m">Игра вылетела.<br>Вот почему.</h2>
+<p class="lead">Вы пробуете ещё один мод, только у себя. Portal сам читает журнал, чтобы этого не делали вы, и выносит исправление на кнопку.</p>
+<div class="piece piece--crash">{{img n-crash sizes="(max-width: 860px) 92vw, 560px" alt="Вылетела в прошлый раз. Нет обязательных модов или они устарели: YetAnotherConfigLib. Кнопка предлагает его скачать."}}<div class="piece__after" aria-hidden="true">{{img n-running sizes="(max-width: 860px) 92vw, 540px" alt="В «Cherry Valley SMP» снова играют."}}</div><button type="button" class="piece__press" data-press="fix"><span class="sr">Скачать YetAnotherConfigLib</span></button></div>
+<p class="beat__fine">Когда журнал ничего не говорит, Portal отключает половину модов, вы пробуете игру, и через несколько кругов остаётся одно имя.</p>
+</div>
+</div>
+
+<div class="beat beat--dawn" data-beat="dawn">
+<div class="beat__in">
+<h2 class="display display--m">Завтра<br>в то же время?</h2>
+<p class="lead">В гардеробе хранятся ваши скины, плащи и образы. <span class="only-live">Выберите скин и посмотрите, кто в нём придёт.</span></p>
+<div class="dress__pick" role="radiogroup" aria-label="Скин" data-skins></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tour" id="tour" data-bed="still">
+<div class="wrap">
+<div class="tour__head">
+<h2 class="display display--m arrive">Пять мест.<br>У всего своё.</h2>
+<p class="lead arrive i1">Всё, что вы делаете между играми, происходит в одном из пяти мест. Нажмите на любое, чтобы заглянуть внутрь.</p>
+</div>
+<div class="tour__tabs" role="tablist" aria-label="Разделы лаунчера">
+<button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}Главная</button>
+<button type="button" role="tab" id="t-library" aria-controls="tour-view" aria-selected="true" data-tour="library">{{icon library}}Библиотека</button>
+<button type="button" role="tab" id="t-discover" aria-controls="tour-view" aria-selected="false" data-tour="discover">{{icon compass}}Каталог</button>
+<button type="button" role="tab" id="t-wardrobe" aria-controls="tour-view" aria-selected="false" data-tour="wardrobe">{{icon shirt}}Гардероб</button>
+<button type="button" role="tab" id="t-friends" aria-controls="tour-view" aria-selected="false" data-tour="friends">{{icon users}}Друзья</button>
+</div>
+<div class="tour__say" aria-live="polite">
+<p data-say="home" hidden><strong>То, во что вы играли последним, — первым.</strong> Нажмите «Играть» или сразу вернитесь в мир или на сервер, где остановились.</p>
+<p data-say="library"><strong>Все экземпляры — в группах, которые вы создаёте сами.</strong> У каждого свои моды, миры и настройки, поэтому один не сломает другой.</p>
+<p data-say="discover" hidden><strong>Modrinth и CurseForge бок о бок.</strong> Моды, сборки, наборы ресурсов и шейдеры — только то, что подходит к экземпляру, который вы собираете.</p>
+<p data-say="wardrobe" hidden><strong>Ваши скины, плащи и образы.</strong> Примерьте, поверните, дорисуйте — и наденьте.</p>
+<p data-say="friends" hidden><strong>Кто во что играет.</strong> Если это ваша общая сборка, присоединяйтесь одним нажатием.</p>
+</div>
+<div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
+<div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Библиотека: экземпляры разложены по группам «Adventures» и «Building»."}}</div>
+<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Главная: последняя сборка, в которую вы играли, — во всю ширину сверху."}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Каталог со сборками из Modrinth."}}</template>
+<template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Гардероб: модель игрока и сохранённые скины."}}</template>
+<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Друзья: прямо сейчас играют в две сборки."}}</template>
+</div>
+</div>
+</section>
+
+<section class="mods" data-bed="still">
+<div class="wrap mods__in">
+<div class="mods__copy">
+<h2 class="display display--m arrive">Обновляйтесь без замирания сердца</h2>
+<p class="lead arrive i1">Portal показывает, что изменится, ещё до того, как что-либо изменится. Если новая версия оказалась хуже, верните старую.</p>
+</div>
+<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Список модов: восемь обновлений ждут, есть кнопки, чтобы просмотреть их или обновить всё сразу."}}</div>
+<dl class="trio">
+<div class="arrive"><dt>Зафиксируйте версию мода</dt><dd>Или пропустите только одну неудачную. Portal больше не будет о ней спрашивать.</dd></div>
+<div class="arrive i1"><dt>Отмена из истории</dt><dd>Каждое добавление, обновление и удаление записывается, и его можно отменить.</dd></div>
+<div class="arrive i2"><dt>Одна копия каждого файла</dt><dd>Сборки, в которых есть один и тот же файл мода, хранят одну его копию на всех.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="looks" data-bed="still">
+<div class="wrap">
+<div class="looks__head">
+<div><h2 class="display display--m arrive">Под себя</h2>
+<p class="lead arrive i1">Семь цветов, тёмная или светлая тема. Выберите — и эта страница изменится вслед за ними.</p></div>
+<div class="looks__tools arrive i2">
+<div class="looks__dots" role="radiogroup" aria-label="Цвет акцента" data-accents></div>
+<div class="seg" role="radiogroup" aria-label="Тема" data-themes><button type="button" role="radio" data-theme-set="dark">{{icon moon}}Тёмная</button><button type="button" role="radio" data-theme-set="light">{{icon sun}}Светлая</button></div>
+</div>
+</div>
+<div class="looks__shot shot pan arrive" data-look data-pan="0.27">{{img look-dark-portal sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Главный экран Portal в выбранном цвете и теме."}}</div>
+</div>
+</section>
+
+<section class="rest" data-bed="still">
+<div class="wrap rest__in">
+<h2 class="display display--s arrive">И ещё семь вещей</h2>
+<dl class="rest__list">
+<div><dt>Держит настройки одинаковыми</dt><dd>Измените клавишу один раз — и она изменится в каждом экземпляре.</dd></div>
+<div><dt>Делает резервные копии миров</dt><dd>Одно нажатие — и копия мира отложена, её всегда можно вернуть.</dd></div>
+<div><dt>Опрашивает ваши серверы</dt><dd>Ещё до запуска игры видно, какие работают и сколько на них народу.</dd></div>
+<div><dt>Помнит ваши привычные моды</dt><dd>Сохраните те, что вы добавляете всегда, и добавляйте их все разом.</dd></div>
+<div><dt>Настраивает запуск игры</dt><dd>Ускорение игры подбирает для экземпляра настройки Java и более быструю видеокарту и замеряет каждый запуск. Выключено, пока вы его не включите.</dd></div>
+<div><dt>Находит что угодно</dt><dd>Один поиск по вашим экземплярам, мирам, серверам, модам, настройкам и всему, что умеет Portal.</dd></div>
+<div><dt>Рассказывает Discord, если хотите</dt><dd>Выключено, пока вы не включите эту функцию и не укажете ID приложения Discord. Тогда друзья там увидят, во что вы играете.</dd></div>
+<div><dt>Всё ещё выбираете?</dt><dd><a class="link" href="/best-minecraft-launcher">Лучший лаунчер Minecraft 2026 года</a>: шесть лаунчеров рядом, чтобы выбрать по тому, как вы играете. Или посмотрите <a class="link" href="/features">всё, что умеет Portal</a>.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="trust" data-bed="still">
+<div class="wrap trust__in">
+<h2 class="display display--s arrive">Проверьте сами</h2>
+<dl class="trust__list">
+<div class="arrive"><dt>{{icon code}}Открытый исходный код</dt><dd>GPL-3.0, как у Prism Launcher, на котором он основан. Каждый выпуск собирается публично из кода, который можно прочитать.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Исходный код</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}Без рекламы и трекеров</dt><dd>Нет платной версии, нечего покупать. Portal связывается только с нужными ему сервисами, и все они перечислены{{#accounts}}, вместе с тем, что хранит ваша игровая статистика, и переключателем, который её отключает{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Что Portal отправляет и кому</a></dd></div>
+<div class="arrive i2"><dt>{{icon folder}}Ваши файлы остаются вашими</dt><dd>Экземпляры — обычные папки на вашем ПК. Миры, моды и снимки экрана лежат там, где вы стали бы их искать.</dd><dd><a class="link" href="/help/move-in">Перенесите свои экземпляры</a></dd></div>
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Честно о предупреждении</dt><dd>Установщик пока не подписан, поэтому Windows спрашивает, прежде чем его запустить. К каждому выпуску прилагается контрольная сумма для сверки{{#config.signPath}}, а политика подписи кода описывает, как будет устроена подпись{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Проверьте скачанный файл</a>{{#config.signPath}} · <a class="link" href="/code-signing">Политика подписи кода</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Подписан, и это можно проверить</dt><dd>{{#config.signPath}}Бесплатная подпись кода предоставлена SignPath.io, сертификат — SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Файлы Portal для Windows подписаны.{{/config.signPath}} Кроме того, к каждому выпуску прилагается контрольная сумма для сверки.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Политика подписи кода</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Проверьте скачанный файл</a></dd></div>{{/config.signed}}
+</dl>
+<div class="proof arrive">
+{{#github}}<p class="proof__nums"><span>Скачиваний: <strong data-gh="downloads">{{github.downloadsText}}</strong></span>{{#github.starry}}<span>Звёзд на GitHub: <strong data-gh="stars">{{github.starsText}}</strong></span>{{/github.starry}}</p>{{/github}}
+<p class="proof__ask">Нравится? Звезда на GitHub помогает другим игрокам найти Portal, а в Discord можно задать вопрос, поделиться сборками и сказать, что сделать дальше.</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}Звезда на GitHub</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Зайти в Discord</a></div>
+</div>
+</div>
+</section>
+{{#said}}<section class="said" data-bed="still" aria-labelledby="said">
+<div class="wrap said__in">
+<h2 class="display display--s arrive" id="said">Что говорят игроки</h2>
+{{said}}
+<p class="said__more arrive">Уже играли? <a class="link" href="{{config.discord}}" rel="noopener">Расскажите нам в Discord</a></p>
+</div>
+</section>{{/said}}
+
+<section class="last night" data-bed="night" data-last>
+<div class="world__art last__art" aria-hidden="true">
+<div class="last__valley">{{img valley-night sizes="100vw" alt="Деревня Minecraft среди цветущих вишен ночью: в каждом окне горит свет, фонари отражаются в реке."}}</div>
+<canvas class="step__portal"></canvas>
+</div>
+<div class="wrap last__in">
+<h2 class="display arrive">Увидимся<br>по ту сторону</h2>
+<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Скачать для Windows</span></a><a class="btn btn--lg" href="/help/install">Как установить</a></div>
+<p class="step__meta arrive i2">Версия {{release.version}}, {{release.day}} <a class="link" href="{{release.setup.url}}" data-download>Полный установщик</a>, {{release.setupSize}}.</p>
+</div>
+</section>

@@ -1,0 +1,63 @@
+source: c387d86d
+title: 你需要什么
+seo: Portal Launcher 系统要求：Windows、Mac 和 Linux
+keywords: 系统要求, 配置要求, 电脑配置, 最低配置, 推荐配置, 内存, ram, arm, arm64, 骁龙, 32 位, windows 7, windows 8, mac, macos, apple silicon, ventura, linux, appimage, steam deck, 安装包大小, 占多大空间, 磁盘空间, 联网, minecraft 启动器 配置要求
+description: Portal Launcher 运行需要什么：{{#os.windowsOnly}}64 位电脑上的 Windows 10 或 11{{/os.windowsOnly}}{{^os.windowsOnly}}64 位计算机上的 {{os.names}}{{/os.windowsOnly}}、网络连接，以及一个拥有 Minecraft: Java Edition 的账户。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">运行 Portal 需要什么</h1>
+<p class="lead">Portal Launcher 支持 {{os.names}}，任何能运行 Minecraft: Java Edition 的 64 位电脑都可以。你需要网络连接，以及一个拥有这款游戏的 Microsoft 账户。Java 不用你操心。</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>简短清单</h2>
+<div class="table"><table>
+<thead><tr><th>项目</th><th>Portal 需要什么</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>Windows 10 或 Windows 11。</td></tr>
+{{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura 或更新版本，Apple 芯片或 Intel 均可。</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>近几年的大多数发行版，以 AppImage 形式运行。Steam Deck 也可以。<a class="link" href="/minecraft-steam-deck-controller">如何设置</a></td></tr>
+{{/release.appimage}}<tr><td>处理器</td><td>64 位，Intel 或 AMD。{{#release.dmg}}在 Mac 上，Apple 芯片也可以。{{/release.dmg}}Windows{{#release.appimage}} 和 Linux{{/release.appimage}} 没有 32 位版本，也没有 ARM 版本。</td></tr>
+<tr><td>下载</td><td>Windows 安装程序 {{release.setupSize}}{{#release.dmg}}，Mac 磁盘映像 {{release.dmgSize}}{{/release.dmg}}{{#release.appimage}}，Linux AppImage {{release.appimageSize}}{{/release.appimage}}。</td></tr>
+<tr><td>Java</td><td>什么都不用装。Portal 会为每个 Minecraft 版本下载合适的 Java。</td></tr>
+<tr><td>内存</td><td>Portal 会根据你电脑的内存，为游戏选一个初始分配量。详见下文。</td></tr>
+<tr><td>显卡</td><td>启动器本身没有额外要求。在 Windows 上，它的窗口用 Direct3D 11 绘制，这是 Windows 自带的{{#release.dmg}}；在 Mac 上用 Metal{{/release.dmg}}。</td></tr>
+<tr><td>网络</td><td>用于登录，以及下载游戏、Java 和 Mod。</td></tr>
+<tr><td>账户</td><td>一个拥有 Minecraft: Java Edition 的 Microsoft 账户。</td></tr>
+</tbody></table></div>
+
+<h2 id="windows">Windows</h2>
+<p>Portal 是为 64 位 Intel 和 AMD 处理器上的 Windows 10 和 Windows 11 打造的。不支持更旧的 Windows 版本。{{#os.windowsOnly}}Portal 目前还没有 Mac 或 Linux 版：两者都即将回归。<a class="link" href="/faq#mac-linux">在那之前用什么</a>{{/os.windowsOnly}}</p>
+<p>安装程序会把 Portal 放在你自己的用户文件夹 <code>%LOCALAPPDATA%\Programs\PortalLauncher</code> 里，所以 Portal 本身不需要管理员权限。<a class="link" href="/help/install">安装 Portal</a></p>
+<p>Portal 还需要 Microsoft 的 Visual C++ 运行库，许多 Windows 程序都共用它。安装程序会从 Microsoft 下载并运行它，除非你取消勾选 <strong>Visual Studio Runtime</strong>。这一部分是 Microsoft 自己的安装程序，可能会要求管理员权限。zip 版不会获取它：如果你从 zip 版启动 Portal 时，Windows 提示缺少 <code>vcruntime140.dll</code> 之类的文件，就<a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">从 Microsoft 获取运行库</a>。</p>
+
+{{#release.dmg}}<h2 id="mac">Mac</h2>
+<p>Portal 可在 macOS 13 Ventura 及更新版本上运行。同一个应用在 Apple 芯片的 Mac 和 Intel Mac 上都原生运行。它还没有经过 Apple 公证，所以第一次打开时，macOS 会让你在“系统设置”里允许它。<a class="link" href="/help/install#on-a-mac">在 Mac 上安装 Portal</a></p>
+<p>你的实例和世界保存在 <code>~/Library/Application Support/PortalLauncher</code> 里。</p>
+
+{{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
+<p>Linux 版 Portal 是一个适用于 64 位 x86 电脑的 AppImage。它自带所需的库，所以能在大多数发行版上运行，也能在桌面模式下的 Steam Deck 上运行。它需要 X11 或 Wayland 桌面。<a class="link" href="/help/install#on-linux">在 Linux 上安装 Portal</a></p>
+<p>你的实例和世界保存在 <code>~/.local/share/PortalLauncher</code> 里。</p>
+
+{{/release.appimage}}<h2 id="disk">磁盘空间</h2>
+<p>安装程序的下载大小是 {{release.setupSize}}。Minecraft、Java 和你的 Mod 另算，在实例第一次需要时才下载。在 Windows 上，你的实例和世界保存在 <code>%APPDATA%\PortalLauncher</code> 里。</p>
+<p>每个 Mod 文件 Portal 只保留一份，不管有多少个实例在用它，所以用了同一个 Mod 的十个整合包只占一份的空间。<a class="link" href="/help/disk-space">磁盘空间</a></p>
+
+<h2 id="java">Java</h2>
+<p>你不用安装 Java。不同的 Minecraft 版本需要不同版本的 Java，Portal 会在你第一次玩需要它的实例时下载合适的那个。如果你更想自己管理 Java，第一次启动时它会问你，之后也可以在“设置”里更改。</p>
+
+<h2 id="memory">内存</h2>
+<p>第一次启动时，Portal 会看看你的电脑有多少内存，并设定游戏可以用多少：8 GB 或 16 GB 内存的电脑分配 3 GB，32 GB 的分配 6 GB。它选的量永远不会超过电脑内存的四分之三，并且会把这个数字显示给你，方便你更改。大型整合包需要更多：把它提高到 6 或 8 GB，最多到电脑内存的一半左右。<a class="link" href="/allocate-more-ram-to-minecraft">该分配多少</a></p>
+<p>大多数整合包在游戏内存少于 2 GB 时都启动不了。在“设置”里更改，或者只针对某个实例，在那个实例的“设置”标签页里更改。如果游戏内存不足，Portal 会在崩溃后告诉你，并提出给这个实例更多内存。<a class="link" href="/help/fix-a-crash">修复崩溃</a></p>
+
+<h2 id="graphics">显卡</h2>
+<p>启动器的窗口用 Direct3D 11 绘制，它是 Windows 10 和 11 自带的。如果新窗口在你的电脑上无法绘制，Portal 会改为打开经典窗口。</p>
+<p>游戏对显卡有什么要求，取决于 Minecraft 和你加的 Mod，而不是 Portal。</p>
+
+<h2 id="internet">网络</h2>
+<p>登录，以及下载游戏、Java、Mod 和更新，都需要网络连接。登录过一次并且实例已经下载好之后，即使连不上 Microsoft，它也照样能以离线模式启动。<a class="link" href="/help/what-is-sent">Portal 会发送什么，发给谁</a></p>
+
+<h2 id="account">Minecraft 账户</h2>
+<p>你需要一个拥有 Minecraft: Java Edition 的 Microsoft 账户。你在浏览器里 Microsoft 自己的页面上登录，Portal 永远看不到你的密码。Portal 不卖游戏，也不会为没有购买游戏的账户启动完整版游戏。<a class="link" href="/faq#own-minecraft">更多关于账户的内容</a></p>
+<p>{{^accounts}}只有分享整合包和使用好友列表时，才需要一个免费的 Modrinth 账户。{{/accounts}}{{#accounts}}只有分享整合包时，才需要一个免费的 Modrinth 账户。Portal 账户也是可选的。{{/accounts}}<a class="link" href="/faq#modrinth-account">我需要吗？</a></p>
+</div></div>

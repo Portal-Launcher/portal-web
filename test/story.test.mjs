@@ -5,6 +5,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8"),
   page = read("src/pages/index.html"),
   engine = read("src/js/_night.js"),
+  words = JSON.parse(read("i18n/en_US/site.json")),
   beats = [...page.matchAll(/data-beat="(\w+)"/g)].map((m) => m[1]);
 
 test("every part of the story has a view and a shade", () => {
@@ -22,7 +23,9 @@ test("every button in the story says what it does, before and after", () => {
   assert.equal(presses.length, 3);
   for (const [, k, name] of presses) {
     assert.ok(name.length > 5, k);
-    assert.match(said, new RegExp(`\\b${k}: "`), k);
+    // what is said is the page's own words (i18n), so it is there to be said
+    const key = said.match(new RegExp(`\\b${k}: t\\("([\\w.]+)"\\)`))?.[1];
+    assert.ok(words[key]?.length > 5, k);
   }
   assert.match(page, /role="status" data-said/);
 });

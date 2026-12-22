@@ -1,0 +1,73 @@
+source: 150bda5e
+title: 致谢与许可证
+keywords: 开源, 许可证, 开源许可, gpl, 第三方, 署名, 致谢, prism launcher, multimc, 字体, 图标, qt
+description: Portal Launcher 所基于的项目、随它一起提供的库，以及它们各自使用的许可证。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">致谢与许可证</h1>
+<p class="lead">Portal 建立在许多人的成果之上。这里写着谁做了什么，以及用的是哪个许可证。</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Portal Launcher</h2>
+<p>Portal Launcher 是自由软件，采用 GNU 通用公共许可证第 3 版。你可以在这个许可证下使用、研究、修改和分享它。<a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/LICENSE">阅读许可证</a>，或者<a class="link" href="https://github.com/{{config.repo}}">阅读源代码</a>。</p>
+<p>Portal 的名称、标志和横幅属于这个项目，不在该许可证的范围内。</p>
+
+<h2>它从哪里来</h2>
+<p>Portal 是 <a class="link" href="https://prismlauncher.org">Prism Launcher</a> 的分支，它能做的大部分事情都是 Prism 的成果。Prism Launcher 是 <a class="link" href="https://polymc.org">PolyMC</a> 的分支，而 PolyMC 又是 <a class="link" href="https://multimc.org">MultiMC</a> 的分支，这一系列启动器正是从 MultiMC 开始的。</p>
+<div class="table"><table>
+<thead><tr><th>项目</th><th>许可证</th></tr></thead>
+<tbody>
+<tr><td>Prism Launcher</td><td>GPL-3.0。版权所有 2022 至 2026，Prism Launcher Contributors。</td></tr>
+<tr><td>PolyMC</td><td>GPL-3.0。版权所有 2021 至 2022，PolyMC Contributors。</td></tr>
+<tr><td>MultiMC</td><td>Apache License 2.0。版权所有 2013 至 2021，MultiMC Contributors。</td></tr>
+</tbody></table></div>
+<p>它们所有的版权声明都保留在 Portal 的源代码中。Portal 还使用 Prism Launcher 的元数据服务器来获取 Minecraft、Mod 加载器和 Java 的版本列表。</p>
+<p>Portal 没有得到 Prism Launcher 项目的认可，也与它没有关联。如果 Portal 里有什么坏了，那是 Portal 的问题，不是他们的。</p>
+<p>编写 Prism Launcher 和 MultiMC 的人，在启动器里列出了名字：打开“设置”，再进入“关于”。</p>
+
+<h2>随启动器一起提供的内容</h2>
+<p>以下内容包含在 {{release.version}} 版本的 Windows 下载中。</p>
+<div class="table"><table>
+<thead><tr><th>组件</th><th>许可证</th></tr></thead>
+<tbody>
+<tr><td>Qt 6.11.2，含 Qt WebEngine</td><td>LGPL-3.0。Qt WebEngine 基于 Chromium 构建，Chromium 有它自己的许可证。</td></tr>
+<tr><td>libnbt++</td><td>LGPL-3.0 或更高版本。</td></tr>
+<tr><td>rainbow，来自 KDE 的 KGuiAddons</td><td>LGPL-2.0 或更高版本。</td></tr>
+<tr><td>libqrencode</td><td>LGPL-2.1 或更高版本。</td></tr>
+<tr><td>qdcss，来自 NilLoader</td><td>LGPL-3.0。</td></tr>
+<tr><td>cmark</td><td>BSD 2-Clause。</td></tr>
+<tr><td>libarchive</td><td>BSD 2-Clause。构建时带有 bzip2、LZ4、liblzma、LZO 和 Zstandard，它们各有自己的许可证。</td></tr>
+<tr><td>zlib</td><td>zlib 许可证。</td></tr>
+<tr><td>tomlplusplus</td><td>MIT。</td></tr>
+<tr><td>lionshead</td><td>MIT。</td></tr>
+<tr><td>LocalPeer，来自 QtSingleApplication</td><td>BSD。</td></tr>
+<tr><td>murmur2</td><td>公有领域。</td></tr>
+<tr><td>ASM 9.10.1，位于 Portal 的 Java 代理中</td><td>BSD 3-Clause。</td></tr>
+<tr><td>Java 启动器部分，来自 PolyMC 和 MultiMC</td><td>GPL-3.0，附链接例外条款。</td></tr>
+<tr><td>PackSquash 0.4.1</td><td>AGPL-3.0。一个独立的程序，放在启动器旁边，在你分享资源包之前把它们压缩变小。</td></tr>
+<tr><td>Anton、Inter 和 JetBrains Mono 字体</td><td>SIL Open Font License 1.1。</td></tr>
+<tr><td>Lucide 图标</td><td>ISC。</td></tr>
+<tr><td>Breeze 和 Oxygen 图标</td><td>LGPL-3.0 或更高版本。</td></tr>
+<tr><td>Material Design Icons</td><td>SIL Open Font License 1.1。</td></tr>
+<tr><td>Batch 图标集</td><td>它自己的许可证：可以免费使用，不得转售。</td></tr>
+</tbody></table></div>
+<p>大部分声明在源代码里的 <a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/COPYING.md">COPYING.md</a> 中。其余的放在源代码中各个库的旁边。<a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a> 保留它自己的许可证，因为 Portal 只把它当作一个独立的程序来运行。</p>
+<p>Microsoft 的 Visual C++ 运行库不随 Portal 一起提供。安装程序会从 Microsoft 下载它。</p>
+
+<h2>这个网站</h2>
+<ul>
+<li><strong>字体。</strong><a class="link" href="https://github.com/googlefonts/AntonFont">Anton</a>、<a class="link" href="https://rsms.me/inter/">Inter</a> 和 <a class="link" href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a>，均采用 <a class="link" href="https://openfontlicense.org">SIL Open Font License 1.1</a>。版权所有 2020 The Anton Project Authors、2016 The Inter Project Authors，以及 2020 The JetBrains Mono Project Authors。网站提供的是精简副本，只包含用到的字母。</li>
+<li><strong>图标。</strong><a class="link" href="https://lucide.dev">Lucide</a>，采用 ISC 许可证。GitHub 标志属于 GitHub。</li>
+<li><strong>构建工具。</strong><a class="link" href="https://esbuild.github.io">esbuild</a> 和 <a class="link" href="https://marked.js.org">marked</a>，都采用 MIT 许可证。</li>
+<li><strong>启动器截图。</strong>Portal 的真实截图，使用示例数据拍摄。</li>
+<li><strong>风景图。</strong>页面背后的风景是用 AI 图像生成工具为这个网站制作的。它们不是游戏截图。</li>
+<li><strong>声音。</strong>用 AI 声音生成工具为这个网站制作。在你打开之前，它们是关闭的。</li>
+<li><strong>网站自己的代码。</strong>GPL-3.0，在<a class="link" href="https://github.com/Portal-Launcher/portal-web">它自己的代码仓库</a>中。</li>
+</ul>
+
+<h2>Minecraft</h2>
+<p>你可以在首页试穿的九款玩家皮肤（Steve、Alex、Ari、Efe、Kai、Makena、Noor、Sunny 和 Zuri）是 Minecraft 的默认皮肤，属于 Mojang。</p>
+<p>Minecraft 是 Mojang 的商标。这个网站上的其他名称，比如 Modrinth、CurseForge、Microsoft 和 GitHub，属于它们各自的所有者。</p>
+<p><strong>非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也与 Mojang 或 Microsoft 无关。</strong></p>
+</div></div>

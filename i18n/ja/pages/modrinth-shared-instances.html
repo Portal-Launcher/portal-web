@@ -1,0 +1,64 @@
+source: cf8219fc
+title: ModrinthのShared Instancesとは
+seo: ModrinthのShared Instances：しくみと対応ランチャー
+crumb: guides
+published: 2026-12-19
+ld: faq app
+keywords: modrinth shared instances, shared instances とは, modrinth 共有, modrinth Modパック 共有, prism launcher shared instances, Modパック 同期, Modパック 友達と共有, Mod 同期, packwiz 代わり, modrinth 共有リンク
+description: ModrinthのShared Instancesとは何か、対応しているランチャー、共有されるものとされないもの、zip、共有コード、packwizとの違いを説明します。
+lead: Shared Instances（共有起動構成）は、1つのModパックをグループ全員で同じに保つModrinthのサービスです。オーナーが起動構成を共有してアップデートを配信すると、ほかの全員には次に遊ぶときに届きます。このサービスが作られた対象のModrinth Appと、Portal Launcherで使えます。
+group: together
+order: 3
+card: ModrinthのShared Instancesとは
+say: 全員で同じに保たれるパックを支えるサービスと、それに対応したランチャー。
+pic: c-shared
+picalt: 「アップデートを配信」ボタンのある自分のパックと、「今すぐアップデート」ボタンのある、メンバーになっているパック。
+go: /help/share-a-pack|Portalでパックを共有
+end: 最初のパックを共有してみてください。
+next: play-modpacks-with-friends portal-vs-modrinth-app portal-vs-prism-launcher
+---
+<div class="gd">
+<h2>Shared Instancesのしくみ</h2>
+<p>Modrinthは2026年7月24日にこのサービスを発表しました。1人がパックのオーナーになり、Modrinthの名前かリンクでほかの人を招待します。オーナーの側で変更があると、ランチャーはそれがほかの人より進んでいることを表示し、オーナーが変更を配信します。メンバーは新しくなる内容を確認でき、次に遊ぶときにそれを受け取ります。</p>
+<p>メンバーはオーナーの内容を変えられませんが、その上に自分のものを追加できます。全員に無料のModrinthアカウントが必要です。</p>
+<figure class="fig"><div class="shot">{{img c-push sizes="(max-width: 1100px) 92vw, 900px" alt="Portalの共有パックのウィンドウ。バージョン14からの3つの変更が並び、メモの入力欄と、アップデートを4人のメンバーに配信するボタンがあります。"}}</div><figcaption>Portalでは、オーナーはバージョン14から何が変わったかを見て、メモを添え、4人のフレンドに配信します。</figcaption></figure>
+
+<h2>Shared Instancesに対応しているランチャー</h2>
+<div class="compare" role="region" aria-label="ランチャーとShared Instances" tabindex="0"><table>
+<thead><tr><th scope="col">ランチャー</th><th scope="col">Shared Instances</th><th scope="col">共有のための機能</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">Portal Launcher</th><td>対応</td><td>共有パック。CurseForgeの検索も内蔵</td></tr>
+<tr><th scope="row">Modrinth App</th><td>対応</td><td>共有パック。このサービスが作られた対象のランチャー</td></tr>
+<tr><th scope="row">Prism Launcher 12</th><td>非対応</td><td>パックをファイルとしてエクスポート。GitHubにShared Instancesへの要望あり</td></tr>
+<tr><th scope="row">CurseForgeアプリ</th><td>非対応</td><td>プロファイルをコードかファイルで共有。中身はコピー</td></tr>
+<tr><th scope="row">GDLauncher</th><td>非対応</td><td>コピー用のコードを共有。1日か7日で期限切れ</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026年12月に確認しました。Portalから共有したパックはModrinth Appで開け、その逆もできます。</p>
+
+<h2>共有されるもの、されないもの</h2>
+<dl class="points">
+<div><dt>Modとリソースパック</dt><dd>オーナーと完全に同じバージョンです。オーナーがオフにしているModは含まれません。</dd></div>
+<div><dt>MinecraftとModローダー</dt><dd>どちらも同じバージョンが、メンバーごとに用意されます。</dd></div>
+<div><dt>設定ファイル（オーナーが選んだ場合）</dt><dd>Portalでは「設定ファイルを共有」をオンにします。</dd></div>
+<div><dt>Modrinthの外から来たファイル</dt><dd>パックと一緒に一度だけアップロードされます。Modrinthが確認していないファイルなので、メンバーには先に確認が入ります。</dd></div>
+<div><dt>ワールドは含まれない</dt><dd>ワールドはそれぞれのものです。同じワールドで遊ぶには、別にサーバーか、公開したワールドが必要です。</dd></div>
+<div><dt>キー割り当ては含まれない</dt><dd>操作設定とビデオ設定は、プレイヤーそれぞれのものが残ります。</dd></div>
+</dl>
+
+<h2>Shared Instancesかpackwizか</h2>
+<p><a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a>は、パックを自分でホストするファイルとして管理するコマンドラインツールで、MultiMCとそれをベースにしたランチャーで動くアップデーターがあります。パックをGitで管理したいパック製作者に向いています。Shared Instancesはホスティングもコマンドラインも要らないので、フレンドのグループにはこちらのほうが簡単です。</p>
+
+<h2>よくある質問</h2>
+<h3>Prism LauncherはModrinthのShared Instancesに対応している？</h3>
+<p>いいえ。2026年12月にリリースされたPrism Launcher 12.0.0の時点では対応していません。Prism LauncherをベースにしたPortal Launcherは対応しています。<a class="link" href="/portal-vs-prism-launcher">PortalとPrism Launcherの比較</a></p>
+<h3>Shared Instancesは無料？</h3>
+<p>Modrinthの発表に料金の記載はなく、パックの共有にも参加にも、必要なのは無料のModrinthアカウントだけです。Portalも無料です。</p>
+<h3>Shared InstancesにCurseForgeのModを入れられる？</h3>
+<p>はい、Portalからなら入れられます。ModrinthにないModはパックと一緒に一度だけアップロードされ、追加される前にメンバーに確認が入ります。</p>
+<h3>招待リンクを開くとどうなる？</h3>
+<p><code>modrinth.com/share</code>のリンクを開くと、招待が表示されます。Portalでは、どこにでも貼り付ければ、そのパックをインストールするか聞かれます。<a class="link" href="/help/join-a-pack">パックに参加する</a></p>
+
+<section class="srcs"><h2 class="srcs__h">出典</h2>
+<p><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Modrinthの発表</a>、<a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a>と<a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">この機能への要望</a>、<a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">CurseForgeのプロファイルの共有についての説明</a>、<a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">GDLauncherの起動構成の共有についての説明</a>。</p></section>
+</div>

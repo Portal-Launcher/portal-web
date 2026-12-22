@@ -1,0 +1,56 @@
+source: 759867a5
+title: Portalについて
+seo: Portal Launcherと、それを作っている人について
+keywords: 作者, 開発者, 誰が作った, 制作者, zambied, 連絡先, メール, お問い合わせ, オープンソース, 無料, 寄付, 会社, discord
+ld: person
+description: Portal Launcherを誰が作っているか、なぜ作ったか、プロジェクトへの連絡方法、コードとライセンスの場所。
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Portalについて</h1>
+<p class="lead">Portal Launcherは、{{os.names}}向けの無料・オープンソースのMinecraftランチャーです。作っているのは私、Tinsley Deversです。</p>
+</div>
+<div class="wrap letters"><div class="legal letter">
+<h2>作った理由</h2>
+<p>以前は、フレンドとModパックを遊ぶといえば、zipを送り合うか、全員が手作業でアップデートしてバージョンが合っていることを祈るかでした。同じワールドに入るまでに、夜の半分が過ぎていました。</p>
+<p>Portalはそこから始まりました。1人がパックを変えれば、ほかの全員には次に「プレイ」を押したときにその変更が届きます。<a class="link" href="/play-modpacks-with-friends">共有パックのしくみ</a></p>
+<p>ほかの機能も、面倒なところはランチャーがやるべきだという同じ考えから育ちました。{{#accounts}}フレンドは、サーバーなしで自分のワールドに入ってこられます。{{/accounts}}ゲームがクラッシュしたら、理由とボタンが出ます。Modのアップデートがうまくいかなければ、元に戻せます。<a class="link" href="/features">Portalでできることすべて</a></p>
+
+<h2>作っている人</h2>
+<p>ネットではZambieDと名乗っています。MinecraftのModも作っていて、<a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a>と<a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>で公開しています。</p>
+<p>Portalは個人のプロジェクトです。広告も有料プランもなく、買うものもありません。コードはGPL-3.0で公開しているので、何をしているかを自分の目で確かめられます。<a class="link" href="https://github.com/{{config.repo}}">ソースコードを読む</a></p>
+
+<h2>ベースにしているもの</h2>
+<p>Portalのベースは、PolyMCとMultiMCの流れをくむ<a class="link" href="https://prismlauncher.org">Prism Launcher</a>です。ここにあるものすべての土台には、これらのプロジェクトが何年もかけて重ねてきた丁寧な仕事があります。Portalはそれらとは別のプロジェクトで、Prism Launcherプロジェクトの公認を受けたものではなく、提携もしていません。<a class="link" href="/credits">クレジットとライセンス</a></p>
+
+<h2 id="contact">連絡方法</h2>
+<ul>
+<li><strong>ほかのプレイヤーと話す。</strong><a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>に参加してください。</li>
+<li><strong>質問、バグ、アイデア。</strong><a class="link" href="https://github.com/{{config.repo}}/issues">GitHubでIssue</a>を作成してください。Issueは公開されるので、個人的な情報は書かないでください。<a class="link" href="/help/get-help">送る内容</a></li>
+<li><strong>非公開にしたいこと。</strong><a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>にメールしてください。データについての質問、アカウントの問題など、公開のIssueに書きたくないことは何でもどうぞ。</li>
+<li><strong>セキュリティの問題。</strong>GitHubの<a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a>ページから非公開で報告するか、上のアドレスにメールしてください。公開のIssueには書かないでください。</li>
+</ul>
+<p>Portalの問題は、Prism LauncherのコミュニティではなくPortalのほうに知らせてください。向こうでは直せません。</p>
+
+<h2 id="signing">コード署名</h2>
+{{#config.signPath}}<p>無料のコード署名は<a class="link" href="https://about.signpath.io">SignPath.io</a>が提供し、証明書は<a class="link" href="https://signpath.org">SignPath Foundation</a>が発行しています。どのファイルに署名するか、リリースをどうビルドするか、私が各リリースをどう承認するかは、<a class="link" href="/code-signing">コード署名ポリシー</a>にあります。</p>{{/config.signPath}}
+{{^config.signed}}<p>リリースにはまだ署名がないため、Windows SmartScreenはインストーラーを実行する前に確認してきます。ただし、今でも名前より確かなものを確認できます。1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開の場でビルドされ、各ファイルにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
+{{#config.signed}}<p>1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開の場でもビルドされ、各ファイルにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
+</div>
+<aside class="facts" aria-label="Portalの概要">
+<dl>
+<div><dt>バージョン</dt><dd><a class="link" href="/changelog">{{release.version}}</a>、{{release.day}}</dd></div>
+<div><dt>価格</dt><dd>無料、広告なし</dd></div>
+<div><dt>ライセンス</dt><dd><a class="link" href="https://github.com/{{config.repo}}">GPL-3.0、オープンソース</a></dd></div>
+<div><dt>対応OS</dt><dd>{{os.names}}</dd></div>
+</dl>
+<ul>
+<li><a class="link" href="/download">ダウンロード</a></li>
+<li><a class="link" href="/press">プレスキットとロゴ</a></li>
+<li><a class="link" href="/credits">クレジットとライセンス</a></li>
+<li><a class="link" href="/privacy">プライバシー</a></li>
+{{#config.signPath}}<li><a class="link" href="/code-signing">コード署名ポリシー</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">アカウントのルール</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}/releases">すべてのリリース</a></li>
+</ul>
+</aside></div>

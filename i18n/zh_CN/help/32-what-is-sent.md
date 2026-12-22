@@ -1,0 +1,114 @@
+source: 3766beb0
+title: Portal 会发送什么，发给谁
+seo: Portal Launcher 会发送什么，发给谁
+section: 帮助与安全
+description: 启动器会连接的每一个地方、每个地方会知道什么、你的好友能看到什么，以及如何关掉可选的部分。
+keywords: 隐私, 遥测, 追踪, 数据统计, 数据收集, 网络, 连接地址, 防火墙, 联网地址, 间谍软件, 在线状态, 好友能看到什么, token, 令牌, 密码, cloudflare, 开源, minecraft 启动器 隐私, telemetry
+---
+Portal 没有广告，也没有第三方统计。{{^accounts}}没有任何东西会记录你点了什么，或把它报告给 Portal 的开发者。{{/accounts}}{{#accounts}}没有 [Portal 账户](/help/portal-account)时，没有任何东西会记录你做了什么，或把它报告给 Portal 的开发者。有了账户，你的游戏统计会随账户保存，直到你把它关掉：[Portal 账户服务](#the-portal-account-service)一节说明了这意味着什么。{{/accounts}}
+
+Portal 确实需要和其他计算机通信才能工作，而且有一样东西会在不另外询问你的情况下分享给其他人：你登录 Modrinth 后，你的 Modrinth 好友能看到 Portal 开着，以及你正在玩的实例的名字。[你的好友能看到什么](#what-your-friends-can-see)一节说明了如何关掉它。
+
+下面的表格列出了启动器会连接的所有地方，以 2.1.0 版本为准。
+
+## 只要 Portal 开着
+
+| 谁 | 地址 | 做什么 |
+|---|---|---|
+| Prism Launcher 的服务器 | `meta.prismlauncher.org` | Minecraft、Mod 加载器和 Java 的版本列表。 |
+| Prism Launcher 的服务器 | `i18n.prismlauncher.org` | 翻译列表，每次 Portal 启动时获取。 |
+| GitHub | `api.github.com`、`github.com` | 检查 Portal 有没有新版本，并下载它。 |
+| Modrinth | `api.modrinth.com`、`cdn.modrinth.com` | 搜索和下载 Mod 与整合包，并询问你的哪些 Mod 有更新。 |
+| CurseForge | `api.curseforge.com`、`edge.forgecdn.net`、`mediafilez.forgecdn.net` | 同上，针对 CurseForge。 |
+| 项目图片所在的网站 | 任何地址 | “发现”里的项目页面会显示作者写的介绍。介绍里的图片从作者放置它们的地方加载，视频来自 YouTube 或 Vimeo。 |
+
+询问更新，就意味着告诉 Modrinth 和 CurseForge 你有哪些 Mod 文件。你可以在 **设置** 的 **Mod 和整合包** 下关掉启动时的检查，在 **常规** 下关掉 Portal 自身的更新检查。
+
+## 登录和游戏时
+
+| 谁 | 地址 | 做什么 |
+|---|---|---|
+| Microsoft | `login.microsoftonline.com`、`user.auth.xboxlive.com`、`xsts.auth.xboxlive.com` | 让你登录。你在浏览器里的 `microsoft.com/link` 上输入代码。 |
+| Mojang | `api.minecraftservices.com`、`sessionserver.mojang.com`、`textures.minecraft.net` | 确认这个账户拥有游戏，获取你的玩家名、皮肤和披风。 |
+| Mojang | `piston-meta.mojang.com`、`resources.download.minecraft.net`、`libraries.minecraft.net`、`s3.amazonaws.com` | 下载游戏及其所需的 Java。最后一个地址存放着很老的版本的声音和语言文件。 |
+| 版本列表里写明的下载服务器 | 各不相同 | Mod 加载器从其开发者自己的服务器获取。你自己从 Eclipse Temurin 或 Azul Zulu 选择的 Java 也是如此。 |
+| Prism Launcher 的服务器 | `files.prismlauncher.org` | 旧的 Forge 库，仅用于 Minecraft 1.5.2 及更早版本。 |
+| 你服务器列表里的服务器 | 它们各自的地址 | 显示它们是否在线，和游戏本身的做法一样。 |
+
+Minecraft 运行起来之后，游戏和它的 Mod 会自己建立连接，比如连到你加入的服务器。那些不是 Portal 的连接。
+
+## 只在你使用该功能时
+
+| 谁 | 地址 | 什么时候 |
+|---|---|---|
+| Modrinth | `api.modrinth.com`、`shared-instances.modrinth.com` | 如果你登录了 Modrinth：你的好友列表、一条传递谁在线的实时连接，以及共享整合包。 |
+| 整合包文件里列出的地址 | 通常是 `cdn.modrinth.com` | `.mrpack` 文件会写明其中每个文件从哪里下载。不是来自 Modrinth 的整合包文件可能会写其他地址。 |
+| 日志分享网站 | `api.mclo.gs`，除非你选了别的 | 只在你对某份日志按下 **上传**，并且 Portal 询问过你之后。**设置** 的 **网络** 下可以把它换成 0x0.st、hst.sh 或 paste.gg。 |
+| 你提供的地址 | 那个地址 | 当你通过链接添加皮肤，或通过链接创建实例时。 |
+| Modrinth | `api.modrinth.com` | 如果某个实例开着[运行加速](/help/runtime-boost)：询问哪些性能 Mod 适合，并下载它们。 |
+| Discord，在你自己的电脑上 | 没有地址 | 只在你打开 **在 Discord 上显示我正在游戏** 时。Portal 与你电脑上的 Discord 应用通信，而不是与 Discord 的服务器通信。 |
+| Mojang | `launchercontent.mojang.com` | 首次设置期间：最新 Minecraft 版本的图片，来自 Mojang 的更新日志。 |
+| Microsoft | `aka.ms` | 设置期间，如果选中了 **Visual Studio Runtime**：安装程序会下载 Microsoft 的 Visual C++ 运行库。 |
+
+[经典窗口](/help/find-your-way#the-classic-window)有几个主窗口没有的功能。如果你在那里使用它们，Portal 还会连接 Imgur（`api.imgur.com`）来上传截图，以及 Feed The Beast、ATLauncher 和 Technic（`api.feed-the-beast.com`、`dist.creeper.host`、`api.atlauncher.com`、`download.nodecdn.net`、`api.technicpack.net`）来浏览和安装它们的整合包。
+
+## 你的好友能看到什么
+
+这一点在你登录 Modrinth 之后才适用。没有登录 Modrinth，谁也看不到任何东西。
+
+- **Portal 开着。** 只要你处于登录状态，就一直可见。
+- **你正在玩的实例的名字。** 默认开启。在 **设置** 的 **分享与隐私** 下关掉 **我在玩什么**。之后好友只能看到你在线。
+
+如果完全不想被看到，就退出 Modrinth 登录，在“好友”页面或 **设置** 的 **账户** 下都可以。
+
+## Portal 往游戏里加了什么
+
+你开始游戏时，Portal 会给 Minecraft 附上一个它自己的小助手。它读取多人游戏里的玩家列表，好让“好友”页面显示你遇到过的人。它只在你的电脑上读取，不会自己建立任何连接。{{#accounts}}
+
+在你的游戏统计开着时，第二个助手会向你正在玩的服务器询问你的统计数据，方式和游戏自己的“统计信息”画面一样：加入后大约一分钟问一次，之后每 2 小时问一次。它只和那台服务器通信。见[你的年度回顾](/help/your-year#on-servers)。{{/accounts}}
+
+## 你的 Microsoft 账户
+
+Portal 永远看不到你的密码。你在浏览器里 Microsoft 自己的页面上登录，然后 Microsoft 交给 Portal 一个令牌（token）。令牌保存在你的电脑上，在启动器的数据文件夹里。
+
+## 你的 Modrinth 账户
+
+同样在浏览器里登录。令牌保存在数据文件夹的 `portallauncher.cfg` 中，只会发送给 Modrinth 自己的服务器。
+
+## 更改 Portal 连接的地方
+
+**设置** 的 **网络** 下有代理设置，还可以更改版本列表服务器、游戏资源服务器，以及日志上传到哪里。除非你清楚自己为什么要改，否则别动这些服务器地址。
+{{#accounts}}
+
+## Portal 账户服务
+
+你的 [Portal 账户](/help/portal-account)存放在 Portal 自己的一项服务上，地址是 `api.portallauncher.com`。它运行在 Cloudflare 上。下面是它会知道什么、会保存什么。
+
+| 什么 | 详细说明 |
+|---|---|
+| 你是谁 | 你的 Minecraft ID 和名字。没有密码，也没有电子邮件地址。在启动器里，你的 Microsoft 和 Minecraft 登录信息永远不会发给 Portal。如果你在网站上用 Microsoft 登录，Microsoft 会给 Portal 一份只能用于 Xbox Live 的登录凭据。Portal 只用它一次，用来得知你的 Minecraft ID，并且不会保存它。 |
+| 每日上报 | 启动器每天报告一次它运行在哪个操作系统上、是哪个 Portal 版本。Portal 从中保留不带名字的每日总数：活跃账户和新账户、操作系统和启动器版本。如果你{{^release.asksHelp}}保留游戏统计{{/release.asksHelp}}{{#release.asksHelp}}帮助改进 Portal{{/release.asksHelp}}，你的 Portal 版本和你连接时所在的国家也会和它们一起保存。 |
+| 已登录的设备 | 启动器给每台设备起的名字，以及它上次使用的时间。登录令牌只以哈希值的形式存储。不存储 IP 地址。 |
+| 好友 | 你的好友、好友请求和屏蔽列表。邀请保留 30 分钟，加入整合包的邀请保留 7 天。 |
+| 好友能看到什么 | 你是否在线、你在玩什么，除非你关掉 **Show friends what I'm doing**（向好友显示我在做什么）。 |
+| 开放的世界 | 有一个世界开着、谁正在加入它，只在它开着期间。Portal 不保存它的地址，游戏本身也不经过 Portal。 |
+| 你同步的内容 | 你选择在多台电脑之间保持一致的设置和列表。 |
+| Modrinth | 如果你连接了它：你的 Modrinth ID 和名字。登录凭据只用一次，用来向 Modrinth 询问它属于谁，并且不会保存。 |
+{{^release.asksHelp}}| 游戏统计 | 新账户默认开启，直到你把它关掉：每个游戏时段的时间和时长、整合包及其 Mod、它是怎么结束的、你加入过的公共服务器和一起玩的好友、Minecraft 自己对你的世界和服务器的计数、你使用了 Portal 的哪些功能，以及你的电脑是什么类型。还有游戏启动花了多久、分配了多少内存和哪个 Java、你截了多少张图，以及一个游戏时段里还有多少其他人。每个实例的：Minecraft 版本、加载器、Mod、资源包和光影包的数量，以及启用的光影。崩溃时的：退出代码、崩溃报告指认的 Mod，以及“修复”是否奏效。从不包括世界名称、种子、坐标或聊天内容。见[你的年度回顾](/help/your-year)。 |
+{{/release.asksHelp}}{{#release.asksHelp}}| 游戏统计 | 新账户默认开启，直到你把它关掉：每个游戏时段的时间和时长、整合包及其 Mod、你加入过的公共服务器和一起玩的好友，以及 Minecraft 自己对你的世界和服务器的计数。还有游戏启动花了多久、你截了多少张图，以及一个游戏时段里还有多少其他人。每个实例的：Minecraft 版本、加载器、Mod、资源包和光影包的数量，以及启用的光影。从不包括世界名称、种子、坐标或聊天内容。见[你的年度回顾](/help/your-year)。 |
+| 帮助改进 Portal 的内容 | 只有在你同意之后才有，在首次设置时或在“设置”里：你每天用了 Portal 的各项功能多少次、你的电脑是什么样的（系统、内存、处理器核心数、显卡品牌、屏幕，以及分配给游戏的内存和 Java）、每个游戏时段是怎么结束的；崩溃时还有：发生的时间、Minecraft 版本、加载器、退出代码、崩溃报告指认的 Mod，以及“修复”是否奏效。从不包括文件、日志或聊天内容。 |
+{{/release.asksHelp}}
+互相加入对方世界的好友是直接连接的，所以能看到彼此的 IP 地址。如果无法直接连接，启动器可能会使用由 Cloudflare 运行的中继。
+
+Portal 只有一位管理员，就是开发它的人。管理员能看到名字、谁在线、在玩什么、哪些世界开着，以及每位玩家的统计。搜索某个人、打开其账户、查看其统计，每一项都会记录到日志中。
+
+所有这些你都能查看、下载和删除。见[下载或删除你的账户数据](/help/account-data)。
+{{/accounts}}
+
+## 这个网站
+
+这个网站不运行任何追踪器。它的字体、图片和声音都来自网站本身。你选的颜色和主题只记在你自己的浏览器里，别处都不会有。{{#accounts}}如果你在网站上登录，它会为这次登录保存一个 Cookie，页面自己的脚本无法读取它；如果你选择了语言，还会再保存一个记录语言的 Cookie。{{/accounts}}{{^accounts}}它唯一的 Cookie 保存你选择的语言，而且只在你选择了语言时才有。{{/accounts}}更多内容见[隐私页面](/privacy)。
+
+## 阅读代码
+
+Portal 是开源软件，采用 GPL-3.0 许可证。以上所有内容都可以在[源代码](https://github.com/{{config.repo}})中核实。
