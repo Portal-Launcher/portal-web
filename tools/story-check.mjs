@@ -14,8 +14,8 @@ const root = process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), ".
     [
       "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
       "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-      "/usr/bin/microsoft-edge",
       "/usr/bin/google-chrome",
+      "/usr/bin/microsoft-edge",
     ].find(existsSync),
   TYPES = {
     ".html": "text/html",
@@ -50,15 +50,20 @@ const browser = spawn(
     "--disable-extensions",
     "--disable-sync",
     "--enable-unsafe-swiftshader",
+    // a build machine has no room for the browser's sandbox, and the only page it opens is our own
+    ...(process.env.CI ? ["--no-sandbox", "--disable-dev-shm-usage"] : []),
     "about:blank",
   ],
-  { stdio: "ignore" },
+  { stdio: ["ignore", "ignore", "pipe"] },
 );
+// what the browser said last, for when it does not start
+let said = "";
+browser.stderr.on("data", (d) => (said = (said + d).slice(-3000)));
 // it goes when this does, however this ends
 process.on("exit", () => browser.kill());
 process.on("uncaughtException", async (e) => {
   console.error(e);
-  await Promise.race([send("Browser.close"), wait(2000)]).catch(() => {});
+  if (page) await Promise.race([send("Browser.close"), wait(2000)]).catch(() => {});
   process.exit(1);
 });
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => process.exit(1));
@@ -70,7 +75,10 @@ for (let i = 0; i < 200 && !page; i++) {
     .then((l) => l.find((t) => t.type === "page"))
     .catch(() => null);
 }
-if (!page) throw new Error("The browser did not start");
+if (!page) {
+  console.error(`${exe} did not start\n${said}`);
+  process.exit(1);
+}
 const ws = new WebSocket(page.webSocketDebuggerUrl),
   asked = new Map();
 await new Promise((ok) => (ws.onopen = ok));
