@@ -238,7 +238,9 @@ const KEYS = ["friends:list", "incoming:list", "outgoing:list", "imported:list",
 function lists(data) {
   const all = shaped(data, ...KEYS);
   for (const key of ["friends", "incoming", "outgoing", "imported", "blocked"])
-    all[key] = all[key].map((one) => (one.name ? one : { ...one, name: `Minecraft player ${String(one.id ?? one.remote ?? "").slice(-4)}` }));
+    all[key] = all[key].map((one) =>
+      one.name ? one : { ...one, name: `Minecraft player ${String(one.id ?? one.remote ?? "").slice(-4)}` },
+    );
   return all;
 }
 // `quiet` is a refresh nobody asked for.
