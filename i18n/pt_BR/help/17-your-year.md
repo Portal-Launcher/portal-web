@@ -1,4 +1,4 @@
-source: 2fd8fc04
+source: 37e007ab
 title: Seu ano: estatísticas de jogo
 seo: Suas estatísticas do Minecraft no Portal Launcher
 section: Seu jogo
@@ -66,7 +66,7 @@ Isso não tem nada a ver com as suas estatísticas de jogo: uma coisa pode estar
 - **No launcher:** **Configurações**, depois **Conta**, depois **Ajudar a melhorar o Portal**.
 - **Neste site:** **Help make Portal better** (Ajudar a melhorar o Portal) na [página da sua conta](/account), em **Privacy** (Privacidade).
 
-Uma conta de antes de o Portal fazer essa pergunta tinha uma chave só para as duas coisas, e mantém o que você escolheu com ela. Se você nunca mexeu nessa chave, a pergunta ainda será feita a você.
+Uma conta de antes de o Portal fazer essa pergunta tinha uma chave só para as duas coisas, e continua com o que ela dizia. Se essa chave estava ligada, isso conta como o seu sim, mesmo que você nunca tenha mexido nela.
 
 {{/release.asksHelp}}## Excluir o que foi coletado
 

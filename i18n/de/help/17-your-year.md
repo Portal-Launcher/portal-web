@@ -1,4 +1,4 @@
-source: 2fd8fc04
+source: 37e007ab
 title: Dein Jahr: Spielstatistiken
 seo: Deine Minecraft-Statistiken in Portal Launcher
 section: Dein Spiel
@@ -66,7 +66,7 @@ Mit deinen Spielstatistiken hat das nichts zu tun: Beides kann ohne das andere a
 - **Im Launcher:** **Einstellungen**, dann **Konto**, dann **Portal besser machen**.
 - **Auf dieser Website:** **Help make Portal better** (Portal besser machen) auf [deiner Kontoseite](/account), unter **Privacy** (Datenschutz).
 
-Ein Konto aus der Zeit, bevor Portal danach fragte, hatte einen einzigen Schalter für beides und behält, was du damit gewählt hast. Hast du diesen Schalter nie angerührt, wirst du noch gefragt.
+Ein Konto aus der Zeit, bevor Portal danach fragte, hatte einen einzigen Schalter für beides und macht mit dem weiter, was er gesagt hat. War dieser Schalter eingeschaltet, zählt das als dein Ja, auch wenn du ihn nie angerührt hast.
 
 {{/release.asksHelp}}## Löschen, was gesammelt wurde
 

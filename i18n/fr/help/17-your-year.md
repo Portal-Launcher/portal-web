@@ -1,4 +1,4 @@
-source: 2fd8fc04
+source: 37e007ab
 title: Votre année : les statistiques de jeu
 seo: Vos statistiques Minecraft dans Portal Launcher
 section: Votre jeu
@@ -66,7 +66,7 @@ Cela n’a rien à voir avec vos statistiques de jeu : l’un peut être activ�
 - **Dans le launcher :** **Paramètres**, puis **Compte**, puis **Aider à améliorer Portal**.
 - **Sur ce site :** **Help make Portal better** (Aider à améliorer Portal) sur [la page de votre compte](/account), sous **Privacy** (Confidentialité).
 
-Un compte créé avant que Portal pose la question avait un seul interrupteur pour les deux, et garde ce que vous aviez choisi avec. Si vous n’avez jamais touché à cet interrupteur, la question doit encore vous être posée.
+Un compte créé avant que Portal pose la question avait un seul interrupteur pour les deux, et continue avec ce qu’il disait. Si cet interrupteur était activé, cela compte comme votre oui, même si vous n’y avez jamais touché.
 
 {{/release.asksHelp}}## Supprimer ce qui a été réuni
 
