@@ -25,4 +25,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       # contrast for every accent in both themes, the search box, and the built pages
       - run: npm test
+      # the opening story, played in a real browser at eight sizes
+      - run: npm run test:story
       - run: npm audit --omit=dev

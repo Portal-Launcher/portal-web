@@ -13,7 +13,15 @@ QtObject {
         return { userId: id, name: name, avatar: face(f), presence: presence, playing: playing, instanceId: instanceId, inviteId: "", packId: "",
             server: server, since: since, lastSeen: lastSeen ? Date.now() - lastSeen * 3600000 : 0, minecraftName: name, minecraftUuid: "", friendSince: Date.now() - 86400000 * 200, gone: false }
     }
-    property var all: faces.length === 0 ? [] : [
+    // -1: the usual mix of packs. 0 to 4: one evening in one pack, with that many friends in it, in the order they arrive.
+    property int cast: -1
+    // false: each of them has only just arrived
+    property bool settled: true
+    // the name of the instance whose game is up
+    property string running: ""
+    property var evening: [["u1", "Novaa", "ari", 84], ["u2", "KelpForest", "kai", 51], ["u3", "brickmason_", "efe", 23], ["u8", "Juniper", "alex", 6]].map((p, i) =>
+        i < cast ? person(p[0], p[1], p[2], "playing", "Cherry Valley SMP", "cherry-valley", "Cherry Valley", settled ? p[3] : 0, 0) : person(p[0], p[1], p[2], "offline", "", "", "", 0, 3 + i))
+    property var all: faces.length === 0 ? [] : cast >= 0 ? evening : [
         person("u1", "Novaa", "ari", "playing", "Cherry Valley SMP", "cherry-valley", "Cherry Valley", 84, 0),
         person("u2", "KelpForest", "kai", "playing", "Cherry Valley SMP", "cherry-valley", "Cherry Valley", 51, 0),
         person("u3", "brickmason_", "efe", "playing", "Cogs & Copper", "cogs-and-copper", "", 23, 0),

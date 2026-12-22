@@ -436,7 +436,7 @@ function stamps() {
             .map((f) => [f, hash(readFileSync(join(src, dir, f)))]),
         )
       : {};
-  return { sound: of("sound"), skins: of("skins"), look: of("img", (f) => f.startsWith("look-")) };
+  return { sound: of("sound"), skins: of("skins"), valley: of("valley"), look: of("img", (f) => f.startsWith("look-")) };
 }
 async function code() {
   const outdir = join(dist, "a");
@@ -463,7 +463,7 @@ async function code() {
     target: ["es2022", "chrome111", "safari16.2", "firefox121"],
     entryNames: "[name]-[hash]",
     chunkNames: "chunk-[hash]",
-    external: ["/img/*", "/static/*"],
+    external: ["/img/*", "/valley/*", "/skins/*", "/static/*"],
     logLevel: "warning",
     plugins: [assets],
     define: {
@@ -506,7 +506,7 @@ export async function run() {
   if (!built) rmSync(dist, { recursive: true, force: true, maxRetries: 8, retryDelay: 120 });
   mkdirSync(dist, { recursive: true });
   built = serve;
-  for (const d of ["fonts", "sound", "skins", "static"])
+  for (const d of ["fonts", "sound", "skins", "static", "valley"])
     if (existsSync(join(src, d))) cpSync(join(src, d), join(dist, d), { recursive: true });
   if (existsSync(join(src, "root"))) cpSync(join(src, "root"), dist, { recursive: true });
   // a page that waits for a part of the site that is off does not have its share picture out before it
@@ -569,6 +569,8 @@ export async function run() {
   base.github = gh && {
     ...gh,
     starsText: count(gh.stars),
+    // a count is shown once it says something good
+    starry: gh.stars >= 25,
     downloadsText: count(gh.downloads),
     repo: `https://github.com/${config.repo}`,
   };
@@ -1022,6 +1024,9 @@ export async function run() {
     ].join("\n"),
   );
   mkdirSync(join(dist, "img"), { recursive: true });
+  // a picture can also be asked for by a stylesheet
+  const styles = readdirSync(join(src, "css")).map((f) => readFileSync(join(src, "css", f), "utf8"));
+  for (const [, name] of styles.join("\n").matchAll(/url\("?\/img\/([\w-]+?)(?:-\d+)?\.(?:avif|webp)/g)) usedImg.add(name);
   for (const f of readdirSync(join(src, "img"))) {
     const name = f.replace(/(-\d+)?\.(avif|webp)$/, "");
     if (usedImg.has(name) || name.startsWith("look-")) cpSync(join(src, "img", f), join(dist, "img", f));
@@ -1034,6 +1039,8 @@ export async function run() {
       .join("\n")}\n</urlset>\n`,
   );
   const broken = links();
+  for (const u of new Set([...styles.join("\n").matchAll(/url\("?(\/(?:img|valley|skins|static)\/[^)"?]+)/g)].map((m) => m[1])))
+    if (!existsSync(join(dist, u))) broken.push(`a stylesheet asks for ${u}`);
   for (const b of broken) console.warn("broken link:", b);
   if (broken.length && !serve) throw new Error(`${broken.length} broken links`);
   console.log(`built ${urls.length} pages in ${Date.now() - t0} ms`);

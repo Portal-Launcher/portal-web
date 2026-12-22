@@ -22,7 +22,7 @@
 .bar__tool .face.is-head img { opacity: 1; } .bar__tool .face.is-head .face__letter { visibility: hidden; }
 .bar__tool .on { display: none; } [aria-pressed="true"] > .on { display: block; } [aria-pressed="true"] > .off { display: none; }
 .bar .btn { margin-left: 8px; }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .bar__nav a:not(.keep), .bar__tool > span:not(.face) { display: none; }
   .brand { margin-right: 4px; } .bar__nav a { padding: 0 9px; } .bar__tool { width: 38px; justify-content: center; padding: 0; height: 38px; }
   .bar .btn { margin-left: 4px; }
@@ -85,7 +85,7 @@
 .foot__end::before { content: ""; position: absolute; inset: 0 var(--gutter) auto; height: 1px; background: var(--line); }
 
 /* a finger gets 44 pixels */
-@media (max-width: 760px) and (min-width: 400px) { .bar__tool { width: 44px; height: 44px; } }
+@media (max-width: 860px) and (min-width: 400px) { .bar__tool { width: 44px; height: 44px; } }
 @media (pointer: coarse) { .foot a { min-height: 44px; } }
 .foot { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 /* the footer keeps the wordmark on a phone: there is room for it there, unlike the bar */
