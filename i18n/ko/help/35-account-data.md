@@ -1,4 +1,4 @@
-source: ab5f21a8
+source: a0051edf
 title: 계정 데이터 다운로드하거나 삭제하기
 seo: Portal Launcher 데이터 다운로드하거나 삭제하기
 section: 도움말과 안전
@@ -6,7 +6,7 @@ description: Portal이 내 계정에 대해 저장하는 모든 것을 파일 �
 keywords: 계정 삭제, 회원 탈퇴, 탈퇴, 계정 해지, 내 데이터 삭제, 지우기, 내 데이터 다운로드, 데이터 내보내기, 개인정보 열람, 데이터 요청, gdpr, 잊힐 권리, 통계 삭제, 저장되는 정보
 needs: accounts
 ---
-여기 나오는 것은 모두 [내 계정 페이지](/account#data)의 **Your data**(내 데이터)에 있어요. 웹사이트에 로그인해야 해요. [내 Portal 계정](/help/portal-account#sign-in-to-the-website)을 보세요.
+여기 나오는 것은 모두 [내 계정 페이지](/account#data)의 **Your data**(내 데이터)와 **Delete account**(계정 삭제)에 있어요. 웹사이트에 로그인해야 해요. [내 Portal 계정](/help/portal-account#sign-in-to-the-website)을 보세요.
 
 ## 저장된 것 보기
 

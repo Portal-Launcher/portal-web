@@ -1,4 +1,4 @@
-source: ec003733
+source: 60b84af2
 title: 隐私
 changed: 2026-12-22
 keywords: 隐私, 隐私政策, cookie, 跟踪, 追踪, 遥测, 统计分析, 数据, 个人数据, 个人信息, gdpr, 删除我的数据, 导出数据, ip 地址, 谁能看到
@@ -29,7 +29,7 @@ css: pages
 
 <h2>这个网站</h2>
 <p>这个网站是普通的网页。它的字体、图片和声音都由网站本身提供，所以除了它的托管方，没有人知道你来过这里。它不运行任何统计分析。</p>
-{{#accounts}}<p>有一个例外，出现在已登录用户看到的页面上：玩家会以他们的 Minecraft 头像显示，这些图片来自 <a class="link" href="https://mc-heads.net">mc-heads.net</a>，它根据 Mojang 的皮肤绘制头像。你的浏览器按玩家的 Minecraft ID 向它请求每个头像，所以 mc-heads.net 能看到你的 IP 地址，以及显示了哪些头像。除此之外，它不会得知任何信息。在个人资料上，玩家的皮肤也来自那里，披风来自 Mojang 自己的 <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>，你的浏览器还会向 <a class="link" href="https://modrinth.com">Modrinth</a> 请求上面那些整合包的名称和图片。它们各自都能看到你的 IP 地址，以及请求了什么。</p>{{/accounts}}
+{{#accounts}}<p>有一个例外，出现在已登录用户看到的页面上：玩家会以他们的 Minecraft 头像显示，这些图片来自 <a class="link" href="https://mc-heads.net">mc-heads.net</a>，它根据 Mojang 的皮肤绘制头像。在首页上，你自己会站在画面里，你的皮肤也来自那里；请求这张图片时，浏览器还会告知是哪个网站在请求。你的浏览器按玩家的 Minecraft ID 向它请求每个头像，所以 mc-heads.net 能看到你的 IP 地址，以及显示了哪些头像。除此之外，它不会得知任何信息。在个人资料上，玩家的皮肤也来自那里，披风来自 Mojang 自己的 <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>，你的浏览器还会向 <a class="link" href="https://modrinth.com">Modrinth</a> 请求上面那些整合包的名称和图片。它们各自都能看到你的 IP 地址，以及请求了什么。</p>{{/accounts}}
 <p>你的浏览器可以在你自己的设备上为这个网站保存几条小记录：</p>
 <ul>
 <li><code>portal-look</code>：你选择的颜色和主题。</li>
@@ -126,7 +126,7 @@ css: pages
 <tr><td>管理日志</td><td>365 天。</td></tr>
 <tr><td>好友、请求、屏蔽和你同步的内容</td><td>直到你删除它们或删除你的账户。</td></tr>
 <tr><td>你的个人资料、关注和对比</td><td>直到你删除它们或删除你的账户。你在个人资料上替换掉的文字最多会保留一周，这样针对它的举报仍然可以查证。</td></tr>
-<tr><td>关于某人的举报</td><td>直到那个人删除自己的账户。如果你删除自己的账户，你的名字会从你发出的举报中去掉。如果我禁止了某人公开发表内容，只会保留对方的 Minecraft ID，除此之外什么都不保留，这样对方回来时它仍然有效。</td></tr>
+<tr><td>关于某人的举报</td><td>直到那个人删除自己的账户；到那时我还没有看过的举报，会保留到我看过为止。如果你删除自己的账户，你的名字会从你发出的举报中去掉。如果我禁止了某人公开发表内容，只会保留对方的 Minecraft ID，除此之外什么都不保留，这样对方回来时它仍然有效。</td></tr>
 <tr><td>评价</td><td>直到你删除它们或删除你的账户。</td></tr>
 <tr><td>对评价的举报，以及被举报的文字</td><td>直到我作出决定，之后再保留 90 天。如果评价在那之前被撤回，则从举报之日起保留 90 天。它所涉及的账户被删除时，会立即删除。</td></tr>
 <tr><td>你把某人从好友列表里删除、屏蔽了对方、拒绝了对方的请求或撤回了发给对方的请求，只按 ID 记录，这样你在那之前带过来的 Modrinth 好友就不会让对方重新出现</td><td>只在你带过来的 Modrinth 好友还有人在等待时保存，或者直到你删除你的账户。</td></tr>

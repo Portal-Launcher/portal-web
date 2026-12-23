@@ -11,16 +11,15 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
   mix = (a, b, k) => a + (b - a) * k,
   ease = (k) => k * k * (3 - 2 * k),
   calm = matchMedia("(prefers-reduced-motion: reduce)"),
-  tall = () => innerHeight > innerWidth,
   small = () => innerWidth <= 860;
 
-// who, where their house is on the painting (0 to 1), and the light at which they step outside: their lamps go off then (_people.js brings them out)
+// who, where their house is on the painting (0 to 1), how near it is (map.webp), and the light at which they step outside: their lamps go off then (_people.js brings them out)
 const GROUP = [
-    { name: "You", at: [0.665, 0.435], dawn: 2.48 },
-    { name: "Novaa", at: [0.535, 0.475], dawn: 2.75 },
-    { name: "KelpForest", at: [0.762, 0.43], dawn: 2.56 },
-    { name: "brickmason_", at: [0.708, 0.285], dawn: 2.66 },
-    { name: "Juniper", at: [0.664, 0.4], dawn: 2.83 },
+    { name: "You", at: [0.665, 0.435], near: 0.22, dawn: 2.48 },
+    { name: "Novaa", at: [0.535, 0.475], near: 0.18, dawn: 2.75 },
+    { name: "KelpForest", at: [0.762, 0.43], near: 0.29, dawn: 2.56 },
+    { name: "brickmason_", at: [0.708, 0.285], near: 0.25, dawn: 2.66 },
+    { name: "Juniper", at: [0.664, 0.4], near: 0.1, dawn: 2.83 },
   ],
   // the camera at the middle of each part: how close, which spot of the painting, and where on the window it sits
   WIDE = {
@@ -71,16 +70,21 @@ export function night({ bar }) {
     say = $("[data-said]", tale),
     beats = $$("[data-beat]", tale).map((el) => ({ el, name: el.dataset.beat, body: $(".beat__in", el) })),
     valley = new Valley($("[data-valley]")),
+    // The height of the window with a phone's address bar in it. The bar comes and goes whenever the page turns round,
+    // and nothing here may move with it: everything is worked out from this height, never from innerHeight.
+    ruler = stage.appendChild(h("div", { class: "tale__ruler" })),
     // a phone with its bars showing is short: the houses go lower, clear of the words
-    cams = () => (!tall() ? WIDE : innerWidth / innerHeight < 0.52 ? TALL : { ...TALL, join: LOW, push: LOW, play: NEAR, crash: DOWN });
+    cams = () => (V <= W ? WIDE : W / V < 0.52 ? TALL : { ...TALL, join: LOW, push: LOW, play: NEAR, crash: DOWN }),
+    finger = matchMedia("(pointer: coarse)");
   const portal = new Portal($("[data-portal]"), place, { backdrop: [0.043, 0.035, 0.067] });
   // what a press changed: the moment you pressed, or nothing
   const did = { play: 0, push: 0, fix: 0 };
   const presses = Object.fromEntries($$("[data-press]", tale).map((b) => [b.dataset.press, b])),
     lit = [0, 0, 0, 0, 0],
-    cam = { z: 0 };
-  let W = 0,
-    H = 0,
+    cam = {};
+  let W = innerWidth,
+    H = innerHeight,
+    V = innerHeight,
     end = 0,
     hz = 60,
     beatsOf = [],
@@ -101,7 +105,7 @@ export function night({ bar }) {
 
   function place() {
     const w = stage.clientWidth,
-      hh = Math.min(innerHeight, stage.clientHeight),
+      hh = Math.min(ruler.offsetHeight || innerHeight, stage.clientHeight),
       words = [...copy.children],
       pad = 20,
       keep = [
@@ -130,6 +134,7 @@ export function night({ bar }) {
   function measure() {
     W = stage.clientWidth;
     H = stage.clientHeight;
+    V = ruler.offsetHeight || innerHeight;
     const top = tale.getBoundingClientRect().top + scrollY;
     for (const b of beats) {
       // words taller than the window scroll through it before they hold still, so nothing is ever cut off
@@ -156,11 +161,11 @@ export function night({ bar }) {
   }
   // where the page is in the story: which part, and how far through it (0 as its top crosses the middle of the window)
   function where(y) {
-    const mid = y + innerHeight / 2;
+    const mid = y + V / 2;
     let i = beats.length - 1;
     while (i > 0 && mid < beats[i].top) i--;
     const b = beats[i];
-    return [i, i ? clamp((mid - b.top) / b.size) : clamp(y / (b.size - innerHeight / 2))];
+    return [i, i ? clamp((mid - b.top) / b.size) : clamp(y / (b.size - V / 2))];
   }
   // everything that is true at this moment
   function story(y, now) {
@@ -207,10 +212,23 @@ export function night({ bar }) {
     const list = beats.map((b) => c[b.name]),
       // the open part flies in; after it each view holds, and moves over to the next where the two parts meet
       a = list[i],
-      other = p < 0.5 ? list[i - 1] : list[i + 1],
+      // (the flight in goes all the way to the first view, so nothing is left of it to do there)
+      other = p < 0.5 ? (i > 1 ? list[i - 1] : a) : list[i + 1],
       k = !i ? 0 : p < 0.5 ? 0.5 - ease(clamp(p / 0.34)) / 2 : ease(clamp((p - 0.66) / 0.34)) / 2;
     if (!i) return mixCam(a, list[1], ease(clamp(p * 1.05)));
     return other ? mixCam(a, other, k) : a;
+  }
+  // The view eases after a finger: a flick crosses half a part between two frames. A leap to another part is made at once.
+  let view = null,
+    from = 0;
+  function follow(to, i, dt) {
+    if (!view || !finger.matches || calm.matches || Math.abs(i - from) > 1) view = to;
+    else {
+      const k = 1 - Math.exp(-dt / 120);
+      view = to.map((v, n) => (Math.abs(v - view[n]) < 0.0004 ? v : mix(view[n], v, k)));
+    }
+    from = i;
+    return view.some((v, n) => v !== to[n]);
   }
   const mixCam = (a, b, k) => a.map((v, i) => (i ? mix(v, b[i], k) : Math.exp(mix(Math.log(v), Math.log(b[0]), k))));
   function look([z, u, v, x, y]) {
@@ -259,8 +277,16 @@ export function night({ bar }) {
       mute = first ? mute + md : mute + md * (1 - Math.exp(-dt / 260));
       busy = true;
     } else mute = s.crashed ? 1 : 0;
+    const before = lean.map((v) => v.toFixed(3)).join();
     for (const k of [0, 1]) lean[k] += ((calm.matches ? 0 : aim[k]) - lean[k]) * (1 - Math.exp(-dt / 320));
+    if (lean.map((v) => v.toFixed(3)).join() !== before) busy = true;
     tell(s);
+    // how dark it is behind the words, and how far down they reach on a phone, go over from one part to the next
+    const next = clamp(s.i + (s.p < 0.5 ? -1 : 1), 0, beats.length - 1),
+      over = Math.abs(s.p - 0.5) ** 3 * 4,
+      reach = (i) => beats[i].low || 0.3 * H;
+    if (follow([...camera(s.i, s.p), mix(SHADE[s.name], SHADE[beats[next].name], over), mix(reach(s.i), reach(next), over) / H], s.i, dt))
+      busy = true;
     // the water needs thirty pictures a second; a moving page gets every one the screen can show
     if (moved || busy || now - drawn > 32) {
       // only the time between two frames that were both drawn says how the graphics card is doing
@@ -268,14 +294,16 @@ export function night({ bar }) {
       else if (gap < 200) rate(gap);
       drawn = now;
       const t = now / 1000;
-      look(camera(s.i, s.p));
+      look(view);
+      const sway = [lean[0] * 0.014, lean[1] * 0.007];
+      cam.sway = sway;
       Object.assign(valley, {
         tod: s.tod,
         mute,
-        shade: mix(SHADE[s.name], SHADE[beats[clamp(s.i + (s.p < 0.5 ? -1 : 1), 0, beats.length - 1)].name], Math.abs(s.p - 0.5) ** 3 * 4),
+        shade: view[5],
         // on a phone the houses are quieter behind the words, however far down those reach
-        words: (low(s, y) || 0.3 * H) / H,
-        lean: [lean[0] * 0.014, lean[1] * 0.007],
+        words: view[6],
+        lean: sway,
         walk: stroll(t),
         // a flame is never quite still
         on: lit.map((v, k) =>
@@ -286,7 +314,7 @@ export function night({ bar }) {
       });
       valley.draw(t);
       name(s);
-      people?.show(s.name === "dawn" ? part(s.p, 0.17, 0.3) : 0, cam.box, W, H, now);
+      people?.show(s.name === "dawn" ? part(s.p, 0.17, 0.3) : 0, cam.box, W, H, now, sway);
     }
     // with movement turned off, a picture that is finished is left alone until something changes
     if (!calm.matches || busy || (s.push > 0 && s.push < 1)) wake();
@@ -352,15 +380,15 @@ export function night({ bar }) {
     listen.style.visibility = copy.style.visibility;
     for (const b of beats.slice(1)) {
       // words come up out of the dark as they arrive, and leave the same way
-      const at = (y + innerHeight - b.top) / innerHeight,
-        out = (b.top + b.size - y) / innerHeight,
+      const at = (y + V - b.top) / V,
+        out = (b.top + b.size - y) / V,
         v = Math.round(Math.min(part(at, 0.45, 0.8), part(out, 0.76, 0.96)) * 100) / 100;
       if (v !== b.v) {
         b.v = v;
         b.body.style.opacity = v;
       }
     }
-    bar.classList.toggle("is-clear", y < end - innerHeight * 0.9 && !tale.classList.contains("is-lost"));
+    bar.classList.toggle("is-clear", y < end - V * 0.9 && !tale.classList.contains("is-lost"));
     const now = beats[i];
     if (here !== now) {
       here = now;
@@ -401,7 +429,7 @@ export function night({ bar }) {
   // where the words end in the window right now: they rise, hold still, and leave
   const low = ({ i }, y) => {
     const b = beats[i];
-    return b.low && b.low + Math.min(Math.max(b.top - y, Math.min(0, innerHeight - b.high)), b.top + b.size - b.high - y);
+    return b.low && b.low + Math.min(Math.max(b.top - y, Math.min(0, H - b.high)), b.top + b.size - b.high - y);
   };
   const names = GROUP.map((g) => tags.appendChild(h("span", { class: "tag" }, g.name)));
   function name(s) {
@@ -431,11 +459,13 @@ export function night({ bar }) {
         (settled || chosen === k) &&
         (pushing || (s.on[k] && (chosen === k || (s.name === "play" && !k) || (s.name === "join" && k && s.p < 0.97))));
       if (el.classList.toggle("is-on", !!show) || chosen === k) {
-        const [l, t, w, hh] = cam.box;
+        const [l, t, w, hh] = cam.box,
+          // it goes with its house when the view leans
+          [u, v] = GROUP[k].at.map((q, n) => q + cam.sway[n] * (GROUP[k].near - 0.3));
         // a house near the edge of a narrow window keeps its name inside it
         const half = wide[k] + 8,
-          x = clamp(((GROUP[k].at[0] - l) / w) * W, half, W - half);
-        put.push({ el, k, x, half, y: Math.max(under && under + 34, ((GROUP[k].at[1] - t) / hh) * H) });
+          x = clamp(((u - l) / w) * W, half, W - half);
+        put.push({ el, k, x, half, y: Math.max(under && under + 34, ((v - t) / hh) * H) });
       }
     });
     // two names that would touch: the lower one makes room
@@ -504,7 +534,7 @@ export function night({ bar }) {
     const [i, p] = where(scrollY),
       { top, size } = beats[b];
     if (!b ? scrollY > 40 : i !== b || p < 0.4 || p > 0.6)
-      requestAnimationFrame(() => scrollTo({ top: b ? top + size * 0.45 - innerHeight / 2 : 0, behavior: "instant" }));
+      requestAnimationFrame(() => scrollTo({ top: b ? top + size * 0.45 - V / 2 : 0, behavior: "instant" }));
     redo();
   });
   tale.addEventListener("focusout", (e) => {
@@ -567,8 +597,7 @@ export function night({ bar }) {
   // A window that changes shape shows the same thing afterwards, anywhere on the page: what is in its middle, and how
   // far through that the reader is. (A phone's address bar coming and going is not a change of shape.)
   const after = (el) => [...el.parentElement.children].slice([...el.parentElement.children].indexOf(el) + 1),
-    parts = [...beats.map((b) => b.el), ...after(tale), ...after(tale.parentElement)],
-    finger = matchMedia("(pointer: coarse)");
+    parts = [...beats.map((b) => b.el), ...after(tale), ...after(tale.parentElement)];
   let shape = [innerWidth, innerHeight],
     spot = null,
     keeping = null;
@@ -612,7 +641,8 @@ export function night({ bar }) {
     () => {
       note();
       clearTimeout(settled);
-      settled = setTimeout(note, 150);
+      // (two pictures later: on a slow computer that is when it has it)
+      settled = setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(note)), 150);
     },
     { passive: true },
   );
@@ -624,6 +654,9 @@ export function night({ bar }) {
   };
   addEventListener("resize", () => {
     if (same()) return;
+    // only a phone's address bar: nothing has moved
+    if (live && innerWidth === shape[0] && ruler.offsetHeight === V && stage.clientHeight === H)
+      return void (shape = [innerWidth, innerHeight]);
     const wider = innerWidth !== shape[0];
     if (!live) again();
     // a window that has become too small for the pinned opening gets the plain page

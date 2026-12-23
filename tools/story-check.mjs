@@ -142,7 +142,14 @@ await send("Page.addScriptToEvaluateOnNewDocument", {
     const get = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (kind, o) {
       const c = get.call(this, kind, o && { ...o, failIfMajorPerformanceCaveat: false });
-      if (this.hasAttribute("data-valley") && c && !window.card) { window.card = c.getExtension("WEBGL_lose_context"); window.sent = 0; const put = c.texSubImage2D; c.texSubImage2D = function (...a) { window.sent++; return put.apply(this, a); }; c.drawArrays = () => { window.drawn++; }; }
+      if (this.hasAttribute("data-valley") && c && !window.card) { window.card = c.getExtension("WEBGL_lose_context"); window.sent = 0; const put = c.texSubImage2D; c.texSubImage2D = function (...a) { window.sent++; return put.apply(this, a); }; c.drawArrays = () => { window.drawn++; };
+        // what the valley is told: how close it is, on which spot, and how far down the words reach
+        window.told = {}; const find = c.getUniformLocation, one = c.uniform1f, two = c.uniform2f;
+        c.getUniformLocation = function (p, n) { const l = find.call(this, p, n); if (l) l.is = n; return l; };
+        c.uniform1f = function (l, v) { if (l) told[l.is] = v; return one.call(this, l, v); };
+        c.uniform2f = function (l, a, b) { if (l) told[l.is] = [a, b]; return two.call(this, l, a, b); }; }
+      // and where the one in the middle stands, who is drawn last: -1 to 1 across the window
+      if (this.hasAttribute("data-people") && c) { const put = c.uniformMatrix4fv; c.uniformMatrix4fv = function (l, t, m) { window.stood = m[12] / m[15]; return put.call(this, l, t, m); }; }
       return c;
     };`,
 });
@@ -212,6 +219,68 @@ const from = await run(
   const y = scrollY; document.activeElement.dispatchEvent(new FocusEvent("focusin", { bubbles: true })); window.dispatchEvent(new Event("focus")); await new Promise((ok) => setTimeout(ok, 500)); return Math.abs(scrollY - y);`,
 );
 check(from < 2, "coming back to the window leaves the page where it was");
+console.log("a picture that never jumps");
+// where the painting's corners are in the window, in pixels, and how far down it is darker for the words
+const picture = () =>
+    run(
+      `const c = document.querySelector("[data-valley]"), W = c.clientWidth, H = c.clientHeight, a = W / H, A = 16 / 9, w = (W / (a > A ? 1 : a / A)) * told.zoom, h = (H / (a > A ? A / a : 1)) * told.zoom, l = (W - w) * told.focus[0], t = (H - h) * told.focus[1]; return [l, t, l + w, t + h, told.words * H];`,
+    ),
+  apart = (a, b) => Math.round(Math.max(...a.map((v, i) => Math.abs(v - b[i]))));
+for (const [w, h, mobile] of [
+  [1440, 810],
+  [390, 664, true],
+]) {
+  await open(w, h, mobile);
+  await wait(1500);
+  // one part goes over into the next: eight pixels of scrolling move it by about as much
+  const far = [];
+  for (const b of ["home", "play", "join", "whole", "push", "crash", "dawn"]) {
+    await goto(b, 0);
+    await run(`scrollBy({ top: -4, behavior: "instant" })`);
+    await wait(900);
+    const a = await picture();
+    await run(`scrollBy({ top: 8, behavior: "instant" })`);
+    await wait(900);
+    const d = apart(a, await picture());
+    if (!(d <= 30)) far.push(`${b} ${d}`);
+  }
+  check(!far.length, `${w} x ${h}: each part starts where the one before it ends` + (far.length ? ": " + far.join(", ") : ""));
+}
+// a phone's address bar slides away: the window says it is higher, and the page stays as it is. This is a phone whose
+// window goes from a wide shape to a narrow one by that (see cams in _night.js)
+await open(412, 784, true);
+await wait(1500);
+const slid = [];
+for (const b of ["home", "play", "join", "push", "crash", "dawn"])
+  for (const p of [0.12, 0.5]) {
+    await goto(b, p);
+    await wait(900);
+    const a = await picture();
+    await run(
+      `const h = innerHeight; window.plain = h; Object.defineProperty(window, "innerHeight", { configurable: true, get: () => h + 56 }); dispatchEvent(new Event("resize"));`,
+    );
+    await wait(600);
+    const d = apart(a, await picture());
+    if (!(d <= 2)) slid.push(`${b} ${p} ${d}`);
+    await run(
+      `Object.defineProperty(window, "innerHeight", { configurable: true, get: () => plain }); dispatchEvent(new Event("resize"));`,
+    );
+    await wait(100);
+  }
+check(!slid.length, "a phone's address bar comes and goes: the picture stays where it is" + (slid.length ? ": " + slid.join(", ") : ""));
+// the view leans after the mouse, and the people go with the grass they stand on (0.92 near, see valley.glsl)
+await open(1440, 810);
+await goto("dawn", 0.55);
+check(await until("window.stood !== undefined"), "the people turn up in the morning");
+await wait(1200);
+const side = [];
+for (const x of [60, 1380]) {
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y: 400 });
+  await wait(2200);
+  side.push(await run(`return [(stood + 1) * innerWidth / 2, told.lean[0] * (0.92 - 0.3) * innerWidth * told.zoom]`));
+}
+const [went, ground] = [side[1][0] - side[0][0], side[1][1] - side[0][1]].map(Math.round);
+check(ground > 8 && Math.abs(went - ground) <= 2, `the people move with the ground when the mouse does (${went} and ${ground} pixels)`);
 console.log("a window that changes");
 await open(390, 844, true);
 await goto("push", 0.45);
@@ -240,12 +309,13 @@ check(await until(`document.querySelector(".tale.is-plain")`), "too small for it
 await size(1600, 900);
 check(await until(`document.querySelector(".tale.is-live")`), "big enough again: the story is back");
 await goto("join", 0.6);
-await wait(1200);
-check((await run(`return document.querySelectorAll(".tag.is-on").length`)) === 4, "and it still knows who is in");
-// what is in the middle of the window, and how far through it: the parts of the story, then the sections after it
+check(await until(`document.querySelectorAll(".tag.is-on").length === 4`), "and it still knows who is in");
+// what is in the middle of the window, and how far through it: the parts of the story, then the sections after it.
+// Asked once the page has drawn a few pictures: it hears of a scroll or a new size with the next one, and without a
+// graphics card that one can take seconds
 const middle = () =>
   run(
-    `await new Promise((ok) => setTimeout(ok, 500)); const all = [...document.querySelectorAll("[data-beat]"), ...document.querySelectorAll("[data-tale] ~ *, main ~ *")]; for (const [i, e] of all.entries()) { const r = e.getBoundingClientRect(), p = (innerHeight / 2 - r.top) / r.height; if (p >= 0 && p < 1) return [i, p]; } return [-1, 0];`,
+    `await new Promise((ok) => setTimeout(ok, 300)); for (let n = 0; n < 6; n++) await new Promise(requestAnimationFrame); await new Promise((ok) => setTimeout(ok, 400)); for (let n = 0; n < 3; n++) await new Promise(requestAnimationFrame); const all = [...document.querySelectorAll("[data-beat]"), ...document.querySelectorAll("[data-tale] ~ *, main ~ *")]; for (const [i, e] of all.entries()) { const r = e.getBoundingClientRect(), p = (innerHeight / 2 - r.top) / r.height; if (p >= 0 && p < 1) return [i, p]; } return [-1, 0];`,
   );
 for (const [what, [w, h], [w2, h2], go] of [
   [

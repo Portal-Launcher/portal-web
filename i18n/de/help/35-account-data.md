@@ -1,4 +1,4 @@
-source: ab5f21a8
+source: a0051edf
 title: Deine Kontodaten herunterladen oder löschen
 seo: Deine Portal-Launcher-Daten herunterladen oder löschen
 section: Hilfe und Sicherheit
@@ -6,7 +6,7 @@ description: Hol dir alles, was Portal über dein Konto speichert, in einer Date
 keywords: Konto löschen, Account löschen, Konto schließen, meine Daten löschen, Daten entfernen, meine Daten herunterladen, Daten exportieren, Datenauskunft, DSGVO, Recht auf Vergessenwerden, Statistiken löschen, was wird gespeichert, gdpr
 needs: accounts
 ---
-Alles hier findest du auf [deiner Kontoseite](/account#data) unter **Your data** (Deine Daten). Du musst auf der Website angemeldet sein: siehe [Dein Portal-Konto](/help/portal-account#sign-in-to-the-website).
+Alles hier findest du auf [deiner Kontoseite](/account#data) unter **Your data** (Deine Daten) und **Delete account** (Konto löschen). Du musst auf der Website angemeldet sein: siehe [Dein Portal-Konto](/help/portal-account#sign-in-to-the-website).
 
 ## Sehen, was gespeichert ist
 
