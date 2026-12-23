@@ -30,6 +30,7 @@ To rate something, play it for half an hour first. There are two answers, **Reco
 - on the pack's or the mod's page in Discover, under **Reviews**
 - beside each mod in an instance's list of mods
 - for a whole instance at once: open its list of mods and press **Rate mods**
+- on an instance's **Overview**: after you played it, it asks about two things you have not rated yet, once a week at most
 
 **You decide who reads it**: everybody, your friends, or nobody. An answer nobody can read still counts in the rating. How long you have played shows beside it only to people who may see your hours on your profile.
 
