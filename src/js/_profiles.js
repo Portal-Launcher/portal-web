@@ -4,7 +4,7 @@ import { ago, ask, clock, count, day, h, hold } from "./_dom.js";
 import { art } from "./_badges.js";
 import { bust } from "./_figure.js";
 import { nameOf } from "./_admin-badges.js";
-import { empty, many, parts, people, who } from "./_admin-kit.js";
+import { date, empty, many, parts, people, who } from "./_admin-kit.js";
 
 const WHYS = {
   rude: "Rude or hateful",
@@ -23,7 +23,7 @@ const BEFORE = {
 const SEES = { everyone: "Everybody can read it", friends: "Only their friends can read it", nobody: "Nobody but them can read it" };
 // what each is for, as whoever gives it needs to know it; what players read is on /help/badges
 const ABOUT = {
-  early: "Portal was new and they were already here. Give it to everybody with an account from before a day, or by hand.",
+  early: "Portal was new and they were already here. Everybody with an account from before the day you choose has it.",
   staff:
     "Someone who makes or looks after Portal. Players trust whoever wears it, so it is only given by hand, one person at a time. It shows to everybody, whatever that person hides.",
   years: "Comes by itself a year after somebody joined, with one candle more every year. There is nothing to give.",
@@ -33,7 +33,8 @@ const ABOUT = {
   guide: "Somebody who helps other players with Portal, again and again.",
   bugs: "Somebody whose report got a bug fixed.",
   words: "Somebody who translated Portal, or made a translation better.",
-  tester: "Somebody who tried new versions first and said what broke. Not given before the first public test round.",
+  tester:
+    "Somebody who tried new versions first and said what broke. Whoever has it can choose early versions of Portal in the launcher's settings.",
   lock: "Somebody who found a weak spot and told only you, so it could be fixed.",
 };
 // what was decided about a skin or a line in a guest book
@@ -465,7 +466,6 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
   function card(one, all) {
     const given = all.given.filter((g) => g.badge === one.id),
       has = given.filter((g) => !g.taken),
-      taken = given.filter((g) => g.taken),
       rule = all.rules.find((r) => r.badge === one.id),
       wrong = wrongLine();
     const again = () => shelf(++turn);
@@ -511,24 +511,16 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
       h(
         "li",
         {},
-        h(
-          "a",
-          { class: "prow", href: `#person/${g.id}` },
-          who(g),
-          h("span", { class: "prow__side" }, `${g.taken ? "Taken back" : "Given"} ${ago(g.at)}`),
-        ),
+        h("a", { class: "prow", href: `#person/${g.id}` }, who(g), h("span", { class: "prow__side" }, `Since ${date(g.at)}`)),
         press(
-          g.taken ? "Give again" : "Take back",
-          tried(async () => {
-            if (!g.taken) return badges.take(one, g);
-            const u = await find(g.id, (x) => x.id === g.id);
-            if (!u) return void (wrong.textContent = "They have no Portal account any more.");
-            return badges.give(one, u);
-          }),
+          "Remove",
+          tried(() => badges.take(one, g)),
           "btn btn--sm btn--quiet",
-          { "aria-label": `${g.taken ? "Give again" : "Take back"}: ${g.name || "somebody who left"}` },
+          { "aria-label": `Remove the badge from ${g.name || "somebody who left"}` },
         ),
       );
+    // the day decides who is early; one person more or less is a matter for that person's page
+    const byDay = one.how === "rule";
     return h(
       "section",
       { class: "bg", "aria-label": nameOf(one.id) },
@@ -539,15 +531,12 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         h("h2", {}, nameOf(one.id)),
         h("p", { class: "bit__about" }, ABOUT[one.id] ?? "This page has no words for this badge yet. Players see it by its own name."),
         one.how === "rule" ? everybody(one, rule, tried, wrong) : null,
-        one.how === "years" ? null : h("div", { class: "bg__by" }, h("h3", {}, one.byHand ? "Who has it" : "By hand"), form),
+        byDay ? null : [h("div", { class: "bg__by" }, h("h3", {}, "Who has it"), form)],
         wrong,
-        one.how === "years"
-          ? null
-          : has.length
-            ? h("ul", { class: "bg__list" }, has.map(line))
-            : empty(one.byHand ? "Nobody has it." : "Nobody was given it by hand."),
-        taken.length ? [h("h3", { class: "bg__off" }, "Taken back"), h("ul", { class: "bg__list" }, taken.map(line))] : null,
-        one.total > given.length ? h("p", { class: "bit__about" }, `The latest ${count(given.length)} of ${count(one.total)}.`) : null,
+        byDay ? null : has.length ? h("ul", { class: "bg__list" }, has.map(line)) : empty("Nobody has it."),
+        !byDay && one.total > has.length
+          ? h("p", { class: "bit__about" }, `The latest ${count(has.length)} of ${count(one.total)}.`)
+          : null,
       ),
     );
   }
@@ -557,7 +546,8 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
       pick = h("input", {
         class: "field",
         type: "date",
-        max: iso(Date.now()),
+        // up to two years ahead, for everybody who still joins until then
+        max: iso(Date.now() + 731 * 864e5),
         value: rule ? iso(rule.before) : "",
         "aria-label": "Everybody with an account made before",
       }),
@@ -571,16 +561,21 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
       if (!pick.value) return void (wrong.textContent = "Choose a day first.");
       const before = new Date(pick.value + "T00:00:00").getTime(),
         will = await send(before, true);
-      if (!will.people) return void (wrong.textContent = "No account is older than that.");
-      if (rule && !will.gain && !will.lose) return void (wrong.textContent = "That changes nothing: the same people have it.");
+      const ahead = before > Date.now();
+      if (!will.people && !ahead) return void (wrong.textContent = "No account is older than that.");
+      if (rule?.before === before) return void (wrong.textContent = "That is the day it is set to already.");
       const both = [will.gain && `${people(will.gain)} will get it`, will.lose && `${people(will.lose)} will lose it`].filter(Boolean);
       const sure = await ask({
-        title: will.lose ? `Take ${name} from ${people(will.lose)}?` : `Give ${name} to ${people(will.gain || will.people)}?`,
+        title: will.lose
+          ? `Take ${name} from ${people(will.lose)}?`
+          : will.gain
+            ? `Give ${name} to ${people(will.gain)}?`
+            : `Change the day to ${day(before)}?`,
         body: [
           `Everybody whose account was made before ${day(before)} has it then: ${people(will.people)}.`,
-          written(`${both.length ? `${both.join(" and ")}. ` : ""}Whoever you gave it to or took it from by hand stays as they are.`),
+          written(`${both.length ? `${both.join(" and ")}. ` : ""}${ahead ? "Everybody who joins before that day gets it too. " : ""}`),
         ],
-        yes: will.lose ? "Change it" : "Give it to them",
+        yes: will.lose || !will.gain ? "Change it" : "Give it to them",
         danger: !!will.lose,
       });
       if (!sure) return false;
@@ -589,9 +584,9 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     });
     const end = tried(async () => {
       const sure = await ask({
-        title: "Take it back from everybody who has it for their account's age?",
-        body: written(`${people(rule.people)} would lose it. Whoever was given it by hand keeps it.`),
-        yes: "Take it back",
+        title: "Take it from everybody who has it for being early?",
+        body: written(`${people(rule.people)} would lose it.`),
+        yes: "Take it from them",
         danger: true,
       });
       if (!sure) return false;
@@ -602,13 +597,13 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
       "div",
       { class: "bg__rule" },
       h("h3", {}, rule ? `${people(rule.people)} ${rule.people === 1 ? "has" : "have"} it for being early` : "For being early"),
-      h("p", { class: "bit__about" }, "Everybody with an account made before this day."),
+      h("p", { class: "bit__about" }, "Everybody with an account made before this day. It can be up to two years ahead."),
       h(
         "div",
         { class: "find" },
         pick,
         press(rule ? "Change" : "See how many", set, "btn"),
-        rule ? press("Take it back", end, "btn btn--quiet") : null,
+        rule ? press("Take it from everybody", end, "btn btn--quiet") : null,
       ),
     );
   }

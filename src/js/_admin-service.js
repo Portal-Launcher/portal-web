@@ -1,7 +1,8 @@
 // Service: how much of Cloudflare's daily allowance is used, what failed on Portal's side, the switches, this page's
-// passkeys, and the log.
+// passkeys, who is on the team, and the log.
 import { shaped } from "./_api.js";
 import { ask, clock, count, h, hold } from "./_dom.js";
+import { team } from "./_admin-team.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
 import { DAY, ago, words, bytes, empty, facts, many, part, parts, say, sheet } from "./_admin-kit.js";
 import { gameName, losesCount, since } from "./_admin-hardware.js";
@@ -64,11 +65,12 @@ export function limits(pace) {
   return out;
 }
 
-export function service({ call, box, title, changed, person, log, waiting, figures }) {
+export function service({ call, box, title, changed, person, log, waiting, figures, meet }) {
   const nav = h("div", { class: "bar-l" }),
     main = h("div", {});
   box.append(nav, main);
   let turn = 0;
+  const crew = team({ call, meet, changed });
 
   async function health(t) {
     // each part on its own: the switches are needed most when something else can't be read
@@ -466,12 +468,13 @@ export function service({ call, box, title, changed, person, log, waiting, figur
     async open([view, target]) {
       const t = ++turn;
       title("Service");
-      view = ["passkeys", "log"].includes(view) ? view : "";
+      view = ["team", "passkeys", "log"].includes(view) ? view : "";
       nav.replaceChildren(
         parts(
           "Service",
           [
             ["#service", "Health"],
+            ["#service/team", "Team"],
             ["#service/passkeys", "Passkeys"],
             ["#service/log", "Log"],
           ],
@@ -481,6 +484,10 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       if (!view) return health(t);
       if (view === "passkeys") return passkeys(t);
       const out = h("div", {});
+      if (view === "team") {
+        await crew(out);
+        return void (t === turn && main.replaceChildren(out));
+      }
       main.replaceChildren(out);
       await log(out, target);
     },

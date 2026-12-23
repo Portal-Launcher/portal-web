@@ -1,0 +1,224 @@
+// The accounts on your profile. None is typed: you sign in at the site, and it tells Portal who you are there. Here they are
+// connected and taken off again, shown or not, and put in order, by dragging or with the arrow keys.
+import { api } from "./_api.js";
+import { ask, h, hold, icon } from "./_dom.js";
+import grip from "../icons/grip-vertical.svg";
+import out from "../icons/external-link.svg";
+import x from "../icons/x.svg";
+import { siteName } from "./_life.js";
+
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const names = (sites) => new Intl.ListFormat("en").format(sites.map(siteName));
+
+/**
+ * `mine`: what the service says of you. `shown`: the sites on your profile, in order. `change(sites)`: you showed, hid or
+ * moved one. `settle(mine, sites)`: the service itself has something new. `again()`: asks it.
+ */
+export function accounts({ mine, again, shown, change, settle }) {
+  const rows = h("ul", { class: "acc" }),
+    ways = h("div", { class: "acc__ways" }),
+    said = h("p", { class: "note-line", role: "status" }),
+    heard = h("span", { class: "sr", role: "status" });
+  // every connected account in the order it stands here; those that are shown make up the profile's list
+  let all = [],
+    waiting = false;
+  const sites = () => all.filter((a) => a.on).map((a) => a.site);
+  const read = (from, on) => {
+    const got = new Map((from.connections ?? []).map((c) => [c.site, c]));
+    const order = [...new Set([...on, ...all.map((a) => a.site), ...got.keys()])].filter((site) => got.has(site));
+    all = order.map((site) => ({ ...got.get(site), on: on.includes(site) }));
+  };
+  const say = (text, bad = false) => {
+    said.className = `note-line${bad ? " is-bad" : ""}`;
+    said.textContent = text;
+  };
+
+  // ---- putting them in order ----
+  // what moved slides from where it was, so the eye can follow it
+  const slide = (run, but) => {
+    const was = new Map([...rows.children].map((li) => [li, li.offsetTop]));
+    run();
+    if (still.matches) return;
+    for (const [li, top] of was)
+      if (li !== but && li.offsetTop !== top)
+        li.animate([{ translate: `0 ${top - li.offsetTop}px` }, { translate: "0 0" }], {
+          duration: 180,
+          easing: "cubic-bezier(.2,.8,.2,1)",
+        });
+  };
+  const move = (one, to, li, dragged) => {
+    const from = all.indexOf(one);
+    if (to < 0 || to >= all.length || to === from) return false;
+    all.splice(to, 0, ...all.splice(from, 1));
+    slide(() => rows.insertBefore(li, rows.children[to + (to > from ? 1 : 0)] ?? null), dragged ? li : null);
+    heard.textContent = `${siteName(one.site)}, ${to + 1} of ${all.length}`;
+    return true;
+  };
+  const handle = (one, li) => {
+    const b = h(
+      "button",
+      { class: "acc__grip", type: "button", "aria-label": `Move ${siteName(one.site)}. Press the up or down arrow.` },
+      icon(grip),
+    );
+    b.addEventListener("keydown", (e) => {
+      const by = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+      if (!by) return;
+      e.preventDefault();
+      // taking it out of the list and putting it back takes the focus along
+      if (move(one, all.indexOf(one) + by, li)) (b.focus(), change(sites()));
+    });
+    b.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      e.preventDefault();
+      b.focus({ preventScroll: true });
+      const was = sites().join();
+      // how far below the row's top it was taken hold of, on the page, so scrolling while dragging does not matter
+      let hold = e.pageY - li.offsetTop;
+      b.setPointerCapture(e.pointerId);
+      li.classList.add("is-held");
+      const to = (e) => {
+        const top = e.pageY - hold,
+          at = all.indexOf(one),
+          [up, down] = [rows.children[at - 1], rows.children[at + 1]];
+        if (up && top < up.offsetTop + up.offsetHeight / 2) move(one, at - 1, li, true);
+        else if (down && top + li.offsetHeight > down.offsetTop + down.offsetHeight / 2) move(one, at + 1, li, true);
+        if (!b.hasPointerCapture(e.pointerId)) b.setPointerCapture(e.pointerId);
+        const first = rows.firstElementChild.offsetTop,
+          last = rows.lastElementChild.offsetTop;
+        li.style.translate = `0 ${Math.min(last, Math.max(first, top)) - li.offsetTop}px`;
+      };
+      const drop = () => {
+        for (const [type, run] of [
+          ["pointermove", to],
+          ["pointerup", drop],
+          ["pointercancel", drop],
+        ])
+          b.removeEventListener(type, run);
+        li.classList.remove("is-held");
+        li.style.translate = "";
+        if (sites().join() !== was) change(sites());
+      };
+      b.addEventListener("pointermove", to);
+      b.addEventListener("pointerup", drop);
+      b.addEventListener("pointercancel", drop);
+    });
+    return b;
+  };
+
+  // ---- one account ----
+  function row(one) {
+    const site = siteName(one.site),
+      li = h("li", { class: "acc__one" }),
+      on = h("button", {
+        class: "switch",
+        type: "button",
+        role: "switch",
+        "aria-checked": String(one.on),
+        "aria-label": `Show ${site} on your profile`,
+      }),
+      off = h("button", { class: "btn btn--icon", type: "button", "aria-label": `Disconnect ${site}`, title: "Disconnect" }, icon(x));
+    on.addEventListener("click", () => {
+      one.on = !one.on;
+      on.setAttribute("aria-checked", String(one.on));
+      li.classList.toggle("is-off", !one.on);
+      change(sites());
+    });
+    off.addEventListener(
+      "click",
+      hold(off, async () => {
+        const sure = await ask({
+          title: `Disconnect ${site}?`,
+          body: `${one.name} goes from your profile at once. To show it again, you sign in there again.`,
+          yes: "Disconnect",
+          danger: true,
+        });
+        if (!sure) return;
+        try {
+          await api(`/connect/${one.site}`, { method: "DELETE" });
+          await fresh();
+          (rows.querySelector("button") ?? ways.querySelector("button"))?.focus();
+        } catch (e) {
+          say(e.message, true);
+        }
+      }),
+    );
+    li.classList.toggle("is-off", !one.on);
+    // Modrinth is connected for the whole launcher, and taken off there
+    li.append(
+      handle(one, li),
+      h("div", { class: "acc__who" }, h("strong", {}, site), h("span", { dir: "auto" }, one.name)),
+      on,
+      one.site === "modrinth" ? h("span", { class: "acc__gap" }) : off,
+    );
+    return li;
+  }
+
+  // ---- connecting one ----
+  function way({ at, gives }) {
+    const b = h("button", { class: "btn", type: "button" }, `Connect ${siteName(at)}`, icon(out)),
+      also = gives.filter((site) => site !== at);
+    b.addEventListener(
+      "click",
+      hold(b, async () => {
+        say("");
+        // opened in the press itself, or the browser takes it for a pop-up nobody asked for
+        const tab = open("about:blank", "_blank");
+        try {
+          const { url } = await api(`/connect/${at}`, { method: "POST" });
+          if (!/^https:\/\//.test(url)) throw new Error("Something went wrong. Try again.");
+          waiting = true;
+          if (tab) {
+            tab.opener = null;
+            tab.location.replace(url);
+            say(`Go on in the ${siteName(at)} tab, then come back here.`);
+          } else location.assign(url);
+        } catch (e) {
+          tab?.close();
+          say(e.message, true);
+        }
+      }),
+    );
+    return h(
+      "div",
+      { class: "acc__way" },
+      b,
+      also.length ? h("p", {}, `Also brings the ${names(also)} accounts you connected to ${siteName(at)}.`) : null,
+    );
+  }
+  function draw() {
+    rows.replaceChildren(...all.map(row));
+    rows.hidden = !all.length;
+    const have = new Set(all.map((a) => a.site)),
+      // Discord stays: signing in again brings what was connected to it since
+      left = (mine.connect ?? []).filter((w) => w.gives.some((site) => !have.has(site)));
+    ways.replaceChildren(...left.map(way));
+    if (!all.length && !left.length) ways.replaceChildren(h("p", { class: "acc__none" }, "There is nothing to connect at the moment."));
+  }
+  /** What the service has now. What you moved or hid and did not save stays as you left it; a new account comes on at the end. */
+  async function fresh() {
+    const had = new Set(all.map((a) => a.site)),
+      kept = sites();
+    mine = await again();
+    const is = (mine.profile.links ?? []).map((l) => l.site),
+      on = [...kept, ...is.filter((site) => !had.has(site))];
+    read(mine, on);
+    draw();
+    settle(mine, sites());
+    return all.filter((a) => !had.has(a.site));
+  }
+  // back from the site's own tab: see whether it worked
+  const back = async () => {
+    if (!rows.isConnected) return document.removeEventListener("visibilitychange", back);
+    if (document.hidden || !waiting) return;
+    try {
+      const came = await fresh();
+      if (!came.length) return;
+      waiting = false;
+      say(`${names(came.map((a) => a.site))} ${came.length === 1 ? "is" : "are"} on your profile now.`);
+    } catch {}
+  };
+  document.addEventListener("visibilitychange", back);
+  read(mine, shown);
+  draw();
+  return { el: h("div", {}, rows, ways, said, heard) };
+}

@@ -2,60 +2,42 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LIKES, PARTS, SITES, goodName, linkIn, linksOf } from "../src/js/_life.js";
+import { LIKES, PARTS, SITES, linksOf } from "../src/js/_life.js";
 
 test("a link on a profile only ever leads to the site it names", () => {
-  for (const [site, { name, at }] of Object.entries(SITES)) {
+  const refs = { youtube: "UC" + "a".repeat(22), discord: "80351110224678912" };
+  const hosts = {
+    ...{ youtube: "www.youtube.com", twitch: "www.twitch.tv", tiktok: "www.tiktok.com", instagram: "www.instagram.com", x: "x.com" },
+    ...{ bluesky: "bsky.app", discord: "discord.com", github: "github.com", modrinth: "modrinth.com" },
+  };
+  assert.deepEqual(Object.keys(SITES).sort(), Object.keys(hosts).sort());
+  for (const site of Object.keys(SITES)) {
+    const [{ site: name, href }] = linksOf([{ site, name: "robin1", ref: refs[site] }]);
     assert.ok(name, site);
-    if (!at) continue;
-    const { protocol, hostname, search, hash } = new URL(linksOf([{ site, name: "some-one1" }])[0]?.href || at("someone"));
-    assert.deepEqual([protocol, search, hash], ["https:", "", ""], site);
-    assert.equal(hostname, new URL(at("a")).hostname);
+    const { protocol, hostname, search, hash } = new URL(href);
+    assert.deepEqual([protocol, hostname, search, hash], ["https:", hosts[site], "", ""], site);
   }
+});
+
+test("a name or number that is not one leads nowhere", () => {
+  const none = (site, name, ref) => assert.equal(linksOf([{ site, name, ref }])[0].href, "", `${site} ${name} ${ref}`);
+  none("youtube", "Robin builds");
+  none("youtube", "Robin builds", "../../x");
+  none("youtube", "Robin builds", "javascript:alert(1)");
+  none("discord", "robin", "1/../2");
+  none("x", "a?b=c");
+  none("github", "a/b");
+  none("bluesky", "a b");
+  // a site this page doesn't know, or no name, is no link at all
   const bad = [
     ["evil", "a"],
     ["constructor", "abc"],
-    ["youtube", "../../x"],
-    ["youtube", "javascript:alert(1)"],
-    ["x", "a?b=c"],
-    ["github", "a/b"],
+    ["planetminecraft", "robin"],
     ["twitch", ""],
     ["twitch", null],
   ];
   assert.deepEqual(linksOf(bad.map(([site, name]) => ({ site, name }))), []);
   assert.deepEqual(linksOf(null), []);
-  assert.equal(linksOf([{ site: "discord", name: "some.one" }])[0].href, "", "Discord has no page for a name");
-});
-
-test("the address of a page becomes the site and the name in it", () => {
-  const is = (typed, site, name) => assert.deepEqual(linkIn(typed), site ? { site, name } : null, typed);
-  is("https://www.youtube.com/@robinbuilds", "youtube", "robinbuilds");
-  is("youtube.com/@robinbuilds/videos", "youtube", "robinbuilds");
-  is("https://twitter.com/robin?s=20", "x", "robin");
-  is("https://m.twitch.tv/robin_live", "twitch", "robin_live");
-  is("https://bsky.app/profile/robin.bsky.social", "bluesky", "robin.bsky.social");
-  is("https://modrinth.com/user/robin", "modrinth", "robin");
-  is("https://www.planetminecraft.com/member/robin/", "planetminecraft", "robin");
-  for (const typed of ["robin", "@robin", "robin.bsky.social", "https://", "a/b"]) is(typed, null);
-  // an address, but not of somebody's page: none of its words is taken for a name
-  for (const typed of [
-    "https://evil.example/@robin",
-    "https://youtube.com.evil.example/@robin",
-    "https://www.youtube.com/channel/UCabcdefghijklmnop",
-    "https://www.youtube.com/watch?v=abcdefghijk",
-    "https://www.instagram.com/p/Cabcdef/",
-    "https://modrinth.com/mod/sodium",
-    "https://x.com/i/status/1234",
-    "https://www.curseforge.com/minecraft/mc-mods/jei",
-  ])
-    assert.deepEqual(linkIn(typed), {}, typed);
-  for (const site of Object.keys(SITES)) if (SITES[site].at) assert.equal(linkIn(SITES[site].at("robin1"))?.site, site, site);
-});
-
-test("a name is held to what its site allows", () => {
-  assert.ok(goodName("x", "robin_1"));
-  assert.ok(!goodName("x", "a-name-too-long-for-x"));
-  assert.ok(!goodName("toString", "robin"));
 });
 
 test("the page may reach what it shows", () => {

@@ -1,39 +1,40 @@
 title: Get new versions early
-seo: Portal Launcher Beta Channel
+seo: Portal Launcher Early Versions
 section: Make it yours
-description: Switch Portal to the Beta update channel to try new features before they are finished, and switch back.
-keywords: beta, update channel, stable, preview, pre-release, early access, test version, automatic updates, how often, turn off updates
+description: How testers choose early versions of Portal, what to do before trying one, and how to get back to finished versions.
+keywords: beta, beta tester, tester, update channel, stable, preview, pre-release, early access, early versions, test version, automatic updates, how often, turn off updates
 ---
-Portal has two update channels. You choose which one it follows.
+Some versions of Portal are tried out before everybody gets them. Portal offers them to players with the **Tester** badge, and only the ones they choose. Everybody else gets finished versions.
 
-| Channel | What you get |
-|---|---|
-| **Stable** | Finished releases. This is how Portal starts. |
-| **Beta** | New features a few weeks early. They can have rough edges. |
+## Choose what comes early
 
-## Switch channel
+With the {{#accounts}}[Tester badge](/help/badges){{/accounts}}{{^accounts}}Tester badge{{/accounts}} on your account:
 
 1. Open **Settings**, then **General**.
-2. Under **Updates**, set **Update channel** to **Beta** or **Stable**.
-3. Press **Check now** to look for a version on the new channel right away.
+2. Under **Updates**, open **Early versions** and choose one.
 
-Nothing is installed without asking you. When there is a newer version, the same row offers **Install**. Installing closes Portal, puts the new version in place and starts Portal again. Your instances are not touched.
+| Choice | What you get |
+|---|---|
+| **Finished versions only** | What everybody gets. This is how it starts. |
+| **Every early version** | Each new test, whatever it is about. |
+| One test by its name | Only the versions of that test, until it is finished. |
 
-## Before you try Beta
+A test is only in the list while there is one.
 
-A beta is a test version. Before you switch, back up the worlds you care about. [Worlds and backups](/help/worlds-and-backups) shows how.
+## Before you try one
 
-If you find a problem in a beta, [say so](/help/get-help), and include the version from **Settings**, under **About**.
+An early version can break things. Back up the worlds you care about first: [Worlds and backups](/help/worlds-and-backups) shows how.
 
-## Going back to Stable
+If you find a problem, [say so](/help/get-help), and include the version from **Settings**, under **About**.
 
-Set **Update channel** back to **Stable**. From then on Portal only offers finished releases.
+## Going back
+
+Set **Early versions** to **Finished versions only**. You stay on the version you have until a newer finished one is out, and then you get that one. To leave it at once, open **Choose another version** in the same place and pick a finished one.
+
+When a test is over, its finished version comes to you by itself.
 
 ## How often Portal looks
 
-In the same group:
-
-- **Check for updates by itself** makes Portal look for a new version every so often while it is open. Off, it only looks when you press **Check now**.
-- **How often to look** is the number of hours between two checks, from 1 to 168. It starts at 24, which is once a day.
+Portal looks for a new version each time it starts, and every so often while it is open. **Check now** looks right away. With **Update automatically** on, a new version goes in when you close Portal. Off, Portal tells you and waits.
 
 See [Update or remove Portal](/help/update-or-remove) for the rest.

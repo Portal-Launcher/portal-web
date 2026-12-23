@@ -1,0 +1,32 @@
+---
+title: Connect an account
+description: Put an account you have elsewhere on your Portal profile.
+css: app
+js: connect
+index: no
+needs: accounts
+---
+<div class="wrap gate">
+<section class="gate__card panel" data-gate>
+<div data-state="wait"><p class="gate__busy"><span class="spin" aria-hidden="true"></span>One moment</p></div>
+
+<div data-state="pick" hidden>
+<h1 class="display display--s">Is this you?</h1>
+<p class="owner" data-owner></p>
+<p class="muted">What you choose here goes on this player's Portal profile. If that isn't you, somebody sent you their link: choose Not me.</p>
+<form data-form>
+<ul class="found" data-found></ul>
+<p class="note-line is-bad" data-wrong role="alert"></p>
+<div class="gate__go"><button class="btn btn--primary btn--lg" data-yes>Connect</button><button class="btn btn--lg" type="button" data-not>Not me</button></div>
+</form>
+</div>
+
+<div data-state="end" hidden>
+<h1 class="display display--s" data-end-title></h1>
+<p class="muted" data-end-body></p>
+<div class="gate__go" data-end-go hidden><a class="btn btn--primary btn--lg" href="/account#profile">See your profile</a></div>
+</div>
+</section>
+<p class="gate__foot">Portal learns the name and the number of the account, and nothing else. <a class="link" href="/privacy">What an account stores</a></p>
+</div>
+<noscript><div class="wrap"><p class="muted">Connecting an account needs JavaScript turned on.</p></div></noscript>
