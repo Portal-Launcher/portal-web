@@ -1,40 +1,41 @@
-source: 74297341
+source: 6a8f146d
 title: Receber as versões novas antes
-seo: Canal beta do Portal Launcher
+seo: Versões antecipadas do Portal Launcher
 section: Do seu jeito
-description: Mude o Portal para o canal de atualização Beta para experimentar recursos novos antes de ficarem prontos, e volte quando quiser.
-keywords: beta, canal de atualização, estável, prévia, pré-lançamento, acesso antecipado, versão de teste, atualizações automáticas, com que frequência, desligar atualizações, update channel
+description: Como quem testa escolhe as versões antecipadas do Portal, o que fazer antes de experimentar uma e como voltar para as versões prontas.
+keywords: beta, beta tester, testador, testes, canal de atualização, estável, prévia, pré-lançamento, acesso antecipado, versões antecipadas, versão de teste, atualizações automáticas, com que frequência, desligar atualizações, update channel
 ---
-O Portal tem dois canais de atualização. Você escolhe qual ele segue.
+Algumas versões do Portal são testadas antes de chegar a todo mundo. O Portal as oferece a quem tem a insígnia **Testes**, e só as que a pessoa escolher. Os outros recebem versões prontas.
 
-| Canal | O que você recebe |
-|---|---|
-| **Estável** | Versões finalizadas. É assim que o Portal começa. |
-| **Beta** | Recursos novos algumas semanas antes. Eles podem ter imperfeições. |
+## Escolher o que chega antes
 
-## Trocar de canal
+Com a {{#accounts}}[insígnia Testes](/help/badges){{/accounts}}{{^accounts}}insígnia Testes{{/accounts}} na sua conta:
 
 1. Abra **Configurações**, depois **Geral**.
-2. Em **Atualizações**, ponha **Canal de atualização** em **Beta** ou **Estável**.
-3. Aperte **Verificar agora** para procurar na hora uma versão no canal novo.
+2. Em **Atualizações**, abra **Versões antecipadas** e escolha uma opção.
 
-Nada é instalado sem perguntar a você. Quando há uma versão mais nova, a mesma linha oferece **Instalar**. Instalar fecha o Portal, coloca a versão nova no lugar e abre o Portal de novo. Suas instâncias não são tocadas.
+| Opção | O que você recebe |
+|---|---|
+| **Só versões prontas** | O que todo mundo recebe. É assim que começa. |
+| **Todas as versões antecipadas** | Cada teste novo, seja qual for o assunto. |
+| Um teste pelo nome | Só as versões daquele teste, até ele ficar pronto. |
 
-## Antes de experimentar o Beta
+Um teste só fica na lista enquanto existe.
 
-Uma beta é uma versão de teste. Antes de trocar, faça backup dos mundos que importam para você. [Mundos e backups](/help/worlds-and-backups) mostra como.
+## Antes de experimentar uma
 
-Se você encontrar um problema numa beta, [avise](/help/get-help), e inclua a versão que aparece em **Configurações**, em **Sobre**.
+Uma versão antecipada pode quebrar coisas. Primeiro faça backup dos mundos que importam para você: [Mundos e backups](/help/worlds-and-backups) mostra como.
 
-## Voltar para o Estável
+Se você encontrar um problema, [avise](/help/get-help), e inclua a versão que aparece em **Configurações**, em **Sobre**.
 
-Ponha **Canal de atualização** de volta em **Estável**. A partir daí o Portal só oferece versões finalizadas.
+## Voltar atrás
+
+Ponha **Versões antecipadas** em **Só versões prontas**. Você continua na versão que tem até sair uma pronta mais nova, e então recebe essa. Para sair dela na hora, abra **Escolher outra versão** no mesmo lugar e escolha uma pronta.
+
+Quando um teste acaba, a versão pronta dele chega a você sozinha.
 
 ## Com que frequência o Portal procura
 
-No mesmo grupo:
-
-- **Verificar atualizações automaticamente** faz o Portal procurar uma versão nova de tempos em tempos enquanto está aberto. Desligado, ele só procura quando você aperta **Verificar agora**.
-- **Com que frequência procurar** é o número de horas entre duas verificações, de 1 a 168. Começa em 24, que é uma vez por dia.
+O Portal procura uma versão nova toda vez que abre, e de tempos em tempos enquanto está aberto. **Verificar agora** procura na hora. Com **Atualizar automaticamente** ligado, a versão nova entra quando você fecha o Portal. Desligado, o Portal avisa e espera.
 
 Veja [Atualizar ou remover o Portal](/help/update-or-remove) para o resto.

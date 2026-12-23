@@ -1,40 +1,41 @@
-source: 74297341
+source: 6a8f146d
 title: Recibir las versiones nuevas antes
-seo: Canal Beta de Portal Launcher
+seo: Versiones anticipadas de Portal Launcher
 section: Hazlo tuyo
-description: Cambia Portal al canal de actualizaciones Beta para probar funciones nuevas antes de que estén terminadas, y vuelve atrás.
-keywords: beta, canal de actualizaciones, estable, versión preliminar, prelanzamiento, acceso anticipado, versión de prueba, actualizaciones automáticas, cada cuánto, desactivar actualizaciones
+description: Cómo eligen los testers las versiones anticipadas de Portal, qué hacer antes de probar una y cómo volver a las versiones terminadas.
+keywords: beta, beta tester, tester, canal de actualizaciones, estable, versión preliminar, prelanzamiento, acceso anticipado, versiones anticipadas, versión de prueba, actualizaciones automáticas, cada cuánto, desactivar actualizaciones
 ---
-Portal tiene dos canales de actualizaciones. Tú eliges cuál sigue.
+Algunas versiones de Portal se prueban antes de que las reciba todo el mundo. Portal las ofrece a quienes tienen la insignia **Tester**, y solo las que elijan. Los demás reciben versiones terminadas.
 
-| Canal | Qué recibes |
-|---|---|
-| **Estable** | Versiones terminadas. Así empieza Portal. |
-| **Beta** | Funciones nuevas unas semanas antes. Pueden tener asperezas. |
+## Elegir qué llega antes
 
-## Cambiar de canal
+Con la {{#accounts}}[insignia Tester](/help/badges){{/accounts}}{{^accounts}}insignia Tester{{/accounts}} en tu cuenta:
 
 1. Abre **Ajustes** y luego **General**.
-2. En **Actualizaciones**, pon **Canal de actualizaciones** en **Beta** o en **Estable**.
-3. Pulsa **Comprobar ahora** para buscar enseguida una versión en el canal nuevo.
+2. En **Actualizaciones**, abre **Versiones anticipadas** y elige una opción.
 
-No se instala nada sin preguntarte. Cuando hay una versión más nueva, la misma fila ofrece **Instalar**. Al instalar, Portal se cierra, pone la versión nueva en su sitio y se vuelve a abrir. Tus instancias no se tocan.
+| Opción | Qué recibes |
+|---|---|
+| **Solo versiones terminadas** | Lo que recibe todo el mundo. Así se empieza. |
+| **Todas las versiones anticipadas** | Cada prueba nueva, trate de lo que trate. |
+| Una prueba por su nombre | Solo las versiones de esa prueba, hasta que esté terminada. |
 
-## Antes de probar Beta
+Una prueba solo está en la lista mientras dura.
 
-Una beta es una versión de prueba. Antes de cambiar, haz una copia de seguridad de los mundos que te importan. [Mundos y copias de seguridad](/help/worlds-and-backups) explica cómo.
+## Antes de probar una
 
-Si encuentras un problema en una beta, [cuéntalo](/help/get-help), e incluye la versión que aparece en **Ajustes**, en **Acerca de**.
+Una versión anticipada puede estropear cosas. Primero haz una copia de seguridad de los mundos que te importan: [Mundos y copias de seguridad](/help/worlds-and-backups) explica cómo.
 
-## Volver a Estable
+Si encuentras un problema, [cuéntalo](/help/get-help), e incluye la versión que aparece en **Ajustes**, en **Acerca de**.
 
-Vuelve a poner **Canal de actualizaciones** en **Estable**. A partir de entonces, Portal solo ofrece versiones terminadas.
+## Volver atrás
+
+Pon **Versiones anticipadas** en **Solo versiones terminadas**. Sigues con la versión que tienes hasta que salga una terminada más nueva, y entonces recibes esa. Para dejarla enseguida, abre **Elegir otra versión** en el mismo sitio y elige una terminada.
+
+Cuando acaba una prueba, su versión terminada te llega sola.
 
 ## Cada cuánto busca Portal
 
-En el mismo grupo:
-
-- **Buscar actualizaciones solo** hace que Portal busque una versión nueva de vez en cuando mientras está abierto. Desactivado, solo busca cuando pulsas **Comprobar ahora**.
-- **Cada cuánto buscar** es el número de horas entre dos comprobaciones, de 1 a 168. Empieza en 24, que es una vez al día.
+Portal busca una versión nueva cada vez que se abre, y de vez en cuando mientras está abierto. **Comprobar ahora** busca al momento. Con **Actualizar automáticamente** activado, la versión nueva se instala cuando cierras Portal. Desactivado, Portal te avisa y espera.
 
 Consulta [Actualizar o quitar Portal](/help/update-or-remove) para lo demás.

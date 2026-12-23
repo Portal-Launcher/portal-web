@@ -1,40 +1,41 @@
-source: 74297341
+source: 6a8f146d
 title: Recevoir les nouvelles versions en avance
-seo: Le canal Bêta de Portal Launcher
+seo: Les versions en avance de Portal Launcher
 section: À votre façon
-description: Passez Portal sur le canal de mise à jour Bêta pour essayer les nouvelles fonctions avant qu’elles soient terminées, et revenez en arrière.
-keywords: bêta, beta, canal de mise à jour, stable, aperçu, préversion, accès anticipé, version de test, mises à jour automatiques, fréquence, désactiver les mises à jour
+description: Comment les testeurs choisissent les versions de Portal en avance, ce qu’il faut faire avant d’en essayer une et comment revenir aux versions terminées.
+keywords: bêta, beta, bêta-testeur, testeur, canal de mise à jour, stable, aperçu, préversion, accès anticipé, versions en avance, version de test, mises à jour automatiques, fréquence, désactiver les mises à jour
 ---
-Portal a deux canaux de mise à jour. C’est vous qui choisissez celui qu’il suit.
+Certaines versions de Portal sont essayées avant que tout le monde les reçoive. Portal les propose aux joueurs qui ont le badge **Testeur**, et seulement celles qu’ils choisissent. Tous les autres reçoivent les versions terminées.
 
-| Canal | Ce que vous recevez |
-|---|---|
-| **Stable** | Les versions terminées. C’est le réglage de départ de Portal. |
-| **Bêta** | Les nouvelles fonctions quelques semaines en avance. Elles peuvent avoir des défauts. |
+## Choisir ce qui arrive en avance
 
-## Changer de canal
+Avec le {{#accounts}}[badge Testeur](/help/badges){{/accounts}}{{^accounts}}badge Testeur{{/accounts}} sur votre compte :
 
 1. Ouvrez **Paramètres**, puis **Général**.
-2. Sous **Mises à jour**, réglez **Canal de mise à jour** sur **Bêta** ou **Stable**.
-3. Appuyez sur **Vérifier maintenant** pour chercher tout de suite une version sur le nouveau canal.
+2. Sous **Mises à jour**, ouvrez **Versions en avance** et faites votre choix.
 
-Rien n’est installé sans vous demander. Quand il existe une version plus récente, la même ligne propose **Installer**. L’installation ferme Portal, met la nouvelle version en place et relance Portal. Vos instances ne sont pas touchées.
+| Choix | Ce que vous recevez |
+|---|---|
+| **Versions terminées seulement** | Ce que tout le monde reçoit. C’est le réglage de départ. |
+| **Toutes les versions en avance** | Chaque nouveau test, quel que soit son sujet. |
+| Un test par son nom | Seulement les versions de ce test, jusqu’à ce qu’il soit terminé. |
 
-## Avant d’essayer la bêta
+Un test n’est dans la liste que tant qu’il existe.
 
-Une bêta est une version de test. Avant de changer, sauvegardez les mondes auxquels vous tenez. [Mondes et sauvegardes](/help/worlds-and-backups) explique comment.
+## Avant d’en essayer une
 
-Si vous trouvez un problème dans une bêta, [signalez-le](/help/get-help), en indiquant la version qui figure dans **Paramètres**, sous **À propos**.
+Une version en avance peut casser des choses. Sauvegardez d’abord les mondes auxquels vous tenez : [Mondes et sauvegardes](/help/worlds-and-backups) explique comment.
 
-## Revenir à Stable
+Si vous trouvez un problème, [signalez-le](/help/get-help), en indiquant la version qui figure dans **Paramètres**, sous **À propos**.
 
-Remettez **Canal de mise à jour** sur **Stable**. À partir de là, Portal ne propose plus que des versions terminées.
+## Revenir en arrière
+
+Réglez **Versions en avance** sur **Versions terminées seulement**. Vous gardez votre version jusqu’à la sortie d’une version terminée plus récente, puis vous recevez celle-ci. Pour la quitter tout de suite, ouvrez **Choisir une autre version** au même endroit et prenez-en une terminée.
+
+Quand un test est fini, sa version terminée vous arrive toute seule.
 
 ## À quelle fréquence Portal vérifie
 
-Dans le même groupe :
-
-- **Rechercher des mises à jour automatiquement** fait que Portal cherche une nouvelle version de temps en temps tant qu’il est ouvert. Désactivé, il ne cherche que quand vous appuyez sur **Vérifier maintenant**.
-- **Fréquence de vérification** est le nombre d’heures entre deux vérifications, de 1 à 168. Elle démarre à 24, soit une fois par jour.
+Portal cherche une nouvelle version à chaque démarrage, puis de temps en temps tant qu’il est ouvert. **Vérifier maintenant** cherche tout de suite. Avec **Mettre à jour automatiquement** activé, la nouvelle version se met en place quand vous fermez Portal. Désactivé, Portal vous prévient et attend.
 
 Voir [Mettre à jour ou désinstaller Portal](/help/update-or-remove) pour le reste.

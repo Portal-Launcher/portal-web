@@ -1,8 +1,8 @@
-source: c509b1bb
+source: 37b6dd4f
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, das Gästebuch, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
-keywords: Profil, Profil bearbeiten, Spieler finden, Spieler suchen, Benutzername suchen, seit wann Minecraft, Kontoalter, Erstellungsdatum, Beschreibung, Bio, Rufname, Pronomen, Ort, Links, Abzeichen, Früher Unterstützer, Portal-Team, insgesamt, gespielte Stunden, gesamte Spielzeit, Spielzeit, AFK, abwesend, Umhänge, alte Skins, Skin-Verlauf, Skin kopieren, Skin tragen, Gästebuch, empfehlen, Link zum Profil, frühere Namen, NameMC, folgen, Follower, Statistiken vergleichen, gemeinsame Freunde, privates Profil, Stunden verbergen, blockieren, melden, profile, badge
+keywords: Profil, Profil bearbeiten, Spieler finden, Spieler suchen, Benutzername suchen, seit wann Minecraft, Kontoalter, Erstellungsdatum, Beschreibung, Bio, Rufname, Pronomen, Ort, Links, Abzeichen, Früher Unterstützer, Portal-Team, insgesamt, gespielte Stunden, gesamte Spielzeit, Spielzeit, AFK, abwesend, Umhänge, alte Skins, Skin-Verlauf, Skin kopieren, Skin tragen, Gästebuch, empfehlen, Link zum Profil, frühere Namen, NameMC, folgen, Follower, Statistiken vergleichen, gemeinsame Freunde, privates Profil, Stunden verbergen, blockieren, melden, profile, badge, Discord verbinden, YouTube verbinden, Twitch verbinden, bestätigtes Konto
 needs: accounts
 ---
 Klick unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um dein Profil zu sehen. Klick irgendwo in Portal auf das Gesicht oder den Namen von jemand anderem, um dessen Profil zu sehen.
@@ -21,10 +21,22 @@ Drück in Portal auf **Profil bearbeiten** oder auf [deiner Kontoseite](/account
 - eine Beschreibung mit bis zu 300 Zeichen
 - deinen Ort: eine Stadt, ein Land oder einen Server
 - bis zu vier Dinge, die du gern machst
-- Links dazu, wo man dich sonst findet, etwa YouTube, Twitch oder Discord. Gib dort deinen Namen ein oder füg den Link ein
+- Links zu deinen Konten anderswo, etwa bei Discord oder YouTube
 - das Bild hinter dir: ein Ort, den Portal gemalt hat, oder ein Paket, das du spielst
 
 All das ist dir überlassen, und was du leer lässt, steht nicht auf deiner Seite. Andere Leute lesen es, also lass deinen vollen Namen, deine Adresse und deine Schule weg.
+
+## Deine Konten anderswo
+
+Ein Link in einem Profil ist immer ein Konto, bei dem sich sein Besitzer angemeldet hat. So kann niemand den Kanal eines anderen als seinen ausgeben. Zu tippen gibt es nichts.
+
+Drück unter **Profil bearbeiten** neben einer Seite auf **Verbinden**. Sie öffnet sich in deinem Browser. Melde dich dort an, sieh nach, ob es das richtige Konto ist, und schon steht es in deinem Profil. Discord kann mehr mitbringen: die Konten bei YouTube, Twitch, TikTok, X und anderen, die du damit verbunden hast und die Discord geprüft hat.
+
+- Zieh die Konten in die Reihenfolge, die du willst, oder nimm die Pfeiltasten.
+- Schalte eines aus, um es verbunden zu lassen, ohne es zu zeigen.
+- Trenne es, und es ist aus Portal verschwunden.
+
+Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich dort anmelden könnte. Wenn du dort deinen Namen änderst, verbinde es noch einmal.
 
 ## Wer es sehen kann
 

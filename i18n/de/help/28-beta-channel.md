@@ -1,40 +1,41 @@
-source: 74297341
+source: 6a8f146d
 title: Neue Versionen früher bekommen
-seo: Der Beta-Kanal von Portal Launcher
+seo: Frühe Versionen von Portal Launcher
 section: Mach es zu deinem
-description: Portal auf den Update-Kanal „Beta“ umstellen, um neue Funktionen auszuprobieren, bevor sie fertig sind, und wieder zurückwechseln.
-keywords: Beta, Update-Kanal, stabil, Vorschau, Vorabversion, Early Access, früher Zugang, Testversion, automatische Updates, wie oft, Updates ausschalten, beta channel
+description: Wie Tester frühe Versionen von Portal auswählen, was du davor tun solltest und wie du zu fertigen Versionen zurückkommst.
+keywords: Beta, Betatester, Tester, Update-Kanal, stabil, Vorschau, Vorabversion, Early Access, frühe Versionen, Testversion, automatische Updates, wie oft, Updates ausschalten, beta channel
 ---
-Portal hat zwei Update-Kanäle. Du wählst, welchem es folgt.
+Manche Versionen von Portal werden ausprobiert, bevor alle sie bekommen. Portal bietet sie Spielern mit dem Abzeichen **Tester** an, und nur die, die sie auswählen. Alle anderen bekommen fertige Versionen.
 
-| Kanal | Was du bekommst |
-|---|---|
-| **Stabil** | Fertige Versionen. So startet Portal. |
-| **Beta** | Neue Funktionen ein paar Wochen früher. Sie können noch Ecken und Kanten haben. |
+## Auswählen, was früher kommt
 
-## Den Kanal wechseln
+Mit dem {{#accounts}}[Abzeichen „Tester“](/help/badges){{/accounts}}{{^accounts}}Abzeichen „Tester“{{/accounts}} in deinem Konto:
 
 1. Öffne **Einstellungen**, dann **Allgemein**.
-2. Stell unter **Updates** den **Update-Kanal** auf **Beta** oder **Stabil**.
-3. Drück auf **Jetzt prüfen**, um sofort nach einer Version im neuen Kanal zu suchen.
+2. Öffne unter **Updates** den Punkt **Frühe Versionen** und wähl aus.
 
-Nichts wird installiert, ohne dich zu fragen. Wenn es eine neuere Version gibt, bietet dieselbe Zeile **Installieren** an. Die Installation schließt Portal, setzt die neue Version ein und startet Portal wieder. Deine Instanzen werden nicht angerührt.
+| Auswahl | Was du bekommst |
+|---|---|
+| **Nur fertige Versionen** | Was alle bekommen. So fängt es an. |
+| **Jede frühe Version** | Jeden neuen Test, egal worum es geht. |
+| Ein Test mit seinem Namen | Nur die Versionen dieses Tests, bis er fertig ist. |
 
-## Bevor du Beta ausprobierst
+Ein Test steht nur in der Liste, solange es ihn gibt.
 
-Eine Beta ist eine Testversion. Bevor du wechselst, sichere die Welten, die dir wichtig sind. [Welten und Sicherungen](/help/worlds-and-backups) zeigt, wie.
+## Bevor du eine ausprobierst
 
-Wenn du in einer Beta ein Problem findest, [sag Bescheid](/help/get-help) und gib die Version aus **Einstellungen** unter **Über** an.
+Eine frühe Version kann Dinge kaputt machen. Sichere zuerst die Welten, die dir wichtig sind: [Welten und Sicherungen](/help/worlds-and-backups) zeigt, wie.
 
-## Zurück zu Stabil
+Wenn du ein Problem findest, [sag Bescheid](/help/get-help) und gib die Version aus **Einstellungen** unter **Über** an.
 
-Stell den **Update-Kanal** wieder auf **Stabil**. Ab dann bietet Portal nur noch fertige Versionen an.
+## Zurückgehen
+
+Stell **Frühe Versionen** auf **Nur fertige Versionen**. Du behältst deine Version, bis eine neuere fertige da ist, und bekommst dann diese. Um sie sofort zu verlassen, öffne an derselben Stelle **Andere Version wählen** und nimm eine fertige.
+
+Wenn ein Test vorbei ist, kommt seine fertige Version von selbst zu dir.
 
 ## Wie oft Portal nachsieht
 
-In derselben Gruppe:
-
-- **Automatisch nach Updates suchen** lässt Portal immer wieder nach einer neuen Version suchen, solange es offen ist. Aus: Es sucht nur, wenn du auf **Jetzt prüfen** drückst.
-- **Wie oft suchen** ist die Zahl der Stunden zwischen zwei Prüfungen, von 1 bis 168. Sie beginnt bei 24, also einmal am Tag.
+Portal sucht bei jedem Start nach einer neuen Version und danach immer wieder, solange es offen ist. **Jetzt prüfen** sieht sofort nach. Ist **Automatisch aktualisieren** an, wird eine neue Version eingesetzt, wenn du Portal schließt. Ist es aus, sagt Portal dir Bescheid und wartet.
 
 Den Rest findest du in [Portal aktualisieren oder entfernen](/help/update-or-remove).
