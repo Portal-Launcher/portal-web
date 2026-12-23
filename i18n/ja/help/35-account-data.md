@@ -1,4 +1,4 @@
-source: 55bfc885
+source: 04447ce3
 title: アカウントのデータをダウンロード・削除する
 seo: Portal Launcherのデータをダウンロード・削除する
 section: ヘルプと安全
@@ -42,7 +42,7 @@ needs: accounts
 - **Minecraftアカウント**。MicrosoftとMojangのもので、Portalには変更できません。
 - **起動構成とワールド**。PCにあるファイルです。それも消したい場合は[Portalのアップデートと削除](/help/update-or-remove)をご覧ください。
 {{#config.sharedWorlds}}- **共有したワールドのコピー**。続きをプレイできたフレンドのPCには、コピーが残ります。
-{{/config.sharedWorlds}}{{#config.googleDrive}}- **電源が入っていないPC**。そのPCが自分のGoogle Driveに置いたワールドは、次にそのPCでPortalが起動したときに削除されます。Google Driveのフォルダー「Portal shared worlds」を自分で削除することもできます。
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **Google Driveにあるワールド**。自分で削除するまでそこに残ります。アカウントを削除する前に、連携したそれぞれのPCのランチャーで、**削除して連携解除**を使ってGoogle Driveとの連携を解除してください。または、Google Driveのフォルダー「Portal shared worlds」を自分で削除してください。これはアカウントの削除後でもできます。
 {{/config.googleDrive}}- **Modrinthアカウント**。Modrinthのフレンドと共有パックはModrinthが保存しています。アカウントページでModrinthの連携を解除すると、PortalはModrinthのIDと名前を忘れますが、Modrinth側では何も変わりません。
 
 ## もっと小さな方法
