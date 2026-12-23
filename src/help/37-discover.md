@@ -1,7 +1,7 @@
 title: Discover, creators and reviews
 section: Mods and packs
 description: What the front page shows and why, how to follow the people who make what you like, and how ratings work.
-keywords: discover, front page, rising, trending, new modpacks, recommended, collections, follow, creator, maker, author, review, rating, stars, recommend, report a review, reply, what to play
+keywords: discover, front page, rising, trending, new modpacks, recommended, collections, follow, creator, maker, author, review, rating, rate mods, stars, recommend, thumbs up, report a review, reply, what to play
 needs: accounts
 ---
 Open **Discover**. The search and the filters are at the top and work as they always have. Below them, until you search, is a front page that is new every day.
@@ -23,13 +23,17 @@ Nobody is told that you follow them. You don't need an account for this. With a 
 
 ## Ratings and reviews
 
-"8 in 10 recommend it" means that of everybody on Portal who played it and answered, eight in ten loved it or liked it. It is there once ten players have answered. Before that, Portal says that too few have, and shows what there is to read.
+"8 in 10 recommend it" means that of everybody on Portal who played it and answered, eight in ten recommend it. It is there once ten players have answered. Before that, Portal says that too few have, and shows what there is to read.
 
-To rate something, play it for half an hour first. Then open its page in Discover and choose **Reviews**, or open the menu on the instance's own page and choose **What did you think of it?** You choose **Loved it**, **Liked it** or **Not for me**, and can add up to three words and a few lines. You can change it or remove it whenever you like.
+To rate something, play it for half an hour first. There are two answers, **Recommend** and **Don't recommend**, and you can add up to three words and a few lines. You can change your answer or take it back whenever you like. You can give it:
+
+- on the pack's or the mod's page in Discover, under **Reviews**
+- beside each mod in an instance's list of mods
+- for a whole instance at once: open its list of mods and press **Rate mods**
 
 **You decide who reads it**: everybody, your friends, or nobody. An answer nobody can read still counts in the rating. How long you have played shows beside it only to people who may see your hours on your profile.
 
-Reviews from friends and people you follow come first.
+Reviews from friends and people you follow come first. When a friend recommends something, their name stands beside it, in Discover and in your list of mods. Everything you recommend that others may read is on [your profile](/help/your-profile).
 
 ## If you make packs or mods
 

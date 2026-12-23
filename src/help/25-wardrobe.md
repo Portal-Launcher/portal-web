@@ -32,6 +32,8 @@ An outfit is a skin and a cape, saved under a name. An outfit can also be tied t
 
 Portal remembers each skin it sees your accounts wear from now on, so you can scroll back and wear an old one again. **Look on this PC** finds older ones.
 
+This list stays on your PC. The skins on [your profile](/help/your-profile) are a list of their own, and you choose who sees it.
+
 ## Colors and theme
 
 The launcher's own look is in **Settings**, under **Appearance**: dark or light, and one of seven accent colors or a color of your own. See [Appearance and language](/help/appearance-and-language).

@@ -4,7 +4,8 @@ import { h, hold, icon } from "./_dom.js";
 import x from "../icons/x.svg";
 import plus from "../icons/plus.svg";
 import { packs as lookUp, pic } from "./_packs.js";
-import { LIKES, SITES, goodName, linkIn } from "./_life.js";
+import { sceneAt } from "./_account-profile.js";
+import { LIKES, SCENES, SITES, goodName, linkIn } from "./_life.js";
 
 const LONGEST = 300,
   LINES = 4,
@@ -19,6 +20,7 @@ const draftOf = ({ profile: p, pins }) => ({
   likes: p.likes ?? [],
   links: (p.links ?? []).map(({ site, name }) => ({ site, name })),
   pack: pins?.pack ?? "",
+  scene: SCENES.includes(pins?.scene) ? pins.scene : "",
 });
 const SAID = {
   as: "the name you go by",
@@ -28,6 +30,7 @@ const SAID = {
   likes: "what you like to do",
   links: "your links",
   pack: "the picture behind you",
+  scene: "the picture behind you",
 };
 // Kept while you look at another part of the page, with what it was begun from: only what you changed yourself is yours to send.
 let unsaved = null;
@@ -64,7 +67,7 @@ export function editor({ mine, show, again, save, done }) {
 
   const warn = (keys) => {
     said.className = "note-line is-bad";
-    said.textContent = `You also changed ${new Intl.ListFormat("en").format(keys.map((k) => SAID[k]))} somewhere else since. Save puts what is here in its place.`;
+    said.textContent = `You also changed ${new Intl.ListFormat("en").format([...new Set(keys.map((k) => SAID[k]))])} somewhere else since. Save puts what is here in its place.`;
   };
   const group = (title, about, ...kids) =>
     h("section", { class: "set__part" }, h("div", {}, h("h2", {}, title), about ? h("p", {}, about) : null), h("div", {}, ...kids));
@@ -186,16 +189,31 @@ export function editor({ mine, show, again, save, done }) {
   });
 
   // ---- the picture behind you ----
-  const own = mine.profile.packs ?? [],
-    behind = own.length > 1 ? h("div", { class: "ed__packs", role: "radiogroup", "aria-label": "The picture behind you" }) : null;
-  if (behind)
+  // from what you play first, then the places Portal painted
+  const own = (mine.profile.packs ?? []).slice(0, 4),
+    behind = h(
+      "div",
+      { class: "ed__packs", role: "radiogroup", "aria-label": "The picture behind you" },
+      SCENES.map((name) => {
+        const pick = h("input", {
+          type: "radio",
+          name: "pack",
+          value: name,
+          "aria-label": name[0].toUpperCase() + name.slice(1).replaceAll("-", " "),
+        });
+        pick.checked = now.scene === name;
+        pick.addEventListener("change", () => ((now.scene = name), changed()));
+        return h("label", { class: "ed__pack" }, pick, h("span", { class: "pack__pic" }, pic(sceneAt(name, true))));
+      }),
+    );
+  if (own.length)
     lookUp(own.map((k) => k.key)).then((found) =>
-      behind.append(
+      behind.prepend(
         ...own.map((k, i) => {
           const one = found.get(k.key),
             pick = h("input", { type: "radio", name: "pack", value: k.key });
-          pick.checked = now.pack ? now.pack === k.key : i === 0;
-          pick.addEventListener("change", () => ((now.pack = k.key), changed()));
+          pick.checked = !now.scene && (now.pack ? now.pack === k.key : i === 0);
+          pick.addEventListener("change", () => ((now.pack = k.key), (now.scene = ""), changed()));
           return h(
             "label",
             { class: "ed__pack" },
@@ -238,7 +256,11 @@ export function editor({ mine, show, again, save, done }) {
       ),
     ),
     group("Links", "Where else people find you.", rows, add),
-    behind ? group("The picture behind you", "From the packs you play most.", behind) : null,
+    group(
+      "The picture behind you",
+      own.length ? "From the packs you play most, or a place Portal painted." : "A place Portal painted.",
+      behind,
+    ),
     h("div", { class: "ed__bar" }, said, no, ok),
   );
   no.addEventListener("click", () => ((unsaved = null), done()));
@@ -257,7 +279,7 @@ export function editor({ mine, show, again, save, done }) {
         return;
       }
       const next = { ...now, links: links() },
-        { pack: _, ...change } = Object.fromEntries(Object.entries(next).filter(([k, v]) => !same(v, before[k])));
+        { pack: _, scene: __, ...change } = Object.fromEntries(Object.entries(next).filter(([k, v]) => !same(v, before[k])));
       try {
         const latest = await again(),
           is = draftOf(latest),
@@ -268,7 +290,7 @@ export function editor({ mine, show, again, save, done }) {
           changed();
           return warn(also);
         }
-        if (next.pack !== before.pack) change.pins = { ...latest.pins, pack: next.pack };
+        if (next.pack !== before.pack || next.scene !== before.scene) change.pins = { ...latest.pins, pack: next.pack, scene: next.scene };
         await save(change);
         unsaved = null;
         done();

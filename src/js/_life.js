@@ -146,9 +146,11 @@ export const PARTS = {
   hours: "Hours",
   stats: "First times and what you are known for",
   packs: "What you play",
+  skins: "Skins you wore",
   capes: "Capes",
   names: "Names you had",
   friends: "Friends in common, and how many you have",
+  guests: "Guest book",
   badges: "Badges",
   joined: "When you joined Minecraft and Portal",
 };
@@ -202,6 +204,23 @@ export const linksOf = (links) =>
   (links ?? [])
     .filter((l) => goodName(l?.site, l?.name))
     .map((l) => ({ site: SITES[l.site].name, name: l.name, href: SITES[l.site].at?.(encodeURIComponent(l.name)) ?? "" }));
+/** The launcher's painted places, which can stand behind somebody (src/scenes; launcher/qml/Portal/controls/Scenes.qml). */
+export const SCENES = [
+  "river-dusk",
+  "meadow-noon",
+  "amethyst-cave",
+  "red-canyon",
+  "snow-peaks",
+  "autumn-morning",
+  "glowing-reef",
+  "village-evening",
+  "ember-hall",
+  "cherry-spring",
+  "desert-night",
+  "blue-fungus",
+  "brass-works",
+  "hollow-woods",
+];
 /** What somebody likes to do, by the ids the service has for it. */
 export const LIKES = {
   building: "building",

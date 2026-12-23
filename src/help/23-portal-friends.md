@@ -37,6 +37,12 @@ When **Show friends what I'm doing** is on, a friend sees one of these for you:
 
 Turn the switch off on your account page, under **Privacy**, and friends do not see this.
 
+## Lately, and up for a game
+
+**Friends** in Portal shows what your friends did lately: a new skin, something they recommend, or a line in your guest book. Only what they let friends see is there.
+
+When you feel like playing, press **Up for a game?** and choose a pack, or any game. Your friends see it for up to 12 hours, until you start playing or until you take it back. Nobody gets a notification. A friend who presses **I'm in** is invited by itself as soon as you open your world to friends.
+
 ## Remove a friend
 
 Open the menu on their row and choose **Remove friend**. You stop seeing each other online. You can add them again later.

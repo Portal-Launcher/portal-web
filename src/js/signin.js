@@ -19,7 +19,12 @@ const show = (name) => {
 };
 const done = () => {
   hint("new");
-  location.replace(next);
+  let after = "";
+  try {
+    after = sessionStorage.getItem("portal-after") ?? "";
+    sessionStorage.removeItem("portal-after");
+  } catch {}
+  location.replace(next === "/account" && /^#person\/[0-9a-f]{32}(\/[a-z]+)?$/.test(after) ? next + after : next);
 };
 const down = (e) => {
   $("[data-down-title]").textContent = titleOf(e);

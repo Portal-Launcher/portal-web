@@ -7,6 +7,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/player/:id([0-9a-f]{32})",
+      "destination": "/account#person/:id",
+      "permanent": false
+    },
+    {
       "source": "/docs",
       "destination": "/help",
       "permanent": true

@@ -183,6 +183,34 @@ export function skinOf(id) {
     );
   return skins.get(clean);
 }
+/** A skin by the name Mojang's picture host has for it. `slim`: what the service knows of its arms. */
+const HASH = /^[0-9a-f]{16,64}$/;
+export function skinAt(hash, slim) {
+  const key = `at ${hash}`;
+  if (!skins.has(key))
+    skins.set(
+      key,
+      (HASH.test(hash) ? load(CAPES + hash) : Promise.reject()).then(
+        (img) => ({ ...sheetOf(img), ...(slim == null ? {} : { slim: !!slim }) }),
+        () => (skins.delete(key), sheetOf(null)),
+      ),
+    );
+  return skins.get(key);
+}
+/** Saves the picture of a skin as it is, under that name. */
+export async function savePicture(hash, name) {
+  if (!HASH.test(hash)) return;
+  const img = await load(CAPES + hash),
+    c = document.createElement("canvas");
+  ((c.width = img.width), (c.height = img.height));
+  c.getContext("2d").drawImage(img, 0, 0);
+  const blob = await new Promise((ok) => c.toBlob(ok, "image/png")),
+    a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${name}.png`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+}
 
 // ---- one picture ----
 const rest = (side) => ({ yaw: 0.46 * side, pitch: 0.06, hy: 0.08 * side, hp: 0, turn: 0 });
@@ -242,11 +270,11 @@ const fit = (canvas, to = canvas) => {
   if (canvas.width !== w || canvas.height !== t) ((canvas.width = w), (canvas.height = t));
 };
 
-/** Head and shoulders of somebody, once: a picture in a list. Colours what it stands in after their skin. */
+/** Head and shoulders of somebody, once: a picture in a list. Colours what it stands in after their skin. `{skin, slim}` in place of an `id` is a skin by itself. */
 export function bust(person, cls = "") {
   const canvas = h("canvas", { class: "bust__me" }),
     out = h("span", { class: `bust ${cls}`, "aria-hidden": "true" }, canvas);
-  skinOf(person?.id).then((skin) => {
+  (person?.skin ? skinAt(person.skin, person.slim) : skinOf(person?.id)).then((skin) => {
     glow(out, skin);
     const draw = () => {
       if (!canvas.clientWidth) return;
@@ -261,6 +289,7 @@ export function bust(person, cls = "") {
 /**
  * Somebody standing in `out`, looking to the right (`side` 1) or the left (-1). They look at the pointer, turn when they are dragged or with Left and Right, and stand
  * still otherwise. `cape(hash)` puts a cape on them and turns them round to show it; `cape("")` turns them back.
+ * `skin(hash, slim)` puts another skin on them; `skin("")` is their own again.
  */
 export function stand(out, person, side = -1) {
   const me = h("canvas", {
@@ -278,6 +307,7 @@ export function stand(out, person, side = -1) {
     raf = 0,
     last = 0,
     held = null,
+    tries = 0,
     gone = false;
   out.replaceChildren(me);
   out.classList.remove("is-there");
@@ -315,8 +345,8 @@ export function stand(out, person, side = -1) {
     raf ||= requestAnimationFrame(draw);
   };
   skinOf(person.id).then((got) => {
+    if (gone || tries) return;
     skin = got;
-    if (gone) return;
     glow(out, skin);
     last = performance.now();
     wake();
@@ -360,6 +390,16 @@ export function stand(out, person, side = -1) {
     wake();
   });
   return {
+    async skin(hash, slim) {
+      const turn = ++tries,
+        got = await (hash ? skinAt(hash, slim) : skinOf(person.id));
+      if (gone || turn !== tries) return;
+      skin = got;
+      glow(out, skin);
+      // half a turn, so it is seen from more than one side
+      if (!calm.matches) now.yaw = to.yaw - 1.1 * side;
+      wake();
+    },
     async cape(hash) {
       if (!hash) {
         to.turn = 0;
