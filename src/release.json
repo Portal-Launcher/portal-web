@@ -15,13 +15,18 @@
     "size": 170728345,
     "digest": "sha256:c8886aab4021996d18b71e522638823d3c0088b5bd6985b7e34cba1762350d97"
   },
-  "dmg": null,
+  "dmg": {
+    "name": "PortalLauncher-macOS-2.3.1.dmg",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.3.1/PortalLauncher-macOS-2.3.1.dmg",
+    "size": 280705049,
+    "digest": "sha256:8733502a5b292a3d2a12e52d7d2d972e187659377e53b8facf2fc0a589472131"
+  },
   "appimage": {
     "name": "PortalLauncher-Linux-x86_64.AppImage",
     "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.3.1/PortalLauncher-Linux-x86_64.AppImage",
     "size": 271339832,
     "digest": "sha256:949342a71ec7e9bf02e5a7793f7086759ff3986edc21e9f28e2d802be02c064e"
   },
-  "mac": false,
+  "mac": true,
   "linux": true
 }
