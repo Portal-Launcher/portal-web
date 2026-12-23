@@ -28,7 +28,7 @@ const ABOUT = {
     "Someone who makes or looks after Portal. Players trust whoever wears it, so it is only given by hand, one person at a time. It shows to everybody, whatever that person hides.",
   years: "Comes by itself a year after somebody joined, with one candle more every year. There is nothing to give.",
   creator:
-    "They ask for it, and Modrinth says whether they made a mod or a pack everybody can see. Give it by hand to somebody who publishes elsewhere.",
+    "They ask for it, and Modrinth says whether one of their projects has more than 10,000 downloads. Give it by hand to somebody who publishes elsewhere.",
   maker: "Somebody whose code, art or words became a part of Portal.",
   guide: "Somebody who helps other players with Portal, again and again.",
   bugs: "Somebody whose report got a bug fixed.",
