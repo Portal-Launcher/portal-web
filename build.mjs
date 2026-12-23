@@ -457,7 +457,13 @@ function stamps() {
             .map((f) => [f, hash(readFileSync(join(src, dir, f)))]),
         )
       : {};
-  return { sound: of("sound"), skins: of("skins"), valley: of("valley"), look: of("img", (f) => f.startsWith("look-")) };
+  return {
+    sound: of("sound"),
+    skins: of("skins"),
+    valley: of("valley"),
+    scenes: of("scenes"),
+    look: of("img", (f) => f.startsWith("look-")),
+  };
 }
 // The words a script shows are put in as it is built: t("key") becomes the words for key in the page's own language,
 // t("key", a) the same with a for %1, and plural("key", n) every form of a word that changes with a number that the
@@ -526,7 +532,7 @@ async function code(langs, here, said) {
       target: ["es2022", "chrome111", "safari16.2", "firefox121"],
       entryNames: "[name]-[hash]",
       chunkNames: "chunk-[hash]",
-      external: ["/img/*", "/valley/*", "/skins/*", "/static/*"],
+      external: ["/img/*", "/valley/*", "/scenes/*", "/skins/*", "/static/*"],
       logLevel: "warning",
       plugins: [assets, speaking(L, said[L.code])],
       define: {
@@ -590,7 +596,7 @@ export async function run() {
   if (!built) rmSync(dist, { recursive: true, force: true, maxRetries: 8, retryDelay: 120 });
   mkdirSync(dist, { recursive: true });
   built = serve;
-  for (const d of ["fonts", "sound", "skins", "static", "valley"])
+  for (const d of ["fonts", "sound", "skins", "static", "valley", "scenes"])
     if (existsSync(join(src, d))) cpSync(join(src, d), join(dist, d), { recursive: true });
   if (existsSync(join(src, "root"))) cpSync(join(src, "root"), dist, { recursive: true });
   // a page that waits for a part of the site that is off does not have its share picture out before it

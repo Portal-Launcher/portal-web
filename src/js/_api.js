@@ -108,12 +108,20 @@ export function me(must = false, fresh = false) {
   }
   return asked.catch((e) => {
     if (e.status === 401 && must) {
+      keepPlace();
       location.replace("/signin");
       return new Promise(() => {});
     }
     if (e.status === 401) return null;
     throw e;
   });
+}
+/** Somebody sent them the address of a profile, and they sign in first: it opens after (signin.js). For this tab only. */
+function keepPlace() {
+  if (location.pathname === "/account" && /^#person\/[0-9a-f]{32}(\/[a-z]+)?$/.test(location.hash))
+    try {
+      sessionStorage.setItem("portal-after", location.hash);
+    } catch {}
 }
 // A page that shows somebody's account must stop showing it the moment they are signed out:
 // by any call that answers "signed out", by signing out in another tab, or when the browser

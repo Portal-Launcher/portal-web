@@ -4,17 +4,27 @@ import { api } from "./_api.js";
 import { PARTS } from "./_life.js";
 import { note } from "./_account-kit.js";
 
+// what is not plain from its name
+const ABOUT = {
+  skins: "From the day you show them. Older ones you add in Portal.",
+  guests: "Whoever sees it can also write in it. Only friends ever can.",
+};
 const WHO = { everyone: "Everyone", friends: "Friends only", nobody: "Only you" };
 
 /** `me`: the account. `mine()`: what the service last said of the profile, `heard(it)`: something newer. */
 export function privacy(box, { me, mine, heard }) {
   const said = h("p", { class: "note-line", role: "status" });
-  const chooser = (label, value, own, run) => {
+  // a service from before a part has nothing to choose for it, and a guest book is never open to people you don't know
+  const parts = () => Object.entries(PARTS).filter(([key]) => mine().who[key]),
+    // nobody asked them about these yet, so what they chose for the rest still says it
+    told = ([key]) => !mine().ask?.includes(key),
+    fits = (key, to) => (key === "guests" && to === "everyone" ? "friends" : to);
+  const chooser = (label, value, own, run, all = Object.entries(WHO)) => {
     const pick = h(
       "select",
       { class: "field", "aria-label": label },
       own ? h("option", { value: "", disabled: true }, "Custom") : null,
-      Object.entries(WHO).map(([key, name]) => h("option", { value: key }, name)),
+      all.map(([key, name]) => h("option", { value: key }, name)),
     );
     pick.value = value;
     pick.addEventListener("change", () => run(pick.value));
@@ -47,19 +57,32 @@ export function privacy(box, { me, mine, heard }) {
   }
   function draw() {
     const who = mine().who,
-      kinds = new Set(Object.keys(PARTS).map((k) => who[k])),
-      all = kinds.size === 1 ? [...kinds][0] : "",
+      kinds = new Set(
+        parts()
+          .filter(told)
+          .map(([k]) => who[k]),
+      ),
+      whole = parts()
+        .filter(told)
+        .every(([k]) => who[k] === fits(k, "everyone")),
+      all = whole ? "everyone" : kinds.size === 1 ? [...kinds][0] : "",
       staff = mine().profile.badges?.some((b) => b.id === "staff");
     const each = h(
       "details",
       { class: "held", open: open || !all },
       h("summary", {}, "Choose for each part"),
-      Object.entries(PARTS).map(([key, label]) =>
+      parts().map(([key, label]) =>
         h(
           "div",
           { class: "opt" },
-          h("div", {}, h("strong", {}, label)),
-          chooser(label, who[key], false, (to) => change({ [key]: to }, label)),
+          h("div", {}, h("strong", {}, label), ABOUT[key] ? h("span", {}, ABOUT[key]) : null),
+          chooser(
+            label,
+            who[key],
+            false,
+            (to) => change({ [key]: to }, label),
+            Object.entries(WHO).filter(([to]) => fits(key, to) === to),
+          ),
         ),
       ),
     );
@@ -84,7 +107,7 @@ export function privacy(box, { me, mine, heard }) {
             staff ? " Your staff badge always shows." : "",
           ),
         ),
-        chooser("Your profile", all, !all, (to) => change(Object.fromEntries(Object.keys(PARTS).map((k) => [k, to])))),
+        chooser("Your profile", all, !all, (to) => change(Object.fromEntries(parts().map(([k]) => [k, fits(k, to)])))),
       ),
       each,
       h(

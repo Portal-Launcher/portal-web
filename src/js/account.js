@@ -8,6 +8,7 @@ import { profiles } from "./_account-profile.js";
 import { settings } from "./_account-settings.js";
 import { privacy } from "./_account-privacy.js";
 import { meAt, meBar } from "./_me-bar.js";
+import { told } from "./_account-kit.js";
 
 const app = $("[data-app]");
 const who = await me(true).catch(stuck);
@@ -22,6 +23,7 @@ page = profiles($('[data-panel="profile"]'), {
   api,
   me: who,
   say,
+  note: told,
   title,
   social: () => social.now,
   on: (run) => listeners.push(run),
@@ -43,7 +45,7 @@ const PARTS = ["visibility", "privacy", "modrinth", "devices", "data", "delete"]
 let at = "",
   signedIn = null;
 async function go(first = false) {
-  const [name, id = ""] = decodeURIComponent(location.hash.slice(1)).split("/"),
+  const [name, id = "", place = ""] = decodeURIComponent(location.hash.slice(1)).split("/"),
     part = PARTS.includes(name),
     else_ = /^[0-9a-f]{32}$/.test(id) && (name === "person" || name === "compare") ? name : "",
     now = name === "friends" ? "friends" : name === "settings" || part ? "settings" : "profile",
@@ -70,16 +72,16 @@ async function go(first = false) {
       $("#visibility").hidden = false;
     }
     if (part) $(`#${name}`).scrollIntoView({ block: "start" });
-  } else if (else_) doing = page[else_](id);
+  } else if (else_) doing = page[else_](id, place || undefined);
   else if (name === "edit") {
     title("Edit profile");
     doing = page.edit();
   } else if (name === "as" && (id === "friend" || id === "everyone")) {
     title("Your profile, seen by others");
-    doing = page.self(id);
+    doing = page.self(id, place || undefined);
   } else {
     title(who.name);
-    doing = page.self();
+    doing = page.self("", (name === "profile" && id) || undefined);
   }
   // after a press in the menu, a screen reader starts at the new heading
   if (!first) $(`[data-panel="${now}"] h1`)?.focus({ preventScroll: true });

@@ -36,6 +36,9 @@ const ABOUT = {
   tester: "Somebody who tried new versions first and said what broke. Not given before the first public test round.",
   lock: "Somebody who found a weak spot and told only you, so it could be fixed.",
 };
+// what was decided about a skin or a line in a guest book
+const SOCIAL_DONE = { kept: "Kept", removed: "Removed", muted: "Writer stopped", barred: "Taken off every profile" };
+const VIEWS = ["decided", "social", "badges"];
 const written = (text) => `${text} This is written to the log.`;
 const wrongLine = () => h("p", { class: "note-line is-bad", role: "alert" });
 const press = (text, run, cls = "btn btn--sm", more = {}) => {
@@ -50,6 +53,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
   box.append(nav, list);
   let view = "waiting",
     waiting = null,
+    others = null,
     turn = 0;
   const menu = () =>
     swap(
@@ -58,17 +62,170 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         "Profiles",
         [
           ["#profiles", "Waiting", waiting || null],
+          ["#profiles/social", "Skins and guest books", others || null],
           ["#profiles/decided", "Decided"],
           ["#profiles/badges", "Badges"],
         ],
         view === "waiting" ? "#profiles" : `#profiles/${view}`,
       ),
     );
-  const counted = (n) => {
-    waiting = n;
-    mark("profiles", n, "reported");
+  const mark_ = () => {
+    mark("profiles", (waiting ?? 0) + (others ?? 0), "reported");
     menu();
   };
+  const counted = (n) => ((waiting = n), mark_());
+  // skins and lines are apart from what somebody wrote about themselves: another decision, and none of them hides a profile
+  const items = async (done) => shaped(await call(`/admin/social${done ? "?done=1" : ""}`, { quiet: [404] }), "items:list").items;
+  waits.push(async () => {
+    const n = (await items(false)).length;
+    ((others = n), mark_());
+    return {
+      n,
+      words: `${count(n)} ${n === 1 ? "skin or guest book line was" : "skins or guest book lines were"} reported.`,
+      href: "#profiles/social",
+      go: "Look at them",
+    };
+  });
+  async function social(t) {
+    const [open, done] = await Promise.all([items(false), items(true)]);
+    if (t !== turn) return;
+    ((others = open.length), mark_());
+    meet([...open, ...done].flatMap((one) => [one.about, one.page, ...one.reports.map((r) => r.by)]).filter((p) => p?.id && p.name));
+    swap(
+      list,
+      open.length
+        ? h(
+            "p",
+            { class: "bit__about" },
+            "A line is hidden once three people report it, or at once when it is in the reporter's own book. A skin is taken from every profile at once, also from players who wear it later.",
+          )
+        : null,
+      open.length
+        ? h(
+            "div",
+            { class: "reps" },
+            open.map((one) => item(one, false)),
+          )
+        : h(
+            "div",
+            { class: "notyet" },
+            h("h2", {}, "Nothing is waiting"),
+            h("p", {}, "When somebody reports a skin or a line in a guest book, you decide about it here."),
+          ),
+      done.length ? h("h2", { class: "bg__off" }, "Decided") : null,
+      done.length
+        ? h(
+            "div",
+            { class: "reps" },
+            done.map((one) => item(one, true)),
+          )
+        : null,
+    );
+  }
+  function item(one, decided) {
+    const skin = one.kind === "skin",
+      by = one.about.name || "Somebody who left",
+      wrong = wrongLine();
+    const decide = (what, sure) => async () => {
+      if (sure && !(await ask({ danger: true, ...sure }))) return;
+      wrong.textContent = "";
+      try {
+        await call(`/admin/social/${one.kind}/${one.item}`, { method: "PATCH", body: { what } });
+        changed("log");
+        await social(++turn);
+      } catch (e) {
+        wrong.textContent = e.message;
+      }
+    };
+    return h(
+      "article",
+      { class: `rep${one.hidden ? " is-hidden" : ""}` },
+      h(
+        "a",
+        { class: "rep__who", href: `#person/${one.about.id}`, tabindex: -1, "aria-hidden": "true" },
+        bust(skin ? { skin: one.item } : { id: one.about.id }),
+      ),
+      h(
+        "div",
+        { class: "rep__in" },
+        h(
+          "header",
+          {},
+          h("h2", { class: "as-written" }, one.about.name ? h("a", { href: `#person/${one.about.id}` }, by) : by),
+          one.hidden && !decided ? h("em", { class: "is-bad" }, "Hidden") : null,
+        ),
+        h(
+          "figure",
+          { class: "rep__words" },
+          h(
+            "figcaption",
+            {},
+            skin
+              ? "A skin on their profile."
+              : `In the guest book of ${one.page.name || "somebody who left"}.${one.gone ? " It is gone now." : ""}`,
+          ),
+          skin ? null : h("blockquote", { class: "as-written" }, one.words),
+          h(
+            "ul",
+            {},
+            one.reports.map((r) =>
+              h(
+                "li",
+                {},
+                h("strong", {}, WHYS[r.why] ?? r.why),
+                h("span", {}, `${r.by.name || "Somebody who left"}, ${clock(r.at)}`),
+                r.done && h("small", {}, SOCIAL_DONE[r.done] ?? r.done),
+              ),
+            ),
+          ),
+        ),
+        h(
+          "div",
+          { class: "rep__go" },
+          decided && !(skin && one.state)
+            ? null
+            : [
+                !decided || one.state === "barred" ? press(decided ? "Let it show again" : "Keep it", decide("keep")) : null,
+                skin
+                  ? one.state === "barred"
+                    ? null
+                    : press(
+                        "Take it off every profile",
+                        decide("bar", {
+                          title: "Take this skin off every profile?",
+                          body: written("It shows on nobody's profile any more. In Minecraft itself nothing changes."),
+                          yes: "Take it off",
+                        }),
+                      )
+                  : one.gone
+                    ? null
+                    : press(
+                        "Remove the line",
+                        decide("remove", {
+                          title: "Remove this line?",
+                          body: written("It goes from the guest book for good."),
+                          yes: "Remove the line",
+                        }),
+                      ),
+                skin
+                  ? null
+                  : press(
+                      "Stop them from writing",
+                      decide("mute", {
+                        title: `Stop ${by} from writing?`,
+                        body: written(
+                          "Every line they left in any guest book goes, and they can't write on their profile, in guest books or reviews until you let them.",
+                        ),
+                        yes: "Stop them",
+                      }),
+                      "btn btn--sm btn--quiet",
+                    ),
+              ],
+        ),
+        wrong,
+      ),
+    );
+  }
   const page = (from, decided) =>
     call(`/admin/reports?from=${from}${decided ? "&done=1" : ""}`, { quiet: [404] }).then((r) => shaped(r, "people:list"));
   const missing = () =>
@@ -460,20 +617,26 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     async open([part = "waiting"]) {
       title("Profiles");
       const t = ++turn,
-        same = view === (["decided", "badges"].includes(part) ? part : "waiting");
-      view = ["decided", "badges"].includes(part) ? part : "waiting";
+        next = VIEWS.includes(part) ? part : "waiting",
+        same = view === next;
+      view = next;
       menu();
       if (!same || !list.children.length) swap(list, empty("Reading them."));
       try {
-        if (view === "badges") {
+        if (view === "badges" || view === "social") {
           // how many wait is worth knowing whichever part is open
           if (waiting === null)
             page(0, false).then(
               (r) => counted(r.total),
               () => {},
             );
-          return await shelf(t);
+          return await (view === "badges" ? shelf : social)(t);
         }
+        if (others === null)
+          items(false).then(
+            (all) => ((others = all.length), mark_()),
+            () => {},
+          );
         await reports(t);
       } catch (e) {
         if (t !== turn) return;

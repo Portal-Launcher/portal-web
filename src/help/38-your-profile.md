@@ -1,12 +1,16 @@
-title: Your profile, badges and lifetime hours
+title: Your profile, skins and lifetime hours
 section: Accounts and friends
-description: What is on your profile, who can see each part, how your lifetime hours are counted, and how to follow, compare, block or report somebody.
-keywords: profile, edit profile, find a player, look up a player, search username, joined minecraft, account age, creation date, description, bio, pronouns, location, social links, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
+description: What is on your profile, the skins and capes on it, the guest book, who can see each part, how your lifetime hours are counted, and how to compare, block or report.
+keywords: profile, edit profile, find a player, look up a player, search username, joined minecraft, account age, creation date, description, bio, pronouns, location, social links, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, old skins, skin history, copy a skin, wear a skin, guest book, recommend, profile link, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
 needs: accounts
 ---
 Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs.
 
 To look somebody up, open the search and type their Minecraft name. Everybody with a Minecraft account can be found, also when they never used Portal: you see their skin and cape, and can ask to be friends or follow them. What they keep to themselves stays hidden, so Portal shows the same page for somebody who hides everything and somebody who isn't here. On this website, your own profile is on [your account page](/account).
+
+A profile has up to four places. **Overview** says who somebody is, **Wardrobe** has what they wore, **Played** the packs and first times, and **Reviews** what they recommend. A place with nothing in it is not shown.
+
+To send somebody your profile, open the menu beside its buttons and copy the link. Whoever opens it signs in first, and sees only what you show them.
 
 ## Say who you are
 
@@ -17,6 +21,7 @@ Press **Edit profile**, in Portal or on [your account page](/account#edit). You 
 - your location: a city, a country or a server
 - up to four things you like to do
 - links to where else people find you, such as YouTube, Twitch or Discord. Type your name there, or paste the link
+- the picture behind you: a place Portal painted, or a pack you play
 
 All of it is up to you, and what you leave empty is not on your page. Other people read it, so leave out your full name, your address and your school.
 
@@ -51,11 +56,27 @@ A badge says something true about you: that you were here when Portal was new, t
 
 **Portal staff** is for people who make or look after Portal, and everybody can see it. If somebody says they are from Portal and has no staff badge, don't believe them.
 
+## Skins
+
+The **Wardrobe** on a profile shows the skins somebody was seen in, each with its dates. Press one and the figure wears it. On somebody else's profile, in Portal, you can then:
+
+- **Try it on**, to see yourself beside them in it
+- **Wear it**. It goes on your Minecraft account, and one press puts your own skin back on
+- **Keep it**, which puts a copy in [your own wardrobe](/help/wardrobe)
+
+Portal begins to note your skins on the day you show them, so older ones are missing at first. **Add my older skins** lists those your PC remembers, and only the ones you pick go on your profile. You can take any skin off again, and it doesn't come back by itself. **Skins you wore**, under **Who sees your profile** in Settings, decides who sees them. At **Only you**, Portal notes none.
+
 ## Capes and names
 
 Your capes come from Minecraft itself. Wear one once while you play with Portal, and it joins your profile: that is how Portal knows it is really yours. For somebody who doesn't use Portal, it can only show the cape they are wearing.
 
 Mojang no longer tells anybody which names an account had. Portal shows the ones it has seen since you began to use it. **Look up on NameMC** opens a page in your browser, and NameMC then knows which player you looked up. Portal asks NameMC nothing itself.
+
+## The guest book
+
+Friends can leave a line on your profile: up to 200 letters, without links. Write one from Portal, at the bottom of a friend's **Overview**. The newest hundred stay.
+
+You can remove any line in your own book, and take back what you wrote in somebody else's. When a friendship ends, the lines you left each other go too. To close your book, set **Guest book** to **Only you** in Settings.
 
 ## When you joined
 
@@ -78,4 +99,4 @@ To keep your numbers out of it, set them to **Only you** in Settings.
 ## If somebody bothers you
 
 - **Block** ends the friendship, following and comparing. Neither of you sees the other's profile or reviews. They are not told.
-- **Report** is for what somebody wrote on their profile. The owner of Portal reads every report, and the person is not told who sent it. A text that three people reported is hidden until then.
+- **Report** is for what somebody wrote on their profile or in a guest book, and for a skin. The owner of Portal reads every report, and the person is not told who sent it. A text that three people reported is hidden until then, and a line in your own guest book as soon as you report it. A skin that goes too far is taken off every profile.
