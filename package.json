@@ -7,7 +7,6 @@
     "dev": "node build.mjs --serve",
     "demo": "node build.mjs --serve --demo",
     "test": "node --test",
-    "test:story": "node tools/story-check.mjs",
     "i18n": "node tools/i18n.mjs",
     "format": "prettier --write \"src/js/**/*.js\" build.mjs \"tools/**/*.mjs\" \"test/**/*.mjs\" site.config.mjs",
     "format:check": "prettier --check \"src/js/**/*.js\" build.mjs \"tools/**/*.mjs\" \"test/**/*.mjs\" site.config.mjs"

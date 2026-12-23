@@ -1,4 +1,4 @@
-source: bc764b01
+source: dc3e4a64
 title: Portal Launcher : launcher Minecraft gratuit pour modpacks
 ld: home
 description: Un launcher Minecraft gratuit et sans pub. Installez des modpacks de Modrinth et CurseForge, rejoignez vos amis et gardez tous les mêmes mods.
@@ -6,89 +6,21 @@ css: home
 js: home
 body: home
 ---
-<section class="tale night" data-tale data-bed="tale" aria-label="Portal Launcher">
-<a class="skip" href="#tour">Passer l’histoire</a>
-<div class="tale__stage" data-stage aria-hidden="true">
-<div class="tale__still">{{img valley-night sizes="100vw" alt="Un village Minecraft parmi les cerisiers, la nuit, avec une lumière à chaque fenêtre et les lanternes qui se reflètent dans la rivière."}}</div>
-<canvas class="tale__valley" data-valley></canvas>
-<div class="tale__first"></div>
-<div class="tale__tags" data-tags></div>
-<canvas class="tale__people" data-people></canvas>
-<canvas class="step__portal" data-portal></canvas>
+<section class="step night" data-step data-bed="tale" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="L’accueil, avec le dernier pack joué tout en haut."}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="Un village Minecraft dans un bosquet de cerisiers au coucher du soleil, avec des arbres roses au bord d’une rivière et des montagnes derrière."}}</div>
 </div>
-<button class="btn btn--ghost step__sound" type="button" data-sound aria-pressed="false">{{icon volume-2}}<span class="off">Mettre le son</span><span class="on">Le son est activé</span></button>
-<p class="sr" role="status" data-said></p>
-<div class="tale__beats">
-<div class="beat beat--open" data-beat="open">
-<div class="beat__in step__copy" data-copy>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
 <h1 class="display"><span class="sr">Portal Launcher. </span>Franchissez<br>le portail.</h1>
 <p class="lead">Portal Launcher est un launcher Minecraft: Java Edition gratuit et open source pour {{os.names}}, fait pour jouer à des packs de mods entre amis. Installez des packs depuis Modrinth et CurseForge : celui qui a partagé un pack le met à jour pour tout le monde.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Télécharger pour Windows</span></a><a class="btn btn--lg" href="/download">Autres téléchargements</a></div>
 <p class="step__meta">Gratuit et open source, construit sur Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 et 11, avant le retour de macOS et de Linux{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Version {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Installateur complet</a>, {{release.setupSize}}.</span></p>
 {{^config.signed}}<p class="step__meta step__warn">Windows peut afficher un avertissement la première fois que vous lancez l’installateur. <a class="link" href="/help/check-your-download">Pourquoi, et comment le vérifier</a></p>{{/config.signed}}
 </div>
-</div>
-
-<div class="beat beat--home" data-beat="home">
-<div class="beat__in">
-<h2 class="display display--m">Tout est<br>encore là</h2>
-<p class="lead">Au premier démarrage, Portal trouve les launchers que vous avez déjà et copie vos instances, mondes compris. Les anciennes restent comme elles étaient.</p>
-<div class="piece">{{img n-import sizes="(max-width: 860px) 92vw, 520px" alt="L’étape d’importation de Portal, avec des instances trouvées dans Prism Launcher, MultiMC, la Modrinth App et le Minecraft Launcher."}}</div>
-<p class="beat__fine">Depuis Prism Launcher, MultiMC, PolyMC, la Modrinth App, CurseForge, le Minecraft Launcher, GDLauncher, ATLauncher, XMCL et Technic. <a class="link" href="/help/move-in">Comment fonctionne le transfert</a></p>
-</div>
-</div>
-
-<div class="beat beat--play" data-beat="play">
-<div class="beat__in">
-<h2 class="display display--m">Appuyez sur Jouer</h2>
-<p class="lead">Le bon Java, le jeu et tous les mods sont téléchargés pour vous. Votre lumière s’allume.</p>
-<div class="piece piece--play">{{img n-play sizes="(max-width: 860px) 92vw, 560px" alt="Cherry Valley SMP dans Portal : Minecraft 1.21.1 avec Fabric et 23 mods, dernière partie il y a 7 mois."}}<div class="piece__after" aria-hidden="true">{{img n-playing sizes="(max-width: 860px) 92vw, 560px" alt="Cherry Valley SMP est en cours de jeu."}}</div><button type="button" class="piece__press" data-press="play"><span class="sr">Jouer à Cherry Valley SMP</span></button></div>
-</div>
-</div>
-
-<div class="beat beat--join" data-beat="join">
-<div class="beat__in">
-<h2 class="display display--m">Puis quelqu’un<br>arrive</h2>
-<p class="lead">Chaque lumière est un ami en train de jouer. Voyez qui est là, et retrouvez-le dans son monde d’une seule pression.</p>
-<div class="piece piece--rows">
-<div data-friend="1">{{img n-novaa sizes="(max-width: 860px) 92vw, 310px" alt="Novaa joue à Cherry Valley SMP. Rejoindre."}}</div>
-<div data-friend="2">{{img n-kelpforest sizes="(max-width: 860px) 92vw, 310px" alt="KelpForest joue à Cherry Valley SMP. Rejoindre."}}</div>
-<div data-friend="3">{{img n-brickmason sizes="(max-width: 860px) 92vw, 310px" alt="brickmason_ joue à Cherry Valley SMP. Rejoindre."}}</div>
-<div data-friend="4">{{img n-juniper sizes="(max-width: 860px) 92vw, 310px" alt="Juniper joue à Cherry Valley SMP. Rejoindre."}}</div>
-</div>
-</div>
-</div>
-
-<div class="beat beat--whole" data-beat="whole"><div class="beat__in"></div></div>
-
-<div class="beat beat--push" data-beat="push">
-<div class="beat__in">
-<h2 class="display display--m">L’un de vous met le pack à jour. Les autres n’ont rien à faire.</h2>
-<p class="lead">Publiez une modification : vos amis l’auront la prochaine fois qu’ils appuieront sur Jouer.</p>
-<div class="piece piece--push">
-<div class="piece__one"><p class="whose"><span class="face face--you"></span>Marlow (vous)</p><div class="piece__card">{{img n-push sizes="(max-width: 860px) 92vw, 520px" alt="Votre launcher : Cherry Valley SMP a trois modifications depuis la version 14, avec un bouton pour publier la mise à jour pour 4 membres."}}<div class="piece__after" aria-hidden="true">{{img n-pushed sizes="(max-width: 860px) 92vw, 520px" alt="Cherry Valley SMP, publié à l’instant. Tout est publié."}}</div><button type="button" class="piece__press" data-press="push"><span class="sr">Publier la mise à jour pour 4 membres</span></button></div></div>
-<div class="piece__two"><p class="whose"><span class="face face--novaa"></span>Novaa</p><div class="piece__card">{{img n-update sizes="(max-width: 860px) 92vw, 520px" alt="Le launcher de Novaa : Marlow a publié la version 15. Elle arrive la prochaine fois que vous jouez."}}</div></div>
-</div>
-<p class="beat__fine">{{^accounts}}Le partage et les amis passent par un compte Modrinth gratuit.{{/accounts}}{{#accounts}}Partager un pack passe par un compte Modrinth gratuit. Les amis viennent avec votre compte Portal.{{/accounts}} <a class="link" href="/help/share-a-pack">Comment fonctionne le partage</a></p>
-</div>
-</div>
-
-<div class="beat beat--crash" data-beat="crash">
-<div class="beat__in">
-<h2 class="display display--m">Ça a planté.<br>Voici pourquoi.</h2>
-<p class="lead">Vous essayez un mod de plus, juste chez vous. Portal lit le journal pour que vous n’ayez pas à le faire, et met la solution sur un bouton.</p>
-<div class="piece piece--crash">{{img n-crash sizes="(max-width: 860px) 92vw, 560px" alt="A planté la dernière fois que vous avez joué. Mods requis manquants ou obsolètes : YetAnotherConfigLib. Un bouton propose de le récupérer."}}<div class="piece__after" aria-hidden="true">{{img n-running sizes="(max-width: 860px) 92vw, 540px" alt="Cherry Valley SMP est de nouveau en cours de jeu."}}</div><button type="button" class="piece__press" data-press="fix"><span class="sr">Récupérer YetAnotherConfigLib</span></button></div>
-<p class="beat__fine">Quand le journal ne suffit pas, Portal désactive la moitié de vos mods, vous essayez le jeu, et quelques tours plus tard il ne reste qu’un nom.</p>
-</div>
-</div>
-
-<div class="beat beat--dawn" data-beat="dawn">
-<div class="beat__in">
-<h2 class="display display--m">Demain,<br>même heure ?</h2>
-<p class="lead">La garde-robe conserve vos skins, vos capes et vos tenues. <span class="only-live">Choisissez-en une, et voyez qui arrive habillé comme ça.</span></p>
-<div class="dress__pick" role="radiogroup" aria-label="Skin" data-skins></div>
-</div>
-</div>
+<p class="step__line display display--m" data-line aria-hidden="true">Votre monde<br>est juste là.</p>
 </div>
 </section>
 
