@@ -6,12 +6,13 @@ import { badgeOf, dayOf } from "./_life.js";
 import { turner } from "./_turn.js";
 
 /** The picture of a badge, or a plain mark for one this page does not know yet. */
-export function art(id, size, cls = "") {
+export function art(id, size, cls = "", n = 0) {
   const plain = () => h("span", { class: `badge-art is-plain ${cls}` }, icon(award));
-  if (!badgeOf(id).known) return plain();
+  const about = badgeOf(id, n);
+  if (!about.known) return plain();
   const img = h("img", {
     class: `badge-art ${cls}`,
-    src: `/static/badges/${id}.webp`,
+    src: `/static/badges/${about.art}.webp`,
     alt: "",
     width: size,
     height: size,
@@ -49,25 +50,27 @@ export const marks = (badges) =>
 /** On a profile. */
 export const thing = (badge) => {
   const about = badgeOf(badge.id, badge.n),
-    b = h("button", { class: "thing", type: "button", title: about.name, "aria-label": `${about.name}: look closer` }, art(badge.id, 64));
+    b = h("button", { class: "thing", type: "button", title: about.name, "aria-label": `${about.name}: look closer` }, art(badge.id, 64, "", badge.n));
   b.addEventListener("click", () => close(badge, b));
   return b;
 };
 
 function close(badge, back) {
   const about = badgeOf(badge.id, badge.n),
-    shown = h("div", { class: "turner" }, art(badge.id, 240));
-  if (about.known)
-    turner(shown, badge.id).then(
-      (spin) => {
+    shown = h("div", { class: "turner" }, art(badge.id, 240, "", badge.n));
+  if (about.known) {
+    const turning = turner(shown, about.art);
+    turning.load().then(
+      () => {
         shown.replaceChildren();
         shown.tabIndex = 0;
         shown.setAttribute("role", "img");
         shown.setAttribute("aria-label", `${about.name}. Left and Right turn it.`);
-        spin();
+        turning.spin();
       },
       () => {},
     );
+  }
   const box = h(
     "dialog",
     { class: "ask closer", "aria-labelledby": "closer-h" },

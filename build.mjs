@@ -1121,12 +1121,15 @@ export async function run() {
         html({ text }) {
           return esc(text);
         },
-        image({ href, text }) {
+        image({ href, title, text }) {
           // a badge, in a table of them: pressing it turns it round (src/js/help.js)
-          const badge = href.match(/^badge:(\w+)$/)?.[1];
+          const badge = href.match(/^badge:([\w-]+)$/)?.[1];
           if (badge) {
             if (!existsSync(join(src, `static/badges/${badge}-turn.webp`))) throw new Error(`${a.slug} asks for a badge called ${badge}`);
-            return `<button class="bdg__art" type="button" data-badge="${badge}" aria-label="${esc(text)}"><img src="/static/badges/${badge}.webp" alt="${esc(text)}" width="240" height="240" loading="lazy" decoding="async"></button>`;
+            // the same one in another state, small beside the words
+            if (title === "small")
+              return `<img class="bdg__more" src="/static/badges/${badge}.webp" alt="${esc(text)}" width="240" height="240" loading="lazy" decoding="async">`;
+            return `<button class="bdg__art" type="button" data-badge="${badge}" aria-label="${esc(text)}"><img src="/static/badges/${badge}.webp" alt="${esc(text)}" width="240" height="240" draggable="false" loading="lazy" decoding="async"></button>`;
           }
           if (!images[href]) throw new Error(`${a.slug} asks for a picture called ${href}`);
           return `<a class="shot helpshot" href="/img/${href}.webp"${images[href + "-light"] ? ` data-light="/img/${href}-light.webp"` : ""} aria-label="${esc(sayer(L)("help.full"))}">${picture(href, { alt: text, sizes: "(max-width: 900px) 92vw, 720px" })}</a>`;

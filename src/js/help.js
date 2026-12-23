@@ -1,5 +1,6 @@
 import { own } from "./_dom.js";
 import { t } from "./_say.js";
+import { turner } from "./_turn.js";
 import copy from "../icons/copy.svg";
 import check from "../icons/check.svg";
 const ico = (s) => s.replace("<svg", '<svg class="icon" aria-hidden="true"');
@@ -75,18 +76,12 @@ for (const a of document.querySelectorAll("a.helpshot[data-light]"))
     if (document.documentElement.dataset.theme === "light") a.href = a.dataset.light;
   });
 
-// A badge in the badge guide: pressing it fetches its pictures once, and turns it round.
+// A badge in the badge guide: it turns under the hand from the first touch, and pressing it takes it once round.
 for (const b of document.querySelectorAll("[data-badge]")) {
-  let spin = null;
+  const t = turner(b, b.dataset.badge);
   b.addEventListener("click", async () => {
     b.setAttribute("aria-busy", "true");
-    try {
-      const { turner } = await import("./_turn.js");
-      spin ??= turner(b, b.dataset.badge);
-      (await spin)();
-    } catch {
-      spin = null; // it stays the picture it is, and the next press tries again
-    }
+    await t.spin().catch(() => {}); // it stays the picture it is, and the next press tries again
     b.removeAttribute("aria-busy");
   });
 }
