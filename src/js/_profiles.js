@@ -177,14 +177,28 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         await reports(t, { id: one.id, message: e.message });
       }
     };
-    // the same words reported by several people are shown once, with everybody under them
+    // the same words reported by several people are shown once, with everybody under them; who read more of them is apart
     const said = new Map();
-    for (const r of one.reports) said.set(r.wordsAt, [...(said.get(r.wordsAt) ?? []), r]);
+    for (const r of one.reports) {
+      const key = `${r.wordsAt} ${r.words}`;
+      said.set(key, [...(said.get(key) ?? []), r]);
+    }
+    const nowSaid = one.reports.some((r) => r.wordsAt === one.nowAt);
     // kept words that still stand can go back to those that wait, and be removed from there
     const kept = decided && one.now && one.reports.some((r) => r.done === "kept" && r.wordsAt === one.nowAt),
       // nobody reported what it says now, and it is not hidden either: there is nothing to decide about it
-      gone = !one.now || (!one.hidden && !said.has(one.nowAt)),
-      state = one.hidden ? "Hidden until you decide" : one.suspended ? "Nobody sees them while they are suspended" : SEES[one.sees];
+      gone = !one.now || (!one.hidden && !nowSaid),
+      state = one.hidden ? "Hidden until you decide" : one.suspended ? "Nobody sees them while they are suspended" : "";
+    /** What stands there now, or the part of it in `text`: who may read it once, or beside each line where that differs. */
+    const standing = (text, ...under) => {
+      const lines = (one.lines ?? [{ text, sees: one.sees }]).filter((l) => text.includes(l.text)),
+        same = lines.every((l) => l.sees === lines[0].sees);
+      return quote(
+        same || state ? text : lines.map((l) => h("span", {}, l.text, h("small", {}, SEES[l.sees]))),
+        `On their profile now. ${state || (same ? SEES[lines[0]?.sees ?? one.sees] : "Not everybody can read all of it")}.`,
+        ...under,
+      );
+    };
     const quote = (text, about, ...under) =>
       h(
         "figure",
@@ -209,28 +223,27 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             .map((x) => h("em", { class: "is-bad" }, x)),
           history(one.before, decided),
         ),
-        ...[...said].map(([at, from]) =>
-          // what the reporter saw is what counts, so an edit since then is pointed out and hides nothing
-          quote(
-            from[0].words,
-            at === one.nowAt && one.now ? `On their profile now. ${state}.` : "What it said then. It is gone now.",
-            h(
-              "ul",
-              {},
-              from.map((r) =>
-                h(
-                  "li",
-                  {},
-                  h("strong", {}, WHYS[r.why] ?? r.why),
-                  h("span", {}, `${r.by.name || "Somebody who left"}, ${clock(r.at)}`),
-                  r.by.young && h("small", {}, "Their account was under three days old, so this did not count towards hiding it"),
-                  r.done && h("small", {}, `${DONE[r.done] ?? r.done} ${day(r.doneAt)}`),
-                ),
+        ...[...said.values()].map((from) => {
+          const by = h(
+            "ul",
+            {},
+            from.map((r) =>
+              h(
+                "li",
+                {},
+                h("strong", {}, WHYS[r.why] ?? r.why),
+                h("span", {}, `${r.by.name || "Somebody who left"}, ${clock(r.at)}`),
+                r.by.young && h("small", {}, "Their account was under three days old, so this did not count towards hiding it"),
+                r.done && h("small", {}, `${DONE[r.done] ?? r.done} ${day(r.doneAt)}`),
               ),
             ),
-          ),
-        ),
-        one.now && !said.has(one.nowAt) ? quote(one.now, `On their profile now. ${state}.`) : null,
+          );
+          // what the reporter saw is what counts, so an edit since then is pointed out and hides nothing
+          return from[0].wordsAt === one.nowAt && one.now
+            ? standing(from[0].words, by)
+            : quote(from[0].words, "What it said then. It is gone now.", by);
+        }),
+        one.now && !nowSaid ? standing(one.now) : null,
         h(
           "div",
           { class: "rep__go" },

@@ -181,7 +181,7 @@ function played(p, { self }) {
             h(
               "span",
               { class: `pack__pic${one.small ? "" : " is-bare"}` },
-              one.small ? pic(one.small) : one.icon ? pic(one.icon) : icon(boxed),
+              one.small ? pic(one.small) : one.icon ? pic(one.icon) : h("b", { "aria-hidden": "true" }, one.title ?? one.site),
             ),
             h("strong", {}, nameOf(one)),
             h(
@@ -317,14 +317,14 @@ const tile =
       h("h3", {}, label),
       h(
         "p",
-        { class: a >= b || (!first && even(a, b)) ? "is-more" : null },
+        { class: a >= b || key === "deaths" || (!first && even(a, b)) ? "is-more" : null },
         face(me, "s"),
         h("span", { class: "sr" }, "You: "),
         h("b", {}, sayA),
       ),
       h(
         "p",
-        { class: b >= a || (!first && even(a, b)) ? "is-more" : null },
+        { class: b >= a || key === "deaths" || (!first && even(a, b)) ? "is-more" : null },
         face(them, "s"),
         h("span", { class: "sr" }, `${them.name}: `),
         h("b", {}, sayB),
@@ -591,8 +591,10 @@ export function profiles(box, use) {
       body = h("div", { class: "pro__body" }, h("p", { class: "empty" }, "Getting your profile"));
     top.el.classList.add("front--edit");
     box.replaceChildren(top.el, body);
+    // asked anew: the launcher, or this page on another PC, may have saved something since
+    const again = async () => ((asking = null), await ready(), mine);
     try {
-      await ready();
+      await again();
     } catch (e) {
       return void (t === turn && body.replaceChildren(failed(e, edit)));
     }
@@ -601,6 +603,7 @@ export function profiles(box, use) {
     body.replaceChildren(
       editor({
         mine,
+        again,
         show: (d) =>
           top.show(
             { ...mine.profile, pins: { ...mine.profile.pins, pack: d.pack || undefined } },
@@ -693,7 +696,7 @@ export function profiles(box, use) {
     };
     const facts = [
       p.friendsSince ? `Friends since ${monthOf(p.friendsSince)}` : "",
-      p.at && friend ? `last played ${dayAgo(p.at)}` : "",
+      p.at && friend ? `last brought up to date ${dayAgo(p.at)}` : "",
       p.friends?.length ? `${count(p.friends.length)} ${p.friends.length === 1 ? "friend" : "friends"} in common` : "",
     ].filter(Boolean);
     top.show(
@@ -784,7 +787,9 @@ export function profiles(box, use) {
         "div",
         { class: `duo__one ${cls}` },
         h("h2", { class: "as-written", style: `--n:${Math.max(7, [...p.name].length)}` }, p.name),
-        p.hours ? h("p", {}, `${hoursLong(p.hours.total)}${p.hours.since ? ` since ${monthOf(p.hours.since)}` : ""}`) : null,
+        p.hours
+          ? h("p", {}, `${hoursLong(p.hours.total)}${p.hours.since && !split(p.hours) ? ` since ${monthOf(p.hours.since)}` : ""}`)
+          : null,
       );
     const said = h("p", { class: "duo__say" }),
       out = h("ul", { class: "tiles" }),
@@ -864,7 +869,7 @@ export function profiles(box, use) {
       body: [
         h("blockquote", { class: "reported", dir: "auto" }, wrote(p)),
         h("div", { role: "radiogroup", "aria-label": "What is wrong with it" }, why),
-        "The owner of Portal reads every report. They are not told who sent it.",
+        `The owner of Portal reads every report. ${p.name} is not told about it.`,
       ],
       yes: "Report",
       busy: "Sending",
