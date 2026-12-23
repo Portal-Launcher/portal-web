@@ -30,11 +30,11 @@ Deleting also removes what you sent to help make Portal better. While that is st
 
 ## Delete your account
 
-1. On your account page, under **Your data**, press **Delete my account**.
+1. On your account page, under **Delete account**, press **Delete my account**.
 2. Read what it says. Type your Minecraft name to confirm.
-3. Press **Delete everything**.
+3. Press **Delete my account** once more.
 
-This removes your friends, your synced settings and your statistics, everywhere, at once. It cannot be undone.
+This removes your friends, your profile, your reviews, your synced settings and your statistics, everywhere, at once. It cannot be undone.
 
 ## What deleting does not touch
 

@@ -8,7 +8,7 @@ Portal has no ads and no third-party analytics.{{^accounts}} Nothing counts what
 
 Portal does talk to other computers to do its job, and one thing is shared with other people without a separate question: once you sign in to Modrinth, your Modrinth friends can see that Portal is open and the name of the instance you are playing. [What your friends can see](#what-your-friends-can-see) says how to turn that off.
 
-The tables below are everything the launcher contacts, as of version 2.1.0.
+The tables below are everything the launcher contacts.
 
 ## Whenever Portal is open
 
