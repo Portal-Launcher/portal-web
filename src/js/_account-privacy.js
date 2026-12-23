@@ -20,8 +20,6 @@ export function privacy(box, { me, mine, heard }) {
     pick.addEventListener("change", () => run(pick.value));
     return pick;
   };
-  /** What anybody else sees now: nothing at all until somebody chose. */
-  const whoNow = () => (me.prefs.told === false ? Object.fromEntries(Object.keys(PARTS).map((k) => [k, "nobody"])) : mine().who);
   let open = false;
   async function change(who, about) {
     // the one choice that opens it to people you don't know is asked for once more
@@ -39,10 +37,7 @@ export function privacy(box, { me, mine, heard }) {
     note(said, "Saving");
     let word = ["Saved.", "good"];
     try {
-      // before the first choice everything counts as closed, so what is not named stays so
-      heard(await api("/people/me", { method: "PATCH", body: { who: me.prefs.told === false ? { ...whoNow(), ...who } : who } }));
-      if (me.prefs.told === false)
-        Object.assign(me.prefs, (await api("/me", { method: "PATCH", body: { told: true } }))?.prefs, { told: true });
+      heard(await api("/people/me", { method: "PATCH", body: { who } }));
     } catch (e) {
       word = [e.message, "bad"];
     }
@@ -51,7 +46,7 @@ export function privacy(box, { me, mine, heard }) {
     note(said, ...word);
   }
   function draw() {
-    const who = whoNow(),
+    const who = mine().who,
       kinds = new Set(Object.keys(PARTS).map((k) => who[k])),
       all = kinds.size === 1 ? [...kinds][0] : "",
       staff = mine().profile.badges?.some((b) => b.id === "staff");
@@ -85,8 +80,7 @@ export function privacy(box, { me, mine, heard }) {
               friends: "Your friends can open it.",
               nobody: "Nobody else sees anything on it.",
               "": "You chose for each part.",
-              untold: "Nobody else has seen it yet. It opens to whoever you choose here.",
-            }[me.prefs.told === false ? "untold" : all],
+            }[all],
             staff ? " Your staff badge always shows." : "",
           ),
         ),

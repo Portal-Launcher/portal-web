@@ -558,16 +558,6 @@ export function profiles(box, use) {
     if (you) now();
     body.replaceChildren(
       ...[about(p, true)].filter(Boolean),
-      ...(you && me.prefs.told === false
-        ? [
-            h(
-              "p",
-              { class: "pro__shut" },
-              "Only you see this page so far. ",
-              h("a", { class: "link", href: "#visibility" }, "Choose who else may"),
-            ),
-          ]
-        : []),
       ...(you ? [nowLine] : []),
       ...got,
       ...(start ? [start] : []),
@@ -761,12 +751,7 @@ export function profiles(box, use) {
       if (t === turn)
         box.replaceChildren(
           up,
-          e.status === 404
-            ? nothing(
-                "You don't compare with them",
-                "Ask them in Portal: open their profile there and press Compare. Both of you have to say yes.",
-              )
-            : failed(e, () => compare(id)),
+          e.status === 404 ? nothing("You can't compare with them", "Comparing is for friends.") : failed(e, () => compare(id)),
         );
       return;
     }
@@ -807,18 +792,6 @@ export function profiles(box, use) {
       lookUp(both.map((k) => k.key)).then((found) =>
         pick.append(...both.map((k) => h("option", { value: k.key }, nameOf(found.get(k.key))))),
       );
-    const stop = h("button", { class: "quiet", type: "button" }, "Stop comparing");
-    stop.addEventListener(
-      "click",
-      hold(stop, () =>
-        ask({
-          title: `Stop comparing with ${b.name}?`,
-          body: "It ends for both of you at once. You can ask again in Portal after three days.",
-          yes: "Stop",
-          act: () => api(`/compares/${id}`, { method: "DELETE" }),
-        }).then((done) => done && (location.hash = `#person/${id}`)),
-      ),
-    );
     box.replaceChildren(
       up,
       h(
@@ -833,7 +806,7 @@ export function profiles(box, use) {
       ),
       h("div", { class: "duo__bar" }, said, both.length ? pick : null),
       out,
-      h("p", { class: "duo__end" }, "What either of you hides from friends is not here. ", stop),
+      h("p", { class: "duo__end" }, "What either of you hides from friends is not here."),
     );
     show("");
   }

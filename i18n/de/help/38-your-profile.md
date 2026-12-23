@@ -1,4 +1,4 @@
-source: c159ba5a
+source: 0325c597
 title: Dein Profil, Abzeichen und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du jemandem folgst, dich vergleichst, jemanden blockierst oder meldest.
@@ -23,7 +23,7 @@ All das ist dir überlassen, und was du leer lässt, steht nicht auf deiner Seit
 
 ## Wer es sehen kann
 
-Niemand sieht dein Profil, bis du es erlaubst: Portal fragt dich einmal, auf deiner eigenen Seite. Danach beginnt alles darin mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht** (auf der Website **Who sees your profile**): alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst.
+Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht** (auf der Website **Who sees your profile**): alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst.
 
 Was du verbirgst, ist überall verborgen: Ein Freund kann es nicht aus einem Vergleich, einer Zahl oder einer Liste gemeinsamer Freunde herausfinden. Wenn du dein Portal-Konto löschst und später zurückkommst, fragt Portal noch einmal.
 
@@ -68,13 +68,13 @@ Dein Profil kann sagen, seit wann du Minecraft spielst und seit wann du auf Port
 
 ## Vergleichen
 
-Drück im Profil eines Freundes auf **Vergleichen**. Dein Freund wird gefragt, und nichts wird verglichen, bis er Ja sagt. Dann stehst du auf der einen Seite und dein Freund auf der anderen, und dazwischen jede Zahl, die ihr beide zeigt: Stunden, Blöcke, Strecken, Monster, eure Premieren und mehr. Zeig auf eine, um sie groß zu sehen.
+Drück im Profil eines Freundes auf **Vergleichen**. Du stehst auf der einen Seite und dein Freund auf der anderen, und dazwischen jede Zahl, die ihr beide zeigt: Stunden, Blöcke, Strecken, Monster, eure Premieren und mehr. Zeig auf eine, um sie groß zu sehen.
 
 - **Pro Stunde** macht es fair, wenn einer von euch viel länger gespielt hat. Es richtet sich nach den Stunden in euren eigenen Welten, weil Server ihre Zahlen für sich behalten.
 - Wenn ihr beide dasselbe Paket spielt, wähl es oben aus, um nur dieses Paket zu vergleichen.
 - Was einer von euch vor Freunden verbirgt, ist nicht dabei.
 
-Jeder von euch kann jederzeit aufhören.
+Wenn deine Zahlen nicht dabei sein sollen, stell sie in den Einstellungen auf **Nur du**.
 
 ## Wenn dich jemand belästigt
 
