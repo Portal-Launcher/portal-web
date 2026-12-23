@@ -1,4 +1,4 @@
-source: 9094e810
+source: e740d88d
 title: Sua conta do Portal
 seo: Sua conta do Portal Launcher: privacidade e dispositivos
 section: Contas e amigos
@@ -32,7 +32,7 @@ A [sua conta](/account) tem tudo num só lugar.
 | Parte | O que tem lá |
 |---|---|
 | **Friends** (Amigos) | Seus amigos, as solicitações esperando por você e as solicitações que você enviou. Veja [Solicitações de amizade e privacidade](/help/portal-friends). |
-| **Privacy** (Privacidade) | Três opções, descritas abaixo. |
+| **Privacy** (Privacidade) | As opções descritas abaixo. |
 | **Modrinth** | Se uma conta do Modrinth está conectada. |
 | **Where you're signed in** (Onde você está com login) | Todos os launchers e navegadores logados na sua conta. |
 | **Your data** (Seus dados) | Baixar tudo o que o Portal guarda sobre você, ou excluir a conta. Veja [Baixar ou excluir os dados da sua conta](/help/account-data). |
@@ -44,7 +44,8 @@ A [sua conta](/account) tem tudo num só lugar.
 | **Friend requests** (Solicitações de amizade) | Qualquer pessoa que saiba o seu nome pode enviar uma solicitação de amizade para você. | As solicitações ficam guardadas fora de vista, e quem enviou não é avisado. Elas aparecem se você ligar isto de novo. |
 | **Show friends what I'm doing** (Mostrar aos amigos o que estou fazendo) | Os amigos veem quando você está online e o que está jogando. | Os amigos não veem isso. |
 | **Play statistics** (Estatísticas de jogo) | O Portal guarda um registro de quando e do que você joga, para a sua retrospectiva do ano. É assim que uma conta nova começa. | Nada é registrado. |
-{{#release.asksHelp}}| **Help make Portal better** (Ajudar a melhorar o Portal) | O Portal envia quais recursos você usa, que tipo de PC você tem e o que causou uma falha. | Nada disso é enviado. Fica assim até você dizer sim. |
+{{#release.asksHelp}}| **Help make Portal better** (Ajudar a melhorar o Portal) | O Portal envia quais recursos você usa, que tipo de PC você tem e como os jogos iniciam e falham. | Nada disso é enviado, e o que já foi enviado é excluído. Fica assim até você dizer sim. |
+| **Name my processor and graphics card** (Informar meu processador e minha placa de vídeo) | Os dados do seu PC incluem esses nomes, como AMD Ryzen 7 5800X. | Os nomes não são enviados, e os que já foram enviados são excluídos. |
 {{/release.asksHelp}}
 Desligar **Play statistics** (Estatísticas de jogo) para o registro. O que foi coletado até ali fica guardado até você excluir. Veja [Seu ano](/help/your-year).
 

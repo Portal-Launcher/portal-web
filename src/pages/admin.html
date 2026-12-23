@@ -12,12 +12,15 @@ needs: accounts
 <nav class="adm__menu" aria-label="Admin" data-menu>
 <a href="#today" data-tab="today">{{icon house}}<span>Today</span><small></small></a>
 <a href="#people" data-tab="people">{{icon users}}<span>People</span><small></small></a>
+<a href="#profiles" data-tab="profiles">{{icon award}}<span>Profiles</span><small></small></a>
 <a href="#statistics" data-tab="statistics">{{icon bar-chart-3}}<span>Statistics</span><small></small></a>
+<a href="#discover" data-tab="discover">{{icon compass}}<span>Discover</span><small></small></a>
 <a href="#service" data-tab="service">{{icon activity}}<span>Service</span><small></small></a>
+<a class="adm__me" href="/account" data-mine></a>
 </nav>
 <div class="adm__main">
 <header class="adm__top"><span class="adm__face" data-face></span><h1 data-title tabindex="-1">Admin</h1>
-<div class="adm__tools" data-tools><span class="stamp" data-stamp role="status"></span><button class="btn btn--icon btn--sm" type="button" data-refresh aria-label="Refresh" title="Refresh">{{icon refresh-cw}}</button></div></header>
+<div class="adm__tools" data-tools><form class="find" role="search" data-find><input class="field" name="q" type="search" maxlength="36" placeholder="Find a player" aria-label="Find a player by Minecraft name or ID" autocomplete="off" spellcheck="false"></form><span class="stamp" data-stamp role="status"></span><button class="btn btn--icon btn--sm" type="button" data-refresh aria-label="Refresh" title="Refresh">{{icon refresh-cw}}</button></div></header>
 <p class="note-line is-bad" data-note role="alert"></p>
 
 <div class="card off" data-again hidden>
@@ -45,7 +48,9 @@ needs: accounts
 <section id="today" data-panel="today" aria-label="Today"></section>
 <section id="people" data-panel="people" aria-label="People" hidden></section>
 <section id="person" data-panel="person" aria-label="Person" hidden></section>
+<section id="profiles" data-panel="profiles" aria-label="Profiles" hidden></section>
 <section id="statistics" data-panel="statistics" aria-label="Statistics" hidden></section>
+<section id="discover" data-panel="discover" aria-label="Discover" hidden></section>
 <section id="service" data-panel="service" aria-label="Service" hidden></section>
 </div>
 </div>

@@ -19,7 +19,8 @@ The tables below are everything the launcher contacts, as of version 2.1.0.
 | GitHub | `api.github.com`, `github.com` | Checking for a new version of Portal, and downloading it. |
 | Modrinth | `api.modrinth.com`, `cdn.modrinth.com` | Searching and downloading mods and packs, and asking which of your mods have updates. |
 | CurseForge | `api.curseforge.com`, `edge.forgecdn.net`, `mediafilez.forgecdn.net` | The same, for CurseForge. |
-| Whoever hosts a project's pictures | Any address | A project's page in Discover shows the description its author wrote. Pictures in it load from wherever the author put them, and videos from YouTube or Vimeo. |
+{{#accounts}}| Portal | `api.portallauncher.com` | Discover's front page for the day, when you open Discover. It is one list, the same for everybody. The launcher does not say who asks. |
+{{/accounts}}| Whoever hosts a project's pictures | Any address | A project's page in Discover shows the description its author wrote. Pictures in it load from wherever the author put them, and videos from YouTube or Vimeo. |
 
 Asking about updates means telling Modrinth and CurseForge which mod files you have. You can turn off the check at start in **Settings**, under **Mods and packs**, and Portal's own update check under **General**.
 
@@ -46,7 +47,8 @@ Once Minecraft is running, the game and its mods make their own connections, for
 | An address you give | That address | When you add a skin from a link, or make an instance from a link. |
 | Modrinth | `api.modrinth.com` | If [Runtime boost](/help/runtime-boost) is on for an instance: asking which performance mods fit, and downloading them. |
 | Discord, on your own PC | No address | Only if you turn on **Show on Discord that I am playing**. Portal talks to the Discord app on your PC, not to Discord's servers. |
-| Mojang | `launchercontent.mojang.com` | During first-time setup: the picture for the newest Minecraft version, from Mojang's patch notes. |
+{{#config.googleDrive}}| Google | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | If you connect Google Drive: signing in, and keeping the worlds you share there. Also when you fetch a shared world from a friend's Drive. |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | During first-time setup: the picture for the newest Minecraft version, from Mojang's patch notes. |
 | Microsoft | `aka.ms` | During setup, if **Visual Studio Runtime** is selected: the installer downloads Microsoft's Visual C++ runtime. |
 
 The [classic window](/help/find-your-way#the-classic-window) has a few features the main window does not. If you use them there, Portal also contacts Imgur (`api.imgur.com`) to upload a screenshot, and Feed The Beast, ATLauncher and Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`) to browse and install their packs.
@@ -58,7 +60,7 @@ This applies once you are signed in to Modrinth. Without a Modrinth sign-in, nob
 - **That Portal is open.** Always, while you are signed in.
 - **The name of the instance you are playing.** On by default. Turn off **What I am playing** in **Settings**, under **Sharing and privacy**. Friends then only see that you are online.
 
-To not be seen at all, sign out of Modrinth, on the Friends page or in **Settings**, under **Accounts**.
+To not be seen at all, sign out of Modrinth, on the Friends page or in **Settings**, under **Account**.
 
 ## What Portal adds to the game
 
@@ -91,11 +93,18 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | Friends | Your friends, requests and blocks. Invites are kept for 30 minutes, and invites to a pack for 7 days. |
 | What friends see | Whether you are online and what you are playing, unless you turn off **Show friends what I'm doing**. |
 | An open world | That a world is open and who is joining it, only while it is open. Portal holds no address for it, and the game itself does not pass through Portal. |
-| What you sync | The settings and lists you choose to keep in step between PCs. |
+{{#config.sharedWorlds}}| Worlds you keep going together | Its name and Minecraft version, who may play or carry it on, who has it open, and who made the last 200 saves and when. Which PCs have a copy, as random words. Never the world. See [Keep a world going together](/help/shared-worlds). |
+{{/config.sharedWorlds}}| What you sync | The settings and lists you choose to keep in step between PCs. |
 | Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. |
+| Reviews | What you answered, your words, who may read them, how long you had played and on which version. An answer nobody may read is kept too, because it counts in the rating. Who you marked as helpful or reported is kept, and not shown to others. |
+| Creators you follow | The list, so it is the same on all your PCs. |
+| Your profile | What you wrote (a description, the name you go by, pronouns, a place, links to you elsewhere, what you like to do), who may see each part, your badges, the names and capes Portal has seen, and a summary for your friends: lifetime hours for each year, your firsts, what you do most, and the packs you play most. The summary is sent every third day at most, only after you said that others may see your page, and never says how much you were away. See [Your profile](/help/your-profile). |
+| Your lifetime record | While play statistics are on, also when you sync nothing: your hours for each month and each instance, the hours and counters of each world, your firsts, and two totals for each PC: how long you were at the keyboard and how long away. It keeps your lifetime hours right between PCs. No other player sees it, and it goes when you delete your statistics. |
+| People | Who you follow, who follows you, and whom you agreed to compare with. |
+| Reports | If you report what somebody wrote: what it said, why, and that it was you. The person is not told. |
 {{^release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Also how long the game took to start, how much memory and which Java it was given, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. For a crash: its exit code, the mod the crash report blamed and whether Fix it worked. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
-{{/release.asksHelp}}{{#release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, the public servers you joined and the friends you played with, and Minecraft's own counts from your worlds and servers. Also how long the game took to start, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
-| What helps make Portal better | Only after you say yes, during setup or in Settings: how many times a day you use Portal's features, what kind of PC you have (system, memory, processor cores, graphics brand, screens, and the memory and Java the game was given), how each session ended, and for a crash when it was, the Minecraft version, the loader, its exit code, the mod the crash report blamed and whether Fix it worked. Never files, logs or chat. |
+{{/release.asksHelp}}{{#release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, the public servers you joined and the friends you played with, and Minecraft's own counts from your worlds and servers. Also how long the game took to start and how many screenshots you took. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
+| What helps make Portal better | Only after you say yes, during setup or in Settings: how many times a day you use Portal's features, what kind of PC you have (the names of its processor and graphics cards and which one the game ran on, system, memory, processor cores, screens, and the memory and Java the game was given), when you first had an instance, pressed Play and saw the game come up, or what stopped it, how each start of the game went and how long it took, whether the PC or Portal went off while you played, whether a server's numbers were counted, how each session ended, and for a crash when it was, the Minecraft version, the loader, its exit code, the mod the crash report blamed and whether Fix it worked. Your PC's details go when you sign in and when they change. The names can be turned off alone. An account from before Portal asked had one switch for this and statistics together: if it was on, that counts as your yes. Never files, logs or chat, and never a serial number or the name of your PC. |
 {{/release.asksHelp}}
 
 Friends who join each other's world connect directly, so they can see each other's IP address. If a direct connection is not possible, the launcher may use a relay run by Cloudflare.

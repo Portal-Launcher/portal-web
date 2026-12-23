@@ -1,4 +1,4 @@
-source: 1f664e8d
+source: 04447ce3
 title: 계정 데이터 다운로드하거나 삭제하기
 seo: Portal Launcher 데이터 다운로드하거나 삭제하기
 section: 도움말과 안전
@@ -25,7 +25,9 @@ needs: accounts
 1. [나의 한 해](/stats)를 여세요.
 2. 맨 아래의 **Delete my statistics**(내 통계 삭제)를 누르세요.
 
-지금까지 모은 모든 해의 기록이 지워지고, 되돌릴 수 없어요. 새로 기록되는 것도 막으려면 **Turn statistics off**(통계 끄기)를 누르세요. [나의 한 해](/help/your-year)를 보세요.
+지금까지 모은 모든 해의 기록이 플레이한 날짜, 합계를 계산하는 데 쓴 집계값과 함께 지워지고, 되돌릴 수 없어요. 새로 기록되는 것도 막으려면 **Turn statistics off**(통계 끄기)를 누르세요. [나의 한 해](/help/your-year)를 보세요.{{#release.asksHelp}}
+
+이렇게 하면 Portal 개선에 참여하며 보낸 것도 지워져요. 참여를 계속 켜 둔 동안에는 런처가 곧 어떤 PC를 쓰는지 다시 보내요. 그것만 지우려면 계정 페이지에서 **Help make Portal better**(Portal 개선에 참여하기)를 끄세요. 보낸 것이 바로 삭제돼요.{{/release.asksHelp}}
 
 ## 계정 삭제하기
 
@@ -39,7 +41,9 @@ needs: accounts
 
 - **내 Minecraft 계정.** Microsoft와 Mojang의 것이라서 Portal이 바꿀 수 없어요.
 - **내 인스턴스와 세계.** 내 PC에 있는 파일이에요. 이것들도 지우고 싶다면 [Portal 업데이트하거나 제거하기](/help/update-or-remove)를 보세요.
-- **내 Modrinth 계정.** Modrinth의 친구와 공유 팩은 Modrinth가 보관해요. 계정 페이지에서 Modrinth 연결을 끊으면 Portal이 내 Modrinth ID와 이름을 잊고, Modrinth 자체에서는 아무것도 바뀌지 않아요.
+{{#config.sharedWorlds}}- **공유한 세계의 사본.** 세계를 이어서 플레이할 수 있던 친구의 PC에는 사본이 그대로 남아요.
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **내 Google Drive에 있는 세계.** 직접 삭제할 때까지 거기에 남아요. 계정을 삭제하기 전에, 연결했던 PC마다 런처에서 **삭제하고 연결 끊기**로 Google Drive 연결을 끊으세요. 또는 Google Drive에서 ‘Portal shared worlds’ 폴더를 직접 삭제하세요. 이건 계정을 삭제한 뒤에도 할 수 있어요.
+{{/config.googleDrive}}- **내 Modrinth 계정.** Modrinth의 친구와 공유 팩은 Modrinth가 보관해요. 계정 페이지에서 Modrinth 연결을 끊으면 Portal이 내 Modrinth ID와 이름을 잊고, Modrinth 자체에서는 아무것도 바뀌지 않아요.
 
 ## 더 작은 방법
 

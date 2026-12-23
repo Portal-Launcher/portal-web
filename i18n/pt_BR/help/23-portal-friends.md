@@ -1,4 +1,4 @@
-source: 50f3f7f8
+source: dad22388
 title: Solicitações de amizade e privacidade
 seo: Solicitações, privacidade e bloqueio - Portal Launcher
 section: Contas e amigos
@@ -61,4 +61,6 @@ Um mundo fica fechado até quem o hospeda abrir no launcher e dizer para quem el
 - Como a conexão é direta, vocês dois podem ver o endereço IP um do outro, como em qualquer jogo jogado sem um servidor no meio. O launcher avisa isso antes da primeira vez.
 - Fechar o mundo, sair do jogo, remover um amigo ou bloquear a pessoa acaba com o acesso dela na hora.
 
-Algumas redes não permitem uma conexão direta. Nesse caso, o launcher pode usar um relay mantido pela Cloudflare para levar a conexão.
+Algumas redes não permitem uma conexão direta. Nesse caso, o launcher pode usar um relay mantido pela Cloudflare para levar a conexão.{{#config.sharedWorlds}}
+
+O mundo de um amigo só fica aberto enquanto esse amigo joga. Para continuar jogando quando ele não está, veja [Manter um mundo com amigos](/help/shared-worlds).{{/config.sharedWorlds}}

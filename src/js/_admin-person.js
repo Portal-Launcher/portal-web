@@ -2,7 +2,10 @@
 // wrong, then what they play. Their statistics are the same year they see themselves. Each look is written to the log.
 import { shaped } from "./_api.js";
 import { ask, clock, count, h, hold, loader, span } from "./_dom.js";
-import { face } from "./_face.js";
+import { nameOf } from "./_admin-badges.js";
+import { art, marks } from "./_badges.js";
+import { bust } from "./_figure.js";
+import { LET } from "./_profiles.js";
 import { rove, svg, table, tip } from "./_plot.js";
 import {
   BAD,
@@ -46,7 +49,7 @@ const listOf = (o) =>
     .sort((a, b) => b.n - a.n);
 const sumOf = (o) => listOf(o).reduce((t, x) => t + x.n, 0);
 
-export function person({ call, box, title, meet, known, mine, changed, logOf }) {
+export function person({ call, box, title, meet, known, mine, changed, logOf, badges }) {
   let u = null,
     turn = 0;
   // Who this is: from a list this page has already read when it can be. Otherwise it is a search, and written down.
@@ -70,7 +73,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
     if (t !== turn) return;
     if (!got) return void box.replaceChildren(empty("Nobody with that ID has a Portal account."));
     u = got;
-    title(u.name, true, face(u, "", { eager: true }));
+    title(u.name, true, bust(u));
     const head = h("header", { class: "person" }),
       about = h("p", { class: "person__about" }),
       main = h("div", {}),
@@ -84,7 +87,12 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
           .filter(Boolean)
           .map((x) => h("em", { class: BAD.has(x) ? "is-bad" : null }, x)),
       );
-      act.replaceChildren(copy, ...(u.id === mine() ? [] : [suspend]));
+      act.replaceChildren(
+        h("a", { class: "btn btn--sm", href: `/account#person/${u.id}` }, "Open their profile"),
+        copy,
+        ...(u.muted ? [write] : []),
+        ...(u.id === mine() ? [] : [suspend]),
+      );
       suspend.textContent = u.suspended ? "Lift the suspension" : "Suspend";
     };
     const suspend = h("button", { class: "btn btn--sm btn--quiet", type: "button" });
@@ -92,6 +100,22 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
       "click",
       hold(suspend, async () => {
         if (await setSuspended(u)) flag();
+      }),
+    );
+    // they were stopped from writing on their profile, after a report or more
+    const write = h("button", { class: "btn btn--sm", type: "button" }, "Let them write");
+    write.addEventListener(
+      "click",
+      hold(write, async () => {
+        if (!(await ask(LET(u.name)))) return;
+        try {
+          await call(`/admin/reports/${u.id}`, { method: "PATCH", body: { what: "unmute", wordsAt: 0, last: 0 } });
+        } catch {
+          return; // said at the top of the page
+        }
+        u.muted = 0;
+        changed("log");
+        flag();
       }),
     );
     flag();
@@ -112,9 +136,12 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
       () => null,
     );
     head.append(h("div", { class: "person__who" }, h("p", { class: "person__tags" }, status), about, h("p", { class: "mono" }, u.id)), act);
-    const account = h("div", {}, empty("Looking at their account."));
+    const account = h("div", {}, empty("Looking at their account.")),
+      worn = h("div", {});
+    wears(u, worn, () => t === turn);
     box.replaceChildren(
       head,
+      worn,
       ...(years.length > 1
         ? [
             choose(
@@ -173,6 +200,69 @@ export function person({ call, box, title, meet, known, mine, changed, logOf }) 
       return;
     }
     main.replaceChildren(...[machines(info, a.setup ?? {}, inGame), ...theirs(y, a, year)].filter(Boolean));
+  }
+
+  // Every badge there is, whether they have it and why, and the way to give it or take it back.
+  async function wears(u, out, here) {
+    const all = await badges.book().catch(() => null);
+    if (!all || !here()) return;
+    const beside = document.querySelector("[data-title] .marks");
+    beside?.remove();
+    const has = marks(badges.of(all, u));
+    if (has) document.querySelector("[data-title]").append(has);
+    out.replaceChildren(
+      part(
+        "Badges",
+        null,
+        h(
+          "ul",
+          { class: "wears" },
+          all.badges.map((one) => {
+            const is = badges.standing(all, one.id, u),
+              b = h(
+                "button",
+                { class: "btn btn--sm", type: "button" },
+                is.has ? "Take back" : is.how === "taken" ? "Give again" : "Give it",
+              ),
+              wrong = h("p", { class: "note-line is-bad", role: "alert" });
+            b.addEventListener(
+              "click",
+              hold(b, async () => {
+                wrong.textContent = "";
+                try {
+                  if (await badges[is.has ? "take" : "give"](one, u)) await wears(u, out, here);
+                } catch (e) {
+                  wrong.textContent = e.message;
+                }
+              }),
+            );
+            return h(
+              "li",
+              { class: is.has ? "is-worn" : null },
+              art(one.id, 64),
+              h(
+                "div",
+                {},
+                h("strong", {}, nameOf(one.id)),
+                h(
+                  "span",
+                  {},
+                  is.how === "hand"
+                    ? `Given ${ago(is.at)}`
+                    : is.how === "age"
+                      ? `Has it because their account is from before ${date(is.at)}`
+                      : is.how === "taken"
+                        ? `Taken back ${ago(is.at)}`
+                        : "Doesn't have it",
+                ),
+                wrong,
+              ),
+              b,
+            );
+          }),
+        ),
+      ),
+    );
   }
 
   async function setSuspended(u) {

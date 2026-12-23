@@ -1,4 +1,4 @@
-source: 2bc2e4a6
+source: 373771a6
 title: Mondes et sauvegardes
 seo: Sauvegarder et restaurer ses mondes Minecraft - Portal
 section: Votre jeu
@@ -65,3 +65,9 @@ Un monde ne peut pas être supprimé tant que le jeu l’a ouvert.
 **Ouvrir le dossier** dans le menu d’un monde y mène directement. Comme les sauvegardes sont dans l’instance, supprimer l’instance les supprime aussi. Pour une copie à l’abri de ça, [exportez l’instance](/help/export-and-import) avec ses mondes, ou copiez les zips de sauvegarde ailleurs.
 
 **Paramètres**, puis **Stockage**, montre combien de place prennent toutes vos sauvegardes.
+{{#config.accounts}}{{#config.sharedWorlds}}
+
+## Partager un monde avec des amis
+
+Des amis peuvent jouer à tour de rôle dans un même monde, sans serveur. Voir [Continuer un monde ensemble](/help/shared-worlds).
+{{/config.sharedWorlds}}{{/config.accounts}}

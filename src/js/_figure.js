@@ -1,0 +1,385 @@
+// A player in their own skin, from the knees up, lit from the side they look to. The skin comes from mc-heads.net, like the
+// heads (_face.js): it is told the player's Minecraft ID and nothing else.
+//
+// One canvas on the graphics card draws everybody and hands each picture over, however many there are. Nothing is drawn
+// while nothing moves: a figure that is not looked at costs nothing.
+import { h } from "./_dom.js";
+import { box, move, mul, rot } from "./_model.js";
+
+export const SKINS = "https://mc-heads.net/skin/";
+export const CAPES = "https://textures.minecraft.net/texture/";
+const ID = /^[0-9a-f]{32}$/;
+const VS =
+  "attribute vec3 p;attribute vec2 t;attribute vec3 n;uniform mat4 m;uniform mat4 w;varying vec2 u;varying vec3 N;varying vec3 q;void main(){vec4 a=w*vec4(p,1.);gl_Position=m*a;u=t;N=(w*vec4(n,0.)).xyz;q=a.xyz;}";
+const FS = `precision mediump float;uniform sampler2D k;uniform vec3 fill;uniform float side;varying vec2 u;varying vec3 N;varying vec3 q;
+void main(){vec4 c=texture2D(k,u);if(c.a<.5)discard;
+vec3 n=normalize(N);n.x*=side;float a=max(dot(n,normalize(vec3(.66,.46,.7))),0.),b=max(dot(n,normalize(vec3(-.95,.2,.12))),0.);
+vec3 l=vec3(.46,.45,.53)+vec3(.74,.71,.66)*a+fill*b*.42;l*=mix(.6,1.,smoothstep(4.,24.,q.y));gl_FragColor=vec4(min(c.rgb*l,1.),1.);}`;
+const FACES = [
+  [0, 0, 1],
+  [0, 0, -1],
+  [-1, 0, 0],
+  [1, 0, 0],
+  [0, 1, 0],
+  [0, -1, 0],
+];
+
+// ---- the graphics card, once for the page ----
+let gl, prog, at, parts, tried;
+function card() {
+  if (gl || tried) return gl;
+  tried = true;
+  const canvas = document.createElement("canvas");
+  gl = canvas.getContext("webgl", { alpha: true, antialias: true, powerPreference: "low-power" });
+  if (!gl) return null;
+  // dropped by the card: the next picture starts over
+  canvas.addEventListener("webglcontextlost", () => ((gl = null), (tried = false)), { once: true });
+  prog = gl.createProgram();
+  for (const [type, text] of [
+    [gl.VERTEX_SHADER, VS],
+    [gl.FRAGMENT_SHADER, FS],
+  ]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, text);
+    gl.compileShader(s);
+    gl.attachShader(prog, s);
+  }
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  at = Object.fromEntries(["m", "w", "fill", "side"].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const v = [],
+    limb = (tall, ...boxes) => {
+      const raw = [];
+      for (const b of boxes) box(raw, ...b);
+      const from = v.length / 8;
+      for (let i = 0; i < raw.length; i += 6)
+        v.push(raw[i], raw[i + 1], raw[i + 2], raw[i + 3] / 64, raw[i + 4] / tall, ...FACES[Math.floor((i / 6 / 6) % 6)]);
+      return [from, v.length / 8 - from];
+    };
+  // each limb hangs from its joint; an arm is four pixels wide, or three
+  const arms = (w) => ({
+    [`ra${w}`]: limb(64, [1 - w, -10, -2, w, 12, 4, 40, 16], [1 - w, -10, -2, w, 12, 4, 40, 32, 0.25]),
+    [`la${w}`]: limb(64, [-1, -10, -2, w, 12, 4, 32, 48], [-1, -10, -2, w, 12, 4, 48, 48, 0.25]),
+  });
+  parts = {
+    h: limb(64, [-4, 0, -4, 8, 8, 8, 0, 0], [-4, 0, -4, 8, 8, 8, 32, 0, 0.5]),
+    b: limb(64, [-4, 0, -2, 8, 12, 4, 16, 16], [-4, 0, -2, 8, 12, 4, 16, 32, 0.25]),
+    ...arms(3),
+    ...arms(4),
+    rl: limb(64, [-2, -12, -2, 4, 12, 4, 0, 16], [-2, -12, -2, 4, 12, 4, 0, 32, 0.25]),
+    ll: limb(64, [-2, -12, -2, 4, 12, 4, 16, 48], [-2, -12, -2, 4, 12, 4, 0, 48, 0.25]),
+    cape: limb(32, [-5, -16, 0, 10, 16, 1, 0, 0]),
+  };
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  for (const [n, c, o] of [
+    ["p", 3, 0],
+    ["t", 2, 12],
+    ["n", 3, 20],
+  ]) {
+    const i = gl.getAttribLocation(prog, n);
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i, c, gl.FLOAT, false, 32, o);
+  }
+  gl.enable(gl.DEPTH_TEST);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const [k, w] of [
+    [gl.TEXTURE_MIN_FILTER, gl.NEAREST],
+    [gl.TEXTURE_MAG_FILTER, gl.NEAREST],
+    [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+    [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+  ])
+    gl.texParameteri(gl.TEXTURE_2D, k, w);
+  return gl;
+}
+
+// ---- skins ----
+const load = (src) =>
+  new Promise((ok, no) => {
+    const i = new Image();
+    i.crossOrigin = "anonymous";
+    i.referrerPolicy = "no-referrer";
+    i.onload = () => ok(i);
+    i.onerror = no;
+    i.src = src;
+  });
+const PLAIN = { key: [180, 108, 255], fill: [122, 96, 190] };
+/** A sheet of today's shape, whatever shape the picture has: one from before 2014 has one arm and one leg for both sides. */
+function sheetOf(img) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.imageSmoothingEnabled = false;
+  if (!img) {
+    g.fillStyle = "#5b4d78";
+    for (const r of [
+      [0, 0, 32, 16],
+      [0, 16, 56, 16],
+      [16, 48, 32, 16],
+    ])
+      g.fillRect(...r);
+    return { sheet: c, slim: false, ...PLAIN };
+  }
+  const old = img.height * 2 === img.width;
+  g.drawImage(img, 0, 0, 64, old ? 32 : 64);
+  if (old) {
+    g.drawImage(c, 0, 16, 16, 16, 16, 48, 16, 16);
+    g.drawImage(c, 40, 16, 16, 16, 32, 48, 16, 16);
+  }
+  const px = g.getImageData(0, 0, 64, 64).data,
+    solid = (x, y) => px[(y * 64 + x) * 4 + 3] > 127;
+  // a hat with no hole in it is how an old picture says there is none
+  if (old && ![...Array(256).keys()].some((i) => !solid(32 + (i % 32), i >> 4))) g.clearRect(32, 0, 32, 16);
+  return { sheet: c, slim: !solid(54, 24) && !solid(55, 30), ...lights(px) };
+}
+/** The two colours a skin has most to say with: one from the hair, chest and sleeves, one from the legs. */
+function lights(px) {
+  const strongest = (rects, not) => {
+    const bins = new Map();
+    for (const [x0, y0, w, t] of rects)
+      for (let y = y0; y < y0 + t; y++)
+        for (let x = x0; x < x0 + w; x++) {
+          const i = (y * 64 + x) * 4,
+            [r, g, b, a] = px.slice(i, i + 4),
+            top = Math.max(r, g, b),
+            d = top - Math.min(r, g, b);
+          if (a < 128 || top < 40) continue;
+          const hue = !d ? 0 : top === r ? ((g - b) / d + 6) % 6 : top === g ? (b - r) / d + 2 : (r - g) / d + 4,
+            bin = Math.floor(hue * 2);
+          if (bin === not) continue;
+          const one = bins.get(bin) ?? { s: 0, r: 0, g: 0, b: 0, bin },
+            s = (d / top) * top;
+          one.s += s;
+          one.r += r * s;
+          one.g += g * s;
+          one.b += b * s;
+          bins.set(bin, one);
+        }
+    const best = [...bins.values()].sort((a, b) => b.s - a.s)[0];
+    if (!best || best.s < 900) return null;
+    // as bright as a lamp: its colour, not how dark the cloth is
+    const c = [best.r, best.g, best.b].map((x) => x / best.s),
+      up = 235 / Math.max(...c);
+    return { bin: best.bin, c: c.map((x) => Math.round(Math.min(255, x * up))) };
+  };
+  const key = strongest([
+      [0, 0, 32, 8],
+      [16, 16, 24, 16],
+      [40, 16, 16, 16],
+      [16, 32, 24, 16],
+    ]),
+    fill = strongest([[0, 16, 16, 16]], key?.bin);
+  return { key: key?.c ?? PLAIN.key, fill: fill?.c ?? key?.c ?? PLAIN.fill };
+}
+const skins = new Map();
+export function skinOf(id) {
+  const clean = String(id ?? "")
+    .replaceAll("-", "")
+    .toLowerCase();
+  if (!skins.has(clean))
+    skins.set(
+      clean,
+      (ID.test(clean) ? load(SKINS + clean) : Promise.reject()).then(sheetOf, () => (skins.delete(clean), sheetOf(null))),
+    );
+  return skins.get(clean);
+}
+
+// ---- one picture ----
+const rest = (side) => ({ yaw: 0.46 * side, pitch: 0.06, hy: 0.08 * side, hp: 0, turn: 0 });
+/** Draws `skin` into a canvas. `tall`, `wide`: how many of their pixels fit; `cy`: which one is in the middle; `side`: 1 when they look to the right. */
+function paint(skin, me, { tall, wide, cy, side = 1, cape = null }, s) {
+  if (!card()) return false;
+  const W = me.width,
+    H = me.height,
+    c = gl.canvas;
+  if (!W || !H) return true;
+  if (c.width < W || c.height < H) ((c.width = Math.max(c.width, W)), (c.height = Math.max(c.height, H)));
+  gl.viewport(0, c.height - H, W, H);
+  const f = 4,
+    dist = Math.max((tall * f) / 2, (((wide * f) / 2) * H) / W),
+    near = 10,
+    far = 400,
+    view = mul(
+      new Float32Array([(f * H) / W, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]),
+      mul(move(0, 0, -dist), mul(rot("x", s.pitch), move(0, -cy, 0))),
+    ),
+    turned = rot("y", s.yaw + s.turn),
+    arm = skin.slim ? 3 : 4;
+  gl.uniform3f(at.fill, ...skin.fill.map((x) => x / 255));
+  const body = (world) => {
+    const put = (name, m) => {
+      gl.uniformMatrix4fv(at.w, false, mul(world, m));
+      gl.drawArrays(gl.TRIANGLES, ...parts[name]);
+    };
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, skin.sheet);
+    put("b", move(0, 12, 0));
+    put("h", mul(move(0, 24, 0), mul(rot("y", s.hy), rot("x", s.hp))));
+    put(`ra${arm}`, mul(move(-5, 22, 0), mul(rot("z", -0.07), rot("x", 0.1))));
+    put(`la${arm}`, mul(move(5, 22, 0), mul(rot("z", 0.07), rot("x", -0.12))));
+    put("rl", mul(move(-1.95, 12, 0), rot("x", -0.09)));
+    put("ll", mul(move(1.95, 12, 0), rot("x", 0.11)));
+    if (!cape) return;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cape);
+    put("cape", mul(move(0, 24, -2.1), mul(rot("x", 0.14), rot("y", Math.PI))));
+  };
+  gl.uniformMatrix4fv(at.m, false, view);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(at.side, side);
+  body(turned);
+  const g = me.getContext("2d");
+  g.clearRect(0, 0, W, H);
+  g.drawImage(c, 0, 0, W, H, 0, 0, W, H);
+  return true;
+}
+const glow = (el, skin) => {
+  el.style.setProperty("--key", `rgb(${skin.key})`);
+  el.style.setProperty("--fill", `rgb(${skin.fill})`);
+};
+const fit = (canvas, to = canvas) => {
+  const d = Math.min(devicePixelRatio || 1, 2),
+    w = Math.round(to.clientWidth * d),
+    t = Math.round(to.clientHeight * d);
+  if (canvas.width !== w || canvas.height !== t) ((canvas.width = w), (canvas.height = t));
+};
+
+/** Head and shoulders of somebody, once: a picture in a list. Colours what it stands in after their skin. */
+export function bust(person, cls = "") {
+  const canvas = h("canvas", { class: "bust__me" }),
+    out = h("span", { class: `bust ${cls}`, "aria-hidden": "true" }, canvas);
+  skinOf(person?.id).then((skin) => {
+    glow(out, skin);
+    const draw = () => {
+      if (!canvas.clientWidth) return;
+      fit(canvas);
+      if (paint(skin, canvas, { tall: 17, wide: 17, cy: 24.6 }, rest(1))) out.classList.add("is-there");
+    };
+    new ResizeObserver(draw).observe(canvas);
+  });
+  return out;
+}
+
+/**
+ * Somebody standing in `out`, looking to the right (`side` 1) or the left (-1). They look at the pointer, turn when they are dragged or with Left and Right, and stand
+ * still otherwise. `cape(hash)` puts a cape on them and turns them round to show it; `cape("")` turns them back.
+ */
+export function stand(out, person, side = -1) {
+  const me = h("canvas", {
+      class: "fig__me",
+      tabindex: 0,
+      role: "img",
+      "aria-label": `${person.name} in their skin. Left and Right turn the figure.`,
+    }),
+    calm = matchMedia("(prefers-reduced-motion: reduce)"),
+    home = rest(side),
+    now = { ...home, yaw: home.yaw - 0.7 * side },
+    to = { ...home };
+  let skin,
+    cape = null,
+    raf = 0,
+    last = 0,
+    held = null,
+    gone = false;
+  out.replaceChildren(me);
+  out.classList.remove("is-there");
+  const draw = (t) => {
+    raf = 0;
+    if (gone || !skin || !me.clientWidth) return;
+    const dt = Math.min(50, t - last || 16);
+    last = t;
+    let moving = false;
+    for (const k in to) {
+      const left = to[k] - now[k];
+      if (calm.matches || Math.abs(left) < 0.002) now[k] = to[k];
+      else {
+        now[k] += left * (1 - Math.exp(-dt / (k === "turn" || k === "yaw" ? 150 : 110)));
+        moving = true;
+      }
+    }
+    fit(me);
+    if (!paint(skin, me, { tall: 27.5, wide: 22, cy: 20.2, side, cape }, now)) {
+      // no graphics card to draw with: mc-heads has a picture of them standing
+      out.replaceChildren(
+        h("img", {
+          class: "fig__still",
+          src: `https://mc-heads.net/body/${person.id}/600`,
+          alt: `${person.name} in their skin`,
+          referrerpolicy: "no-referrer",
+        }),
+      );
+      gone = true;
+    }
+    out.classList.add("is-there");
+    if (moving) wake();
+  };
+  const wake = () => {
+    raf ||= requestAnimationFrame(draw);
+  };
+  skinOf(person.id).then((got) => {
+    skin = got;
+    if (gone) return;
+    glow(out, skin);
+    last = performance.now();
+    wake();
+  });
+  const size = new ResizeObserver(wake);
+  size.observe(me);
+  // where they look
+  const look = (e) => {
+    if (held !== null || e.pointerType !== "mouse" || cape) return;
+    const r = me.getBoundingClientRect();
+    if (r.bottom < 0 || !r.width) return;
+    const x = (e.clientX - r.left - r.width / 2) / innerWidth,
+      y = (e.clientY - r.top - r.height * 0.2) / innerHeight;
+    to.hy = Math.max(-0.7, Math.min(0.7, x * 1.4 - to.yaw * 0.7));
+    to.hp = Math.max(-0.3, Math.min(0.4, y * 0.6));
+    wake();
+  };
+  const away = () => {
+    ((to.hy = home.hy), (to.hp = home.hp));
+    wake();
+  };
+  addEventListener("pointermove", look, { passive: true });
+  document.documentElement.addEventListener("pointerleave", away);
+  me.addEventListener("pointerdown", (e) => {
+    held = e.clientX;
+    me.setPointerCapture(e.pointerId);
+  });
+  me.addEventListener("pointermove", (e) => {
+    if (held === null) return;
+    to.yaw += (e.clientX - held) * 0.011;
+    now.yaw = to.yaw;
+    held = e.clientX;
+    wake();
+  });
+  for (const n of ["pointerup", "pointercancel"]) me.addEventListener(n, () => (held = null));
+  me.addEventListener("keydown", (e) => {
+    const by = { ArrowLeft: -0.35, ArrowRight: 0.35 }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    to.yaw += by;
+    wake();
+  });
+  return {
+    async cape(hash) {
+      if (!hash) {
+        to.turn = 0;
+        cape = null;
+        return wake();
+      }
+      const img = await load(CAPES + hash).catch(() => null);
+      if (!img) return;
+      cape = img;
+      // with their back to you, looking over the shoulder
+      to.yaw = home.yaw;
+      to.turn = (Math.PI - 0.95) * side;
+      ((to.hy = -0.6 * side), (to.hp = 0));
+      wake();
+    },
+    stop() {
+      gone = true;
+      size.disconnect();
+      removeEventListener("pointermove", look);
+      document.documentElement.removeEventListener("pointerleave", away);
+    },
+  };
+}

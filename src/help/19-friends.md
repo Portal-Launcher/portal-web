@@ -12,6 +12,8 @@ keywords: friends list, add a friend, friend request, online, presence, status, 
 
 Friends come with your [Portal account](/help/portal-account), which is your Minecraft account. There is no second sign-up and no password. The first time, press **Switch on** on the Friends page.
 
+Sign out again from the same page, or from **Settings**, then **Account**.
+
 ## Add somebody
 
 Press **Add friend** and type their Minecraft name. If they don't use Portal yet, the request waits for them. People you have met in your game are listed under **Played with recently**.
