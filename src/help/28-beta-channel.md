@@ -18,7 +18,7 @@ With the {{#accounts}}[Tester badge](/help/badges){{/accounts}}{{^accounts}}Test
 | **Every early version** | Each new test, whatever it is about. |
 | A test by its name | Only the versions of that test, until it is finished. |
 
-Every switch is off at first, and then you get what everybody gets. A test is only there while it runs.
+With every switch off, you get what everybody gets. A test is only there while it runs.
 
 You can turn on more than one test. Portal runs one version at a time, so you get the one that came out last.
 

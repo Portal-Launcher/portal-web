@@ -1,4 +1,4 @@
-source: 8e76e019
+source: b40166cf
 title: Recevoir les nouvelles versions en avance
 seo: Les versions en avance de Portal Launcher
 section: À votre façon
@@ -19,7 +19,7 @@ Avec le {{#accounts}}[badge Testeur](/help/badges){{/accounts}}{{^accounts}}badg
 | **Toutes les versions en avance** | Chaque nouveau test, quel que soit son sujet. |
 | Un test par son nom | Seulement les versions de ce test, jusqu’à ce qu’il soit terminé. |
 
-Au départ, tout est désactivé et vous recevez la même chose que tout le monde. Un test n’apparaît que tant qu’il est en cours.
+Si tout est désactivé, vous recevez la même chose que tout le monde. Un test n’apparaît que tant qu’il est en cours.
 
 Vous pouvez activer plusieurs tests. Portal n’utilise qu’une version à la fois : vous recevez la dernière sortie.
 

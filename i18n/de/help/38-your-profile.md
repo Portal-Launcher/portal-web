@@ -1,4 +1,4 @@
-source: 1c6a4ba1
+source: 34ef6043
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, das Gästebuch, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -36,7 +36,7 @@ Drück unter **Profil bearbeiten** neben einer Seite auf **Verbinden**. Sie öff
 - Schalte eines aus, um es verbunden zu lassen, ohne es zu zeigen.
 - Trenne es, und es ist aus deinem Profil verschwunden.
 
-Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich dort anmelden könnte. Wenn du dort deinen Namen änderst, verbinde es noch einmal.
+Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich dort anmelden könnte. Wenn du dort deinen Namen änderst, trenne das Konto hier und verbinde es neu.
 
 ## Wer es sehen kann
 

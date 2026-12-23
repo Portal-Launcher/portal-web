@@ -72,13 +72,14 @@ function about(p, self) {
           l.href ? "a" : "span",
           {
             class: "about__link",
-            title: `${l.site}, checked: its owner signed in there.${l.title ? " This is the channel's title. Others can use the same one." : ""}`,
+            // a title others can use too is no proof of who this is, so it gets no mark that says so
+            title: l.title ? "This is the channel's title. Others can use the same one." : `${l.site}, checked: its owner signed in there.`,
             ...(l.href ? { href: l.href, ...away, rel: "noopener noreferrer nofollow ugc" } : {}),
           },
           siteMark(l.id),
           h("span", { class: "sr" }, `${l.site}: `),
           h("span", { dir: "auto" }, l.name),
-          h("span", { class: "about__checked" }, icon(checked), h("span", { class: "sr" }, " Checked")),
+          l.title ? null : h("span", { class: "about__checked" }, icon(checked), h("span", { class: "sr" }, " Checked")),
         ),
       ),
     ]

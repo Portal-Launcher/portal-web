@@ -1,4 +1,4 @@
-source: 8e76e019
+source: b40166cf
 title: Receber as versões novas antes
 seo: Versões antecipadas do Portal Launcher
 section: Do seu jeito
@@ -19,7 +19,7 @@ Com a {{#accounts}}[insígnia Testes](/help/badges){{/accounts}}{{^accounts}}ins
 | **Todas as versões antecipadas** | Cada teste novo, seja qual for o assunto. |
 | Um teste pelo nome | Só as versões daquele teste, até ele ficar pronto. |
 
-No começo tudo está desligado, e você recebe o mesmo que todo mundo. Um teste só aparece enquanto está em andamento.
+Com tudo desligado, você recebe o mesmo que todo mundo. Um teste só aparece enquanto está em andamento.
 
 Você pode ligar mais de um teste. O Portal usa uma versão por vez, então você recebe a que saiu por último.
 
