@@ -1,8 +1,8 @@
-source: 73155eb6
+source: be64ba61
 title: Descobrir, criadores e avaliações
 section: Mods e packs
 description: O que a página inicial de Descobrir mostra e por quê, como seguir quem faz o que você gosta e como funcionam as notas.
-keywords: descobrir, página inicial, em alta, tendências, modpacks novos, recomendados, coleções, seguir, criador, autor, avaliação, nota, estrelas, recomendar, denunciar avaliação, responder, o que jogar, discover, review
+keywords: descobrir, página inicial, em alta, tendências, modpacks novos, recomendados, coleções, seguir, criador, autor, avaliação, nota, avaliar mods, estrelas, recomendar, joinha, denunciar avaliação, responder, o que jogar, discover, review
 needs: accounts
 ---
 Abra **Descobrir**. A pesquisa e os filtros ficam no alto e funcionam como sempre. Abaixo deles, até você pesquisar, há uma página inicial que é nova todos os dias.
@@ -24,13 +24,18 @@ Ninguém fica sabendo que você segue essa pessoa. Você não precisa de uma con
 
 ## Notas e avaliações
 
-“8 em cada 10 recomendam” quer dizer que, de todos no Portal que jogaram e responderam, oito em cada dez adoraram ou gostaram. A nota aparece quando dez jogadores já responderam. Antes disso, o Portal diz que ainda são poucos e mostra o que já há para ler.
+“8 em cada 10 recomendam” quer dizer que, de todos no Portal que jogaram e responderam, oito em cada dez recomendam. A nota aparece quando dez jogadores já responderam. Antes disso, o Portal diz que ainda são poucos e mostra o que já há para ler.
 
-Para avaliar algo, primeiro jogue por meia hora. Depois abra a página dele em Descobrir e escolha **Avaliações**, ou abra o menu na página da própria instância e escolha **O que você achou?** Você escolhe **Adorei**, **Gostei** ou **Não é para mim**, e pode acrescentar até três palavras e algumas linhas. Você pode mudar ou remover a avaliação quando quiser.
+Para avaliar algo, primeiro jogue por meia hora. Há duas respostas, **Recomendo** e **Não recomendo**, e você pode acrescentar até três palavras e algumas linhas. Você pode mudar a resposta ou retirá-la quando quiser. Dá para responder:
+
+- na página do pack ou do mod em Descobrir, em **Avaliações**
+- ao lado de cada mod, na lista de mods de uma instância
+- para uma instância inteira de uma vez: abra a lista de mods dela e aperte **Avaliar mods**
+- na **Visão geral** de uma instância: depois que você joga, ela pergunta sobre duas coisas que você ainda não avaliou, no máximo uma vez por semana
 
 **Você decide quem lê**: todos, seus amigos ou ninguém. Uma resposta que ninguém pode ler ainda conta na nota. Quanto tempo você jogou só aparece ao lado dela para quem pode ver as suas horas no seu perfil.
 
-As avaliações de amigos e de pessoas que você segue vêm primeiro.
+As avaliações de amigos e de pessoas que você segue vêm primeiro. Quando um amigo recomenda algo, o nome dele aparece ao lado, em Descobrir e na sua lista de mods. Tudo o que você recomenda e que outras pessoas podem ler está no [seu perfil](/help/your-profile).
 
 ## Se você faz packs ou mods
 

@@ -1,8 +1,8 @@
-source: 73155eb6
+source: be64ba61
 title: Entdecken, Ersteller und Bewertungen
 section: Mods und Pakete
 description: Was die Titelseite zeigt und warum, wie du den Leuten folgst, die machen, was dir gefällt, und wie Bewertungen funktionieren.
-keywords: Entdecken, Titelseite, im Kommen, Trend, beliebt, neue Modpakete, Empfehlungen, Sammlungen, folgen, Ersteller, Macher, Autor, Bewertung, Rezension, Wertung, Sterne, empfehlen, Bewertung melden, antworten, was soll ich spielen, discover, review
+keywords: Entdecken, Titelseite, im Kommen, Trend, beliebt, neue Modpakete, Empfehlungen, Sammlungen, folgen, Ersteller, Macher, Autor, Bewertung, Rezension, Wertung, Mods bewerten, Sterne, empfehlen, Daumen hoch, Bewertung melden, antworten, was soll ich spielen, discover, review
 needs: accounts
 ---
 Öffne **Entdecken**. Oben sind die Suche und die Filter, und sie funktionieren wie immer. Darunter steht, bis du suchst, eine Titelseite, die jeden Tag neu ist.
@@ -24,13 +24,18 @@ Niemand erfährt, dass du ihm folgst. Du brauchst dafür kein Konto. Mit einem [
 
 ## Wertungen und Bewertungen
 
-„8 von 10 empfehlen es“ heißt: Von allen auf Portal, die es gespielt und geantwortet haben, sind acht von zehn begeistert oder es gefällt ihnen. Das steht da, sobald zehn Spieler geantwortet haben. Vorher sagt Portal, dass es noch zu wenige sind, und zeigt, was es zu lesen gibt.
+„8 von 10 empfehlen es“ heißt: Von allen auf Portal, die es gespielt und geantwortet haben, empfehlen es acht von zehn. Das steht da, sobald zehn Spieler geantwortet haben. Vorher sagt Portal, dass es noch zu wenige sind, und zeigt, was es zu lesen gibt.
 
-Um etwas zu bewerten, spiel es zuerst eine halbe Stunde. Öffne dann seine Seite in „Entdecken“ und wähl **Bewertungen**, oder öffne das Menü auf der Seite der Instanz und wähl **Wie fandest du es?** Du wählst **Begeistert mich**, **Gefällt mir** oder **Nichts für mich** und kannst bis zu drei Stichwörter und ein paar Zeilen dazuschreiben. Du kannst es jederzeit ändern oder entfernen.
+Um etwas zu bewerten, spiel es zuerst eine halbe Stunde. Es gibt zwei Antworten, **Empfehlen** und **Nicht empfehlen**, und du kannst bis zu drei Stichwörter und ein paar Zeilen dazuschreiben. Du kannst deine Antwort jederzeit ändern oder zurücknehmen. Antworten kannst du:
+
+- auf der Seite des Pakets oder des Mods in „Entdecken“, unter **Bewertungen**
+- neben jedem Mod in der Mod-Liste einer Instanz
+- für eine ganze Instanz auf einmal: Öffne ihre Mod-Liste und drück auf **Mods bewerten**
+- in der **Übersicht** einer Instanz: Nachdem du sie gespielt hast, fragt sie nach zwei Dingen, die du noch nicht bewertet hast, höchstens einmal pro Woche
 
 **Du entscheidest, wer es liest**: alle, deine Freunde oder niemand. Eine Antwort, die niemand lesen kann, zählt trotzdem in die Wertung. Wie lange du gespielt hast, sehen daneben nur Leute, die deine Stunden in deinem Profil sehen dürfen.
 
-Bewertungen von Freunden und von Leuten, denen du folgst, kommen zuerst.
+Bewertungen von Freunden und von Leuten, denen du folgst, kommen zuerst. Wenn ein Freund etwas empfiehlt, steht sein Name daneben, in „Entdecken“ und in deiner Mod-Liste. Alles, was du empfiehlst und andere lesen dürfen, steht in [deinem Profil](/help/your-profile).
 
 ## Wenn du Pakete oder Mods machst
 

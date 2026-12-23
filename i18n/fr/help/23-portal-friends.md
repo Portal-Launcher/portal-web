@@ -1,4 +1,4 @@
-source: dad22388
+source: 59d3f99b
 title: Demandes d’ami et confidentialité
 seo: Demandes d’ami, confidentialité et blocage - Portal
 section: Comptes et amis
@@ -38,9 +38,15 @@ Quand **Show friends what I'm doing** (Montrer à mes amis ce que je fais) est a
 
 Désactivez l’interrupteur sur la page de votre compte, sous **Privacy** (Confidentialité), et vos amis ne voient plus rien de tout cela.
 
+## Dernièrement, et envie de jouer
+
+Dans Portal, **Amis** montre ce que vos amis ont fait dernièrement : un nouveau skin, quelque chose qu’ils recommandent, ou un message dans votre livre d’or. Vous n’y voyez que ce qu’ils montrent à leurs amis.
+
+Quand vous avez envie de jouer, appuyez sur **Envie de jouer ?** et choisissez un pack, ou « Peu importe le jeu ». Vos amis le voient pendant 12 heures au plus, jusqu’à ce que vous commenciez à jouer ou que vous le retiriez. Personne ne reçoit de notification. Un ami qui appuie sur **Je viens** est invité automatiquement dès que vous ouvrez votre monde à vos amis. Si vous retirez votre envie de jouer, personne n’est invité.
+
 ## Retirer un ami
 
-Ouvrez le menu sur sa ligne et choisissez **Remove friend** (Retirer des amis). Vous ne vous voyez plus en ligne l’un l’autre. Vous pourrez l’ajouter à nouveau plus tard.
+Ouvrez le menu sur sa ligne et choisissez **Remove friend** (Retirer des amis). Vous ne vous voyez plus en ligne l’un l’autre, et les messages que chacun a laissés dans le livre d’or de l’autre disparaissent définitivement. Vous pourrez l’ajouter à nouveau plus tard.
 
 ## Bloquer quelqu’un
 

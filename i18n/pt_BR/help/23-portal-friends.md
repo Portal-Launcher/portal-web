@@ -1,4 +1,4 @@
-source: dad22388
+source: 59d3f99b
 title: Solicitações de amizade e privacidade
 seo: Solicitações, privacidade e bloqueio - Portal Launcher
 section: Contas e amigos
@@ -38,9 +38,15 @@ Quando **Show friends what I'm doing** (Mostrar aos amigos o que estou fazendo) 
 
 Desligue o botão na página da sua conta, em **Privacy** (Privacidade), e os amigos deixam de ver isso.
 
+## Ultimamente, e a fim de jogar
+
+No Portal, **Amigos** mostra o que os seus amigos fizeram ultimamente: uma skin nova, algo que recomendam ou um recado no seu livro de visitas. Só aparece o que eles deixam os amigos verem.
+
+Quando der vontade de jogar, aperte **A fim de jogar?** e escolha um pack, ou qualquer jogo. Os seus amigos veem isso por até 12 horas, até você começar a jogar ou até você retirar. Ninguém recebe notificação. Quando um amigo aperta **Eu topo**, o convite vai sozinho para ele assim que você abrir o seu mundo para amigos. Se você retirar, ninguém é convidado.
+
 ## Remover um amigo
 
-Abra o menu na linha da pessoa e escolha **Remove friend** (Remover amigo). Vocês param de ver um ao outro online. Você pode adicionar a pessoa de novo depois.
+Abra o menu na linha da pessoa e escolha **Remove friend** (Remover amigo). Vocês param de ver um ao outro online, e os recados que deixaram no livro de visitas um do outro somem de vez. Você pode adicionar a pessoa de novo depois.
 
 ## Bloquear alguém
 

@@ -1,8 +1,8 @@
-source: 73155eb6
+source: be64ba61
 title: Descubrir, creadores y reseñas
 section: Mods y packs
 description: Qué muestra la portada y por qué, cómo seguir a quienes hacen lo que te gusta y cómo funcionan las valoraciones.
-keywords: descubrir, discover, portada, página principal, en alza, tendencias, populares, modpacks nuevos, recomendados, recomendaciones, colecciones, seguir, creador, autor, reseña, opinión, valoración, puntuación, estrellas, recomendar, denunciar una reseña, responder, a qué jugar
+keywords: descubrir, discover, portada, página principal, en alza, tendencias, populares, modpacks nuevos, recomendados, recomendaciones, colecciones, seguir, creador, autor, reseña, opinión, valoración, puntuación, valorar mods, estrellas, recomendar, pulgar arriba, denunciar una reseña, responder, a qué jugar
 needs: accounts
 ---
 Abre **Descubrir**. La búsqueda y los filtros están arriba y funcionan como siempre. Debajo, hasta que busques algo, hay una portada que cambia cada día.
@@ -24,13 +24,18 @@ A nadie se le dice que lo sigues. Para esto no necesitas una cuenta. Con una [cu
 
 ## Valoraciones y reseñas
 
-“8 de cada 10 lo recomiendan” significa que, de todos los que lo jugaron en Portal y respondieron, a ocho de cada diez les encantó o les gustó. Aparece cuando han respondido diez jugadores. Antes de eso, Portal dice que todavía son muy pocos y muestra lo que hay para leer.
+“8 de cada 10 lo recomiendan” significa que, de todos los que lo jugaron en Portal y respondieron, ocho de cada diez lo recomiendan. Aparece cuando han respondido diez jugadores. Antes de eso, Portal dice que todavía son muy pocos y muestra lo que hay para leer.
 
-Para valorar algo, primero juégalo media hora. Después abre su página en Descubrir y elige **Reseñas**, o abre el menú en la página de la propia instancia y elige **¿Qué te pareció?** Eliges **Me encantó**, **Me gustó** o **No es para mí**, y puedes añadir hasta tres palabras y unas líneas. Puedes cambiar tu valoración o quitarla cuando quieras.
+Para valorar algo, primero juégalo media hora. Hay dos respuestas, **Lo recomiendo** y **No lo recomiendo**, y puedes añadir hasta tres palabras y unas líneas. Puedes cambiar tu respuesta o retirarla cuando quieras. Puedes darla:
+
+- en la página del pack o del mod en Descubrir, en **Reseñas**
+- junto a cada mod, en la lista de mods de una instancia
+- para toda una instancia a la vez: abre su lista de mods y pulsa **Valorar mods**
+- en el **Resumen** de una instancia: después de jugar, te pregunta por dos cosas que aún no has valorado, como mucho una vez por semana
 
 **Tú decides quién la lee**: todos, tus amigos o nadie. Una respuesta que nadie puede leer cuenta igualmente en la valoración. Cuánto tiempo has jugado aparece al lado solo para quienes pueden ver tus horas en tu perfil.
 
-Las reseñas de tus amigos y de las personas a las que sigues van primero.
+Las reseñas de tus amigos y de las personas a las que sigues van primero. Cuando un amigo recomienda algo, su nombre aparece al lado, en Descubrir y en tu lista de mods. Todo lo que recomiendas y otros pueden leer está en [tu perfil](/help/your-profile).
 
 ## Si haces packs o mods
 
