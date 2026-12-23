@@ -1,4 +1,4 @@
-source: a9e5434a
+source: 1f9b8a64
 title: Problemas para fazer login
 seo: Não consegue fazer login no Portal Launcher? Soluções
 section: Ajuda e segurança
@@ -7,7 +7,7 @@ keywords: login, fazer login, entrar, não consigo fazer login, não consigo ent
 ---
 Como o login funciona normalmente está em [Contas do Minecraft](/help/minecraft-accounts). Esta página é para quando algo dá errado.
 
-Quando um login falha, **Configurações**, em **Contas**, mostra **O login não funcionou**, com o motivo embaixo. Na primeira abertura, o mesmo motivo aparece embaixo de **O login não terminou**. **Tentar de novo** gera um código novo.
+Quando um login falha, **Configurações**, em **Conta**, mostra **O login não funcionou**, com o motivo embaixo. Na primeira abertura, o mesmo motivo aparece embaixo de **O login não terminou**. **Tentar de novo** gera um código novo.
 
 ## A conta não tem perfil do Xbox
 
@@ -32,7 +32,7 @@ O Portal pergunta ao próprio serviço do Minecraft se a conta tem o Minecraft: 
 
 O jogo não abre, e o Portal diz **Esta conta Microsoft ainda não tem um perfil do Minecraft. Crie um em minecraft.net e clique em Jogar de novo.**
 
-Escolha seu nome de jogador em [minecraft.net](https://www.minecraft.net). Depois abra **Configurações**, depois **Contas**, aperte os três pontos na linha da conta e escolha **Verificar login agora**, para o Portal pegar o nome.
+Escolha seu nome de jogador em [minecraft.net](https://www.minecraft.net). Depois abra **Configurações**, depois **Conta**, aperte os três pontos na linha da conta e escolha **Verificar login agora**, para o Portal pegar o nome.
 
 ## O código expirou, ou foi para a conta errada
 
@@ -53,7 +53,7 @@ Jogar offline precisa de uma conta que tenha o jogo e que já esteja neste PC, e
 
 ## O login ficou velho
 
-Em **Configurações**, em **Contas**, a conta mostra **Login expirado**, e **Jogar** diz **Fazer login de novo**. Aperte **Fazer login de novo** e faça a etapa do código mais uma vez.
+Em **Configurações**, em **Conta**, a conta mostra **Login expirado**, e **Jogar** diz **Fazer login de novo**. Aperte **Fazer login de novo** e faça a etapa do código mais uma vez.
 
 **Verificar login agora**, nos três pontos da linha da conta, testa uma conta a qualquer momento.
 

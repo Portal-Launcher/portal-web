@@ -39,4 +39,4 @@ You can't rate your own work.
 
 ## If a review is out of line
 
-Open the menu on a review and choose **Report**. A review is about the pack, not about the person who made it. The owner of Portal reads every report, and whoever wrote the review is not told who sent it.
+Open the menu on a review and choose **Report this review**. A review is about the pack, not about the person who made it. The owner of Portal reads every report, and whoever wrote the review is not told who sent it.

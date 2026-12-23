@@ -1,4 +1,4 @@
-source: a9e5434a
+source: 1f9b8a64
 title: 로그인 문제
 seo: Portal Launcher에서 Minecraft 로그인이 안 될 때
 section: 도움말과 안전

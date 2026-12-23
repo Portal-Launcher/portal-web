@@ -1,4 +1,4 @@
-source: 45e97cd5
+source: 90374840
 title: Was Portal sendet, und an wen
 seo: Was Portal Launcher sendet, und an wen
 section: Hilfe und Sicherheit
@@ -9,7 +9,7 @@ Portal hat keine Werbung und keine Analysedienste von Dritten.{{^accounts}} Nich
 
 Portal spricht mit anderen Computern, um seine Arbeit zu tun, und eine Sache wird ohne eigene Nachfrage mit anderen Menschen geteilt: Sobald du dich bei Modrinth anmeldest, können deine Modrinth-Freunde sehen, dass Portal offen ist, und den Namen der Instanz, die du spielst. [Was deine Freunde sehen können](#what-your-friends-can-see) sagt, wie du das ausschaltest.
 
-Die Tabellen unten sind alles, was der Launcher kontaktiert, Stand Version 2.1.0.
+Die Tabellen unten sind alles, was der Launcher kontaktiert.
 
 ## Immer, wenn Portal offen ist
 
@@ -30,7 +30,7 @@ Nach Updates fragen heißt, Modrinth und CurseForge mitzuteilen, welche Mod-Date
 | Wer | Adresse | Wofür |
 |---|---|---|
 | Microsoft | `login.microsoftonline.com`, `user.auth.xboxlive.com`, `xsts.auth.xboxlive.com` | Dich anmelden. Den Code gibst du in deinem Browser auf `microsoft.com/link` ein. |
-| Mojang | `api.minecraftservices.com`, `sessionserver.mojang.com`, `textures.minecraft.net` | Prüfen, dass dem Konto das Spiel gehört, dein Spielername und deine Skins und Umhänge. |
+| Mojang | `api.minecraftservices.com`, `sessionserver.mojang.com`, `textures.minecraft.net` | Prüfen, dass dem Konto das Spiel gehört, dein Spielername, deine Skins und Umhänge und der Tag, an dem dein Minecraft-Profil angelegt wurde. Wenn du einen Spieler über den Namen suchst oder sein Profil öffnest: seine Minecraft-ID, sein Name, sein Skin und sein Umhang. |
 | Mojang | `piston-meta.mojang.com`, `resources.download.minecraft.net`, `libraries.minecraft.net`, `s3.amazonaws.com` | Das Spiel und das Java herunterladen, das es braucht. Die letzte Adresse hält die Sound- und Sprachdateien sehr alter Versionen bereit. |
 | Downloadserver, die in den Versionslisten genannt sind | Verschiedene | Mod-Loader werden von den eigenen Servern ihrer Macher geholt. Genauso ein Java, das du selbst bei Eclipse Temurin oder Azul Zulu auswählst. |
 | Die Server von Prism Launcher | `files.prismlauncher.org` | Alte Forge-Bibliotheken, nur für Minecraft 1.5.2 und älter. |
@@ -48,7 +48,8 @@ Sobald Minecraft läuft, bauen das Spiel und seine Mods ihre eigenen Verbindunge
 | Eine Adresse, die du angibst | Diese Adresse | Wenn du einen Skin über einen Link hinzufügst oder eine Instanz aus einem Link erstellst. |
 | Modrinth | `api.modrinth.com` | Wenn der [Laufzeit-Boost](/help/runtime-boost) für eine Instanz an ist: nachfragen, welche Performance-Mods passen, und sie herunterladen. |
 | Discord, auf deinem eigenen PC | Keine Adresse | Nur, wenn du **Auf Discord zeigen, dass ich spiele** einschaltest. Portal spricht mit der Discord-App auf deinem PC, nicht mit den Servern von Discord. |
-| Mojang | `launchercontent.mojang.com` | Bei der ersten Einrichtung: das Bild zur neuesten Minecraft-Version, aus den Patch Notes von Mojang. |
+{{#config.googleDrive}}| Google | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | Wenn du Google Drive verbindest: dich anmelden und die Welten, die du teilst, dort speichern. Auch wenn du eine geteilte Welt aus dem Drive eines Freundes holst. |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | Bei der ersten Einrichtung: das Bild zur neuesten Minecraft-Version, aus den Patch Notes von Mojang. |
 | Microsoft | `aka.ms` | Bei der Einrichtung, wenn **Visual Studio Runtime** ausgewählt ist: Der Installer lädt die Visual-C++-Laufzeit von Microsoft herunter. |
 
 Das [klassische Fenster](/help/find-your-way#the-classic-window) hat ein paar Funktionen, die das Hauptfenster nicht hat. Wenn du sie dort nutzt, kontaktiert Portal auch Imgur (`api.imgur.com`), um einen Screenshot hochzuladen, und Feed The Beast, ATLauncher und Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`), um ihre Pakete zu durchsuchen und zu installieren.
@@ -60,7 +61,7 @@ Das gilt, sobald du bei Modrinth angemeldet bist. Ohne Anmeldung bei Modrinth si
 - **Dass Portal offen ist.** Immer, solange du angemeldet bist.
 - **Den Namen der Instanz, die du spielst.** Standardmäßig an. Schalte **Was ich spiele** in **Einstellungen** unter **Teilen und Datenschutz** aus. Freunde sehen dann nur, dass du online bist.
 
-Wenn du gar nicht gesehen werden willst, melde dich bei Modrinth ab, auf der Seite „Freunde“ oder in **Einstellungen** unter **Konten**.
+Wenn du gar nicht gesehen werden willst, melde dich bei Modrinth ab, auf der Seite „Freunde“ oder in **Einstellungen** unter **Konto**.
 
 ## Was Portal dem Spiel hinzufügt
 
@@ -93,10 +94,15 @@ Dein [Portal-Konto](/help/portal-account) liegt auf einem eigenen Dienst von Por
 | Freunde | Deine Freunde, Anfragen und Blockierungen. Einladungen werden 30 Minuten aufbewahrt, Einladungen zu einem Paket 7 Tage. |
 | Was Freunde sehen | Ob du online bist und was du spielst, außer du schaltest **Show friends what I'm doing** (Freunden zeigen, was ich mache) aus. |
 | Eine geöffnete Welt | Dass eine Welt geöffnet ist und wer ihr beitritt, nur solange sie geöffnet ist. Portal hält keine Adresse für sie, und das Spiel selbst läuft nicht über Portal. |
-| Was du synchronisierst | Die Einstellungen und Listen, die du zwischen PCs gleich halten willst. |
-| Modrinth | Wenn du es verbindest: deine Modrinth-ID und dein Name. Die Anmeldung wird einmal genutzt, um Modrinth zu fragen, wem sie gehört, und wird nicht gespeichert. |
+{{#config.sharedWorlds}}| Welten, die ihr gemeinsam weiterführt | Der Name der Welt und ihre Minecraft-Version, wer dazukommen oder sie weiterspielen darf, wer sie offen hat und wer die letzten 200 Speicherstände gemacht hat und wann. Welche PCs eine Kopie haben, als zufällige Wörter. Nie die Welt. Siehe [Eine Welt gemeinsam weiterführen](/help/shared-worlds). |
+{{/config.sharedWorlds}}| Was du synchronisierst | Die Einstellungen und Listen, die du zwischen PCs gleich halten willst. |
+| Modrinth | Wenn du es verbindest: deine Modrinth-ID und dein Name. Die Anmeldung wird einmal genutzt, um Modrinth zu fragen, wem sie gehört, und wird nicht gespeichert. Wenn du das Abzeichen „Ersteller“ anforderst, sieht Portal nach, was du dort für alle sichtbar veröffentlicht hast und wie oft es heruntergeladen wurde. |
 | Bewertungen | Was du geantwortet hast, dein Text, wer ihn lesen darf, wie lange du gespielt hattest und mit welcher Version. Eine Antwort, die niemand lesen darf, wird auch gespeichert, weil sie in die Wertung zählt. Was du als hilfreich markiert oder gemeldet hast, wird gespeichert und anderen nicht gezeigt. |
 | Ersteller, denen du folgst | Die Liste, damit sie auf all deinen PCs dieselbe ist. |
+| Dein Profil | Was du geschrieben hast (eine Beschreibung, dein Rufname, Pronomen, ein Ort, Links zu dir an anderen Orten, was du gern machst), wer welchen Teil sehen darf, deine [Abzeichen](/help/badges) und welche davon du zeigst, die Namen und Umhänge, die Portal gesehen hat, der Tag, an dem dein Minecraft-Profil angelegt wurde und nach dem der Launcher bei Minecraft fragt, und eine Zusammenfassung für deine Freunde: deine Stunden insgesamt nach Jahren, deine Premieren, was du am meisten machst und welche Pakete du am meisten spielst. Die Zusammenfassung wird höchstens jeden dritten Tag gesendet, erst nachdem du gesagt hast, dass andere deine Seite sehen dürfen, und sie sagt nie, wie lange du abwesend warst. Siehe [Dein Profil](/help/your-profile). |
+| Deine Gesamtbilanz | Solange Spielstatistiken an sind, auch wenn du nichts synchronisierst: deine Stunden für jeden Monat und jede Instanz, die Stunden und Zähler jeder Welt, deine Premieren und zwei Summen für jeden PC: wie lange du an der Tastatur warst und wie lange abwesend. Damit stimmen deine Stunden insgesamt auch über mehrere PCs. Kein anderer Spieler sieht sie, und sie verschwindet, wenn du deine Statistiken löschst. |
+| Personen | Wem du folgst und wer dir folgt. |
+| Meldungen | Wenn du meldest, was jemand geschrieben hat: der Text, der Grund und dass die Meldung von dir kam. Die Person erfährt es nicht. |
 {{^release.asksHelp}}| Spielstatistiken | Bei einem neuen Konto an, bis du sie ausschaltest: jede Sitzung, wann und wie lange, das Paket und seine Mods, wie sie geendet hat, die öffentlichen Server, denen du beigetreten bist, und die Freunde, mit denen du gespielt hast, die eigenen Zählungen von Minecraft aus deinen Welten und Servern, welche Funktionen von Portal du nutzt und was für einen PC du hast. Außerdem, wie lange das Spiel zum Starten gebraucht hat, wie viel Arbeitsspeicher und welches Java es bekommen hat, wie viele Screenshots du gemacht hast und wie viele andere Leute in einer Sitzung waren. Für jede Instanz: ihre Minecraft-Version, ihr Loader, ihre Mods, wie viele Ressourcen- und Shaderpakete sie hat und welcher Shader an ist. Für einen Absturz: sein Exit-Code, der Mod, dem der Absturzbericht die Schuld gab, und ob die angebotene Lösung geholfen hat. Nie Weltnamen, Seeds, Koordinaten oder Chat. Siehe [Dein Jahr](/help/your-year). |
 {{/release.asksHelp}}{{#release.asksHelp}}| Spielstatistiken | Bei einem neuen Konto an, bis du sie ausschaltest: jede Sitzung, wann und wie lange, das Paket und seine Mods, die öffentlichen Server, denen du beigetreten bist, und die Freunde, mit denen du gespielt hast, und die eigenen Zählungen von Minecraft aus deinen Welten und Servern. Außerdem, wie lange das Spiel zum Starten gebraucht hat und wie viele Screenshots du gemacht hast. Für jede Instanz: ihre Minecraft-Version, ihr Loader, ihre Mods, wie viele Ressourcen- und Shaderpakete sie hat und welcher Shader an ist. Nie Weltnamen, Seeds, Koordinaten oder Chat. Siehe [Dein Jahr](/help/your-year). |
 | Was hilft, Portal besser zu machen | Erst, nachdem du Ja gesagt hast, bei der Einrichtung oder in den Einstellungen: wie oft am Tag du die Funktionen von Portal nutzt, was für einen PC du hast (die Namen seines Prozessors und seiner Grafikkarten und auf welcher davon das Spiel lief, System, Arbeitsspeicher, Prozessorkerne, Bildschirme sowie Arbeitsspeicher und Java, die das Spiel bekommen hat), wann du zum ersten Mal eine Instanz hattest, auf „Spielen“ gedrückt und das Spiel auf dem Bildschirm gesehen hast, oder was das verhindert hat, wie jeder Start des Spiels lief und wie lange er gedauert hat, ob der PC oder Portal ausging, während du gespielt hast, ob die Zahlen eines Servers erfasst wurden, wie jede Sitzung geendet hat, und bei einem Absturz, wann er war, die Minecraft-Version, der Loader, sein Exit-Code, der Mod, dem der Absturzbericht die Schuld gab, und ob die angebotene Lösung geholfen hat. Die Angaben zu deinem PC werden gesendet, wenn du dich anmeldest und wenn sie sich ändern. Die Namen lassen sich für sich allein ausschalten. Ein Konto aus der Zeit, bevor Portal danach fragte, hatte dafür und für die Statistiken einen gemeinsamen Schalter: War er eingeschaltet, zählt das als dein Ja. Nie Dateien, Logs oder Chat, und nie eine Seriennummer oder der Name deines PCs. |

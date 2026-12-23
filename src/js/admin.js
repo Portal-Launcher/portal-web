@@ -7,7 +7,10 @@
 // `open(rest, {again})`, where `rest` is what follows the section's name in the address (#name/rest/rest).
 import { api, guard, hinted, me, signOut } from "./_api.js";
 import { $, $$, h, hold, leave } from "./_dom.js";
+import { badges as makeBadges } from "./_admin-badges.js";
 import { count } from "./_admin-kit.js";
+import { face } from "./_face.js";
+import { profiles } from "./_profiles.js";
 import { figures as makeFigures } from "./_admin-figures.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
 import { log as makeLog } from "./_admin-log.js";
@@ -50,6 +53,10 @@ async function begin() {
   document.body.classList.remove("bar-clear");
   document.body.classList.add("is-admin");
   $("[data-app]").hidden = false;
+  $("[data-mine]").replaceChildren(
+    face(who, "s"),
+    h("span", {}, h("strong", { class: "as-written" }, who.name), h("small", {}, "Your account")),
+  );
   open = true;
   if (!wrong) return go();
   if (DOOR.includes(wrong.code)) return atDoor();
@@ -197,11 +204,13 @@ const ctx = {
   mine: () => mine,
   person: () => myName,
 };
+ctx.badges = makeBadges(ctx);
 const panel = (name) => $(`[data-panel="${name}"]`);
 const sections = {
   today: today({ ...ctx, box: panel("today") }),
   people: people({ ...ctx, box: panel("people") }),
   person: person({ ...ctx, box: panel("person"), logOf: log.about }),
+  profiles: profiles({ ...ctx, box: panel("profiles") }),
   statistics: statistics({ ...ctx, box: panel("statistics") }),
   discover: shelf({ ...ctx, box: panel("discover") }),
   service: service({ ...ctx, box: panel("service"), log: log.page }),
@@ -273,6 +282,15 @@ addEventListener("hashchange", () => {
   // a question about what was open before does not wait over the next page
   document.querySelector("dialog.ask[open]")?.close("no");
   go();
+});
+// a name is looked for from wherever you are; the exact one opens that person
+$("[data-find]").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const typed = e.target.elements.q.value.trim();
+  if (!typed) return;
+  sections.people.find(typed);
+  if (location.hash === "#people") go();
+  else location.hash = "#people";
 });
 $("[data-refresh]").addEventListener(
   "click",

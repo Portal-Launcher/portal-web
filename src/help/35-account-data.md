@@ -5,7 +5,7 @@ description: Get everything Portal stores about your account in one file, delete
 keywords: delete account, close account, remove my data, erase, download my data, export my data, data request, gdpr, right to be forgotten, delete statistics, what is stored
 needs: accounts
 ---
-Everything here is on [your account page](/account), under **Your data**. You need to be signed in to the website: see [Your Portal account](/help/portal-account#sign-in-to-the-website).
+Everything here is on [your account page](/account#data), under **Your data** and **Delete account**. You need to be signed in to the website: see [Your Portal account](/help/portal-account#sign-in-to-the-website).
 
 ## See what is stored
 
@@ -30,17 +30,19 @@ Deleting also removes what you sent to help make Portal better. While that is st
 
 ## Delete your account
 
-1. On your account page, under **Your data**, press **Delete my account**.
+1. On your account page, under **Delete account**, press **Delete my account**.
 2. Read what it says. Type your Minecraft name to confirm.
-3. Press **Delete everything**.
+3. Press **Delete my account** once more.
 
-This removes your friends, your synced settings and your statistics, everywhere, at once. It cannot be undone.
+This removes your friends, your profile, your reviews, your synced settings and your statistics, everywhere, at once. It cannot be undone.
 
 ## What deleting does not touch
 
 - **Your Minecraft account.** It belongs to Microsoft and Mojang, and Portal cannot change it.
 - **Your instances and worlds.** They are files on your PC. See [Update or remove Portal](/help/update-or-remove) if you want those gone too.
-- **Your Modrinth account.** Friends and shared packs on Modrinth are kept by Modrinth. Disconnecting Modrinth on your account page makes Portal forget your Modrinth ID and name, and changes nothing on Modrinth itself.
+{{#config.sharedWorlds}}- **Copies of worlds you shared.** Friends who could carry a world on keep the copy on their PC.
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **Worlds in your Google Drive.** They stay there until you delete them. Before you delete the account, disconnect Google Drive in the launcher with **Delete them and disconnect**, on each PC you connected. Or delete the folder "Portal shared worlds" in Google Drive yourself, which also works afterwards.
+{{/config.googleDrive}}- **Your Modrinth account.** Friends and shared packs on Modrinth are kept by Modrinth. Disconnecting Modrinth on your account page makes Portal forget your Modrinth ID and name, and changes nothing on Modrinth itself.
 
 ## Smaller steps
 

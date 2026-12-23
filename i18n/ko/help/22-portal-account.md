@@ -1,4 +1,4 @@
-source: e740d88d
+source: 533ea22f
 title: 내 Portal 계정
 seo: Portal Launcher 계정: 개인정보 보호와 기기
 section: 계정과 친구
@@ -35,7 +35,7 @@ Microsoft와 Minecraft 로그인 정보는 절대 Portal로 가지 않아요. �
 | **Privacy**(개인정보 보호) | 아래에 설명한 스위치들이에요. |
 | **Modrinth** | Modrinth 계정이 연결돼 있는지 보여 줘요. |
 | **Where you're signed in**(로그인한 곳) | 내 계정에 로그인한 모든 런처와 브라우저예요. |
-| **Your data**(내 데이터) | Portal이 나에 대해 보관하는 모든 것을 다운로드하거나 계정을 삭제해요. [계정 데이터 다운로드하거나 삭제하기](/help/account-data)를 참고하세요. |
+| **Your data**(내 데이터) | Portal이 나에 대해 보관하는 모든 것을 다운로드해요. 계정 삭제는 그 아래 **Delete account**(계정 삭제)에서 해요. [계정 데이터 다운로드하거나 삭제하기](/help/account-data)를 참고하세요. |
 
 ## 개인정보 보호
 

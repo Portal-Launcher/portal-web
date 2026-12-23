@@ -1,4 +1,4 @@
-source: e740d88d
+source: 533ea22f
 title: 你的 Portal 账户
 seo: 你的 Portal Launcher 账户：隐私和设备
 section: 账户与好友
@@ -35,7 +35,7 @@ needs: accounts
 | **Privacy**（隐私） | 下面介绍的各个开关。 |
 | **Modrinth** | 是否连接了 Modrinth 账户。 |
 | **Where you're signed in**（你登录的位置） | 每一个登录了你账户的启动器和浏览器。 |
-| **Your data**（你的数据） | 下载 Portal 存储的关于你的一切，或者删除账户。见[下载或删除你的账户数据](/help/account-data)。 |
+| **Your data**（你的数据） | 下载 Portal 存储的关于你的一切。要删除账户，请用下方的 **Delete account**（删除账户）。见[下载或删除你的账户数据](/help/account-data)。 |
 
 ## 隐私
 

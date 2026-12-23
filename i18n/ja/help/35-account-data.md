@@ -1,4 +1,4 @@
-source: c2ecc9d2
+source: a0051edf
 title: アカウントのデータをダウンロード・削除する
 seo: Portal Launcherのデータをダウンロード・削除する
 section: ヘルプと安全
@@ -6,7 +6,7 @@ description: Portalがアカウントについて保存しているものをす�
 keywords: アカウント削除, 退会, データ削除, 消去, データ ダウンロード, データ エクスポート, データ開示請求, GDPR, 忘れられる権利, 統計 削除, 保存されているもの, 個人情報
 needs: accounts
 ---
-ここで説明することは、すべて[アカウントページ](/account)の**Your data**（自分のデータ）にあります。Webサイトにサインインしている必要があります。[Portalアカウント](/help/portal-account#sign-in-to-the-website)をご覧ください。
+ここで説明することは、すべて[アカウントページ](/account#data)の**Your data**（自分のデータ）と**Delete account**（アカウントの削除）にあります。Webサイトにサインインしている必要があります。[Portalアカウント](/help/portal-account#sign-in-to-the-website)をご覧ください。
 
 ## 保存されているものを見る
 
@@ -31,17 +31,19 @@ needs: accounts
 
 ## アカウントを削除する
 
-1. アカウントページの**Your data**（自分のデータ）で、**Delete my account**（アカウントを削除）を押します。
+1. アカウントページの**Delete account**（アカウントの削除）で、**Delete my account**（自分のアカウントを削除）を押します。
 2. 表示される内容を読みます。確認のため、自分のMinecraftの名前を入力します。
-3. **すべて削除**を押します。
+3. もう一度**Delete my account**（自分のアカウントを削除）を押します。
 
-フレンド、同期した設定、統計が、すべての場所から一度に削除されます。元に戻すことはできません。
+フレンド、プロフィール、レビュー、同期した設定、統計が、すべての場所から一度に削除されます。元に戻すことはできません。
 
 ## 削除しても変わらないもの
 
 - **Minecraftアカウント**。MicrosoftとMojangのもので、Portalには変更できません。
 - **起動構成とワールド**。PCにあるファイルです。それも消したい場合は[Portalのアップデートと削除](/help/update-or-remove)をご覧ください。
-- **Modrinthアカウント**。Modrinthのフレンドと共有パックはModrinthが保存しています。アカウントページでModrinthの連携を解除すると、PortalはModrinthのIDと名前を忘れますが、Modrinth側では何も変わりません。
+{{#config.sharedWorlds}}- **共有したワールドのコピー**。続きをプレイできたフレンドのPCには、コピーが残ります。
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **Google Driveにあるワールド**。自分で削除するまでそこに残ります。アカウントを削除する前に、連携したそれぞれのPCのランチャーで、**削除して連携解除**を使ってGoogle Driveとの連携を解除してください。または、Google Driveのフォルダー「Portal shared worlds」を自分で削除してください。これはアカウントの削除後でもできます。
+{{/config.googleDrive}}- **Modrinthアカウント**。Modrinthのフレンドと共有パックはModrinthが保存しています。アカウントページでModrinthの連携を解除すると、PortalはModrinthのIDと名前を忘れますが、Modrinth側では何も変わりません。
 
 ## もっと小さな方法
 

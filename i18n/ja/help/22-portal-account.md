@@ -1,4 +1,4 @@
-source: e740d88d
+source: 533ea22f
 title: Portalアカウント
 seo: Portalアカウント：プライバシーとデバイス
 section: アカウントとフレンド
@@ -35,7 +35,7 @@ MicrosoftとMinecraftのサインイン情報がPortalに送られることは�
 | **Privacy**（プライバシー） | 下で説明する切り替え。 |
 | **Modrinth** | Modrinthアカウントが連携されているかどうか。 |
 | **Where you're signed in**（サインイン中の場所） | アカウントにサインインしているすべてのランチャーとブラウザー。 |
-| **Your data**（自分のデータ） | Portalが保存している自分のデータをすべてダウンロードするか、アカウントを削除します。[アカウントのデータをダウンロード・削除する](/help/account-data)をご覧ください。 |
+| **Your data**（自分のデータ） | Portalが保存している自分のデータをすべてダウンロードします。アカウントの削除は、その下の**Delete account**（アカウントの削除）で行います。[アカウントのデータをダウンロード・削除する](/help/account-data)をご覧ください。 |
 
 ## プライバシー
 

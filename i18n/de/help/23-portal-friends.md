@@ -1,4 +1,4 @@
-source: 50f3f7f8
+source: dad22388
 title: Freundschaftsanfragen und Datenschutz
 seo: Freundschaftsanfragen und Blockieren - Portal Launcher
 section: Konten und Freunde
@@ -61,4 +61,6 @@ Eine Welt ist geschlossen, bis die Person, die sie hostet, sie in ihrem Launcher
 - Weil die Verbindung direkt ist, könnt ihr beide die IP-Adresse des anderen sehen, wie bei jedem Spiel ohne Server dazwischen. Der Launcher sagt dir das vor dem ersten Mal.
 - Die Welt schließen, das Spiel beenden, einen Freund entfernen oder blockieren beendet seinen Zugang sofort.
 
-Manche Netzwerke erlauben keine direkte Verbindung. Der Launcher kann sie dann über ein Relay laufen lassen, das Cloudflare betreibt.
+Manche Netzwerke erlauben keine direkte Verbindung. Der Launcher kann sie dann über ein Relay laufen lassen, das Cloudflare betreibt.{{#config.sharedWorlds}}
+
+Die Welt eines Freundes ist nur offen, solange dieser Freund spielt. Wie ihr weiterspielt, wenn er nicht da ist, steht unter [Eine Welt gemeinsam weiterführen](/help/shared-worlds).{{/config.sharedWorlds}}

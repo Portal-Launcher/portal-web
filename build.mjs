@@ -419,9 +419,10 @@ function words(data, key, ...a) {
   if (s === undefined) throw new Error(`nothing called t.${key} in i18n/${ENGLISH.code}/site.json`);
   return fill(s, ...a);
 }
-// A page or article with "needs: accounts" or "needs: signpath" in its first lines is built only while that part of
+// A page or article with "needs: accounts", "needs: shared-worlds" or "needs: signpath" in its first lines is built only while that part of
 // the site is on (site.config.mjs).
-const wanted = (meta) => ({ accounts: config.accounts, signpath: config.signPath })[meta.needs] ?? true;
+const wanted = (meta) =>
+  ({ accounts: config.accounts, "shared-worlds": config.accounts && config.sharedWorlds, signpath: config.signPath })[meta.needs] ?? true;
 
 // Fonts are kept for a year by browsers, so their address has to change when they do.
 const font = (f) => `/fonts/${f}?v=${hash(readFileSync(join(src, "fonts", f)))}`;
@@ -444,7 +445,7 @@ const assets = {
 };
 // The help articles that also go out as step-by-step guides (schema.org HowTo)
 const HOWTO = ["install", "share-a-pack", "fix-a-crash"];
-const ACCOUNT_ONLY = ["css/app.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
+const ACCOUNT_ONLY = ["css/app.css", "css/account.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
 // A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
 // With it in the address, those files can be kept by browsers for a year and still change.
 function stamps() {
@@ -1121,7 +1122,16 @@ export async function run() {
         html({ text }) {
           return esc(text);
         },
-        image({ href, text }) {
+        image({ href, title, text }) {
+          // a badge, in a table of them: pressing it turns it round (src/js/help.js)
+          const badge = href.match(/^badge:([\w-]+)$/)?.[1];
+          if (badge) {
+            if (!existsSync(join(src, `static/badges/${badge}-turn.webp`))) throw new Error(`${a.slug} asks for a badge called ${badge}`);
+            // the same one in another state, small beside the words
+            if (title === "small")
+              return `<img class="bdg__more" src="/static/badges/${badge}.webp" alt="${esc(text)}" width="240" height="240" loading="lazy" decoding="async">`;
+            return `<button class="bdg__art" type="button" data-badge="${badge}" aria-label="${esc(text)}"><img src="/static/badges/${badge}.webp" alt="${esc(text)}" width="240" height="240" draggable="false" loading="lazy" decoding="async"></button>`;
+          }
           if (!images[href]) throw new Error(`${a.slug} asks for a picture called ${href}`);
           return `<a class="shot helpshot" href="/img/${href}.webp"${images[href + "-light"] ? ` data-light="/img/${href}-light.webp"` : ""} aria-label="${esc(sayer(L)("help.full"))}">${picture(href, { alt: text, sizes: "(max-width: 900px) 92vw, 720px" })}</a>`;
         },
@@ -1145,6 +1155,15 @@ export async function run() {
           return `<aside class="note">${this.parser.parse(tokens)}</aside>\n`;
         },
         table(t) {
+          // badges are a list to look at: the picture, its name, what it is for, how it is had
+          const badge = t.rows[0]?.[0].tokens[0]?.href?.match(/^badge:/);
+          if (badge)
+            return `<ul class="bdgs">${t.rows
+              .map((r) => {
+                const [art, name, what, how] = r.map((c) => this.parser.parseInline(c.tokens));
+                return `<li class="bdg" id="${r[0].tokens[0].href.slice(6)}">${art}<div><h3>${name}</h3><p class="bdg__for">${what}</p><p class="bdg__how"><span class="sr">${this.parser.parseInline(t.header[3].tokens)}: </span>${how}</p></div></li>`;
+              })
+              .join("")}</ul>\n`;
           return `<div class="table"><table><thead><tr>${t.header.map((c) => `<th>${this.parser.parseInline(c.tokens)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n`;
         },
       },
@@ -1466,6 +1485,7 @@ export async function run() {
 }
 
 // Every link from one page of the site to another has to land: on a page that exists, and on a heading that exists.
+const DRAWN = ["profile", "edit", "friends", "settings"];
 function links() {
   const pages = new Map(),
     bad = [];
@@ -1487,6 +1507,8 @@ function links() {
   };
   walk(dist);
   const ids = new Map([...pages].map(([u, html]) => [u, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+  // the parts of the account page are shown by its script, each at an address of its own
+  for (const part of ["profile", "edit", "friends", "settings"]) ids.get("/account")?.add(part);
   for (const [from, html] of pages)
     for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
       const href = m[1].replace(/&amp;/g, "&");
@@ -1499,7 +1521,8 @@ function links() {
               .replace(/^\/$/, "")
           : from;
       if (path && !pages.has(to) && !existsSync(join(dist, path.split("?")[0]))) bad.push(`${from || "/"} -> ${href}`);
-      else if (hash && pages.has(to) && !ids.get(to).has(hash) && !hash.includes("="))
+      // the account page's own parts are drawn by its script (src/js/account.js)
+      else if (hash && pages.has(to) && !(to === "/account" && DRAWN.includes(hash)) && !ids.get(to).has(hash) && !hash.includes("="))
         bad.push(`${from || "/"} -> ${href} (no such heading)`);
     }
   return bad;

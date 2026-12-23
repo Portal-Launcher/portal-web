@@ -1,4 +1,4 @@
-source: a9e5434a
+source: 1f9b8a64
 title: Problèmes de connexion
 seo: Connexion à Minecraft impossible dans Portal Launcher
 section: Aide et sécurité
@@ -7,7 +7,7 @@ keywords: connexion, se connecter, login, impossible de se connecter, je n’arr
 ---
 Le fonctionnement normal de la connexion est décrit dans [Comptes Minecraft](/help/minecraft-accounts). Cette page est pour quand ça se passe mal.
 
-Quand une connexion échoue, **Paramètres**, sous **Comptes**, affiche **La connexion n’a pas abouti**, avec la raison en dessous. Au premier démarrage, la même raison apparaît sous **La connexion n’a pas abouti**. **Réessayer** obtient un nouveau code.
+Quand une connexion échoue, **Paramètres**, sous **Compte**, affiche **La connexion n’a pas abouti**, avec la raison en dessous. Au premier démarrage, la même raison apparaît sous **La connexion n’a pas abouti**. **Réessayer** obtient un nouveau code.
 
 ## Le compte n’a pas de profil Xbox
 
@@ -32,7 +32,7 @@ Portal demande au service de Minecraft lui-même si le compte a Minecraft: Java 
 
 Le jeu ne démarre pas, et Portal dit **Ce compte Microsoft n’a pas encore de profil Minecraft. Créez-en un sur minecraft.net, puis appuyez de nouveau sur Jouer.**
 
-Choisissez votre nom de joueur sur [minecraft.net](https://www.minecraft.net). Ouvrez ensuite **Paramètres**, puis **Comptes**, appuyez sur les trois points de la ligne du compte et choisissez **Vérifier la connexion**, pour que Portal récupère le nom.
+Choisissez votre nom de joueur sur [minecraft.net](https://www.minecraft.net). Ouvrez ensuite **Paramètres**, puis **Compte**, appuyez sur les trois points de la ligne du compte et choisissez **Vérifier la connexion**, pour que Portal récupère le nom.
 
 ## Le code a expiré, ou a servi pour le mauvais compte
 
@@ -53,7 +53,7 @@ Le jeu hors ligne demande qu’un compte qui possède le jeu soit déjà présen
 
 ## La connexion a expiré
 
-Dans **Paramètres**, sous **Comptes**, le compte affiche **Connexion expirée**, et **Jouer** affiche **Se reconnecter**. Appuyez sur **Se reconnecter** et refaites une fois l’étape du code.
+Dans **Paramètres**, sous **Compte**, le compte affiche **Connexion expirée**, et **Jouer** affiche **Se reconnecter**. Appuyez sur **Se reconnecter** et refaites une fois l’étape du code.
 
 **Vérifier la connexion**, sous les trois points de la ligne du compte, teste un compte à tout moment.
 

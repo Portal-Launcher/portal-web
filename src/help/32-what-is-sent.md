@@ -8,7 +8,7 @@ Portal has no ads and no third-party analytics.{{^accounts}} Nothing counts what
 
 Portal does talk to other computers to do its job, and one thing is shared with other people without a separate question: once you sign in to Modrinth, your Modrinth friends can see that Portal is open and the name of the instance you are playing. [What your friends can see](#what-your-friends-can-see) says how to turn that off.
 
-The tables below are everything the launcher contacts, as of version 2.1.0.
+The tables below are everything the launcher contacts.
 
 ## Whenever Portal is open
 
@@ -29,7 +29,7 @@ Asking about updates means telling Modrinth and CurseForge which mod files you h
 | Who | Address | What for |
 |---|---|---|
 | Microsoft | `login.microsoftonline.com`, `user.auth.xboxlive.com`, `xsts.auth.xboxlive.com` | Signing you in. You type the code on `microsoft.com/link` in your browser. |
-| Mojang | `api.minecraftservices.com`, `sessionserver.mojang.com`, `textures.minecraft.net` | Checking that the account owns the game, your player name, and your skins and capes. |
+| Mojang | `api.minecraftservices.com`, `sessionserver.mojang.com`, `textures.minecraft.net` | Checking that the account owns the game, your player name, your skins and capes, and the day your Minecraft profile was made. When you look a player up by name or open their profile: their Minecraft ID, name, skin and cape. |
 | Mojang | `piston-meta.mojang.com`, `resources.download.minecraft.net`, `libraries.minecraft.net`, `s3.amazonaws.com` | Downloading the game and the Java it needs. The last address holds the sound and language files of very old versions. |
 | Download servers named in the version lists | Various | Mod loaders are fetched from their makers' own servers. So is a Java you pick yourself from Eclipse Temurin or Azul Zulu. |
 | Prism Launcher's servers | `files.prismlauncher.org` | Old Forge libraries, only for Minecraft 1.5.2 and older. |
@@ -47,7 +47,8 @@ Once Minecraft is running, the game and its mods make their own connections, for
 | An address you give | That address | When you add a skin from a link, or make an instance from a link. |
 | Modrinth | `api.modrinth.com` | If [Runtime boost](/help/runtime-boost) is on for an instance: asking which performance mods fit, and downloading them. |
 | Discord, on your own PC | No address | Only if you turn on **Show on Discord that I am playing**. Portal talks to the Discord app on your PC, not to Discord's servers. |
-| Mojang | `launchercontent.mojang.com` | During first-time setup: the picture for the newest Minecraft version, from Mojang's patch notes. |
+{{#config.googleDrive}}| Google | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | If you connect Google Drive: signing in, and keeping the worlds you share there. Also when you fetch a shared world from a friend's Drive. |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | During first-time setup: the picture for the newest Minecraft version, from Mojang's patch notes. |
 | Microsoft | `aka.ms` | During setup, if **Visual Studio Runtime** is selected: the installer downloads Microsoft's Visual C++ runtime. |
 
 The [classic window](/help/find-your-way#the-classic-window) has a few features the main window does not. If you use them there, Portal also contacts Imgur (`api.imgur.com`) to upload a screenshot, and Feed The Beast, ATLauncher and Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`) to browse and install their packs.
@@ -92,13 +93,14 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | Friends | Your friends, requests and blocks. Invites are kept for 30 minutes, and invites to a pack for 7 days. |
 | What friends see | Whether you are online and what you are playing, unless you turn off **Show friends what I'm doing**. |
 | An open world | That a world is open and who is joining it, only while it is open. Portal holds no address for it, and the game itself does not pass through Portal. |
-| What you sync | The settings and lists you choose to keep in step between PCs. |
-| Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. |
+{{#config.sharedWorlds}}| Worlds you keep going together | Its name and Minecraft version, who may play or carry it on, who has it open, and who made the last 200 saves and when. Which PCs have a copy, as random words. Never the world. See [Keep a world going together](/help/shared-worlds). |
+{{/config.sharedWorlds}}| What you sync | The settings and lists you choose to keep in step between PCs. |
+| Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. If you ask for the Creator badge, Portal looks at what you have published there that everybody can see, and how often it was downloaded. |
 | Reviews | What you answered, your words, who may read them, how long you had played and on which version. An answer nobody may read is kept too, because it counts in the rating. Who you marked as helpful or reported is kept, and not shown to others. |
 | Creators you follow | The list, so it is the same on all your PCs. |
-| Your profile | What you wrote, who may see each part, your badges, the names and capes Portal has seen, and a summary for your friends: lifetime hours for each year, your firsts, what you do most, and the packs you play most. The summary is sent every third day at most, only after you said that others may see your page, and never says how much you were away. See [Your profile](/help/your-profile). |
+| Your profile | What you wrote (a description, the name you go by, pronouns, a place, links to you elsewhere, what you like to do), who may see each part, your [badges](/help/badges) and which of them you show, the names and capes Portal has seen, the day your Minecraft profile was made, which the launcher asks Minecraft for, and a summary for your friends: lifetime hours for each year, your firsts, what you do most, and the packs you play most. The summary is sent every third day at most, only after you said that others may see your page, and never says how much you were away. See [Your profile](/help/your-profile). |
 | Your lifetime record | While play statistics are on, also when you sync nothing: your hours for each month and each instance, the hours and counters of each world, your firsts, and two totals for each PC: how long you were at the keyboard and how long away. It keeps your lifetime hours right between PCs. No other player sees it, and it goes when you delete your statistics. |
-| People | Who you follow, who follows you, and whom you agreed to compare with. |
+| People | Who you follow and who follows you. |
 | Reports | If you report what somebody wrote: what it said, why, and that it was you. The person is not told. |
 {{^release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Also how long the game took to start, how much memory and which Java it was given, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. For a crash: its exit code, the mod the crash report blamed and whether Fix it worked. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |
 {{/release.asksHelp}}{{#release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, the public servers you joined and the friends you played with, and Minecraft's own counts from your worlds and servers. Also how long the game took to start and how many screenshots you took. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. Never world names, seeds, coordinates or chat. See [Your year](/help/your-year). |

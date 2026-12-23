@@ -1,4 +1,4 @@
-source: a9e5434a
+source: 1f9b8a64
 title: Problemas para iniciar sesión
 seo: No puedo iniciar sesión en Minecraft con Portal: soluciones
 section: Ayuda y seguridad
@@ -7,7 +7,7 @@ keywords: login, iniciar sesión, no puedo iniciar sesión, no me deja iniciar s
 ---
 Cómo funciona normalmente el inicio de sesión está en [Cuentas de Minecraft](/help/minecraft-accounts). Esta página es para cuando algo sale mal.
 
-Cuando un inicio de sesión falla, **Ajustes**, en **Cuentas**, dice **No se pudo iniciar sesión**, con el motivo debajo. En el primer inicio, el mismo motivo aparece bajo **El inicio de sesión no terminó**. **Reintentar** consigue un código nuevo.
+Cuando un inicio de sesión falla, **Ajustes**, en **Cuenta**, dice **No se pudo iniciar sesión**, con el motivo debajo. En el primer inicio, el mismo motivo aparece bajo **El inicio de sesión no terminó**. **Reintentar** consigue un código nuevo.
 
 ## La cuenta no tiene perfil de Xbox
 
@@ -32,7 +32,7 @@ Portal le pregunta al propio servicio de Minecraft si la cuenta tiene Minecraft:
 
 El juego no se inicia, y Portal dice **Esta cuenta de Microsoft aún no tiene un perfil de Minecraft. Crea uno en minecraft.net y vuelve a pulsar Jugar.**
 
-Elige tu nombre de jugador en [minecraft.net](https://www.minecraft.net). Después abre **Ajustes**, luego **Cuentas**, pulsa los tres puntos de la fila de la cuenta y elige **Comprobar inicio de sesión ahora**, para que Portal recoja el nombre.
+Elige tu nombre de jugador en [minecraft.net](https://www.minecraft.net). Después abre **Ajustes**, luego **Cuenta**, pulsa los tres puntos de la fila de la cuenta y elige **Comprobar inicio de sesión ahora**, para que Portal recoja el nombre.
 
 ## El código caducó, o fue a la cuenta equivocada
 
@@ -53,7 +53,7 @@ Para jugar sin conexión hace falta una cuenta que tenga el juego y que ya esté
 
 ## La sesión se quedó vieja
 
-En **Ajustes**, en **Cuentas**, la cuenta muestra **La sesión caducó**, y **Jugar** dice **Volver a iniciar sesión**. Pulsa **Volver a iniciar sesión** y repite el paso del código.
+En **Ajustes**, en **Cuenta**, la cuenta muestra **La sesión caducó**, y **Jugar** dice **Volver a iniciar sesión**. Pulsa **Volver a iniciar sesión** y repite el paso del código.
 
 **Comprobar inicio de sesión ahora**, bajo los tres puntos de la fila de la cuenta, prueba una cuenta en cualquier momento.
 
