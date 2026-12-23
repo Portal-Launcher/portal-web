@@ -1,4 +1,4 @@
-source: 64912ee9
+source: 35cc4036
 title: Privacidade
 changed: 2026-12-22
 keywords: cookies, rastreamento, telemetria, analytics, dados, dados pessoais, lgpd, gdpr, excluir meus dados, exportar dados, endereço ip, quem pode ver, privacidade portal launcher
@@ -63,7 +63,8 @@ css: pages
 <tr><td>Amigos, solicitações e bloqueios</td><td>A lista de amigos. Cada item guarda o ID do Minecraft do outro jogador e, quando o Portal sabe, o nome dele.</td></tr>
 <tr><td>Convites</td><td>Por 30 minutos. Um convite para um pack: 7 dias. Um convite para um servidor guarda o endereço desse servidor.</td></tr>
 <tr><td>Um mundo aberto, e quem está entrando nele</td><td>Só enquanto ele está aberto. O Portal nunca guarda o endereço do seu mundo.</td></tr>
-<tr><td>O que você escolhe sincronizar</td><td>Seis listas que o launcher mantém iguais nos seus PCs (configurações, aparência, favoritos, pessoas, packs e hospedagem), e pequenos arquivos de configuração de que os seus packs precisam, até 8 MB.</td></tr>
+{{#config.sharedWorlds}}<tr><td>Mundos que você mantém com amigos</td><td>Para saber de quem é a vez. Veja <a class="link" href="#shared-worlds">abaixo</a>.</td></tr>
+{{/config.sharedWorlds}}<tr><td>O que você escolhe sincronizar</td><td>Seis listas que o launcher mantém iguais nos seus PCs (configurações, aparência, favoritos, pessoas, packs e hospedagem), e pequenos arquivos de configuração de que os seus packs precisam, até 8 MB.</td></tr>
 <tr><td>Uma conta do Modrinth conectada</td><td>Só se você conectar uma: o ID e o nome dela. O seu login do Modrinth é usado uma vez, para perguntar ao Modrinth de quem ele é, e não é guardado. Se você trouxer os seus amigos do Modrinth, o launcher o envia mais uma vez e o Portal lê essa lista no Modrinth uma vez.</td></tr>
 <tr><td>Avaliações</td><td>Só se você avaliar algo: a sua resposta, o seu texto, quem pode lê-lo, quanto você tinha jogado e em qual versão. Você escolhe todos, amigos ou ninguém. Uma resposta para ninguém ainda conta na nota daquele pack ou mod.</td></tr>
 <tr><td>Criadores que você segue</td><td>Para que a lista seja a mesma em todos os seus PCs. Ninguém mais pode vê-la.</td></tr>
@@ -76,6 +77,21 @@ css: pages
 <p>Seus amigos podem ver quando você está online e o que está jogando, a menos que você desligue isso na sua conta.</p>
 <p>Quando um amigo entra no seu mundo, os dois PCs se conectam diretamente. Como em qualquer jogo jogado sem um servidor no meio, cada um pode então ver o endereço IP do outro. O launcher avisa isso antes da primeira vez. Para encontrar um caminho até o outro, os launchers podem perguntar a um servidor da Cloudflare qual endereço eles têm na internet, e trocam os dados de conexão por meio do Portal. O Portal leva esses dados e não os lê nem guarda. O jogo em si nunca passa pelo Portal.</p>
 <p>Algumas redes não permitem conexão direta. Os launchers podem então se conectar por um relay mantido pela Cloudflare. Os dados do jogo passam por esse relay, criptografados entre os seus dois PCs, então a Cloudflare não consegue lê-los. A Cloudflare vê os dois endereços IP e quanto é enviado. O Portal guarda uma contagem de quantas vezes por dia o relay foi liberado, no total e para cada conta. A contagem de cada conta é descartada na noite seguinte.</p>
+
+{{#config.sharedWorlds}}<h2 id="shared-worlds">Mundos que você mantém com amigos</h2>
+<p>Os amigos podem compartilhar um mesmo mundo e se revezar nele. O Portal nunca recebe o mundo. Ele guarda o que é preciso para que só um PC esteja com o mundo aberto de cada vez: o nome e a versão do Minecraft do mundo, de quem ele é, quem pode jogar nele ou continuá-lo, quem está com ele aberto e desde quando, e, dos últimos 200 salvamentos, o número, uma soma de verificação, quem fez cada um e quando. Ele também guarda quais dos seus PCs têm uma cópia, como uma palavra aleatória. As pessoas que participam do mundo podem ver o nome dele, quem participa, quem está com ele aberto e quem jogou e quando.</p>
+<p>Os amigos que podem continuar o mundo recebem uma cópia no próprio PC. Ela vai de PC para PC diretamente, criptografada, e os dois PCs podem ver o endereço IP um do outro. A cópia que alguém tem fica com essa pessoa, também quando você a tira do mundo.</p>
+{{#config.googleDrive}}<h3 id="google-drive">Google Drive</h3>
+<p>Se você continua um mundo, pode conectar o seu próprio Google Drive, para que os amigos possam continuar jogando com o seu PC desligado. Ninguém é obrigado a isso, e o Portal só pede acesso aos arquivos que ele mesmo criou (<code>drive.file</code>). Ele não pode ver mais nada no seu Drive.</p>
+<ul>
+<li>O launcher no seu PC fala diretamente com o Google. O seu login do Google fica guardado só nesse PC e nunca é enviado aos servidores do Portal. O seu nome e o seu e-mail no Google também não.</li>
+<li>O Portal usa esse acesso para uma coisa só: guardar, ler e excluir os mundos que você compartilha. Nada que vem do Google é vendido, usado para anúncios, usado para treinar IA nem repassado a mais ninguém.</li>
+<li>Os mundos são criptografados no seu PC antes de ir para o seu Drive. Qualquer pessoa que tenha o link de um arquivo pode baixá-lo de lá, mas sem a chave do mundo ele é ilegível. Os links e a chave só vão para os amigos que podem continuar o mundo. Os servidores do Portal guardam o link de forma criptografada e nunca têm a chave. A chave também fica no seu Drive, então o Google poderia ler um mundo.</li>
+<li>Os amigos que buscam um mundo no seu Drive podem ver o nome, a foto e talvez o e-mail da sua conta do Google. O Google vê o endereço IP deles.</li>
+<li>Desconecte nas configurações do launcher e escolha se os arquivos também são excluídos, ou exclua a pasta “Portal shared worlds” no seu Drive. Você também pode retirar o acesso do Portal na sua <a class="link" href="https://myaccount.google.com/connections">conta do Google</a>.</li>
+</ul>
+<p>O uso que o Portal faz das informações recebidas das APIs do Google segue a <a class="link" href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado. O que o Google faz com os seus arquivos está na <a class="link" href="https://policies.google.com/privacy">política de privacidade do Google</a>.</p>
+{{/config.googleDrive}}{{/config.sharedWorlds}}
 
 <h2 id="statistics">Estatísticas</h2>
 <p>Ligadas para uma conta nova até você desligá-las. Uma conta criada antes do Portal 2.1.0 mantém a escolha que já tinha. Enquanto estão ligadas, o launcher envia quando você jogou, por quanto tempo, a diferença do seu relógio para o UTC, em qual pack, versão do Minecraft e carregador de mods, com quais mods, {{#release.asksHelp}}quanto tempo o jogo levou para iniciar{{/release.asksHelp}}{{^release.asksHelp}}como a sessão terminou{{/release.asksHelp}}, os servidores públicos em que você entrou e os amigos com quem jogou, os contadores que o próprio Minecraft mantém nos seus mundos e nos servidores{{^release.asksHelp}}, quais recursos do Portal você usa e que tipo de PC você tem{{/release.asksHelp}}, para que o Portal possa mostrar o seu ano. Ele nunca envia nomes de mundos, seeds, coordenadas nem o chat. Junto com tudo isso vai a hora que o seu PC marca, para que um relógio errado possa ser corrigido.</p>
@@ -98,7 +114,9 @@ css: pages
 <tr><td>Um login, de um launcher ou de um navegador</td><td>30 dias a partir do momento em que foi feito, ou até você desconectar esse PC ou navegador. Usá-lo não faz ele durar mais.</td></tr>
 <tr><td>Um link ou código que faz login num navegador</td><td>Um minuto para um link, cinco minutos para um código.</td></tr>
 <tr><td>Convites</td><td>30 minutos. Um convite para um pack: 7 dias.</td></tr>
-<tr><td>Pedir para entrar num mundo</td><td>Dois minutos.</td></tr>
+{{#config.sharedWorlds}}<tr><td>Um mundo que você mantém com amigos</td><td>Até o dono parar de compartilhá-lo ou excluir a conta dele. Os últimos 200 salvamentos ficam listados. Depois disso, a palavra aleatória pela qual o mundo era conhecido fica até você excluir a sua conta, para que ninguém mais possa usá-la. Se você excluir a sua conta, os salvamentos que você fez ficam nessa lista sem o seu nome.</td></tr>
+<tr><td>Uma partida que ficou de fora porque alguém continuou sem ela</td><td>30 dias.</td></tr>
+{{/config.sharedWorlds}}<tr><td>Pedir para entrar num mundo</td><td>Dois minutos.</td></tr>
 <tr><td>Uma solicitação de amizade para um jogador que não tem conta</td><td>90 dias.</td></tr>
 <tr><td>O registro do administrador</td><td>365 dias.</td></tr>
 <tr><td>Amigos, solicitações, bloqueios e o que você sincroniza</td><td>Até você removê-los ou excluir a sua conta.</td></tr>
@@ -127,7 +145,7 @@ css: pages
 
 <h2>Como remover</h2>
 <p>Em <a class="link" href="/account">sua conta</a>: baixe o que é guardado sobre você num único arquivo, desconecte qualquer dispositivo, ou exclua a conta. O arquivo contém a sua conta, os seus dispositivos conectados, uma conta do Modrinth conectada, os seus amigos, solicitações e bloqueios, as listas que você sincroniza{{^release.asksHelp}} e as suas estatísticas{{/release.asksHelp}}{{#release.asksHelp}}, as suas estatísticas e o que foi enviado para ajudar a melhorar o Portal, com o seu PC e como os seus jogos iniciaram{{/release.asksHelp}}. Os arquivos de configuração sincronizados aparecem nele pela impressão digital e pelo tamanho, sem o conteúdo.</p>
-<p>Excluir remove na hora a conta, os logins dela, amigos, solicitações, o que você sincroniza e as suas estatísticas, e não pode ser desfeito. Quatro coisas ficam: o seu ID do Minecraft, sem o seu nome, com quem bloqueou você, ou com quem recusou você enquanto amigos do Modrinth dessa pessoa ainda estiverem esperando; o seu ID e o seu nome do Modrinth na lista de um amigo que trouxe os amigos do Modrinth, até essa pessoa desconectar o Modrinth; as linhas do registro do administrador que contêm o seu ID ou uma pesquisa pelo seu nome, até completarem 365 dias; e os totais diários, que não têm nomes.</p>
+<p>Excluir remove na hora a conta, os logins dela, amigos, solicitações, o que você sincroniza e as suas estatísticas, e não pode ser desfeito. Quatro coisas ficam: o seu ID do Minecraft, sem o seu nome, com quem bloqueou você, ou com quem recusou você enquanto amigos do Modrinth dessa pessoa ainda estiverem esperando; o seu ID e o seu nome do Modrinth na lista de um amigo que trouxe os amigos do Modrinth, até essa pessoa desconectar o Modrinth; as linhas do registro do administrador que contêm o seu ID ou uma pesquisa pelo seu nome, até completarem 365 dias; e os totais diários, que não têm nomes.{{#config.sharedWorlds}} Em um mundo de outra pessoa que vocês mantinham juntos, os salvamentos que você fez também ficam na lista dele, sem o seu nome, e os amigos ficam com as cópias que têm.{{/config.sharedWorlds}}</p>
 <p>Uma conta suspensa não consegue fazer login, então não consegue baixar nem excluir os próprios dados sozinha. Escreva para <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a> e isso é feito por você.</p>
 {{/accounts}}
 

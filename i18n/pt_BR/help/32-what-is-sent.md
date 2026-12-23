@@ -1,4 +1,4 @@
-source: 45e97cd5
+source: e95eced4
 title: O que o Portal envia, e para quem
 seo: O que o Portal Launcher envia, e para quem
 section: Ajuda e segurança
@@ -48,7 +48,8 @@ Quando o Minecraft está rodando, o jogo e os mods dele fazem as próprias conex
 | Um endereço que você informa | Esse endereço | Quando você adiciona uma skin a partir de um link, ou cria uma instância a partir de um link. |
 | Modrinth | `api.modrinth.com` | Se o [Turbo de execução](/help/runtime-boost) estiver ligado numa instância: perguntar quais mods de desempenho servem, e baixá-los. |
 | Discord, no seu próprio PC | Nenhum endereço | Só se você ligar **Mostrar no Discord que estou jogando**. O Portal fala com o app do Discord no seu PC, não com os servidores do Discord. |
-| Mojang | `launchercontent.mojang.com` | Na configuração inicial: a imagem da versão mais nova do Minecraft, das notas de atualização da Mojang. |
+{{#config.googleDrive}}| Google | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | Se você conectar o Google Drive: fazer login, e guardar lá os mundos que você compartilha. Também quando você busca um mundo compartilhado no Drive de um amigo. |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | Na configuração inicial: a imagem da versão mais nova do Minecraft, das notas de atualização da Mojang. |
 | Microsoft | `aka.ms` | Na instalação, se **Visual Studio Runtime** estiver marcado: o instalador baixa o runtime do Visual C++ da Microsoft. |
 
 A [janela clássica](/help/find-your-way#the-classic-window) tem alguns recursos que a janela principal não tem. Se você usá-los lá, o Portal também entra em contato com o Imgur (`api.imgur.com`) para enviar uma captura de tela, e com o Feed The Beast, o ATLauncher e o Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`) para ver e instalar os packs deles.
@@ -93,7 +94,8 @@ Sua [conta do Portal](/help/portal-account) fica num serviço do próprio Portal
 | Amigos | Seus amigos, solicitações e bloqueios. Os convites ficam guardados por 30 minutos, e os convites para um pack por 7 dias. |
 | O que os amigos veem | Se você está online e o que está jogando, a menos que você desligue **Show friends what I'm doing** (Mostrar aos amigos o que estou fazendo). |
 | Um mundo aberto | Que um mundo está aberto e quem está entrando nele, só enquanto ele estiver aberto. O Portal não guarda nenhum endereço dele, e o jogo em si não passa pelo Portal. |
-| O que você sincroniza | As configurações e listas que você escolhe manter iguais entre PCs. |
+{{#config.sharedWorlds}}| Mundos que você mantém com amigos | O nome e a versão do Minecraft do mundo, quem pode jogar nele ou continuá-lo, quem está com ele aberto, e quem fez os últimos 200 salvamentos e quando. Quais PCs têm uma cópia, como palavras aleatórias. Nunca o mundo. Veja [Manter um mundo com amigos](/help/shared-worlds). |
+{{/config.sharedWorlds}}| O que você sincroniza | As configurações e listas que você escolhe manter iguais entre PCs. |
 | Modrinth | Se você conectar: seu ID e seu nome do Modrinth. O login é usado uma vez para perguntar ao Modrinth de quem ele é, e não é guardado. |
 | Avaliações | O que você respondeu, o seu texto, quem pode lê-lo, quanto você tinha jogado e em qual versão. Uma resposta que ninguém pode ler também é guardada, porque conta na nota. Quem você marcou como útil ou denunciou é guardado, e não é mostrado a outras pessoas. |
 | Criadores que você segue | A lista, para que ela seja a mesma em todos os seus PCs. |

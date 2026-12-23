@@ -1,4 +1,4 @@
-source: 45e97cd5
+source: e95eced4
 title: Portal 会发送什么，发给谁
 seo: Portal Launcher 会发送什么，发给谁
 section: 帮助与安全
@@ -48,7 +48,8 @@ Minecraft 运行起来之后，游戏和它的 Mod 会自己建立连接，比�
 | 你提供的地址 | 那个地址 | 当你通过链接添加皮肤，或通过链接创建实例时。 |
 | Modrinth | `api.modrinth.com` | 如果某个实例开着[运行加速](/help/runtime-boost)：询问哪些性能 Mod 适合，并下载它们。 |
 | Discord，在你自己的电脑上 | 没有地址 | 只在你打开 **在 Discord 上显示我正在游戏** 时。Portal 与你电脑上的 Discord 应用通信，而不是与 Discord 的服务器通信。 |
-| Mojang | `launchercontent.mojang.com` | 首次设置期间：最新 Minecraft 版本的图片，来自 Mojang 的更新日志。 |
+{{#config.googleDrive}}| Google | `accounts.google.com`、`oauth2.googleapis.com`、`www.googleapis.com` | 如果你连接了 Google Drive：用于登录，以及在那里存放你共享的世界。你从好友的 Google Drive 获取共享的世界时也会连接。 |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | 首次设置期间：最新 Minecraft 版本的图片，来自 Mojang 的更新日志。 |
 | Microsoft | `aka.ms` | 设置期间，如果选中了 **Visual Studio Runtime**：安装程序会下载 Microsoft 的 Visual C++ 运行库。 |
 
 [经典窗口](/help/find-your-way#the-classic-window)有几个主窗口没有的功能。如果你在那里使用它们，Portal 还会连接 Imgur（`api.imgur.com`）来上传截图，以及 Feed The Beast、ATLauncher 和 Technic（`api.feed-the-beast.com`、`dist.creeper.host`、`api.atlauncher.com`、`download.nodecdn.net`、`api.technicpack.net`）来浏览和安装它们的整合包。
@@ -93,7 +94,8 @@ Portal 永远看不到你的密码。你在浏览器里 Microsoft 自己的页�
 | 好友 | 你的好友、好友请求和屏蔽列表。邀请保留 30 分钟，加入整合包的邀请保留 7 天。 |
 | 好友能看到什么 | 你是否在线、你在玩什么，除非你关掉 **Show friends what I'm doing**（向好友显示我在做什么）。 |
 | 开放的世界 | 有一个世界开着、谁正在加入它，只在它开着期间。Portal 不保存它的地址，游戏本身也不经过 Portal。 |
-| 你同步的内容 | 你选择在多台电脑之间保持一致的设置和列表。 |
+{{#config.sharedWorlds}}| 你们共享的世界 | 它的名称和 Minecraft 版本、谁可以玩或接着玩、谁正打开着它，以及最近 200 次保存分别是谁在什么时候做的。哪些电脑上有副本，以随机词的形式记录。从不包括世界本身。见[和好友一起接着玩同一个世界](/help/shared-worlds)。 |
+{{/config.sharedWorlds}}| 你同步的内容 | 你选择在多台电脑之间保持一致的设置和列表。 |
 | Modrinth | 如果你连接了它：你的 Modrinth ID 和名字。登录凭据只用一次，用来向 Modrinth 询问它属于谁，并且不会保存。 |
 | 评价 | 你的回答、你写的文字、谁可以看、你当时玩了多久以及玩的是哪个版本。没有人能看到的回答也会保存，因为它计入评分。你把哪些评价标为有帮助或举报了，会保存下来，但不会给别人看。 |
 | 你关注的创作者 | 这份名单，让它在你所有电脑上都一样。 |

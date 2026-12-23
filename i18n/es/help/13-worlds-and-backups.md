@@ -1,4 +1,4 @@
-source: 2bc2e4a6
+source: 373771a6
 title: Mundos y copias de seguridad
 seo: Copias de seguridad de mundos de Minecraft - Portal Launcher
 section: Tu juego
@@ -65,3 +65,9 @@ No se puede eliminar un mundo mientras el juego lo tiene abierto.
 **Abrir carpeta** en el menú de un mundo te lleva directamente a ella. Como las copias de seguridad están dentro de la instancia, al eliminar la instancia también se eliminan. Para tener una copia a salvo de eso, [exporta la instancia](/help/export-and-import) con sus mundos, o copia los zips de las copias de seguridad a otro sitio.
 
 **Ajustes** y luego **Almacenamiento** muestra cuánto espacio ocupan todas tus copias de seguridad.
+{{#config.accounts}}{{#config.sharedWorlds}}
+
+## Compartir un mundo con amigos
+
+Los amigos pueden turnarse con un mismo mundo, sin servidor. Consulta [Continuar un mundo juntos](/help/shared-worlds).
+{{/config.sharedWorlds}}{{/config.accounts}}
