@@ -30,7 +30,7 @@ Folders are named by the language's `code` (`de`, `pt_BR`, `zh_CN`). Addresses u
 6. Use the glossary for your language, `i18n/glossary/<code>.json` in the launcher's repository, and the launcher's own words for anything it names (a button, a page, a setting): `grep -A1 '<source>Find the mod that breaks it</source>' i18n/launcher/<code>.ts` in the launcher's repository. The launcher, its installer and the site say the same thing the same way.
 7. A translated privacy page starts its body with a `<p class="legal-note">` that says the English is the one that applies. The build puts it at the head of the page, and writes one from `privacy.english` in site.json if it is missing.
 
-The changelog's release notes come from GitHub in English. A translated changelog shows them as they are, under a line that says so, and with `lang="en"` for screen readers. The sign-in, account, year in Portal, admin, invite and status pages and the guide to finding what broke a modpack are English only: their scripts, or the server, write whole English sentences into them.
+The changelog's release notes come from GitHub in English. A translated changelog shows them as they are, under a line that says so, and with `lang="en"` for screen readers. The sign-in, connecting an account, account, year in Portal, admin, invite and status pages and the guide to finding what broke a modpack are English only: their scripts, or the server, write whole English sentences into them.
 
 ## The shared words: site.json
 

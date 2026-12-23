@@ -445,7 +445,7 @@ const assets = {
 };
 // The help articles that also go out as step-by-step guides (schema.org HowTo)
 const HOWTO = ["install", "share-a-pack", "fix-a-crash"];
-const ACCOUNT_ONLY = ["css/app.css", "css/account.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
+const ACCOUNT_ONLY = ["css/app.css", "css/account.css", "js/account.js", "js/admin.js", "js/connect.js", "js/signin.js", "js/stats.js"];
 // A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
 // With it in the address, those files can be kept by browsers for a year and still change.
 function stamps() {

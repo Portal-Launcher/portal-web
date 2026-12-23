@@ -202,7 +202,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
     main.replaceChildren(...[machines(info, a.setup ?? {}, inGame), ...theirs(y, a, year)].filter(Boolean));
   }
 
-  // Every badge there is, whether they have it and why, and the way to give it or take it back.
+  // Every badge there is, whether they have it and why, and the way to give it or remove it.
   async function wears(u, out, here) {
     const all = await badges.book().catch(() => null);
     if (!all || !here()) return;
@@ -219,11 +219,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
           { class: "wears" },
           all.badges.map((one) => {
             const is = badges.standing(all, one.id, u),
-              b = h(
-                "button",
-                { class: "btn btn--sm", type: "button" },
-                is.has ? "Take back" : is.how === "taken" ? "Give again" : "Give it",
-              ),
+              b = h("button", { class: "btn btn--sm", type: "button" }, is.has ? "Remove" : "Give it"),
               wrong = h("p", { class: "note-line is-bad", role: "alert" });
             b.addEventListener(
               "click",
@@ -248,16 +244,12 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
                   "span",
                   {},
                   is.how === "hand"
-                    ? `Given ${ago(is.at)}`
+                    ? `Has it since ${date(is.at)}`
                     : is.how === "asked"
                       ? `Got it ${ago(is.at)}, when Modrinth said they made something`
-                      : is.how === "years"
-                        ? `Comes by itself: they joined ${date(is.at)}`
-                        : is.how === "age"
-                          ? `Has it because their account is from before ${date(is.at)}`
-                          : is.how === "taken"
-                            ? `Taken back ${ago(is.at)}`
-                            : "Doesn't have it",
+                      : is.how === "age"
+                        ? `Has it because their account is from before ${date(is.at)}`
+                        : "Doesn't have it",
                 ),
                 wrong,
               ),

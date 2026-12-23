@@ -1,7 +1,7 @@
 title: Your profile, skins and lifetime hours
 section: Accounts and friends
 description: What is on your profile, the skins and capes on it, the guest book, who can see each part, how your lifetime hours are counted, and how to compare, block or report.
-keywords: profile, edit profile, find a player, look up a player, search username, joined minecraft, account age, creation date, description, bio, pronouns, location, social links, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, old skins, skin history, copy a skin, wear a skin, guest book, recommend, profile link, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
+keywords: profile, edit profile, find a player, look up a player, search username, joined minecraft, account age, creation date, description, bio, pronouns, location, social links, connect discord, connect youtube, connect twitch, connect github, verified account, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, old skins, skin history, copy a skin, wear a skin, guest book, recommend, profile link, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
 needs: accounts
 ---
 Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs.
@@ -20,10 +20,22 @@ Press **Edit profile**, in Portal or on [your account page](/account#edit). You 
 - a description, up to 300 characters
 - your location: a city, a country or a server
 - up to four things you like to do
-- links to where else people find you, such as YouTube, Twitch or Discord. Type your name there, or paste the link
+- links to your accounts elsewhere, such as Discord or YouTube
 - the picture behind you: a place Portal painted, or a pack you play
 
 All of it is up to you, and what you leave empty is not on your page. Other people read it, so leave out your full name, your address and your school.
+
+## Your accounts elsewhere
+
+A link on a profile is always an account its owner signed in to, so nobody can pass off somebody else's channel as their own. There is nothing to type.
+
+Under **Edit profile**, press **Connect** beside a site. It opens in your browser. Sign in there, check that it is the right account, and it is on your profile. Discord can bring more along: the YouTube, Twitch, TikTok, X and other accounts you connected to it and that Discord checked.
+
+- Drag the accounts to put them in order, or use the arrow keys.
+- Turn one off to keep it connected without showing it.
+- Disconnect it, and it is gone from Portal.
+
+Portal keeps the name and number of the account, and no way to sign in to it. If you change your name there, connect it again.
 
 ## Who can see it
 

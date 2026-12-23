@@ -109,7 +109,7 @@ export const FIRSTS = {
   beacon: "First beacon",
   netherite: "First netherite",
 };
-// Badges by the name the service gives them, in its order. One this page does not know yet still shows, by a plain mark.
+// Badges by the name the service gives them, in its order. Years and guide are not given at the moment, and wait here with their models. One this page does not know yet still shows, by a plain mark.
 // The launcher says the same (launcher/qml/Portal/people/PeopleWords.js), and /help/badges has what each is for.
 const since = (when) => `Since ${when}`,
   here = (when) => `Here since ${when}`;
@@ -126,7 +126,7 @@ export const BADGES = {
   guide: { name: "Guide", says: "Helps other players when they are stuck.", since },
   bugs: { name: "Bug hunter", says: "Found a bug and helped get it fixed.", since },
   words: { name: "Translator", says: "Helped Portal speak another language.", since },
-  tester: { name: "Tester", says: "Tried new versions first and said what broke.", since },
+  tester: { name: "Tester", says: "Tries new versions of Portal before everybody else.", since },
   lock: { name: "Locksmith", says: "Found a weak spot and told us privately, so it could be fixed.", since },
 };
 /** `n`: of the badge for years, how many. */
@@ -155,55 +155,28 @@ export const PARTS = {
   joined: "When you joined Minecraft and Portal",
 };
 
-// Where else somebody is. The service only takes a name on a site it knows, never an address, so the address is made here;
-// a site this page does not know is left out. Discord has no page for a name: it is only said.
-// `is` is what a name there looks like, the same as in the service.
+// Where else somebody is: accounts they signed in to there, so each is theirs. The service never sends an address. It is
+// made here, from the name, or from the account's number where the page is found by that; a site this page does not know
+// is left out.
+const named = (is, at) => (l) => (is.test(l.name) ? at(encodeURIComponent(l.name)) : "");
+const numbered = (is, at) => (l) => (is.test(l.ref ?? "") ? at(l.ref) : "");
 export const SITES = {
-  youtube: { name: "YouTube", is: /^[\w.-]{3,30}$/, at: (n) => `https://www.youtube.com/@${n}` },
-  twitch: { name: "Twitch", is: /^\w{3,25}$/, at: (n) => `https://www.twitch.tv/${n}` },
-  tiktok: { name: "TikTok", is: /^[\w.]{2,24}$/, at: (n) => `https://www.tiktok.com/@${n}` },
-  instagram: { name: "Instagram", is: /^[\w.]{1,30}$/, at: (n) => `https://www.instagram.com/${n}/` },
-  x: { name: "X", is: /^\w{1,15}$/, at: (n) => `https://x.com/${n}` },
-  bluesky: { name: "Bluesky", is: /^[a-zA-Z0-9.-]{3,64}$/, at: (n) => `https://bsky.app/profile/${n}` },
-  discord: { name: "Discord", is: /^[a-z0-9._]{2,32}$/ },
-  github: { name: "GitHub", is: /^[a-zA-Z0-9-]{1,39}$/, at: (n) => `https://github.com/${n}` },
-  modrinth: { name: "Modrinth", is: /^[\w.-]{1,40}$/, at: (n) => `https://modrinth.com/user/${n}` },
-  curseforge: { name: "CurseForge", is: /^[\w-]{1,40}$/, at: (n) => `https://www.curseforge.com/members/${n}` },
-  planetminecraft: { name: "Planet Minecraft", is: /^[\w-]{1,40}$/, at: (n) => `https://www.planetminecraft.com/member/${n}/` },
+  youtube: { name: "YouTube", at: numbered(/^UC[\w-]{22}$/, (n) => `https://www.youtube.com/channel/${n}`) },
+  twitch: { name: "Twitch", at: named(/^\w{3,25}$/, (n) => `https://www.twitch.tv/${n}`) },
+  tiktok: { name: "TikTok", at: named(/^[\w.]{2,24}$/, (n) => `https://www.tiktok.com/@${n}`) },
+  instagram: { name: "Instagram", at: named(/^[\w.]{1,30}$/, (n) => `https://www.instagram.com/${n}/`) },
+  x: { name: "X", at: named(/^\w{1,15}$/, (n) => `https://x.com/${n}`) },
+  bluesky: { name: "Bluesky", at: named(/^[a-zA-Z0-9.-]{3,64}$/, (n) => `https://bsky.app/profile/${n}`) },
+  discord: { name: "Discord", at: numbered(/^\d{15,21}$/, (n) => `https://discord.com/users/${n}`) },
+  github: { name: "GitHub", at: named(/^[a-zA-Z0-9-]{1,39}$/, (n) => `https://github.com/${n}`) },
+  modrinth: { name: "Modrinth", at: named(/^[\w.-]{1,40}$/, (n) => `https://modrinth.com/user/${n}`) },
 };
-export const goodName = (site, name) => typeof name === "string" && Object.hasOwn(SITES, site) && SITES[site].is.test(name);
-const hostOf = (address) => new URL(address).hostname.replace(/^(www|m)\./, "");
-// pages every one of these sites has where a name could stand
-const NOBODY = /^(about|explore|hashtag|home|i|login|p|reel|reels|search|settings|share|shorts|stories|tv|watch)$/i;
-/**
- * What the typed text is: null when it is no address, {site, name} for the address of somebody's page on one of those
- * sites, and {} for any other address. Only the page itself counts: a channel by its number, a post or a mod has no name.
- */
-export function linkIn(typed) {
-  if (!/^(https?:\/\/)?[\w.-]+\.\w+\/./.test(typed.trim())) return null;
-  let url;
-  try {
-    url = new URL(typed.trim().replace(/^(?!https?:)/, "https://"));
-  } catch {
-    return {};
-  }
-  const host = hostOf(url.href).replace(/^twitter\.com$/, "x.com"),
-    site = Object.keys(SITES).find((k) => SITES[k].at && hostOf(SITES[k].at("a")) === host);
-  if (!site) return {};
-  // it has to look as the address made here does, with the name where the name stands and nothing in front or in its place
-  const ours = new URL(SITES[site].at("NAME")).pathname.split("/").filter(Boolean),
-    theirs = url.pathname.split("/").filter(Boolean),
-    at = ours.findIndex((s) => s.includes("NAME")),
-    name = (theirs[at] ?? "").replace(/^@/, ""),
-    // YouTube and TikTok have names with an @ only; the tabs of a page (/videos) may follow it
-    whole = ours.every((s, i) => (i === at ? !s.startsWith("@") || theirs[i]?.startsWith("@") : s === theirs[i]));
-  return whole && theirs.length <= ours.length + 1 && !NOBODY.test(name) && goodName(site, name) ? { site, name } : {};
-}
+export const siteName = (site) => (Object.hasOwn(SITES, site) ? SITES[site].name : site);
 /** [{site, name, href}] of what a profile links to; href is "" where there is no page to open. */
 export const linksOf = (links) =>
   (links ?? [])
-    .filter((l) => goodName(l?.site, l?.name))
-    .map((l) => ({ site: SITES[l.site].name, name: l.name, href: SITES[l.site].at?.(encodeURIComponent(l.name)) ?? "" }));
+    .filter((l) => typeof l?.name === "string" && l.name && Object.hasOwn(SITES, l.site))
+    .map((l) => ({ site: SITES[l.site].name, name: l.name, href: SITES[l.site].at(l) }));
 /** The launcher's painted places, which can stand behind somebody (src/scenes; launcher/qml/Portal/controls/Scenes.qml). */
 export const SCENES = [
   "river-dusk",
