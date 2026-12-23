@@ -50,7 +50,11 @@ export const marks = (badges) =>
 /** On a profile. */
 export const thing = (badge) => {
   const about = badgeOf(badge.id, badge.n),
-    b = h("button", { class: "thing", type: "button", title: about.name, "aria-label": `${about.name}: look closer` }, art(badge.id, 64, "", badge.n));
+    b = h(
+      "button",
+      { class: "thing", type: "button", title: about.name, "aria-label": `${about.name}: look closer` },
+      art(badge.id, 64, "", badge.n),
+    );
   b.addEventListener("click", () => close(badge, b));
   return b;
 };

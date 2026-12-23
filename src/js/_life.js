@@ -134,8 +134,7 @@ export const badgeOf = (id, n) => {
   if (!Object.hasOwn(BADGES, id))
     return { known: false, name: "A new badge", says: "This page doesn't know it yet. Portal itself does.", since };
   const years = id === "years" && n > 0 && { name: `${n} ${n === 1 ? "year" : "years"} on Portal`, says: "One candle for every year." };
-  // the cake has a candle for each year, up to as many as there are pictures of
-  return { known: true, art: years && n > 1 ? `${id}-${Math.min(n, 3)}` : id, ...BADGES[id], ...years };
+  return { known: true, art: id, ...BADGES[id], ...years };
 };
 /** The parts of a profile, each with a choice of its own of who sees it. */
 export const PARTS = {
