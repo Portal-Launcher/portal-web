@@ -35,7 +35,7 @@ Under **Edit profile**, press **Connect** beside a site. It opens in your browse
 - Turn one off to keep it connected without showing it.
 - Disconnect it, and it is gone from your profile.
 
-Portal keeps the name and number of the account, and no way to sign in to it. If you change your name there, connect it again.
+Portal keeps the name and number of the account, and no way to sign in to it. If you change your name there, disconnect the account here and connect it again.
 
 ## Who can see it
 

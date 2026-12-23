@@ -144,11 +144,22 @@ export function accounts({ mine, again, shown, change, settle }) {
       }),
     );
     li.classList.toggle("is-off", !one.on);
+    // signing in there again brings what was added to it since
+    const way = (mine.connect ?? []).find((w) => w.at === one.site && missing(w).length),
+      again =
+        way &&
+        h(
+          "button",
+          { class: "acc__again", type: "button", title: `Finds ${names(missing(way))}, if you connected them on ${site}.` },
+          "Check for new accounts",
+          icon(out),
+        );
+    if (again) go(again, one.site);
     // Modrinth is connected for the whole launcher, and taken off there
     li.append(
       handle(one, li),
       h("span", { class: "acc__site" }, siteMark(one.site)),
-      h("div", { class: "acc__who" }, h("strong", {}, site), h("span", { dir: "auto" }, one.name)),
+      h("div", { class: "acc__who" }, h("strong", {}, site), h("span", { dir: "auto" }, one.name), again),
       on,
       one.site === "modrinth" ? h("span", { class: "acc__gap" }) : off,
     );
@@ -156,17 +167,9 @@ export function accounts({ mine, again, shown, change, settle }) {
   }
 
   // ---- connecting one ----
-  function way({ at, gives }) {
-    // already connected, it can bring what was added there since
-    const has = (site) => all.some((a) => a.site === site),
-      about = has(at) ? `Look for new accounts on ${siteName(at)}` : siteName(at),
-      b = h(
-        "button",
-        { class: "btn", type: "button", "aria-label": has(at) ? about : `Connect ${about}` },
-        has(at) ? "Look" : "Connect",
-        icon(out),
-      ),
-      also = gives.filter((site) => site !== at && !has(site));
+  const missing = ({ at, gives }) => gives.filter((site) => site !== at && !all.some((a) => a.site === site));
+  /** Pressed, `b` opens the site to sign in at. */
+  const go = (b, at) =>
     b.addEventListener(
       "click",
       hold(b, async () => {
@@ -188,6 +191,12 @@ export function accounts({ mine, again, shown, change, settle }) {
         }
       }),
     );
+  function way(from) {
+    const { at } = from,
+      about = siteName(at),
+      b = h("button", { class: "btn", type: "button", "aria-label": `Connect ${about}` }, "Connect", icon(out)),
+      also = missing(from);
+    go(b, at);
     return h(
       "div",
       { class: "acc__way" },
@@ -205,8 +214,7 @@ export function accounts({ mine, again, shown, change, settle }) {
     rows.replaceChildren(...all.map(row));
     rows.hidden = !all.length;
     const have = new Set(all.map((a) => a.site)),
-      // Discord stays: signing in again brings what was connected to it since
-      left = (mine.connect ?? []).filter((w) => w.gives.some((site) => !have.has(site)));
+      left = (mine.connect ?? []).filter((w) => !have.has(w.at) && w.gives.some((site) => !have.has(site)));
     ways.replaceChildren(...left.map(way));
     if (!all.length && !left.length) ways.replaceChildren(h("p", { class: "acc__none" }, "There is nothing to connect at the moment."));
   }

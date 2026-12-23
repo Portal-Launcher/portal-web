@@ -1,4 +1,4 @@
-source: 8e76e019
+source: b40166cf
 title: Recibir las versiones nuevas antes
 seo: Versiones anticipadas de Portal Launcher
 section: Hazlo tuyo
@@ -19,7 +19,7 @@ Con la {{#accounts}}[insignia Tester](/help/badges){{/accounts}}{{^accounts}}ins
 | **Todas las versiones anticipadas** | Cada prueba nueva, trate de lo que trate. |
 | Una prueba por su nombre | Solo las versiones de esa prueba, hasta que esté terminada. |
 
-Al principio todos los interruptores están apagados y recibes lo mismo que los demás. Una prueba solo aparece mientras dura.
+Con todos los interruptores apagados, recibes lo mismo que los demás. Una prueba solo aparece mientras dura.
 
 Puedes activar más de una prueba. Portal usa una sola versión a la vez, así que recibes la que haya salido la última.
 

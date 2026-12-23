@@ -1,4 +1,4 @@
-source: 8e76e019
+source: b40166cf
 title: Neue Versionen früher bekommen
 seo: Frühe Versionen von Portal Launcher
 section: Mach es zu deinem
@@ -19,7 +19,7 @@ Mit dem {{#accounts}}[Abzeichen „Tester“](/help/badges){{/accounts}}{{^accou
 | **Jede frühe Version** | Jeden neuen Test, egal worum es geht. |
 | Ein Test mit seinem Namen | Nur die Versionen dieses Tests, bis er fertig ist. |
 
-Am Anfang sind alle Schalter aus, und du bekommst, was alle bekommen. Ein Test steht nur dort, solange er läuft.
+Sind alle Schalter aus, bekommst du, was alle bekommen. Ein Test steht nur dort, solange er läuft.
 
 Du kannst mehrere Tests einschalten. Portal läuft immer nur in einer Version, du bekommst also die zuletzt erschienene.
 
