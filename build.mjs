@@ -1503,6 +1503,8 @@ function links() {
   };
   walk(dist);
   const ids = new Map([...pages].map(([u, html]) => [u, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+  // the parts of the account page are shown by its script, each at an address of its own
+  for (const part of ["profile", "edit", "friends", "settings"]) ids.get("/account")?.add(part);
   for (const [from, html] of pages)
     for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
       const href = m[1].replace(/&amp;/g, "&");
