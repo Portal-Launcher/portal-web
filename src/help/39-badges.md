@@ -12,7 +12,7 @@ A badge says something true about somebody that Portal could check. None is for 
 | --- | --- | --- | --- |
 | ![Turn the Early supporter badge round](badge:early) | Early supporter | Was here before almost anybody else. | Join while Portal is new. Once that time is over, nobody new can get it, and this page will say so. |
 | ![Turn the Years on Portal badge round](badge:years) | Years on Portal | A candle for being here this long. | It comes by itself when you have been on Portal for a year, and counts on with every year after. |
-| ![Turn the Creator badge round](badge:creator) | Creator | Makes mods or packs that other people play. | Have a mod or a pack on Modrinth that everybody can see, and connect that Modrinth account to Portal. Then open your badges and press the button beside Creator. |
+| ![Turn the Creator badge round](badge:creator) | Creator | Makes mods or packs that other people play. | Have a mod or a pack on Modrinth with more than 10,000 downloads, and connect that Modrinth account to Portal. Then open your badges and press the button beside Creator. |
 
 ## Given by the Portal team
 
