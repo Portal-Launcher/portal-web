@@ -3,6 +3,7 @@
 // last portal. It is one canvas, moved to where it is needed.
 import { box, mul, move, rot, SKINS } from "./_model.js";
 import { choose } from "./_choose.js";
+import { hinted, me } from "./_api.js";
 const VS =
     "attribute vec3 p;attribute vec2 t;attribute float l;uniform mat4 m;varying vec2 u;varying float s;void main(){gl_Position=m*vec4(p,1.);u=t/64.;s=l;}",
   // sides that face the light are lit in its colour, the others by the sky
@@ -13,17 +14,95 @@ void main(){
   if(c.a<1.){gl_FragColor=vec4(c.rgb*c.a,c.a);return;}
   gl_FragColor=vec4(sqrt(q.rgb*q.rgb*s*mix(sky,sun,smoothstep(.72,1.15,s))),1.);
 }`,
-  // whose skin, where their feet are on the painting, which way they face
+  // whose skin, where their feet are on the painting, which way they face, how near the grass they stand on is (map.webp)
   STAND = [
-    ["ari", 0.505, 0.875, 0.22],
-    ["kai", 0.545, 0.905, -1.15], // turned to you, saying something
-    [null, 0.592, 0.915, 0.05],
-    ["efe", 0.643, 0.9, -0.2],
-    ["alex", 0.684, 0.872, -0.32],
+    ["ari", 0.505, 0.875, 0.22, 0.77],
+    ["kai", 0.545, 0.905, -1.15, 0.91], // turned to you, saying something
+    [null, 0.592, 0.915, 0.05, 0.92],
+    ["efe", 0.643, 0.9, -0.2, 0.89],
+    ["alex", 0.684, 0.872, -0.32, 0.88],
   ];
 const ORDER = [3, 1, 0, 2, 4];
-let mine = SKINS.indexOf("makena"),
+const YOU = SKINS.indexOf("makena");
+let mine = YOU,
   one = null;
+// A skin as the model wears it. One from before 2014 is half as high: its left arm and leg are its right ones, mirrored.
+function sheet(img) {
+  const c = document.createElement("canvas"),
+    g = c.getContext("2d", { willReadFrequently: true });
+  c.width = c.height = 64;
+  g.drawImage(img, 0, 0);
+  if (img.naturalHeight === 32)
+    for (const [x, to] of [
+      [0, 16],
+      [40, 32],
+    ])
+      for (const [u, v, w, h, u2] of [
+        [4, 0, 4, 4, 4],
+        [8, 0, 4, 4, 8],
+        [0, 4, 4, 12, 8],
+        [4, 4, 4, 12, 4],
+        [8, 4, 4, 12, 0],
+        [12, 4, 4, 12, 12],
+      ]) {
+        g.save();
+        g.translate(to + u2 + w, 48 + v);
+        g.scale(-1, 1);
+        g.drawImage(img, x + u, 16 + v, w, h, 0, 0, w, h);
+        g.restore();
+      }
+  // an old one may have its hat filled in with one colour, which the game leaves out
+  const clear = (x, y, w, h) => {
+    const d = g.getImageData(x, y, w, h).data;
+    for (let i = 3; i < d.length; i += 4) if (d[i] < 128) return true;
+    return false;
+  };
+  if (img.naturalHeight === 32 && !clear(32, 0, 32, 32)) g.clearRect(32, 0, 32, 16);
+  // the thin arms leave the last column of the wide ones empty
+  const slim = img.naturalHeight === 64 && clear(54, 20, 1, 1);
+  // under the hat and the jacket nobody is see-through: the game fills that in
+  for (const [x, y, w, h] of [
+    [0, 0, 32, 16],
+    [0, 16, 64, 16],
+    [16, 48, 32, 16],
+  ]) {
+    const d = g.getImageData(x, y, w, h);
+    for (let i = 3; i < d.data.length; i += 4) d.data[i] = 255;
+    g.putImageData(d, x, y);
+  }
+  return { pic: c, slim };
+}
+// Whoever is signed in here is the one in the middle, in their own skin. From where their head in the bar comes from.
+async function own(who) {
+  const id = who?.id.replaceAll("-", "").toLowerCase();
+  if (!/^[0-9a-f]{32}$/.test(id ?? "")) return null;
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.referrerPolicy = "no-referrer";
+  img.src = `https://mc-heads.net/skin/${id}`;
+  await img.decode();
+  if (img.naturalWidth !== 64 || ![32, 64].includes(img.naturalHeight)) return null;
+  return { ...sheet(img), name: who.name };
+}
+// { pic, slim, name } once their skin is here; until then, and wherever there is none, it is somebody else
+let yours = null;
+function follow(change) {
+  let last = null,
+    turn = 0;
+  const meet = async (who) => {
+    if ((who?.id ?? null) === last) return;
+    last = who?.id ?? null;
+    const mine = ++turn,
+      got = await own(who).catch(() => null);
+    if (mine !== turn || got === yours) return;
+    yours = got;
+    change();
+  };
+  addEventListener("portal-me", (e) => meet(e.detail));
+  addEventListener("portal-out", () => meet(null));
+  addEventListener("storage", (e) => e.key === "portal-in" && e.newValue === null && meet(null));
+  if (hinted()) me().then(meet, () => {});
+}
 export const crew = (canvas) => (one ??= make(canvas));
 function make(canvas) {
   const gl = canvas.getContext("webgl", {
@@ -51,7 +130,9 @@ function make(canvas) {
     i.src = `/skins/${n}.png?v=${FILES.skins[n + ".png"] ?? ""}`;
     return i;
   });
-  if (!gl) return { pics, canvas, show() {}, solo() {}, wear() {} };
+  if (!gl) return { pics, canvas, show() {}, solo() {}, wear() {}, faces() {} };
+  // what the one in the middle wears by themselves
+  const fill = () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, yours?.pic ?? pics[YOU]);
   const blades = (o) =>
     Array.from({ length: 9 }, (_, i) => {
       const r = Math.abs(Math.sin((i * 2 + o) * 12.9898) * 43758.5453) % 1;
@@ -85,6 +166,8 @@ function make(canvas) {
       b: limb([-4, 0, -2, 8, 12, 4, 16, 16], [-4, 0, -2, 8, 12, 4, 16, 32, 0.25]),
       ra: limb([-3, -10, -2, 4, 12, 4, 40, 16], [-3, -10, -2, 4, 12, 4, 40, 32, 0.25]),
       la: limb([-1, -10, -2, 4, 12, 4, 32, 48], [-1, -10, -2, 4, 12, 4, 48, 48, 0.25]),
+      rs: limb([-2, -10, -2, 3, 12, 4, 40, 16], [-2, -10, -2, 3, 12, 4, 40, 32, 0.25]),
+      ls: limb([-1, -10, -2, 3, 12, 4, 32, 48], [-1, -10, -2, 3, 12, 4, 48, 48, 0.25]),
       rl: limb([-2, -12, -2, 4, 12, 4, 0, 16], [-2, -12, -2, 4, 12, 4, 0, 32, 0.25]),
       // grass in front of their feet, in two greens
       g: limb(...blades(0)),
@@ -107,10 +190,11 @@ function make(canvas) {
     sheets = [];
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     Promise.all(pics.map((p) => p.decode())).then(() => {
-      sheets = pics.map((img) => {
+      sheets = pics.map((img, i) => {
         const t = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, t);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        if (i === YOU) fill();
+        else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
         for (const [k, w] of [
           [gl.TEXTURE_MIN_FILTER, gl.NEAREST],
           [gl.TEXTURE_MAG_FILTER, gl.NEAREST],
@@ -133,7 +217,7 @@ function make(canvas) {
     size = "";
     setup();
   });
-  function body(P, t, i, shadow, drop = 0) {
+  function body(P, t, i, shadow, thin, drop = 0) {
     const hop = i === 2 && !calm.matches ? Math.max(0, Math.sin(Math.min(1, (t - from / 1000) / 0.42) * Math.PI)) * 5 : 0,
       // now and then one of them turns to look at the one beside them
       turn = calm.matches ? 0 : 0.55 * Math.max(0, Math.sin(t * 0.31 + i * 1.9) - 0.55) * (i % 2 ? 1 : -1) * 2.2,
@@ -145,8 +229,8 @@ function make(canvas) {
     };
     put("b", move(0, 12, 0));
     put("h", mul(move(0, 24, 0), rot("y", turn)));
-    put("ra", mul(move(-5, 22, 0), mul(rot("z", -0.05 - sway), rot("x", sway))));
-    put("la", mul(move(5, 22, 0), mul(rot("z", 0.05 + sway), rot("x", -sway))));
+    put(thin ? "rs" : "ra", mul(move(-5, 22, 0), mul(rot("z", -0.05 - sway), rot("x", sway))));
+    put(thin ? "ls" : "la", mul(move(5, 22, 0), mul(rot("z", 0.05 + sway), rot("x", -sway))));
     put("rl", move(-1.95, 12, 0));
     put("ll", move(1.95, 12, 0));
   }
@@ -169,6 +253,7 @@ function make(canvas) {
     for (const [skin, x, y, tall, face, i, near, drop] of list) {
       const P = new Float32Array([(tall * H) / W, 0, 0, 0, 0, tall, 0, 0, 0, 0, -0.004, 0, x, y, near, 1]),
         view3 = mul(P, mul(rot("x", 0.3), rot("y", Math.PI + face)));
+      const thin = !skin && mine === YOU && !!yours?.slim;
       gl.bindTexture(gl.TEXTURE_2D, sheets[skin ? SKINS.indexOf(skin) : mine]);
       // the shadow: the same body pressed flat onto the ground, away from the light
       gl.disable(gl.DEPTH_TEST);
@@ -181,12 +266,12 @@ function make(canvas) {
         s = Math.sin(face),
         [X, Z] = shade,
         flat = new Float32Array([1, 0, 0, 0, X * c - Z * s, 0.001, Z * c + X * s, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
-      body(view3, now / 1000, i, flat);
+      body(view3, now / 1000, i, flat, thin);
       gl.disable(gl.STENCIL_TEST);
       gl.disable(gl.BLEND);
       gl.enable(gl.DEPTH_TEST);
       gl.uniform4f(uc, 1.1, 1, 1, 1);
-      body(view3, now / 1000, i, null, drop);
+      body(view3, now / 1000, i, null, thin, drop);
       if (!grass) continue;
       // no two of them stand in the same grass
       gl.uniformMatrix4fv(
@@ -207,24 +292,37 @@ function make(canvas) {
     last = now;
     return true;
   };
+  if (ACCOUNTS)
+    follow(() => {
+      if (sheets.length) {
+        gl.bindTexture(gl.TEXTURE_2D, sheets[YOU]);
+        fill();
+      }
+      me.faces();
+      if (mine === YOU) me.wear();
+      dispatchEvent(new Event("portal-skin"));
+    });
   return Object.assign(me, {
     pics,
     canvas,
+    // the picker, once it is there, shows the same
+    faces() {},
     wear() {
       from = performance.now();
       last = 0;
       me.changed();
     },
-    // how much of them to show, and what part of the painting is in the window
-    show(k, view, W, H, now) {
+    // how much of them to show, what part of the painting is in the window, and how far the view leans: they stand on
+    // the grass, so they go exactly as far as it does (valley.glsl)
+    show(k, view, W, H, now, sway) {
       canvas.style.opacity = 1;
       canvas.style.visibility = k ? "visible" : "hidden";
-      if (!k || !due(now, view.join() + k)) return;
+      if (!k || !due(now, view.join() + k + sway.map((v) => v.toFixed(5)))) return;
       const [l, t0, sx, sy] = view,
-        list = STAND.map(([skin, u, v, face], i) => [
+        list = STAND.map(([skin, u, v, face, d], i) => [
           skin,
-          ((u - l) / sx) * 2 - 1,
-          1 - ((v - t0) / sy) * 2,
+          ((u + sway[0] * (d - 0.3) - l) / sx) * 2 - 1,
+          1 - ((v + sway[1] * (d - 0.3) - t0) / sy) * 2,
           // how tall somebody is there, from how big a block is that near
           ((0.05 + (v - 0.8) * 1.05) * 2) / sy / 32,
           face,
@@ -250,23 +348,30 @@ function make(canvas) {
 // the skins to pick from, as faces
 export function wardrobe(pick) {
   const { pics, wear } = one;
-  pics.forEach((img, i) => {
+  const faces = pics.map((img, i) => {
     const b = document.createElement("button"),
-      c = document.createElement("canvas"),
-      label = SKINS[i][0].toUpperCase() + SKINS[i].slice(1);
+      c = document.createElement("canvas");
     b.type = "button";
     b.setAttribute("role", "radio");
-    b.setAttribute("aria-label", label);
-    b.title = label;
     c.width = c.height = 8;
-    img.decode().then(() => {
-      const g = c.getContext("2d");
-      g.drawImage(img, 8, 8, 8, 8, 0, 0, 8, 8);
-      g.drawImage(img, 40, 8, 8, 8, 0, 0, 8, 8);
-    });
     b.append(c);
     pick.append(b);
+    return () => {
+      const own = i === YOU && yours,
+        label = own ? own.name : SKINS[i][0].toUpperCase() + SKINS[i].slice(1);
+      b.setAttribute("aria-label", label);
+      b.title = label;
+      img.decode().then(() => {
+        const g = c.getContext("2d"),
+          from = (i === YOU && yours?.pic) || img;
+        g.clearRect(0, 0, 8, 8);
+        g.drawImage(from, 8, 8, 8, 8, 0, 0, 8, 8);
+        g.drawImage(from, 40, 8, 8, 8, 0, 0, 8, 8);
+      });
+    };
   });
+  one.faces = () => faces.forEach((f) => f());
+  one.faces();
   choose([...pick.children], (i) => {
     mine = i;
     wear();
