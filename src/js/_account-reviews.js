@@ -71,7 +71,7 @@ export function mine(box, { api, note }) {
       r.audience === "nobody" ? h("span", { class: "rev__n" }, "Only you can read it") : one(up, r.helpful ?? 0, "like", "likes"),
       r.audience === "nobody" ? null : one(down, r.nays ?? 0, "dislike", "dislikes"),
       // counting them would say which friend looked
-      r.audience === "friends" ? h("span", { class: "rev__n" }, "Views are only counted when everyone can read it") : null,
+      r.audience === "friends" ? h("span", { class: "rev__n" }, "No view count for friends-only reviews") : null,
     );
   };
 

@@ -29,7 +29,7 @@ export const standing = (one) => h("span", { class: `tag ${stands(one)[1]}`.trim
 const unsaved = new Map();
 const keptAs = (base, id) => `${base}:${id || "new"}`;
 /** What is typed for this one and not saved yet, or null. "" is a new one. */
-export const notSaved = (base, id) => unsaved.get(keptAs(base, id)) ?? null;
+export const notSaved = (base, id) => unsaved.get(keptAs(base, id))?.now ?? null;
 addEventListener("beforeunload", (e) => unsaved.size && e.preventDefault());
 
 const labelled = (label, input, more) => h("label", { class: "cur__field" }, h("span", {}, label, more), input);
@@ -247,6 +247,8 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   let before = draftOf(one);
   const kept = notSaved(base, one.id);
   const now = structuredClone(kept ?? before);
+  // the version these changes were made to: somebody else may have saved another since
+  let version = kept ? unsaved.get(keptAs(base, one.id)).version : one.changed;
   const box = h("div", { class: "cur" }),
     said = h("p", { class: "note-line", role: "status" });
   const say = (text, kind = "") => noteOn(said, text, kind);
@@ -287,13 +289,41 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   const signed = (cover) => seen.get(cover) ?? cover;
   if (one.cover) seen.set(one.cover.split("?")[0], one.cover);
 
+  // back at something that was left without saving
+  let left = !!kept;
+  const remind = () => {
+    if (said.querySelector(".link")) return;
+    say(version === one.changed ? "You have changes here that are not saved." : `${one.title || "It"} was changed since you typed this.`);
+    said.append(
+      " ",
+      act(
+        version === one.changed ? "Discard them" : "Open the newest version",
+        null,
+        async () => {
+          if (
+            !(await ask({
+              title: "Discard your changes?",
+              body: "What you typed here and did not save is lost.",
+              yes: "Discard",
+              danger: true,
+            }))
+          )
+            return;
+          forget();
+          if (one.id) reload();
+          else done("");
+        },
+        "link",
+      ),
+    );
+  };
   const forget = () => unsaved.delete(keptAs(base, one.id));
   const changed = () => {
     const is = !same(now, before);
-    if (is) unsaved.set(keptAs(base, one.id), structuredClone(now));
+    if (is) unsaved.set(keptAs(base, one.id), { now: structuredClone(now), version });
     else forget();
     save.disabled = !is;
-    if (is) say("");
+    if (is) left ? remind() : say("");
     show();
   };
 
@@ -510,8 +540,10 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     out = h("button", { class: "btn btn--primary", type: "button" }),
     drop = act("Delete", gone, () => remove(), "btn btn--ghost"),
     where = h("span", {});
-  const has = (got) => {
+  const has = (got, stored = false) => {
     const name = one.id;
+    if (stored) left = false;
+    if (stored || version === one.changed) version = got.collection.changed;
     if (!name) forget();
     one = got.collection;
     if (one.cover) seen.set(one.cover.split("?")[0], one.cover);
@@ -527,8 +559,9 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     has(
       await call(one.id ? `${base}/collections/${one.id}` : `${base}/collections`, {
         method: one.id ? "PUT" : "POST",
-        body: { ...sent, changed: one.changed },
+        body: { ...sent, changed: version },
       }),
+      true,
     );
     // the service trims words: what it kept is what is shown
     if (same(sent, now))
@@ -671,7 +704,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   drawEditors();
   drawMaker();
   changed();
-  if (kept) say("You have changes here that are not saved.");
+  if (kept) remind();
   // names, icons and pictures for what came without
   Promise.all([known(now.items), pictures()]).then(() => {
     rows.replaceChildren(...now.items.map(row));

@@ -10,6 +10,9 @@ import { sorting } from "./_sort.js";
 import plus from "../icons/plus.svg";
 
 const DAY = 864e5;
+// what was chosen for a week and not saved, by its week: kept while another part of the page is open
+const plans = new Map();
+addEventListener("beforeunload", (e) => plans.size && e.preventDefault());
 const WHYS = {
   rude: "Rude or hateful",
   sexual: "Sexual",
@@ -217,10 +220,6 @@ export function collections({ call, me, reload, counted }) {
   async function weeks(box) {
     await read();
     await known(got.collections.flatMap((one) => one.first));
-    const change = async (path, method, body) => {
-      await call(`/admin/weeks/${path}`, { method, body });
-      reload();
-    };
     const rows = (week) => [...week.chosen, ...week.drawn.filter((id) => !week.chosen.includes(id))].map(byId).filter(Boolean);
     const plan = (week) =>
       act(week.special ? "Change" : "Choose collections", null, (e) => void planning(week), "btn btn--sm", spanOf(week.week));
@@ -252,6 +251,7 @@ export function collections({ call, me, reload, counted }) {
           "div",
           { class: "wk__top" },
           h("strong", {}, spanOf(week.week)),
+          plans.has(week.week) ? h("span", { class: "tag tag--wait" }, "Not saved") : null,
           h("span", { class: "muted" }, week.special ? week.title || `${week.chosen.length} chosen` : "Random"),
           h("span", { class: "wk__go" }, week.special ? random(week) : null, plan(week)),
         ),
@@ -273,6 +273,7 @@ export function collections({ call, me, reload, counted }) {
             "div",
             { class: "card__bar" },
             h("h2", {}, "This week"),
+            plans.has(now.week) ? h("span", { class: "tag tag--wait" }, "Not saved") : null,
             now.special
               ? random(now)
               : act("Pick others", null, async () => {
@@ -315,7 +316,8 @@ export function collections({ call, me, reload, counted }) {
     // choosing for one of them, in place of the list
     function planning(week) {
       const live = got.collections.filter((one) => one.out && !one.hidden && !one.off);
-      const chosen = week.chosen.map((id) => live.find((one) => one.id === id)).filter(Boolean);
+      const some = (ids) => ids.map((id) => live.find((one) => one.id === id)).filter(Boolean);
+      const chosen = some(week.chosen);
       let star = week.star;
       const name = h("input", { class: "field", maxlength: 60, autocomplete: "off", placeholder: "Halloween" }),
         text = h("input", { class: "field", maxlength: 200, autocomplete: "off", placeholder: "One sentence under the heading" }),
@@ -331,7 +333,7 @@ export function collections({ call, me, reload, counted }) {
       name.value = week.title;
       text.value = week.text;
       fill.addEventListener("click", () => fill.setAttribute("aria-checked", String(fill.getAttribute("aria-checked") !== "true")));
-      const grip = sorting({ list, all: chosen, name: (one) => one.title, done: () => {} });
+      const grip = sorting({ list, all: chosen, name: (one) => one.title, done: () => keep() });
       const grid = h("div", { class: "posters" }),
         find = h("input", {
           class: "field",
@@ -369,11 +371,32 @@ export function collections({ call, me, reload, counted }) {
         return li;
       };
       const has = () => JSON.stringify([name.value, text.value, star, chosen.map((one) => one.id), fill.getAttribute("aria-checked")]);
+      const was = has();
+      // as it was left, if it was
+      const left = plans.get(week.week);
+      if (left) {
+        [name.value, text.value, star] = [left.title, left.text, left.star];
+        chosen.splice(0, chosen.length, ...some(left.chosen));
+        fill.setAttribute("aria-checked", left.fill);
+      }
+      const keep = () =>
+        was === has()
+          ? plans.delete(week.week)
+          : plans.set(week.week, {
+              title: name.value,
+              text: text.value,
+              star,
+              chosen: chosen.map((one) => one.id),
+              fill: fill.getAttribute("aria-checked"),
+            });
+      for (const e of [name, text]) e.addEventListener("input", keep);
+      fill.addEventListener("click", keep);
       const many = h("strong", { role: "status" });
       const draw = () => {
         list.replaceChildren(...(chosen.length ? chosen.map(row) : [h("li", { class: "muted fine" }, "Nothing yet. Add some below.")]));
         many.textContent = `${chosen.length} chosen`;
         said.textContent = "";
+        keep();
         const q = find.value.trim().toLowerCase();
         const rest = live.filter(
           (one) => !chosen.includes(one) && (!q || `${one.title} ${one.by?.name ?? "portal"}`.toLowerCase().includes(q)),
@@ -391,20 +414,24 @@ export function collections({ call, me, reload, counted }) {
       };
       find.addEventListener("input", draw);
       draw();
-      const was = has();
       const save = act(
         "Save this week",
         null,
         async () => {
           if (!chosen.length) return void (said.textContent = "Choose at least one collection.");
           try {
-            await change(week.week, "PUT", {
-              title: name.value,
-              text: text.value,
-              star,
-              chosen: chosen.map((one) => one.id),
-              fill: fill.getAttribute("aria-checked") === "true",
+            await call(`/admin/weeks/${week.week}`, {
+              method: "PUT",
+              body: {
+                title: name.value,
+                text: text.value,
+                star,
+                chosen: chosen.map((one) => one.id),
+                fill: fill.getAttribute("aria-checked") === "true",
+              },
             });
+            plans.delete(week.week);
+            reload();
           } catch (e) {
             said.textContent = e.message;
           }
@@ -447,9 +474,11 @@ export function collections({ call, me, reload, counted }) {
             async () => {
               if (
                 was === has() ||
-                (await ask({ title: "Leave without saving?", body: "What you chose for this week is lost.", yes: "Leave", danger: true }))
-              )
+                (await ask({ title: "Discard your changes?", body: "What you chose for this week is lost.", yes: "Discard", danger: true }))
+              ) {
+                plans.delete(week.week);
                 weeks(box);
+              }
             },
             "btn btn--ghost",
           ),

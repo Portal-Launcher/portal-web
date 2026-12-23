@@ -38,7 +38,7 @@
 .colrow__pic { display: block; flex: none; width: 128px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r); background: var(--raised); } .colrow__pic img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--page) var(--ease); } .colrow__pic img.is-there { opacity: 1; }
 .colrow__say { min-width: 0; } .colrow strong { display: block; font-weight: 600; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; transition: color var(--fast) var(--ease); } .colrow small { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
 .tag--bad { color: var(--danger); } .tag--live { color: var(--accent-text); } .tag--wait { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); } .colrow__tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.grip { display: grid; place-items: center; flex: none; width: 34px; height: 44px; margin-left: -8px; border-radius: var(--r); color: var(--dim); cursor: grab; touch-action: none; } .grip:hover { color: var(--text); background: var(--hover); }
+.grip { display: grid; place-items: center; flex: none; width: 34px; height: 44px; margin-left: -8px; border-radius: var(--r); color: var(--dim); cursor: grab; touch-action: none; } .grip.is-none { visibility: hidden; } .grip:hover { color: var(--text); background: var(--hover); }
 .is-held { z-index: 2; border-radius: var(--r); background: var(--raised) !important; box-shadow: 0 0 0 1px var(--line-strong), 0 14px 34px rgb(0 0 0 / .28) !important; } .is-held .grip { cursor: grabbing; }
 
 /* ---- making one ---- */
@@ -94,7 +94,7 @@
 
 @media (max-width: 1180px) { .cur, .adm .cur { grid-template-columns: minmax(0, 1fr); } .cur__look { position: static; order: 2; max-height: none; margin-top: 44px; } .cur__bar { order: 3; } }
 @media (max-width: 640px) {
-  .posters { grid-template-columns: minmax(0, 1fr); } .cols__find { flex-wrap: wrap; } .cols__find .field:first-child { flex: 1 0 100%; max-width: none; } .cols__find select { flex: 1; }
+  .posters { grid-template-columns: minmax(0, 1fr); } .cols__find { flex-wrap: wrap; } .cols__find .field:first-child { flex: 1 0 100%; max-width: none; } .cols__find select { flex: 1 1 0; min-width: 0; }
   .colrow { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 14px; } .colrow__pic { width: 96px; } .colrow > .colrow__pic { grid-row: 1 / 3; } .colrow > .colrow__tags { grid-column: 2; justify-self: start; }
   .cur__hit { gap: 0 10px; padding: 11px 10px; } .cur__hit small, .cur__one small { display: block; margin-left: 0; }
   .cur__covers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cur__bar { flex-wrap: wrap; } .cur__bar .btn { flex: 1; } .cur__bar .note-line:not(:empty) { flex: 1 0 100%; order: -1; text-align: left; } .cur__bar > .btn:first-child { margin-right: 0; } .cur__bar .note-line:empty { display: none; }

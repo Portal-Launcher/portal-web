@@ -90,7 +90,7 @@ export function gallery(all, { href, hint = "Search by name or curator" }) {
     "select",
     { class: "field", "aria-label": "Which ones" },
     ...[
-      ["", "All"],
+      ["", "Any status"],
       ["week", "On Discover this week"],
       ["draft", "Drafts"],
     ].map(([k, name]) => h("option", { value: k }, name)),
@@ -155,6 +155,7 @@ export function collections(box, { api, me, note, title }) {
               h(
                 "li",
                 {},
+                grip ? h("span", { class: "grip is-none", "aria-hidden": "true" }) : null,
                 line({ ...started, id: "", first: started.items, count: started.items.length }, "#collection/new", { waits: true }),
               ),
             ]
