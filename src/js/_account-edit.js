@@ -1,15 +1,13 @@
 // Editing your own profile: what you type stands in the picture at the top as others will see it. The service holds every
 // field to its size again; this page only says so earlier.
 import { h, hold, icon } from "./_dom.js";
-import x from "../icons/x.svg";
-import plus from "../icons/plus.svg";
 import { packs as lookUp, pic } from "./_packs.js";
 import { sceneAt } from "./_account-profile.js";
-import { LIKES, SCENES, SITES, goodName, linkIn } from "./_life.js";
+import { accounts } from "./_account-links.js";
+import { LIKES, SCENES } from "./_life.js";
 
 const LONGEST = 300,
   LINES = 4,
-  MOST_LINKS = 6,
   MOST_LIKES = 4;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const draftOf = ({ profile: p, pins }) => ({
@@ -18,7 +16,8 @@ const draftOf = ({ profile: p, pins }) => ({
   words: p.words ?? "",
   place: p.place ?? "",
   likes: p.likes ?? [],
-  links: (p.links ?? []).map(({ site, name }) => ({ site, name })),
+  // the sites, in their order: who you are there is the service's to say
+  links: (p.links ?? []).map((l) => l.site),
   pack: pins?.pack ?? "",
   scene: SCENES.includes(pins?.scene) ? pins.scene : "",
 });
@@ -56,13 +55,12 @@ export function editor({ mine, show, again, save, done }) {
   const said = h("p", { class: "note-line", role: "status" }),
     ok = h("button", { class: "btn btn--primary btn--lg", type: "submit" }, "Save"),
     no = h("button", { class: "btn btn--lg", type: "button" }, "Cancel");
-  const links = () => now.links.filter((l) => l.name);
   const changed = () => {
-    const changes = !same({ ...now, links: links() }, before);
-    unsaved = changes ? { now: { ...now, links: links() }, before } : null;
+    const changes = !same(now, before);
+    unsaved = changes ? { now: structuredClone(now), before } : null;
     ok.disabled = !changes;
     said.textContent = "";
-    show({ ...now, links: links() });
+    show(now);
   };
 
   const warn = (keys) => {
@@ -120,72 +118,17 @@ export function editor({ mine, show, again, save, done }) {
   liked();
 
   // ---- links ----
-  const rows = h("ul", { class: "ed__links" }),
-    add = h("button", { class: "btn btn--sm", type: "button", disabled: shut }, icon(plus), "Add a link");
-  function row(link) {
-    const site = h(
-        "select",
-        { class: "field", "aria-label": "Site", disabled: shut },
-        Object.entries(SITES).map(([key, s]) => h("option", { value: key }, s.name)),
-      ),
-      name = h("input", {
-        class: "field",
-        type: "text",
-        autocomplete: "off",
-        spellcheck: "false",
-        "aria-label": "Your name there",
-        placeholder: "Your name there, or paste a link",
-        disabled: shut,
-      }),
-      bad = h("small", { class: "ed__bad", role: "status" }),
-      off = h("button", { class: "btn btn--icon", type: "button", "aria-label": "Remove this link", disabled: shut }, icon(x));
-    const check = (settled) => {
-      const good = !link.name || goodName(link.site, link.name);
-      if (good || settled) {
-        bad.textContent = good
-          ? ""
-          : linkIn(link.name)
-            ? "That isn't the address of somebody's page. Paste your own, or type your name there."
-            : `${SITES[link.site].name} has no names like that.`;
-        name.setAttribute("aria-invalid", !good);
-      }
-    };
-    site.value = link.site;
-    name.value = link.name;
-    site.addEventListener("change", () => ((link.site = site.value), check(true), changed()));
-    name.addEventListener("input", () => {
-      // an address becomes the site and the name in it
-      const found = linkIn(name.value);
-      if (found?.site) {
-        [site.value, name.value] = [found.site, found.name];
-        link.site = found.site;
-      }
-      link.name = name.value.trim().replace(/^@/, "");
-      if (found && !found.site) bad.textContent = "That isn't the address of somebody's page. Paste your own, or type your name there.";
-      else check(false);
+  const links = accounts({
+    mine,
+    again,
+    shown: now.links,
+    change: (sites) => ((now.links = sites), changed()),
+    // connected or taken off while this page is open: that is saved already, so it is no change of yours
+    settle: (is, sites) => {
+      before = { ...before, links: (is.profile.links ?? []).map((l) => l.site) };
+      now.links = sites;
       changed();
-    });
-    name.addEventListener("blur", () => check(true));
-    const li = h("li", {}, site, name, off, bad);
-    off.addEventListener("click", () => {
-      now.links.splice(now.links.indexOf(link), 1);
-      li.remove();
-      add.hidden = false;
-      add.focus();
-      changed();
-    });
-    rows.append(li);
-    return name;
-  }
-  now.links.forEach(row);
-  const room = () => (add.hidden = now.links.length >= MOST_LINKS);
-  room();
-  add.addEventListener("click", () => {
-    const free = Object.keys(SITES).find((k) => !now.links.some((l) => l.site === k)),
-      link = { site: free, name: "" };
-    now.links.push(link);
-    row(link).focus();
-    room();
+    },
   });
 
   // ---- the picture behind you ----
@@ -255,7 +198,7 @@ export function editor({ mine, show, again, save, done }) {
         likes.map(([, b]) => b),
       ),
     ),
-    group("Links", "Where else people find you.", rows, add),
+    group("Links", "Accounts you signed in to, so everybody knows they are really yours.", links.el),
     group(
       "The picture behind you",
       own.length ? "From the packs you play most, or a place Portal painted." : "A place Portal painted.",
@@ -268,17 +211,8 @@ export function editor({ mine, show, again, save, done }) {
     "submit",
     hold(ok, async (e) => {
       e?.preventDefault();
-      const wrong = links().find((l) => !goodName(l.site, l.name)),
-        twice = links().find((l, i, all) => all.findIndex((o) => o.site === l.site) !== i);
       if (!measure()) return words.focus();
-      if (wrong || twice) {
-        said.className = "note-line is-bad";
-        said.textContent = wrong
-          ? `That is not a name on ${SITES[wrong.site].name}.`
-          : `${SITES[twice.site].name} is there twice. There is room for one link to each site.`;
-        return;
-      }
-      const next = { ...now, links: links() },
+      const next = structuredClone(now),
         { pack: _, scene: __, ...change } = Object.fromEntries(Object.entries(next).filter(([k, v]) => !same(v, before[k])));
       try {
         const latest = await again(),

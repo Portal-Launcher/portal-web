@@ -7,7 +7,7 @@ import { microsoftSignIn, titleOf } from "./_microsoft.js";
 // keep the first address; a ticket works once and for one minute, so that copy is worthless.
 const ticket = new URLSearchParams(location.hash.slice(1)).get("ticket");
 // Where to go once signed in. Only this site's own signed-in pages, so the address cannot send anybody elsewhere.
-const PLACES = ["/account", "/admin", "/stats"];
+const PLACES = ["/account", "/admin", ...(YEAR ? ["/stats"] : [])];
 const asked = new URLSearchParams(location.search).get("next");
 const next = PLACES.includes(asked) ? asked : "/account";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
@@ -24,7 +24,7 @@ const done = () => {
     after = sessionStorage.getItem("portal-after") ?? "";
     sessionStorage.removeItem("portal-after");
   } catch {}
-  location.replace(next === "/account" && /^#person\/[0-9a-f]{32}(\/[a-z]+)?$/.test(after) ? next + after : next);
+  location.replace(next === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(after) ? next + after : next);
 };
 const down = (e) => {
   $("[data-down-title]").textContent = titleOf(e);

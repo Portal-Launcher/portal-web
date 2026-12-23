@@ -211,6 +211,9 @@ async function history() {
   } catch (e) {
     console.log(`changelog: using the saved list (${e.message ?? e})`);
   }
+  // 2.1.0 told of the year in review: while that page is not there, nor is the word of it
+  if (!config.year)
+    for (const x of [...feed, ...list]) for (const k of ["body", "notes"]) if (x[k]) x[k] = x[k].replaceAll(" for your year in review", "");
   // a release's notes without the parts every release repeats: how to download, install and update
   const own = (notes) =>
     notes
@@ -419,10 +422,15 @@ function words(data, key, ...a) {
   if (s === undefined) throw new Error(`nothing called t.${key} in i18n/${ENGLISH.code}/site.json`);
   return fill(s, ...a);
 }
-// A page or article with "needs: accounts", "needs: shared-worlds" or "needs: signpath" in its first lines is built only while that part of
+// A page or article with "needs: accounts", "needs: year", "needs: shared-worlds" or "needs: signpath" in its first lines is built only while that part of
 // the site is on (site.config.mjs).
 const wanted = (meta) =>
-  ({ accounts: config.accounts, "shared-worlds": config.accounts && config.sharedWorlds, signpath: config.signPath })[meta.needs] ?? true;
+  ({
+    accounts: config.accounts,
+    year: config.accounts && config.year,
+    "shared-worlds": config.accounts && config.sharedWorlds,
+    signpath: config.signPath,
+  })[meta.needs] ?? true;
 
 // Fonts are kept for a year by browsers, so their address has to change when they do.
 const font = (f) => `/fonts/${f}?v=${hash(readFileSync(join(src, "fonts", f)))}`;
@@ -445,7 +453,7 @@ const assets = {
 };
 // The help articles that also go out as step-by-step guides (schema.org HowTo)
 const HOWTO = ["install", "share-a-pack", "fix-a-crash"];
-const ACCOUNT_ONLY = ["css/app.css", "css/account.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
+const ACCOUNT_ONLY = ["css/app.css", "css/account.css", "js/account.js", "js/admin.js", "js/connect.js", "js/signin.js", "js/stats.js"];
 // A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
 // With it in the address, those files can be kept by browsers for a year and still change.
 function stamps() {
@@ -520,6 +528,7 @@ async function code(langs, here, said) {
           .map((f) => `js/${f}`),
       ]
         .filter((f) => (L.source && config.accounts) || !ACCOUNT_ONLY.includes(f))
+        .filter((f) => config.year || f !== "js/stats.js")
         .map((f) => join(src, f)),
       outdir,
       outbase: src,
@@ -539,6 +548,7 @@ async function code(langs, here, said) {
         API: JSON.stringify(config.api),
         ACCOUNTS: String(config.accounts),
         MICROSOFT: String(config.accounts && config.microsoft),
+        YEAR: String(config.year),
         REPO: JSON.stringify(config.repo),
         FILES: JSON.stringify(stamps()),
         // true only in a --demo build, so code meant for the demo is left out of the real site
@@ -707,12 +717,19 @@ export async function run() {
     if (serve) console.warn(m);
     else throw new Error(m);
   }
+  // the same for your year: while it is kept back, its address goes to the settings
+  if (config.year && JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")).redirects?.some((r) => r.source === "/stats")) {
+    const m = "vercel.json still sends /stats elsewhere: take that redirect out to show your year";
+    if (serve) console.warn(m);
+    else throw new Error(m);
+  }
   const preload = (f) => `<link rel="preload" href="${font(f)}" as="font" type="font/woff2" crossorigin>`;
   const base = {
     config,
     // addresses the shared words fill in, as in {{t.art.wrong links.issues}}
     links: { issues: `https://github.com/${config.repo}/issues` },
     accounts: config.accounts,
+    year: config.year,
     first: "/static/first.js?v=" + hash(readFileSync(join(src, "static", "first.js"))),
     font: { display: font("Anton-Regular.woff2"), text: font("Inter.woff2"), more: "" },
     release: {
@@ -1493,7 +1510,7 @@ export async function run() {
 }
 
 // Every link from one page of the site to another has to land: on a page that exists, and on a heading that exists.
-const DRAWN = ["profile", "edit", "friends", "settings"];
+const DRAWN = ["profile", "edit", "friends", "settings", "reviews", "collections"];
 function links() {
   const pages = new Map(),
     bad = [];
@@ -1516,7 +1533,7 @@ function links() {
   walk(dist);
   const ids = new Map([...pages].map(([u, html]) => [u, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
   // the parts of the account page are shown by its script, each at an address of its own
-  for (const part of ["profile", "edit", "friends", "settings"]) ids.get("/account")?.add(part);
+  for (const part of DRAWN) ids.get("/account")?.add(part);
   for (const [from, html] of pages)
     for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
       const href = m[1].replace(/&amp;/g, "&");

@@ -15,6 +15,7 @@ globalThis.ResizeObserver ??= class {
 };
 const { losing, newcomers, release, standing } = await import("../src/js/_admin-hardware.js");
 const { movedShare } = await import("../src/js/_admin-kit.js");
+const { helping } = await import("../src/js/_admin-person.js");
 
 const row = (key, people, starts, rate, seconds = 20) => ({
   key,
@@ -26,6 +27,15 @@ const row = (key, people, starts, rate, seconds = 20) => ({
 });
 const by = (kind, ...rows) => ({ hardware: { [kind]: { rows, few: 0 } } });
 const way = (now, was) => release(by("launcher", row("2.3.0", ...now), row("2.2.0", ...was)), "2.3.0").way;
+
+test("a question nobody answered is not a yes, whatever they said to the statistics", () => {
+  assert.equal(helping({ help: null, stats: true }), "open");
+  assert.equal(helping({ help: true, stats: false }), "yes");
+  assert.equal(helping({ help: false, stats: true }), "no");
+  // a service from before there was a question
+  assert.equal(helping({ stats: true }), "yes");
+  assert.equal(helping({ stats: false }), "no");
+});
 
 test("a release is worse or better only when chance would not make it so", () => {
   assert.equal(way([600, 8000, 6], [900, 12000, 3]), 1);

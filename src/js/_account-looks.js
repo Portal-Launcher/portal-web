@@ -1,9 +1,11 @@
 // What makes a profile somebody's own place: the skins they wore, their capes and earlier names, their guest book, and what
 // they recommend. Wearing one of those skins and writing in a guest book happen in Portal itself; this page shows both.
-import { ask, h, hold } from "./_dom.js";
+import { ask, count, h, hold, icon } from "./_dom.js";
 import { CAPES, bust, savePicture } from "./_figure.js";
 import { face } from "./_face.js";
 import { packs as lookUp, pic } from "./_packs.js";
+import up from "../icons/thumbs-up.svg";
+import down from "../icons/thumbs-down.svg";
 import { dayAgo, dayOf, hoursLong, monthOf } from "./_life.js";
 
 const WHY = [
@@ -239,10 +241,66 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
 }
 
 // ---- what they recommend ----
-const opinions = (n, yes) =>
-  n === yes ? `Recommends ${yes}` : yes ? `Recommends ${yes}, doesn't recommend ${n - yes}` : `Doesn't recommend ${n}`;
-/** `few`: only what they recommend, three at most, their own words first. */
-export function reviews(all, { few = false, onAll = null } = {}) {
+// what was on the screen for a second is counted for its writer, once, and without a word about who looked
+const looked = new Set();
+let waiting = [],
+  sending = 0;
+function counted(api, li, id) {
+  if (!("IntersectionObserver" in window) || looked.has(id)) return;
+  let timer = 0;
+  const eyes = new IntersectionObserver(
+    ([it]) => {
+      clearTimeout(timer);
+      if (!it.isIntersecting) return;
+      timer = setTimeout(() => {
+        eyes.disconnect();
+        if (looked.has(id) || document.hidden) return;
+        looked.add(id);
+        waiting.push(id);
+        clearTimeout(sending);
+        sending = setTimeout(() => {
+          const ids = waiting;
+          waiting = [];
+          api("/reviews/seen", { method: "POST", body: { ids } }).catch(() => {});
+        }, 4000);
+      }, 1000);
+    },
+    { threshold: 0.6 },
+  );
+  eyes.observe(li);
+}
+/** Liking and disliking what somebody wrote. One of the two, or neither. */
+function votes(r, { api, note }) {
+  const box = h("span", { class: "votes" });
+  const one = (svg, word, on, n, path) => {
+    const b = h(
+      "button",
+      { type: "button", class: "votes__one", "aria-pressed": String(!!on), "aria-label": `${word}, ${n}`, title: word },
+      icon(svg),
+      n ? count(n) : "",
+    );
+    b.addEventListener(
+      "click",
+      hold(b, async () => {
+        try {
+          const got = await api(`/reviews/${r.id}/${path}`, { method: on ? "DELETE" : "PUT" });
+          Object.assign(r, { helpful: got.helpful, nays: got.nays ?? 0, marked: got.marked, disliked: got.disliked });
+          draw();
+          box.children[path === "helpful" ? 0 : 1].focus();
+        } catch (e) {
+          note(e.message);
+        }
+      }),
+    );
+    return b;
+  };
+  const draw = () =>
+    box.replaceChildren(one(up, "Like", r.marked, r.helpful ?? 0, "helpful"), one(down, "Dislike", r.disliked, r.nays ?? 0, "disliked"));
+  draw();
+  return box;
+}
+/** `few`: only what they recommend, three at most, their own words first. `use`: { api, note } where the reader is not the writer. */
+export function reviews(all, { few = false, onAll = null, use = null } = {}) {
   const yes = all.filter((r) => r.answer > 1),
     shown = few ? [...yes.filter((r) => r.words), ...yes.filter((r) => !r.words)].slice(0, 3) : all;
   if (!shown.length) return null;
@@ -252,7 +310,7 @@ export function reviews(all, { few = false, onAll = null } = {}) {
     box.replaceChildren(
       ...shown.map((r) => {
         const one = found.get(r.project);
-        return h(
+        const li = h(
           "li",
           {},
           h("span", { class: "recs__pic" }, one.icon ? pic(one.icon) : h("b", { "aria-hidden": "true" }, (one.title ?? one.site)[0])),
@@ -268,13 +326,16 @@ export function reviews(all, { few = false, onAll = null } = {}) {
                 .join(", "),
             ),
             r.words ? h("p", { dir: "auto" }, r.words) : null,
+            use && r.words ? votes(r, use) : null,
           ),
         );
+        if (use) counted(use.api, li, r.id);
+        return li;
       }),
     );
   });
   return part(
-    few ? "Recommends" : opinions(all.length, yes.length),
+    few ? "Recommends" : "Reviews",
     box,
     few && all.length > shown.length && onAll ? press("See all", onAll, "link part__go") : null,
   );

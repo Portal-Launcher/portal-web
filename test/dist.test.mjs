@@ -27,7 +27,7 @@ test("every page says its language, has one title and one main heading", opt, ()
     // the account pages hold several states in one file, each with its heading, and show one at a time; and what a
     // <template> holds is not on the page until a script puts it there (the 404 page's other languages)
     const n = (html.replace(/<template[^]*?<\/template>/g, "").match(/<h1[\s>]/g) ?? []).length,
-      states = ["admin.html", "signin.html", "stats.html", "account.html"].includes(name);
+      states = ["admin.html", "connect.html", "signin.html", "stats.html", "account.html"].includes(name);
     assert.ok(states ? n >= 1 : n === 1, `${name}: ${n} h1`);
   }
 });

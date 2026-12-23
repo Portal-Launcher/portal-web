@@ -1,12 +1,12 @@
-source: 37e007ab
-title: 你的年度回顾：游戏统计
+source: 6a4b9b12
+title: 游戏统计
 seo: Portal Launcher 里的 Minecraft 统计
 section: 你的游戏
-description: Portal 会保存你在自己的世界和服务器上的哪些游戏记录，怎么在网站上查看你的年度回顾，以及怎么关闭或删除它。
-keywords: 统计, 游戏统计, 年度回顾, 年度总结, wrapped, 游戏时长, 玩了多久, 连续天数, 挖掘方块数, 服务器, 追踪, 关闭统计, 删除统计
+description: Portal 会保存你在自己的世界和服务器上的哪些游戏记录，以及怎么关闭或删除它。
+keywords: 统计, 游戏统计, 游戏时长, 玩了多久, 连续天数, 挖掘方块数, 服务器, 追踪, 关闭统计, 删除统计
 needs: accounts
 ---
-Portal 会用你的 [Portal 账户](/help/portal-account)记下你的游戏情况，为你展示你在 Minecraft 里的这一年。新账户一开始就是开启的。你随时可以关掉它，或者删除已经保存的内容。
+Portal 会用你的 [Portal 账户](/help/portal-account)记下你的游戏情况。[你的个人资料](/help/your-profile)上的时长和数字就来自这里。新账户一开始就是开启的。你随时可以关掉它，或者删除已经保存的内容。
 
 ## 会记录什么
 
@@ -19,7 +19,7 @@ Portal 会用你的 [Portal 账户](/help/portal-account)记下你的游戏情�
 
 绝不记录世界名称、种子、坐标或聊天内容。
 
-这些你都可以在这个网站上看到。Portal 的管理员也能看到，用来查明某个东西为什么出问题：[隐私页面](/privacy)写明了管理员能看到什么，以及每次查看是如何被记录下来的。
+在[你的账户页面](/account)上点 **Download my data**（下载我的数据），就能把这些全部存成一个文件。Portal 的管理员也能看到，用来查明某个东西为什么出问题：[隐私页面](/privacy)写明了管理员能看到什么，以及每次查看是如何被记录下来的。
 
 {{#release.asksHelp}}你用了 Portal 的哪些功能、你的电脑是什么样的、游戏启动得怎么样，以及什么崩溃了，都不在其中。它们属于[帮助 Portal 变得更好](#help-make-portal-better)，那是另外单独的一项选择。
 
@@ -35,20 +35,10 @@ Portal 会用你的 [Portal 账户](/help/portal-account)记下你的游戏情�
 
 想让某个实例不带这个助手，在那个实例的设置里打开 **不使用 Portal 代理**。统计关闭时，每个实例都不会带它。
 
-## 页面上显示什么
-
-- **Time played**（游戏时长）、**Sessions**（游戏时段）的次数、你的 **Longest sitting**（最长的一次），以及 **Longest streak**（最长连续天数）。
-- **Through the year**（全年）：每天一个方格，按玩得少到玩得多深浅不同。
-- **When you play**（你什么时候玩）：你在一周中的哪几天、一天中的哪些时段玩得最多。
-- **What you played**（你玩了什么），以及 **Minecraft versions**（Minecraft 版本）和 **Mod loaders**（Mod 加载器），各自按时长排列。
-- **In the game**（游戏中）：游戏自己的计数器，把你那一年玩过的世界加在一起。
-
-在[你的年度回顾](/stats)打开它。你需要先登录：参见[你的 Portal 账户](/help/portal-account#sign-in-to-the-website)。
-
 ## 关闭或开启
 
 - **在启动器里：** **设置**，然后 {{^release.asksHelp}}**Portal 账户**{{/release.asksHelp}}{{#release.asksHelp}}**账户**{{/release.asksHelp}}，然后 **保留我的游戏统计**。
-- **在这个网站上：** [你的账户页面](/account)上 **Privacy**（隐私）下的 **Play statistics**（游戏统计），或者[你的年度回顾](/stats)页面底部的按钮。
+- **在这个网站上：** [你的账户页面](/account)上 **Privacy**（隐私）下的 **Play statistics**（游戏统计）。
 {{#release.asksStatistics}}- **安装时：** 在安装程序的 **选项** 里关闭 **游戏统计**，或者在完整安装程序的组件页面上取消勾选 **Play statistics**。这样，Portal 第一次登录时就会在你的账户上关闭它，在发送任何东西之前。{{/release.asksStatistics}}
 
 关闭它会停止记录，而且关闭期间，账户服务会拒绝接收任何关于你游戏情况的内容。到目前为止收集到的内容会一直保留，直到你删除它。
@@ -61,7 +51,7 @@ Portal 只会在首次设置时问你一次，而且不会替你预先选好。�
 
 处理器和显卡的型号可以单独关掉：用紧挨在下面的 **Name my processor and graphics card**（注明我的处理器和显卡型号）。如果你在 Portal 开始询问这些型号之前就同意了，在你打开这个开关之前，它们不会发送。
 
-这项选择和你的游戏统计没有关系：两者可以只开其中一个。不开它，你的年度回顾里就看不出哪些游戏时段崩溃过。你随时可以再关掉它：之后不会再发送任何内容，以前发送过的会立即删除。
+这项选择和你的游戏统计没有关系：两者可以只开其中一个。你随时可以再关掉它：之后不会再发送任何内容，以前发送过的会立即删除。
 
 - **在启动器里：** **设置**，然后 **账户**，然后 **帮助 Portal 变得更好**。
 - **在这个网站上：** [你的账户页面](/account)上 **Privacy**（隐私）下的 **Help make Portal better**（帮助 Portal 变得更好）。
@@ -70,6 +60,6 @@ Portal 只会在首次设置时问你一次，而且不会替你预先选好。�
 
 {{/release.asksHelp}}## 删除已收集的内容
 
-在[你的年度回顾](/stats)页面底部点 **Delete my statistics**（删除我的统计），或者在启动器的 {{^release.asksHelp}}**Portal 账户**{{/release.asksHelp}}{{#release.asksHelp}}**账户**{{/release.asksHelp}} 设置里点 **移除我的统计**。到目前为止收集到的每一年都会被删除，而且无法撤销。{{#release.asksHelp}}为帮助 Portal 变得更好而发送的内容也会一起删除。如果那一项还开着，你的启动器不久后会再次发送你的电脑是什么样的。{{/release.asksHelp}}开关决定是否保存新的统计，所以想停止，也要把它关掉。
+在[你的账户页面](/account)的 **Your data**（你的数据）下点 **Delete my statistics**（删除我的统计），或者在启动器的 {{^release.asksHelp}}**Portal 账户**{{/release.asksHelp}}{{#release.asksHelp}}**账户**{{/release.asksHelp}} 设置里点 **移除我的统计**。到目前为止收集到的每一年都会被删除，而且无法撤销。{{#release.asksHelp}}为帮助 Portal 变得更好而发送的内容也会一起删除。如果那一项还开着，你的启动器不久后会再次发送你的电脑是什么样的。{{/release.asksHelp}}开关决定是否保存新的统计，所以想停止，也要把它关掉。
 
 删除整个账户也会删除你的统计。参见[下载或删除你的账户数据](/help/account-data)。

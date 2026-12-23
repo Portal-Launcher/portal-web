@@ -1,11 +1,11 @@
-title: Your year: play statistics
+title: Play statistics
 seo: Your Minecraft Statistics in Portal Launcher
 section: Your game
-description: What Portal keeps about your play, in your worlds and on servers, how to see your year on the website, and how to turn it off or delete it.
-keywords: statistics, stats, year in review, wrapped, play time, hours played, streak, blocks mined, servers, tracking, turn off statistics, delete statistics
+description: What Portal keeps about your play, in your worlds and on servers, and how to turn it off or delete it.
+keywords: statistics, stats, play time, hours played, streak, blocks mined, servers, tracking, turn off statistics, delete statistics
 needs: accounts
 ---
-Portal keeps a record of your play with your [Portal account](/help/portal-account) and shows you your year in Minecraft. A new account starts with it on. You can turn it off, or delete what was kept, whenever you like.
+Portal keeps a record of your play with your [Portal account](/help/portal-account). The hours and numbers on [your profile](/help/your-profile) come from it. A new account starts with it on. You can turn it off, or delete what was kept, whenever you like.
 
 ## What is recorded
 
@@ -18,7 +18,7 @@ Portal keeps a record of your play with your [Portal account](/help/portal-accou
 
 Never world names, seeds, coordinates or chat.
 
-You can see all of it on this website. So can Portal's admin, to find out why something breaks: the [privacy page](/privacy) says what the admin sees and how each look is written down.
+**Download my data** on [your account page](/account) gives you all of it in one file. Portal's admin can see it too, to find out why something breaks: the [privacy page](/privacy) says what the admin sees and how each look is written down.
 
 {{#release.asksHelp}}Which Portal features you use, what kind of PC you have, how games start and what crashed are not part of this. They are [Help make Portal better](#help-make-portal-better), a choice of its own.
 
@@ -34,20 +34,10 @@ Realms are not counted yet.
 
 To leave the helper out of one instance, turn on **No Portal agent** in that instance's settings. With statistics off, it is left out of every instance.
 
-## What the page shows
-
-- **Time played**, the number of **Sessions**, your **Longest sitting** and your **Longest streak** of days in a row.
-- **Through the year**: one square for each day, shaded from less play to more.
-- **When you play**: which weekdays and hours you play most.
-- **What you played**, with **Minecraft versions** and **Mod loaders**, each by time.
-- **In the game**: the game's own counters, added up from the worlds you played that year.
-
-Open it at [your year](/stats). You need to be signed in: see [Your Portal account](/help/portal-account#sign-in-to-the-website).
-
 ## Turn it off or on
 
 - **In the launcher:** **Settings**, then {{^release.asksHelp}}**Portal account**{{/release.asksHelp}}{{#release.asksHelp}}**Account**{{/release.asksHelp}}, then **Keep my play statistics**.
-- **On this website:** **Play statistics** on [your account page](/account), under **Privacy**, or the button at the bottom of [your year](/stats).
+- **On this website:** **Play statistics** on [your account page](/account), under **Privacy**.
 {{#release.asksStatistics}}- **While installing:** turn off **Play statistics** in the installer's **Options**, or clear **Play statistics** on the full installer's **Components** page. Portal then turns them off on your account the first time it signs in, before anything is sent.{{/release.asksStatistics}}
 
 Turning it off stops the recording, and the account service refuses anything about your play while it is off. What was gathered so far is kept until you delete it.
@@ -60,7 +50,7 @@ Portal asks this once, during setup, with nothing chosen for you. If you set Por
 
 The names of your processor and graphics cards can be turned off alone, with **Name my processor and graphics card** right below. If you said yes before Portal asked for those names, they are not sent until you turn that on.
 
-It has nothing to do with your play statistics: either can be on without the other. Without it, your year does not know which sessions crashed. Turn it off again whenever you like: nothing more is sent, and what was sent before is deleted at once.
+It has nothing to do with your play statistics: either can be on without the other. Turn it off again whenever you like: nothing more is sent, and what was sent before is deleted at once.
 
 - **In the launcher:** **Settings**, then **Account**, then **Help make Portal better**.
 - **On this website:** **Help make Portal better** on [your account page](/account), under **Privacy**.
@@ -69,6 +59,6 @@ An account from before Portal asked had one switch for both, and goes on with wh
 
 {{/release.asksHelp}}## Delete what was gathered
 
-Press **Delete my statistics** at the bottom of [your year](/stats), or **Remove my statistics** in the launcher's {{^release.asksHelp}}**Portal account**{{/release.asksHelp}}{{#release.asksHelp}}**Account**{{/release.asksHelp}} settings. Every year gathered so far is removed, and this cannot be undone.{{#release.asksHelp}} What helping make Portal better sent goes too. While that is on, your launcher sends what kind of PC you have again soon after.{{/release.asksHelp}} The switch decides whether new statistics are kept, so turn it off as well to stop.
+Press **Delete my statistics** under **Your data** on [your account page](/account), or **Remove my statistics** in the launcher's {{^release.asksHelp}}**Portal account**{{/release.asksHelp}}{{#release.asksHelp}}**Account**{{/release.asksHelp}} settings. Every year gathered so far is removed, and this cannot be undone.{{#release.asksHelp}} What helping make Portal better sent goes too. While that is on, your launcher sends what kind of PC you have again soon after.{{/release.asksHelp}} The switch decides whether new statistics are kept, so turn it off as well to stop.
 
 Deleting your whole account removes your statistics too. See [Download or delete your account data](/help/account-data).

@@ -47,7 +47,7 @@ export const byCode = (code) => LANGS.find((l) => l.code === code);
 // stay English. So do the pages whose script writes whole sentences of its own, and would answer in English under a
 // translated heading: the invite page (its server puts the pack's name into the English), the status page, and the
 // guide that reads a crash log. The 404 page is made from the words in site.json, so it has no page file to translate.
-export const ENGLISH_ONLY = ["signin", "account", "stats", "admin", "join", "status", "fix-minecraft-modpack-crash"];
+export const ENGLISH_ONLY = ["signin", "connect", "account", "stats", "admin", "join", "status", "fix-minecraft-modpack-crash"];
 export const FROM_WORDS = ["404"];
 // What a translation's head may change. The rest (css, js, ld, body, needs, crumb and so on) is how the page is built,
 // and always comes from the English, so a change there reaches every language at once.
