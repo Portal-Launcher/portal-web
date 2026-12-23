@@ -19,8 +19,8 @@ export default {
   // functions in api/microsoft do what the launcher does, so it is on wherever accounts are.
   // PORTAL_MICROSOFT=0 hides it.
   microsoft: process.env.PORTAL_MICROSOFT !== "0",
-  // Worlds friends keep going together. Turn this on (PORTAL_SHARED_WORLDS=1) in the deploy that goes with the launcher
-  // release that has them: it shows their guide, and what /privacy says about them.
+  // Worlds friends keep going together: their guide, and what /privacy says about them. The build turns this on by
+  // itself once a release after 2.2.0 is out. PORTAL_SHARED_WORLDS=1 shows it earlier, 0 hides it.
   sharedWorlds: process.env.PORTAL_SHARED_WORLDS === "1",
   // Their second part, a world waiting in somebody's own Google Drive. PORTAL_GOOGLE_DRIVE=1 once a released launcher
   // offers it. Google reads /privacy before that, so it may be on a little earlier. It needs the line above.
