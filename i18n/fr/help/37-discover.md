@@ -1,8 +1,8 @@
-source: 73155eb6
+source: be64ba61
 title: Découvrir, créateurs et avis
 section: Mods et packs
 description: Ce que montre la page d’accueil de Découvrir et pourquoi, comment suivre les personnes qui font ce que vous aimez, et comment marchent les notes.
-keywords: découvrir, page d’accueil, en hausse, tendances, nouveaux packs de mods, modpacks, recommandé, collections, suivre, créateur, auteur, avis, note, étoiles, recommander, signaler un avis, répondre, à quoi jouer, discover, review
+keywords: découvrir, page d’accueil, en hausse, tendances, nouveaux packs de mods, modpacks, recommandé, collections, suivre, créateur, auteur, avis, note, évaluer les mods, étoiles, recommander, pouce levé, signaler un avis, répondre, à quoi jouer, discover, review
 needs: accounts
 ---
 Ouvrez **Découvrir**. La recherche et les filtres sont en haut et marchent comme ils l’ont toujours fait. En dessous, tant que vous ne cherchez rien, se trouve une page d’accueil, nouvelle chaque jour.
@@ -24,13 +24,18 @@ Personne n’est informé que vous le suivez. Vous n’avez pas besoin de compte
 
 ## Notes et avis
 
-« Recommandé par 8 joueurs sur 10 » veut dire que, parmi toutes les personnes sur Portal qui y ont joué et ont répondu, huit sur dix ont adoré ou aimé. La note apparaît dès que dix joueurs ont répondu. Avant cela, Portal dit qu’ils sont trop peu nombreux, et montre ce qu’il y a à lire.
+« Recommandé par 8 joueurs sur 10 » veut dire que, parmi toutes les personnes sur Portal qui y ont joué et ont répondu, huit sur dix le recommandent. La note apparaît dès que dix joueurs ont répondu. Avant cela, Portal dit qu’ils sont trop peu nombreux, et montre ce qu’il y a à lire.
 
-Pour évaluer quelque chose, jouez-y d’abord une demi-heure. Ouvrez ensuite sa page dans Découvrir et choisissez **Avis**, ou ouvrez le menu sur la page de l’instance elle-même et choisissez **Qu’en avez-vous pensé ?** Vous choisissez **J’ai adoré**, **J’ai aimé** ou **Pas pour moi**, et pouvez ajouter jusqu’à trois mots et quelques lignes. Vous pouvez modifier ou retirer votre avis quand vous voulez.
+Pour évaluer quelque chose, jouez-y d’abord une demi-heure. Il y a deux réponses, **Je recommande** et **Je ne recommande pas**, et vous pouvez ajouter jusqu’à trois mots et quelques lignes. Vous pouvez changer votre réponse ou la retirer quand vous voulez. Vous pouvez la donner :
+
+- sur la page du pack ou du mod dans Découvrir, sous **Avis**
+- à côté de chaque mod, dans la liste des mods d’une instance
+- pour toute une instance à la fois : ouvrez sa liste de mods et appuyez sur **Évaluer les mods**
+- dans l’**Aperçu** d’une instance : après une partie, il vous interroge sur deux choses que vous n’avez pas encore évaluées, une fois par semaine au plus
 
 **C’est vous qui décidez qui le lit** : tout le monde, vos amis, ou personne. Une réponse que personne ne peut lire compte quand même dans la note. Votre temps de jeu n’apparaît à côté que pour les personnes qui peuvent voir vos heures sur votre profil.
 
-Les avis de vos amis et des personnes que vous suivez passent en premier.
+Les avis de vos amis et des personnes que vous suivez passent en premier. Quand un ami recommande quelque chose, son nom apparaît à côté, dans Découvrir et dans votre liste de mods. Tout ce que vous recommandez et que d’autres peuvent lire se trouve sur [votre profil](/help/your-profile).
 
 ## Si vous faites des packs ou des mods
 

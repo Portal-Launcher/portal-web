@@ -64,7 +64,7 @@ The **Wardrobe** on a profile shows the skins somebody was seen in, each with it
 - **Wear it**. It goes on your Minecraft account, and one press puts your own skin back on, also days later
 - **Keep it**, which puts a copy in [your own wardrobe](/help/wardrobe)
 
-Portal begins to note your skins on the day you show them, so older ones are missing at first. **Add my older skins** lists those your PC remembers, and only the ones you pick go on your profile. You can take any skin off again, and it doesn't come back by itself. **Skins you wore**, under **Who sees your profile** in Settings, decides who sees them. At **Only you**, Portal notes none.
+Portal begins to note your skins on the day you show them, so older ones are missing at first. **Add my older skins** lists those your PC remembers, and only the ones you pick go on your profile. You can take any skin off again, and it doesn't come back by itself. **Skins**, under **Who sees your profile** in Settings, decides who sees them (on this website it is called **Skins you wore**). At **Only you**, Portal notes none.
 
 ## Capes and names
 

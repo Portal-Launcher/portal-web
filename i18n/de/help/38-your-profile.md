@@ -1,13 +1,17 @@
-source: 0325c597
-title: Dein Profil, Abzeichen und deine Stunden insgesamt
+source: c509b1bb
+title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
-description: Was in deinem Profil steht, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du jemandem folgst, dich vergleichst, jemanden blockierst oder meldest.
-keywords: Profil, Profil bearbeiten, Spieler finden, Spieler suchen, Benutzername suchen, seit wann Minecraft, Kontoalter, Erstellungsdatum, Beschreibung, Bio, Rufname, Pronomen, Ort, Links, Abzeichen, Früher Unterstützer, Portal-Team, insgesamt, gespielte Stunden, gesamte Spielzeit, Spielzeit, AFK, abwesend, Umhänge, frühere Namen, NameMC, folgen, Follower, Statistiken vergleichen, gemeinsame Freunde, privates Profil, Stunden verbergen, blockieren, melden, profile, badge
+description: Was in deinem Profil steht, die Skins und Umhänge darin, das Gästebuch, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
+keywords: Profil, Profil bearbeiten, Spieler finden, Spieler suchen, Benutzername suchen, seit wann Minecraft, Kontoalter, Erstellungsdatum, Beschreibung, Bio, Rufname, Pronomen, Ort, Links, Abzeichen, Früher Unterstützer, Portal-Team, insgesamt, gespielte Stunden, gesamte Spielzeit, Spielzeit, AFK, abwesend, Umhänge, alte Skins, Skin-Verlauf, Skin kopieren, Skin tragen, Gästebuch, empfehlen, Link zum Profil, frühere Namen, NameMC, folgen, Follower, Statistiken vergleichen, gemeinsame Freunde, privates Profil, Stunden verbergen, blockieren, melden, profile, badge
 needs: accounts
 ---
 Klick unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um dein Profil zu sehen. Klick irgendwo in Portal auf das Gesicht oder den Namen von jemand anderem, um dessen Profil zu sehen.
 
 Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Was jemand für sich behält, bleibt verborgen, deshalb zeigt Portal für jemanden, der alles verbirgt, dieselbe Seite wie für jemanden, der nicht hier ist. Auf dieser Website findest du dein eigenes Profil auf [deiner Kontoseite](/account).
+
+Ein Profil hat bis zu vier Bereiche. **Übersicht** sagt, wer jemand ist, **Garderobe** zeigt, was die Person getragen hat, **Gespielt** ihre Pakete und Premieren und **Bewertungen**, was sie empfiehlt. Ein Bereich, in dem nichts ist, wird nicht angezeigt.
+
+Um jemandem dein Profil zu schicken, öffne das Menü neben den Schaltflächen und kopier den Link. Wer ihn öffnet, meldet sich zuerst an und sieht nur, was du ihm zeigst.
 
 ## Sag, wer du bist
 
@@ -18,6 +22,7 @@ Drück in Portal auf **Profil bearbeiten** oder auf [deiner Kontoseite](/account
 - deinen Ort: eine Stadt, ein Land oder einen Server
 - bis zu vier Dinge, die du gern machst
 - Links dazu, wo man dich sonst findet, etwa YouTube, Twitch oder Discord. Gib dort deinen Namen ein oder füg den Link ein
+- das Bild hinter dir: ein Ort, den Portal gemalt hat, oder ein Paket, das du spielst
 
 All das ist dir überlassen, und was du leer lässt, steht nicht auf deiner Seite. Andere Leute lesen es, also lass deinen vollen Namen, deine Adresse und deine Schule weg.
 
@@ -52,11 +57,27 @@ Ein Abzeichen sagt etwas Wahres über dich: dass du hier warst, als Portal neu w
 
 **Portal-Team** ist für Leute, die Portal machen oder sich darum kümmern, und alle können es sehen. Wenn jemand sagt, er sei von Portal, und dieses Abzeichen nicht hat, glaub ihm nicht.
 
+## Skins
+
+Die **Garderobe** in einem Profil zeigt die Skins, in denen jemand gesehen wurde, jeden mit dem Zeitraum. Drück auf einen, und die Figur trägt ihn. Im Profil von jemand anderem kannst du ihn in Portal dann:
+
+- **Anprobieren**, um dich darin neben der Person zu sehen
+- **Anziehen**. Er kommt auf dein Minecraft-Konto, und ein Klick zieht dir deinen eigenen Skin wieder an, auch noch Tage später
+- **Behalten**, das legt eine Kopie in [deine eigene Garderobe](/help/wardrobe)
+
+Portal merkt sich deine Skins ab dem Tag, an dem du sie zeigst, deshalb fehlen ältere am Anfang. **Meine älteren Skins hinzufügen** listet die auf, die dein PC sich gemerkt hat, und nur die, die du auswählst, kommen in dein Profil. Du kannst jeden Skin wieder herausnehmen, und er kommt nicht von selbst zurück. **Skins** (auf dieser Website **Skins you wore**) unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer sie sieht. Bei **Nur du** merkt sich Portal keine.
+
 ## Umhänge und Namen
 
 Deine Umhänge kommen von Minecraft selbst. Trag einen einmal, während du mit Portal spielst, und er kommt in dein Profil: So weiß Portal, dass er wirklich dir gehört. Bei jemandem, der Portal nicht benutzt, kann es nur den Umhang zeigen, den er gerade trägt.
 
 Mojang verrät niemandem mehr, welche Namen ein Konto früher hatte. Portal zeigt die, die es gesehen hat, seit du es benutzt. **Auf NameMC nachsehen** öffnet eine Seite in deinem Browser, und NameMC weiß dann, welchen Spieler du nachgesehen hast. Portal selbst fragt NameMC nichts.
+
+## Das Gästebuch
+
+Freunde können in deinem Profil einen Eintrag hinterlassen: bis zu 200 Zeichen, ohne Links. Selbst schreibst du einen in Portal, unten in der **Übersicht** eines Freundes. Die neuesten hundert bleiben.
+
+Du kannst jeden Eintrag in deinem eigenen Gästebuch entfernen und zurücknehmen, was du bei jemand anderem geschrieben hast. Wenn eine Freundschaft endet, verschwinden auch die Einträge, die ihr einander hinterlassen habt. Um dein Gästebuch zu schließen, stell **Gästebuch** in den Einstellungen auf **Nur du**.
 
 ## Seit wann du dabei bist
 
@@ -79,4 +100,4 @@ Wenn deine Zahlen nicht dabei sein sollen, stell sie in den Einstellungen auf **
 ## Wenn dich jemand belästigt
 
 - **Blockieren** beendet die Freundschaft, das Folgen und das Vergleichen. Keiner von euch sieht das Profil oder die Bewertungen des anderen. Die Person erfährt es nicht.
-- **Text melden** ist für das, was jemand in seinem Profil geschrieben hat. Der Besitzer von Portal liest jede Meldung, und die Person erfährt nicht, von wem sie kam. Haben drei Leute einen Text gemeldet, ist er verborgen, bis der Besitzer ihn gelesen hat.
+- **Melden** ist für das, was jemand in seinem Profil oder in einem Gästebuch geschrieben hat, und für einen Skin. Der Besitzer von Portal liest jede Meldung, und die Person erfährt nicht, von wem sie kam. Haben drei Leute einen Text oder einen Skin gemeldet, ist er in diesem Profil verborgen, bis der Besitzer ihn angesehen hat, und ein Eintrag in deinem eigenen Gästebuch, sobald du ihn meldest. Ein Skin, der zu weit geht, wird aus allen Profilen genommen.

@@ -1,4 +1,4 @@
-source: dad22388
+source: 59d3f99b
 title: Freundschaftsanfragen und Datenschutz
 seo: Freundschaftsanfragen und Blockieren - Portal Launcher
 section: Konten und Freunde
@@ -38,9 +38,15 @@ Wenn **Show friends what I'm doing** (Freunden zeigen, was ich mache) eingeschal
 
 Schalte den Schalter auf deiner Kontoseite unter **Privacy** (Datenschutz) aus, dann sehen Freunde das nicht.
 
+## In letzter Zeit, und Lust auf eine Runde
+
+**Freunde** in Portal zeigt, was deine Freunde in letzter Zeit gemacht haben: ein neuer Skin, etwas, das sie empfehlen, oder ein Eintrag in deinem Gästebuch. Dort steht nur, was sie Freunden zeigen.
+
+Wenn du Lust hast zu spielen, drück auf **Lust auf eine Runde?** und wähl ein Paket oder „Egal, welches Spiel“. Deine Freunde sehen es bis zu 12 Stunden lang, bis du anfängst zu spielen oder es zurücknimmst. Niemand bekommt eine Benachrichtigung. Ein Freund, der auf **Bin dabei** drückt, wird von selbst eingeladen, sobald du deine Welt für Freunde öffnest. Nimmst du es zurück, wird niemand eingeladen.
+
 ## Einen Freund entfernen
 
-Öffne das Menü in seiner Zeile und wähle **Remove friend** (Freund entfernen). Ihr seht einander nicht mehr online. Du kannst ihn später wieder hinzufügen.
+Öffne das Menü in seiner Zeile und wähle **Remove friend** (Freund entfernen). Ihr seht einander nicht mehr online, und was ihr euch gegenseitig ins Gästebuch geschrieben habt, ist endgültig weg. Du kannst ihn später wieder hinzufügen.
 
 ## Jemanden blockieren
 
