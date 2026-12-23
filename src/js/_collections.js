@@ -3,7 +3,7 @@
 import { ago, ask, h, hold, icon } from "./_dom.js";
 import { act, note as noteOn } from "./_account-kit.js";
 import { pic } from "./_packs.js";
-import { KIND, KINDS, coverAt, iconOf, keyOf, known, learn, nameOf, of, opened, poster } from "./_poster.js";
+import { KIND, KINDS, coverAt, iconOf, keyOf, known, learn, nameOf, of, opened, painted, poster } from "./_poster.js";
 import { sorting } from "./_sort.js";
 import upload from "../icons/image.svg";
 import plus from "../icons/plus.svg";
@@ -274,6 +274,8 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       const shown = { ...now, id: one.id, cover: signed(now.cover), by: one.by };
+      // until a cover is chosen it does not look as if one were; a published one without shows what launchers show
+      if (!now.cover && !one.out) shown.cover = painted(one);
       const fresh = view === "poster" ? poster(shown, { large: true }) : opened(shown);
       // a picture that is there already stays, and does not fade in again with every letter
       const there = [...look.querySelectorAll("img")];
@@ -618,9 +620,11 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
         if (!now.title.trim()) return (say("Give it a name first.", "bad"), title.focus());
         if (now.items.length < 3) return (say("It needs at least three projects.", "bad"), find.el.querySelector("input").focus());
         // the first picture of a mod is seldom one for a cover, so somebody chooses it. With no picture there, Portal paints one
-        if (!now.cover) (await pictures(), drawCovers());
+        const answered = now.cover || (await pictures());
+        drawCovers();
         const choice = covers.querySelector(".cur__cover");
         if (!now.cover && choice) return (say("Choose a cover first.", "bad"), choice.focus());
+        if (!answered) return say("The pictures did not load. Try again, or upload your own.", "bad");
         if (!same(now, before) || !one.id) await store();
         const sure = await ask({
           title: `Publish "${one.title}"?`,
@@ -724,14 +728,13 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     drawCovers();
     show();
   });
+  /** Asks for the pictures of what came without. False: nobody answered. */
   async function pictures() {
-    const ask = now.items.filter((it) => !of(it).pictures).map(keyOf);
-    if (ask.length)
-      learn(
-        (await call(`${base}/projects/look?ids=${ask.join(",")}`).catch(() => ({ projects: [] }))).projects.map(
-          ({ kind, line, ...it }) => it,
-        ),
-      );
+    const missing = now.items.filter((it) => !of(it).pictures).map(keyOf);
+    if (!missing.length) return true;
+    const got = await call(`${base}/projects/look?ids=${missing.join(",")}`).catch(() => null);
+    if (got) learn(got.projects.map(({ kind, line, ...it }) => it));
+    return !!got;
   }
   return box;
 }
