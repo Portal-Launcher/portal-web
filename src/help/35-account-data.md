@@ -5,7 +5,7 @@ description: Get everything Portal stores about your account in one file, delete
 keywords: delete account, close account, remove my data, erase, download my data, export my data, data request, gdpr, right to be forgotten, delete statistics, what is stored
 needs: accounts
 ---
-Everything here is on [your account page](/account), under **Your data**. You need to be signed in to the website: see [Your Portal account](/help/portal-account#sign-in-to-the-website).
+Everything here is on [your account page](/account#data), under **Your data**. You need to be signed in to the website: see [Your Portal account](/help/portal-account#sign-in-to-the-website).
 
 ## See what is stored
 

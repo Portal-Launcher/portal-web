@@ -444,7 +444,7 @@ const assets = {
 };
 // The help articles that also go out as step-by-step guides (schema.org HowTo)
 const HOWTO = ["install", "share-a-pack", "fix-a-crash"];
-const ACCOUNT_ONLY = ["css/app.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
+const ACCOUNT_ONLY = ["css/app.css", "css/account.css", "js/account.js", "js/admin.js", "js/signin.js", "js/stats.js"];
 // A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
 // With it in the address, those files can be kept by browsers for a year and still change.
 function stamps() {
@@ -1487,6 +1487,8 @@ function links() {
   };
   walk(dist);
   const ids = new Map([...pages].map(([u, html]) => [u, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+  // the parts of the account page are shown by its script, each at an address of its own
+  for (const part of ["profile", "edit", "friends", "settings"]) ids.get("/account")?.add(part);
   for (const [from, html] of pages)
     for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
       const href = m[1].replace(/&amp;/g, "&");

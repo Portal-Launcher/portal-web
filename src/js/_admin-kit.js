@@ -2,6 +2,8 @@
 // is made of. One rule for small counts holds for the whole page: a share of fewer than 50 is written as "3 of 16",
 // and a change is only called one when it is bigger than chance alone makes.
 import { ago, count, h, loader, span } from "./_dom.js";
+import { marks } from "./_badges.js";
+import { bust } from "./_figure.js";
 import { face } from "./_face.js";
 
 export const DAY = 864e5;
@@ -364,7 +366,7 @@ export const tally = (rows, show) =>
 
 export const BAD = new Set(["Suspended", "May not write"]);
 // one person in a list: the whole line opens them
-export const row = (p, { size = "s", words, side, tags = [], label }) =>
+export const row = (p, { size = "s", words, side, tags = [], label, has = [] }) =>
   h(
     "li",
     {},
@@ -375,11 +377,31 @@ export const row = (p, { size = "s", words, side, tags = [], label }) =>
       h(
         "span",
         { class: "prow__main" },
-        h("strong", { class: "as-written" }, p.name || "No name"),
+        h("strong", { class: "as-written" }, p.name || "No name", marks(has)),
         ...tags.filter(Boolean).map((t) => h("em", { class: BAD.has(t) ? "is-bad" : null }, t)),
         words && h("span", {}, words),
       ),
       side && h("span", { class: "prow__side" }, side),
+    ),
+  );
+// somebody as a picture with what they are doing: for the few who are here now
+export const card = (p, { words, more, side, tags = [], has = [] }) =>
+  h(
+    "li",
+    {},
+    h(
+      "a",
+      { class: "hereabout", href: `#person/${p.id}` },
+      bust(p),
+      h(
+        "span",
+        { class: "hereabout__say" },
+        h("strong", { class: "as-written" }, p.name || "No name", marks(has)),
+        h("span", { class: "as-written" }, words),
+        more && h("small", {}, more),
+        ...tags.filter(Boolean).map((t) => h("em", { class: BAD.has(t) ? "is-bad" : null }, t)),
+        side && h("small", { class: "hereabout__side" }, side),
+      ),
     ),
   );
 export { ago, count, span };

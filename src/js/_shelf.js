@@ -65,7 +65,7 @@ async function name(list) {
       return; // the IDs are shown instead
     }
 }
-const button = (text, run, more = {}) => {
+export const button = (text, run, more = {}) => {
   const b = h("button", { class: "btn btn--sm", type: "button", ...more }, text);
   b.addEventListener("click", hold(b, run));
   return b;
@@ -80,8 +80,8 @@ const small = (svg, label, run, more = {}) => {
   return b;
 };
 // a label over its field
-const field = (label, input) => h("label", { class: "pick__field" }, h("span", {}, label), input);
-const input = (value, more = {}) => {
+export const field = (label, input) => h("label", { class: "pick__field" }, h("span", {}, label), input);
+export const input = (value, more = {}) => {
   const e = h("input", { class: "field", autocomplete: "off", ...more });
   e.value = value ?? "";
   return e;
