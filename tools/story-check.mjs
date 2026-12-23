@@ -132,6 +132,8 @@ let bad = 0;
 const check = (ok, what) => {
   if (!ok) bad++;
   console.log((ok ? "  ok    " : "  FAIL  ") + what);
+  // GitHub shows this beside the check, without its log
+  if (!ok && process.env.GITHUB_ACTIONS) console.log(`::error title=Story::${what}`);
 };
 await send("Runtime.enable");
 await send("Page.enable");
