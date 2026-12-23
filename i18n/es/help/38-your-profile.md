@@ -1,4 +1,4 @@
-source: 37b6dd4f
+source: 1c6a4ba1
 title: Tu perfil, tus skins y tus horas totales
 section: Cuentas y amigos
 description: Qué hay en tu perfil, las skins y las capas que muestra, el libro de visitas, quién puede ver cada parte, cómo se cuentan tus horas totales y cómo comparar, bloquear o denunciar.
@@ -34,7 +34,7 @@ En **Editar perfil**, pulsa **Conectar** junto a un sitio. Se abre en tu navegad
 
 - Arrastra las cuentas para ordenarlas, o usa las flechas del teclado.
 - Desactiva una para mantenerla conectada sin mostrarla.
-- Desconéctala, y desaparece de Portal.
+- Desconéctala, y desaparece de tu perfil.
 
 Portal guarda el nombre y el número de la cuenta, y nada con lo que pueda entrar en ella. Si cambias de nombre allí, conéctala otra vez.
 

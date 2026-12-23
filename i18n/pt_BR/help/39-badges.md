@@ -1,4 +1,4 @@
-source: bac70192
+source: 003a8398
 title: Todas as insígnias, e como ganhar cada uma
 section: Contas e amigos
 description: Todas as insígnias do Portal, o que cada uma significa, quais você pode ganhar, quais só a equipe do Portal dá e como escolher as do seu perfil.
@@ -44,4 +44,4 @@ Quem vê as suas insígnias é uma escolha à parte: abra as Configurações, no
 
 ## Quando uma insígnia vai embora
 
-A equipe do Portal pode retirar uma insígnia, por exemplo quando ela foi dada por engano. Se você excluir a sua conta do Portal, as suas insígnias vão junto. **Apoio desde o início** depende de quando a sua conta foi criada, então uma conta nova talvez não a receba de novo.
+Uma insígnia dada por engano é removida. Se você excluir a sua conta do Portal, as suas insígnias vão junto. **Apoio desde o início** depende de quando a sua conta foi criada, então uma conta nova talvez não a receba de novo.

@@ -1,4 +1,4 @@
-source: bac70192
+source: 003a8398
 title: Alle Abzeichen, und wie du sie bekommst
 section: Konten und Freunde
 description: Alle Abzeichen auf Portal, wofür jedes ist, welche du dir selbst holen kannst, welche nur das Portal-Team vergibt und wie du die auswählst, die in deinem Profil stehen.
@@ -44,4 +44,4 @@ Wer deine Abzeichen sieht, ist eine eigene Auswahl: Öffne die Einstellungen, in
 
 ## Wenn ein Abzeichen verschwindet
 
-Das Portal-Team kann ein Abzeichen zurücknehmen, zum Beispiel wenn es aus Versehen vergeben wurde. Wenn du dein Portal-Konto löschst, verschwinden deine Abzeichen mit ihm. **Früher Unterstützer** richtet sich danach, wann dein Konto angelegt wurde, ein neues Konto bekommt es also vielleicht nicht wieder.
+Ein Abzeichen, das aus Versehen vergeben wurde, wird entfernt. Wenn du dein Portal-Konto löschst, verschwinden deine Abzeichen mit ihm. **Früher Unterstützer** richtet sich danach, wann dein Konto angelegt wurde, ein neues Konto bekommt es also vielleicht nicht wieder.

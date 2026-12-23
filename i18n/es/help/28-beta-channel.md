@@ -1,4 +1,4 @@
-source: 6a8f146d
+source: 8e76e019
 title: Recibir las versiones nuevas antes
 seo: Versiones anticipadas de Portal Launcher
 section: Hazlo tuyo
@@ -12,15 +12,16 @@ Algunas versiones de Portal se prueban antes de que las reciba todo el mundo. Po
 Con la {{#accounts}}[insignia Tester](/help/badges){{/accounts}}{{^accounts}}insignia Tester{{/accounts}} en tu cuenta:
 
 1. Abre **Ajustes** y luego **General**.
-2. En **Actualizaciones**, abre **Versiones anticipadas** y elige una opción.
+2. En **Versiones anticipadas**, activa lo que quieras.
 
-| Opción | Qué recibes |
+| Interruptor | Qué recibes |
 |---|---|
-| **Solo versiones terminadas** | Lo que recibe todo el mundo. Así se empieza. |
 | **Todas las versiones anticipadas** | Cada prueba nueva, trate de lo que trate. |
 | Una prueba por su nombre | Solo las versiones de esa prueba, hasta que esté terminada. |
 
-Una prueba solo está en la lista mientras dura.
+Al principio todos los interruptores están apagados y recibes lo mismo que los demás. Una prueba solo aparece mientras dura.
+
+Puedes activar más de una prueba. Portal usa una sola versión a la vez, así que recibes la que haya salido la última.
 
 ## Antes de probar una
 
@@ -30,7 +31,7 @@ Si encuentras un problema, [cuéntalo](/help/get-help), e incluye la versión qu
 
 ## Volver atrás
 
-Pon **Versiones anticipadas** en **Solo versiones terminadas**. Sigues con la versión que tienes hasta que salga una terminada más nueva, y entonces recibes esa. Para dejarla enseguida, abre **Elegir otra versión** en el mismo sitio y elige una terminada.
+Apaga todos los interruptores de **Versiones anticipadas**. Sigues con la versión que tienes hasta que salga una terminada más nueva, y entonces recibes esa. Para dejarla enseguida, abre **Elegir otra versión** en **Actualizaciones** y elige una terminada.
 
 Cuando acaba una prueba, su versión terminada te llega sola.
 

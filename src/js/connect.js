@@ -4,6 +4,7 @@ import { api, hinted, shaped } from "./_api.js";
 import { $, $$, h, hold } from "./_dom.js";
 import { face } from "./_face.js";
 import { siteName } from "./_life.js";
+import { siteMark } from "./_site-marks.js";
 
 // The ticket works once and for a few minutes. It is taken out of the address bar before anything else.
 const said = location.hash.slice(1),
@@ -64,6 +65,7 @@ async function pick() {
           "label",
           {},
           box,
+          h("i", { class: "found__site" }, siteMark(one.site)),
           h(
             "span",
             {},

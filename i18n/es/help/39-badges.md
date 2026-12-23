@@ -1,4 +1,4 @@
-source: bac70192
+source: 003a8398
 title: Todas las insignias y cómo conseguirlas
 section: Cuentas y amigos
 description: Todas las insignias de Portal, para qué es cada una, cuáles puedes ganar, cuáles solo da el equipo de Portal y cómo elegir las de tu perfil.
@@ -44,4 +44,4 @@ Quién ve tus insignias se elige por separado: abre los ajustes, en Portal o [en
 
 ## Cuando una insignia se va
 
-El equipo de Portal puede retirar una insignia, por ejemplo cuando se dio por error. Si eliminas tu cuenta de Portal, tus insignias se van con ella. **Apoyo desde el principio** depende de cuándo se creó tu cuenta, así que puede que una cuenta nueva no la reciba otra vez.
+Una insignia que se dio por error se quita. Si eliminas tu cuenta de Portal, tus insignias se van con ella. **Apoyo desde el principio** depende de cuándo se creó tu cuenta, así que puede que una cuenta nueva no la reciba otra vez.

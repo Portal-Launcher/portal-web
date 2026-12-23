@@ -1,4 +1,4 @@
-source: 37b6dd4f
+source: 1c6a4ba1
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, o livro de visitas, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -34,7 +34,7 @@ Em **Editar perfil**, aperte **Conectar** ao lado de um site. Ele abre no seu na
 
 - Arraste as contas para colocá-las em ordem, ou use as setas do teclado.
 - Desligue uma para deixá-la conectada sem mostrar.
-- Desconecte, e ela some do Portal.
+- Desconecte, e ela some do seu perfil.
 
 O Portal guarda o nome e o número da conta, e nada que permita entrar nela. Se você mudar de nome lá, conecte de novo.
 

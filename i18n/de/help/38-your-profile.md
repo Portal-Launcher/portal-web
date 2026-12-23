@@ -1,4 +1,4 @@
-source: 37b6dd4f
+source: 1c6a4ba1
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, das Gästebuch, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -34,7 +34,7 @@ Drück unter **Profil bearbeiten** neben einer Seite auf **Verbinden**. Sie öff
 
 - Zieh die Konten in die Reihenfolge, die du willst, oder nimm die Pfeiltasten.
 - Schalte eines aus, um es verbunden zu lassen, ohne es zu zeigen.
-- Trenne es, und es ist aus Portal verschwunden.
+- Trenne es, und es ist aus deinem Profil verschwunden.
 
 Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich dort anmelden könnte. Wenn du dort deinen Namen änderst, verbinde es noch einmal.
 

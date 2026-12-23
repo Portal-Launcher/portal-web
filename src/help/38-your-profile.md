@@ -33,7 +33,7 @@ Under **Edit profile**, press **Connect** beside a site. It opens in your browse
 
 - Drag the accounts to put them in order, or use the arrow keys.
 - Turn one off to keep it connected without showing it.
-- Disconnect it, and it is gone from Portal.
+- Disconnect it, and it is gone from your profile.
 
 Portal keeps the name and number of the account, and no way to sign in to it. If you change your name there, connect it again.
 

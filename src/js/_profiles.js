@@ -25,10 +25,10 @@ const SEES = { everyone: "Everybody can read it", friends: "Only their friends c
 const ABOUT = {
   early: "Portal was new and they were already here. Everybody with an account from before the day you choose has it.",
   staff:
-    "Someone who makes or looks after Portal. Players trust whoever wears it, so it is only given by hand, one person at a time. It shows to everybody, whatever that person hides.",
+    "Someone who makes or looks after Portal. Players trust whoever wears it, so you give it one person at a time. It shows to everybody, whatever that person hides.",
   years: "Comes by itself a year after somebody joined, with one candle more every year. There is nothing to give.",
   creator:
-    "They ask for it, and Modrinth says whether one of their projects has more than 10,000 downloads. Give it by hand to somebody who publishes elsewhere.",
+    "They ask for it, and Modrinth says whether one of their projects has more than 10,000 downloads. You can also give it to somebody who publishes elsewhere.",
   maker: "Somebody whose code, art or words became a part of Portal.",
   guide: "Somebody who helps other players with Portal, again and again.",
   bugs: "Somebody whose report got a bug fixed.",
@@ -572,7 +572,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             ? `Give ${name} to ${people(will.gain)}?`
             : `Change the day to ${day(before)}?`,
         body: [
-          `Everybody whose account was made before ${day(before)} has it then: ${people(will.people)}.`,
+          `Everybody whose account was made before ${day(before)} has it then${both.length ? "" : `: ${people(will.people)}`}.`,
           written(`${both.length ? `${both.join(" and ")}. ` : ""}${ahead ? "Everybody who joins before that day gets it too. " : ""}`),
         ],
         yes: will.lose || !will.gain ? "Change it" : "Give it to them",
