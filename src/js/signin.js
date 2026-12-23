@@ -24,7 +24,7 @@ const done = () => {
     after = sessionStorage.getItem("portal-after") ?? "";
     sessionStorage.removeItem("portal-after");
   } catch {}
-  location.replace(next === "/account" && /^#person\/[0-9a-f]{32}(\/[a-z]+)?$/.test(after) ? next + after : next);
+  location.replace(next === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(after) ? next + after : next);
 };
 const down = (e) => {
   $("[data-down-title]").textContent = titleOf(e);

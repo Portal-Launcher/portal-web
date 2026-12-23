@@ -1,32 +1,15 @@
 // The admin page's Discover section: what the owner puts on Discover's front page by hand, what rises tomorrow, the
 // reviews somebody reported, and who may answer reviews as a maker. Everything else on that page makes itself.
 import { $, $$, ago, ask, clock, count, h, hold, icon } from "./_dom.js";
+import { told as told_ } from "./_account-kit.js";
 import { choose, parts } from "./_admin-kit.js";
+import { collections } from "./_admin-collections.js";
 import { face } from "./_face.js";
 import down from "../icons/arrow-down.svg";
 import up from "../icons/arrow-up.svg";
 import gone from "../icons/trash-2.svg";
 
 const KINDS = { modpack: "Modpacks", mod: "Mods", resourcepack: "Resource packs", shader: "Shaders", datapack: "Data packs" };
-// The collections that are part of the launcher (launcher/discover/FrontPicks.cpp), so one can be taken off the page.
-const OWN = {
-  modpack: {
-    "slow-days": "Slow days",
-    "one-story": "One story to follow",
-    gears: "Gears and rails",
-    "lights-off": "Leave the light on",
-    "still-minecraft": "Still Minecraft",
-  },
-  mod: {
-    "bigger-world": "A world worth walking",
-    "at-home": "Make it a home",
-    "sound-and-air": "Close your eyes",
-    company: "Better company",
-  },
-  shader: { "light-touch": "Pretty on a small PC", moods: "Another mood" },
-  resourcepack: { "same-but-new": "The same, and somehow new", alive: "Everything moves" },
-  datapack: { "no-mods": "A new world without a mod" },
-};
 const ANSWERS = { 3: "Loved it", 2: "Liked it", 1: "Not for me" };
 const WHYS = {
   rude: "Rude or hateful",
@@ -294,186 +277,6 @@ function leadCard() {
   );
 }
 
-// ---- collections ----
-function collectionForm(one, isNew) {
-  const body = one.body,
-    title = input(body.title === "-" ? "" : body.title, { maxlength: 80, placeholder: "Slow days" }),
-    text = input(body.text, { maxlength: 400, placeholder: "What they have in common, in a sentence" }),
-    by = input(body.by, { maxlength: 40, placeholder: "Your name" }),
-    d = dates(one),
-    rows = h("div", { class: "pick__list" }),
-    covers = h("div", { class: "pick__covers", role: "group", "aria-label": "Its picture" }),
-    wrong = said();
-  let cover = body.cover ?? "";
-  const chosen = (body.items ?? []).map((it) => ({ ...it }));
-  // Every picture its projects have, to choose one from. With none chosen the first project's stands for it.
-  const drawCovers = () => {
-    const all = [...new Set(chosen.flatMap((it) => told.get(keyOf(it))?.pictures ?? []))];
-    if (cover && !all.includes(cover)) all.unshift(cover);
-    covers.replaceChildren(
-      ...all.map((src, i) => {
-        const b = h(
-          "button",
-          {
-            type: "button",
-            class: "pick__cover",
-            "aria-pressed": String(src === cover),
-            "aria-label": `Picture ${i + 1} of ${all.length}`,
-          },
-          h("img", { src, alt: "", width: 160, height: 90, loading: "lazy", referrerpolicy: "no-referrer" }),
-        );
-        b.addEventListener("click", () => {
-          cover = src === cover ? "" : src;
-          for (const other of $$(".pick__cover", covers)) other.setAttribute("aria-pressed", String(other === b && cover !== ""));
-        });
-        return b;
-      }),
-      all.length ? "" : h("p", { class: "empty" }, "The pictures of its projects show up here to choose from."),
-    );
-  };
-  const draw = () => {
-    rows.replaceChildren(
-      ...chosen.map((it, i) => {
-        const line = input(it.line, { maxlength: 140, placeholder: "What it is, in a few words", "aria-label": `Line for ${nameOf(it)}` });
-        line.addEventListener("input", () => (it.line = line.value));
-        const move = (by) => async () => {
-          chosen.splice(i + by, 0, chosen.splice(i, 1)[0]);
-          draw();
-          $$(".pick__item", rows)[i + by]?.querySelector(".field")?.focus();
-        };
-        return h(
-          "div",
-          { class: "pick__item" },
-          picture(it),
-          h("div", {}, h("strong", {}, nameOf(it)), line),
-          small(up, `Move ${nameOf(it)} up`, move(-1), { disabled: i === 0 }),
-          small(down, `Move ${nameOf(it)} down`, move(1), { disabled: i === chosen.length - 1 }),
-          small(gone, `Take ${nameOf(it)} out`, async () => {
-            chosen.splice(i, 1);
-            draw();
-          }),
-        );
-      }),
-      chosen.length < 3
-        ? h("p", { class: "empty" }, `A collection shows once it has three. ${chosen.length ? `This one has ${chosen.length}.` : ""}`)
-        : "",
-    );
-    drawCovers();
-  };
-  draw();
-  const save = async () => {
-    if (!title.value.trim()) {
-      wrong.textContent = "Give the collection a name.";
-      return title.focus();
-    }
-    await put("collection", one.id, {
-      title: title.value,
-      text: text.value,
-      by: by.value,
-      cover,
-      items: chosen,
-      from: d.from.value,
-      to: d.to.value,
-    }).catch((e) => (wrong.textContent = e.message));
-  };
-  return [
-    field("Name", title),
-    field("What it is", text),
-    field("Picked by", by),
-    rows,
-    finder(
-      "Find a project for this collection",
-      (it) => {
-        chosen.push({ site: it.site, id: it.id, line: "" });
-        draw();
-      },
-      "",
-      (it) => chosen.some((there) => keyOf(there) === keyOf(it)),
-    ),
-    h("div", { class: "pick__field" }, h("span", {}, "Its picture"), covers),
-    d.row,
-    wrong,
-    h(
-      "div",
-      { class: "card__go" },
-      button("Save", save, { class: "btn btn--sm btn--primary" }),
-      button(isNew ? "Never mind" : "Take down", () => (isNew ? page() : drop("collection", one.id).catch(() => {}))),
-    ),
-  ];
-}
-function collectionCard() {
-  const own = OWN[kind] ?? {},
-    hidden = (one) => own[one.id] && !(one.body.items ?? []).length;
-  const mine = of("collection").filter((one) => !hidden(one));
-  const list = h("div", { class: "insts" });
-  list.replaceChildren(
-    ...mine.map((one) =>
-      h(
-        "div",
-        { class: "pick__row", "data-item": `collection:${one.id}` },
-        choice(one, `${one.body.title} (${(one.body.items ?? []).length})`, null, collectionForm(one, false)),
-        mine.length > 1 ? order("collection", mine, one) : null,
-      ),
-    ),
-    ...(mine.length ? [] : [h("p", { class: "empty" }, "None of your own yet.")]),
-  );
-  const ready = Object.entries(own).filter(([id]) => !mine.some((one) => one.id === id));
-  return h(
-    "section",
-    { class: "card" },
-    h(
-      "div",
-      { class: "card__bar" },
-      h("h2", {}, "Collections"),
-      button("New collection", async () => {
-        const one = { id: fresh(), kind, what: "collection", body: { items: [], by: mine[0]?.body.by ?? "" } };
-        const made = choice(one, "New collection", null, collectionForm(one, true), true);
-        $(".empty", list)?.remove();
-        list.prepend(made);
-        $(".field", made).focus();
-      }),
-    ),
-    h(
-      "p",
-      { class: "muted fine" },
-      "Three projects or more with something in common, each with a line that says why. The first three are on the front page, the rest one step further.",
-    ),
-    list,
-    ready.length
-      ? h(
-          "div",
-          { class: "gap" },
-          h("h3", {}, "Part of the launcher"),
-          ...ready.map(([id, title]) => {
-            const off = of("collection").some((one) => one.id === id);
-            const sw = h("button", {
-              class: "switch",
-              type: "button",
-              role: "switch",
-              "aria-checked": String(!off),
-              "aria-label": `Show ${title}`,
-            });
-            sw.addEventListener(
-              "click",
-              hold(sw, () => (off ? drop("collection", id) : put("collection", id, { title: "", items: [] })).catch(() => {})),
-            );
-            return h(
-              "div",
-              { class: "opt" },
-              h(
-                "div",
-                {},
-                h("strong", {}, title),
-                h("span", {}, off ? "Off the page" : "Comes after yours. The launcher's own take turns, one step each day"),
-              ),
-              sw,
-            );
-          }),
-        )
-      : null,
-  );
-}
-
 // ---- a creator worth knowing ----
 function creatorCard() {
   const box = h("div", {}),
@@ -613,13 +416,9 @@ async function page() {
   items = got.items;
   state = got;
   for (const list of [got.now?.[kind], got.next?.[kind]]) learn((list ?? []).filter((one) => !told.has(keyOf(one))));
-  await name(
-    of("lead")
-      .map((one) => one.body)
-      .concat(of("collection").flatMap((one) => one.body.items ?? [])),
-  );
+  await name(of("lead").map((one) => one.body));
   if (view !== "page") return;
-  body.replaceChildren(leadCard(), collectionCard(), creatorCard(), risingCard());
+  body.replaceChildren(leadCard(), creatorCard(), risingCard());
 }
 
 // ---- reviews ----
@@ -632,7 +431,7 @@ async function reviews() {
   const decide = (one, choice, sure) => async () => {
     if (sure && !(await ask(sure))) return;
     try {
-      await call(`/admin/reviews/${one.id}`, { method: "PATCH", body: { what: choice } });
+      await call(`/admin/reviews/${one.id}`, { method: "PATCH", body: { what: choice, changed: one.changed, reply_at: one.reply_at } });
       changed();
       await reviews();
     } catch {}
@@ -864,13 +663,35 @@ async function makers() {
   );
 }
 
-const counted = (n) => badge("discover", n, "reported");
-const VIEWS = { page, reviews, makers };
+// what waits in two of the parts, told together in the menu
+const waits_ = { reviews: 0, collections: 0 };
+const counted = (n, where = "reviews") => {
+  waits_[where] = n;
+  badge("discover", waits_.reviews + waits_.collections, "reported");
+};
+let cols = null,
+  rest = "",
+  about = null;
+const VIEWS = {
+  page,
+  reviews,
+  makers,
+  collections: () => (rest ? cols.one(body, rest, about) : cols.all(body)),
+  weeks: () => cols.weeks(body),
+};
 
 /** The section, with an address for each part of it: #discover, #discover/page/mod, #discover/reviews, #discover/makers. */
 export function shelf(use) {
   ({ call, changed, badge } = use);
   const { box, title, waits } = use;
+  about = { note: told_, title };
+  const again = () => VIEWS[view]().catch(() => {});
+  cols = collections({
+    call,
+    me: () => ({ id: use.mine(), name: use.person() }),
+    reload: () => (changed(), again()),
+    counted: (n) => counted(n, "collections"),
+  });
   const top = h("div", { class: "pick__bar" });
   body = h("div", { class: "picks" });
   box.append(top, body);
@@ -885,8 +706,21 @@ export function shelf(use) {
       go: "Read them",
     };
   });
+  waits.push(async () => {
+    const n = new Set((await call("/admin/collections", { quiet: [404] })).reports.map((r) => r.collection)).size;
+    counted(n, "collections");
+    return {
+      n,
+      words: `${count(n)} ${n === 1 ? "collection was" : "collections were"} reported.`,
+      href: "#discover/collections",
+      go: "Look at them",
+    };
+  });
   return {
     async open([part = "page", which = "modpack"], { again } = {}) {
+      rest = part === "collections" && which !== "modpack" ? which : "";
+      // somebody at work in the editor is not interrupted by the page reading itself anew
+      if (again && (rest || body.querySelector(".wk__plan"))) return;
       view = Object.hasOwn(VIEWS, part) ? part : "page";
       kind = Object.hasOwn(KINDS, which) ? which : "modpack";
       title("Discover");
@@ -896,6 +730,8 @@ export function shelf(use) {
           "Parts of Discover",
           [
             ["#discover", "Front page"],
+            ["#discover/collections", "Collections"],
+            ["#discover/weeks", "Weeks"],
             ["#discover/reviews", "Reviews"],
             ["#discover/makers", "Makers"],
           ],

@@ -54,6 +54,8 @@ export async function api(path, opts = {}) {
 }
 async function call(path, { method = "GET", body } = {}) {
   let r, text;
+  // a picture goes as it is, everything else as JSON
+  const file = body instanceof Blob;
   // a call that gets no answer in twelve seconds counts as not reached, so no page waits forever. One that broke off
   // halfway counts the same: it is not an empty answer.
   try {
@@ -61,8 +63,8 @@ async function call(path, { method = "GET", body } = {}) {
       method,
       credentials: "include",
       signal: AbortSignal.timeout(12000),
-      headers: body === undefined ? {} : { "content-type": "application/json" },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: body === undefined ? {} : { "content-type": file ? body.type : "application/json" },
+      body: body === undefined || file ? body : JSON.stringify(body),
     });
     text = await r.text();
   } catch {
@@ -119,7 +121,7 @@ export function me(must = false, fresh = false) {
 }
 /** Somebody sent them the address of a profile, and they sign in first: it opens after (signin.js). For this tab only. */
 function keepPlace() {
-  if (location.pathname === "/account" && /^#person\/[0-9a-f]{32}(\/[a-z]+)?$/.test(location.hash))
+  if (location.pathname === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(location.hash))
     try {
       sessionStorage.setItem("portal-after", location.hash);
     } catch {}

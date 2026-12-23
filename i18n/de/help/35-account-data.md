@@ -1,4 +1,4 @@
-source: a0051edf
+source: d0397b3f
 title: Deine Kontodaten herunterladen oder löschen
 seo: Deine Portal-Launcher-Daten herunterladen oder löschen
 section: Hilfe und Sicherheit
@@ -35,7 +35,7 @@ Das Löschen entfernt auch, was du gesendet hast, um Portal besser zu machen. So
 2. Lies, was dort steht. Gib zur Bestätigung deinen Minecraft-Namen ein.
 3. Drück noch einmal auf **Delete my account** (Mein Konto löschen).
 
-Das entfernt deine Freunde, dein Profil, deine Bewertungen, deine synchronisierten Einstellungen und deine Statistiken, überall und sofort. Es lässt sich nicht rückgängig machen.
+Das entfernt deine Freunde, dein Profil, deine Bewertungen, deine Sammlungen, deine synchronisierten Einstellungen und deine Statistiken, überall und sofort. Es lässt sich nicht rückgängig machen.
 
 ## Was das Löschen nicht berührt
 
