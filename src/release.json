@@ -1,31 +1,31 @@
 {
-  "version": "2.2.0",
-  "tag": "2.2.0",
-  "date": "2026-12-20",
-  "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/tag/2.2.0",
+  "version": "2.3.0",
+  "tag": "2.3.0",
+  "date": "2026-12-23",
+  "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/tag/2.3.0",
   "setup": {
-    "name": "PortalLauncher-Setup-2.2.0.exe",
-    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.2.0/PortalLauncher-Setup-2.2.0.exe",
-    "size": 159076647,
-    "digest": "sha256:ac4e5d61ab7891032a20f073173d84d5706d3a27bc7f95635c9c167656e9f212"
+    "name": "PortalLauncher-Setup-2.3.0.exe",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.3.0/PortalLauncher-Setup-2.3.0.exe",
+    "size": 173435089,
+    "digest": "sha256:550ccf4a87b5114873ee650811460e5001019c6e366396e40a22f52f8df0aa38"
   },
   "zip": {
-    "name": "PortalLauncher-Windows-MSVC-2.2.0.zip",
-    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.2.0/PortalLauncher-Windows-MSVC-2.2.0.zip",
-    "size": 156173584,
-    "digest": "sha256:4a6124577eeeb645ef8957a988dbd5863c57e073e7c06aa681fc60c099283c14"
+    "name": "PortalLauncher-Windows-MSVC-2.3.0.zip",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.3.0/PortalLauncher-Windows-MSVC-2.3.0.zip",
+    "size": 170526920,
+    "digest": "sha256:76da92722e942c2ea5caa6eb260cd0fa2b1e2dac695960439764b0e94b7da3f3"
   },
   "dmg": {
-    "name": "PortalLauncher-macOS-2.2.0.dmg",
-    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.2.0/PortalLauncher-macOS-2.2.0.dmg",
-    "size": 249349321,
-    "digest": "sha256:d22dc860e7222da3ce18587ec85afd39678f23ce7ae8740126c9be6b0c4dd920"
+    "name": "PortalLauncher-macOS-2.3.0.dmg",
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.3.0/PortalLauncher-macOS-2.3.0.dmg",
+    "size": 280575483,
+    "digest": "sha256:c44218744926490e9a1d19e68ab7d62d2224b7a4f118ea7afe720fce2103ab06"
   },
   "appimage": {
     "name": "PortalLauncher-Linux-x86_64.AppImage",
-    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.2.0/PortalLauncher-Linux-x86_64.AppImage",
-    "size": 232440120,
-    "digest": "sha256:93214158f701323875377708321b087cd30b04c55feabb2e82457e3e7c58eee4"
+    "url": "https://github.com/Portal-Launcher/PortalLauncher/releases/download/2.3.0/PortalLauncher-Linux-x86_64.AppImage",
+    "size": 271049016,
+    "digest": "sha256:be598d59e72aa7a8f66779fae857aedf8e297021903f814f5184269c18247fa1"
   },
   "mac": true,
   "linux": true
