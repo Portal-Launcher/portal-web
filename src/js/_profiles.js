@@ -25,7 +25,7 @@ const SEES = { everyone: "Everybody can read it", friends: "Only their friends c
 const ABOUT = {
   early: "Portal was new and they were already here. Everybody with an account from before the day you choose has it.",
   staff:
-    "Someone who makes or looks after Portal. Players trust whoever wears it, so you give it one person at a time. It shows to everybody, whatever that person hides.",
+    "Someone who makes or looks after Portal. Owners and admins have it by themselves, and only an owner can give it to anybody else. It shows to everybody, whatever that person hides.",
   years: "Comes by itself a year after somebody joined, with one candle more every year. There is nothing to give.",
   creator:
     "They ask for it, and Modrinth says whether one of their projects has more than 10,000 downloads. You can also give it to somebody who publishes elsewhere.",
@@ -511,13 +511,20 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
       h(
         "li",
         {},
-        h("a", { class: "prow", href: `#person/${g.id}` }, who(g), h("span", { class: "prow__side" }, `Since ${date(g.at)}`)),
-        press(
-          "Remove",
-          tried(() => badges.take(one, g)),
-          "btn btn--sm btn--quiet",
-          { "aria-label": `Remove the badge from ${g.name || "somebody who left"}` },
+        h(
+          "a",
+          { class: "prow", href: `#person/${g.id}` },
+          who(g),
+          h("span", { class: "prow__side" }, g.team ? "On the team" : `Since ${date(g.at)}`),
         ),
+        g.team || one.fixed
+          ? null
+          : press(
+              "Remove",
+              tried(() => badges.take(one, g)),
+              "btn btn--sm btn--quiet",
+              { "aria-label": `Remove the badge from ${g.name || "somebody who left"}` },
+            ),
       );
     // the day decides who is early; one person more or less is a matter for that person's page
     const byDay = one.how === "rule";
@@ -531,7 +538,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         h("h2", {}, nameOf(one.id)),
         h("p", { class: "bit__about" }, ABOUT[one.id] ?? "This page has no words for this badge yet. Players see it by its own name."),
         one.how === "rule" ? everybody(one, rule, tried, wrong) : null,
-        byDay ? null : [h("div", { class: "bg__by" }, h("h3", {}, "Who has it"), form)],
+        byDay ? null : [h("div", { class: "bg__by" }, h("h3", {}, "Who has it"), one.fixed ? null : form)],
         wrong,
         byDay ? null : has.length ? h("ul", { class: "bg__list" }, has.map(line)) : empty("Nobody has it."),
         !byDay && one.total > has.length
