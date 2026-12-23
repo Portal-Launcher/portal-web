@@ -453,6 +453,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     const file = put.files[0];
     put.value = "";
     if (!file) return;
+    say("");
     try {
       const made = await cropped(file);
       if (!made) return;
@@ -577,7 +578,15 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   const failed = (e) => {
     say(e.message, "bad");
     if (e.code === "changed_meanwhile")
-      said.append(" ", act("Open the newest version", null, discard, "link"), " ", act("Save mine instead", null, mineInstead, "link"));
+      said.append(
+        h(
+          "span",
+          { class: "cur__ways" },
+          act("Open the newest version", null, discard, "link"),
+          " ",
+          act("Save mine instead", null, mineInstead, "link"),
+        ),
+      );
   };
   save.addEventListener(
     "click",
