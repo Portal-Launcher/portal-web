@@ -21,10 +21,20 @@ const BEFORE = {
   closed: "closed because the text was gone",
 };
 const SEES = { everyone: "Everybody can read it", friends: "Only their friends can read it", nobody: "Nobody but them can read it" };
+// what each is for, as whoever gives it needs to know it; what players read is on /help/badges
 const ABOUT = {
   early: "Portal was new and they were already here. Give it to everybody with an account from before a day, or by hand.",
   staff:
     "Someone who makes or looks after Portal. Players trust whoever wears it, so it is only given by hand, one person at a time. It shows to everybody, whatever that person hides.",
+  years: "Comes by itself a year after somebody joined, with one candle more every year. There is nothing to give.",
+  creator:
+    "They ask for it, and Modrinth says whether they made a mod or a pack everybody can see. Give it by hand to somebody who publishes elsewhere.",
+  maker: "Somebody whose code, art or words became a part of Portal.",
+  guide: "Somebody who helps other players with Portal, again and again.",
+  bugs: "Somebody whose report got a bug fixed.",
+  words: "Somebody who translated Portal, or made a translation better.",
+  tester: "Somebody who tried new versions first and said what broke. Not given before the first public test round.",
+  lock: "Somebody who found a weak spot and told only you, so it could be fixed.",
 };
 const written = (text) => `${text} This is written to the log.`;
 const wrongLine = () => h("p", { class: "note-line is-bad", role: "alert" });
@@ -358,10 +368,14 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         {},
         h("h2", {}, nameOf(one.id)),
         h("p", { class: "bit__about" }, ABOUT[one.id] ?? "This page has no words for this badge yet. Players see it by its own name."),
-        one.byHand ? null : everybody(one, rule, tried, wrong),
-        h("div", { class: "bg__by" }, h("h3", {}, one.byHand ? "Who has it" : "By hand"), form),
+        one.how === "rule" ? everybody(one, rule, tried, wrong) : null,
+        one.how === "years" ? null : h("div", { class: "bg__by" }, h("h3", {}, one.byHand ? "Who has it" : "By hand"), form),
         wrong,
-        has.length ? h("ul", { class: "bg__list" }, has.map(line)) : empty(one.byHand ? "Nobody has it." : "Nobody was given it by hand."),
+        one.how === "years"
+          ? null
+          : has.length
+            ? h("ul", { class: "bg__list" }, has.map(line))
+            : empty(one.byHand ? "Nobody has it." : "Nobody was given it by hand."),
         taken.length ? [h("h3", { class: "bg__off" }, "Taken back"), h("ul", { class: "bg__list" }, taken.map(line))] : null,
         one.total > given.length ? h("p", { class: "bit__about" }, `The latest ${count(given.length)} of ${count(one.total)}.`) : null,
       ),

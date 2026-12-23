@@ -1,10 +1,12 @@
 title: Your profile, badges and lifetime hours
 section: Accounts and friends
 description: What is on your profile, who can see each part, how your lifetime hours are counted, and how to follow, compare, block or report somebody.
-keywords: profile, edit profile, description, bio, pronouns, location, social links, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
+keywords: profile, edit profile, find a player, look up a player, search username, joined minecraft, account age, creation date, description, bio, pronouns, location, social links, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
 needs: accounts
 ---
-Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs. On this website it is [your account page](/account).
+Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs.
+
+To look somebody up, open the search and type their Minecraft name. Everybody with a Minecraft account can be found, also when they never used Portal: you see their skin and cape, and can ask to be friends or follow them. What they keep to themselves stays hidden, so Portal shows the same page for somebody who hides everything and somebody who isn't here. On this website it is [your account page](/account).
 
 ## Say who you are
 
@@ -43,7 +45,11 @@ With a controller Portal can't read, a long quiet counts as neither: on Windows 
 
 ## Badges
 
-Portal gives badges and nobody can give one to themselves. **Early supporter** is for people who were here when Portal was new. **Staff** is for people who make or look after Portal, and everybody can see it. If somebody says they are from Portal and has no staff badge, don't believe them.
+A badge says something true about you: that you were here when Portal was new, that you make mods, that you found a bug. Only Portal gives them. Press **Badges** on your own page to choose the five that show and to see all the others.
+
+[Every badge, and how to get it](/help/badges)
+
+**Staff** is for people who make or look after Portal, and everybody can see it. If somebody says they are from Portal and has no staff badge, don't believe them.
 
 ## Capes and names
 
@@ -51,9 +57,13 @@ Your capes come from Minecraft itself. Wear one once while you play with Portal,
 
 Mojang no longer tells anybody which names an account had. Portal shows the ones it has seen since you began to use it. **Look up on NameMC** opens a page in your browser, and NameMC then knows which player you looked up. Portal asks NameMC nothing itself.
 
+## When you joined
+
+Your profile can say since when you play Minecraft and since when you are on Portal. Mojang tells Portal the first only about yourself, when you are signed in, so it is there for people who use Portal and for nobody else. Who sees both is one choice, under **Edit**, and people who aren't your friends see the month and not the day.
+
 ## Follow somebody
 
-**Follow** is for people who aren't your friends. You see what they made public, such as their reviews, and nothing more. They can see who follows them and can remove anybody.
+**Follow** is for people who aren't your friends. You see what they made public, such as their reviews, and nothing more. You can follow anybody; if they show nothing, there is nothing to see until they do. They can see who follows them and can remove anybody.
 
 ## Compare
 

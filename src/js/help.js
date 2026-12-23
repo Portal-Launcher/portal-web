@@ -74,3 +74,19 @@ for (const a of document.querySelectorAll("a.helpshot[data-light]"))
   a.addEventListener("click", () => {
     if (document.documentElement.dataset.theme === "light") a.href = a.dataset.light;
   });
+
+// A badge in the badge guide: pressing it fetches its pictures once, and turns it round.
+for (const b of document.querySelectorAll("[data-badge]")) {
+  let spin = null;
+  b.addEventListener("click", async () => {
+    b.setAttribute("aria-busy", "true");
+    try {
+      const { turner } = await import("./_turn.js");
+      spin ??= turner(b, b.dataset.badge);
+      (await spin)();
+    } catch {
+      spin = null; // it stays the picture it is, and the next press tries again
+    }
+    b.removeAttribute("aria-busy");
+  });
+}

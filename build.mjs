@@ -1122,6 +1122,12 @@ export async function run() {
           return esc(text);
         },
         image({ href, text }) {
+          // a badge, in a table of them: pressing it turns it round (src/js/help.js)
+          const badge = href.match(/^badge:(\w+)$/)?.[1];
+          if (badge) {
+            if (!existsSync(join(src, `static/badges/${badge}-turn.webp`))) throw new Error(`${a.slug} asks for a badge called ${badge}`);
+            return `<button class="bdg__art" type="button" data-badge="${badge}" aria-label="${esc(text)}"><img src="/static/badges/${badge}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></button>`;
+          }
           if (!images[href]) throw new Error(`${a.slug} asks for a picture called ${href}`);
           return `<a class="shot helpshot" href="/img/${href}.webp"${images[href + "-light"] ? ` data-light="/img/${href}-light.webp"` : ""} aria-label="${esc(sayer(L)("help.full"))}">${picture(href, { alt: text, sizes: "(max-width: 900px) 92vw, 720px" })}</a>`;
         },
@@ -1145,6 +1151,15 @@ export async function run() {
           return `<aside class="note">${this.parser.parse(tokens)}</aside>\n`;
         },
         table(t) {
+          // badges are a list to look at: the picture, its name, what it is for, how it is had
+          const badge = t.rows[0]?.[0].tokens[0]?.href?.match(/^badge:/);
+          if (badge)
+            return `<ul class="bdgs">${t.rows
+              .map((r) => {
+                const [art, name, what, how] = r.map((c) => this.parser.parseInline(c.tokens));
+                return `<li class="bdg" id="${r[0].tokens[0].href.slice(6)}">${art}<div><h3>${name}</h3><p class="bdg__for">${what}</p><p class="bdg__how"><span class="sr">${this.parser.parseInline(t.header[3].tokens)}: </span>${how}</p></div></li>`;
+              })
+              .join("")}</ul>\n`;
           return `<div class="table"><table><thead><tr>${t.header.map((c) => `<th>${this.parser.parseInline(c.tokens)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n`;
         },
       },
@@ -1466,6 +1481,7 @@ export async function run() {
 }
 
 // Every link from one page of the site to another has to land: on a page that exists, and on a heading that exists.
+const DRAWN = ["profile", "edit", "friends", "settings"];
 function links() {
   const pages = new Map(),
     bad = [];
@@ -1499,7 +1515,8 @@ function links() {
               .replace(/^\/$/, "")
           : from;
       if (path && !pages.has(to) && !existsSync(join(dist, path.split("?")[0]))) bad.push(`${from || "/"} -> ${href}`);
-      else if (hash && pages.has(to) && !ids.get(to).has(hash) && !hash.includes("="))
+      // the account page's own parts are drawn by its script (src/js/account.js)
+      else if (hash && pages.has(to) && !(to === "/account" && DRAWN.includes(hash)) && !ids.get(to).has(hash) && !hash.includes("="))
         bad.push(`${from || "/"} -> ${href} (no such heading)`);
     }
   return bad;

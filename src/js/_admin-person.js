@@ -244,11 +244,15 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
                   {},
                   is.how === "hand"
                     ? `Given ${ago(is.at)}`
-                    : is.how === "age"
-                      ? `Has it because their account is from before ${date(is.at)}`
-                      : is.how === "taken"
-                        ? `Taken back ${ago(is.at)}`
-                        : "Doesn't have it",
+                    : is.how === "asked"
+                      ? `Got it ${ago(is.at)}, when Modrinth said they made something`
+                      : is.how === "years"
+                        ? `Comes by itself: they joined ${date(is.at)}`
+                        : is.how === "age"
+                          ? `Has it because their account is from before ${date(is.at)}`
+                          : is.how === "taken"
+                            ? `Taken back ${ago(is.at)}`
+                            : "Doesn't have it",
                 ),
                 wrong,
               ),
