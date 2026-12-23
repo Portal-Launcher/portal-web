@@ -15,6 +15,7 @@ import { bust, stand } from "./_figure.js";
 import { thing } from "./_badges.js";
 import { editor } from "./_account-edit.js";
 import { complain, guestbook, hasWardrobe, reviews, wardrobe } from "./_account-looks.js";
+import { known as learnt, learn, poster } from "./_poster.js";
 import { packs as lookUp, pic } from "./_packs.js";
 import { FIRSTS, LIKES, SCENES, dayOf, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
 
@@ -448,6 +449,21 @@ export function profiles(box, use) {
   const nothing = (title, ...about) => h("div", { class: "nothing" }, h("h2", {}, title), about.length ? h("p", {}, ...about) : null);
   const plain = "Your Portal account is your Minecraft account.";
   const wordsIn = (p) => (p.words ? h("p", { class: "front__words", dir: "auto" }, p.words) : null);
+  /** The collections somebody made for Discover, each a way into it. */
+  function shelf(made) {
+    const grid = h("div", { class: "posters" });
+    const draw = () =>
+      grid.replaceChildren(...made.map((one) => poster(one, { tag: "a", by: false, props: { href: `#collection/${one.id}` } })));
+    learn(
+      made
+        .flatMap((one) => one.first)
+        .filter((it) => it.title)
+        .map(({ kind, ...it }) => it),
+    );
+    draw();
+    learnt(made.flatMap((one) => one.first)).then(draw);
+    return h("section", { class: "part" }, h("h2", {}, "Collections"), grid);
+  }
   // ---- the places of a profile ----
   /**
    * One thing at a time: who they are first, and what they wore, played and recommend each a press away. The address
@@ -460,7 +476,9 @@ export function profiles(box, use) {
       room = h("div", { class: "place" }),
       nav = h("nav", { class: "places", "aria-label": u.self ? "Your profile" : `Profile of ${p.name}` }),
       kept = {},
-      all = [];
+      all = [],
+      made = [],
+      use = u.self ? null : { api, note };
     const make = {
       overview: () => {
         const { first, last, bare } = front();
@@ -476,7 +494,17 @@ export function profiles(box, use) {
       },
       wardrobe: () => wardrobe(p, { ...u, api, note, id }),
       played: () => [played(p, u), known(p, u)],
-      reviews: () => [reviews(all)],
+      reviews: () => [
+        u.self
+          ? h(
+              "p",
+              { class: "place__go" },
+              h("a", { class: "link", href: "#reviews" }, "Edit your reviews and see what others think of them"),
+            )
+          : null,
+        reviews(all, { use }),
+      ],
+      collections: () => [shelf(made)],
     };
     // comes in once it was asked for, without moving what is above it
     const said = h("div", {}),
@@ -487,6 +515,7 @@ export function profiles(box, use) {
         hasWardrobe(p) && ["wardrobe", "Wardrobe"],
         (p.packs?.length || p.best?.length) && ["played", "Played"],
         all.length && ["reviews", "Reviews"],
+        made.length && ["collections", "Collections"],
       ].filter(Boolean);
     const show = (to, pressed) => {
       if (!there().some(([k]) => k === to)) to = "overview";
@@ -520,10 +549,18 @@ export function profiles(box, use) {
       (got) => {
         all.push(...(got.reviews ?? []).filter(mayRead));
         if (!all.length) return void (empty.hidden = false);
-        said.replaceChildren(...[reviews(all, { few: true, onAll: () => show("reviews", true) })].filter(Boolean));
+        said.replaceChildren(...[reviews(all, { few: true, use, onAll: () => show("reviews", true) })].filter(Boolean));
         wanted === "reviews" ? show("reviews") : menu();
       },
       () => void (empty.hidden = false),
+    );
+    // what a curator made for Discover. A service from before collections has none
+    api(`/people/${id}/collections`).then(
+      (got) => {
+        made.push(...(got.collections ?? []));
+        if (made.length) wanted === "collections" ? show("collections") : menu();
+      },
+      () => {},
     );
     return [nav, room];
   }

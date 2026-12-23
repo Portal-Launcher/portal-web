@@ -109,7 +109,7 @@ export const FIRSTS = {
   beacon: "First beacon",
   netherite: "First netherite",
 };
-// Badges by the name the service gives them, in its order. Years and guide are not given at the moment, and wait here with their models. One this page does not know yet still shows, by a plain mark.
+// Badges by the name the service gives them, in its order. Years is not given at the moment, and waits here with its model. One this page does not know yet still shows, by a plain mark.
 // The launcher says the same (launcher/qml/Portal/people/PeopleWords.js), and /help/badges has what each is for.
 const since = (when) => `Since ${when}`,
   here = (when) => `Here since ${when}`;
@@ -123,7 +123,7 @@ export const BADGES = {
   years: { name: "Years on Portal", says: "A candle for being here this long.", since: (when) => `Reached on ${when}` },
   creator: { name: "Creator", says: "Makes mods or packs that other people play.", since: (when) => `Creator since ${when}` },
   maker: { name: "Contributor", says: "Made a part of Portal: code, art or words.", since },
-  guide: { name: "Guide", says: "Helps other players when they are stuck.", since },
+  guide: { name: "Curator", says: "Makes collections for Discover.", since },
   bugs: { name: "Bug hunter", says: "Found a bug and helped get it fixed.", since },
   words: { name: "Translator", says: "Helped Portal speak another language.", since },
   tester: { name: "Tester", says: "Tries new versions of Portal before everybody else.", since },

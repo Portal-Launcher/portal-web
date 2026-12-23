@@ -1,7 +1,7 @@
 title: Every badge, and how to get it
 section: Accounts and friends
 description: All the badges on Portal, what each one is for, which you can earn, which only the Portal team gives, and how to choose the ones on your profile.
-keywords: badge, badges, badge guide, badge list, earn, unlock, get a badge, early supporter, staff, creator, contributor, translator, bug hunter, locksmith, tester, show badge, hide badge, pick badges
+keywords: badge, badges, badge guide, badge list, earn, unlock, get a badge, early supporter, staff, creator, contributor, translator, bug hunter, locksmith, tester, show badge, hide badge, pick badges, curator
 needs: accounts
 ---
 A badge says something true about somebody that Portal could check. None is for hours played, none is for sale, and none asks you to come back every day.
@@ -22,6 +22,7 @@ Nobody has to apply for these. Do the thing, and the badge follows.
 | ![Turn the Contributor badge round](badge:maker) | Contributor | Made a part of Portal: code, art or words. | Make something that becomes a part of Portal. Its code is [open to everybody](https://github.com/Portal-Launcher/PortalLauncher). |
 | ![Turn the Bug hunter badge round](badge:bugs) | Bug hunter | Found a bug and helped get it fixed. | Report a bug well enough that it gets fixed because of you. [Report one](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![Turn the Tester badge round](badge:tester) | Tester | Tries new versions of Portal before everybody else. | Help test Portal. With this badge you can choose [early versions](/help/beta-channel) in Settings. |
+| ![Turn the Curator badge round](badge:guide) | Curator | Makes collections for Discover. | The Portal team gives it to players who know what is good. With this badge you can [make collections](/help/discover#make-collections). |
 | ![Turn the Translator badge round](badge:words) | Translator | Helped Portal speak another language. | Translate Portal, or make a translation better. |
 | ![Turn the Locksmith badge round](badge:lock) | Locksmith | Found a weak spot and told us privately, so it could be fixed. | Find a way around Portal's security, and [tell only the Portal team](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 

@@ -1,6 +1,6 @@
 title: Your account
 description: Your Portal account: your profile, friends, privacy, signed-in devices and your data.
-css: app account
+css: app account collections
 js: account
 index: no
 needs: accounts
@@ -21,6 +21,9 @@ needs: accounts
 <div data-follows></div>
 <div class="fr__rest"><div data-outgoing></div><div data-imported></div><div data-blocked></div></div>
 </section>
+
+<section class="revs" data-panel="reviews" aria-labelledby="h-reviews" hidden></section>
+<section class="cols" data-panel="collections" aria-label="Collections" hidden></section>
 
 <section class="set" data-panel="settings" aria-labelledby="h-settings" hidden>
 <header class="me__top"><h1 id="h-settings" tabindex="-1">Settings</h1></header>

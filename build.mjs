@@ -1493,7 +1493,7 @@ export async function run() {
 }
 
 // Every link from one page of the site to another has to land: on a page that exists, and on a heading that exists.
-const DRAWN = ["profile", "edit", "friends", "settings"];
+const DRAWN = ["profile", "edit", "friends", "settings", "reviews", "collections"];
 function links() {
   const pages = new Map(),
     bad = [];
@@ -1516,7 +1516,7 @@ function links() {
   walk(dist);
   const ids = new Map([...pages].map(([u, html]) => [u, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
   // the parts of the account page are shown by its script, each at an address of its own
-  for (const part of ["profile", "edit", "friends", "settings"]) ids.get("/account")?.add(part);
+  for (const part of DRAWN) ids.get("/account")?.add(part);
   for (const [from, html] of pages)
     for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
       const href = m[1].replace(/&amp;/g, "&");

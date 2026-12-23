@@ -1,8 +1,8 @@
-source: 003a8398
+source: 0a0ef0a5
 title: 모든 배지와 받는 방법
 section: 계정과 친구
 description: Portal의 모든 배지가 각각 무엇을 뜻하는지, 직접 받을 수 있는 배지와 Portal 팀만 주는 배지는 무엇인지, 프로필에 보여 줄 배지를 고르는 방법이에요.
-keywords: 배지, 뱃지, 배지 안내, 배지 목록, 배지 종류, 배지 받는 법, 배지 얻는 법, 잠금 해제, 초기 서포터, 스태프, 제작자, 기여자, 번역가, 버그 사냥꾼, 자물쇠 장인, 테스터, 배지 보이기, 배지 숨기기, 배지 고르기, badge
+keywords: 배지, 뱃지, 배지 안내, 배지 목록, 배지 종류, 배지 받는 법, 배지 얻는 법, 잠금 해제, 초기 서포터, 스태프, 제작자, 기여자, 번역가, 버그 사냥꾼, 자물쇠 장인, 테스터, 배지 보이기, 배지 숨기기, 배지 고르기, badge, 큐레이터
 needs: accounts
 ---
 배지는 그 사람에 대한 사실, 그것도 Portal이 확인할 수 있었던 사실을 말해 줘요. 플레이 시간으로 주는 배지도, 파는 배지도, 매일 들어오라고 하는 배지도 없어요.
@@ -23,6 +23,7 @@ needs: accounts
 | ![기여자 배지 돌려 보기](badge:maker) | 기여자 | 코드, 그림, 글 등 Portal의 한 부분을 만들었어요. | Portal의 한 부분이 될 무언가를 만들어 주세요. Portal의 코드는 [모두에게 열려 있어요](https://github.com/Portal-Launcher/PortalLauncher). |
 | ![버그 사냥꾼 배지 돌려 보기](badge:bugs) | 버그 사냥꾼 | 버그를 찾고 고치는 데 도움을 줬어요. | 덕분에 고칠 수 있을 만큼 버그를 자세히 신고해 주세요. [버그 신고하기](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![테스터 배지 돌려 보기](badge:tester) | 테스터 | Portal의 새 버전을 누구보다 먼저 써 봐요. | Portal 테스트를 도와주세요. 이 배지가 있으면 설정에서 [미리 보기 버전](/help/beta-channel)을 고를 수 있어요. |
+| ![큐레이터 배지 돌려 보기](badge:guide) | 큐레이터 | 탐색에 나오는 모음을 만들어요. | 좋은 것을 잘 아는 플레이어에게 Portal 팀이 줘요. 이 배지가 있으면 [모음을 만들 수 있어요](/help/discover#make-collections). |
 | ![번역가 배지 돌려 보기](badge:words) | 번역가 | Portal이 다른 언어로도 말할 수 있게 도왔어요. | Portal을 번역하거나 기존 번역을 더 좋게 다듬어 주세요. |
 | ![자물쇠 장인 배지 돌려 보기](badge:lock) | 자물쇠 장인 | 보안 약점을 찾아 Portal 팀에만 알려 준 덕분에 고칠 수 있었어요. | Portal의 보안을 뚫는 방법을 찾아 [Portal 팀에만 알려 주세요](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 
