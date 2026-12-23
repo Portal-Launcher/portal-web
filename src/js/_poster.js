@@ -46,7 +46,7 @@ export const iconOf = (one, cls = "") => {
 };
 // Portal's own paintings, for a collection with no picture in it. Which one stays the same for the same collection.
 const SCENES = ["meadow-noon", "river-dusk", "snow-peaks", "cherry-spring", "village-evening", "hollow-woods", "brass-works", "red-canyon"];
-const painted = (one) => {
+export const painted = (one) => {
   const file = `${SCENES[[...String(one.id || "new")].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % SCENES.length]}-s.avif`;
   return `/scenes/${file}?v=${FILES.scenes?.[file] ?? ""}`;
 };
