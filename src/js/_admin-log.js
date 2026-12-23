@@ -21,6 +21,18 @@ export const ACTIONS = {
   agent_off_for: "Turned counting inside the game off for",
   shelf_put: "Changed Discover:",
   shelf_drop: "Took off Discover:",
+  collection_put: "Saved the collection",
+  collection_drop: "Deleted the collection",
+  collection_out: "Published or unpublished the collection",
+  collection_editor: "Changed who can edit the collection",
+  collection_maker: "Changed whose collection it is:",
+  collection_keep: "Kept the reported collection",
+  collection_off: "Took down the collection",
+  collection_allow: "Lets this collection be published again:",
+  collection_mute: "Stopped from writing, for a collection:",
+  week_plan: "Chose the collections of the week from",
+  week_clear: "Back to random for the week from",
+  week_draw: "Picked other collections for the week from",
   review_keep: "Kept the review by",
   review_clear: "Removed the words of a review by",
   review_remove: "Removed the review by",
@@ -91,6 +103,10 @@ export function log({ call, meet, known, note }) {
       ];
     if (a.action === "search" && !ID.test(a.target)) return [what, h("span", { class: "as-written" }, `“${a.target}”`)];
     const [first, ...rest] = a.target.split(" ");
+    if (a.action.startsWith("collection_")) {
+      const id = rest.at(-1) ?? first;
+      return [what, h("a", { class: "link", href: `#discover/collections/${id}` }, id), ID.test(first) ? account(first) : null];
+    }
     // a badge, then whose it is, or the day accounts have to be older than
     if (a.action.startsWith("badge_")) {
       const [to] = rest,

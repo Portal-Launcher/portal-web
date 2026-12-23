@@ -30,7 +30,7 @@ const ABOUT = {
   creator:
     "They ask for it, and Modrinth says whether one of their projects has more than 10,000 downloads. You can also give it to somebody who publishes elsewhere.",
   maker: "Somebody whose code, art or words became a part of Portal.",
-  guide: "Somebody who helps other players with Portal, again and again.",
+  guide: "Somebody who makes collections for Discover. They can make their own on the website from the moment they have it.",
   bugs: "Somebody whose report got a bug fixed.",
   words: "Somebody who translated Portal, or made a translation better.",
   tester:

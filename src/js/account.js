@@ -7,6 +7,8 @@ import { friends, lists, say } from "./_account-friends.js";
 import { profiles } from "./_account-profile.js";
 import { settings } from "./_account-settings.js";
 import { privacy } from "./_account-privacy.js";
+import { collections } from "./_account-collections.js";
+import { mine } from "./_account-reviews.js";
 import { meAt, meBar } from "./_me-bar.js";
 import { told } from "./_account-kit.js";
 
@@ -38,6 +40,8 @@ page = profiles($('[data-panel="profile"]'), {
   },
 });
 const set = settings(who, lists);
+const cols = collections($('[data-panel="collections"]'), { api, me: who, note: told, title });
+const revs = mine($('[data-panel="reviews"]'), { api, note: told });
 
 // ---- addresses ----
 // a part of the settings has an address too: help pages point at them
@@ -48,18 +52,31 @@ async function go(first = false) {
   const [name, id = "", place = ""] = decodeURIComponent(location.hash.slice(1)).split("/"),
     part = PARTS.includes(name),
     else_ = /^[0-9a-f]{32}$/.test(id) && (name === "person" || name === "compare") ? name : "",
-    now = name === "friends" ? "friends" : name === "settings" || part ? "settings" : "profile",
+    now =
+      name === "friends" || name === "reviews"
+        ? name
+        : name === "settings" || part
+          ? "settings"
+          : // whoever is no curator has nothing there, but can open a collection somebody published
+            (name === "collections" && who.curator) || (name === "collection" && id)
+            ? "collections"
+            : "profile",
     moved = at !== name + id;
   at = name + id;
   for (const p of $$("[data-panel]")) p.hidden = p.dataset.panel !== now;
   // somebody else's page is reached from friends, and belongs to them in the menu
-  meAt(else_ ? "friends" : now);
+  meAt(else_ ? "friends" : now === "collections" && !who.curator ? "" : now);
   if (now !== "profile") page.leave();
   if (moved && !part) scrollTo(0, 0);
   let doing;
   if (now === "friends") {
     title("Friends");
     doing = social.follows();
+  } else if (now === "reviews") {
+    title("Your reviews");
+    doing = revs.open();
+  } else if (now === "collections") {
+    doing = name === "collection" ? cols.one(id) : cols.open();
   } else if (now === "settings") {
     title("Settings");
     signedIn ??= set.open().catch(() => (signedIn = null));
