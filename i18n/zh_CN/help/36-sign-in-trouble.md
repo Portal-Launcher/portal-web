@@ -1,4 +1,4 @@
-source: a9e5434a
+source: 1f9b8a64
 title: 登录遇到问题
 seo: 在 Portal 里登录不了 Minecraft：解决办法
 section: 帮助与安全

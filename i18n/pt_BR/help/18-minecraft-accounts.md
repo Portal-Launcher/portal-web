@@ -1,4 +1,4 @@
-source: f01aefbd
+source: abd603a6
 title: Contas do Minecraft
 seo: Contas do Minecraft e modo offline no Portal Launcher
 section: Contas e amigos
@@ -11,7 +11,7 @@ O botão **Jogar** não abre o jogo sem uma conta que o tenha, e não oferece a 
 
 ## Fazer login
 
-1. Abra **Configurações**, depois **Contas**, e aperte **Adicionar conta**. A primeira abertura oferece a mesma coisa como **Login com a Microsoft**.
+1. Abra **Configurações**, depois **Conta**, e aperte **Adicionar conta**. A primeira abertura oferece a mesma coisa como **Login com a Microsoft**.
 2. O Portal mostra um código curto e abre a própria página da Microsoft no seu navegador.
 3. Digite o código lá e faça login na sua conta Microsoft.
 4. Volte ao Portal. Sua conta está lá, com o nome do seu jogador.
@@ -30,7 +30,7 @@ O botão de conta no pé da barra lateral mostra quem está logado. Quando não 
 
 ## Mais de uma conta
 
-Adicione cada uma do mesmo jeito. Depois, em **Configurações**, em **Contas**:
+Adicione cada uma do mesmo jeito. Depois, em **Configurações**, em **Conta**:
 
 - **Definir como padrão** escolhe a conta com que todas as instâncias abrem.
 - **Perguntar quem vai jogar a cada início** faz o Portal perguntar toda vez.
@@ -48,11 +48,11 @@ Se não der para falar com a Microsoft quando você apertar **Jogar**, o jogo ab
 
 Uma conta offline é um nome sem nenhum login por trás. Ela serve para jogar sozinho, numa LAN ou num servidor de teste que não verifica contas. Ela não consegue entrar em servidores comuns.
 
-O Portal só deixa você adicionar uma depois que uma conta Microsoft que tem o Minecraft estiver neste PC. Para adicionar, ligue **Configurações avançadas** no fim da lista de Configurações, depois use **Adicionar uma conta offline** em **Configurações**, em **Contas**. O nome pode ter até 16 caracteres.
+O Portal só deixa você adicionar uma depois que uma conta Microsoft que tem o Minecraft estiver neste PC. Para adicionar, ligue **Configurações avançadas** no fim da lista de Configurações, depois use **Adicionar uma conta offline** em **Configurações**, em **Conta**. O nome pode ter até 16 caracteres.
 
 ## O Modrinth é outra conta
 
-**Configurações**, em **Contas**, também tem **Fazer login com o Modrinth**. Essa é opcional e não tem nada a ver com ter o jogo. Ela serve para os [amigos](/help/friends) e os [packs compartilhados](/help/share-a-pack).
+**Configurações**, em **Conta**, também tem **Fazer login com o Modrinth**. Essa é opcional e não tem nada a ver com ter o jogo. Ela serve para os [amigos](/help/friends) e os [packs compartilhados](/help/share-a-pack).
 {{#accounts}}
 
 ## Sua conta do Portal

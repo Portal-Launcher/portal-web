@@ -1,4 +1,4 @@
-source: 4a368c2d
+source: 3676dba0
 title: Freunde hinzufügen und mitspielen
 seo: Freundesliste und Einladungen in Portal Launcher
 section: Konten und Freunde
@@ -12,6 +12,8 @@ keywords: Freundesliste, Freund hinzufügen, Freundschaftsanfrage, online, Statu
 ## Einschalten
 
 Freunde gehören zu deinem [Portal-Konto](/help/portal-account), und das ist dein Minecraft-Konto. Es gibt keine zweite Registrierung und kein Passwort. Drück beim ersten Mal auf der Seite „Freunde“ auf **Einschalten**.
+
+Auf derselben Seite meldest du dich auch wieder ab, oder in **Einstellungen** unter **Konto**.
 
 ## Jemanden hinzufügen
 

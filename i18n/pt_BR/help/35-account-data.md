@@ -1,4 +1,4 @@
-source: 04447ce3
+source: 5cdcfa97
 title: Baixar ou excluir os dados da sua conta
 seo: Baixar ou excluir seus dados do Portal Launcher
 section: Ajuda e segurança
@@ -6,7 +6,7 @@ description: Receba num arquivo só tudo o que o Portal guarda sobre a sua conta
 keywords: excluir conta, apagar conta, encerrar conta, remover meus dados, apagar meus dados, baixar meus dados, exportar meus dados, solicitação de dados, lgpd, gdpr, direito ao esquecimento, excluir estatísticas, o que fica guardado
 needs: accounts
 ---
-Tudo aqui fica na [página da sua conta](/account), em **Your data** (Seus dados). Você precisa estar com login no site: veja [Sua conta do Portal](/help/portal-account#sign-in-to-the-website).
+Tudo aqui fica na [página da sua conta](/account#data), em **Your data** (Seus dados). Você precisa estar com login no site: veja [Sua conta do Portal](/help/portal-account#sign-in-to-the-website).
 
 ## Ver o que fica guardado
 
@@ -33,7 +33,7 @@ Isso também remove o que você enviou para ajudar a melhorar o Portal. Enquanto
 
 1. Na página da sua conta, em **Your data** (Seus dados), aperte **Delete my account** (Excluir minha conta).
 2. Leia o que aparece. Digite seu nome do Minecraft para confirmar.
-3. Aperte **Excluir tudo**.
+3. Aperte **Delete everything** (Excluir tudo).
 
 Isso remove seus amigos, suas configurações sincronizadas e suas estatísticas, em todos os lugares, de uma vez. Não pode ser desfeito.
 

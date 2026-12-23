@@ -1,4 +1,4 @@
-source: 4a368c2d
+source: 3676dba0
 title: Ajouter et rejoindre des amis
 seo: Liste d’amis et invitations dans Portal Launcher
 section: Comptes et amis
@@ -12,6 +12,8 @@ keywords: liste d’amis, ajouter un ami, demande d’ami, en ligne, présence, 
 ## L’activer
 
 Les amis viennent avec votre [compte Portal](/help/portal-account), qui est votre compte Minecraft. Pas de deuxième inscription, pas de mot de passe. La première fois, appuyez sur **Activer** sur la page Amis.
+
+Pour vous déconnecter, passez par la même page, ou par **Paramètres**, puis **Compte**.
 
 ## Ajouter quelqu’un
 

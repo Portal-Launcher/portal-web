@@ -1,4 +1,4 @@
-source: f01aefbd
+source: abd603a6
 title: Minecraft 계정
 seo: Minecraft 계정과 오프라인 플레이 - Portal Launcher
 section: 계정과 친구

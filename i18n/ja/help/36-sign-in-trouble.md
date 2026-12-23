@@ -1,4 +1,4 @@
-source: a9e5434a
+source: 1f9b8a64
 title: サインインできないとき
 seo: Portal LauncherでMinecraftにサインインできないとき
 section: ヘルプと安全

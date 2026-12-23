@@ -1,4 +1,4 @@
-source: f01aefbd
+source: abd603a6
 title: Minecraft-Konten
 seo: Minecraft-Konten und offline spielen in Portal Launcher
 section: Konten und Freunde
@@ -11,7 +11,7 @@ Die Schaltfläche **Spielen** startet das Spiel nicht ohne ein Konto, dem es geh
 
 ## Anmelden
 
-1. Öffne **Einstellungen**, dann **Konten**, und drück auf **Konto hinzufügen**. Der erste Start bietet dasselbe als **Mit Microsoft anmelden** an.
+1. Öffne **Einstellungen**, dann **Konto**, und drück auf **Konto hinzufügen**. Der erste Start bietet dasselbe als **Mit Microsoft anmelden** an.
 2. Portal zeigt einen kurzen Code und öffnet die eigene Seite von Microsoft in deinem Browser.
 3. Gib dort den Code ein und melde dich bei deinem Microsoft-Konto an.
 4. Geh zurück zu Portal. Dein Konto ist da, mit dem Namen deines Spielers.
@@ -30,7 +30,7 @@ Die Kontoschaltfläche unten in der Seitenleiste zeigt, wer angemeldet ist. Wenn
 
 ## Mehr als ein Konto
 
-Füg jedes auf dieselbe Weise hinzu. Dann, in **Einstellungen** unter **Konten**:
+Füg jedes auf dieselbe Weise hinzu. Dann, in **Einstellungen** unter **Konto**:
 
 - **Als Standard** wählt das Konto, mit dem jede Instanz startet.
 - **Bei jedem Start fragen, wer spielt** lässt Portal stattdessen jedes Mal fragen.
@@ -48,11 +48,11 @@ Wenn Microsoft nicht erreichbar ist, während du auf **Spielen** drückst, start
 
 Ein Offline-Konto ist ein Name ohne Anmeldung dahinter. Es ist zum Alleinspielen gedacht, für ein LAN oder für einen Testserver, der keine Konten prüft. Normalen Servern kann es nicht beitreten.
 
-Portal lässt dich erst eins hinzufügen, wenn ein Microsoft-Konto, dem Minecraft gehört, auf diesem PC ist. Um eins hinzuzufügen, schalte unten in der Liste der Einstellungen **Erweiterte Einstellungen** ein und nutz dann **Offline-Konto hinzufügen** in **Einstellungen** unter **Konten**. Der Name kann bis zu 16 Zeichen lang sein.
+Portal lässt dich erst eins hinzufügen, wenn ein Microsoft-Konto, dem Minecraft gehört, auf diesem PC ist. Um eins hinzuzufügen, schalte unten in der Liste der Einstellungen **Erweiterte Einstellungen** ein und nutz dann **Offline-Konto hinzufügen** in **Einstellungen** unter **Konto**. Der Name kann bis zu 16 Zeichen lang sein.
 
 ## Modrinth ist ein anderes Konto
 
-**Einstellungen** hat unter **Konten** auch **Mit Modrinth anmelden**. Das ist optional und hat nichts damit zu tun, ob dir das Spiel gehört. Es ist für [Freunde](/help/friends) und [geteilte Pakete](/help/share-a-pack).
+**Einstellungen** hat unter **Konto** auch **Mit Modrinth anmelden**. Das ist optional und hat nichts damit zu tun, ob dir das Spiel gehört. Es ist für [Freunde](/help/friends) und [geteilte Pakete](/help/share-a-pack).
 {{#accounts}}
 
 ## Dein Portal-Konto

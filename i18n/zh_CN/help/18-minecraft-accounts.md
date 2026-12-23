@@ -1,4 +1,4 @@
-source: f01aefbd
+source: abd603a6
 title: Minecraft 账户
 seo: Portal 里的 Minecraft 账户和离线游戏
 section: 账户与好友

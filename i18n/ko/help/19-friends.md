@@ -1,4 +1,4 @@
-source: 4a368c2d
+source: 3676dba0
 title: 친구 추가하고 참가하기
 seo: 친구 목록과 초대 - Portal Launcher
 section: 계정과 친구
@@ -12,6 +12,8 @@ keywords: 친구 목록, 친구 추가, 친추, 친구 요청, 온라인, 접속
 ## 켜기
 
 친구 기능은 [Portal 계정](/help/portal-account)에 들어 있고, Portal 계정은 곧 내 Minecraft 계정이에요. 따로 가입할 것도, 비밀번호도 없어요. 처음에는 친구 페이지에서 **켜기**를 누르세요.
+
+로그아웃은 같은 페이지나 **설정**의 **계정**에서 할 수 있어요.
 
 ## 친구 추가하기
 

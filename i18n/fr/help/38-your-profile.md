@@ -1,0 +1,82 @@
+source: ffc95a3f
+title: Votre profil, vos badges et toutes vos heures de jeu
+section: Comptes et amis
+description: Ce qu’il y a sur votre profil, qui peut en voir chaque partie, comment vos heures de jeu sont comptées, et comment suivre, comparer, bloquer ou signaler quelqu’un.
+keywords: profil, modifier le profil, trouver un joueur, rechercher un joueur, chercher un pseudo, inscrit sur minecraft, âge du compte, date de création, description, bio, pronoms, lieu, réseaux sociaux, liens, badge, soutien de la première heure, équipe, staff, heures de jeu, temps de jeu total, temps de jeu, playtime, afk, absent, inactif, capes, anciens noms, historique des noms, namemc, suivre, abonnés, comparer les statistiques, amis en commun, profil privé, masquer les heures, bloquer, signaler
+needs: accounts
+---
+Cliquez sur votre visage en bas de la barre latérale, puis sur votre nom, pour voir votre profil. Cliquez sur le visage ou le nom de n’importe qui d’autre dans Portal pour voir le sien.
+
+Pour trouver quelqu’un, ouvrez la recherche et tapez son nom Minecraft. Toute personne qui a un compte Minecraft peut être trouvée, même si elle n’a jamais utilisé Portal : vous voyez son skin et sa cape, et pouvez la demander en ami ou la suivre. Ce qu’elle garde pour elle reste masqué : Portal montre donc la même page pour quelqu’un qui masque tout et pour quelqu’un qui n’est pas ici. Sur ce site, votre profil se trouve sur [la page de votre compte](/account).
+
+## Dire qui vous êtes
+
+Appuyez sur **Modifier le profil** dans Portal, ou sur **Edit profile** (Modifier le profil) sur [la page de votre compte](/account#edit). Vous pouvez ajouter :
+
+- un prénom ou surnom, et vos pronoms. Votre nom Minecraft reste toujours au-dessus
+- une description, de 300 caractères au plus
+- votre lieu : une ville, un pays ou un serveur
+- jusqu’à quatre choses que vous aimez faire
+- des liens vers les endroits où l’on vous trouve ailleurs, comme YouTube, Twitch ou Discord. Tapez le nom que vous y portez, ou collez le lien
+
+Rien de tout cela n’est obligatoire, et ce que vous laissez vide n’est pas sur votre page. D’autres personnes la lisent : n’y mettez donc ni votre nom complet, ni votre adresse, ni votre école.
+
+## Qui peut le voir
+
+Personne ne voit votre profil tant que vous n’avez pas dit oui : Portal vous le demande une fois, sur votre propre page. Ensuite, tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les [paramètres](/account#visibility) sur ce site, sous **Who sees your profile** (Qui voit votre profil) : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas.
+
+Ce que vous masquez est masqué partout : un ami ne peut le déduire ni d’une comparaison, ni d’un nombre, ni d’une liste d’amis en commun. Si vous supprimez votre compte Portal et revenez plus tard, Portal vous repose la question.
+
+Les personnes qui ne sont pas vos amis voient vos chiffres publics tels qu’ils étaient lundi dernier, et arrondis. Personne ne peut donc en déduire quand vous jouez.
+
+## Vos heures
+
+Le grand nombre, c’est tout le Minecraft que Portal peut trouver : chaque session qu’il a chronométrée, ce que vos instances avaient compté avant cela, et les mondes que vous avez apportés. **D’où viennent ces heures** en montre le détail.
+
+- Une heure compte une fois. Copier une instance, la restaurer ou jouer sur deux PC ne la compte pas une deuxième fois.
+- Supprimer une instance n’enlève pas ses heures.
+- Quand Portal n’est pas sûr qu’une heure soit à vous, il vous le demande et la laisse de côté jusqu’à votre réponse.
+- Le temps joué dans le launcher de Minecraft lui-même n’est compté que si vous laissez Portal lire ce dossier. Il le lit et n’y change rien.
+
+Il ne peut pas trouver ce qui a été joué sur un autre PC sans Portal, ni dans des mondes qui n’existent plus.
+
+**Vraiment en jeu** et **Absent** disent combien de temps vous étiez là. L’absence commence cinq minutes après votre dernière touche, votre dernier clic ou mouvement de stick, ou tant qu’une autre fenêtre est au premier plan. Une ferme à pêche que vous surveillez reste du temps de jeu : les deux sont donc comptés, et aucun autre joueur ne voit la différence.
+
+Avec une manette que Portal ne sait pas lire, un long calme ne compte ni d’un côté ni de l’autre : sous Windows, c’est une manette que le jeu lit lui-même, comme certaines manettes PlayStation, et sur un Mac, n’importe quelle manette. Sous Linux, Portal n’a aucun moyen de le savoir et n’affiche ni l’un ni l’autre.
+
+## Badges
+
+Un badge dit quelque chose de vrai sur vous : que vous étiez là quand Portal était nouveau, que vous faites des mods, que vous avez trouvé un bug. Seul Portal les donne. Appuyez sur **Badges** sur votre propre page pour choisir les cinq qui s’affichent et voir tous les autres.
+
+[Tous les badges, et comment les obtenir](/help/badges)
+
+**Équipe de Portal** est pour les personnes qui font Portal ou s’en occupent, et tout le monde peut le voir. Si quelqu’un dit faire partie de l’équipe de Portal et n’a pas ce badge, ne le croyez pas.
+
+## Capes et noms
+
+Vos capes viennent de Minecraft lui-même. Portez-en une une fois pendant que vous jouez avec Portal, et elle rejoint votre profil : c’est ainsi que Portal sait qu’elle est vraiment à vous. Pour quelqu’un qui n’utilise pas Portal, il ne peut montrer que la cape portée en ce moment.
+
+Mojang ne dit plus à personne quels noms un compte a eus. Portal montre ceux qu’il a vus depuis que vous avez commencé à l’utiliser. **Chercher sur NameMC** ouvre une page dans votre navigateur, et NameMC sait alors quel joueur vous avez cherché. Portal lui-même ne demande rien à NameMC.
+
+## Votre arrivée
+
+Votre profil peut dire depuis quand vous jouez à Minecraft et depuis quand vous êtes sur Portal. Mojang ne donne la première date à Portal que pour vous-même, quand vous êtes connecté : elle existe donc pour les personnes qui utilisent Portal et pour personne d’autre. Qui voit les deux est un seul choix, sous **Modifier le profil**, et les personnes qui ne sont pas vos amis voient le mois et pas le jour.
+
+## Suivre quelqu’un
+
+**Suivre** est pour les personnes qui ne sont pas vos amis. Vous voyez ce qu’elles ont rendu public, comme leurs avis, et rien de plus. Vous pouvez suivre n’importe qui ; si la personne ne montre rien, il n’y a rien à voir tant que cela ne change pas. Chacun peut voir qui le suit et peut retirer n’importe qui.
+
+## Comparer
+
+Appuyez sur **Comparer** sur le profil d’un ami. La question lui est posée, et rien n’est comparé tant qu’il n’a pas dit oui. Vous êtes alors d’un côté et votre ami de l’autre, avec entre vous tous les chiffres que vous montrez tous les deux : heures, blocs, distances, monstres, vos premières fois et plus encore. Pointez-en un pour le voir en grand.
+
+- **Par heure** rend la comparaison juste quand l’un de vous a joué bien plus longtemps. Le calcul se base sur les heures dans vos propres mondes, car les serveurs gardent leurs chiffres pour eux.
+- Si vous jouez tous les deux au même pack, choisissez-le en haut pour ne comparer que ce pack.
+- Ce que l’un de vous masque à ses amis n’y est pas.
+
+Chacun de vous peut arrêter à tout moment.
+
+## Si quelqu’un vous embête
+
+- **Bloquer** met fin à l’amitié, au suivi et à la comparaison. Aucun de vous ne voit plus le profil ni les avis de l’autre. La personne n’en est pas informée.
+- **Signaler** sert pour ce que quelqu’un a écrit sur son profil. Le propriétaire de Portal lit chaque signalement, et la personne n’est pas informée de qui l’a envoyé. Un texte que trois personnes ont signalé est masqué jusque-là.

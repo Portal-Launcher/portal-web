@@ -1,4 +1,4 @@
-source: f01aefbd
+source: abd603a6
 title: Comptes Minecraft
 seo: Comptes Minecraft et jeu hors ligne - Portal Launcher
 section: Comptes et amis
@@ -11,7 +11,7 @@ Le bouton **Jouer** ne lance pas le jeu sans un compte qui le possède, et il ne
 
 ## Se connecter
 
-1. Ouvrez **Paramètres**, puis **Comptes**, et appuyez sur **Ajouter un compte**. Le premier démarrage propose la même chose avec **Se connecter avec Microsoft**.
+1. Ouvrez **Paramètres**, puis **Compte**, et appuyez sur **Ajouter un compte**. Le premier démarrage propose la même chose avec **Se connecter avec Microsoft**.
 2. Portal affiche un code court et ouvre la page de Microsoft elle-même dans votre navigateur.
 3. Saisissez-y le code et connectez-vous à votre compte Microsoft.
 4. Revenez dans Portal. Votre compte y est, avec le nom de votre joueur.
@@ -30,7 +30,7 @@ Le bouton du compte, en bas de la barre latérale, montre qui est connecté. Qua
 
 ## Plusieurs comptes
 
-Ajoutez chacun de la même façon. Ensuite, dans **Paramètres**, sous **Comptes** :
+Ajoutez chacun de la même façon. Ensuite, dans **Paramètres**, sous **Compte** :
 
 - **Définir par défaut** choisit le compte avec lequel démarre chaque instance.
 - **Demander qui joue à chaque démarrage** fait que Portal pose la question à chaque fois à la place.
@@ -48,11 +48,11 @@ Si Microsoft est injoignable quand vous appuyez sur **Jouer**, le jeu démarre t
 
 Un compte hors ligne est un nom sans connexion derrière. Il sert à jouer seul, en LAN, ou sur un serveur de test qui ne vérifie pas les comptes. Il ne peut pas rejoindre les serveurs ordinaires.
 
-Portal ne vous laisse en ajouter un qu’une fois qu’un compte Microsoft qui possède Minecraft est sur ce PC. Pour en ajouter un, activez **Paramètres avancés** en bas de la liste des paramètres, puis utilisez **Ajouter un compte hors ligne** dans **Paramètres**, sous **Comptes**. Le nom peut faire jusqu’à 16 caractères.
+Portal ne vous laisse en ajouter un qu’une fois qu’un compte Microsoft qui possède Minecraft est sur ce PC. Pour en ajouter un, activez **Paramètres avancés** en bas de la liste des paramètres, puis utilisez **Ajouter un compte hors ligne** dans **Paramètres**, sous **Compte**. Le nom peut faire jusqu’à 16 caractères.
 
 ## Modrinth est un autre compte
 
-**Paramètres**, sous **Comptes**, propose aussi **Se connecter avec Modrinth**. Celui-là est facultatif et n’a rien à voir avec le fait de posséder le jeu. Il sert aux [amis](/help/friends) et aux [packs partagés](/help/share-a-pack).
+**Paramètres**, sous **Compte**, propose aussi **Se connecter avec Modrinth**. Celui-là est facultatif et n’a rien à voir avec le fait de posséder le jeu. Il sert aux [amis](/help/friends) et aux [packs partagés](/help/share-a-pack).
 {{#accounts}}
 
 ## Votre compte Portal
