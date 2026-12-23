@@ -1,8 +1,8 @@
-source: c509b1bb
+source: 37b6dd4f
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, o livro de visitas, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
-keywords: perfil, editar perfil, encontrar um jogador, procurar jogador, pesquisar nick, entrou no minecraft, idade da conta, data de criação, descrição, bio, pronomes, localização, redes sociais, insígnia, emblema, apoio desde o início, equipe, horas jogadas, tempo total de jogo, tempo de jogo, afk, ausente, parado, capas, skins antigas, histórico de skins, copiar skin, usar skin, livro de visitas, recados, recomendar, link do perfil, histórico de nomes, namemc, seguir, seguidores, comparar estatísticas, amigos em comum, perfil privado, esconder horas, bloquear, denunciar, profile, badge
+keywords: perfil, editar perfil, encontrar um jogador, procurar jogador, pesquisar nick, entrou no minecraft, idade da conta, data de criação, descrição, bio, pronomes, localização, redes sociais, insígnia, emblema, apoio desde o início, equipe, horas jogadas, tempo total de jogo, tempo de jogo, afk, ausente, parado, capas, skins antigas, histórico de skins, copiar skin, usar skin, livro de visitas, recados, recomendar, link do perfil, histórico de nomes, namemc, seguir, seguidores, comparar estatísticas, amigos em comum, perfil privado, esconder horas, bloquear, denunciar, profile, badge, conectar discord, conectar youtube, conectar twitch, conta verificada
 needs: accounts
 ---
 Clique no rosto do seu personagem, na parte de baixo da barra lateral, e depois no seu nome, para ver o seu perfil. Clique no rosto ou no nome de qualquer outra pessoa no Portal para ver o dela.
@@ -21,10 +21,22 @@ Aperte **Editar perfil** no Portal, ou **Edit profile** na [página da sua conta
 - uma descrição, com até 300 caracteres
 - a sua localização: uma cidade, um país ou um servidor
 - até quatro coisas que você gosta de fazer
-- links para outros lugares onde as pessoas encontram você, como YouTube, Twitch ou Discord. Digite o seu nome lá, ou cole o link
+- links para as suas contas em outros lugares, como Discord ou YouTube
 - a imagem atrás de você: um lugar pintado pelo Portal ou um pack que você joga
 
 Tudo isso é opcional, e o que você deixa vazio não aparece na sua página. Outras pessoas leem o que está ali, então não coloque o seu nome completo, o seu endereço nem a sua escola.
+
+## As suas contas em outros lugares
+
+Um link em um perfil é sempre uma conta em que o dono entrou, então ninguém pode fingir que o canal de outra pessoa é seu. Não há nada para digitar.
+
+Em **Editar perfil**, aperte **Conectar** ao lado de um site. Ele abre no seu navegador. Entre lá, confira se é a conta certa, e ela já está no seu perfil. O Discord pode trazer mais: as contas do YouTube, Twitch, TikTok, X e outras que você conectou a ele e que o Discord verificou.
+
+- Arraste as contas para colocá-las em ordem, ou use as setas do teclado.
+- Desligue uma para deixá-la conectada sem mostrar.
+- Desconecte, e ela some do Portal.
+
+O Portal guarda o nome e o número da conta, e nada que permita entrar nela. Se você mudar de nome lá, conecte de novo.
 
 ## Quem pode ver
 
