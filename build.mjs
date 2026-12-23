@@ -211,6 +211,9 @@ async function history() {
   } catch (e) {
     console.log(`changelog: using the saved list (${e.message ?? e})`);
   }
+  // 2.1.0 told of the year in review: while that page is not there, nor is the word of it
+  if (!config.year)
+    for (const x of [...feed, ...list]) for (const k of ["body", "notes"]) if (x[k]) x[k] = x[k].replaceAll(" for your year in review", "");
   // a release's notes without the parts every release repeats: how to download, install and update
   const own = (notes) =>
     notes

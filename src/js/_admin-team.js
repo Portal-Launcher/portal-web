@@ -73,7 +73,7 @@ export const team = ({ call, meet, changed }) =>
         const sure = await ask({
           title: `Remove ${p.name} as an admin?`,
           body: written(
-            "The admin page closes for them at once, and their passkeys for it are removed. Their Portal account stays as it is.",
+            `The admin page closes for them at once, their passkeys for it are removed, and the staff badge goes. ${p.curator ? "They also have the Curator badge and can go on making collections. Remove it on their page if they shouldn't." : "Their Portal account stays as it is."}`,
           ),
           yes: "Remove",
           danger: true,
