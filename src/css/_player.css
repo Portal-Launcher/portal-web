@@ -44,6 +44,8 @@
 .front__back--b { clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); }
 .bust__me { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--page) var(--ease); } .bust.is-there .bust__me { opacity: 1; }
 .here__say { flex: 1; min-width: 0; align-self: center; padding: 14px 6px 14px 18px; } .here__say strong { display: block; font-size: 18px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; } .here__say > span { display: block; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; } .here__say > .is-playing { color: var(--text); } .here__say small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+/* beside them, not across them: badges that have no room next to a long name go below it */
+@media (min-width: 641px) { .front:not(.duo) .front__name { max-width: 50cqw; } }
 @media (max-width: 640px) {
   /* a tall picture: them above, their words below */
   .front { min-height: 0; padding-top: 292px; margin-inline: calc(var(--gutter) * -1); margin-top: 0; }
