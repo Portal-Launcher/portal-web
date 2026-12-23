@@ -126,44 +126,62 @@ export const badgeOf = (id) =>
   Object.hasOwn(BADGES, id)
     ? { known: true, ...BADGES[id] }
     : { known: false, name: "A new badge", says: "This page doesn't know it yet. Portal itself does.", since: (when) => `Since ${when}` };
-/** Who sees a part of a profile, as a sentence beside it. */
-export const SEEN = { nobody: "Only you see this", friends: "Friends see this", everyone: "Everybody sees this" };
-/** The parts of a profile, in the order the launcher asks about them. */
+/** The parts of a profile, each with a choice of its own of who sees it. */
 export const PARTS = {
-  name: "Your own name and pronouns",
-  words: "Your description",
-  place: "Where you are",
-  links: "Your links",
+  name: "Name and pronouns",
+  words: "Description",
+  place: "Location",
+  links: "Links",
   likes: "What you like to do",
-  hours: "Your hours",
-  stats: "Your first times and what you are known for",
+  hours: "Hours",
+  stats: "First times and what you are known for",
   packs: "What you play",
-  capes: "Your capes",
+  capes: "Capes",
   names: "Names you had",
-  friends: "Friends in common",
+  friends: "Friends in common, and how many you have",
   badges: "Badges",
 };
 
 // Where else somebody is. The service only takes a name on a site it knows, never an address, so the address is made here;
 // a site this page does not know is left out. Discord has no page for a name: it is only said.
-const SITES = {
-  youtube: ["YouTube", (n) => `https://www.youtube.com/@${n}`],
-  twitch: ["Twitch", (n) => `https://www.twitch.tv/${n}`],
-  tiktok: ["TikTok", (n) => `https://www.tiktok.com/@${n}`],
-  instagram: ["Instagram", (n) => `https://www.instagram.com/${n}/`],
-  x: ["X", (n) => `https://x.com/${n}`],
-  bluesky: ["Bluesky", (n) => `https://bsky.app/profile/${n}`],
-  discord: ["Discord", null],
-  github: ["GitHub", (n) => `https://github.com/${n}`],
-  modrinth: ["Modrinth", (n) => `https://modrinth.com/user/${n}`],
-  curseforge: ["CurseForge", (n) => `https://www.curseforge.com/members/${n}`],
-  planetminecraft: ["Planet Minecraft", (n) => `https://www.planetminecraft.com/member/${n}/`],
+// `is` is what a name there looks like, the same as in the service.
+export const SITES = {
+  youtube: { name: "YouTube", is: /^[\w.-]{3,30}$/, at: (n) => `https://www.youtube.com/@${n}` },
+  twitch: { name: "Twitch", is: /^\w{3,25}$/, at: (n) => `https://www.twitch.tv/${n}` },
+  tiktok: { name: "TikTok", is: /^[\w.]{2,24}$/, at: (n) => `https://www.tiktok.com/@${n}` },
+  instagram: { name: "Instagram", is: /^[\w.]{1,30}$/, at: (n) => `https://www.instagram.com/${n}/` },
+  x: { name: "X", is: /^\w{1,15}$/, at: (n) => `https://x.com/${n}` },
+  bluesky: { name: "Bluesky", is: /^[a-zA-Z0-9.-]{3,64}$/, at: (n) => `https://bsky.app/profile/${n}` },
+  discord: { name: "Discord", is: /^[a-z0-9._]{2,32}$/ },
+  github: { name: "GitHub", is: /^[a-zA-Z0-9-]{1,39}$/, at: (n) => `https://github.com/${n}` },
+  modrinth: { name: "Modrinth", is: /^[\w.-]{1,40}$/, at: (n) => `https://modrinth.com/user/${n}` },
+  curseforge: { name: "CurseForge", is: /^[\w-]{1,40}$/, at: (n) => `https://www.curseforge.com/members/${n}` },
+  planetminecraft: { name: "Planet Minecraft", is: /^[\w-]{1,40}$/, at: (n) => `https://www.planetminecraft.com/member/${n}/` },
 };
+export const goodName = (site, name) => typeof name === "string" && Object.hasOwn(SITES, site) && SITES[site].is.test(name);
+const hostOf = (address) => new URL(address).hostname.replace(/^(www|m)\./, "");
+/** The {site, name} in the address of somebody's page on one of those sites, or null for anything else that was typed. */
+export function linkIn(typed) {
+  if (!/^(https?:\/\/)?[\w.-]+\.\w+\/./.test(typed.trim())) return null;
+  let url;
+  try {
+    url = new URL(typed.trim().replace(/^(?!https?:)/, "https://"));
+  } catch {
+    return null;
+  }
+  const host = hostOf(url.href).replace(/^twitter\.com$/, "x.com"),
+    site = Object.keys(SITES).find((k) => SITES[k].at && hostOf(SITES[k].at("a")) === host);
+  if (!site) return null;
+  // the name stands where it does in the address made here: after /user/, /members/ and so on
+  const at = new URL(SITES[site].at("NAME")).pathname.split("/").findIndex((s) => s.includes("NAME")),
+    name = (url.pathname.split("/")[at] ?? "").replace(/^@/, "");
+  return goodName(site, name) ? { site, name } : null;
+}
 /** [{site, name, href}] of what a profile links to; href is "" where there is no page to open. */
 export const linksOf = (links) =>
   (links ?? [])
-    .filter((l) => Object.hasOwn(SITES, l?.site) && /^[\w.-]{1,64}$/.test(l.name))
-    .map((l) => ({ site: SITES[l.site][0], name: l.name, href: SITES[l.site][1]?.(encodeURIComponent(l.name)) ?? "" }));
+    .filter((l) => goodName(l?.site, l?.name))
+    .map((l) => ({ site: SITES[l.site].name, name: l.name, href: SITES[l.site].at?.(encodeURIComponent(l.name)) ?? "" }));
 /** What somebody likes to do, by the ids the service has for it. */
 export const LIKES = {
   building: "building",
