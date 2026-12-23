@@ -22,7 +22,7 @@ All of it is up to you, and what you leave empty is not on your page. Other peop
 
 ## Who can see it
 
-Nobody sees your profile until you say so: Portal asks you once, on your own page. After that everything on it starts at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know.
+Your friends see your profile from the start: everything on it begins at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know.
 
 What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. If you delete your Portal account and come back later, Portal asks again.
 
@@ -67,13 +67,13 @@ Your profile can say since when you play Minecraft and since when you are on Por
 
 ## Compare
 
-Press **Compare** on a friend's profile. They are asked, and nothing is compared until they say yes. Then you stand on one side and your friend on the other, with every number you both show between you: hours, blocks, distances, monsters, your first times and more. Point at one to see it large.
+Press **Compare** on a friend's profile. You stand on one side and your friend on the other, with every number you both show between you: hours, blocks, distances, monsters, your first times and more. Point at one to see it large.
 
 - **For every hour** makes it fair when one of you has played much longer. It goes by the hours in your own worlds, because servers keep their numbers to themselves.
 - If you both play the same pack, pick it at the top to compare only that pack.
 - What either of you hides from friends is not there.
 
-Either of you can stop at any time.
+To keep your numbers out of it, set them to **Only you** in Settings.
 
 ## If somebody bothers you
 

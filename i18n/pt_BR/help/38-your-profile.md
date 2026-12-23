@@ -1,4 +1,4 @@
-source: c159ba5a
+source: 0325c597
 title: Seu perfil, suas insígnias e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, quem pode ver cada parte, como todas as suas horas são contadas, e como seguir, comparar, bloquear ou denunciar alguém.
@@ -23,7 +23,7 @@ Tudo isso é opcional, e o que você deixa vazio não aparece na sua página. Ou
 
 ## Quem pode ver
 
-Ninguém vê o seu perfil até você deixar: o Portal pergunta uma vez, na sua própria página. Depois disso, tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil** (no site, **Who sees your profile**): todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece.
+Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil** (no site, **Who sees your profile**): todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece.
 
 O que você esconde fica escondido em todo lugar: um amigo não consegue descobrir por uma comparação, por uma contagem nem por uma lista de amigos em comum. Se você excluir a sua conta do Portal e voltar mais tarde, o Portal pergunta de novo.
 
@@ -68,13 +68,13 @@ O seu perfil pode dizer desde quando você joga Minecraft e desde quando está n
 
 ## Comparar
 
-Aperte **Comparar** no perfil de um amigo. Ele recebe um pedido, e nada é comparado até ele dizer sim. Aí você fica de um lado e o seu amigo do outro, com todos os números que vocês dois mostram no meio: horas, blocos, distâncias, monstros, primeiros feitos e mais. Passe o mouse sobre um deles para vê-lo grande.
+Aperte **Comparar** no perfil de um amigo. Você fica de um lado e o seu amigo do outro, com todos os números que vocês dois mostram no meio: horas, blocos, distâncias, monstros, primeiros feitos e mais. Passe o mouse sobre um deles para vê-lo grande.
 
 - **Por hora** deixa a comparação justa quando um de vocês jogou muito mais tempo. Ela usa as horas nos mundos de cada um, porque os servidores guardam os números deles para si.
 - Se vocês dois jogam o mesmo pack, escolha-o no alto para comparar só esse pack.
 - O que um de vocês esconde dos amigos não aparece ali.
 
-Qualquer um dos dois pode parar quando quiser.
+Para deixar os seus números de fora, mude-os para **Só você** nas Configurações.
 
 ## Se alguém incomodar você
 

@@ -1,4 +1,4 @@
-source: c159ba5a
+source: 0325c597
 title: Votre profil, vos badges et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, qui peut en voir chaque partie, comment vos heures de jeu sont comptées, et comment suivre, comparer, bloquer ou signaler quelqu’un.
@@ -23,7 +23,7 @@ Rien de tout cela n’est obligatoire, et ce que vous laissez vide n’est pas s
 
 ## Qui peut le voir
 
-Personne ne voit votre profil tant que vous n’avez pas dit oui : Portal vous le demande une fois, sur votre propre page. Ensuite, tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** (**Who sees your profile** sur ce site) : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas.
+Vos amis voient votre profil dès le début : tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** (**Who sees your profile** sur ce site) : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas.
 
 Ce que vous masquez est masqué partout : un ami ne peut le déduire ni d’une comparaison, ni d’un nombre, ni d’une liste d’amis en commun. Si vous supprimez votre compte Portal et revenez plus tard, Portal vous repose la question.
 
@@ -68,13 +68,13 @@ Votre profil peut dire depuis quand vous jouez à Minecraft et depuis quand vous
 
 ## Comparer
 
-Appuyez sur **Comparer** sur le profil d’un ami. La question lui est posée, et rien n’est comparé tant qu’il n’a pas dit oui. Vous êtes alors d’un côté et votre ami de l’autre, avec entre vous tous les chiffres que vous montrez tous les deux : heures, blocs, distances, monstres, vos premières fois et plus encore. Pointez-en un pour le voir en grand.
+Appuyez sur **Comparer** sur le profil d’un ami. Vous êtes d’un côté et votre ami de l’autre, avec entre vous tous les chiffres que vous montrez tous les deux : heures, blocs, distances, monstres, vos premières fois et plus encore. Pointez-en un pour le voir en grand.
 
 - **Par heure** rend la comparaison juste quand l’un de vous a joué bien plus longtemps. Le calcul se base sur les heures dans vos propres mondes, car les serveurs gardent leurs chiffres pour eux.
 - Si vous jouez tous les deux au même pack, choisissez-le en haut pour ne comparer que ce pack.
 - Ce que l’un de vous masque à ses amis n’y est pas.
 
-Chacun de vous peut arrêter à tout moment.
+Pour que vos chiffres n’y soient pas, réglez-les sur **Vous uniquement** dans les paramètres.
 
 ## Si quelqu’un vous embête
 
