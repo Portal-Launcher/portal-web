@@ -578,7 +578,7 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     out.className = one.out ? "btn btn--ghost" : "btn btn--primary";
     save.className = one.out ? "btn btn--primary" : "btn";
     out.hidden = !one.own || (!admin && !!one.off);
-    drop.hidden = !one.own;
+    drop.hidden = !one.own || !one.id;
     where.replaceChildren(standing(one), one.changed ? h("small", {}, `Changed ${ago(one.changed)}`) : "");
   };
 
