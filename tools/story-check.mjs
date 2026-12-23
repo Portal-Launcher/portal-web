@@ -51,6 +51,8 @@ const browser = spawn(
     "--disable-extensions",
     "--disable-sync",
     "--enable-unsafe-swiftshader",
+    // a build machine has no mouse, and without one the view does not lean: this one has (it points finely, and hovers)
+    "--blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2",
     // a build machine has no room for the browser's sandbox, and the only page it opens is our own
     ...(process.env.CI ? ["--no-sandbox", "--disable-dev-shm-usage"] : []),
     "about:blank",
