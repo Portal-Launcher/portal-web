@@ -1,4 +1,4 @@
-source: bc764b01
+source: 5e7a927f
 title: Portal Launcher: launcher de Minecraft para modpacks
 ld: home
 description: Launcher de Minecraft gratuito e sem anúncios. Instale modpacks do Modrinth e do CurseForge, entre no mundo dos amigos e joguem com os mesmos mods.
@@ -6,89 +6,21 @@ css: home
 js: home
 body: home
 ---
-<section class="tale night" data-tale data-bed="tale" aria-label="Portal Launcher">
-<a class="skip" href="#tour">Pular a história</a>
-<div class="tale__stage" data-stage aria-hidden="true">
-<div class="tale__still">{{img valley-night sizes="100vw" alt="Uma vila do Minecraft entre cerejeiras à noite, com luz em todas as janelas e as lanternas refletidas no rio."}}</div>
-<canvas class="tale__valley" data-valley></canvas>
-<div class="tale__first"></div>
-<div class="tale__tags" data-tags></div>
-<canvas class="tale__people" data-people></canvas>
-<canvas class="step__portal" data-portal></canvas>
+<section class="step night" data-step data-bed="tale" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="O Início, com o último pack jogado no alto."}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt=""}}</div>
 </div>
-<button class="btn btn--ghost step__sound" type="button" data-sound aria-pressed="false">{{icon volume-2}}<span class="off">Ver com som</span><span class="on">O som está ligado</span></button>
-<p class="sr" role="status" data-said></p>
-<div class="tale__beats">
-<div class="beat beat--open" data-beat="open">
-<div class="beat__in step__copy" data-copy>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
 <h1 class="display"><span class="sr">Portal Launcher. </span>Atravesse<br>o portal.</h1>
 <p class="lead">O Portal Launcher é um launcher de Minecraft: Java Edition gratuito e de código aberto para {{os.names}}, feito para jogar modpacks com os amigos. Instale packs do Modrinth e do CurseForge, e quem compartilhou um pack o atualiza para todo mundo.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Baixar para Windows</span></a><a class="btn btn--lg" href="/download">Outros downloads</a></div>
 <p class="step__meta">Gratuito e de código aberto, feito a partir do Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 e 11, e o macOS e o Linux vão voltar{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Versão {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Instalador completo</a>, {{release.setupSize}}.</span></p>
 {{^config.signed}}<p class="step__meta step__warn">O Windows pode avisar sobre o instalador na primeira vez. <a class="link" href="/help/check-your-download">Por quê, e como conferir</a></p>{{/config.signed}}
 </div>
-</div>
-
-<div class="beat beat--home" data-beat="home">
-<div class="beat__in">
-<h2 class="display display--m">Continua<br>tudo aqui</h2>
-<p class="lead">Na primeira vez que abre, o Portal encontra os launchers que você já tem e copia as suas instâncias, com os mundos. Os antigos ficam como estavam.</p>
-<div class="piece">{{img n-import sizes="(max-width: 860px) 92vw, 520px" alt="A etapa de importação do Portal, com instâncias encontradas no Prism Launcher, no MultiMC, no Modrinth App e no Minecraft Launcher."}}</div>
-<p class="beat__fine">Do Prism Launcher, MultiMC, PolyMC, Modrinth App, CurseForge, Minecraft Launcher, GDLauncher, ATLauncher, XMCL e Technic. <a class="link" href="/help/move-in">Como funciona a mudança</a></p>
-</div>
-</div>
-
-<div class="beat beat--play" data-beat="play">
-<div class="beat__in">
-<h2 class="display display--m">Aperte Jogar</h2>
-<p class="lead">O Java certo, o jogo e todos os mods são baixados para você. A sua luz se acende.</p>
-<div class="piece piece--play">{{img n-play sizes="(max-width: 860px) 92vw, 560px" alt="O Cherry Valley SMP no Portal: Minecraft 1.21.1 com Fabric e 23 mods, jogado pela última vez há 7 meses."}}<div class="piece__after" aria-hidden="true">{{img n-playing sizes="(max-width: 860px) 92vw, 560px" alt="O Cherry Valley SMP está sendo jogado."}}</div><button type="button" class="piece__press" data-press="play"><span class="sr">Jogar Cherry Valley SMP</span></button></div>
-</div>
-</div>
-
-<div class="beat beat--join" data-beat="join">
-<div class="beat__in">
-<h2 class="display display--m">Aí alguém<br>entra</h2>
-<p class="lead">Cada luz é um amigo jogando. Veja quem está online e entre no mesmo mundo com um clique.</p>
-<div class="piece piece--rows">
-<div data-friend="1">{{img n-novaa sizes="(max-width: 860px) 92vw, 310px" alt="Novaa está jogando Cherry Valley SMP. Entrar."}}</div>
-<div data-friend="2">{{img n-kelpforest sizes="(max-width: 860px) 92vw, 310px" alt="KelpForest está jogando Cherry Valley SMP. Entrar."}}</div>
-<div data-friend="3">{{img n-brickmason sizes="(max-width: 860px) 92vw, 310px" alt="brickmason_ está jogando Cherry Valley SMP. Entrar."}}</div>
-<div data-friend="4">{{img n-juniper sizes="(max-width: 860px) 92vw, 310px" alt="Juniper está jogando Cherry Valley SMP. Entrar."}}</div>
-</div>
-</div>
-</div>
-
-<div class="beat beat--whole" data-beat="whole"><div class="beat__in"></div></div>
-
-<div class="beat beat--push" data-beat="push">
-<div class="beat__in">
-<h2 class="display display--m">Um de vocês atualiza o pack. Ninguém mais precisa.</h2>
-<p class="lead">Publique uma mudança, e seus amigos a recebem na próxima vez que apertarem Jogar.</p>
-<div class="piece piece--push">
-<div class="piece__one"><p class="whose"><span class="face face--you"></span>Marlow (você)</p><div class="piece__card">{{img n-push sizes="(max-width: 860px) 92vw, 520px" alt="O seu launcher: o Cherry Valley SMP tem três mudanças desde a versão 14, com um botão para publicar a atualização para 4 membros."}}<div class="piece__after" aria-hidden="true">{{img n-pushed sizes="(max-width: 860px) 92vw, 520px" alt="Cherry Valley SMP, publicado agora mesmo. Tudo publicado."}}</div><button type="button" class="piece__press" data-press="push"><span class="sr">Publicar atualização para 4 membros</span></button></div></div>
-<div class="piece__two"><p class="whose"><span class="face face--novaa"></span>Novaa</p><div class="piece__card">{{img n-update sizes="(max-width: 860px) 92vw, 520px" alt="O launcher de Novaa: Marlow publicou a versão 15. Ela chega na próxima vez que você jogar."}}</div></div>
-</div>
-<p class="beat__fine">{{^accounts}}O compartilhamento e os amigos usam uma conta gratuita do Modrinth.{{/accounts}}{{#accounts}}Compartilhar um pack usa uma conta gratuita do Modrinth. Os amigos vêm com a sua conta do Portal.{{/accounts}} <a class="link" href="/help/share-a-pack">Como funciona o compartilhamento</a></p>
-</div>
-</div>
-
-<div class="beat beat--crash" data-beat="crash">
-<div class="beat__in">
-<h2 class="display display--m">O jogo fechou.<br>Veja por quê.</h2>
-<p class="lead">Você testa mais um mod, só no seu. O Portal lê o registro para você não precisar, e coloca a solução num botão.</p>
-<div class="piece piece--crash">{{img n-crash sizes="(max-width: 860px) 92vw, 560px" alt="Fechou inesperadamente na última vez que você jogou. Mods necessários ausentes ou desatualizados: YetAnotherConfigLib. Um botão oferece baixá-lo."}}<div class="piece__after" aria-hidden="true">{{img n-running sizes="(max-width: 860px) 92vw, 540px" alt="O Cherry Valley SMP está sendo jogado de novo."}}</div><button type="button" class="piece__press" data-press="fix"><span class="sr">Baixar YetAnotherConfigLib</span></button></div>
-<p class="beat__fine">Quando o registro não diz, o Portal desabilita metade dos seus mods, você testa o jogo, e algumas rodadas depois sobra um nome só.</p>
-</div>
-</div>
-
-<div class="beat beat--dawn" data-beat="dawn">
-<div class="beat__in">
-<h2 class="display display--m">Amanhã,<br>na mesma hora?</h2>
-<p class="lead">O guarda-roupa guarda suas skins, capas e visuais. <span class="only-live">Escolha uma skin e veja quem aparece com ela.</span></p>
-<div class="dress__pick" role="radiogroup" aria-label="Skin" data-skins></div>
-</div>
-</div>
+<p class="step__line display display--m" data-line aria-hidden="true">Seu mundo<br>está logo ali.</p>
 </div>
 </section>
 

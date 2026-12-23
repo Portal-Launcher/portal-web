@@ -5,89 +5,21 @@ css: home
 js: home
 body: home
 ---
-<section class="tale night" data-tale data-bed="tale" aria-label="Portal Launcher">
-<a class="skip" href="#tour">Skip the story</a>
-<div class="tale__stage" data-stage aria-hidden="true">
-<div class="tale__still">{{img valley-night sizes="100vw" alt="A Minecraft village among cherry trees at night, with a light in every window and the lamps reflected in the river."}}</div>
-<canvas class="tale__valley" data-valley></canvas>
-<div class="tale__first"></div>
-<div class="tale__tags" data-tags></div>
-<canvas class="tale__people" data-people></canvas>
-<canvas class="step__portal" data-portal></canvas>
+<section class="step night" data-step data-bed="tale" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Portal's home screen: Cherry Valley SMP ready to play, with the other packs you have been playing under it."}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt=""}}</div>
 </div>
-<button class="btn btn--ghost step__sound" type="button" data-sound aria-pressed="false">{{icon volume-2}}<span class="off">Play it with sound</span><span class="on">Sound is on</span></button>
-<p class="sr" role="status" data-said></p>
-<div class="tale__beats">
-<div class="beat beat--open" data-beat="open">
-<div class="beat__in step__copy" data-copy>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
 <h1 class="display"><span class="sr">Portal Launcher. </span>Step<br>through.</h1>
 <p class="lead">Portal Launcher is a free, open-source Minecraft: Java Edition launcher for {{os.names}}, made for playing modpacks with friends. Install packs from Modrinth and CurseForge, and whoever shared a pack updates it for everybody.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Download for Windows</span></a><a class="btn btn--lg" href="/download">Other downloads</a></div>
 <p class="step__meta">Free and open source, built on Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 and 11, with macOS and Linux coming back{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Version {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Full installer</a>, {{release.setupSize}}.</span></p>
 {{^config.signed}}<p class="step__meta step__warn">Windows may warn about the installer the first time. <a class="link" href="/help/check-your-download">Why, and how to check it</a></p>{{/config.signed}}
 </div>
-</div>
-
-<div class="beat beat--home" data-beat="home">
-<div class="beat__in">
-<h2 class="display display--m">It's all<br>still here</h2>
-<p class="lead">The first time it starts, Portal finds the launchers you already have and copies your instances over, worlds included. The old ones stay as they were.</p>
-<div class="piece">{{img n-import sizes="(max-width: 860px) 92vw, 520px" alt="Portal's import step, with instances found in Prism Launcher, MultiMC, the Modrinth App and the Minecraft Launcher."}}</div>
-<p class="beat__fine">From Prism Launcher, MultiMC, PolyMC, the Modrinth App, CurseForge, the Minecraft Launcher, GDLauncher, ATLauncher, XMCL and Technic. <a class="link" href="/help/move-in">How moving works</a></p>
-</div>
-</div>
-
-<div class="beat beat--play" data-beat="play">
-<div class="beat__in">
-<h2 class="display display--m">Press Play</h2>
-<p class="lead">The right Java, the game and every mod are fetched for you. Your light comes on.</p>
-<div class="piece piece--play">{{img n-play sizes="(max-width: 860px) 92vw, 560px" alt="Cherry Valley SMP in Portal: Minecraft 1.21.1 with Fabric and 23 mods, last played 7 months ago."}}<div class="piece__after" aria-hidden="true">{{img n-playing sizes="(max-width: 860px) 92vw, 560px" alt="Cherry Valley SMP is being played."}}</div><button type="button" class="piece__press" data-press="play"><span class="sr">Play Cherry Valley SMP</span></button></div>
-</div>
-</div>
-
-<div class="beat beat--join" data-beat="join">
-<div class="beat__in">
-<h2 class="display display--m">Then somebody<br>joins</h2>
-<p class="lead">Every light is a friend who's playing. See who's on, and be in the same world with one press.</p>
-<div class="piece piece--rows">
-<div data-friend="1">{{img n-novaa sizes="(max-width: 860px) 92vw, 310px" alt="Novaa is playing Cherry Valley SMP. Join."}}</div>
-<div data-friend="2">{{img n-kelpforest sizes="(max-width: 860px) 92vw, 310px" alt="KelpForest is playing Cherry Valley SMP. Join."}}</div>
-<div data-friend="3">{{img n-brickmason sizes="(max-width: 860px) 92vw, 310px" alt="brickmason_ is playing Cherry Valley SMP. Join."}}</div>
-<div data-friend="4">{{img n-juniper sizes="(max-width: 860px) 92vw, 310px" alt="Juniper is playing Cherry Valley SMP. Join."}}</div>
-</div>
-</div>
-</div>
-
-<div class="beat beat--whole" data-beat="whole"><div class="beat__in"></div></div>
-
-<div class="beat beat--push" data-beat="push">
-<div class="beat__in">
-<h2 class="display display--m">One of you updates the pack. Nobody else has to.</h2>
-<p class="lead">Push a change, and your friends have it the next time they press Play.</p>
-<div class="piece piece--push">
-<div class="piece__one"><p class="whose"><span class="face face--you"></span>Marlow (you)</p><div class="piece__card">{{img n-push sizes="(max-width: 860px) 92vw, 520px" alt="Your launcher: Cherry Valley SMP has three changes since version 14, with a button to push the update to 4 members."}}<div class="piece__after" aria-hidden="true">{{img n-pushed sizes="(max-width: 860px) 92vw, 520px" alt="Cherry Valley SMP, pushed just now. All pushed."}}</div><button type="button" class="piece__press" data-press="push"><span class="sr">Push update to 4 members</span></button></div></div>
-<div class="piece__two"><p class="whose"><span class="face face--novaa"></span>Novaa</p><div class="piece__card">{{img n-update sizes="(max-width: 860px) 92vw, 520px" alt="Novaa's launcher: Marlow pushed version 15. It comes in the next time you play."}}</div></div>
-</div>
-<p class="beat__fine">{{^accounts}}Sharing and friends use a free Modrinth account.{{/accounts}}{{#accounts}}Sharing a pack uses a free Modrinth account. Friends come with your Portal account.{{/accounts}} <a class="link" href="/help/share-a-pack">How sharing works</a></p>
-</div>
-</div>
-
-<div class="beat beat--crash" data-beat="crash">
-<div class="beat__in">
-<h2 class="display display--m">It crashed.<br>Here's why.</h2>
-<p class="lead">You try one more mod, just on yours. Portal reads the log so you don't have to, and puts the fix on a button.</p>
-<div class="piece piece--crash">{{img n-crash sizes="(max-width: 860px) 92vw, 560px" alt="Crashed the last time you played. Missing or outdated required mods: YetAnotherConfigLib. A button offers to get it."}}<div class="piece__after" aria-hidden="true">{{img n-running sizes="(max-width: 860px) 92vw, 540px" alt="Cherry Valley SMP is being played again."}}</div><button type="button" class="piece__press" data-press="fix"><span class="sr">Get YetAnotherConfigLib</span></button></div>
-<p class="beat__fine">When the log can't say, Portal turns off half your mods, you try the game, and a few rounds later there is one name left.</p>
-</div>
-</div>
-
-<div class="beat beat--dawn" data-beat="dawn">
-<div class="beat__in">
-<h2 class="display display--m">Same time<br>tomorrow?</h2>
-<p class="lead">The wardrobe keeps your skins, capes and outfits. <span class="only-live">Pick one, and see who turns up in it.</span></p>
-<div class="dress__pick" role="radiogroup" aria-label="Skin" data-skins></div>
-</div>
-</div>
+<p class="step__line display display--m" data-line aria-hidden="true">Your world<br>is right there.</p>
 </div>
 </section>
 
