@@ -1,25 +1,21 @@
 // A profile: who somebody is, standing beside their life in Minecraft. Yours, as you or as others see it, and other
 // people's. What may be seen is decided by the service alone (src/people.ts in portal-api): what does not come is not
-// there, and what a profile says about itself is only changed in the launcher.
+// there.
 import { ask, count, failed, h, hold, icon } from "./_dom.js";
 import back from "../icons/arrow-right.svg";
 import more from "../icons/ellipsis.svg";
 import boxed from "../icons/package.svg";
+import pencil from "../icons/pencil.svg";
 import pin from "../icons/map-pin.svg";
 import since from "../icons/calendar.svg";
 import { face } from "./_face.js";
 import { CAPES, bust, stand } from "./_figure.js";
 import { thing } from "./_badges.js";
+import { editor } from "./_account-edit.js";
 import { packs as lookUp, pic } from "./_packs.js";
-import { FIRSTS, LIKES, PARTS, SEEN, dayAgo, dayOf, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
+import { FIRSTS, LIKES, dayAgo, dayOf, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
 
-const part = (title, seen, ...kids) =>
-  h(
-    "section",
-    { class: "part" },
-    h("div", { class: "part__top" }, h("h2", {}, title), seen ? h("span", { class: "part__seen" }, SEEN[seen] ?? "") : null),
-    ...kids,
-  );
+const part = (title, ...kids) => h("section", { class: "part" }, h("h2", {}, title), ...kids);
 const list = (names) => (names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
 // ---- about them ----
@@ -117,14 +113,13 @@ function years(byYear) {
     }),
   );
 }
-function life(p, { self, who, go }) {
+function life(p, { self, go }) {
   const hours = p.hours;
   if (!hours && !p.firsts?.length) return null;
   const parts = hours && split(hours, !self && p.relation === "none"),
     dated = Object.keys(hours?.years ?? {});
   return part(
     "A life in Minecraft",
-    who?.hours,
     h(
       "div",
       { class: "lives" },
@@ -165,7 +160,7 @@ function life(p, { self, who, go }) {
 // ---- packs ----
 const away = { target: "_blank", rel: "noopener noreferrer", referrerpolicy: "no-referrer" };
 const nameOf = (one) => one.title ?? `A pack from ${one.site}`;
-function played(p, { who, self }) {
+function played(p, { self }) {
   if (!p.packs?.length) return null;
   const box = h(
     "ul",
@@ -201,17 +196,16 @@ function played(p, { who, self }) {
       }),
     );
   });
-  return part(self ? "What you play" : "What they play", who?.packs, box);
+  return part(self ? "What you play" : "What they play", box);
 }
 
 // ---- known for ----
-function known(p, { who, self }) {
+function known(p, { self }) {
   const used = {},
     all = (p.best ?? []).map((b) => trait(b.key, b.n, used)).filter(Boolean);
   if (!all.length) return null;
   return part(
     self ? "What you are known for" : "What they are known for",
-    who?.stats,
     h(
       "ul",
       { class: "known" },
@@ -228,7 +222,7 @@ function known(p, { who, self }) {
 }
 
 // ---- capes and names ----
-function capes(p, { who, self, figure }) {
+function capes(p, { self, figure }) {
   if (!p.capes?.length) return null;
   const said = h("p", { class: "capes__say", role: "status" });
   const all = p.capes.map((c) => {
@@ -248,13 +242,12 @@ function capes(p, { who, self, figure }) {
     });
     return b;
   });
-  return part(self ? "Your capes" : "Their capes", who?.capes, h("div", { class: "capes" }, all), said);
+  return part(self ? "Your capes" : "Their capes", h("div", { class: "capes" }, all), said);
 }
-function names(p, { who, self }) {
+function names(p, { self }) {
   if (!p.names?.length) return null;
   return part(
     self ? "Names you had" : "Names they had",
-    who?.names,
     h(
       "ul",
       { class: "names" },
@@ -356,7 +349,6 @@ export function profiles(box, use) {
     turn = 0,
     mine = null,
     supported = null,
-    as = "you",
     here = null;
   const clear = () => {
     for (const f of figures) f.stop();
@@ -453,28 +445,27 @@ export function profiles(box, use) {
         told();
       },
     ));
-  const views = { you: "You", friend: "A friend", everyone: "Anybody" };
-  function chooser(pick) {
-    const row = h(
+  /** Your page as others see it, one press from the settings that decide it. */
+  const views = { friend: "A friend", everyone: "Anybody else" };
+  const seenAs = (as) =>
+    h(
       "div",
-      { class: "yeartabs", role: "group", "aria-label": "See your profile as" },
-      Object.entries(views).map(([k, label]) => {
-        const b = h("button", { type: "button", "aria-pressed": String(k === as) }, label);
-        b.addEventListener("click", () => {
-          if (as === k) return;
-          as = k;
-          for (const o of row.children) o.setAttribute("aria-pressed", String(o === b));
-          pick();
-        });
-        return b;
-      }),
+      { class: "seeas" },
+      h("a", { class: "pro__back", href: "#visibility" }, icon(back), "Settings"),
+      h("span", {}, "Your profile, seen by"),
+      h(
+        "nav",
+        { class: "yeartabs", "aria-label": "Seen by" },
+        Object.entries(views).map(([k, label]) => h("a", { href: `#as/${k}`, "aria-current": k === as ? "page" : null }, label)),
+      ),
     );
-    return h("div", { class: "seeas" }, h("span", {}, "See it as"), row);
-  }
   const nothing = (title, ...about) => h("div", { class: "nothing" }, h("h2", {}, title), about.length ? h("p", {}, ...about) : null);
   const plain = "Your Portal account is your Minecraft account.";
-  async function self() {
-    here = "self";
+  const wordsIn = (p) => (p.words ? h("p", { class: "front__words", dir: "auto" }, p.words) : null);
+  /** Your own page. `as`: what a friend, or anybody else, sees of it. */
+  async function self(as = "") {
+    here = as ? "as" : "self";
+    const again = () => self(as);
     const t = ++turn;
     clear();
     const top = banner(me),
@@ -486,7 +477,7 @@ export function profiles(box, use) {
       } catch (e) {
         if (t !== turn) return;
         top.show(null, h("p", { class: "front__sub" }, plain));
-        return body.replaceChildren(failed(e, self));
+        return body.replaceChildren(failed(e, again));
       }
       if (t !== turn) return;
     }
@@ -498,78 +489,107 @@ export function profiles(box, use) {
       if (t === turn) body.replaceChildren(nowLine, y);
       return;
     }
-    const show = async () => {
-      let p = mine.profile;
-      if (as !== "you") {
-        body.setAttribute("aria-busy", "true");
-        const asked = as;
-        try {
-          p = (await api(`/people/me?as=${as}`)).profile;
-        } catch (e) {
-          body.removeAttribute("aria-busy");
-          return void (t === turn && body.replaceChildren(failed(e, show)));
-        }
-        if (t !== turn || asked !== as) return;
-        body.removeAttribute("aria-busy");
+    let p = mine.profile;
+    if (as) {
+      box.replaceChildren(seenAs(as), top.el, body);
+      try {
+        p = (await api(`/people/me?as=${as}`)).profile;
+      } catch (e) {
+        return void (t === turn && body.replaceChildren(failed(e, again)));
       }
-      const you = as === "you",
-        who = you ? mine.who : null,
-        shut = p.shown === false;
-      figures[0]?.cape("");
-      top.show(
-        shut ? null : p,
-        goesBy(p),
-        p.words
-          ? h("p", { class: "front__words", dir: "auto" }, p.words)
-          : you && !mine.profile.hours
-            ? h("p", { class: "front__sub" }, plain)
-            : null,
-        you && mine.wordsHidden
-          ? h(
-              "p",
-              { class: "front__note" },
-              "What you wrote about yourself is hidden from everybody else: several people reported it, and Portal has not looked at it yet.",
-            )
-          : null,
-        you && mine.muted ? h("p", { class: "front__note" }, "You can't write on your profile at the moment.") : null,
-      );
-      if (shut)
-        return body.replaceChildren(
-          nothing(
-            as === "friend" ? "Your friends see nothing here" : "Anybody else sees nothing here",
-            "Not even that you have a profile. Your name and your skin are public in Minecraft itself.",
-          ),
-        );
-      const u = { self: true, who, figure: () => figures[0] },
-        got = [
-          life(p, {
-            ...u,
-            go: you && me.prefs.stats && p.hours ? h("a", { class: "link part__go", href: "/stats" }, "See your year") : null,
-          }),
-          played(p, u),
-          known(p, u),
-          pairOf(capes(p, u), names(p, u)),
-        ].filter(Boolean),
-        start = you && !p.hours ? await year() : null;
       if (t !== turn) return;
-      if (you) now();
-      body.replaceChildren(
-        ...[about(p, true)].filter(Boolean),
-        ...(you ? [nowLine] : []),
-        ...got,
-        ...(start ? [start] : []),
-        ...(you || got.length
-          ? []
-          : [
-              nothing(
-                `${as === "friend" ? "A friend" : "Anybody else"} sees your name${p.badges?.length ? " and your badges" : ""}, and nothing more`,
-              ),
-            ]),
-        ...(you ? [audience()] : []),
+    }
+    const you = !as,
+      shut = p.shown === false;
+    top.show(
+      shut ? null : p,
+      goesBy(p),
+      wordsIn(p),
+      you && !wrote(p) && !mine.muted
+        ? h("p", { class: "front__sub" }, "Say who you are: a name, a few lines, where people find you.")
+        : null,
+      you ? h("div", { class: "front__acts" }, h("a", { class: "btn btn--lg", href: "#edit" }, icon(pencil), "Edit profile")) : null,
+      you && mine.wordsHidden
+        ? h(
+            "p",
+            { class: "front__note" },
+            "What you wrote about yourself is hidden from everybody else: several people reported it, and Portal has not looked at it yet.",
+          )
+        : null,
+      you && mine.muted ? h("p", { class: "front__note" }, "You can't write on your profile at the moment.") : null,
+    );
+    if (shut)
+      return body.replaceChildren(
+        nothing(
+          as === "friend" ? "Your friends see nothing here" : "Anybody else sees nothing here",
+          "Not even that you have a profile. Your name and your skin are public in Minecraft itself.",
+        ),
       );
-    };
-    box.replaceChildren(chooser(show), top.el, body);
-    await show();
+    const u = { self: true, figure: () => figures[0] },
+      got = [
+        life(p, {
+          ...u,
+          go: you && me.prefs.stats && p.hours ? h("a", { class: "link part__go", href: "/stats" }, "See your year") : null,
+        }),
+        played(p, u),
+        known(p, u),
+        pairOf(capes(p, u), names(p, u)),
+      ].filter(Boolean),
+      start = you && !p.hours ? await year() : null;
+    if (t !== turn) return;
+    if (you) now();
+    body.replaceChildren(
+      ...[about(p, true)].filter(Boolean),
+      ...(you && me.prefs.told === false
+        ? [
+            h(
+              "p",
+              { class: "pro__shut" },
+              "Only you see this page so far. ",
+              h("a", { class: "link", href: "#visibility" }, "Choose who else may"),
+            ),
+          ]
+        : []),
+      ...(you ? [nowLine] : []),
+      ...got,
+      ...(start ? [start] : []),
+      ...(you || got.length
+        ? []
+        : [
+            nothing(
+              `${as === "friend" ? "A friend" : "Anybody else"} sees your name${p.badges?.length ? " and your badges" : ""}, and nothing more`,
+            ),
+          ]),
+    );
+    if (you) box.replaceChildren(top.el, body);
+  }
+  async function edit() {
+    here = "edit";
+    const t = ++turn;
+    clear();
+    const top = banner(me),
+      body = h("div", { class: "pro__body" }, h("p", { class: "empty" }, "Getting your profile"));
+    box.replaceChildren(top.el, body);
+    try {
+      await ready();
+    } catch (e) {
+      return void (t === turn && body.replaceChildren(failed(e, edit)));
+    }
+    if (t !== turn) return;
+    if (!supported) return void (location.hash = "profile");
+    body.replaceChildren(
+      editor({
+        mine,
+        show: (d) =>
+          top.show(
+            { ...mine.profile, pins: { ...mine.profile.pins, pack: d.pack || undefined } },
+            goesBy(d),
+            wordsIn(d) ?? h("p", { class: "front__sub" }, "Your description stands here."),
+          ),
+        save: async (change) => (mine = await api("/people/me", { method: "PATCH", body: change })),
+        done: () => (location.hash = "profile"),
+      }),
+    );
   }
   // Somebody whose launcher has not sent anything yet: this year from their statistics, if they keep any
   async function year() {
@@ -578,7 +598,6 @@ export function profiles(box, use) {
     if (y?.seconds)
       return part(
         `${y.year} so far`,
-        null,
         h(
           "p",
           { class: "life" },
@@ -598,45 +617,6 @@ export function profiles(box, use) {
           h("a", { class: "link", href: "#settings" }, "Turn them on in Settings"),
         );
   }
-  function audience() {
-    const who = mine.who ?? {},
-      groups = ["everyone", "friends", "nobody"]
-        .map((a) => [a, Object.keys(PARTS).filter((k) => who[k] === a)])
-        .filter(([, l]) => l.length),
-      heads = { everyone: "Everybody with a Portal account", friends: "Your friends", nobody: "Only you" },
-      low = (s) => s[0].toLowerCase() + s.slice(1);
-    return h(
-      "section",
-      { class: "part sees" },
-      h(
-        "div",
-        {},
-        h("h2", {}, "Who sees what"),
-        h(
-          "p",
-          {},
-          "You change this in Portal: press your face at the bottom of the sidebar, then your name, then ",
-          h("b", {}, "Edit"),
-          ". This page can't, so nobody who gets into your browser can open your profile to others.",
-        ),
-      ),
-      h(
-        "dl",
-        {},
-        mine.fresh
-          ? h("div", {}, h("dt", {}, "Nobody yet"), h("dd", {}, "Portal asks you first, when you open your profile there."))
-          : groups.map(([a, l]) =>
-              h(
-                "div",
-                {},
-                h("dt", {}, heads[a]),
-                h("dd", {}, groups.length === 1 ? "Everything on this page" : list(l.map((k, i) => (i ? low(PARTS[k]) : PARTS[k])))),
-              ),
-            ),
-      ),
-    );
-  }
-
   // ---- somebody else's ----
   const home = (href, words) => h("a", { class: "pro__back", href }, icon(back), words);
   const nearOf = (id) => {
@@ -735,7 +715,6 @@ export function profiles(box, use) {
         ? [
             part(
               "Friends in common",
-              null,
               h(
                 "ul",
                 { class: "commons" },
@@ -872,13 +851,17 @@ export function profiles(box, use) {
       act: () =>
         api(`/people/${one.id}/report`, {
           method: "POST",
-          body: { why: why.map((l) => l.firstChild).find((i) => i.checked).value, words: p.words ?? "" },
+          body: { why: why.map((l) => l.firstChild).find((i) => i.checked).value, version: p.version, words: p.words ?? "" },
         }),
     });
     if (sent) use.note("Thank you. The report is with Portal.");
   }
   return {
     self,
+    edit,
+    mine: () => mine,
+    /** the service said something newer of you, on another part of the page */
+    heard: (it) => (mine = it),
     person,
     compare,
     /** nothing is shown any more: whoever stood there goes */

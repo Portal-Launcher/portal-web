@@ -1,14 +1,26 @@
 title: Your profile, badges and lifetime hours
 section: Accounts and friends
 description: What is on your profile, who can see each part, how your lifetime hours are counted, and how to follow, compare, block or report somebody.
-keywords: profile, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
+keywords: profile, edit profile, description, bio, pronouns, location, social links, badge, early supporter, staff, lifetime, hours played, total play time, playtime, afk, away, idle, capes, name history, namemc, follow, followers, compare stats, mutual friends, private profile, hide hours, block, report
 needs: accounts
 ---
-Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs.
+Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs. On this website it is [your account page](/account).
+
+## Say who you are
+
+Press **Edit profile**, in Portal or on [your account page](/account#edit). You can add:
+
+- a name you go by, and your pronouns. Your Minecraft name always stands above it
+- a description, up to 300 characters
+- your location: a city, a country or a server
+- up to four things you like to do
+- links to where else people find you, such as YouTube, Twitch or Discord. Type your name there, or paste the link
+
+All of it is up to you, and what you leave empty is not on your page. Other people read it, so leave out your full name, your address and your school.
 
 ## Who can see it
 
-Nobody sees your profile until you say so: Portal asks you once, on your own page. After that everything on it starts at **Friends only**. Press **Edit** on it to choose for each part: everybody, friends, or nobody. Only what you set to everybody can be seen by people you don't know.
+Nobody sees your profile until you say so: Portal asks you once, on your own page. After that everything on it starts at **Friends only**. To change it, open [Settings](/account#visibility) on this website, under **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know.
 
 What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. If you delete your Portal account and come back later, Portal asks again.
 

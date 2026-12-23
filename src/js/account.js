@@ -1,11 +1,12 @@
 // Your account: your profile, your friends and your settings, each at an address of its own (#friends, #settings,
-// #person/<id>, #compare/<id>), so a reload, Back and a bookmark all work. The parts have a file each; this one is the
+// #edit, #as/<who>, #person/<id>, #compare/<id>), so a reload, Back and a bookmark all work. The parts have a file each; this one is the
 // frame and the live line that keeps the friends up to date.
 import { api, me, shaped } from "./_api.js";
 import { $, $$, stuck } from "./_dom.js";
 import { friends, lists, say } from "./_account-friends.js";
 import { profiles } from "./_account-profile.js";
 import { settings } from "./_account-settings.js";
+import { privacy } from "./_account-privacy.js";
 import { meAt, meBar } from "./_me-bar.js";
 
 const app = $("[data-app]");
@@ -38,7 +39,7 @@ const set = settings(who, lists);
 
 // ---- addresses ----
 // a part of the settings has an address too: help pages point at them
-const PARTS = ["privacy", "modrinth", "devices", "data", "delete"];
+const PARTS = ["visibility", "privacy", "modrinth", "devices", "data", "delete"];
 let at = "",
   signedIn = null;
 async function go(first = false) {
@@ -61,9 +62,22 @@ async function go(first = false) {
     title("Settings");
     signedIn ??= set.open().catch(() => (signedIn = null));
     doing = signedIn;
+    // a service from before profiles has nothing to choose
+    await page.ready().catch(() => {});
+    if (page.supported() && !$("#visibility").dataset.made) {
+      $("#visibility").dataset.made = "1";
+      privacy($("[data-visibility]"), { me: who, mine: page.mine, heard: page.heard });
+      $("#visibility").hidden = false;
+    }
     if (part) $(`#${name}`).scrollIntoView({ block: "start" });
   } else if (else_) doing = page[else_](id);
-  else {
+  else if (name === "edit") {
+    title("Edit profile");
+    doing = page.edit();
+  } else if (name === "as" && (id === "friend" || id === "everyone")) {
+    title("Your profile, seen by others");
+    doing = page.self(id);
+  } else {
     title(who.name);
     doing = page.self();
   }
