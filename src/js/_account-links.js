@@ -9,6 +9,7 @@ import { siteName } from "./_life.js";
 import { siteMark } from "./_site-marks.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+const EASE = "cubic-bezier(.2,.8,.2,1)";
 const names = (sites) => new Intl.ListFormat("en").format(sites.map(siteName));
 
 /**
@@ -44,7 +45,7 @@ export function accounts({ mine, again, shown, change, settle }) {
       if (li !== but && li.offsetTop !== top)
         li.animate([{ translate: `0 ${top - li.offsetTop}px` }, { translate: "0 0" }], {
           duration: 180,
-          easing: "cubic-bezier(.2,.8,.2,1)",
+          easing: EASE,
         });
   };
   const move = (one, to, li, dragged) => {
@@ -68,9 +69,11 @@ export function accounts({ mine, again, shown, change, settle }) {
       // taking it out of the list and putting it back takes the focus along
       if (move(one, all.indexOf(one) + by, li)) (b.focus(), change(sites()));
     });
+    let landing;
     b.addEventListener("pointerdown", (e) => {
       if (e.button) return;
       e.preventDefault();
+      landing?.cancel();
       b.focus({ preventScroll: true });
       const was = sites().join();
       // how far below the row's top it was taken hold of, on the page, so scrolling while dragging does not matter
@@ -95,8 +98,13 @@ export function accounts({ mine, again, shown, change, settle }) {
           ["pointercancel", drop],
         ])
           b.removeEventListener(type, run);
-        li.classList.remove("is-held");
+        const left = li.style.translate;
         li.style.translate = "";
+        // let go of, it lands in its place instead of jumping there
+        landing = left && !still.matches ? li.animate([{ translate: left }, { translate: "0 0" }], { duration: 180, easing: EASE }) : null;
+        const down = () => li.classList.remove("is-held");
+        if (landing) landing.finished.then(down, () => {});
+        else down();
         if (sites().join() !== was) change(sites());
       };
       b.addEventListener("pointermove", to);
@@ -144,14 +152,22 @@ export function accounts({ mine, again, shown, change, settle }) {
       }),
     );
     li.classList.toggle("is-off", !one.on);
-    // signing in there again brings what was added to it since
-    const way = (mine.connect ?? []).find((w) => w.at === one.site && missing(w).length),
+    // signing in there again brings what was added to it since. A channel that came by its title alone, which others can use
+    // too, gets its @name that way, and with it the check mark
+    const title = one.site === "youtube" && !one.name.startsWith("@"),
+      way = (mine.connect ?? []).find((w) => w.at === one.site && (title || missing(w).length)),
       again =
         way &&
         h(
           "button",
-          { class: "acc__again", type: "button", title: `Finds ${names(missing(way))}, if you connected them on ${site}.` },
-          "Check for new accounts",
+          {
+            class: "acc__again",
+            type: "button",
+            title: title
+              ? "Sign in to YouTube, and your profile shows your @name with a check mark. Others can use the same title."
+              : `Finds ${names(missing(way))}, if you connected them on ${site}.`,
+          },
+          title ? "Show your @name" : "Check for new accounts",
           icon(out),
         );
     if (again) go(again, one.site);
