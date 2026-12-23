@@ -61,7 +61,7 @@ A badge says something true about you: that you were here when Portal was new, t
 The **Wardrobe** on a profile shows the skins somebody was seen in, each with its dates. Press one and the figure wears it. On somebody else's profile, in Portal, you can then:
 
 - **Try it on**, to see yourself beside them in it
-- **Wear it**. It goes on your Minecraft account, and one press puts your own skin back on
+- **Wear it**. It goes on your Minecraft account, and one press puts your own skin back on, also days later
 - **Keep it**, which puts a copy in [your own wardrobe](/help/wardrobe)
 
 Portal begins to note your skins on the day you show them, so older ones are missing at first. **Add my older skins** lists those your PC remembers, and only the ones you pick go on your profile. You can take any skin off again, and it doesn't come back by itself. **Skins you wore**, under **Who sees your profile** in Settings, decides who sees them. At **Only you**, Portal notes none.
@@ -99,4 +99,4 @@ To keep your numbers out of it, set them to **Only you** in Settings.
 ## If somebody bothers you
 
 - **Block** ends the friendship, following and comparing. Neither of you sees the other's profile or reviews. They are not told.
-- **Report** is for what somebody wrote on their profile or in a guest book, and for a skin. The owner of Portal reads every report, and the person is not told who sent it. A text that three people reported is hidden until then, and a line in your own guest book as soon as you report it. A skin that goes too far is taken off every profile.
+- **Report** is for what somebody wrote on their profile or in a guest book, and for a skin. The owner of Portal reads every report, and the person is not told who sent it. A text or a skin that three people reported is hidden on that profile until then, and a line in your own guest book as soon as you report it. A skin that goes too far is taken off every profile.
