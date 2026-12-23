@@ -1,4 +1,4 @@
-source: 2bc2e4a6
+source: 373771a6
 title: 世界和备份
 seo: 在 Portal 里备份和还原 Minecraft 世界
 section: 你的游戏
@@ -65,3 +65,9 @@ Portal 可以替你做这件事。它默认关闭，需要你为每个想要它�
 世界菜单里的 **打开文件夹** 会直接打开它。因为备份在实例里面，删除实例也会把它们一起删掉。想要一份不受此影响的副本，就连同世界一起[导出实例](/help/export-and-import)，或者把备份的 zip 复制到别的地方。
 
 **设置** 里的 **存储** 会显示你所有的备份占了多少空间。
+{{#config.accounts}}{{#config.sharedWorlds}}
+
+## 和好友共享一个世界
+
+好友可以轮流玩同一个世界，不需要服务器。参见[和好友一起接着玩同一个世界](/help/shared-worlds)。
+{{/config.sharedWorlds}}{{/config.accounts}}

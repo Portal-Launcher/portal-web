@@ -77,15 +77,15 @@ css: pages
 <p>Some networks allow no direct connection. The launchers can then connect through a relay run by Cloudflare. The game's data passes through that relay, encrypted between your two PCs, so Cloudflare cannot read it. Cloudflare sees both IP addresses and how much is sent. Portal keeps a count of how many times a day the relay was handed out, in all and for each account. The count for each account is dropped the night after.</p>
 
 {{#config.sharedWorlds}}<h2 id="shared-worlds">Worlds you keep going together</h2>
-<p>Friends can share one world and take turns with it. Portal never gets the world. It keeps what is needed so that only one PC has it at a time: the world's name and Minecraft version, whose it is, who may play or carry it on, who has it open and since when, and for the last 200 saves their number, a checksum, who made each and when. It also keeps which of your PCs have a copy, as a random word. The people in the world can see its name, who is in it, who has it open and who played when.</p>
+<p>Friends can share one world and take turns with it. Portal never gets the world. It keeps what is needed so that only one PC has it open at a time: the world's name and Minecraft version, whose it is, who may play or carry it on, who has it open and since when, and for the last 200 saves their number, a checksum, who made each and when. It also keeps which of your PCs have a copy, as a random word. The people in the world can see its name, who is in it, who has it open and who played when.</p>
 <p>Friends who may carry the world on get a copy on their own PC. It goes from PC to PC directly, encrypted, and the two PCs can see each other's IP address. A copy somebody has stays with them, also when you take them out.</p>
 {{#config.googleDrive}}<h3 id="google-drive">Google Drive</h3>
 <p>If you carry a world on, you can connect your own Google Drive, so that friends can play on while your PC is off. Nobody has to, and Portal asks only for access to files it made itself (<code>drive.file</code>). It cannot see anything else in your Drive.</p>
 <ul>
-<li>The launcher on your PC talks to Google directly. Your Google sign-in is kept on that PC only and is never sent to Portal's servers. Neither is your name or address at Google.</li>
+<li>The launcher on your PC talks to Google directly. Your Google sign-in is kept on that PC only and is never sent to Portal's servers. Neither is your name or email address at Google.</li>
 <li>Portal uses this access for one thing: to store, read and delete the worlds you share. Nothing from Google is sold, used for ads, used to train AI or passed to anybody else.</li>
-<li>The worlds are encrypted on your PC and can be read there by anybody who has the link. The links go only to friends who may carry the world on, and without the world's key a file is unreadable. Portal's servers hold the link in encrypted form and never hold the key. The key also lies in your Drive, so Google could read a world.</li>
-<li>Friends who fetch a world from your Drive may see the name, picture and perhaps the address of your Google account. Google sees their IP address.</li>
+<li>The worlds are encrypted on your PC before they go to your Drive. Anybody who has the link to a file there can download it, but without the world's key it is unreadable. The links and the key go only to friends who may carry the world on. Portal's servers hold the link in encrypted form and never hold the key. The key also lies in your Drive, so Google could read a world.</li>
+<li>Friends who fetch a world from your Drive may see the name, picture and perhaps the email address of your Google account. Google sees their IP address.</li>
 <li>Disconnect in the launcher's settings and choose whether the files go too, or delete the folder "Portal shared worlds" in your Drive. You can also take Portal's access back in your <a class="link" href="https://myaccount.google.com/connections">Google account</a>.</li>
 </ul>
 <p>Portal's use of information received from Google APIs follows the <a class="link" href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. What Google does with your files is in <a class="link" href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
@@ -113,7 +113,7 @@ css: pages
 <tr><td>A link or code that signs a browser in</td><td>One minute for a link, five minutes for a code.</td></tr>
 <tr><td>Invites</td><td>30 minutes. An invite to a pack: 7 days.</td></tr>
 {{#config.sharedWorlds}}<tr><td>A world you keep going together</td><td>Until its owner stops sharing it or deletes their account. Its last 200 saves are listed. After that, the random word the world was known by stays until you delete your account, so nobody else can use it. If you delete your account, saves you made stay in that list without your name.</td></tr>
-<tr><td>An evening somebody went on without</td><td>30 days.</td></tr>
+<tr><td>An evening left out because somebody went on without it</td><td>30 days.</td></tr>
 {{/config.sharedWorlds}}<tr><td>Asking to join a world</td><td>Two minutes.</td></tr>
 <tr><td>A friend request to a player who has no account</td><td>90 days.</td></tr>
 <tr><td>The admin log</td><td>365 days.</td></tr>
@@ -143,7 +143,7 @@ css: pages
 
 <h2>Removing it</h2>
 <p>In <a class="link" href="/account">your account</a>: download what is stored about you as one file, sign out any device, or delete the account. The file holds your account, your signed-in devices, a connected Modrinth account, your friends, requests and blocks, the lists you sync{{^release.asksHelp}} and your statistics{{/release.asksHelp}}{{#release.asksHelp}}, your statistics and what helping make Portal better sent, with your PC and how your games started{{/release.asksHelp}}. Synced config files are listed in it by fingerprint and size, not included.</p>
-<p>Deleting removes the account, its sign-ins, friends, requests, what you sync and your statistics at once, and cannot be undone. Four things stay: your Minecraft ID, without your name, with anybody who blocked you, or who turned you down while Modrinth friends of theirs are still waiting, your Modrinth ID and name on the list of a friend who brought their Modrinth friends over, until they disconnect Modrinth, lines in the admin log that hold your ID or a search for your name, until they are 365 days old, and the daily totals, which have no names in them.</p>
+<p>Deleting removes the account, its sign-ins, friends, requests, what you sync and your statistics at once, and cannot be undone. Four things stay: your Minecraft ID, without your name, with anybody who blocked you, or who turned you down while Modrinth friends of theirs are still waiting, your Modrinth ID and name on the list of a friend who brought their Modrinth friends over, until they disconnect Modrinth, lines in the admin log that hold your ID or a search for your name, until they are 365 days old, and the daily totals, which have no names in them.{{#config.sharedWorlds}} In a world of somebody else's that you kept going together, the saves you made also stay in its list, without your name, and friends keep the copies they have.{{/config.sharedWorlds}}</p>
 <p>A suspended account cannot sign in, so it cannot download or delete its data by itself. Write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a> and it is done for you.</p>
 {{/accounts}}
 

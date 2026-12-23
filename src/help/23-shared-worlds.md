@@ -47,7 +47,7 @@ Coming into a world never needs Google Drive.
 - **Portal sees only its own files.** It gets a folder of its own, and the rest of your Drive stays closed to it.
 - **It uses your room.** A world takes up its size once. After that, an evening adds what it changed. Portal always leaves 2 GB free.
 - **The worlds are encrypted** before they leave your PC. Only friends who may carry the world on can open them. Portal's servers cannot. Google could, because the key also lies in your Drive.
-- **What friends may see.** They fetch the world from your Drive, so they may see the name, the picture and perhaps the address of your Google account.
+- **What friends may see.** They fetch the world from your Drive, so they may see the name, the picture and perhaps the email address of your Google account.
 
 If your Drive is full or the connection ends, you can keep playing. Your friends can then play on only while your PC is on, and Portal tells you.
 
@@ -62,7 +62,7 @@ You can also go on without it. The world's owner can do that after two minutes, 
 
 ## Go back to an earlier evening
 
-Open the world's settings from its card. Under **Earlier evenings**, press **Go back to it** next to the one you want. The world goes back for everybody. The evenings after it stay on that PC for now, in case you change your mind.
+Open the world's settings from its card. Under **Earlier evenings**, press **Go back to it** next to the one you want. The world goes back for everybody. The evenings after it stay for now on the PC where you do this, in case you change your mind.
 
 ## Take somebody out, or stop
 
