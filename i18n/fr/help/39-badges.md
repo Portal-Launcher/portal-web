@@ -1,4 +1,4 @@
-source: bac70192
+source: 003a8398
 title: Tous les badges, et comment les obtenir
 section: Comptes et amis
 description: Tous les badges de Portal, à quoi sert chacun, ceux que vous pouvez gagner, ceux que seule l’équipe de Portal donne, et comment choisir ceux de votre profil.
@@ -44,4 +44,4 @@ Qui voit vos badges est un choix à part : ouvrez les paramètres, dans Portal 
 
 ## Quand un badge disparaît
 
-L’équipe de Portal peut reprendre un badge, par exemple s’il a été donné par erreur. Si vous supprimez votre compte Portal, vos badges disparaissent avec lui. **Soutien de la première heure** dépend de la date de création de votre compte : un nouveau compte ne le recevra peut-être plus.
+Un badge donné par erreur est retiré. Si vous supprimez votre compte Portal, vos badges disparaissent avec lui. **Soutien de la première heure** dépend de la date de création de votre compte : un nouveau compte ne le recevra peut-être plus.

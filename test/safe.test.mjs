@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, createVerify, generateKeyPairSync } from "node:crypto";
-import { Problem } from "../src/js/_api.js";
+import { api, Problem } from "../src/js/_api.js";
 import { microsoftSignIn, titleOf } from "../src/js/_microsoft.js";
 import { installerSound } from "../tools/installer.mjs";
 import { safe } from "../tools/notes.mjs";
@@ -209,5 +209,16 @@ test("signing in with Microsoft never speaks to Portal, and signs only Portal's 
     assert.ok(!JSON.stringify(proof).includes(pem(pair.privateKey, "pkcs8").slice(20, 80)), "the key stays here");
   } finally {
     globalThis.fetch = before;
+  }
+});
+
+test("an answer that broke off halfway is no answer, not an empty one", async () => {
+  const real = globalThis.fetch;
+  const body = new ReadableStream({ start: (c) => (c.enqueue(new TextEncoder().encode('{"profile":{')), c.error(new Error("cut"))) });
+  globalThis.fetch = async () => new Response(body, { status: 200 });
+  try {
+    await assert.rejects(api("/people/me"), (e) => e instanceof Problem && e.code === "offline");
+  } finally {
+    globalThis.fetch = real;
   }
 });

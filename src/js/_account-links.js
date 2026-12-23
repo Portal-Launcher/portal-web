@@ -4,8 +4,9 @@ import { api } from "./_api.js";
 import { ask, h, hold, icon } from "./_dom.js";
 import grip from "../icons/grip-vertical.svg";
 import out from "../icons/external-link.svg";
-import x from "../icons/x.svg";
+import unlink from "../icons/unlink.svg";
 import { siteName } from "./_life.js";
+import { siteMark } from "./_site-marks.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const names = (sites) => new Intl.ListFormat("en").format(sites.map(siteName));
@@ -116,7 +117,7 @@ export function accounts({ mine, again, shown, change, settle }) {
         "aria-checked": String(one.on),
         "aria-label": `Show ${site} on your profile`,
       }),
-      off = h("button", { class: "btn btn--icon", type: "button", "aria-label": `Disconnect ${site}`, title: "Disconnect" }, icon(x));
+      off = h("button", { class: "btn btn--icon", type: "button", "aria-label": `Disconnect ${site}`, title: "Disconnect" }, icon(unlink));
     on.addEventListener("click", () => {
       one.on = !one.on;
       on.setAttribute("aria-checked", String(one.on));
@@ -128,7 +129,7 @@ export function accounts({ mine, again, shown, change, settle }) {
       hold(off, async () => {
         const sure = await ask({
           title: `Disconnect ${site}?`,
-          body: `${one.name} goes from your profile at once. To show it again, you sign in there again.`,
+          body: `This removes ${one.name} from your profile.`,
           yes: "Disconnect",
           danger: true,
         });
@@ -146,6 +147,7 @@ export function accounts({ mine, again, shown, change, settle }) {
     // Modrinth is connected for the whole launcher, and taken off there
     li.append(
       handle(one, li),
+      h("span", { class: "acc__site" }, siteMark(one.site)),
       h("div", { class: "acc__who" }, h("strong", {}, site), h("span", { dir: "auto" }, one.name)),
       on,
       one.site === "modrinth" ? h("span", { class: "acc__gap" }) : off,
@@ -155,8 +157,16 @@ export function accounts({ mine, again, shown, change, settle }) {
 
   // ---- connecting one ----
   function way({ at, gives }) {
-    const b = h("button", { class: "btn", type: "button" }, `Connect ${siteName(at)}`, icon(out)),
-      also = gives.filter((site) => site !== at);
+    // already connected, it can bring what was added there since
+    const has = (site) => all.some((a) => a.site === site),
+      about = has(at) ? `Look for new accounts on ${siteName(at)}` : siteName(at),
+      b = h(
+        "button",
+        { class: "btn", type: "button", "aria-label": has(at) ? about : `Connect ${about}` },
+        has(at) ? "Look" : "Connect",
+        icon(out),
+      ),
+      also = gives.filter((site) => site !== at && !has(site));
     b.addEventListener(
       "click",
       hold(b, async () => {
@@ -170,7 +180,7 @@ export function accounts({ mine, again, shown, change, settle }) {
           if (tab) {
             tab.opener = null;
             tab.location.replace(url);
-            say(`Go on in the ${siteName(at)} tab, then come back here.`);
+            say(`Finish in the ${siteName(at)} tab.`);
           } else location.assign(url);
         } catch (e) {
           tab?.close();
@@ -181,8 +191,14 @@ export function accounts({ mine, again, shown, change, settle }) {
     return h(
       "div",
       { class: "acc__way" },
+      h("span", { class: "acc__site" }, siteMark(at)),
+      h(
+        "div",
+        { class: "acc__who" },
+        h("strong", {}, about),
+        also.length ? h("p", {}, `Also brings ${names(also)}, if you connected them there.`) : null,
+      ),
       b,
-      also.length ? h("p", {}, `Also brings the ${names(also)} accounts you connected to ${siteName(at)}.`) : null,
     );
   }
   function draw() {
@@ -212,7 +228,8 @@ export function accounts({ mine, again, shown, change, settle }) {
     if (document.hidden || !waiting) return;
     try {
       const came = await fresh();
-      if (!came.length) return;
+      // back without a new account: there is nothing to finish. One that comes later is seen the next time.
+      if (!came.length) return say("");
       waiting = false;
       say(`${names(came.map((a) => a.site))} ${came.length === 1 ? "is" : "are"} on your profile now.`);
     } catch {}

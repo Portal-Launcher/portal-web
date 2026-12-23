@@ -26,6 +26,14 @@ function hand(name, code) {
     h("p", { class: "bit__about" }, "It works once, for a week, and isn't shown again. You can make a new one here."),
   );
 }
+/** Without passkeys there is no code: their sign-in is all it takes. */
+const tell = (name) =>
+  h(
+    "div",
+    { class: "card code" },
+    h("h3", {}, `${name} is an admin`),
+    h("p", {}, "Tell them. They sign in on portallauncher.com and open /admin."),
+  );
 
 export const team = ({ call, meet, changed }) =>
   async function draw(out, now, given) {
@@ -37,7 +45,7 @@ export const team = ({ call, meet, changed }) =>
     const change = async (method, p) => {
       const next = await call(`/admin/team/${p.id}`, { method });
       changed("log");
-      await draw(out, next, next.code ? hand(p.name, next.code) : null);
+      await draw(out, next, next.code ? hand(p.name, next.code) : method === "PUT" ? tell(p.name) : null);
     };
     const tried = (run) => async () => {
       wrong.textContent = "";
@@ -138,8 +146,8 @@ export const team = ({ call, meet, changed }) =>
                 now.admins.map((p) =>
                   line(
                     p,
-                    `Since ${date(p.at)}${p.key ? "" : ", no passkey yet"}`,
-                    owner && !p.key
+                    `Since ${date(p.at)}${p.key || !now.passkeys ? "" : ", no passkey yet"}`,
+                    owner && now.passkeys && !p.key
                       ? button(
                           "New code",
                           tried(() => change("PUT", p)),

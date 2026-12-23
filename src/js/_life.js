@@ -156,8 +156,9 @@ export const PARTS = {
 };
 
 // Where else somebody is: accounts they signed in to there, so each is theirs. The service never sends an address. It is
-// made here, from the name, or from the account's number where the page is found by that; a site this page does not know
-// is left out.
+// made here, from the account's number where the site has a page for it, since a name given up can be somebody else's
+// tomorrow, and from the name where it has none. A site this page does not know is left out, and so is a name without a
+// number: that one was typed, and nobody signed in there.
 const named = (is, at) => (l) => (is.test(l.name) ? at(encodeURIComponent(l.name)) : "");
 const numbered = (is, at) => (l) => (is.test(l.ref ?? "") ? at(l.ref) : "");
 export const SITES = {
@@ -165,18 +166,24 @@ export const SITES = {
   twitch: { name: "Twitch", at: named(/^\w{3,25}$/, (n) => `https://www.twitch.tv/${n}`) },
   tiktok: { name: "TikTok", at: named(/^[\w.]{2,24}$/, (n) => `https://www.tiktok.com/@${n}`) },
   instagram: { name: "Instagram", at: named(/^[\w.]{1,30}$/, (n) => `https://www.instagram.com/${n}/`) },
-  x: { name: "X", at: named(/^\w{1,15}$/, (n) => `https://x.com/${n}`) },
-  bluesky: { name: "Bluesky", at: named(/^[a-zA-Z0-9.-]{3,64}$/, (n) => `https://bsky.app/profile/${n}`) },
+  x: { name: "X", at: numbered(/^\d{1,25}$/, (n) => `https://x.com/i/user/${n}`) },
+  bluesky: { name: "Bluesky", at: numbered(/^did:(plc|web):[\w.-]{1,100}$/, (n) => `https://bsky.app/profile/${n}`) },
   discord: { name: "Discord", at: numbered(/^\d{15,21}$/, (n) => `https://discord.com/users/${n}`) },
   github: { name: "GitHub", at: named(/^[a-zA-Z0-9-]{1,39}$/, (n) => `https://github.com/${n}`) },
-  modrinth: { name: "Modrinth", at: named(/^[\w.-]{1,40}$/, (n) => `https://modrinth.com/user/${n}`) },
+  modrinth: { name: "Modrinth", at: numbered(/^\w{1,16}$/, (n) => `https://modrinth.com/user/${n}`) },
 };
 export const siteName = (site) => (Object.hasOwn(SITES, site) ? SITES[site].name : site);
-/** [{site, name, href}] of what a profile links to; href is "" where there is no page to open. */
+/**
+ * [{id, site, name, href, title}] of what a profile links to; href is "" where there is no page to open, and `title` says
+ * that a YouTube channel is known by its title alone, which others can use too.
+ */
 export const linksOf = (links) =>
   (links ?? [])
-    .filter((l) => typeof l?.name === "string" && l.name && Object.hasOwn(SITES, l.site))
-    .map((l) => ({ site: SITES[l.site].name, name: l.name, href: SITES[l.site].at(l) }));
+    .filter((l) => typeof l?.name === "string" && l.name && l.ref && Object.hasOwn(SITES, l.site))
+    .map((l) => ({
+      ...{ id: l.site, site: SITES[l.site].name, name: l.name, href: SITES[l.site].at(l) },
+      title: l.site === "youtube" && !l.name.startsWith("@"),
+    }));
 /** The launcher's painted places, which can stand behind somebody (src/scenes; launcher/qml/Portal/controls/Scenes.qml). */
 export const SCENES = [
   "river-dusk",

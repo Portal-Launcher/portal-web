@@ -1,4 +1,4 @@
-source: 6a8f146d
+source: 8e76e019
 title: Receber as versões novas antes
 seo: Versões antecipadas do Portal Launcher
 section: Do seu jeito
@@ -12,15 +12,16 @@ Algumas versões do Portal são testadas antes de chegar a todo mundo. O Portal 
 Com a {{#accounts}}[insígnia Testes](/help/badges){{/accounts}}{{^accounts}}insígnia Testes{{/accounts}} na sua conta:
 
 1. Abra **Configurações**, depois **Geral**.
-2. Em **Atualizações**, abra **Versões antecipadas** e escolha uma opção.
+2. Em **Versões antecipadas**, ligue o que quiser.
 
-| Opção | O que você recebe |
+| Chave | O que você recebe |
 |---|---|
-| **Só versões prontas** | O que todo mundo recebe. É assim que começa. |
 | **Todas as versões antecipadas** | Cada teste novo, seja qual for o assunto. |
 | Um teste pelo nome | Só as versões daquele teste, até ele ficar pronto. |
 
-Um teste só fica na lista enquanto existe.
+No começo tudo está desligado, e você recebe o mesmo que todo mundo. Um teste só aparece enquanto está em andamento.
+
+Você pode ligar mais de um teste. O Portal usa uma versão por vez, então você recebe a que saiu por último.
 
 ## Antes de experimentar uma
 
@@ -30,7 +31,7 @@ Se você encontrar um problema, [avise](/help/get-help), e inclua a versão que 
 
 ## Voltar atrás
 
-Ponha **Versões antecipadas** em **Só versões prontas**. Você continua na versão que tem até sair uma pronta mais nova, e então recebe essa. Para sair dela na hora, abra **Escolher outra versão** no mesmo lugar e escolha uma pronta.
+Desligue tudo em **Versões antecipadas**. Você continua na versão que tem até sair uma pronta mais nova, e então recebe essa. Para sair dela na hora, abra **Escolher outra versão** em **Atualizações** e escolha uma pronta.
 
 Quando um teste acaba, a versão pronta dele chega a você sozinha.
 

@@ -43,4 +43,4 @@ Who sees your badges is a choice of its own: open Settings, in Portal or [on thi
 
 ## When a badge goes
 
-The Portal team can take a badge back, for example when it was given by mistake. If you delete your Portal account, your badges go with it. **Early supporter** goes by when your account was made, so a new account may not get it again.
+A badge that was given by mistake is removed. If you delete your Portal account, your badges go with it. **Early supporter** goes by when your account was made, so a new account may not get it again.

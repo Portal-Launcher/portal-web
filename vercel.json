@@ -49,7 +49,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "header",
@@ -89,7 +89,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "cookie",
@@ -107,7 +107,7 @@
       "permanent": false
     },
     {
-      "source": "/es/:page(fix-minecraft-modpack-crash|help/beta-channel|status)",
+      "source": "/es/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -134,7 +134,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "header",
@@ -174,7 +174,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "cookie",
@@ -192,7 +192,7 @@
       "permanent": false
     },
     {
-      "source": "/pt-br/:page(fix-minecraft-modpack-crash|help/beta-channel|status)",
+      "source": "/pt-br/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -219,7 +219,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "header",
@@ -259,7 +259,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "cookie",
@@ -277,7 +277,7 @@
       "permanent": false
     },
     {
-      "source": "/fr/:page(fix-minecraft-modpack-crash|help/beta-channel|status)",
+      "source": "/fr/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -304,7 +304,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "header",
@@ -344,7 +344,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "cookie",
@@ -362,7 +362,7 @@
       "permanent": false
     },
     {
-      "source": "/de/:page(fix-minecraft-modpack-crash|help/beta-channel|status)",
+      "source": "/de/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -389,7 +389,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "header",
@@ -429,7 +429,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "cookie",
@@ -447,7 +447,7 @@
       "permanent": false
     },
     {
-      "source": "/ru/:page(fix-minecraft-modpack-crash|help/beta-channel|status)",
+      "source": "/ru/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -474,7 +474,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "header",
@@ -514,7 +514,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "cookie",
@@ -532,7 +532,7 @@
       "permanent": false
     },
     {
-      "source": "/zh-cn/:page(fix-minecraft-modpack-crash|help/beta-channel|status)",
+      "source": "/zh-cn/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -559,7 +559,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "header",
@@ -599,7 +599,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "cookie",
@@ -617,7 +617,7 @@
       "permanent": false
     },
     {
-      "source": "/ja/:page(fix-minecraft-modpack-crash|help/beta-channel|status)",
+      "source": "/ja/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -644,7 +644,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "header",
@@ -684,7 +684,7 @@
       "permanent": false
     },
     {
-      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
+      "source": "/:page(about|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|update-minecraft-mods)",
       "has": [
         {
           "type": "cookie",
@@ -702,7 +702,7 @@
       "permanent": false
     },
     {
-      "source": "/ko/:page(fix-minecraft-modpack-crash|help/beta-channel|status)",
+      "source": "/ko/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     }

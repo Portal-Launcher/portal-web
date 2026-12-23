@@ -1,4 +1,4 @@
-source: 6a8f146d
+source: 8e76e019
 title: Recevoir les nouvelles versions en avance
 seo: Les versions en avance de Portal Launcher
 section: À votre façon
@@ -12,15 +12,16 @@ Certaines versions de Portal sont essayées avant que tout le monde les reçoive
 Avec le {{#accounts}}[badge Testeur](/help/badges){{/accounts}}{{^accounts}}badge Testeur{{/accounts}} sur votre compte :
 
 1. Ouvrez **Paramètres**, puis **Général**.
-2. Sous **Mises à jour**, ouvrez **Versions en avance** et faites votre choix.
+2. Sous **Versions en avance**, activez ce que vous voulez.
 
-| Choix | Ce que vous recevez |
+| Interrupteur | Ce que vous recevez |
 |---|---|
-| **Versions terminées seulement** | Ce que tout le monde reçoit. C’est le réglage de départ. |
 | **Toutes les versions en avance** | Chaque nouveau test, quel que soit son sujet. |
 | Un test par son nom | Seulement les versions de ce test, jusqu’à ce qu’il soit terminé. |
 
-Un test n’est dans la liste que tant qu’il existe.
+Au départ, tout est désactivé et vous recevez la même chose que tout le monde. Un test n’apparaît que tant qu’il est en cours.
+
+Vous pouvez activer plusieurs tests. Portal n’utilise qu’une version à la fois : vous recevez la dernière sortie.
 
 ## Avant d’en essayer une
 
@@ -30,7 +31,7 @@ Si vous trouvez un problème, [signalez-le](/help/get-help), en indiquant la ver
 
 ## Revenir en arrière
 
-Réglez **Versions en avance** sur **Versions terminées seulement**. Vous gardez votre version jusqu’à la sortie d’une version terminée plus récente, puis vous recevez celle-ci. Pour la quitter tout de suite, ouvrez **Choisir une autre version** au même endroit et prenez-en une terminée.
+Désactivez tout sous **Versions en avance**. Vous gardez votre version jusqu’à la sortie d’une version terminée plus récente, puis vous recevez celle-ci. Pour la quitter tout de suite, ouvrez **Choisir une autre version** sous **Mises à jour** et prenez-en une terminée.
 
 Quand un test est fini, sa version terminée vous arrive toute seule.
 

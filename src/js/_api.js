@@ -53,8 +53,9 @@ export async function api(path, opts = {}) {
   return call(path, opts);
 }
 async function call(path, { method = "GET", body } = {}) {
-  let r;
-  // a call that gets no answer in twelve seconds counts as not reached, so no page waits forever
+  let r, text;
+  // a call that gets no answer in twelve seconds counts as not reached, so no page waits forever. One that broke off
+  // halfway counts the same: it is not an empty answer.
   try {
     r = await fetch(API + path, {
       method,
@@ -63,13 +64,13 @@ async function call(path, { method = "GET", body } = {}) {
       headers: body === undefined ? {} : { "content-type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
+    text = await r.text();
   } catch {
     throw new Problem(0, "offline", "Portal can't be reached right now. Check your connection and try again.");
   }
   // An answer that is not the service's own (a sign-in page from a hotel's network, a host's error page)
   // is a failure, however cheerful its status.
   let data = null;
-  const text = await r.text().catch(() => "");
   if (text) {
     try {
       data = JSON.parse(text);

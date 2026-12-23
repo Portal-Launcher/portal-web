@@ -1,4 +1,4 @@
-source: 37b6dd4f
+source: 1c6a4ba1
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, le livre d’or, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -34,7 +34,7 @@ Sous **Modifier le profil**, appuyez sur **Connecter** à côté d’un site. Il
 
 - Faites glisser les comptes pour les mettre dans l’ordre, ou utilisez les flèches du clavier.
 - Désactivez-en un pour le garder connecté sans l’afficher.
-- Déconnectez-le, et il disparaît de Portal.
+- Déconnectez-le, et il disparaît de votre profil.
 
 Portal garde le nom et le numéro du compte, et rien qui permette de s’y connecter. Si vous changez de nom là-bas, connectez-le de nouveau.
 

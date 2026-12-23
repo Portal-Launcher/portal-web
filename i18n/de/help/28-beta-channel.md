@@ -1,4 +1,4 @@
-source: 6a8f146d
+source: 8e76e019
 title: Neue Versionen früher bekommen
 seo: Frühe Versionen von Portal Launcher
 section: Mach es zu deinem
@@ -12,15 +12,16 @@ Manche Versionen von Portal werden ausprobiert, bevor alle sie bekommen. Portal 
 Mit dem {{#accounts}}[Abzeichen „Tester“](/help/badges){{/accounts}}{{^accounts}}Abzeichen „Tester“{{/accounts}} in deinem Konto:
 
 1. Öffne **Einstellungen**, dann **Allgemein**.
-2. Öffne unter **Updates** den Punkt **Frühe Versionen** und wähl aus.
+2. Schalte unter **Frühe Versionen** ein, was du willst.
 
-| Auswahl | Was du bekommst |
+| Schalter | Was du bekommst |
 |---|---|
-| **Nur fertige Versionen** | Was alle bekommen. So fängt es an. |
 | **Jede frühe Version** | Jeden neuen Test, egal worum es geht. |
 | Ein Test mit seinem Namen | Nur die Versionen dieses Tests, bis er fertig ist. |
 
-Ein Test steht nur in der Liste, solange es ihn gibt.
+Am Anfang sind alle Schalter aus, und du bekommst, was alle bekommen. Ein Test steht nur dort, solange er läuft.
+
+Du kannst mehrere Tests einschalten. Portal läuft immer nur in einer Version, du bekommst also die zuletzt erschienene.
 
 ## Bevor du eine ausprobierst
 
@@ -30,7 +31,7 @@ Wenn du ein Problem findest, [sag Bescheid](/help/get-help) und gib die Version 
 
 ## Zurückgehen
 
-Stell **Frühe Versionen** auf **Nur fertige Versionen**. Du behältst deine Version, bis eine neuere fertige da ist, und bekommst dann diese. Um sie sofort zu verlassen, öffne an derselben Stelle **Andere Version wählen** und nimm eine fertige.
+Schalte unter **Frühe Versionen** alles aus. Du behältst deine Version, bis eine neuere fertige da ist, und bekommst dann diese. Um sie sofort zu verlassen, öffne unter **Updates** **Andere Version wählen** und nimm eine fertige.
 
 Wenn ein Test vorbei ist, kommt seine fertige Version von selbst zu dir.
 

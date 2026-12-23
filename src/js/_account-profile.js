@@ -8,6 +8,8 @@ import boxed from "../icons/package.svg";
 import pencil from "../icons/pencil.svg";
 import pin from "../icons/map-pin.svg";
 import since from "../icons/calendar.svg";
+import checked from "../icons/badge-check.svg";
+import { siteMark } from "./_site-marks.js";
 import { face } from "./_face.js";
 import { bust, stand } from "./_figure.js";
 import { thing } from "./_badges.js";
@@ -68,10 +70,15 @@ function about(p, self) {
       linksOf(p.links).map((l) =>
         h(
           l.href ? "a" : "span",
-          { class: "about__link", ...(l.href ? { href: l.href, ...away, rel: "noopener noreferrer nofollow ugc" } : {}) },
-          h("small", {}, l.site),
-          " ",
-          l.name,
+          {
+            class: "about__link",
+            title: `${l.site}, checked: its owner signed in there.${l.title ? " This is the channel's title. Others can use the same one." : ""}`,
+            ...(l.href ? { href: l.href, ...away, rel: "noopener noreferrer nofollow ugc" } : {}),
+          },
+          siteMark(l.id),
+          h("span", { class: "sr" }, `${l.site}: `),
+          h("span", { dir: "auto" }, l.name),
+          h("span", { class: "about__checked" }, icon(checked), h("span", { class: "sr" }, " Checked")),
         ),
       ),
     ]

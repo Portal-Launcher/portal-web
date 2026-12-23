@@ -11,15 +11,16 @@ Some versions of Portal are tried out before everybody gets them. Portal offers 
 With the {{#accounts}}[Tester badge](/help/badges){{/accounts}}{{^accounts}}Tester badge{{/accounts}} on your account:
 
 1. Open **Settings**, then **General**.
-2. Under **Updates**, open **Early versions** and choose one.
+2. Under **Early versions**, turn on what you want.
 
-| Choice | What you get |
+| Switch | What you get |
 |---|---|
-| **Finished versions only** | What everybody gets. This is how it starts. |
 | **Every early version** | Each new test, whatever it is about. |
-| One test by its name | Only the versions of that test, until it is finished. |
+| A test by its name | Only the versions of that test, until it is finished. |
 
-A test is only in the list while there is one.
+Every switch is off at first, and then you get what everybody gets. A test is only there while it runs.
+
+You can turn on more than one test. Portal runs one version at a time, so you get the one that came out last.
 
 ## Before you try one
 
@@ -29,7 +30,7 @@ If you find a problem, [say so](/help/get-help), and include the version from **
 
 ## Going back
 
-Set **Early versions** to **Finished versions only**. You stay on the version you have until a newer finished one is out, and then you get that one. To leave it at once, open **Choose another version** in the same place and pick a finished one.
+Turn off every switch under **Early versions**. You stay on the version you have until a newer finished one is out, and then you get that one. To leave it at once, open **Choose another version** under **Updates** and pick a finished one.
 
 When a test is over, its finished version comes to you by itself.
 
