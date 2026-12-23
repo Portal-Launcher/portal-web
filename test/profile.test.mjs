@@ -36,17 +36,19 @@ test("the address of a page becomes the site and the name in it", () => {
   is("https://bsky.app/profile/robin.bsky.social", "bluesky", "robin.bsky.social");
   is("https://modrinth.com/user/robin", "modrinth", "robin");
   is("https://www.planetminecraft.com/member/robin/", "planetminecraft", "robin");
+  for (const typed of ["robin", "@robin", "robin.bsky.social", "https://", "a/b"]) is(typed, null);
+  // an address, but not of somebody's page: none of its words is taken for a name
   for (const typed of [
-    "robin",
-    "@robin",
-    "robin.bsky.social",
     "https://evil.example/@robin",
     "https://youtube.com.evil.example/@robin",
-    "https://modrinth.com/",
-    "https://",
-    "a/b",
+    "https://www.youtube.com/channel/UCabcdefghijklmnop",
+    "https://www.youtube.com/watch?v=abcdefghijk",
+    "https://www.instagram.com/p/Cabcdef/",
+    "https://modrinth.com/mod/sodium",
+    "https://x.com/i/status/1234",
+    "https://www.curseforge.com/minecraft/mc-mods/jei",
   ])
-    is(typed, null);
+    assert.deepEqual(linkIn(typed), {}, typed);
   for (const site of Object.keys(SITES)) if (SITES[site].at) assert.equal(linkIn(SITES[site].at("robin1"))?.site, site, site);
 });
 

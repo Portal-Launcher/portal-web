@@ -172,22 +172,31 @@ export const SITES = {
 };
 export const goodName = (site, name) => typeof name === "string" && Object.hasOwn(SITES, site) && SITES[site].is.test(name);
 const hostOf = (address) => new URL(address).hostname.replace(/^(www|m)\./, "");
-/** The {site, name} in the address of somebody's page on one of those sites, or null for anything else that was typed. */
+// pages every one of these sites has where a name could stand
+const NOBODY = /^(about|explore|hashtag|home|i|login|p|reel|reels|search|settings|share|shorts|stories|tv|watch)$/i;
+/**
+ * What the typed text is: null when it is no address, {site, name} for the address of somebody's page on one of those
+ * sites, and {} for any other address. Only the page itself counts: a channel by its number, a post or a mod has no name.
+ */
 export function linkIn(typed) {
   if (!/^(https?:\/\/)?[\w.-]+\.\w+\/./.test(typed.trim())) return null;
   let url;
   try {
     url = new URL(typed.trim().replace(/^(?!https?:)/, "https://"));
   } catch {
-    return null;
+    return {};
   }
   const host = hostOf(url.href).replace(/^twitter\.com$/, "x.com"),
     site = Object.keys(SITES).find((k) => SITES[k].at && hostOf(SITES[k].at("a")) === host);
-  if (!site) return null;
-  // the name stands where it does in the address made here: after /user/, /members/ and so on
-  const at = new URL(SITES[site].at("NAME")).pathname.split("/").findIndex((s) => s.includes("NAME")),
-    name = (url.pathname.split("/")[at] ?? "").replace(/^@/, "");
-  return goodName(site, name) ? { site, name } : null;
+  if (!site) return {};
+  // it has to look as the address made here does, with the name where the name stands and nothing in front or in its place
+  const ours = new URL(SITES[site].at("NAME")).pathname.split("/").filter(Boolean),
+    theirs = url.pathname.split("/").filter(Boolean),
+    at = ours.findIndex((s) => s.includes("NAME")),
+    name = (theirs[at] ?? "").replace(/^@/, ""),
+    // YouTube and TikTok have names with an @ only; the tabs of a page (/videos) may follow it
+    whole = ours.every((s, i) => (i === at ? !s.startsWith("@") || theirs[i]?.startsWith("@") : s === theirs[i]));
+  return whole && theirs.length <= ours.length + 1 && !NOBODY.test(name) && goodName(site, name) ? { site, name } : {};
 }
 /** [{site, name, href}] of what a profile links to; href is "" where there is no page to open. */
 export const linksOf = (links) =>

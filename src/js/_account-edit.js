@@ -20,13 +20,34 @@ const draftOf = ({ profile: p, pins }) => ({
   links: (p.links ?? []).map(({ site, name }) => ({ site, name })),
   pack: pins?.pack ?? "",
 });
-let unsaved = null; // kept while you look at another part of the page
+const SAID = {
+  as: "the name you go by",
+  pronouns: "your pronouns",
+  words: "your description",
+  place: "your location",
+  likes: "what you like to do",
+  links: "your links",
+  pack: "the picture behind you",
+};
+// Kept while you look at another part of the page, with what it was begun from: only what you changed yourself is yours to send.
+let unsaved = null;
+/** What you typed since `was`, put onto what the account has by now. `both`: what was changed there as well. */
+function onto(typed, was, is) {
+  const yours = Object.keys(was).filter((k) => !same(typed[k], was[k]));
+  return {
+    now: { ...structuredClone(is), ...Object.fromEntries(yours.map((k) => [k, typed[k]])) },
+    both: yours.filter((k) => !same(was[k], is[k]) && !same(typed[k], is[k])),
+  };
+}
 addEventListener("beforeunload", (e) => unsaved && e.preventDefault());
 
-/** `mine`: what the service said of you. `show(draft)`: draws the picture. `save(change)`, then `done()`. */
-export function editor({ mine, show, save, done }) {
-  const before = draftOf(mine),
-    now = unsaved ?? structuredClone(before),
+/**
+ * `mine`: what the service says of you now. `show(draft)`: draws the picture. `again()`: asks the service once more, for
+ * what was changed on another PC meanwhile. `save(change)`, then `done()`.
+ */
+export function editor({ mine, show, again, save, done }) {
+  let before = draftOf(mine);
+  const { now, both } = unsaved ? onto(unsaved.now, unsaved.before, before) : { now: structuredClone(before), both: [] },
     shut = mine.muted;
   let n = 0;
   const said = h("p", { class: "note-line", role: "status" }),
@@ -35,12 +56,16 @@ export function editor({ mine, show, save, done }) {
   const links = () => now.links.filter((l) => l.name);
   const changed = () => {
     const changes = !same({ ...now, links: links() }, before);
-    unsaved = changes ? now : null;
+    unsaved = changes ? { now: { ...now, links: links() }, before } : null;
     ok.disabled = !changes;
     said.textContent = "";
     show({ ...now, links: links() });
   };
 
+  const warn = (keys) => {
+    said.className = "note-line is-bad";
+    said.textContent = `You also changed ${new Intl.ListFormat("en").format(keys.map((k) => SAID[k]))} somewhere else since. Save puts what is here in its place.`;
+  };
   const group = (title, about, ...kids) =>
     h("section", { class: "set__part" }, h("div", {}, h("h2", {}, title), about ? h("p", {}, about) : null), h("div", {}, ...kids));
   const labelled = (label, field, more) => {
@@ -114,7 +139,11 @@ export function editor({ mine, show, save, done }) {
     const check = (settled) => {
       const good = !link.name || goodName(link.site, link.name);
       if (good || settled) {
-        bad.textContent = good ? "" : `${SITES[link.site].name} has no names like that.`;
+        bad.textContent = good
+          ? ""
+          : linkIn(link.name)
+            ? "That isn't the address of somebody's page. Paste your own, or type your name there."
+            : `${SITES[link.site].name} has no names like that.`;
         name.setAttribute("aria-invalid", !good);
       }
     };
@@ -124,12 +153,13 @@ export function editor({ mine, show, save, done }) {
     name.addEventListener("input", () => {
       // an address becomes the site and the name in it
       const found = linkIn(name.value);
-      if (found) {
+      if (found?.site) {
         [site.value, name.value] = [found.site, found.name];
         link.site = found.site;
       }
       link.name = name.value.trim().replace(/^@/, "");
-      check(false);
+      if (found && !found.site) bad.textContent = "That isn't the address of somebody's page. Paste your own, or type your name there.";
+      else check(false);
       changed();
     });
     name.addEventListener("blur", () => check(true));
@@ -170,8 +200,16 @@ export function editor({ mine, show, save, done }) {
             "label",
             { class: "ed__pack" },
             pick,
-            h("span", { class: "pack__pic" }, one?.small ? pic(one.small) : one?.icon ? pic(one.icon) : null),
-            h("span", {}, one?.title ?? "A pack"),
+            h(
+              "span",
+              { class: "pack__pic" },
+              one?.small
+                ? pic(one.small)
+                : one?.icon
+                  ? pic(one.icon)
+                  : h("b", { "aria-hidden": "true" }, one?.title ?? one?.site ?? "A pack"),
+            ),
+            h("span", {}, one?.title ?? (one?.site ? `A pack from ${one.site}` : "A pack")),
           );
         }),
       ),
@@ -220,8 +258,17 @@ export function editor({ mine, show, save, done }) {
       }
       const next = { ...now, links: links() },
         { pack: _, ...change } = Object.fromEntries(Object.entries(next).filter(([k, v]) => !same(v, before[k])));
-      if (next.pack !== before.pack) change.pins = { ...mine.pins, pack: next.pack };
       try {
+        const latest = await again(),
+          is = draftOf(latest),
+          also = onto(next, before, is).both;
+        // what you typed goes on top of theirs only once you know; the rest of the account stays as it is there
+        if (also.length) {
+          for (const k of also) before = { ...before, [k]: is[k] };
+          changed();
+          return warn(also);
+        }
+        if (next.pack !== before.pack) change.pins = { ...latest.pins, pack: next.pack };
         await save(change);
         unsaved = null;
         done();
@@ -234,5 +281,6 @@ export function editor({ mine, show, save, done }) {
   // the button sends the form itself; without this a press on it would load the page again
   form.addEventListener("submit", (e) => e.preventDefault(), { capture: true });
   changed();
+  if (both.length) warn(both);
   return form;
 }
