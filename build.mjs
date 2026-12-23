@@ -590,6 +590,8 @@ let built = false;
 export async function run() {
   const t0 = Date.now(),
     rel = await latest();
+  // Worlds friends keep going together came with the release after 2.2.0: their pages show from that release on.
+  if (process.env.PORTAL_SHARED_WORLDS !== "0" && newer(rel.version, "2.2.0") > 0) config.sharedWorlds = true;
   await installerSound(config, process.env.VERCEL_ENV === "production");
   pictures();
   // while serving, a rebuild writes over the last one, so there is never a moment with no site
