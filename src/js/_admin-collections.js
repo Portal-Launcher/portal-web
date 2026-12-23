@@ -1,12 +1,13 @@
 // Collections on the admin page: every one there is, open for changes, what was reported, and the weeks: what is out now,
 // drawing it again, and special weeks with collections somebody chose.
-import { ago, ask, clock, h, hold } from "./_dom.js";
+import { ask, clock, h, icon } from "./_dom.js";
 import { act } from "./_account-kit.js";
 import { gallery, line } from "./_account-collections.js";
 import { editor } from "./_collections.js";
-import { KIND, iconOf, known, learn, pictureOf, poster } from "./_poster.js";
+import { KIND, known, learn, poster, smallOf } from "./_poster.js";
 import { pic } from "./_packs.js";
 import { sorting } from "./_sort.js";
+import plus from "../icons/plus.svg";
 
 const DAY = 864e5;
 const WHYS = {
@@ -53,7 +54,7 @@ export function collections({ call, me, reload, counted }) {
     if (!by.size) return null;
     return card(
       "Reported",
-      "Three people hide a collection until you decide. Portal's own are never hidden by reports.",
+      "After three reports a collection is hidden until you decide. Portal's own are never hidden by reports.",
       ...[...by].map(([id, reports]) => {
         const one = byId(id);
         if (!one) return null;
@@ -94,7 +95,7 @@ export function collections({ call, me, reload, counted }) {
                   "Take it down",
                   null,
                   decide("off", {
-                    title: `Take ${one.title} down?`,
+                    title: `Take down "${one.title}"?`,
                     body: "Its maker can still read it, and cannot publish it again until you let them. This is written to the log.",
                     yes: "Take it down",
                   }),
@@ -192,6 +193,7 @@ export function collections({ call, me, reload, counted }) {
           me: me(),
           curators: async () => (got ?? (await read())).curators,
           at: (to) => history.replaceState(null, "", `#discover/collections/${to}`),
+          named: title,
           done: (words) => {
             if (words) note(words);
             location.hash = "#discover/collections";
@@ -207,7 +209,7 @@ export function collections({ call, me, reload, counted }) {
     h(
       "a",
       { class: "wk__one", href: `#discover/collections/${one.id}` },
-      h("span", { class: "colrow__pic" }, pictureOf(one) ? pic(pictureOf(one)) : null),
+      h("span", { class: "colrow__pic" }, smallOf(one) ? pic(smallOf(one)) : null),
       h("strong", {}, one.title),
       h("small", {}, [star ? "Highlighted" : "", KIND[one.kind], one.by ? `by ${one.by.name}` : ""].filter(Boolean).join(", ")),
     );
@@ -300,7 +302,12 @@ export function collections({ call, me, reload, counted }) {
           more,
         ),
         last && (last.drawn.length || last.chosen.length)
-          ? card("Last week", null, h("div", { class: "wk__all" }, ...rows(last).map((one) => thumb(one, one.id === last.star))))
+          ? h(
+              "details",
+              { class: "card wk__last" },
+              h("summary", {}, "Last week"),
+              h("div", { class: "wk__all" }, ...rows(last).map((one) => thumb(one, one.id === last.star))),
+            )
           : null,
       ].filter(Boolean),
     );
@@ -343,7 +350,7 @@ export function collections({ call, me, reload, counted }) {
         b.addEventListener("click", () => ((star = star === one.id ? "" : one.id), draw()));
         li.append(
           grip(one, li),
-          h("span", { class: "colrow__pic" }, pictureOf(one) ? pic(pictureOf(one)) : ""),
+          h("span", { class: "colrow__pic" }, smallOf(one) ? pic(smallOf(one)) : ""),
           h(
             "div",
             { class: "cur__one" },
@@ -361,8 +368,12 @@ export function collections({ call, me, reload, counted }) {
         );
         return li;
       };
+      const has = () => JSON.stringify([name.value, text.value, star, chosen.map((one) => one.id), fill.getAttribute("aria-checked")]);
+      const many = h("strong", { role: "status" });
       const draw = () => {
-        list.replaceChildren(...chosen.map(row));
+        list.replaceChildren(...(chosen.length ? chosen.map(row) : [h("li", { class: "muted fine" }, "Nothing yet. Add some below.")]));
+        many.textContent = `${chosen.length} chosen`;
+        said.textContent = "";
         const q = find.value.trim().toLowerCase();
         const rest = live.filter(
           (one) => !chosen.includes(one) && (!q || `${one.title} ${one.by?.name ?? "portal"}`.toLowerCase().includes(q)),
@@ -372,6 +383,7 @@ export function collections({ call, me, reload, counted }) {
             poster(one, {
               tag: "button",
               props: { type: "button", "aria-label": `Add ${one.title}`, onclick: () => (chosen.push(one), draw()) },
+              note: h("span", { class: "poster__add", "aria-hidden": "true" }, icon(plus), "Add"),
             }),
           ),
           ...(rest.length ? [] : [h("p", { class: "empty" }, "No others.")]),
@@ -379,11 +391,12 @@ export function collections({ call, me, reload, counted }) {
       };
       find.addEventListener("input", draw);
       draw();
+      const was = has();
       const save = act(
         "Save this week",
         null,
         async () => {
-          if (!chosen.length) return void (said.textContent = "Choose at least one collection below.");
+          if (!chosen.length) return void (said.textContent = "Choose at least one collection.");
           try {
             await change(week.week, "PUT", {
               title: name.value,
@@ -413,7 +426,7 @@ export function collections({ call, me, reload, counted }) {
           field("Name of the week", name),
           field("Text", text),
           h("h3", { class: "wk__h" }, "Chosen"),
-          chosen.length || true ? list : null,
+          list,
           h("p", { class: "muted fine" }, "The highlighted one comes first and largest, on the page of every kind."),
           h(
             "div",
@@ -421,15 +434,27 @@ export function collections({ call, me, reload, counted }) {
             h("div", {}, h("strong", {}, "Add random ones"), h("span", {}, "Fills what is left with collections picked at random.")),
             fill,
           ),
-          said,
-          h(
-            "div",
-            { class: "card__go" },
-            save,
-            act("Cancel", null, () => weeks(box), "btn"),
-          ),
         ),
         h("section", { class: "card" }, h("h2", {}, "Add collections"), h("div", { class: "cols__find" }, find), grid),
+        h(
+          "div",
+          { class: "cur__bar wk__bar" },
+          many,
+          said,
+          act(
+            "Cancel",
+            null,
+            async () => {
+              if (
+                was === has() ||
+                (await ask({ title: "Leave without saving?", body: "What you chose for this week is lost.", yes: "Leave", danger: true }))
+              )
+                weeks(box);
+            },
+            "btn btn--ghost",
+          ),
+          save,
+        ),
       );
       heading.focus({ preventScroll: true });
       scrollTo({ top: 0 });

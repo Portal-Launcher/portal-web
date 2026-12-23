@@ -241,8 +241,6 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
 }
 
 // ---- what they recommend ----
-const opinions = (n, yes) =>
-  n === yes ? `Recommends ${yes}` : yes ? `Recommends ${yes}, doesn't recommend ${n - yes}` : `Doesn't recommend ${n}`;
 // what was on the screen for a second is counted for its writer, once, and without a word about who looked
 const looked = new Set();
 let waiting = [],
@@ -337,7 +335,7 @@ export function reviews(all, { few = false, onAll = null, use = null } = {}) {
     );
   });
   return part(
-    few ? "Recommends" : opinions(all.length, yes.length),
+    few ? "Recommends" : "Reviews",
     box,
     few && all.length > shown.length && onAll ? press("See all", onAll, "link part__go") : null,
   );
