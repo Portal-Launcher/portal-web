@@ -14,7 +14,7 @@ import plus from "../icons/plus.svg";
 /** One of somebody's own as a line: its picture, its name, where it stands. */
 export function line(one, href) {
   const src = pictureOf(one),
-    n = countOf(one.count, one.first[0]?.kind ?? one.kind, one.mixed);
+    n = countOf(one);
   return h(
     "a",
     { class: "colrow", href },
@@ -44,15 +44,13 @@ export function gallery(all, { href, hint = "Search by name or curator" }) {
       );
     grid.replaceChildren(
       ...(list.length
-        ? list
-            .slice(0, most)
-            .map((one) =>
-              poster(one, {
-                tag: "a",
-                props: { href: href(one) },
-                note: !one.out || one.hidden || one.off || one.week ? standing(one) : null,
-              }),
-            )
+        ? list.slice(0, most).map((one) =>
+            poster(one, {
+              tag: "a",
+              props: { href: href(one) },
+              note: !one.out || one.hidden || one.off || one.week ? standing(one) : null,
+            }),
+          )
         : [h("p", { class: "empty" }, q || kind ? "Nothing like that here." : "Nothing here yet.")]),
     );
     foot.replaceChildren(...(list.length > most ? [act("Show more", null, () => ((most += 24), show()))] : []));
