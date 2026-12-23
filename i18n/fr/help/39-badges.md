@@ -1,8 +1,8 @@
-source: 003a8398
+source: 0a0ef0a5
 title: Tous les badges, et comment les obtenir
 section: Comptes et amis
 description: Tous les badges de Portal, à quoi sert chacun, ceux que vous pouvez gagner, ceux que seule l’équipe de Portal donne, et comment choisir ceux de votre profil.
-keywords: badge, badges, guide des badges, liste des badges, gagner, débloquer, obtenir un badge, soutien de la première heure, early supporter, équipe, staff, créateur, contributeur, traducteur, chasseur de bugs, serrurier, testeur, afficher un badge, masquer un badge, choisir ses badges
+keywords: badge, badges, guide des badges, liste des badges, gagner, débloquer, obtenir un badge, soutien de la première heure, early supporter, équipe, staff, créateur, contributeur, traducteur, chasseur de bugs, serrurier, testeur, afficher un badge, masquer un badge, choisir ses badges, curateur
 needs: accounts
 ---
 Un badge dit sur quelqu’un quelque chose de vrai que Portal a pu vérifier. Aucun ne récompense les heures de jeu, aucun n’est à vendre, et aucun ne vous demande de revenir tous les jours.
@@ -23,6 +23,7 @@ Personne n’a besoin de les demander. Faites la chose, et le badge suit.
 | ![Faire tourner le badge Contributeur](badge:maker) | Contributeur | A créé une partie de Portal : code, visuels ou textes. | Créez quelque chose qui devient une partie de Portal. Son code est [ouvert à tout le monde](https://github.com/Portal-Launcher/PortalLauncher). |
 | ![Faire tourner le badge Chasseur de bugs](badge:bugs) | Chasseur de bugs | A trouvé un bug et aidé à le corriger. | Signalez un bug assez bien pour qu’il soit corrigé grâce à vous. [En signaler un](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![Faire tourner le badge Testeur](badge:tester) | Testeur | Essaie les nouvelles versions de Portal avant tout le monde. | Aidez à tester Portal. Avec ce badge, vous pouvez choisir des [versions en avance](/help/beta-channel) dans les Paramètres. |
+| ![Faire tourner le badge Curateur](badge:guide) | Curateur | Crée des collections pour Découvrir. | L’équipe de Portal le donne aux joueurs qui savent ce qui est bon. Avec ce badge, vous pouvez [créer des collections](/help/discover#make-collections). |
 | ![Faire tourner le badge Traducteur](badge:words) | Traducteur | A aidé Portal à parler une autre langue. | Traduisez Portal, ou améliorez une traduction. |
 | ![Faire tourner le badge Serrurier](badge:lock) | Serrurier | A trouvé une faille et nous l’a signalée en privé, pour qu’elle soit corrigée. | Trouvez un moyen de contourner la sécurité de Portal, et [dites-le uniquement à l’équipe de Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 

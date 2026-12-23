@@ -1,0 +1,132 @@
+// A collection the way the launcher draws it (StoreCollection.qml, StorePlace.qml): a picture with its name, what it is
+// about and the first of what is in it. What the launcher finds out by itself, a missing cover and the names of projects
+// that came without one, is asked of Modrinth here.
+import { h } from "./_dom.js";
+import { packs, pic } from "./_packs.js";
+
+export const KINDS = { modpack: "Modpacks", mod: "Mods", resourcepack: "Resource packs", shader: "Shaders", datapack: "Data packs" };
+export const KIND = { modpack: "Modpack", mod: "Mod", resourcepack: "Resource pack", shader: "Shader", datapack: "Data pack" };
+const ONE = { modpack: "modpack", mod: "mod", resourcepack: "resource pack", shader: "shader", datapack: "data pack" };
+export const keyOf = (one) => `${one.site ?? "modrinth"}:${one.id}`;
+/** "7 modpacks", or "7 projects" where it holds more than one kind. */
+export const countOf = (n, kind, mixed) => `${n} ${mixed || !ONE[kind] ? "project" : ONE[kind]}${n === 1 ? "" : "s"}`;
+export const countIn = (items) => countOf(items.length, items[0]?.kind, new Set(items.map((one) => one.kind)).size > 1);
+
+// what is known of projects, by "site:id"
+const told = new Map();
+export const learn = (list) => {
+  for (const one of list) told.set(keyOf(one), { ...told.get(keyOf(one)), ...one });
+};
+export const of = (one) => ({ ...one, ...told.get(keyOf(one)) });
+export const nameOf = (one) => of(one).title || (one.site === "curseforge" ? `CurseForge project ${one.id}` : one.id);
+/** Asks Modrinth for names, icons and a picture of these, whatever is missing. */
+export async function known(items) {
+  const ask = [...new Set(items.filter((one) => (one.site ?? "modrinth") === "modrinth" && !told.get(keyOf(one))?.asked).map(keyOf))];
+  for (let i = 0; i < ask.length; i += 100)
+    for (const [key, one] of await packs(ask.slice(i, i + 100)))
+      if (one.title)
+        told.set(key, { title: one.title, icon: one.icon, picture: one.picture, small: one.small, ...told.get(key), asked: true });
+}
+/** Where a cover is: one that was put up is the service's own, any other is on Modrinth or CurseForge. */
+export const coverAt = (cover) => (cover?.startsWith("/covers/") ? API + cover : (cover ?? ""));
+
+export const iconOf = (one, cls = "") => {
+  const it = of(one),
+    box = h("span", { class: `picon ${cls}`.trim() }, h("b", { "aria-hidden": "true" }, nameOf(one)[0]));
+  if (it.icon) box.append(pic(it.icon, "", { eager: true }));
+  return box;
+};
+// Portal's own paintings, for a collection with no picture in it. Which one stays the same for the same collection.
+const SCENES = ["meadow-noon", "river-dusk", "snow-peaks", "cherry-spring", "village-evening", "hollow-woods", "brass-works", "red-canyon"];
+const painted = (one) => {
+  const file = `${SCENES[[...String(one.id || "new")].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % SCENES.length]}-s.avif`;
+  return `/scenes/${file}?v=${FILES.scenes?.[file] ?? ""}`;
+};
+/** The picture that stands for it: the cover somebody chose, else the first picture of something in it. */
+export const pictureOf = (one, items = one.items ?? one.first ?? []) => {
+  if (one.cover) return coverAt(one.cover);
+  for (const it of items) {
+    const has = of(it);
+    const src = has.pictures?.[0]?.full || has.picture;
+    if (src) return src;
+  }
+  return painted(one);
+};
+function shade(one) {
+  const box = h("span", { class: "poster__pic" }),
+    src = pictureOf(one);
+  if (src) box.append(pic(src, "", { eager: true }));
+  return box;
+}
+/** As it stands on Discover. `tag`, `props`: what the poster is, a link or nothing to press. */
+export function poster(one, { tag = "div", props = {}, large = false, by = true, note = null } = {}) {
+  const first = (one.items ?? one.first ?? []).slice(0, large ? 6 : 5);
+  const count = one.items ? countIn(one.items) : countOf(one.count, first[0]?.kind ?? one.kind, one.mixed);
+  return h(
+    tag,
+    { ...props, class: `poster${large ? " poster--large" : ""}` },
+    shade(one),
+    note,
+    h(
+      "span",
+      { class: "poster__say" },
+      h("strong", { dir: "auto" }, one.title || "No name yet"),
+      one.text ? h("span", { class: "poster__text", dir: "auto" }, one.text) : null,
+      by && one.by?.name ? h("span", { class: "poster__by" }, "Picked by ", h("b", { class: "as-written" }, one.by.name)) : null,
+      h("span", { class: "poster__in" }, ...first.map((it) => iconOf(it)), h("span", {}, count)),
+    ),
+  );
+}
+/** Opened: its picture across the top, and everything in it with its line. */
+export function opened(one, { link = null } = {}) {
+  const items = one.items ?? [];
+  return h(
+    "div",
+    { class: "opened" },
+    h(
+      "div",
+      { class: "opened__top" },
+      shade(one),
+      h(
+        "div",
+        { class: "opened__say" },
+        h("strong", { dir: "auto" }, one.title || "No name yet"),
+        one.text ? h("p", { dir: "auto" }, one.text) : null,
+        one.by?.name
+          ? h("p", { class: "poster__by" }, "Picked by ", link ? link(one.by) : h("b", { class: "as-written" }, one.by.name))
+          : null,
+      ),
+    ),
+    items.length
+      ? h(
+          "ul",
+          { class: "opened__all" },
+          ...items.map((it) => {
+            const has = of(it),
+              src = has.pictures?.[0]?.small || has.small || has.picture,
+              href =
+                it.site === "curseforge"
+                  ? `https://www.curseforge.com/projects/${encodeURIComponent(it.id)}`
+                  : `https://modrinth.com/project/${encodeURIComponent(it.id)}`;
+            return h(
+              "li",
+              {},
+              h("span", { class: `opened__pic${src ? "" : " is-ours"}` }, pic(src || painted(it))),
+              h(
+                "span",
+                { class: "opened__one" },
+                iconOf(it),
+                h(
+                  "span",
+                  {},
+                  link ? h("a", { href, target: "_blank", rel: "noopener noreferrer" }, nameOf(it)) : h("strong", {}, nameOf(it)),
+                  h("small", {}, it.kind === one.kind ? null : KIND[it.kind]),
+                ),
+              ),
+              it.line ? h("p", { dir: "auto" }, it.line) : null,
+            );
+          }),
+        )
+      : h("p", { class: "empty" }, "Nothing in it yet."),
+  );
+}

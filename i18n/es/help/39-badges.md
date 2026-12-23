@@ -1,8 +1,8 @@
-source: 003a8398
+source: 0a0ef0a5
 title: Todas las insignias y cómo conseguirlas
 section: Cuentas y amigos
 description: Todas las insignias de Portal, para qué es cada una, cuáles puedes ganar, cuáles solo da el equipo de Portal y cómo elegir las de tu perfil.
-keywords: insignia, insignias, badge, badges, medalla, logro, guía de insignias, lista de insignias, ganar, desbloquear, conseguir una insignia, apoyo desde el principio, early supporter, equipo de portal, staff, creación, creador, colaboración, traducción, traductor, cazabugs, cerrajería, tester, mostrar insignia, ocultar insignia, elegir insignias
+keywords: insignia, insignias, badge, badges, medalla, logro, guía de insignias, lista de insignias, ganar, desbloquear, conseguir una insignia, apoyo desde el principio, early supporter, equipo de portal, staff, creación, creador, colaboración, traducción, traductor, cazabugs, cerrajería, tester, mostrar insignia, ocultar insignia, elegir insignias, curaduría, curador
 needs: accounts
 ---
 Una insignia dice algo cierto sobre alguien que Portal pudo comprobar. Ninguna es por horas jugadas, ninguna está a la venta y ninguna te pide que vuelvas cada día.
@@ -23,6 +23,7 @@ Nadie tiene que solicitarlas. Haz lo que piden, y la insignia llega después.
 | ![Girar la insignia Colaboración](badge:maker) | Colaboración | Hizo una parte de Portal: código, arte o textos. | Haz algo que pase a formar parte de Portal. Su código está [abierto a todo el mundo](https://github.com/Portal-Launcher/PortalLauncher). |
 | ![Girar la insignia Cazabugs](badge:bugs) | Cazabugs | Encontró un error y ayudó a que se corrigiera. | Informa de un error tan bien que se corrija gracias a ti. [Informar de uno](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![Girar la insignia Tester](badge:tester) | Tester | Prueba las versiones nuevas de Portal antes que nadie. | Ayuda a probar Portal. Con esta insignia puedes elegir [versiones anticipadas](/help/beta-channel) en Ajustes. |
+| ![Girar la insignia Curaduría](badge:guide) | Curaduría | Crea colecciones para Descubrir. | El equipo de Portal se la da a jugadores que saben qué es bueno. Con esta insignia puedes [crear colecciones](/help/discover#make-collections). |
 | ![Girar la insignia Traducción](badge:words) | Traducción | Ayudó a que Portal hable otro idioma. | Traduce Portal o mejora una traducción. |
 | ![Girar la insignia Cerrajería](badge:lock) | Cerrajería | Encontró un punto débil y nos avisó en privado para que se pudiera corregir. | Encuentra una forma de saltarte la seguridad de Portal y [cuéntasela solo al equipo de Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 

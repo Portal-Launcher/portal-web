@@ -1,4 +1,4 @@
-source: a0051edf
+source: d0397b3f
 title: Télécharger ou supprimer les données de votre compte
 seo: Télécharger ou supprimer vos données Portal Launcher
 section: Aide et sécurité
@@ -35,7 +35,7 @@ La suppression efface aussi ce que vous avez envoyé pour aider à améliorer Po
 2. Lisez ce qui est indiqué. Saisissez votre nom Minecraft pour confirmer.
 3. Appuyez encore une fois sur **Delete my account** (Supprimer mon compte).
 
-Cela supprime vos amis, votre profil, vos avis, vos paramètres synchronisés et vos statistiques, partout, immédiatement. C’est définitif.
+Cela supprime vos amis, votre profil, vos avis, vos collections, vos paramètres synchronisés et vos statistiques, partout, immédiatement. C’est définitif.
 
 ## Ce que la suppression ne touche pas
 

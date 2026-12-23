@@ -1,8 +1,8 @@
-source: 003a8398
+source: 0a0ef0a5
 title: Todas as insígnias, e como ganhar cada uma
 section: Contas e amigos
 description: Todas as insígnias do Portal, o que cada uma significa, quais você pode ganhar, quais só a equipe do Portal dá e como escolher as do seu perfil.
-keywords: insígnia, insígnias, emblema, medalha, guia de insígnias, lista de insígnias, ganhar, desbloquear, conseguir uma insígnia, apoio desde o início, equipe, criação, criador, colaboração, colaborador, tradução, tradutor, caça-bugs, chave-mestra, testes, testador, mostrar insígnia, esconder insígnia, escolher insígnias, badge, badges
+keywords: insígnia, insígnias, emblema, medalha, guia de insígnias, lista de insígnias, ganhar, desbloquear, conseguir uma insígnia, apoio desde o início, equipe, criação, criador, colaboração, colaborador, tradução, tradutor, caça-bugs, chave-mestra, testes, testador, mostrar insígnia, esconder insígnia, escolher insígnias, badge, badges, curadoria, curador
 needs: accounts
 ---
 Uma insígnia diz algo verdadeiro sobre alguém, algo que o Portal pôde conferir. Nenhuma é por horas jogadas, nenhuma está à venda, e nenhuma pede que você volte todos os dias.
@@ -23,6 +23,7 @@ Ninguém precisa se candidatar a estas. Faça a coisa, e a insígnia vem depois.
 | ![Girar a insígnia Colaboração](badge:maker) | Colaboração | Fez uma parte do Portal: código, arte ou textos. | Faça algo que passe a ser parte do Portal. O código dele é [aberto a todos](https://github.com/Portal-Launcher/PortalLauncher). |
 | ![Girar a insígnia Caça-bugs](badge:bugs) | Caça-bugs | Encontrou um bug e ajudou a corrigir. | Relate um bug com tantos detalhes que ele seja corrigido graças a você. [Relatar um bug](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![Girar a insígnia Testes](badge:tester) | Testes | Testa as versões novas do Portal antes de todo mundo. | Ajude a testar o Portal. Com esta insígnia, você pode escolher [versões antecipadas](/help/beta-channel) nas Configurações. |
+| ![Girar a insígnia Curadoria](badge:guide) | Curadoria | Cria coleções para Descobrir. | A equipe do Portal dá a jogadores que sabem o que é bom. Com esta insígnia, você pode [criar coleções](/help/discover#make-collections). |
 | ![Girar a insígnia Tradução](badge:words) | Tradução | Ajudou o Portal a falar outro idioma. | Traduza o Portal ou melhore uma tradução. |
 | ![Girar a insígnia Chave-mestra](badge:lock) | Chave-mestra | Encontrou um ponto fraco e nos contou em particular, para que fosse corrigido. | Encontre um jeito de burlar a segurança do Portal e [conte só para a equipe do Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 
