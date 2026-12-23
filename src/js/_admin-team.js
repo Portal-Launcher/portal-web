@@ -115,7 +115,7 @@ export const team = ({ call, meet, changed }) =>
                   h("small", { class: "mono" }, p.id),
                 ),
               ),
-              "They can open this page and do everything here: see every player, give badges, decide reports and turn switches. They can't add or remove admins, suspend somebody on the team, or close everybody's connections.",
+              "They can open this page, see every player, give badges, decide reports and turn switches. They can't add or remove admins, suspend somebody on the team, or close everybody's connections.",
               written("You can remove them again at any time."),
             ],
             yes: "Make admin",
