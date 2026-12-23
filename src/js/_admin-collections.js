@@ -58,14 +58,17 @@ export function collections({ call, me, reload, counted }) {
         const one = byId(id);
         if (!one) return null;
         const decide = (what, sure) => async () => {
-          const send = () => call(`/admin/collections/${id}`, { method: "PATCH", body: { what } });
+          const send = () => call(`/admin/collections/${id}`, { method: "PATCH", body: { what, changed: one.changed } });
           if (sure ? await ask({ ...sure, danger: true, act: send }) : (await send(), true)) reload();
         };
         const name = one.by?.name;
         return h(
           "div",
           { class: "colrep" },
-          line(one, `#discover/collections/${id}`),
+          line(one, one.deleted ? null : `#discover/collections/${id}`),
+          one.deleted
+            ? h("p", { class: "muted fine" }, `${name || "Its maker"} deleted it before you decided. Nobody else can see it.`)
+            : null,
           h(
             "ul",
             { class: "pick__reports" },
@@ -75,23 +78,27 @@ export function collections({ call, me, reload, counted }) {
                 {},
                 h("strong", {}, WHYS[r.why] ?? r.why),
                 ` reported by ${r.by.name || "somebody who left"}, ${clock(r.at)}`,
-                r.version !== one.changed ? h("blockquote", { class: "pick__words" }, h("small", {}, "It said then"), r.words) : null,
+                one.deleted || r.version !== one.changed
+                  ? h("blockquote", { class: "pick__words" }, h("small", {}, "It said then"), r.words)
+                  : null,
               ),
             ),
           ),
           h(
             "div",
             { class: "card__go" },
-            act("Keep it", null, decide("keep"), "btn btn--sm btn--primary"),
-            act(
-              "Take it down",
-              null,
-              decide("off", {
-                title: `Take ${one.title} down?`,
-                body: "Its maker can still read it, and cannot publish it again until you let them. This is written to the log.",
-                yes: "Take it down",
-              }),
-            ),
+            act(one.deleted ? "Close the report" : "Keep it", null, decide("keep"), "btn btn--sm btn--primary"),
+            one.deleted
+              ? null
+              : act(
+                  "Take it down",
+                  null,
+                  decide("off", {
+                    title: `Take ${one.title} down?`,
+                    body: "Its maker can still read it, and cannot publish it again until you let them. This is written to the log.",
+                    yes: "Take it down",
+                  }),
+                ),
             name
               ? act(
                   `Stop ${name} from writing`,
@@ -112,8 +119,9 @@ export function collections({ call, me, reload, counted }) {
   // ---- all of them ----
   async function all(box) {
     await read();
-    const own = got.collections.filter((one) => !one.by),
-      theirs = got.collections.filter((one) => one.by);
+    const all = got.collections.filter((one) => !one.deleted),
+      own = all.filter((one) => !one.by),
+      theirs = all.filter((one) => one.by);
     const href = (one) => `#discover/collections/${one.id}`;
     const mine = gallery(own, { href, hint: "Search by name" }),
       made = gallery(theirs, { href });
@@ -360,14 +368,12 @@ export function collections({ call, me, reload, counted }) {
           (one) => !chosen.includes(one) && (!q || `${one.title} ${one.by?.name ?? "portal"}`.toLowerCase().includes(q)),
         );
         grid.replaceChildren(
-          ...rest
-            .slice(0, 24)
-            .map((one) =>
-              poster(one, {
-                tag: "button",
-                props: { type: "button", "aria-label": `Add ${one.title}`, onclick: () => (chosen.push(one), draw()) },
-              }),
-            ),
+          ...rest.slice(0, 24).map((one) =>
+            poster(one, {
+              tag: "button",
+              props: { type: "button", "aria-label": `Add ${one.title}`, onclick: () => (chosen.push(one), draw()) },
+            }),
+          ),
           ...(rest.length ? [] : [h("p", { class: "empty" }, "No others.")]),
         );
       };

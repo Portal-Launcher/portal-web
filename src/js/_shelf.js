@@ -431,7 +431,7 @@ async function reviews() {
   const decide = (one, choice, sure) => async () => {
     if (sure && !(await ask(sure))) return;
     try {
-      await call(`/admin/reviews/${one.id}`, { method: "PATCH", body: { what: choice } });
+      await call(`/admin/reviews/${one.id}`, { method: "PATCH", body: { what: choice, changed: one.changed, reply_at: one.reply_at } });
       changed();
       await reviews();
     } catch {}
