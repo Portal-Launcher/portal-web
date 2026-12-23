@@ -233,7 +233,11 @@ export function collections({ call, me, reload, counted }) {
               title: `Make ${spanOf(week.week)} a normal week again?`,
               body: "What was chosen for it goes, and its collections are picked at random like every other week.",
               yes: "Back to random",
-              act: () => call(`/admin/weeks/${week.week}`, { method: "DELETE" }),
+              act: async () => {
+                await call(`/admin/weeks/${week.week}`, { method: "DELETE" });
+                plans.delete(week.week);
+                return true;
+              },
             })
           )
             reload();
@@ -374,6 +378,8 @@ export function collections({ call, me, reload, counted }) {
       const was = has();
       // as it was left, if it was
       const left = plans.get(week.week);
+      // the plan these changes were made to: another admin may have saved another since
+      const version = left ? left.changed : week.changed;
       if (left) {
         [name.value, text.value, star] = [left.title, left.text, left.star];
         chosen.splice(0, chosen.length, ...some(left.chosen));
@@ -388,6 +394,7 @@ export function collections({ call, me, reload, counted }) {
               star,
               chosen: chosen.map((one) => one.id),
               fill: fill.getAttribute("aria-checked"),
+              changed: version,
             });
       for (const e of [name, text]) e.addEventListener("input", keep);
       fill.addEventListener("click", keep);
@@ -428,6 +435,7 @@ export function collections({ call, me, reload, counted }) {
                 star,
                 chosen: chosen.map((one) => one.id),
                 fill: fill.getAttribute("aria-checked") === "true",
+                changed: version,
               },
             });
             plans.delete(week.week);

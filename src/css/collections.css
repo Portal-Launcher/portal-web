@@ -102,7 +102,7 @@
   .cur__item { flex-wrap: wrap; align-items: flex-start; gap: 10px; } .cur__item .cur__one { flex-basis: 50%; } .poster--large strong { font-size: 28px; } .opened__say { padding: 22px; } .opened__say strong { font-size: 30px; } .opened__all, .cur__look .opened__all { grid-template-columns: minmax(0, 1fr); }
   .rev__top { grid-template-columns: 48px minmax(0, 1fr); } .rev__top .recs__pic { width: 48px; height: 48px; } .rev__said { grid-column: 2; } .rev__foot { align-items: flex-start; flex-direction: column; } .rev__acts { margin-left: -13px; flex-wrap: wrap; } .rev__acts small { flex: 1 0 100%; margin: 0 0 0 13px; }
   [data-panel="discover"] .card__bar:has(> .btn + .btn) h2 { flex: 1 0 100%; } [data-panel="discover"] .card__bar:has(> .btn + .btn) .btn--ghost { order: 1; }
-  .wk__go { margin-left: 0; width: 100%; } .wk__top strong { min-width: 0; } .wk__all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk__go { margin-left: 0; width: 100%; } .wk__go .btn--ghost { order: 1; } .wk__top strong { min-width: 0; } .wk__all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { :is(a, button).poster:hover .poster__pic img { scale: none; } }
 @media (forced-colors: active) { .cur__cover[aria-pressed="true"], .rev__pick[aria-checked="true"], .votes__one[aria-pressed="true"] { outline: 3px solid Highlight; } }
