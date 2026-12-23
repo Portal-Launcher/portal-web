@@ -1,4 +1,4 @@
-source: ab5f21a8
+source: a0051edf
 title: Télécharger ou supprimer les données de votre compte
 seo: Télécharger ou supprimer vos données Portal Launcher
 section: Aide et sécurité
@@ -6,7 +6,7 @@ description: Récupérez en un seul fichier tout ce que Portal conserve sur votr
 keywords: supprimer mon compte, fermer mon compte, supprimer mes données, effacer, télécharger mes données, exporter mes données, demande de données, rgpd, gdpr, droit à l’oubli, supprimer les statistiques, données conservées
 needs: accounts
 ---
-Tout se trouve sur [la page de votre compte](/account#data), sous **Your data** (Vos données). Vous devez être connecté au site : voir [Votre compte Portal](/help/portal-account#sign-in-to-the-website).
+Tout se trouve sur [la page de votre compte](/account#data), sous **Your data** (Vos données) et **Delete account** (Supprimer le compte). Vous devez être connecté au site : voir [Votre compte Portal](/help/portal-account#sign-in-to-the-website).
 
 ## Voir ce qui est conservé
 

@@ -34,7 +34,7 @@ If a link ran out, the page offers **Get a code** instead.
 | **Privacy** | The switches described below. |
 | **Modrinth** | Whether a Modrinth account is connected. |
 | **Where you're signed in** | Every launcher and browser signed in to your account. |
-| **Your data** | Download everything Portal stores about you, or delete the account. See [Download or delete your account data](/help/account-data). |
+| **Your data** | Download everything Portal stores about you. To delete the account, use **Delete account** below it. See [Download or delete your account data](/help/account-data). |
 
 ## Privacy
 

@@ -1,4 +1,4 @@
-source: ab5f21a8
+source: a0051edf
 title: Descargar o eliminar los datos de tu cuenta
 seo: Descargar o eliminar tus datos de Portal Launcher
 section: Ayuda y seguridad
@@ -6,7 +6,7 @@ description: Consigue en un solo archivo todo lo que Portal guarda sobre tu cuen
 keywords: eliminar cuenta, borrar cuenta, cerrar cuenta, borrar mis datos, eliminar mis datos, descargar mis datos, exportar mis datos, solicitud de datos, rgpd, gdpr, derecho al olvido, borrar estadísticas, qué datos se guardan
 needs: accounts
 ---
-Todo esto está en [la página de tu cuenta](/account#data), en **Your data** (Tus datos). Necesitas haber iniciado sesión en el sitio web: consulta [Tu cuenta de Portal](/help/portal-account#sign-in-to-the-website).
+Todo esto está en [la página de tu cuenta](/account#data), en **Your data** (Tus datos) y **Delete account** (Eliminar la cuenta). Necesitas haber iniciado sesión en el sitio web: consulta [Tu cuenta de Portal](/help/portal-account#sign-in-to-the-website).
 
 ## Ver qué se guarda
 

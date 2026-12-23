@@ -8,6 +8,7 @@
 .is-plain .tale__beats, html:not(.js) .tale__beats { margin-top: -100svh; }
 .is-plain .tale__still::after, html:not(.js) .tale__still::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 6 14 / .86), rgb(8 6 14 / .5)); }
 .tale__valley { opacity: 0; }
+.tale__ruler { position: absolute; top: 0; width: 0; height: 100svh; visibility: hidden; }
 .tale__people, .tale__tags { visibility: hidden; pointer-events: none; }
 .js .tale:not(.is-plain) .tale__stage { position: sticky; inset: auto; top: 0; height: 100vh; height: 100lvh; }
 .is-live .tale__valley { opacity: 1; }
@@ -135,6 +136,8 @@
   .beat:not(.beat--open) .lead { margin-top: 12px; font-size: 16px; line-height: 1.45; }
   .beat .piece { margin-top: auto; }
   .beat .piece ~ .beat__fine { margin-top: 12px; font-size: 13px; }
+  /* the look over the whole village is a slow one: a thumb crosses a short part in one go */
+  .beat--whole { --hold: 80vh; }
   /* one screen at a time: your friend's takes the place of yours */
   .piece--push > div { grid-area: 1 / 1; align-self: end; transition: opacity 320ms var(--ease); } .piece__two { margin: 0; } .piece--push { --stacked: 0; } .is-live.is-pushed .piece__one { opacity: 0; } .tale:not(.is-live) .piece--push > div { grid-area: auto; }
   .last { align-items: flex-end; min-height: 100svh; padding-bottom: 60px; }  .last__in > * { max-width: 100%; }
@@ -299,7 +302,8 @@
    not near enough to the window to be fetched with the first screen. Where it turns out not to run
    (no WebGL, a window it does not fit) the script marks it plain and it takes its own height. */
 /* sections far down the page are not laid out or painted until they come near */
-.rest, .trust { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+/* (not on a phone or tablet: Safari there moves the page when one of them turns out to be of another height) */
+@media (min-width: 861px) and (pointer: fine) { .rest, .trust { content-visibility: auto; contain-intrinsic-size: auto 760px; } }
 /* a browser that cannot draw the player keeps the room it had, and says why */
 /* the dark behind those words is a soft shadow painted once, not a blur filter the graphics card redoes on every frame */
 /* the same night behind three parts of the plain page: it stays put, so there is no seam between them */

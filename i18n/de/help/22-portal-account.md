@@ -1,4 +1,4 @@
-source: e740d88d
+source: 533ea22f
 title: Dein Portal-Konto
 seo: Dein Portal-Launcher-Konto: Datenschutz und Geräte
 section: Konten und Freunde
@@ -35,7 +35,7 @@ Wenn ein Link abgelaufen ist, bietet die Seite stattdessen **Get a code** an, um
 | **Privacy** (Datenschutz) | Die Schalter, die unten beschrieben sind. |
 | **Modrinth** | Ob ein Modrinth-Konto verbunden ist. |
 | **Where you're signed in** (Wo du angemeldet bist) | Jeder Launcher und jeder Browser, der bei deinem Konto angemeldet ist. |
-| **Your data** (Deine Daten) | Alles herunterladen, was Portal über dich speichert, oder das Konto löschen. Siehe [Deine Kontodaten herunterladen oder löschen](/help/account-data). |
+| **Your data** (Deine Daten) | Alles herunterladen, was Portal über dich speichert. Das Konto löschst du darunter, bei **Delete account** (Konto löschen). Siehe [Deine Kontodaten herunterladen oder löschen](/help/account-data). |
 
 ## Datenschutz
 

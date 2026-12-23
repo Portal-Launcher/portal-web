@@ -1,4 +1,4 @@
-source: ab5f21a8
+source: a0051edf
 title: アカウントのデータをダウンロード・削除する
 seo: Portal Launcherのデータをダウンロード・削除する
 section: ヘルプと安全
@@ -6,7 +6,7 @@ description: Portalがアカウントについて保存しているものをす�
 keywords: アカウント削除, 退会, データ削除, 消去, データ ダウンロード, データ エクスポート, データ開示請求, GDPR, 忘れられる権利, 統計 削除, 保存されているもの, 個人情報
 needs: accounts
 ---
-ここで説明することは、すべて[アカウントページ](/account#data)の**Your data**（自分のデータ）にあります。Webサイトにサインインしている必要があります。[Portalアカウント](/help/portal-account#sign-in-to-the-website)をご覧ください。
+ここで説明することは、すべて[アカウントページ](/account#data)の**Your data**（自分のデータ）と**Delete account**（アカウントの削除）にあります。Webサイトにサインインしている必要があります。[Portalアカウント](/help/portal-account#sign-in-to-the-website)をご覧ください。
 
 ## 保存されているものを見る
 
