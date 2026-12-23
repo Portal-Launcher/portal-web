@@ -25,8 +25,12 @@ export const stands = (one) =>
 export const standing = (one) => h("span", { class: `tag ${stands(one)[1]}`.trim() }, stands(one)[0]);
 
 // Changes that were not saved, kept while another part of the page is open. Leaving the page altogether asks first.
-let unsaved = null;
-addEventListener("beforeunload", (e) => unsaved && e.preventDefault());
+// One for each collection, so that starting another loses nothing.
+const unsaved = new Map();
+const keptAs = (base, id) => `${base}:${id || "new"}`;
+/** What is typed for this one and not saved yet, or null. "" is a new one. */
+export const notSaved = (base, id) => unsaved.get(keptAs(base, id)) ?? null;
+addEventListener("beforeunload", (e) => unsaved.size && e.preventDefault());
 
 const labelled = (label, input, more) => h("label", { class: "cur__field" }, h("span", {}, label, more), input);
 const textField = (tag, value, props) => {
@@ -221,9 +225,9 @@ const draftOf = (one) => ({
 /**
  * One collection, open for changes. `one`: what the service says of it, or null for a new one. `base`: "" for a curator,
  * "/admin" for an admin. `me`: whoever is here. `curators()`: everybody with the badge. `at(id)`: it has an address of
- * its own now. `done(words)`: it is gone. `reload()`: reads it again.
+ * its own now. `named(title)`: it is called so now. `done(words)`: it is gone. `reload()`: reads it again.
  */
-export function editor({ call, base, one, me, curators, at, done, reload }) {
+export function editor({ call, base, one, me, curators, at, named = () => {}, done, reload }) {
   const admin = base !== "";
   const blank = () => ({
     id: "",
@@ -241,8 +245,8 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
   one ??= blank();
   learn(one.items.filter((it) => it.title).map(({ line, kind, ...it }) => it));
   let before = draftOf(one);
-  const kept = unsaved?.id === one.id && unsaved.base === base ? unsaved : null;
-  const now = kept ? structuredClone(kept.now) : structuredClone(before);
+  const kept = notSaved(base, one.id);
+  const now = structuredClone(kept ?? before);
   const box = h("div", { class: "cur" }),
     said = h("p", { class: "note-line", role: "status" });
   const say = (text, kind = "") => noteOn(said, text, kind);
@@ -268,7 +272,14 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       const shown = { ...now, id: one.id, cover: signed(now.cover), by: one.by };
-      look.replaceChildren(view === "poster" ? poster(shown, { large: true }) : opened(shown));
+      const fresh = view === "poster" ? poster(shown, { large: true }) : opened(shown);
+      // a picture that is there already stays, and does not fade in again with every letter
+      const there = [...look.querySelectorAll("img")];
+      for (const img of fresh.querySelectorAll("img")) {
+        const i = there.findIndex((old) => old.src === img.src);
+        if (i >= 0) img.replaceWith(there.splice(i, 1)[0]);
+      }
+      look.replaceChildren(fresh);
     });
   };
   // a cover that is not out yet is only shown with the address the service gave for it
@@ -276,9 +287,11 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
   const signed = (cover) => seen.get(cover) ?? cover;
   if (one.cover) seen.set(one.cover.split("?")[0], one.cover);
 
+  const forget = () => unsaved.delete(keptAs(base, one.id));
   const changed = () => {
     const is = !same(now, before);
-    unsaved = is ? { id: one.id, base, now: structuredClone(now) } : null;
+    if (is) unsaved.set(keptAs(base, one.id), structuredClone(now));
+    else forget();
     save.disabled = !is;
     if (is) say("");
     show();
@@ -287,7 +300,7 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
   // ---- the words ----
   const title = textField("input", now.title, { maxlength: 80, placeholder: "Slow days" }),
     text = textField("textarea", now.text, { maxlength: 400, rows: 3, placeholder: "What these have in common" }),
-    kind = select("Shown under", Object.entries(KINDS), now.kind);
+    kind = select("Discover page", Object.entries(KINDS), now.kind);
   title.addEventListener("input", () => ((now.title = title.value), changed()));
   text.addEventListener("input", () => ((now.text = text.value), changed()));
   kind.addEventListener("change", () => ((now.kind = kind.value), changed()));
@@ -298,7 +311,15 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
   const wrap = h("div", {}, rows);
   const grip = sorting({ list: rows, all: now.items, name: nameOf, done: () => changed() });
   const row = (it) => {
-    const line = textField("input", it.line, { maxlength: 140, placeholder: "Why it is in here", "aria-label": `Note for ${nameOf(it)}` });
+    // as long as a note may be, it is seen whole
+    const line = textField("textarea", it.line, {
+      class: "field cur__note",
+      rows: 1,
+      maxlength: 140,
+      placeholder: "Why it is in here",
+      "aria-label": `Note for ${nameOf(it)}`,
+    });
+    line.addEventListener("keydown", (e) => e.key === "Enter" && e.preventDefault());
     line.addEventListener("input", () => ((it.line = line.value), changed()));
     const li = h("li", { class: "cur__item", "data-key": keyOf(it) });
     const off = h(
@@ -321,12 +342,15 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     );
     return li;
   };
-  const count = () =>
+  const count = () => (
+    (many.textContent = now.items.length ? `${now.items.length} added` : ""),
     (few.textContent = !now.items.length
       ? "Nothing in it yet. Search above and add at least three."
       : now.items.length < 3
         ? `${3 - now.items.length} more and it can be published.`
-        : `${now.items.length} of up to 40. The first six show on the cover.`);
+        : `${now.items.length} of up to 40. The first ones show on the cover.`)
+  );
+  const many = h("small", { class: "cur__many", role: "status" });
   const listed = () => {
     count();
     drawCovers();
@@ -339,7 +363,7 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     kind: "",
     there: (it) => now.items.some((has) => keyOf(has) === keyOf(it)),
     add(it) {
-      if (now.items.length >= 40) return void say("A collection holds up to 40 projects.", "is-bad");
+      if (now.items.length >= 40) return void say("A collection holds up to 40 projects.", "bad");
       // the first thing in it says what it is a collection of, until somebody says otherwise
       if (!now.items.length && !one.id && !kind.dataset.set) kind.value = now.kind = it.kind;
       const has = { site: it.site, id: it.id, kind: it.kind, line: "" };
@@ -348,6 +372,8 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
       count();
       drawCovers();
       changed();
+      // a search does not say what pictures there are
+      pictures().then(() => (drawCovers(), show()));
     },
   });
   kind.addEventListener("change", () => (kind.dataset.set = "1"));
@@ -365,17 +391,18 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     const found = now.items.flatMap((it) => (of(it).pictures ?? []).map((p) => ({ ...p, name: nameOf(it) }))),
       list = found.filter((p, i) => found.findIndex((o) => o.full === p.full) === i),
       own = now.cover && !list.some((p) => p.full === now.cover);
-    const shown = all ? list : list.slice(0, 11);
+    // the first tile shows this one already
+    const auto = pictureOf({ ...now, id: one.id, cover: "" }),
+      others = list.filter((p) => p.full !== auto || p.full === now.cover);
+    const shown = all ? others : others.slice(0, 11);
     if (!all && !own && now.cover && !shown.some((p) => p.full === now.cover))
-      shown[shown.length - 1] = list.find((p) => p.full === now.cover);
+      shown[shown.length - 1] = others.find((p) => p.full === now.cover);
     const tile = (src, on, label, run) => {
       const b = h(
         "button",
         { type: "button", class: "cur__cover", "aria-pressed": String(on), "aria-label": label, title: label },
-        pic(src || pictureOf({ ...now, id: one.id, cover: "" })),
-        src
-          ? null
-          : h("span", {}, now.items.some((it) => of(it).pictures?.length || of(it).picture) ? "First picture" : "Portal's picture"),
+        pic(src || auto),
+        src ? null : h("span", {}, "Automatic"),
       );
       b.addEventListener("click", run);
       return b;
@@ -383,9 +410,9 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     const had = covers.contains(document.activeElement);
     covers.replaceChildren(
       ...(own ? [tile(coverAt(signed(now.cover)), true, "The cover it has", () => {})] : []),
-      tile("", !now.cover, "Use the picture of the first project", () => choose("")),
+      tile("", !now.cover, "Automatic: the first picture of a project in it", () => choose("")),
       ...shown.map((p) => tile(p.small, p.full === now.cover, `A picture of ${p.name}`, () => choose(p.full))),
-      ...(list.length > shown.length ? [act(`Show all ${list.length}`, null, () => ((all = true), drawCovers()), "link")] : []),
+      ...(others.length > shown.length ? [act(`Show all ${others.length}`, null, () => ((all = true), drawCovers()), "link")] : []),
     );
     if (had) covers.querySelector('[aria-pressed="true"]')?.focus();
   };
@@ -404,7 +431,7 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
       say("");
       choose(cover);
     } catch (e) {
-      say(e.message, "is-bad");
+      say(e.message, "bad");
     }
   });
 
@@ -423,7 +450,7 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
         one.editors = got.collection.editors;
         await drawEditors();
       } catch (e) {
-        say(e.message, "is-bad");
+        say(e.message, "bad");
       }
     };
     const pick = select(
@@ -485,10 +512,12 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     where = h("span", {});
   const has = (got) => {
     const name = one.id;
+    if (!name) forget();
     one = got.collection;
     if (one.cover) seen.set(one.cover.split("?")[0], one.cover);
     before = draftOf(one);
-    if (same(now, before) || !name) unsaved = null;
+    named(one.title || "No name yet");
+    if (same(now, before)) forget();
     if (!name) at(one.id);
     state();
   };
@@ -511,11 +540,11 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     changed();
   };
   const failed = (e) => {
-    say(e.message, "is-bad");
+    say(e.message, "bad");
     if (e.code === "changed_meanwhile")
       said.append(
         " ",
-        act("Open the newest version", null, () => ((unsaved = null), reload()), "link"),
+        act("Open the newest version", null, () => (forget(), reload()), "link"),
       );
   };
   save.addEventListener(
@@ -524,7 +553,7 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
       try {
         const fresh = !one.id;
         await store();
-        say(fresh ? "Saved as a draft." : one.out ? "Saved. Launchers show it within a day." : "Saved.", "is-good");
+        say(fresh ? "Saved as a draft." : one.out ? "Saved. Launchers show it within a day." : "Saved.", "good");
         if (fresh) (drawEditors(), drawMaker());
       } catch (e) {
         failed(e);
@@ -537,25 +566,25 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
       try {
         if (one.out) {
           const sure = await ask({
-            title: `Take ${one.title} off Discover?`,
+            title: `Unpublish "${one.title}"?`,
             body: "It becomes a draft again. You can publish it again at any time. Launchers may show it until tomorrow.",
             yes: "Unpublish",
             act: async () => has(await call(`${base}/collections/${one.id}/out`, { method: "PUT", body: { out: false } })),
           });
-          return void (sure && say("It is a draft again.", "is-good"));
+          return void (sure && say("It is a draft again.", "good"));
         }
-        if (!now.title.trim()) return (say("Give it a name first.", "is-bad"), title.focus());
-        if (now.items.length < 3) return (say("It needs at least three projects.", "is-bad"), find.el.querySelector("input").focus());
+        if (!now.title.trim()) return (say("Give it a name first.", "bad"), title.focus());
+        if (now.items.length < 3) return (say("It needs at least three projects.", "bad"), find.el.querySelector("input").focus());
         if (!same(now, before) || !one.id) await store();
         const sure = await ask({
-          title: `Publish ${one.title}?`,
+          title: `Publish "${one.title}"?`,
           body: one.by
             ? `Everybody can see it, with ${one.by.id === me.id ? "your" : "its maker's"} Minecraft name and a link to ${one.by.id === me.id ? "your" : "their"} profile. Discover picks new collections every week, so its turn will come.`
             : "Everybody can see it. Discover picks new collections every week, so its turn will come.",
           yes: "Publish",
           act: async () => has(await call(`${base}/collections/${one.id}/out`, { method: "PUT", body: { out: true } })),
         });
-        if (sure) say("It is published.", "is-good");
+        if (sure) say("It is published.", "good");
         drawEditors();
       } catch (e) {
         failed(e);
@@ -563,15 +592,15 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     }),
   );
   async function remove() {
-    if (!one.id) return ((unsaved = null), done(""));
+    if (!one.id) return (forget(), done(""));
     const sure = await ask({
-      title: `Delete ${one.title || "this collection"}?`,
+      title: one.title ? `Delete "${one.title}"?` : "Delete this collection?",
       body: "It goes for good, with its cover and its notes.",
       yes: "Delete",
       danger: true,
       act: () => call(`${base}/collections/${one.id}`, { method: "DELETE" }),
     });
-    if (sure) ((unsaved = null), done(`${one.title || "The collection"} is deleted.`));
+    if (sure) (forget(), done(`${one.title || "The collection"} is deleted.`));
   }
   const state = () => {
     out.textContent = one.out ? "Unpublish" : "Publish";
@@ -582,7 +611,8 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
     where.replaceChildren(standing(one), one.changed ? h("small", {}, `Changed ${ago(one.changed)}`) : "");
   };
 
-  const part = (name, about, ...kids) => h("section", { class: "cur__part" }, h("h2", {}, name), about ? h("p", {}, about) : null, ...kids);
+  const part = (name, about, ...kids) =>
+    h("section", { class: "cur__part" }, h("h2", {}, ...[name].flat()), about ? h("p", {}, about) : null, ...kids);
   rows.append(...now.items.map(row));
   box.append(
     h(
@@ -599,21 +629,29 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
       one.hidden && !admin
         ? h("p", { class: "cur__warn" }, "Several people reported it, so it is hidden until Portal's team has looked.")
         : null,
+      !one.own && !one.off && !one.hidden && one.by
+        ? h(
+            "p",
+            { class: "cur__warn" },
+            h("b", { class: "as-written" }, one.by.name),
+            "'s collection. You can change it. Only they can publish or delete it.",
+          )
+        : null,
       labelled("Name", title, counting(title, 80)),
       labelled("What it is about", text, counting(text, 400)),
-      labelled("Shown on the page for", kind),
       part(
-        "Projects",
+        ["Projects", many],
         "Mods, modpacks, resource packs, shaders and data packs, mixed if you like. Drag them into order.",
         find.el,
         wrap,
         few,
+        labelled("Discover page", kind),
       ),
       part("Cover", "A picture from one of its projects, or your own.", covers, h("div", { class: "cur__up" }, up, put)),
       one.own
         ? part(
             "Who can edit it",
-            `${admin ? "Its maker" : "You"} and the curators you add. Only ${admin ? "its maker and admins" : "you"} can publish or delete it.`,
+            `${admin ? (one.by ? "Its maker, admins" : "Admins") : "You"} and the curators you add. Only ${admin ? (one.by ? "its maker and admins" : "admins") : "you"} can publish or delete it.`,
             editors,
           )
         : null,
@@ -625,7 +663,7 @@ export function editor({ call, base, one, me, curators, at, done, reload }) {
       h("div", { class: "cur__views" }, h("h2", {}, "In the launcher"), views),
       look,
     ),
-    h("div", { class: "cur__bar" }, said, drop, save, out),
+    h("div", { class: "cur__bar" }, drop, said, save, out),
   );
   state();
   count();

@@ -4,16 +4,16 @@ import { ago, h, icon } from "./_dom.js";
 import { act } from "./_account-kit.js";
 import { failed } from "./_dom.js";
 import { complain } from "./_account-looks.js";
-import { editor, standing } from "./_collections.js";
-import { KINDS, countOf, known, learn, opened, pictureOf, poster } from "./_poster.js";
+import { editor, notSaved, standing } from "./_collections.js";
+import { KINDS, countOf, known, learn, opened, poster, smallOf } from "./_poster.js";
 import { pic } from "./_packs.js";
 import { sorting } from "./_sort.js";
 import back from "../icons/arrow-right.svg";
 import plus from "../icons/plus.svg";
 
-/** One of somebody's own as a line: its picture, its name, where it stands. */
-export function line(one, href) {
-  const src = pictureOf(one),
+/** One of somebody's own as a line: its picture, its name, where it stands. `by`: whose it is, where that is news. */
+export function line(one, href, { by = false, waits = false } = {}) {
+  const src = smallOf(one),
     n = countOf(one);
   return h(
     "a",
@@ -23,16 +23,30 @@ export function line(one, href) {
       "span",
       { class: "colrow__say" },
       h("strong", { dir: "auto" }, one.title || "No name yet"),
-      h("small", {}, [one.count ? n : "Empty", one.changed ? `changed ${ago(one.changed)}` : ""].filter(Boolean).join(", ")),
+      h(
+        "small",
+        {},
+        [by && one.by?.name ? `By ${one.by.name}` : "", one.count ? n : "Empty", one.changed ? `changed ${ago(one.changed)}` : ""]
+          .filter(Boolean)
+          .join(", "),
+      ),
     ),
-    standing(one),
+    h(
+      "span",
+      { class: "colrow__tags" },
+      waits ? h("span", { class: "tag tag--wait" }, "Not saved") : null,
+      waits && !one.id ? null : standing(one),
+    ),
   );
 }
 /** Everything there is, to look through: a field, the kinds, and the collections themselves. `href(one)`: where one opens. */
 export function gallery(all, { href, hint = "Search by name or curator" }) {
+  // a phone shows one beside the other, so fewer of them make a page
+  const step = matchMedia("(max-width: 640px)").matches ? 8 : 24;
   let kind = "",
     q = "",
-    most = 24;
+    now = "",
+    most = step;
   const grid = h("div", { class: "posters" }),
     foot = h("div", { class: "posters__foot" });
   const show = () => {
@@ -40,6 +54,7 @@ export function gallery(all, { href, hint = "Search by name or curator" }) {
       list = all.filter(
         (one) =>
           (!kind || one.kind === kind) &&
+          (!now || (now === "week" ? one.week && one.out : !one.out)) &&
           (!words || `${one.title} ${one.text} ${one.by ? one.by.name : "portal"}`.toLowerCase().includes(words)),
       );
     grid.replaceChildren(
@@ -48,12 +63,12 @@ export function gallery(all, { href, hint = "Search by name or curator" }) {
             poster(one, {
               tag: "a",
               props: { href: href(one) },
-              note: !one.out || one.hidden || one.off || one.week ? standing(one) : null,
+              note: !one.out || one.hidden || one.off ? standing(one) : null,
             }),
           )
-        : [h("p", { class: "empty" }, q || kind ? "Nothing like that here." : "Nothing here yet.")]),
+        : [h("p", { class: "empty" }, q || kind || now ? "Nothing like that here." : "Nothing here yet.")]),
     );
-    foot.replaceChildren(...(list.length > most ? [act("Show more", null, () => ((most += 24), show()))] : []));
+    foot.replaceChildren(...(list.length > most ? [act("Show more", null, () => ((most += step), show()))] : []));
   };
   const find = h("input", {
     class: "field",
@@ -71,8 +86,18 @@ export function gallery(all, { href, hint = "Search by name or curator" }) {
     ...Object.entries(KINDS).map(([k, name]) => h("option", { value: k }, name)),
   );
   only.addEventListener("change", () => ((kind = only.value), show()));
+  const which = h(
+    "select",
+    { class: "field", "aria-label": "Which ones" },
+    ...[
+      ["", "All"],
+      ["week", "On Discover this week"],
+      ["draft", "Drafts"],
+    ].map(([k, name]) => h("option", { value: k }, name)),
+  );
+  which.addEventListener("change", () => ((now = which.value), show()));
   show();
-  return { el: h("div", {}, h("div", { class: "cols__find" }, find, only), grid, foot), show };
+  return { el: h("div", {}, h("div", { class: "cols__find" }, find, only, which), grid, foot), show };
 }
 
 export function collections(box, { api, me, note, title }) {
@@ -121,12 +146,23 @@ export function collections(box, { api, me, note, title }) {
             (e) => note(e.message),
           ),
       });
+    const started = notSaved("", "");
     const draw = () => {
       list.replaceChildren(
+        // one that was begun and never saved: only this page knows of it
+        ...(started
+          ? [
+              h(
+                "li",
+                {},
+                line({ ...started, id: "", first: started.items, count: started.items.length }, "#collection/new", { waits: true }),
+              ),
+            ]
+          : []),
         ...own.map((one) => {
           const li = h("li", {});
           if (grip) li.append(grip(one, li));
-          li.append(line(one, `#collection/${one.id}`));
+          li.append(line(one, `#collection/${one.id}`, { waits: !!notSaved("", one.id) }));
           return li;
         }),
       );
@@ -138,7 +174,7 @@ export function collections(box, { api, me, note, title }) {
       h(
         "div",
         { "data-lists": "" },
-        own.length
+        own.length || started
           ? h(
               "section",
               { class: "part" },
@@ -166,8 +202,12 @@ export function collections(box, { api, me, note, title }) {
               "section",
               { class: "part" },
               h("h2", {}, "Shared with you"),
-              h("p", { class: "cols__about" }, "Their makers let you edit these."),
-              h("ul", { class: "colrows" }, ...may.map((one) => h("li", {}, line(one, `#collection/${one.id}`)))),
+              h("p", { class: "cols__about" }, "Other curators let you change these. Only they can publish or delete them."),
+              h(
+                "ul",
+                { class: "colrows" },
+                ...may.map((one) => h("li", {}, line(one, `#collection/${one.id}`, { by: true, waits: !!notSaved("", one.id) }))),
+              ),
             )
           : "",
         h(
@@ -206,8 +246,10 @@ export function collections(box, { api, me, note, title }) {
     }
     if (!got || got.edit) {
       title(got?.title || "New collection");
+      const name = h("h1", { class: "cur__name", tabindex: "-1", dir: "auto" }, got?.title || (got ? "No name yet" : "New collection"));
       return box.replaceChildren(
         backTo(),
+        name,
         editor({
           call: api,
           base: "",
@@ -216,6 +258,7 @@ export function collections(box, { api, me, note, title }) {
           curators,
           // the address becomes the collection's own, and nothing is drawn again
           at: (to) => history.replaceState(null, "", `#collection/${to}`),
+          named: (to) => (name.textContent = to),
           done: (words) => {
             if (words) note(words);
             location.hash = "#collections";

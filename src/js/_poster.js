@@ -60,12 +60,23 @@ export const pictureOf = (one, items = one.items ?? one.first ?? []) => {
   }
   return painted(one);
 };
-function shade(one) {
+function shade(one, eager = true) {
   const box = h("span", { class: "poster__pic" }),
     src = pictureOf(one);
-  if (src) box.append(pic(src, "", { eager: true }));
+  if (src) box.append(pic(src, "", { eager }));
   return box;
 }
+/** The same for a small place: Modrinth's small one of it, where it is known. */
+export const smallOf = (one) => {
+  const src = pictureOf(one);
+  for (const it of one.items ?? one.first ?? []) {
+    const has = of(it);
+    if (has.picture === src && has.small) return has.small;
+    const same = has.pictures?.find((p) => p.full === src);
+    if (same) return same.small;
+  }
+  return src;
+};
 /** As it stands on Discover. `tag`, `props`: what the poster is, a link or nothing to press. */
 export function poster(one, { tag = "div", props = {}, large = false, by = true, note = null } = {}) {
   const first = (one.items ?? one.first ?? []).slice(0, large ? 6 : 4);
@@ -73,7 +84,8 @@ export function poster(one, { tag = "div", props = {}, large = false, by = true,
   return h(
     tag,
     { ...props, class: `poster${large ? " poster--large" : ""}` },
-    shade(one),
+    // in a long list they are fetched when they come near
+    shade(one, large),
     note,
     h(
       "span",

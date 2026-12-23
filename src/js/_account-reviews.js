@@ -70,6 +70,8 @@ export function mine(box, { api, note }) {
       r.audience === "everyone" ? one(eye, r.seen ?? 0, "view", "views") : null,
       r.audience === "nobody" ? h("span", { class: "rev__n" }, "Only you can read it") : one(up, r.helpful ?? 0, "like", "likes"),
       r.audience === "nobody" ? null : one(down, r.nays ?? 0, "dislike", "dislikes"),
+      // counting them would say which friend looked
+      r.audience === "friends" ? h("span", { class: "rev__n" }, "Views are only counted when everyone can read it") : null,
     );
   };
 
@@ -106,7 +108,7 @@ export function mine(box, { api, note }) {
       ...(FOR[r.kind] ?? FOR.datapack).split(" ").map((key) => {
         const b = h("button", { type: "button", class: "ed__like", "aria-pressed": String(now.tags.includes(key)) }, TAGS[key]);
         b.addEventListener("click", () => {
-          if (!now.tags.includes(key) && now.tags.length >= MOST) return noteOn(said, `Up to ${MOST}. Take one away first.`, "is-bad");
+          if (!now.tags.includes(key) && now.tags.length >= MOST) return noteOn(said, `Up to ${MOST}. Take one away first.`, "bad");
           now.tags = now.tags.includes(key) ? now.tags.filter((k) => k !== key) : [...now.tags, key];
           b.setAttribute("aria-pressed", String(now.tags.includes(key)));
           noteOn(said, "");
@@ -128,7 +130,7 @@ export function mine(box, { api, note }) {
         (k) => (now.answer = k),
       ),
       words,
-      tags,
+      h("div", { class: "rev__who" }, h("span", {}, `What fits it, up to ${MOST}`), tags),
       h(
         "div",
         { class: "rev__who" },
@@ -154,14 +156,14 @@ export function mine(box, { api, note }) {
           await open();
           box.querySelector(`[data-review="${r.id}"] [data-edit]`)?.focus();
         } catch (e) {
-          noteOn(said, e.message, "is-bad");
+          noteOn(said, e.message, "bad");
         }
       }),
     );
-    li.replaceChildren(head(r), form);
+    li.replaceChildren(head(r, false), form);
     words.focus();
   }
-  const head = (r) => {
+  const head = (r, says = true) => {
     const one = found.get(r.project) ?? { site: "Modrinth" };
     return h(
       "div",
@@ -173,12 +175,15 @@ export function mine(box, { api, note }) {
         h("h2", {}, one.href ? h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, nameOf(r)) : nameOf(r)),
         h("small", {}, [played(r.minutes), r.version && `version ${r.version}`, ago(r.changed || r.at)].filter(Boolean).join(", ")),
       ),
-      h(
-        "span",
-        { class: `rev__said${r.answer > 1 ? "" : " is-no"}` },
-        icon(r.answer > 1 ? up : down),
-        r.answer > 1 ? "Recommended" : "Not recommended",
-      ),
+      // while it is changed, the buttons below say it
+      says
+        ? h(
+            "span",
+            { class: `rev__said${r.answer > 1 ? "" : " is-no"}` },
+            icon(r.answer > 1 ? up : down),
+            r.answer > 1 ? "Recommended" : "Not recommended",
+          )
+        : null,
     );
   };
   function draw(r, li) {
