@@ -10,6 +10,8 @@ import { sorting } from "./_sort.js";
 import plus from "../icons/plus.svg";
 
 const DAY = 864e5;
+// these answers are said beside the button that was pressed, so not over the page as well
+const BESIDE = [400, 403, 404, 409, 413, 429];
 // what was chosen for a week and not saved, by its week: kept while another part of the page is open
 const plans = new Map();
 addEventListener("beforeunload", (e) => plans.size && e.preventDefault());
@@ -190,7 +192,7 @@ export function collections({ call, me, reload, counted }) {
         back,
         barred,
         editor({
-          call,
+          call: (path, opt) => call(path, { quiet: BESIDE, ...opt }),
           base: "/admin",
           one: has,
           me: me(),
@@ -429,6 +431,7 @@ export function collections({ call, me, reload, counted }) {
           try {
             await call(`/admin/weeks/${week.week}`, {
               method: "PUT",
+              quiet: BESIDE,
               body: {
                 title: name.value,
                 text: text.value,
