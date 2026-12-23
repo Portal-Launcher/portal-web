@@ -1,4 +1,4 @@
-source: 9ce3e94c
+source: c5f7fe22
 title: Todas as insígnias, e como ganhar cada uma
 section: Contas e amigos
 description: Todas as insígnias do Portal, o que cada uma significa, quais você pode ganhar, quais só a equipe do Portal dá e como escolher as do seu perfil.
@@ -13,7 +13,7 @@ Uma insígnia diz algo verdadeiro sobre alguém, algo que o Portal pôde conferi
 | --- | --- | --- | --- |
 | ![Girar a insígnia Apoio desde o início](badge:early) | Apoio desde o início | Chegou aqui antes de quase todo mundo. | Entre enquanto o Portal é novo. Quando esse período acabar, ninguém mais poderá ganhar, e esta página vai dizer isso. |
 | ![Girar a insígnia Anos no Portal](badge:years) | Anos no Portal | Uma vela por estar aqui há tanto tempo. | Vem sozinha quando você completa um ano no Portal, e a conta aumenta a cada ano. |
-| ![Girar a insígnia Criação](badge:creator) | Criação | Cria mods ou packs que outras pessoas jogam. | Tenha um mod ou um pack no Modrinth que todos possam ver, e conecte essa conta do Modrinth ao Portal. Depois abra as suas insígnias e aperte o botão ao lado de Criação. |
+| ![Girar a insígnia Criação](badge:creator) | Criação | Cria mods ou packs que outras pessoas jogam. | Tenha um mod ou um pack no Modrinth com mais de 10.000 downloads, e conecte essa conta do Modrinth ao Portal. Depois abra as suas insígnias e aperte o botão ao lado de Criação. |
 
 ## Dadas pela equipe do Portal
 
@@ -47,7 +47,7 @@ Abra o seu perfil e aperte **Insígnias**. Você pode mostrar cinco, na ordem qu
 
 A mesma janela lista todas as insígnias que existem, e como ganhar cada uma. Quando você ganha uma nova, o Portal avisa você e mais ninguém. Ela aparece no seu perfil quando você a coloca lá.
 
-Quem vê as suas insígnias é uma escolha à parte: aperte **Editar perfil** no seu perfil e escolha todos, amigos ou ninguém.
+Quem vê as suas insígnias é uma escolha à parte: abra as Configurações, no Portal ou [neste site](/account#visibility), e escolha **Todos**, **Só amigos** ou **Só você** em **Quem vê seu perfil**. No site, as opções se chamam **Everyone**, **Friends only** e **Only you**, em **Who sees your profile**.
 
 ## Quando uma insígnia vai embora
 

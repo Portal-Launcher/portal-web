@@ -1,4 +1,4 @@
-source: 9ce3e94c
+source: c5f7fe22
 title: Todas las insignias y cómo conseguirlas
 section: Cuentas y amigos
 description: Todas las insignias de Portal, para qué es cada una, cuáles puedes ganar, cuáles solo da el equipo de Portal y cómo elegir las de tu perfil.
@@ -13,7 +13,7 @@ Una insignia dice algo cierto sobre alguien que Portal pudo comprobar. Ninguna e
 | --- | --- | --- | --- |
 | ![Girar la insignia Apoyo desde el principio](badge:early) | Apoyo desde el principio | Ya estaba aquí antes que casi nadie. | Únete mientras Portal es nuevo. Cuando termine ese periodo, nadie más podrá conseguirla, y esta página lo dirá. |
 | ![Girar la insignia Años en Portal](badge:years) | Años en Portal | Una vela por llevar aquí todo este tiempo. | Llega sola cuando llevas un año en Portal y suma uno más cada año. |
-| ![Girar la insignia Creación](badge:creator) | Creación | Hace mods o packs que juegan otras personas. | Ten en Modrinth un mod o un pack que todo el mundo pueda ver, y conecta esa cuenta de Modrinth a Portal. Después abre tus insignias y pulsa el botón que hay junto a Creación. |
+| ![Girar la insignia Creación](badge:creator) | Creación | Hace mods o packs que juegan otras personas. | Ten en Modrinth un mod o un pack con más de 10 000 descargas, y conecta esa cuenta de Modrinth a Portal. Después abre tus insignias y pulsa el botón que hay junto a Creación. |
 
 ## Las da el equipo de Portal
 
@@ -47,7 +47,7 @@ Abre tu perfil y pulsa **Insignias**. Puedes mostrar cinco, en el orden que quie
 
 La misma ventana enumera todas las insignias que hay, con cómo conseguir cada una. Cuando te dan una nueva, Portal te lo dice a ti y a nadie más. Aparece en tu perfil cuando tú la pones ahí.
 
-Quién ve tus insignias se elige por separado: abre **Quién ve tu perfil**, en el menú de tu perfil, y elige todos, amigos o nadie.
+Quién ve tus insignias se elige por separado: abre los ajustes, en Portal o [en este sitio web](/account#visibility), y elige **Todos**, **Solo amigos** o **Solo tú** en **Quién ve tu perfil**. En el sitio web, esos nombres están en inglés: **Everyone**, **Friends only** y **Only you**, en **Who sees your profile**.
 
 ## Cuando una insignia se va
 

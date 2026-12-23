@@ -1,4 +1,4 @@
-source: ffc95a3f
+source: c159ba5a
 title: Votre profil, vos badges et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, qui peut en voir chaque partie, comment vos heures de jeu sont comptées, et comment suivre, comparer, bloquer ou signaler quelqu’un.
@@ -23,7 +23,7 @@ Rien de tout cela n’est obligatoire, et ce que vous laissez vide n’est pas s
 
 ## Qui peut le voir
 
-Personne ne voit votre profil tant que vous n’avez pas dit oui : Portal vous le demande une fois, sur votre propre page. Ensuite, tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les [paramètres](/account#visibility) sur ce site, sous **Who sees your profile** (Qui voit votre profil) : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas.
+Personne ne voit votre profil tant que vous n’avez pas dit oui : Portal vous le demande une fois, sur votre propre page. Ensuite, tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** (**Who sees your profile** sur ce site) : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas.
 
 Ce que vous masquez est masqué partout : un ami ne peut le déduire ni d’une comparaison, ni d’un nombre, ni d’une liste d’amis en commun. Si vous supprimez votre compte Portal et revenez plus tard, Portal vous repose la question.
 
@@ -60,7 +60,7 @@ Mojang ne dit plus à personne quels noms un compte a eus. Portal montre ceux qu
 
 ## Votre arrivée
 
-Votre profil peut dire depuis quand vous jouez à Minecraft et depuis quand vous êtes sur Portal. Mojang ne donne la première date à Portal que pour vous-même, quand vous êtes connecté : elle existe donc pour les personnes qui utilisent Portal et pour personne d’autre. Qui voit les deux est un seul choix, sous **Modifier le profil**, et les personnes qui ne sont pas vos amis voient le mois et pas le jour.
+Votre profil peut dire depuis quand vous jouez à Minecraft et depuis quand vous êtes sur Portal. Mojang ne donne la première date à Portal que pour vous-même, quand vous êtes connecté : elle existe donc pour les personnes qui utilisent Portal et pour personne d’autre. Qui voit les deux est un seul choix, sous **Qui voit votre profil** dans les paramètres, et les personnes qui ne sont pas vos amis voient le mois et pas le jour.
 
 ## Suivre quelqu’un
 

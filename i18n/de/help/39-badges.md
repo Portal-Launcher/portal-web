@@ -1,4 +1,4 @@
-source: 9ce3e94c
+source: c5f7fe22
 title: Alle Abzeichen, und wie du sie bekommst
 section: Konten und Freunde
 description: Alle Abzeichen auf Portal, wofür jedes ist, welche du dir selbst holen kannst, welche nur das Portal-Team vergibt und wie du die auswählst, die in deinem Profil stehen.
@@ -13,7 +13,7 @@ Ein Abzeichen sagt etwas Wahres über jemanden, das Portal prüfen konnte. Keins
 | --- | --- | --- | --- |
 | ![Das Abzeichen „Früher Unterstützer“ umdrehen](badge:early) | Früher Unterstützer | War vor fast allen anderen hier. | Komm dazu, solange Portal neu ist. Ist diese Zeit vorbei, kann es niemand Neues mehr bekommen, und diese Seite sagt es dann. |
 | ![Das Abzeichen „Jahre auf Portal“ umdrehen](badge:years) | Jahre auf Portal | Eine Kerze für die lange Zeit hier. | Es kommt von selbst, wenn du ein Jahr auf Portal bist, und zählt danach jedes Jahr weiter. |
-| ![Das Abzeichen „Ersteller“ umdrehen](badge:creator) | Ersteller | Macht Mods oder Pakete, die andere spielen. | Stell einen Mod oder ein Paket für alle sichtbar auf Modrinth und verbinde dieses Modrinth-Konto mit Portal. Öffne dann deine Abzeichen und drück auf die Schaltfläche neben „Ersteller“. |
+| ![Das Abzeichen „Ersteller“ umdrehen](badge:creator) | Ersteller | Macht Mods oder Pakete, die andere spielen. | Hab einen Mod oder ein Paket mit mehr als 10.000 Downloads auf Modrinth und verbinde dieses Modrinth-Konto mit Portal. Öffne dann deine Abzeichen und drück auf die Schaltfläche neben „Ersteller“. |
 
 ## Vom Portal-Team vergeben
 
@@ -47,7 +47,7 @@ Wenn jemand sagt, er sei von Portal, und das Abzeichen „Portal-Team“ nicht h
 
 Dasselbe Fenster zeigt alle Abzeichen, die es gibt, und wie du sie bekommst. Wenn du ein neues bekommst, sagt Portal es dir und niemandem sonst. In deinem Profil ist es zu sehen, sobald du es dort hinsetzt.
 
-Wer deine Abzeichen sieht, ist eine eigene Auswahl: Öffne **Wer dein Profil sieht** und wähl bei **Abzeichen** zwischen **Alle**, **Nur Freunde** und **Nur du**.
+Wer deine Abzeichen sieht, ist eine eigene Auswahl: Öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und wähl unter **Wer dein Profil sieht** (auf der Website **Who sees your profile**) für die Abzeichen **Alle**, **Nur Freunde** oder **Nur du**.
 
 ## Wenn ein Abzeichen verschwindet
 

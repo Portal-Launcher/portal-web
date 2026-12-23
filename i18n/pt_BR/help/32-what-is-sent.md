@@ -1,4 +1,4 @@
-source: 92e80f96
+source: 5d960c7d
 title: O que o Portal envia, e para quem
 seo: O que o Portal Launcher envia, e para quem
 section: Ajuda e segurança
@@ -9,7 +9,7 @@ O Portal não tem anúncios nem analytics de terceiros.{{^accounts}} Nada conta 
 
 O Portal conversa com outros computadores para fazer o seu trabalho, e uma coisa é compartilhada com outras pessoas sem uma pergunta à parte: depois que você faz login no Modrinth, seus amigos do Modrinth podem ver que o Portal está aberto e o nome da instância que você está jogando. [O que seus amigos podem ver](#what-your-friends-can-see) explica como desligar isso.
 
-As tabelas abaixo são tudo com que o launcher entra em contato, na versão 2.1.0.
+As tabelas abaixo são tudo com que o launcher entra em contato.
 
 ## Sempre que o Portal está aberto
 
@@ -96,7 +96,7 @@ Sua [conta do Portal](/help/portal-account) fica num serviço do próprio Portal
 | Um mundo aberto | Que um mundo está aberto e quem está entrando nele, só enquanto ele estiver aberto. O Portal não guarda nenhum endereço dele, e o jogo em si não passa pelo Portal. |
 {{#config.sharedWorlds}}| Mundos que você mantém com amigos | O nome e a versão do Minecraft do mundo, quem pode jogar nele ou continuá-lo, quem está com ele aberto, e quem fez os últimos 200 salvamentos e quando. Quais PCs têm uma cópia, como palavras aleatórias. Nunca o mundo. Veja [Manter um mundo com amigos](/help/shared-worlds). |
 {{/config.sharedWorlds}}| O que você sincroniza | As configurações e listas que você escolhe manter iguais entre PCs. |
-| Modrinth | Se você conectar: seu ID e seu nome do Modrinth. O login é usado uma vez para perguntar ao Modrinth de quem ele é, e não é guardado. Se você pedir a insígnia Criação, o Portal olha o que você publicou lá e que todos podem ver. |
+| Modrinth | Se você conectar: seu ID e seu nome do Modrinth. O login é usado uma vez para perguntar ao Modrinth de quem ele é, e não é guardado. Se você pedir a insígnia Criação, o Portal olha o que você publicou lá e que todos podem ver, e quantas vezes foi baixado. |
 | Avaliações | O que você respondeu, o seu texto, quem pode lê-lo, quanto você tinha jogado e em qual versão. Uma resposta que ninguém pode ler também é guardada, porque conta na nota. Quem você marcou como útil ou denunciou é guardado, e não é mostrado a outras pessoas. |
 | Criadores que você segue | A lista, para que ela seja a mesma em todos os seus PCs. |
 | Seu perfil | O que você escreveu (uma descrição, o nome pelo qual você é conhecido, pronomes, um lugar, links para você em outros sites, o que você gosta de fazer), quem pode ver cada parte, suas [insígnias](/help/badges) e quais delas você mostra, os nomes e as capas que o Portal viu, o dia em que o seu perfil do Minecraft foi criado, que o launcher pergunta ao Minecraft, e um resumo para os seus amigos: todas as suas horas, ano a ano, seus primeiros feitos, o que você mais faz e os packs que você mais joga. O resumo é enviado no máximo a cada três dias, só depois que você disse que outras pessoas podem ver a sua página, e nunca diz quanto tempo você esteve ausente. Veja [Seu perfil](/help/your-profile). |

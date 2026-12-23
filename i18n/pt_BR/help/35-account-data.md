@@ -1,4 +1,4 @@
-source: 5cdcfa97
+source: ab5f21a8
 title: Baixar ou excluir os dados da sua conta
 seo: Baixar ou excluir seus dados do Portal Launcher
 section: Ajuda e segurança
@@ -31,11 +31,11 @@ Isso também remove o que você enviou para ajudar a melhorar o Portal. Enquanto
 
 ## Excluir sua conta
 
-1. Na página da sua conta, em **Your data** (Seus dados), aperte **Delete my account** (Excluir minha conta).
+1. Na página da sua conta, em **Delete account** (Excluir conta), aperte **Delete my account** (Excluir minha conta).
 2. Leia o que aparece. Digite seu nome do Minecraft para confirmar.
-3. Aperte **Delete everything** (Excluir tudo).
+3. Aperte **Delete my account** mais uma vez.
 
-Isso remove seus amigos, suas configurações sincronizadas e suas estatísticas, em todos os lugares, de uma vez. Não pode ser desfeito.
+Isso remove seus amigos, seu perfil, suas avaliações, suas configurações sincronizadas e suas estatísticas, em todos os lugares, de uma vez. Não pode ser desfeito.
 
 ## O que a exclusão não toca
 

@@ -1,4 +1,4 @@
-source: ffc95a3f
+source: c159ba5a
 title: Seu perfil, suas insígnias e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, quem pode ver cada parte, como todas as suas horas são contadas, e como seguir, comparar, bloquear ou denunciar alguém.
@@ -7,7 +7,7 @@ needs: accounts
 ---
 Clique no rosto do seu personagem, na parte de baixo da barra lateral, e depois no seu nome, para ver o seu perfil. Clique no rosto ou no nome de qualquer outra pessoa no Portal para ver o dela.
 
-Para encontrar alguém, abra a pesquisa e digite o nome da pessoa no Minecraft. Dá para encontrar qualquer pessoa com uma conta do Minecraft, mesmo que ela nunca tenha usado o Portal: você vê a skin e a capa dela, e pode pedir amizade ou segui-la. O que ela guarda para si continua escondido, então o Portal mostra a mesma página para quem esconde tudo e para quem não está aqui. Neste site, o seu perfil é a [página da sua conta](/account).
+Para encontrar alguém, abra a pesquisa e digite o nome da pessoa no Minecraft. Dá para encontrar qualquer pessoa com uma conta do Minecraft, mesmo que ela nunca tenha usado o Portal: você vê a skin e a capa dela, e pode pedir amizade ou segui-la. O que ela guarda para si continua escondido, então o Portal mostra a mesma página para quem esconde tudo e para quem não está aqui. Neste site, o seu próprio perfil fica na [página da sua conta](/account).
 
 ## Diga quem você é
 
@@ -23,7 +23,7 @@ Tudo isso é opcional, e o que você deixa vazio não aparece na sua página. Ou
 
 ## Quem pode ver
 
-Ninguém vê o seu perfil até você deixar: o Portal pergunta uma vez, na sua própria página. Depois disso, tudo nele começa em **Só amigos**. Para mudar, abra [Settings](/account#visibility) (Configurações) neste site, em **Who sees your profile** (Quem vê seu perfil): todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece.
+Ninguém vê o seu perfil até você deixar: o Portal pergunta uma vez, na sua própria página. Depois disso, tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil** (no site, **Who sees your profile**): todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece.
 
 O que você esconde fica escondido em todo lugar: um amigo não consegue descobrir por uma comparação, por uma contagem nem por uma lista de amigos em comum. Se você excluir a sua conta do Portal e voltar mais tarde, o Portal pergunta de novo.
 
@@ -60,7 +60,7 @@ A Mojang não diz mais a ninguém quais nomes uma conta já teve. O Portal mostr
 
 ## Quando você entrou
 
-O seu perfil pode dizer desde quando você joga Minecraft e desde quando está no Portal. A Mojang só conta a primeira data ao Portal sobre você mesmo, quando você está com login, então ela existe para quem usa o Portal e para mais ninguém. Quem vê as duas é uma escolha só, em **Editar perfil**, e quem não é seu amigo vê o mês, e não o dia.
+O seu perfil pode dizer desde quando você joga Minecraft e desde quando está no Portal. A Mojang só conta a primeira data ao Portal sobre você mesmo, quando você está com login, então ela existe para quem usa o Portal e para mais ninguém. Quem vê as duas é uma escolha só, em **Quem vê seu perfil**, nas Configurações, e quem não é seu amigo vê o mês, e não o dia.
 
 ## Seguir alguém
 
