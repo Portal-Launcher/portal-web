@@ -8,9 +8,12 @@ import feet from "../icons/footprints.svg";
 import send from "../icons/send.svg";
 import up from "../icons/arrow-up.svg";
 import { face } from "./_face.js";
+import { meAt, meBar } from "./_me-bar.js";
 
 const app = $("[data-app]"),
   who = await me(true).catch(stuck);
+meBar(who);
+meAt("year");
 $("[data-face]").replaceWith(face(who, "", { eager: true }));
 const show = (name) => {
   for (const v of $$("[data-view]")) v.hidden = v.dataset.view !== name;
