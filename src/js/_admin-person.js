@@ -247,17 +247,19 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
                 h(
                   "span",
                   {},
-                  is.how === "hand"
-                    ? `Has it since ${date(is.at)}`
-                    : is.how === "asked"
-                      ? `Got it ${ago(is.at)}, when Modrinth said they made something`
-                      : is.how === "age"
-                        ? `Has it because their account is from before ${date(is.at)}`
-                        : "Doesn't have it",
+                  is.how === "team"
+                    ? "Comes with access to this page"
+                    : is.how === "hand"
+                      ? `Has it since ${date(is.at)}`
+                      : is.how === "asked"
+                        ? `Got it ${ago(is.at)}, when Modrinth said they made something`
+                        : is.how === "age"
+                          ? `Has it because their account is from before ${date(is.at)}`
+                          : "Doesn't have it",
                 ),
                 wrong,
               ),
-              b,
+              is.how === "team" || one.fixed ? null : b,
             );
           }),
         ),
