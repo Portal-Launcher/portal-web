@@ -1,4 +1,4 @@
-source: 5cdcfa97
+source: ab5f21a8
 title: 下载或删除你的账户数据
 seo: 下载或删除你的 Portal Launcher 数据
 section: 帮助与安全
@@ -31,11 +31,11 @@ needs: accounts
 
 ## 删除你的账户
 
-1. 在你的账户页面的 **Your data**（你的数据）下，点 **Delete my account**（删除我的账户）。
+1. 在你的账户页面的 **Delete account**（删除账户）下，点 **Delete my account**（删除我的账户）。
 2. 读一下上面写的内容。输入你的 Minecraft 名称来确认。
-3. 点 **Delete everything**（全部删除）。
+3. 再点一次 **Delete my account**（删除我的账户）。
 
-这会一次性删除你的好友、你同步的设置和你的统计，所有地方的都会删除。无法撤销。
+这会一次性删除你的好友、你的个人资料、你的评价、你同步的设置和你的统计，所有地方的都会删除。无法撤销。
 
 ## 删除不会碰到的东西
 

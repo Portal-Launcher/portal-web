@@ -1,4 +1,4 @@
-source: 9ce3e94c
+source: c5f7fe22
 title: Tous les badges, et comment les obtenir
 section: Comptes et amis
 description: Tous les badges de Portal, à quoi sert chacun, ceux que vous pouvez gagner, ceux que seule l’équipe de Portal donne, et comment choisir ceux de votre profil.
@@ -13,7 +13,7 @@ Un badge dit sur quelqu’un quelque chose de vrai que Portal a pu vérifier. Au
 | --- | --- | --- | --- |
 | ![Faire tourner le badge Soutien de la première heure](badge:early) | Soutien de la première heure | Était là avant presque tout le monde. | Rejoignez Portal tant qu’il est nouveau. Une fois cette période passée, aucun nouveau venu ne pourra l’obtenir, et cette page le dira. |
 | ![Faire tourner le badge Années sur Portal](badge:years) | Années sur Portal | Une bougie pour tout ce temps passé ici. | Il arrive tout seul quand vous êtes sur Portal depuis un an, et continue de compter chaque année qui suit. |
-| ![Faire tourner le badge Créateur](badge:creator) | Créateur | Crée des mods ou des packs pour les autres joueurs. | Ayez sur Modrinth un mod ou un pack que tout le monde peut voir, et associez ce compte Modrinth à Portal. Ouvrez ensuite vos badges et appuyez sur le bouton à côté de Créateur. |
+| ![Faire tourner le badge Créateur](badge:creator) | Créateur | Crée des mods ou des packs pour les autres joueurs. | Ayez sur Modrinth un mod ou un pack à plus de 10 000 téléchargements, et associez ce compte Modrinth à Portal. Ouvrez ensuite vos badges et appuyez sur le bouton à côté de Créateur. |
 
 ## Donnés par l’équipe de Portal
 
@@ -47,7 +47,7 @@ Ouvrez votre profil et appuyez sur **Badges**. Vous pouvez en afficher cinq, dan
 
 La même fenêtre liste tous les badges qui existent, avec la façon de les obtenir. Quand vous en recevez un nouveau, Portal vous le dit à vous et à personne d’autre. Il apparaît sur votre profil une fois que vous l’y avez mis.
 
-Qui voit vos badges est un choix à part : appuyez sur **Modifier le profil** sur votre profil et choisissez tout le monde, vos amis ou personne.
+Qui voit vos badges est un choix à part : ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et choisissez **Tout le monde**, **Amis uniquement** ou **Vous uniquement** sous **Qui voit votre profil**. Sur ce site, ces choix sont en anglais : **Everyone**, **Friends only** et **Only you**, sous **Who sees your profile**.
 
 ## Quand un badge disparaît
 

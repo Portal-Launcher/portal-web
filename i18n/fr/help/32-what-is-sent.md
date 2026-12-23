@@ -1,4 +1,4 @@
-source: 92e80f96
+source: 5d960c7d
 title: Ce que Portal envoie, et à qui
 seo: Ce que Portal Launcher envoie, et à qui
 section: Aide et sécurité
@@ -9,7 +9,7 @@ Portal n’a ni publicité ni outil de mesure d’audience tiers.{{^accounts}} R
 
 Portal communique bien avec d’autres ordinateurs pour faire son travail, et une chose est partagée avec d’autres personnes sans question à part : dès que vous vous connectez à Modrinth, vos amis Modrinth peuvent voir que Portal est ouvert et le nom de l’instance à laquelle vous jouez. [Ce que vos amis peuvent voir](#what-your-friends-can-see) explique comment le désactiver.
 
-Les tableaux ci-dessous listent tout ce que le launcher contacte, à la version 2.1.0.
+Les tableaux ci-dessous listent tout ce que le launcher contacte.
 
 ## Chaque fois que Portal est ouvert
 
@@ -96,7 +96,7 @@ Votre [compte Portal](/help/portal-account) est hébergé sur un service propre 
 | Un monde ouvert | Qu’un monde est ouvert et qui le rejoint, seulement tant qu’il est ouvert. Portal ne détient aucune adresse pour ce monde, et le jeu lui-même ne passe pas par Portal. |
 {{#config.sharedWorlds}}| Les mondes que vous continuez ensemble | Le nom du monde et sa version de Minecraft, qui peut le rejoindre ou le continuer, qui l’a ouvert, et qui a fait les 200 derniers enregistrements et quand. Quels PC en ont une copie, sous forme de mots aléatoires. Jamais le monde. Voir [Continuer un monde ensemble](/help/shared-worlds). |
 {{/config.sharedWorlds}}| Ce que vous synchronisez | Les paramètres et les listes que vous choisissez de garder identiques entre vos PC. |
-| Modrinth | Si vous l’associez : votre ID et votre nom Modrinth. La connexion sert une seule fois à demander à Modrinth à qui elle appartient, et n’est pas gardée. Si vous demandez le badge Créateur, Portal regarde ce que vous y avez publié et que tout le monde peut voir. |
+| Modrinth | Si vous l’associez : votre ID et votre nom Modrinth. La connexion sert une seule fois à demander à Modrinth à qui elle appartient, et n’est pas gardée. Si vous demandez le badge Créateur, Portal regarde ce que vous y avez publié et que tout le monde peut voir, et combien de fois cela a été téléchargé. |
 | Avis | Ce que vous avez répondu, votre texte, qui peut le lire, combien de temps vous aviez joué et sur quelle version. Une réponse que personne ne peut lire est gardée aussi, car elle compte dans la note. Les avis que vous avez marqués comme utiles ou signalés sont gardés, et ne sont pas montrés aux autres. |
 | Créateurs que vous suivez | La liste, pour qu’elle soit la même sur tous vos PC. |
 | Votre profil | Ce que vous y avez écrit (une description, votre prénom ou surnom, vos pronoms, un lieu, des liens vers vous ailleurs, ce que vous aimez faire), qui peut voir chaque partie, vos [badges](/help/badges) et ceux que vous affichez, les noms et les capes que Portal a vus, le jour où votre profil Minecraft a été créé, que le launcher demande à Minecraft, et un résumé pour vos amis : toutes vos heures de jeu par année, vos premières fois, ce que vous faites le plus, et les packs auxquels vous jouez le plus. Le résumé est envoyé tous les trois jours au plus, seulement après que vous avez dit que d’autres peuvent voir votre page, et ne dit jamais combien de temps vous étiez absent. Voir [Votre profil](/help/your-profile). |

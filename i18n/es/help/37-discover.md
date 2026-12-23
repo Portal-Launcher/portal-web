@@ -1,4 +1,4 @@
-source: 7b52aedf
+source: 73155eb6
 title: Descubrir, creadores y reseñas
 section: Mods y packs
 description: Qué muestra la portada y por qué, cómo seguir a quienes hacen lo que te gusta y cómo funcionan las valoraciones.
@@ -40,4 +40,4 @@ No puedes valorar tu propio trabajo.
 
 ## Si una reseña se pasa de la raya
 
-Abre el menú de una reseña y elige **Denunciar**. Una reseña trata sobre el pack, no sobre la persona que lo hizo. El dueño de Portal lee todas las denuncias, y a quien escribió la reseña no se le dice quién la envió.
+Abre el menú de una reseña y elige **Denunciar esta reseña**. Una reseña trata sobre el pack, no sobre la persona que lo hizo. El dueño de Portal lee todas las denuncias, y a quien escribió la reseña no se le dice quién la envió.

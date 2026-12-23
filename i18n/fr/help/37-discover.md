@@ -1,4 +1,4 @@
-source: 7b52aedf
+source: 73155eb6
 title: Découvrir, créateurs et avis
 section: Mods et packs
 description: Ce que montre la page d’accueil de Découvrir et pourquoi, comment suivre les personnes qui font ce que vous aimez, et comment marchent les notes.
@@ -40,4 +40,4 @@ Vous ne pouvez pas évaluer votre propre travail.
 
 ## Si un avis dépasse les bornes
 
-Ouvrez le menu d’un avis et choisissez **Signaler**. Un avis parle du pack, pas de la personne qui l’a fait. Le propriétaire de Portal lit chaque signalement, et la personne qui a écrit l’avis n’est pas informée de qui l’a envoyé.
+Ouvrez le menu d’un avis et choisissez **Signaler cet avis**. Un avis parle du pack, pas de la personne qui l’a fait. Le propriétaire de Portal lit chaque signalement, et la personne qui a écrit l’avis n’est pas informée de qui l’a envoyé.

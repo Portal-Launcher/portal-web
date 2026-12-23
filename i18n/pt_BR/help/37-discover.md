@@ -1,4 +1,4 @@
-source: 7b52aedf
+source: 73155eb6
 title: Descobrir, criadores e avaliações
 section: Mods e packs
 description: O que a página inicial de Descobrir mostra e por quê, como seguir quem faz o que você gosta e como funcionam as notas.

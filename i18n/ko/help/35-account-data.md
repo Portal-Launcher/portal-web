@@ -1,4 +1,4 @@
-source: 5cdcfa97
+source: ab5f21a8
 title: 계정 데이터 다운로드하거나 삭제하기
 seo: Portal Launcher 데이터 다운로드하거나 삭제하기
 section: 도움말과 안전
@@ -31,11 +31,11 @@ needs: accounts
 
 ## 계정 삭제하기
 
-1. 계정 페이지의 **Your data**(내 데이터) 아래에서 **Delete my account**(내 계정 삭제)를 누르세요.
+1. 계정 페이지의 **Delete account**(계정 삭제) 아래에서 **Delete my account**(내 계정 삭제)를 누르세요.
 2. 안내를 읽어 보세요. 확인을 위해 내 Minecraft 이름을 입력하세요.
-3. **Delete everything**(모두 삭제)을 누르세요.
+3. **Delete my account**(내 계정 삭제)를 한 번 더 누르세요.
 
-친구, 동기화한 설정, 통계가 모든 곳에서 한 번에 지워져요. 되돌릴 수 없어요.
+친구, 프로필, 리뷰, 동기화한 설정, 통계가 모든 곳에서 한 번에 지워져요. 되돌릴 수 없어요.
 
 ## 삭제해도 그대로인 것
 

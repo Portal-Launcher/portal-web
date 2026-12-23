@@ -1,4 +1,4 @@
-source: 92e80f96
+source: 5d960c7d
 title: Was Portal sendet, und an wen
 seo: Was Portal Launcher sendet, und an wen
 section: Hilfe und Sicherheit
@@ -9,7 +9,7 @@ Portal hat keine Werbung und keine Analysedienste von Dritten.{{^accounts}} Nich
 
 Portal spricht mit anderen Computern, um seine Arbeit zu tun, und eine Sache wird ohne eigene Nachfrage mit anderen Menschen geteilt: Sobald du dich bei Modrinth anmeldest, können deine Modrinth-Freunde sehen, dass Portal offen ist, und den Namen der Instanz, die du spielst. [Was deine Freunde sehen können](#what-your-friends-can-see) sagt, wie du das ausschaltest.
 
-Die Tabellen unten sind alles, was der Launcher kontaktiert, Stand Version 2.1.0.
+Die Tabellen unten sind alles, was der Launcher kontaktiert.
 
 ## Immer, wenn Portal offen ist
 
@@ -96,7 +96,7 @@ Dein [Portal-Konto](/help/portal-account) liegt auf einem eigenen Dienst von Por
 | Eine geöffnete Welt | Dass eine Welt geöffnet ist und wer ihr beitritt, nur solange sie geöffnet ist. Portal hält keine Adresse für sie, und das Spiel selbst läuft nicht über Portal. |
 {{#config.sharedWorlds}}| Welten, die ihr gemeinsam weiterführt | Der Name der Welt und ihre Minecraft-Version, wer dazukommen oder sie weiterspielen darf, wer sie offen hat und wer die letzten 200 Speicherstände gemacht hat und wann. Welche PCs eine Kopie haben, als zufällige Wörter. Nie die Welt. Siehe [Eine Welt gemeinsam weiterführen](/help/shared-worlds). |
 {{/config.sharedWorlds}}| Was du synchronisierst | Die Einstellungen und Listen, die du zwischen PCs gleich halten willst. |
-| Modrinth | Wenn du es verbindest: deine Modrinth-ID und dein Name. Die Anmeldung wird einmal genutzt, um Modrinth zu fragen, wem sie gehört, und wird nicht gespeichert. Wenn du das Abzeichen „Ersteller“ anforderst, sieht Portal nach, was du dort für alle sichtbar veröffentlicht hast. |
+| Modrinth | Wenn du es verbindest: deine Modrinth-ID und dein Name. Die Anmeldung wird einmal genutzt, um Modrinth zu fragen, wem sie gehört, und wird nicht gespeichert. Wenn du das Abzeichen „Ersteller“ anforderst, sieht Portal nach, was du dort für alle sichtbar veröffentlicht hast und wie oft es heruntergeladen wurde. |
 | Bewertungen | Was du geantwortet hast, dein Text, wer ihn lesen darf, wie lange du gespielt hattest und mit welcher Version. Eine Antwort, die niemand lesen darf, wird auch gespeichert, weil sie in die Wertung zählt. Was du als hilfreich markiert oder gemeldet hast, wird gespeichert und anderen nicht gezeigt. |
 | Ersteller, denen du folgst | Die Liste, damit sie auf all deinen PCs dieselbe ist. |
 | Dein Profil | Was du geschrieben hast (eine Beschreibung, dein Rufname, Pronomen, ein Ort, Links zu dir an anderen Orten, was du gern machst), wer welchen Teil sehen darf, deine [Abzeichen](/help/badges) und welche davon du zeigst, die Namen und Umhänge, die Portal gesehen hat, der Tag, an dem dein Minecraft-Profil angelegt wurde und nach dem der Launcher bei Minecraft fragt, und eine Zusammenfassung für deine Freunde: deine Stunden insgesamt nach Jahren, deine Premieren, was du am meisten machst und welche Pakete du am meisten spielst. Die Zusammenfassung wird höchstens jeden dritten Tag gesendet, erst nachdem du gesagt hast, dass andere deine Seite sehen dürfen, und sie sagt nie, wie lange du abwesend warst. Siehe [Dein Profil](/help/your-profile). |

@@ -1,4 +1,4 @@
-source: ffc95a3f
+source: c159ba5a
 title: Dein Profil, Abzeichen und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du jemandem folgst, dich vergleichst, jemanden blockierst oder meldest.
@@ -7,7 +7,7 @@ needs: accounts
 ---
 Klick unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um dein Profil zu sehen. Klick irgendwo in Portal auf das Gesicht oder den Namen von jemand anderem, um dessen Profil zu sehen.
 
-Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Was jemand für sich behält, bleibt verborgen, deshalb zeigt Portal für jemanden, der alles verbirgt, dieselbe Seite wie für jemanden, der nicht hier ist. Auf dieser Website ist dein Profil [deine Kontoseite](/account).
+Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Was jemand für sich behält, bleibt verborgen, deshalb zeigt Portal für jemanden, der alles verbirgt, dieselbe Seite wie für jemanden, der nicht hier ist. Auf dieser Website findest du dein eigenes Profil auf [deiner Kontoseite](/account).
 
 ## Sag, wer du bist
 
@@ -23,7 +23,7 @@ All das ist dir überlassen, und was du leer lässt, steht nicht auf deiner Seit
 
 ## Wer es sehen kann
 
-Niemand sieht dein Profil, bis du es erlaubst: Portal fragt dich einmal, auf deiner eigenen Seite. Danach beginnt alles darin mit **Nur Freunde**. Um das zu ändern, öffne auf dieser Website [Settings](/account#visibility) (Einstellungen) und dort **Who sees your profile** (Wer dein Profil sieht): alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst.
+Niemand sieht dein Profil, bis du es erlaubst: Portal fragt dich einmal, auf deiner eigenen Seite. Danach beginnt alles darin mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht** (auf der Website **Who sees your profile**): alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst.
 
 Was du verbirgst, ist überall verborgen: Ein Freund kann es nicht aus einem Vergleich, einer Zahl oder einer Liste gemeinsamer Freunde herausfinden. Wenn du dein Portal-Konto löschst und später zurückkommst, fragt Portal noch einmal.
 
@@ -60,7 +60,7 @@ Mojang verrät niemandem mehr, welche Namen ein Konto früher hatte. Portal zeig
 
 ## Seit wann du dabei bist
 
-Dein Profil kann sagen, seit wann du Minecraft spielst und seit wann du auf Portal bist. Seit wann du Minecraft spielst, sagt Mojang Portal nur über dich selbst, wenn du angemeldet bist, deshalb steht das nur bei Leuten, die Portal benutzen, und bei niemandem sonst. Wer beides sieht, ist eine einzige Auswahl unter **Wer dein Profil sieht**, und Leute, die nicht deine Freunde sind, sehen den Monat und nicht den Tag.
+Dein Profil kann sagen, seit wann du Minecraft spielst und seit wann du auf Portal bist. Seit wann du Minecraft spielst, sagt Mojang Portal nur über dich selbst, wenn du angemeldet bist, deshalb steht das nur bei Leuten, die Portal benutzen, und bei niemandem sonst. Wer beides sieht, ist eine einzige Auswahl unter **Wer dein Profil sieht** in den Einstellungen, und Leute, die nicht deine Freunde sind, sehen den Monat und nicht den Tag.
 
 ## Jemandem folgen
 

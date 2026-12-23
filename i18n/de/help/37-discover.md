@@ -1,4 +1,4 @@
-source: 7b52aedf
+source: 73155eb6
 title: Entdecken, Ersteller und Bewertungen
 section: Mods und Pakete
 description: Was die Titelseite zeigt und warum, wie du den Leuten folgst, die machen, was dir gefällt, und wie Bewertungen funktionieren.
