@@ -289,33 +289,35 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   const signed = (cover) => seen.get(cover) ?? cover;
   if (one.cover) seen.set(one.cover.split("?")[0], one.cover);
 
+  async function discard() {
+    const sure = await ask({
+      title: "Discard your changes?",
+      body: "What you typed here and did not save is lost.",
+      yes: "Discard",
+      danger: true,
+    });
+    if (!sure) return;
+    forget();
+    if (one.id) reload();
+    else done("");
+  }
+  // refused, because somebody else saved it: theirs may still be the one to give up
+  async function mineInstead() {
+    const sure = await ask({
+      title: "Save yours instead?",
+      body: "What somebody else saved after you started is replaced by what you have here.",
+      yes: "Save mine",
+      danger: true,
+      act: async () => (version = (await call(`${base}/collections/${one.id}`)).collection.changed),
+    });
+    if (sure) save.click();
+  }
   // back at something that was left without saving
   let left = !!kept;
   const remind = () => {
     if (said.querySelector(".link")) return;
-    say(version === one.changed ? "You have changes here that are not saved." : `${one.title || "It"} was changed since you typed this.`);
-    said.append(
-      " ",
-      act(
-        version === one.changed ? "Discard them" : "Open the newest version",
-        null,
-        async () => {
-          if (
-            !(await ask({
-              title: "Discard your changes?",
-              body: "What you typed here and did not save is lost.",
-              yes: "Discard",
-              danger: true,
-            }))
-          )
-            return;
-          forget();
-          if (one.id) reload();
-          else done("");
-        },
-        "link",
-      ),
-    );
+    say(version === one.changed ? "You have changes here that are not saved." : "Somebody else changed this since you typed here.");
+    said.append(" ", act(version === one.changed ? "Discard them" : "Open the newest version", null, discard, "link"));
   };
   const forget = () => unsaved.delete(keptAs(base, one.id));
   const changed = () => {
@@ -575,10 +577,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   const failed = (e) => {
     say(e.message, "bad");
     if (e.code === "changed_meanwhile")
-      said.append(
-        " ",
-        act("Open the newest version", null, () => (forget(), reload()), "link"),
-      );
+      said.append(" ", act("Open the newest version", null, discard, "link"), " ", act("Save mine instead", null, mineInstead, "link"));
   };
   save.addEventListener(
     "click",
