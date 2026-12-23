@@ -340,7 +340,7 @@
 .crowd__one { position: relative; flex: 0 1 150px; min-width: 0; transition: translate var(--arrive) var(--ease-strong); } .crowd__one + .crowd__one { margin-left: -28px; }
 .crowd__one:hover, .crowd__one:focus-visible { translate: 0 -8px; z-index: 1; }
 .crowd__one .bust { width: 100%; height: auto; aspect-ratio: 10 / 13; background: none; border-radius: 0; overflow: visible; }
-.crowd__one > span:last-child { position: absolute; inset: auto 0 12px; text-align: center; font-weight: 600; font-size: 14px; text-shadow: 0 1px 3px rgb(0 0 0 / .9), 0 0 14px rgb(0 0 0 / .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 16px; }
+.crowd__one > span:last-child { position: absolute; z-index: 2; inset: auto 0 12px; text-align: center; font-weight: 600; font-size: 14px; text-shadow: 0 1px 3px rgb(0 0 0 / .9), 0 0 14px rgb(0 0 0 / .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 16px; }
 .crowd__lot:empty { display: none; }
 
 /* ---- people who are here now, as pictures ---- */
@@ -376,6 +376,7 @@
 .rep__words { margin: 16px 0 0; } .rep__words + .rep__words { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .rep__words figcaption { color: var(--muted); font-size: 14px; }
 .rep__words blockquote { margin: 5px 0 0; font-size: 22px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 34em; }
+.rep__words blockquote span { display: block; } .rep__words blockquote small { display: block; margin-bottom: 8px; color: var(--muted); font-size: 14px; }
 .rep__words ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 24px; margin-top: 14px; }
 .rep__words li { font-size: 14.5px; line-height: 1.45; color: var(--muted); } .rep__words li strong { display: block; color: var(--text); font-weight: 600; } .rep__words li small { display: block; font-size: 13.5px; color: var(--dim); }
 .rep__go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; } .rep .note-line:not(:empty) { margin-top: 12px; }

@@ -1,5 +1,5 @@
 // Who sees your profile: one choice for all of it, and one for each part for who wants that. Saved as soon as it is chosen.
-import { h } from "./_dom.js";
+import { ask, h } from "./_dom.js";
 import { api } from "./_api.js";
 import { PARTS } from "./_life.js";
 import { note } from "./_account-kit.js";
@@ -23,7 +23,17 @@ export function privacy(box, { me, mine, heard }) {
   /** What anybody else sees now: nothing at all until somebody chose. */
   const whoNow = () => (me.prefs.told === false ? Object.fromEntries(Object.keys(PARTS).map((k) => [k, "nobody"])) : mine().who);
   let open = false;
-  async function change(who) {
+  async function change(who, about) {
+    // the one choice that opens it to people you don't know is asked for once more
+    const sure =
+      !Object.values(who).includes("everyone") ||
+      (await ask({
+        title: "Show it to everyone?",
+        body: `${about ?? "Your whole profile"}: everybody with a Portal account can see it then, also people you don't know. You can change it back any time; what somebody already saw, they saw.`,
+        yes: "Show to everyone",
+        no: "Keep it as it is",
+      }));
+    if (!sure) return draw();
     const from = document.activeElement?.getAttribute("aria-label");
     for (const f of box.querySelectorAll("select")) f.disabled = true;
     note(said, "Saving");
@@ -54,7 +64,7 @@ export function privacy(box, { me, mine, heard }) {
           "div",
           { class: "opt" },
           h("div", {}, h("strong", {}, label)),
-          chooser(label, who[key], false, (to) => change({ [key]: to })),
+          chooser(label, who[key], false, (to) => change({ [key]: to }, label)),
         ),
       ),
     );
@@ -75,7 +85,8 @@ export function privacy(box, { me, mine, heard }) {
               friends: "Your friends can open it.",
               nobody: "Nobody else sees anything on it.",
               "": "You chose for each part.",
-            }[all],
+              untold: "Nobody else has seen it yet. It opens to whoever you choose here.",
+            }[me.prefs.told === false ? "untold" : all],
             staff ? " Your staff badge always shows." : "",
           ),
         ),

@@ -87,7 +87,12 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
           .filter(Boolean)
           .map((x) => h("em", { class: BAD.has(x) ? "is-bad" : null }, x)),
       );
-      act.replaceChildren(copy, ...(u.muted ? [write] : []), ...(u.id === mine() ? [] : [suspend]));
+      act.replaceChildren(
+        h("a", { class: "btn btn--sm", href: `/account#person/${u.id}` }, "Open their profile"),
+        copy,
+        ...(u.muted ? [write] : []),
+        ...(u.id === mine() ? [] : [suspend]),
+      );
       suspend.textContent = u.suspended ? "Lift the suspension" : "Suspend";
     };
     const suspend = h("button", { class: "btn btn--sm btn--quiet", type: "button" });
