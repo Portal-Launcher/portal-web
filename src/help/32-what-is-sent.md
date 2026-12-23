@@ -47,7 +47,8 @@ Once Minecraft is running, the game and its mods make their own connections, for
 | An address you give | That address | When you add a skin from a link, or make an instance from a link. |
 | Modrinth | `api.modrinth.com` | If [Runtime boost](/help/runtime-boost) is on for an instance: asking which performance mods fit, and downloading them. |
 | Discord, on your own PC | No address | Only if you turn on **Show on Discord that I am playing**. Portal talks to the Discord app on your PC, not to Discord's servers. |
-| Mojang | `launchercontent.mojang.com` | During first-time setup: the picture for the newest Minecraft version, from Mojang's patch notes. |
+{{#config.googleDrive}}| Google | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | If you connect Google Drive: signing in, and keeping the worlds you share there. Also when you fetch a shared world from a friend's Drive. |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | During first-time setup: the picture for the newest Minecraft version, from Mojang's patch notes. |
 | Microsoft | `aka.ms` | During setup, if **Visual Studio Runtime** is selected: the installer downloads Microsoft's Visual C++ runtime. |
 
 The [classic window](/help/find-your-way#the-classic-window) has a few features the main window does not. If you use them there, Portal also contacts Imgur (`api.imgur.com`) to upload a screenshot, and Feed The Beast, ATLauncher and Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`) to browse and install their packs.
@@ -92,7 +93,8 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | Friends | Your friends, requests and blocks. Invites are kept for 30 minutes, and invites to a pack for 7 days. |
 | What friends see | Whether you are online and what you are playing, unless you turn off **Show friends what I'm doing**. |
 | An open world | That a world is open and who is joining it, only while it is open. Portal holds no address for it, and the game itself does not pass through Portal. |
-| What you sync | The settings and lists you choose to keep in step between PCs. |
+{{#config.sharedWorlds}}| Worlds you keep going together | Its name and Minecraft version, who may play or carry it on, who has it open, and who made the last 200 saves and when. Which PCs have a copy, as random words. Never the world. See [Keep a world going together](/help/shared-worlds). |
+{{/config.sharedWorlds}}| What you sync | The settings and lists you choose to keep in step between PCs. |
 | Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. If you ask for the Creator badge, Portal looks at what you have published there that everybody can see. |
 | Reviews | What you answered, your words, who may read them, how long you had played and on which version. An answer nobody may read is kept too, because it counts in the rating. Who you marked as helpful or reported is kept, and not shown to others. |
 | Creators you follow | The list, so it is the same on all your PCs. |

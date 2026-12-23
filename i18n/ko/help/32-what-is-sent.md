@@ -1,4 +1,4 @@
-source: 45e97cd5
+source: e95eced4
 title: Portal이 보내는 것과 받는 곳
 seo: Portal Launcher가 보내는 것과 받는 곳
 section: 도움말과 안전
@@ -48,7 +48,8 @@ Minecraft가 실행되면 게임과 모드는 들어가는 서버처럼 각자 �
 | 내가 입력한 주소 | 그 주소 | 링크로 스킨을 추가하거나 링크로 인스턴스를 만들 때예요. |
 | Modrinth | `api.modrinth.com` | 인스턴스에 [런타임 부스트](/help/runtime-boost)가 켜져 있을 때: 맞는 성능 모드를 묻고 다운로드해요. |
 | 내 PC의 Discord | 주소 없음 | **Discord에 플레이 중임을 표시**를 켰을 때만이에요. Portal은 Discord 서버가 아니라 내 PC의 Discord 앱과 통신해요. |
-| Mojang | `launchercontent.mojang.com` | 처음 설정할 때: Mojang 패치 노트에서 최신 Minecraft 버전 이미지를 가져와요. |
+{{#config.googleDrive}}| Google | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | Google Drive를 연결했을 때: 로그인하고, 공유하는 세계를 거기에 보관해요. 친구의 Drive에서 공유 세계를 받아 올 때도 연결해요. |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | 처음 설정할 때: Mojang 패치 노트에서 최신 Minecraft 버전 이미지를 가져와요. |
 | Microsoft | `aka.ms` | 설정할 때 **Visual Studio Runtime**을 선택했다면: 설치 프로그램이 Microsoft의 Visual C++ 런타임을 다운로드해요. |
 
 [클래식 창](/help/find-your-way#the-classic-window)에는 기본 창에 없는 기능이 몇 가지 있어요. 거기서 그 기능을 쓰면 Portal은 스크린샷을 올리려고 Imgur(`api.imgur.com`)에도 연결하고, 팩을 둘러보고 설치하려고 Feed The Beast, ATLauncher, Technic(`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`)에도 연결해요.
@@ -93,7 +94,8 @@ Portal은 비밀번호를 절대 보지 않아요. 브라우저에서 Microsoft 
 | 친구 | 친구, 요청, 차단 목록이에요. 초대는 30분, 팩 초대는 7일 동안 보관해요. |
 | 친구에게 보이는 것 | **Show friends what I'm doing**(친구에게 내 활동 보여 주기)를 끄지 않았다면, 내가 온라인인지와 무엇을 플레이하는지예요. |
 | 열린 세계 | 세계가 열려 있다는 것과 누가 들어오는지예요. 열려 있는 동안에만 보관해요. Portal은 그 세계의 주소를 갖고 있지 않고, 게임 자체는 Portal을 거치지 않아요. |
-| 동기화하는 것 | PC 사이에서 똑같이 맞춰 두기로 고른 설정과 목록이에요. |
+{{#config.sharedWorlds}}| 함께 이어 가는 세계 | 세계의 이름과 Minecraft 버전, 누가 참가하거나 이어서 플레이할 수 있는지, 누가 열고 있는지, 최근 저장 200번을 누가 언제 했는지예요. 어느 PC에 사본이 있는지는 무작위 단어로 보관해요. 세계 자체는 절대 보관하지 않아요. [세계를 함께 이어 가기](/help/shared-worlds)를 참고하세요. |
+{{/config.sharedWorlds}}| 동기화하는 것 | PC 사이에서 똑같이 맞춰 두기로 고른 설정과 목록이에요. |
 | Modrinth | 연결했다면 Modrinth ID와 이름이에요. 로그인 정보는 누구의 계정인지 Modrinth에 한 번 묻는 데만 쓰고, 보관하지 않아요. |
 | 리뷰 | 내 답변, 쓴 글, 누가 읽을 수 있는지, 그때까지 플레이한 시간과 버전이에요. 아무도 읽을 수 없는 답변도 평점에 들어가기 때문에 보관해요. 도움이 됐다고 표시하거나 신고한 리뷰도 보관하지만, 다른 사람에게는 보이지 않아요. |
 | 팔로우하는 제작자 | 내 모든 PC에서 똑같도록 보관하는 목록이에요. |

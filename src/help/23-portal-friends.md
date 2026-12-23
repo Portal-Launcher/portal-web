@@ -60,4 +60,6 @@ A world is closed until the person hosting it opens it in their launcher and say
 - Because the connection is direct, the two of you can see each other's IP address, as in any game played without a server in between. The launcher says so before the first time.
 - Closing the world, quitting the game, removing a friend or blocking them ends their access at once.
 
-Some networks do not allow a direct connection. The launcher may then use a relay run by Cloudflare to carry it.
+Some networks do not allow a direct connection. The launcher may then use a relay run by Cloudflare to carry it.{{#config.sharedWorlds}}
+
+A friend's world is open only while that friend plays. To play on when they are away, see [Keep a world going together](/help/shared-worlds).{{/config.sharedWorlds}}

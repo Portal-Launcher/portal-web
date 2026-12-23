@@ -1,4 +1,4 @@
-source: c2ecc9d2
+source: 04447ce3
 title: Baixar ou excluir os dados da sua conta
 seo: Baixar ou excluir seus dados do Portal Launcher
 section: Ajuda e segurança
@@ -41,7 +41,9 @@ Isso remove seus amigos, suas configurações sincronizadas e suas estatísticas
 
 - **Sua conta do Minecraft.** Ela pertence à Microsoft e à Mojang, e o Portal não pode mudá-la.
 - **Suas instâncias e mundos.** São arquivos no seu PC. Veja [Atualizar ou remover o Portal](/help/update-or-remove) se quiser apagar isso também.
-- **Sua conta do Modrinth.** Os amigos e os packs compartilhados no Modrinth são guardados pelo Modrinth. Desconectar o Modrinth na página da sua conta faz o Portal esquecer seu ID e seu nome do Modrinth, e não muda nada no próprio Modrinth.
+{{#config.sharedWorlds}}- **Cópias dos mundos que você compartilhou.** Os amigos que podiam continuar um mundo ficam com a cópia no PC deles.
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **Mundos no seu Google Drive.** Eles ficam lá até você excluí-los. Antes de excluir a conta, desconecte o Google Drive no launcher com **Excluir e desconectar**, em cada PC que você conectou. Ou exclua por conta própria a pasta “Portal shared worlds” no Google Drive, o que também dá para fazer depois.
+{{/config.googleDrive}}- **Sua conta do Modrinth.** Os amigos e os packs compartilhados no Modrinth são guardados pelo Modrinth. Desconectar o Modrinth na página da sua conta faz o Portal esquecer seu ID e seu nome do Modrinth, e não muda nada no próprio Modrinth.
 
 ## Passos menores
 

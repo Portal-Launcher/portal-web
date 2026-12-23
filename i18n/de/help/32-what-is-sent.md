@@ -1,4 +1,4 @@
-source: 45e97cd5
+source: e95eced4
 title: Was Portal sendet, und an wen
 seo: Was Portal Launcher sendet, und an wen
 section: Hilfe und Sicherheit
@@ -48,7 +48,8 @@ Sobald Minecraft läuft, bauen das Spiel und seine Mods ihre eigenen Verbindunge
 | Eine Adresse, die du angibst | Diese Adresse | Wenn du einen Skin über einen Link hinzufügst oder eine Instanz aus einem Link erstellst. |
 | Modrinth | `api.modrinth.com` | Wenn der [Laufzeit-Boost](/help/runtime-boost) für eine Instanz an ist: nachfragen, welche Performance-Mods passen, und sie herunterladen. |
 | Discord, auf deinem eigenen PC | Keine Adresse | Nur, wenn du **Auf Discord zeigen, dass ich spiele** einschaltest. Portal spricht mit der Discord-App auf deinem PC, nicht mit den Servern von Discord. |
-| Mojang | `launchercontent.mojang.com` | Bei der ersten Einrichtung: das Bild zur neuesten Minecraft-Version, aus den Patch Notes von Mojang. |
+{{#config.googleDrive}}| Google | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | Wenn du Google Drive verbindest: dich anmelden und die Welten, die du teilst, dort speichern. Auch wenn du eine geteilte Welt aus dem Drive eines Freundes holst. |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | Bei der ersten Einrichtung: das Bild zur neuesten Minecraft-Version, aus den Patch Notes von Mojang. |
 | Microsoft | `aka.ms` | Bei der Einrichtung, wenn **Visual Studio Runtime** ausgewählt ist: Der Installer lädt die Visual-C++-Laufzeit von Microsoft herunter. |
 
 Das [klassische Fenster](/help/find-your-way#the-classic-window) hat ein paar Funktionen, die das Hauptfenster nicht hat. Wenn du sie dort nutzt, kontaktiert Portal auch Imgur (`api.imgur.com`), um einen Screenshot hochzuladen, und Feed The Beast, ATLauncher und Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`), um ihre Pakete zu durchsuchen und zu installieren.
@@ -93,7 +94,8 @@ Dein [Portal-Konto](/help/portal-account) liegt auf einem eigenen Dienst von Por
 | Freunde | Deine Freunde, Anfragen und Blockierungen. Einladungen werden 30 Minuten aufbewahrt, Einladungen zu einem Paket 7 Tage. |
 | Was Freunde sehen | Ob du online bist und was du spielst, außer du schaltest **Show friends what I'm doing** (Freunden zeigen, was ich mache) aus. |
 | Eine geöffnete Welt | Dass eine Welt geöffnet ist und wer ihr beitritt, nur solange sie geöffnet ist. Portal hält keine Adresse für sie, und das Spiel selbst läuft nicht über Portal. |
-| Was du synchronisierst | Die Einstellungen und Listen, die du zwischen PCs gleich halten willst. |
+{{#config.sharedWorlds}}| Welten, die ihr gemeinsam weiterführt | Der Name der Welt und ihre Minecraft-Version, wer dazukommen oder sie weiterspielen darf, wer sie offen hat und wer die letzten 200 Speicherstände gemacht hat und wann. Welche PCs eine Kopie haben, als zufällige Wörter. Nie die Welt. Siehe [Eine Welt gemeinsam weiterführen](/help/shared-worlds). |
+{{/config.sharedWorlds}}| Was du synchronisierst | Die Einstellungen und Listen, die du zwischen PCs gleich halten willst. |
 | Modrinth | Wenn du es verbindest: deine Modrinth-ID und dein Name. Die Anmeldung wird einmal genutzt, um Modrinth zu fragen, wem sie gehört, und wird nicht gespeichert. |
 | Bewertungen | Was du geantwortet hast, dein Text, wer ihn lesen darf, wie lange du gespielt hattest und mit welcher Version. Eine Antwort, die niemand lesen darf, wird auch gespeichert, weil sie in die Wertung zählt. Was du als hilfreich markiert oder gemeldet hast, wird gespeichert und anderen nicht gezeigt. |
 | Ersteller, denen du folgst | Die Liste, damit sie auf all deinen PCs dieselbe ist. |

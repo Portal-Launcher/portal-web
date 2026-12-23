@@ -1,4 +1,4 @@
-source: 2bc2e4a6
+source: 373771a6
 title: 세계와 백업
 seo: Minecraft 세계 백업과 복원 - Portal Launcher
 section: 내 게임
@@ -65,3 +65,9 @@ Portal이 대신 해 줄 수 있어요. 직접 켜기 전까지는 꺼져 있고
 세계 메뉴의 **폴더 열기**를 누르면 바로 그곳으로 가요. 백업은 인스턴스 안에 있으니 인스턴스를 삭제하면 백업도 함께 삭제돼요. 그런 일에도 안전한 복사본을 원하면 세계를 포함해 [인스턴스를 내보내거나](/help/export-and-import), 백업 zip을 다른 곳에 복사해 두세요.
 
 **설정**의 **저장 공간**에서 모든 백업이 공간을 얼마나 차지하는지 볼 수 있어요.
+{{#config.accounts}}{{#config.sharedWorlds}}
+
+## 친구와 세계 공유하기
+
+서버 없이도 친구끼리 번갈아 가며 한 세계를 플레이할 수 있어요. [세계를 함께 이어 가기](/help/shared-worlds)를 보세요.
+{{/config.sharedWorlds}}{{/config.accounts}}
