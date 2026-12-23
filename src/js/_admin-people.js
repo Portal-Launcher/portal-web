@@ -1,32 +1,24 @@
 // People: everybody with an account, who is online now, and the worlds that are open. A line opens that person.
 import { shaped } from "./_api.js";
 import { h, hold } from "./_dom.js";
-import { choose, count, dayOnly, empty, lastDay, lasting, parts, playing, row } from "./_admin-kit.js";
-import { here, hereRow } from "./_admin-today.js";
+import { card, choose, count, dayOnly, empty, lastDay, lasting, parts, playing, row } from "./_admin-kit.js";
+import { here, hereCard } from "./_admin-today.js";
 
 const OPEN = { friends: "Open to friends", ask: "Open to friends, asks first", list: "Open to chosen friends" };
 
-export function people({ call, box, swap, title, meet, badge }) {
+export function people({ call, box, swap, title, meet, badge, badges }) {
   const nav = h("div", {}),
     list = h("div", {}),
-    field = h("input", {
-      class: "field",
-      name: "q",
-      type: "search",
-      maxlength: 36,
-      placeholder: "Name or Minecraft ID",
-      "aria-label": "Search by name or Minecraft ID",
-      autocomplete: "off",
-      spellcheck: "false",
-    }),
-    form = h("form", { class: "find", role: "search" }, field, h("button", { class: "btn" }, "Search")),
     more = h("button", { class: "btn btn--sm", type: "button", hidden: true }, "Show more");
-  box.append(h("div", { class: "bar-l" }, nav, form), list, more);
+  box.append(nav, list, more);
 
   let all = [],
     query = "",
     turn = 0,
     order = "seen",
+    // a name typed in full opens that person at once
+    jump = false,
+    book = null,
     online = new Set(),
     totals = {};
   // "Newest" sorts here and not in the service, so it needs everybody first; past this many it is not offered
@@ -73,9 +65,9 @@ export function people({ call, box, swap, title, meet, badge }) {
         h(
           "p",
           { class: "bit__about", role: "status" },
-          all.length ? `Names that start with “${query}”.` : "",
-          all.length ? " " : null,
-          all.length ? h("a", { class: "link", href: "#people", onclick: clear }, "Show everybody") : null,
+          all.length ? `Names that start with “${query}”.` : `Nobody called “${query}” has a Portal account.`,
+          " ",
+          h("a", { class: "link", href: "#people", onclick: clear }, "Show everybody"),
         ),
       all.length
         ? h(
@@ -85,16 +77,17 @@ export function people({ call, box, swap, title, meet, badge }) {
               row(u, {
                 size: "s",
                 tags: [u.suspended && "Suspended", u.muted && "May not write"],
+                has: badges.of(book, u),
                 words: `Joined ${dayOnly(u.created)}`,
                 side: online.has(u.id) ? "Online now" : `Opened ${lastDay(u.seen)}`,
               }),
             ),
           )
-        : empty(query ? `Nobody called “${query}” has a Portal account.` : "No accounts yet."),
+        : !query && empty("No accounts yet."),
     );
   }
   function clear() {
-    query = field.value = "";
+    query = "";
     fetchAll(true).catch(() => {});
   }
   // gives false when something else was opened meanwhile, which then has the list to itself
@@ -109,12 +102,6 @@ export function people({ call, box, swap, title, meet, badge }) {
     if (!quiet) draw();
     return true;
   }
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    query = field.value.trim();
-    if (location.hash !== "#people") location.hash = "#people";
-    else fetchAll(true).catch(() => {});
-  });
   more.addEventListener(
     "click",
     hold(more, () => fetchAll(false).catch(() => {})),
@@ -137,7 +124,13 @@ export function people({ call, box, swap, title, meet, badge }) {
     if (view === "online")
       swap(
         list,
-        got.online.length ? h("ul", { class: "prows" }, got.online.map(hereRow)) : empty("Nobody is online right now."),
+        got.online.length
+          ? h(
+              "ul",
+              { class: "hereabouts" },
+              got.online.map((p) => hereCard(p, badges.of(book, p))),
+            )
+          : empty("Nobody is online right now."),
         got.total > got.online.length && h("p", { class: "bit__about" }, `The first ${count(got.online.length)} of ${count(got.total)}.`),
       );
     else
@@ -146,13 +139,14 @@ export function people({ call, box, swap, title, meet, badge }) {
         got.worlds.length
           ? h(
               "ul",
-              { class: "prows" },
+              { class: "hereabouts" },
               got.worlds.map((w) => {
                 const g = playing(w.game);
-                return row(
+                return card(
                   { id: w.host, name: w.name },
                   {
-                    words: g ? [g[0], h("small", {}, g[1])] : "Minecraft",
+                    words: g ? g[0] : "Minecraft",
+                    more: g?.[1],
                     tags: [OPEN[w.audience] ?? w.audience, w.hidden && "Appears offline to friends"],
                     side: `Open ${lasting(w.opened)}`,
                   },
@@ -167,7 +161,11 @@ export function people({ call, box, swap, title, meet, badge }) {
     live: (rest) => rest[0] === "online" || rest[0] === "worlds",
     async open([view], { again } = {}) {
       title("People");
-      form.hidden = view === "online" || view === "worlds";
+      // who has which badge is only a mark beside a name: the lists do not wait for it
+      badges.book().then(
+        (all) => (book = all),
+        () => {},
+      );
       if (view === "online" || view === "worlds") {
         if (!again) menu(`#people/${view}`);
         return now(view);
@@ -184,6 +182,17 @@ export function people({ call, box, swap, title, meet, badge }) {
       let on = await fetchAll(true, order === "new");
       while (on && order === "new" && !more.hidden) on = await fetchAll(false, true);
       if (on && order === "new") draw();
+      const exact =
+        on && jump && all.find((u) => u.name.toLowerCase() === query.toLowerCase() || u.id === query.replaceAll("-", "").toLowerCase());
+      jump = false;
+      if (!exact) return;
+      query = "";
+      location.hash = `#person/${exact.id}`;
+    },
+    // from the field at the top of every page
+    find(typed) {
+      query = typed;
+      jump = true;
     },
   };
 }
