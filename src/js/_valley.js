@@ -33,6 +33,9 @@ export class Valley {
     this.top = this.cap;
     this.late = this.good = this.life = 0;
     this.wait = 240;
+    // how long a frame has taken lately, how long it takes whatever the picture is like, and the try that finds that out
+    this.mean = 16;
+    this.floor = this.steps = this.quick = 0;
     // called when the graphics card lets go of the picture, and when it has it back
     this.onlost = this.onback = this.onfresh = () => {};
   }
@@ -206,24 +209,37 @@ export class Valley {
     return [this.focus[0] * (1 - sx), this.focus[1] * (1 - sy), sx, sy];
   }
   resize(w, h) {
+    if (w !== this.cw || h !== this.ch) this.w = 0;
     this.cw = w;
     this.ch = h;
-    this.w = 0;
     if (this.ready && this.tall && w / h > 1.04) this.widening = this.widen();
   }
   // Frames that keep coming late make the picture a little coarser. The frame rate is never what gives.
   // It gets its sharpness back after a run of good ones, and waits longer each time that turned out too soon.
+  // Where a much coarser picture is no quicker, the picture is not what holds the frames back (a phone that saves its
+  // battery shows thirty a second, whatever is in them): then it is sharp again and stays so.
   pace(ms, hz) {
-    const late = ms > (1000 / hz) * 1.6;
+    this.mean += (ms - this.mean) * 0.25;
+    this.quick = ms < this.floor * 0.7 ? this.quick + 1 : 0;
+    if (this.quick > 20) this.floor = 0;
+    const late = ms > Math.max(1000 / hz, this.floor) * 1.6;
     this.late = Math.max(0, this.late + (late ? 1 : -0.12));
     this.good = late ? 0 : this.good + 1;
-    if (this.late > 8 && this.cap > 0.6) {
+    if (this.late > 8 && this.steps && (this.steps === 2 || this.cap <= 0.6)) {
+      if (this.mean > this.before[0] * 0.8) {
+        this.floor = this.mean;
+        this.cap = this.before[1];
+        this.w = 0;
+      }
+      this.steps = this.late = this.good = 0;
+    } else if (this.late > 8 && this.cap > 0.6) {
+      if (!this.steps++) this.before = [this.mean, this.cap];
       this.cap = Math.max(0.6, this.cap * 0.8);
       this.wait = Math.min(4000, this.wait * 2);
       this.late = this.good = this.w = 0;
     } else if (this.good > this.wait && this.cap < this.top) {
       this.cap = Math.min(this.top, this.cap / 0.8);
-      this.good = this.w = 0;
+      this.good = this.w = this.steps = 0;
     }
   }
   draw(time) {

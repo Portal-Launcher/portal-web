@@ -220,6 +220,8 @@ new IntersectionObserver(
       group.solo(portal.x - h * 0.04, portal.y + h * 0.475, (h * 0.4) / 32, art.clientWidth, art.clientHeight, now, [1.25, 0.86, 1.5]);
       if (!calm) requestAnimationFrame(stand);
     };
+    // and so may your own, if you are signed in
+    if (calm) addEventListener("portal-skin", () => requestAnimationFrame(stand));
     new IntersectionObserver(([e]) => {
       near = e.isIntersecting;
       if (near) {
