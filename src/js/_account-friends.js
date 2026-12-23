@@ -63,7 +63,7 @@ export function friends({ open, heard }) {
   const remove = async (f, back) =>
     (await ask({
       title: `Remove ${f.name}?`,
-      body: "You stop seeing each other online. You can add them again later.",
+      body: "You stop seeing each other online, and lines you wrote in each other's guest books go for good. You can add them again later.",
       yes: "Remove",
       danger: true,
       back,
@@ -71,7 +71,7 @@ export function friends({ open, heard }) {
   const block = async (f, back) =>
     (await ask({
       title: `Block ${f.name}?`,
-      body: "They are removed from your friends and can't send you requests or invites. They are not told.",
+      body: "They are removed from your friends and can't send you requests or invites. Lines you wrote in each other's guest books go for good. They are not told.",
       yes: "Block",
       danger: true,
       back,
