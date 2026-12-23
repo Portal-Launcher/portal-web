@@ -6,7 +6,7 @@ keywords: login, log in, sign in, cant sign in, can't sign in, signing in did no
 ---
 How signing in normally works is in [Minecraft accounts](/help/minecraft-accounts). This page is for when it goes wrong.
 
-When a sign-in fails, **Settings**, under **Accounts**, says **Signing in did not work**, with the reason below it. On the first start, the same reason is under **Sign-in did not finish**. **Try again** gets a new code.
+When a sign-in fails, **Settings**, under **Account**, says **Signing in did not work**, with the reason below it. On the first start, the same reason is under **Sign-in did not finish**. **Try again** gets a new code.
 
 ## The account has no Xbox profile
 
@@ -31,7 +31,7 @@ Portal asks Minecraft's own service whether the account has Minecraft: Java Edit
 
 The game does not start, and Portal says **This Microsoft account has no Minecraft profile yet. Make one at minecraft.net, then press Play again.**
 
-Choose your player name at [minecraft.net](https://www.minecraft.net). Then open **Settings**, then **Accounts**, press the three dots on the account's row and choose **Check sign-in now**, so Portal picks up the name.
+Choose your player name at [minecraft.net](https://www.minecraft.net). Then open **Settings**, then **Account**, press the three dots on the account's row and choose **Check sign-in now**, so Portal picks up the name.
 
 ## The code ran out, or went to the wrong account
 
@@ -52,7 +52,7 @@ Offline play needs an account that owns the game already on this PC, and is for 
 
 ## The sign-in went stale
 
-In **Settings**, under **Accounts**, the account shows **Sign-in expired**, and **Play** says **Sign in again**. Press **Sign in again** and do the code step once more.
+In **Settings**, under **Account**, the account shows **Sign-in expired**, and **Play** says **Sign in again**. Press **Sign in again** and do the code step once more.
 
 **Check sign-in now**, under the three dots on the account's row, tests an account at any time.
 

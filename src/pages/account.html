@@ -1,63 +1,69 @@
 title: Your account
-description: Your Portal account: friends, privacy, signed-in devices and your data.
-css: app
+description: Your Portal account: your profile, friends, privacy, signed-in devices and your data.
+css: app account
 js: account
 index: no
 needs: accounts
 ---
-<div class="wrap app" data-app aria-busy="true">
+<div class="me" data-app aria-busy="true">
+{{> me-bar}}
+<div class="wrap">
 <p class="app__wait gate__busy"><span class="spin" aria-hidden="true"></span>Getting your account</p>
 
-<header class="app__head">
-<div class="face" data-face aria-hidden="true"></div>
-<div><h1 class="as-written" data-name></h1><p>Your Portal account is your Minecraft account.</p></div>
-<div class="app__tools"><a class="btn" href="/stats">{{icon bar-chart-3}}Your year</a><a class="btn" href="/admin" data-admin hidden>{{icon shield}}Admin</a><button class="btn" type="button" data-out>{{icon log-out}}Sign out</button></div>
-</header>
+<section class="pro" data-panel="profile" aria-label="Profile"></section>
 
-<div class="app__grid">
-<div class="app__col">
-<section class="card" aria-labelledby="h-friends">
-<h2 id="h-friends">Friends <small data-n="friends"></small></h2>
-<div data-requests></div>
-<div class="rows" data-friends></div>
-<form class="add" data-add><input class="field" name="name" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Minecraft name" aria-label="Add a friend by Minecraft name" required><button class="btn btn--primary">{{icon user-plus}}Add</button></form>
+<section class="fr" data-panel="friends" aria-labelledby="h-friends" hidden>
+<header class="me__top"><h1 id="h-friends" tabindex="-1">Friends</h1><p class="fr__say" data-say></p>
+<form class="add" data-add><input class="field" name="name" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Minecraft name" aria-label="Add a friend by Minecraft name" required><button class="btn btn--primary">{{icon user-plus}}Add friend</button></form></header>
 <p class="note-line" data-add-note role="status"></p>
-<div data-outgoing></div>
-<div data-imported></div>
-<div data-blocked></div>
+<div data-requests></div>
+<div data-friends></div>
+<div data-follows></div>
+<div class="fr__rest"><div data-outgoing></div><div data-imported></div><div data-blocked></div></div>
 </section>
-</div>
 
-<div class="app__col">
-<section class="card" aria-labelledby="h-privacy">
-<h2 id="h-privacy">Privacy</h2>
+<section class="set" data-panel="settings" aria-labelledby="h-settings" hidden>
+<header class="me__top"><h1 id="h-settings" tabindex="-1">Settings</h1></header>
+<section class="set__part" aria-labelledby="h-visibility" id="visibility" hidden>
+<div><h2 id="h-visibility">Who sees your profile</h2><p>Everyone, your friends or only you.</p></div>
+<div data-visibility></div>
+</section>
+
+<section class="set__part" aria-labelledby="h-privacy" id="privacy">
+<div><h2 id="h-privacy">Privacy</h2><p>What others can do and see, and what Portal keeps.</p></div>
+<div>
 <div class="opt"><div><strong id="o-requests">Friend requests</strong><span>Let anybody who knows your name ask to be your friend.</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-requests" data-pref="requests" data-on="everyone" data-off="nobody"></button></div>
 <div class="opt"><div><strong id="o-presence">Show friends what I'm doing</strong><span>Friends see when you're online and what you're playing.</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-presence" data-pref="presence" data-on="friends" data-off="nobody"></button></div>
-<div class="opt"><div><strong id="o-stats">Play statistics</strong><span>Keep a record of when and what you play, for your year in review. <a class="link" href="/stats">See it</a></span></div><button class="switch" type="button" role="switch" aria-labelledby="o-stats" data-pref="stats"></button></div>
-<div class="opt" data-help hidden><div><strong id="o-help">Help make Portal better</strong><span>Sends which features you use, what kind of PC you have and what crashed. New accounts start with this off.</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-help" data-pref="help"></button></div>
+<div class="opt"><div><strong id="o-stats">Play statistics</strong><span>Keep a record of when and what you play, for your year in review. <a class="link" href="/stats">See your year</a></span></div><button class="switch" type="button" role="switch" aria-labelledby="o-stats" data-pref="stats"></button></div>
+<div class="opt" data-help hidden><div><strong id="o-help">Help make Portal better</strong><span>Sends which features you use, what kind of PC you have, and how games start and crash. Turning it off deletes what was sent. New accounts start with this off.</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-help" data-pref="help"></button></div>
+<div class="opt" data-names hidden><div><strong id="o-names">Name my processor and graphics card</strong><span>Adds names such as AMD Ryzen 7 5800X, so trouble with one kind of hardware can be found. Never a serial number or the name of your PC. Turning it off deletes the names.</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-names" data-pref="names"></button></div>
 <p class="note-line" data-pref-note role="status"></p>
+</div>
 </section>
 
-<section class="card" aria-labelledby="h-links">
-<h2 id="h-links">Modrinth</h2>
+<section class="set__part" aria-labelledby="h-links" id="modrinth">
+<div><h2 id="h-links">Modrinth</h2><p>Share packs through Modrinth, and bring your Modrinth friends over.</p></div>
 <div data-links></div>
 </section>
 
-<section class="card" aria-labelledby="h-devices">
-<h2 id="h-devices">Where you're signed in</h2>
-<div class="rows" data-sessions></div>
-<div class="card__go"><button class="btn btn--sm" type="button" data-everywhere hidden>Sign out everywhere else</button></div>
-<p class="note-line" data-sessions-note role="status"></p>
+<section class="set__part" aria-labelledby="h-devices" id="devices">
+<div><h2 id="h-devices">Where you're signed in</h2><p>Every launcher and browser on this account. Sign out any you don't know.</p></div>
+<div><div class="rows" data-sessions></div>
+<div class="card__go"><button class="btn" type="button" data-everywhere hidden>Sign out everywhere else</button><button class="btn" type="button" data-out>{{icon log-out}}Sign out here</button></div>
+<p class="note-line" data-sessions-note role="status"></p></div>
 </section>
 
-<section class="card" aria-labelledby="h-data">
-<h2 id="h-data">Your data</h2>
-<p>Everything Portal stores about you, in one file. <a class="link" href="/privacy">Why it is stored</a></p>
-<details class="held" data-held><summary>What Portal has right now</summary><div data-held-list aria-live="polite"></div></details>
-<div class="card__go"><a class="btn" data-export download>{{icon download}}Download my data</a></div>
+<section class="set__part" aria-labelledby="h-data" id="data">
+<div><h2 id="h-data">Your data</h2><p>Everything Portal stores about you, in one file. <a class="link" href="/privacy">Why it is stored</a></p></div>
+<div><a class="btn" data-export download>{{icon download}}Download my data</a>
+<details class="held" data-held><summary>What Portal has right now</summary><div data-held-list aria-live="polite"></div></details></div>
 </section>
-<p class="app__end"><button class="quiet" type="button" data-delete>Delete my account</button></p>
-</div>
+
+<section class="set__part" aria-labelledby="h-delete" id="delete">
+<div><h2 id="h-delete">Delete account</h2><p>Your friends, your statistics and everything you sync. It can't be undone.</p></div>
+<div><button class="btn btn--danger" type="button" data-delete>Delete my account</button></div>
+</section>
+</section>
 </div>
 </div>
 <noscript><div class="wrap"><p class="muted">This page needs JavaScript turned on.</p></div></noscript>

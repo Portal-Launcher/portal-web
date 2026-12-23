@@ -1,4 +1,4 @@
-source: 1f664e8d
+source: 04447ce3
 title: 下载或删除你的账户数据
 seo: 下载或删除你的 Portal Launcher 数据
 section: 帮助与安全
@@ -25,7 +25,9 @@ needs: accounts
 1. 打开[你的年度回顾](/stats)。
 2. 点底部的 **Delete my statistics**（删除我的统计）。
 
-到目前为止汇总的每一年都会被删除，而且无法撤销。如果也不想再记录新的统计，点 **Turn statistics off**（关闭统计）。参见[你的年度回顾](/help/your-year)。
+到目前为止汇总的每一年都会被删除，连同你玩过的日期和用来算出汇总数据的各项合计，而且无法撤销。如果也不想再记录新的统计，点 **Turn statistics off**（关闭统计）。参见[你的年度回顾](/help/your-year)。{{#release.asksHelp}}
+
+这也会删除你为帮助 Portal 变得更好而发送的内容。如果那一项还开着，你的启动器不久后会再次发送你的电脑是什么样的。如果只想删除这部分内容，就在你的账户页面上关掉 **Help make Portal better**（帮助 Portal 变得更好）：发送过的内容会立即删除。{{/release.asksHelp}}
 
 ## 删除你的账户
 
@@ -39,7 +41,9 @@ needs: accounts
 
 - **你的 Minecraft 账户。** 它属于 Microsoft 和 Mojang，Portal 无法更改它。
 - **你的实例和世界。** 它们是你电脑上的文件。如果你也想删掉它们，参见[更新或卸载 Portal](/help/update-or-remove)。
-- **你的 Modrinth 账户。** Modrinth 上的好友和共享整合包由 Modrinth 保存。在你的账户页面断开 Modrinth，会让 Portal 忘掉你的 Modrinth ID 和名称，而不会改动 Modrinth 本身的任何东西。
+{{#config.sharedWorlds}}- **你共享过的世界的副本。** 可以接着玩某个世界的好友，会在自己的电脑上保留那份副本。
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **你 Google Drive 中的世界。** 它们会一直留在那里，直到你删除它们。在删除账户之前，在你连接过的每台电脑上，用启动器里的 **删除并断开连接** 断开 Google Drive。或者自己在 Google Drive 中删除“Portal shared worlds”文件夹，这在删除账户之后也可以做。
+{{/config.googleDrive}}- **你的 Modrinth 账户。** Modrinth 上的好友和共享整合包由 Modrinth 保存。在你的账户页面断开 Modrinth，会让 Portal 忘掉你的 Modrinth ID 和名称，而不会改动 Modrinth 本身的任何东西。
 
 ## 小一点的办法
 

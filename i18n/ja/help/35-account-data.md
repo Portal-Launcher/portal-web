@@ -1,4 +1,4 @@
-source: 1f664e8d
+source: 04447ce3
 title: アカウントのデータをダウンロード・削除する
 seo: Portal Launcherのデータをダウンロード・削除する
 section: ヘルプと安全
@@ -25,7 +25,9 @@ needs: accounts
 1. [1年の振り返り](/stats)を開きます。
 2. いちばん下の**Delete my statistics**（自分の統計を削除）を押します。
 
-これまでに集めたすべての年の記録が削除され、元に戻せません。新しい記録も残らないようにするには、**Turn statistics off**（統計をオフにする）を押します。[1年の振り返り](/help/your-year)をご覧ください。
+これまでに集めたすべての年の記録が、プレイした日の一覧と、合計の計算元になった集計値も含めて削除され、元に戻せません。新しい記録も残らないようにするには、**Turn statistics off**（統計をオフにする）を押します。[1年の振り返り](/help/your-year)をご覧ください。{{#release.asksHelp}}
+
+この操作では、Portalの改善のために送ったものも削除されます。協力をオンにしたままの間は、そのあと間もなく、ランチャーがPCの種類をもう一度送ります。それだけを削除するには、アカウントページで**Help make Portal better**（Portalの改善に協力する）をオフにします。送ったものはすぐに削除されます。{{/release.asksHelp}}
 
 ## アカウントを削除する
 
@@ -39,7 +41,9 @@ needs: accounts
 
 - **Minecraftアカウント**。MicrosoftとMojangのもので、Portalには変更できません。
 - **起動構成とワールド**。PCにあるファイルです。それも消したい場合は[Portalのアップデートと削除](/help/update-or-remove)をご覧ください。
-- **Modrinthアカウント**。Modrinthのフレンドと共有パックはModrinthが保存しています。アカウントページでModrinthの連携を解除すると、PortalはModrinthのIDと名前を忘れますが、Modrinth側では何も変わりません。
+{{#config.sharedWorlds}}- **共有したワールドのコピー**。続きをプレイできたフレンドのPCには、コピーが残ります。
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **Google Driveにあるワールド**。自分で削除するまでそこに残ります。アカウントを削除する前に、連携したそれぞれのPCのランチャーで、**削除して連携解除**を使ってGoogle Driveとの連携を解除してください。または、Google Driveのフォルダー「Portal shared worlds」を自分で削除してください。これはアカウントの削除後でもできます。
+{{/config.googleDrive}}- **Modrinthアカウント**。Modrinthのフレンドと共有パックはModrinthが保存しています。アカウントページでModrinthの連携を解除すると、PortalはModrinthのIDと名前を忘れますが、Modrinth側では何も変わりません。
 
 ## もっと小さな方法
 

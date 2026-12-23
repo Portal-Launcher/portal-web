@@ -1,4 +1,4 @@
-source: 1f664e8d
+source: 04447ce3
 title: Baixar ou excluir os dados da sua conta
 seo: Baixar ou excluir seus dados do Portal Launcher
 section: Ajuda e segurança
@@ -25,7 +25,9 @@ Se o que você quer apagar é o registro do que você jogou, não precisa exclui
 1. Abra [o seu ano](/stats).
 2. Aperte **Delete my statistics** (Excluir minhas estatísticas) lá embaixo.
 
-Todos os anos registrados até agora são removidos, e isso não pode ser desfeito. Para também parar de registrar novos, aperte **Turn statistics off** (Desligar estatísticas). Veja [Seu ano](/help/your-year).
+Todos os anos registrados até agora são removidos, junto com os dias em que você jogou e as somas de onde saíram os totais, e isso não pode ser desfeito. Para também parar de registrar novos, aperte **Turn statistics off** (Desligar estatísticas). Veja [Seu ano](/help/your-year).{{#release.asksHelp}}
+
+Isso também remove o que você enviou para ajudar a melhorar o Portal. Enquanto essa opção continuar ligada, o seu launcher envia de novo, pouco depois, que tipo de PC você tem. Para remover só isso, desligue **Help make Portal better** (Ajudar a melhorar o Portal) na página da sua conta: o que foi enviado é excluído na hora.{{/release.asksHelp}}
 
 ## Excluir sua conta
 
@@ -39,7 +41,9 @@ Isso remove seus amigos, suas configurações sincronizadas e suas estatísticas
 
 - **Sua conta do Minecraft.** Ela pertence à Microsoft e à Mojang, e o Portal não pode mudá-la.
 - **Suas instâncias e mundos.** São arquivos no seu PC. Veja [Atualizar ou remover o Portal](/help/update-or-remove) se quiser apagar isso também.
-- **Sua conta do Modrinth.** Os amigos e os packs compartilhados no Modrinth são guardados pelo Modrinth. Desconectar o Modrinth na página da sua conta faz o Portal esquecer seu ID e seu nome do Modrinth, e não muda nada no próprio Modrinth.
+{{#config.sharedWorlds}}- **Cópias dos mundos que você compartilhou.** Os amigos que podiam continuar um mundo ficam com a cópia no PC deles.
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **Mundos no seu Google Drive.** Eles ficam lá até você excluí-los. Antes de excluir a conta, desconecte o Google Drive no launcher com **Excluir e desconectar**, em cada PC que você conectou. Ou exclua por conta própria a pasta “Portal shared worlds” no Google Drive, o que também dá para fazer depois.
+{{/config.googleDrive}}- **Sua conta do Modrinth.** Os amigos e os packs compartilhados no Modrinth são guardados pelo Modrinth. Desconectar o Modrinth na página da sua conta faz o Portal esquecer seu ID e seu nome do Modrinth, e não muda nada no próprio Modrinth.
 
 ## Passos menores
 

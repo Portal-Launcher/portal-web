@@ -20,13 +20,13 @@ Never world names, seeds, coordinates or chat.
 
 You can see all of it on this website. So can Portal's admin, to find out why something breaks: the [privacy page](/privacy) says what the admin sees and how each look is written down.
 
-{{#release.asksHelp}}Which Portal features you use, what kind of PC you have and what crashed are not part of this. They are [Help make Portal better](#help-make-portal-better), a choice of its own.
+{{#release.asksHelp}}Which Portal features you use, what kind of PC you have, how games start and what crashed are not part of this. They are [Help make Portal better](#help-make-portal-better), a choice of its own.
 
 {{/release.asksHelp}}Sessions played without a connection wait on your PC and are sent with the next one.
 
 ## On servers
 
-In a world on your PC, Minecraft writes its counts to a file, and Portal reads that file after the game closes. On a server the counts are kept by the server, so Portal adds a small helper of its own when it starts the game. It works with vanilla, Fabric, Forge and NeoForge on Minecraft 1.19 and newer. It is not a mod and never goes in your mods folder.
+In a world on your PC, Minecraft writes its counts to a file, and Portal reads that file after the game closes. On a server the counts are kept by the server, so Portal adds a small helper of its own when it starts the game. It goes only into the versions of Minecraft and the loaders it was tested with. Everywhere else nothing is added, and the instance's statistics say that servers are not counted there. It is not a mod and never goes in your mods folder.
 
 The helper asks the server for your statistics the same way the game's Statistics screen does: about a minute after you join, then every 2 hours while you stay, and whenever you open that screen yourself. It sends nothing else, and it talks to nothing but the server you are on. What the server answers is kept in the instance's folder and sent with your statistics after the game closes.
 
@@ -56,17 +56,19 @@ An account made before Portal 2.1.0 keeps the choice it had, so its statistics s
 
 {{#release.asksHelp}}## Help make Portal better
 
-Portal asks this once, during setup, with nothing chosen for you. Say yes, and it sends how often you use Portal's features, what kind of PC you have, how each session ended, and when a game crashes, what it ran on and which mod it came down to. Until you say yes, none of it is sent. Never files, logs or chat.
+Portal asks this once, during setup, with nothing chosen for you. If you set Portal up before there was a question, a note says once where the switch is. Say yes, and it sends how often you use Portal's features, what kind of PC you have with the names of its processor and graphics cards, how far you got on it, how each start of the game went and how long it took, whether the PC or Portal went off while you played, whether a server's numbers were counted, how each session ended, and when a game crashes, what it ran on and which mod it came down to. Your PC's details are sent when you sign in, before you have played anything, and when they change. Until you say yes, none of it is sent. Never files, logs or chat, and never a serial number or the name of your PC.
 
-It has nothing to do with your play statistics: either can be on without the other. Without it, your year does not know which sessions crashed. Turn it off again whenever you like: nothing more is sent, and what was sent before stays until you [delete it](#delete-what-was-gathered).
+The names of your processor and graphics cards can be turned off alone, with **Name my processor and graphics card** right below. If you said yes before Portal asked for those names, they are not sent until you turn that on.
+
+It has nothing to do with your play statistics: either can be on without the other. Without it, your year does not know which sessions crashed. Turn it off again whenever you like: nothing more is sent, and what was sent before is deleted at once.
 
 - **In the launcher:** **Settings**, then **Account**, then **Help make Portal better**.
 - **On this website:** **Help make Portal better** on [your account page](/account), under **Privacy**.
 
-An account from before Portal asked keeps what its one switch said for both.
+An account from before Portal asked had one switch for both, and goes on with what it said. If that switch was on, that counts as your yes, even if you never touched it.
 
 {{/release.asksHelp}}## Delete what was gathered
 
-Press **Delete my statistics** at the bottom of [your year](/stats), or **Remove my statistics** in the launcher's {{^release.asksHelp}}**Portal account**{{/release.asksHelp}}{{#release.asksHelp}}**Account**{{/release.asksHelp}} settings. Every year gathered so far is removed, and this cannot be undone. The switch decides whether new ones are kept, so turn it off as well to stop.
+Press **Delete my statistics** at the bottom of [your year](/stats), or **Remove my statistics** in the launcher's {{^release.asksHelp}}**Portal account**{{/release.asksHelp}}{{#release.asksHelp}}**Account**{{/release.asksHelp}} settings. Every year gathered so far is removed, and this cannot be undone.{{#release.asksHelp}} What helping make Portal better sent goes too. While that is on, your launcher sends what kind of PC you have again soon after.{{/release.asksHelp}} The switch decides whether new statistics are kept, so turn it off as well to stop.
 
 Deleting your whole account removes your statistics too. See [Download or delete your account data](/help/account-data).

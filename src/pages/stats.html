@@ -1,11 +1,13 @@
 title: Your year
 description: Your year in Minecraft: when you played, what you played, and what you did there.
-css: app
+css: app account
 js: stats
 index: no
 needs: accounts
 ---
-<div class="wrap app" data-app aria-busy="true">
+<div class="me" data-app aria-busy="true">
+{{> me-bar}}
+<div class="wrap">
 <p class="app__wait gate__busy"><span class="spin" aria-hidden="true"></span>Counting</p>
 
 <section class="off" data-view="off" hidden>
@@ -32,7 +34,7 @@ needs: accounts
 <header class="app__head">
 <div class="face" data-face aria-hidden="true"></div>
 <div><h1 class="as-written"><span data-who></span> <span data-year></span></h1><p data-first></p></div>
-<div class="app__tools"><div class="yeartabs" data-years hidden></div><a class="btn" href="/account">{{icon user}}Account</a></div>
+<div class="app__tools"><div class="yeartabs" data-years hidden></div></div>
 </header>
 
 <dl class="heroes">
@@ -57,6 +59,7 @@ needs: accounts
 <div class="card__go"><button class="btn" type="button" data-stop>Turn statistics off</button><button class="btn btn--danger" type="button" data-wipe>{{icon trash-2}}Delete my statistics</button></div>
 <p class="note-line" data-keep-note role="status"></p>
 </section>
+</div>
 </div>
 </div>
 <noscript><div class="wrap"><p class="muted">This page needs JavaScript turned on.</p></div></noscript>

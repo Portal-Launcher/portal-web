@@ -1,4 +1,4 @@
-source: 2bc2e4a6
+source: 373771a6
 title: Welten und Sicherungen
 seo: Minecraft-Welten sichern, wiederherstellen: Portal Launcher
 section: Dein Spiel
@@ -65,3 +65,9 @@ Eine Welt kann nicht gelöscht werden, solange das Spiel sie geöffnet hat.
 **Ordner öffnen** im Menü einer Welt bringt dich direkt dorthin. Weil die Sicherungen in der Instanz liegen, werden sie beim Löschen der Instanz mit gelöscht. Für eine Kopie, die davor sicher ist, [exportier die Instanz](/help/export-and-import) samt ihren Welten oder kopier die Sicherungs-Zips an einen anderen Ort.
 
 **Einstellungen**, dann **Speicherplatz**, zeigt, wie viel Platz all deine Sicherungen belegen.
+{{#config.accounts}}{{#config.sharedWorlds}}
+
+## Eine Welt mit Freunden teilen
+
+Freunde können sich mit einer Welt abwechseln, ohne Server. Siehe [Eine Welt gemeinsam weiterführen](/help/shared-worlds).
+{{/config.sharedWorlds}}{{/config.accounts}}
