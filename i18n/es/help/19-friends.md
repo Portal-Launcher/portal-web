@@ -1,4 +1,4 @@
-source: 4a368c2d
+source: 3676dba0
 title: Añade amigos y únete a ellos
 seo: Lista de amigos e invitaciones en Portal Launcher
 section: Cuentas y amigos
@@ -12,6 +12,8 @@ keywords: lista de amigos, añadir amigo, agregar amigo, solicitud de amistad, e
 ## Actívala
 
 Los amigos vienen con tu [cuenta de Portal](/help/portal-account), que es tu cuenta de Minecraft. No hay que registrarse otra vez ni hay contraseña. La primera vez, pulsa **Activar** en la página Amigos.
+
+Puedes cerrar sesión en la misma página, o en **Ajustes**, en **Cuenta**.
 
 ## Añadir a alguien
 

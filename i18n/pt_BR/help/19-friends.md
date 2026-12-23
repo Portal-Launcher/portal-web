@@ -1,4 +1,4 @@
-source: 4a368c2d
+source: 3676dba0
 title: Adicionar amigos e entrar com eles
 seo: Lista de amigos e convites no Portal Launcher
 section: Contas e amigos
@@ -12,6 +12,8 @@ keywords: lista de amigos, adicionar amigo, solicitação de amizade, online, pr
 ## Ligar
 
 Os amigos vêm com a sua [conta do Portal](/help/portal-account), que é a sua conta do Minecraft. Não há um segundo cadastro nem senha. Na primeira vez, aperte **Ligar** na página Amigos.
+
+Para sair da conta, use a mesma página, ou **Configurações**, depois **Conta**.
 
 ## Adicionar alguém
 

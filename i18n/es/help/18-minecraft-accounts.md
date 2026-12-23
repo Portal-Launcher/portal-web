@@ -1,4 +1,4 @@
-source: f01aefbd
+source: abd603a6
 title: Cuentas de Minecraft
 seo: Cuentas de Minecraft y juego sin conexión - Portal Launcher
 section: Cuentas y amigos
@@ -11,7 +11,7 @@ El botón **Jugar** no inicia el juego sin una cuenta que lo tenga, y no ofrece 
 
 ## Iniciar sesión
 
-1. Abre **Ajustes**, luego **Cuentas**, y pulsa **Añadir cuenta**. El primer inicio ofrece lo mismo como **Iniciar sesión con Microsoft**.
+1. Abre **Ajustes**, luego **Cuenta**, y pulsa **Añadir cuenta**. El primer inicio ofrece lo mismo como **Iniciar sesión con Microsoft**.
 2. Portal muestra un código corto y abre la propia página de Microsoft en tu navegador.
 3. Escribe allí el código e inicia sesión en tu cuenta de Microsoft.
 4. Vuelve a Portal. Tu cuenta está ahí, con el nombre de tu jugador.
@@ -30,7 +30,7 @@ El botón de cuenta, abajo en la barra lateral, muestra quién tiene la sesión 
 
 ## Más de una cuenta
 
-Añade cada una de la misma forma. Después, en **Ajustes**, en **Cuentas**:
+Añade cada una de la misma forma. Después, en **Ajustes**, en **Cuenta**:
 
 - **Hacer predeterminada** elige la cuenta con la que se inicia cada instancia.
 - **Preguntar quién juega en cada inicio** hace que Portal pregunte cada vez.
@@ -48,11 +48,11 @@ Si no se puede conectar con Microsoft cuando pulsas **Jugar**, el juego se inici
 
 Una cuenta sin conexión es un nombre sin ningún inicio de sesión detrás. Sirve para jugar solo, en LAN o en un servidor de pruebas que no comprueba las cuentas. No puede unirse a servidores normales.
 
-Portal solo te deja añadir una después de que haya en este PC una cuenta de Microsoft que tenga Minecraft. Para añadirla, activa **Ajustes avanzados** al final de la lista de Ajustes y usa **Añadir una cuenta sin conexión** en **Ajustes**, en **Cuentas**. El nombre puede tener hasta 16 caracteres.
+Portal solo te deja añadir una después de que haya en este PC una cuenta de Microsoft que tenga Minecraft. Para añadirla, activa **Ajustes avanzados** al final de la lista de Ajustes y usa **Añadir una cuenta sin conexión** en **Ajustes**, en **Cuenta**. El nombre puede tener hasta 16 caracteres.
 
 ## Modrinth es otra cuenta
 
-**Ajustes**, en **Cuentas**, también tiene **Iniciar sesión con Modrinth**. Esa es opcional y no tiene nada que ver con tener el juego. Es para los [amigos](/help/friends) y los [packs compartidos](/help/share-a-pack).
+**Ajustes**, en **Cuenta**, también tiene **Iniciar sesión con Modrinth**. Esa es opcional y no tiene nada que ver con tener el juego. Es para los [amigos](/help/friends) y los [packs compartidos](/help/share-a-pack).
 {{#accounts}}
 
 ## Tu cuenta de Portal

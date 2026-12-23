@@ -1,4 +1,4 @@
-source: a9e5434a
+source: 1f9b8a64
 title: Probleme beim Anmelden
 seo: Minecraft-Anmeldung klappt nicht in Portal Launcher: Hilfe
 section: Hilfe und Sicherheit
@@ -7,7 +7,7 @@ keywords: Login, einloggen, anmelden, kann mich nicht anmelden, Anmeldung hat ni
 ---
 Wie das Anmelden normalerweise funktioniert, steht in [Minecraft-Konten](/help/minecraft-accounts). Diese Seite ist für den Fall, dass etwas schiefgeht.
 
-Wenn eine Anmeldung fehlschlägt, steht in **Einstellungen** unter **Konten** **Anmeldung hat nicht geklappt**, mit dem Grund darunter. Beim ersten Start steht derselbe Grund unter **Anmeldung nicht abgeschlossen**. **Erneut versuchen** holt einen neuen Code.
+Wenn eine Anmeldung fehlschlägt, steht in **Einstellungen** unter **Konto** **Anmeldung hat nicht geklappt**, mit dem Grund darunter. Beim ersten Start steht derselbe Grund unter **Anmeldung nicht abgeschlossen**. **Erneut versuchen** holt einen neuen Code.
 
 ## Das Konto hat kein Xbox-Profil
 
@@ -32,7 +32,7 @@ Portal fragt den eigenen Dienst von Minecraft, ob das Konto Minecraft: Java Edit
 
 Das Spiel startet nicht, und Portal sagt **Dieses Microsoft-Konto hat noch kein Minecraft-Profil. Erstelle eins auf minecraft.net und klicke dann noch einmal auf „Spielen“.**
 
-Wähl deinen Spielernamen auf [minecraft.net](https://www.minecraft.net). Öffne dann **Einstellungen**, dann **Konten**, drück in der Zeile des Kontos auf die drei Punkte und wähl **Anmeldung jetzt prüfen**, damit Portal den Namen übernimmt.
+Wähl deinen Spielernamen auf [minecraft.net](https://www.minecraft.net). Öffne dann **Einstellungen**, dann **Konto**, drück in der Zeile des Kontos auf die drei Punkte und wähl **Anmeldung jetzt prüfen**, damit Portal den Namen übernimmt.
 
 ## Der Code ist abgelaufen oder ging an das falsche Konto
 
@@ -53,7 +53,7 @@ Offline spielen braucht ein Konto, dem das Spiel gehört und das schon auf diese
 
 ## Die Anmeldung ist veraltet
 
-In **Einstellungen** unter **Konten** zeigt das Konto **Anmeldung abgelaufen**, und auf **Spielen** steht **Erneut anmelden**. Drück auf **Erneut anmelden** und mach den Schritt mit dem Code noch einmal.
+In **Einstellungen** unter **Konto** zeigt das Konto **Anmeldung abgelaufen**, und auf **Spielen** steht **Erneut anmelden**. Drück auf **Erneut anmelden** und mach den Schritt mit dem Code noch einmal.
 
 **Anmeldung jetzt prüfen**, unter den drei Punkten in der Zeile des Kontos, testet ein Konto jederzeit.
 

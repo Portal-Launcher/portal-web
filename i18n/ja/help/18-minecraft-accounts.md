@@ -1,4 +1,4 @@
-source: f01aefbd
+source: abd603a6
 title: Minecraftのアカウント
 seo: Portal LauncherのMinecraftアカウントとオフラインプレイ
 section: アカウントとフレンド
