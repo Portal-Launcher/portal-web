@@ -419,10 +419,15 @@ function words(data, key, ...a) {
   if (s === undefined) throw new Error(`nothing called t.${key} in i18n/${ENGLISH.code}/site.json`);
   return fill(s, ...a);
 }
-// A page or article with "needs: accounts", "needs: shared-worlds" or "needs: signpath" in its first lines is built only while that part of
+// A page or article with "needs: accounts", "needs: year", "needs: shared-worlds" or "needs: signpath" in its first lines is built only while that part of
 // the site is on (site.config.mjs).
 const wanted = (meta) =>
-  ({ accounts: config.accounts, "shared-worlds": config.accounts && config.sharedWorlds, signpath: config.signPath })[meta.needs] ?? true;
+  ({
+    accounts: config.accounts,
+    year: config.accounts && config.year,
+    "shared-worlds": config.accounts && config.sharedWorlds,
+    signpath: config.signPath,
+  })[meta.needs] ?? true;
 
 // Fonts are kept for a year by browsers, so their address has to change when they do.
 const font = (f) => `/fonts/${f}?v=${hash(readFileSync(join(src, "fonts", f)))}`;
@@ -520,6 +525,7 @@ async function code(langs, here, said) {
           .map((f) => `js/${f}`),
       ]
         .filter((f) => (L.source && config.accounts) || !ACCOUNT_ONLY.includes(f))
+        .filter((f) => config.year || f !== "js/stats.js")
         .map((f) => join(src, f)),
       outdir,
       outbase: src,
@@ -539,6 +545,7 @@ async function code(langs, here, said) {
         API: JSON.stringify(config.api),
         ACCOUNTS: String(config.accounts),
         MICROSOFT: String(config.accounts && config.microsoft),
+        YEAR: String(config.year),
         REPO: JSON.stringify(config.repo),
         FILES: JSON.stringify(stamps()),
         // true only in a --demo build, so code meant for the demo is left out of the real site
@@ -707,12 +714,19 @@ export async function run() {
     if (serve) console.warn(m);
     else throw new Error(m);
   }
+  // the same for your year: while it is kept back, its address goes to the settings
+  if (config.year && JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")).redirects?.some((r) => r.source === "/stats")) {
+    const m = "vercel.json still sends /stats elsewhere: take that redirect out to show your year";
+    if (serve) console.warn(m);
+    else throw new Error(m);
+  }
   const preload = (f) => `<link rel="preload" href="${font(f)}" as="font" type="font/woff2" crossorigin>`;
   const base = {
     config,
     // addresses the shared words fill in, as in {{t.art.wrong links.issues}}
     links: { issues: `https://github.com/${config.repo}/issues` },
     accounts: config.accounts,
+    year: config.year,
     first: "/static/first.js?v=" + hash(readFileSync(join(src, "static", "first.js"))),
     font: { display: font("Anton-Regular.woff2"), text: font("Inter.woff2"), more: "" },
     release: {

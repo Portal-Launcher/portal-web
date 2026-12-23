@@ -258,15 +258,33 @@ export function settings(who, lists) {
       h(
         "p",
         { class: "note-line" },
-        "Friends, sign-ins and Modrinth can be changed on this page, statistics on ",
-        h("a", { class: "link", href: "/stats" }, "your year"),
-        ", and what you sync in the launcher's settings. When an admin looks at one account, that look is written down. Deleting the account removes all of this; ",
+        "Friends, sign-ins, Modrinth and statistics can be changed on this page, and what you sync in the launcher's settings. When an admin looks at one account, that look is written down. Deleting the account removes all of this; ",
         h("a", { class: "link", href: "/privacy" }, "the privacy page"),
         " names the few traces that stay with others.",
       ),
     );
   }
   $("[data-export]").href = API + "/me/export";
+  const wipe = $("[data-wipe]");
+  wipe.addEventListener(
+    "click",
+    hold(wipe, async () => {
+      const sure = await ask({
+        title: "Delete your statistics?",
+        body: `Everything gathered about your play is removed, for every year. It can't be undone.${who.prefs.stats ? " Statistics stay on and start again from nothing. To stop them, turn off Play statistics above." : ""}`,
+        yes: "Delete",
+        danger: true,
+      });
+      if (!sure) return;
+      try {
+        await api("/stats", { method: "DELETE" });
+        note($("[data-wipe-note]"), "Your statistics are deleted.");
+        if ($("[data-held]").open) await whatIsHeld();
+      } catch (e) {
+        note($("[data-wipe-note]"), e.message, "bad");
+      }
+    }),
+  );
   $("[data-held]").addEventListener("toggle", (e) => e.currentTarget.open && whatIsHeld());
 
   // ---- delete ----

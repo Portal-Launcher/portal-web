@@ -1,4 +1,4 @@
-source: cce76ddb
+source: 30b78975
 title: Instala Portal
 seo: Cómo instalar Portal Launcher en Windows, Mac y Linux
 section: Primeros pasos
@@ -11,7 +11,7 @@ Portal funciona en Windows 10 y Windows 11{{#release.dmg}}, en macOS 13 o poster
 
 1. [Descarga el instalador]({{release.web}}). Es pequeño y descarga el Portal más reciente mientras se instala. Si prefieres tenerlo todo en un solo archivo, descarga el [instalador completo]({{release.setup.url}}) ({{release.setupSize}}).
 2. Abre el archivo.{{^config.signed}} Puede que Windows muestre un recuadro azul que dice **Windows protegió su PC**. Pulsa **Más información** y luego **Ejecutar de todas formas**.{{/config.signed}}
-3. Pulsa **Instalar Portal**, o antes **Opciones**. En Opciones puedes elegir otra carpeta u otra versión{{^release.asksStatistics}} y añadir un acceso directo en el escritorio{{/release.asksStatistics}}{{#release.asksStatistics}}, añadir un acceso directo en el escritorio y desactivar **Estadísticas de juego**, que una cuenta de Portal guarda para mostrarte tu año{{/release.asksStatistics}}. En cualquier caso, el instalador hace que Portal sea la app que abre los enlaces `modrinth://` y `curseforge://`.
+3. Pulsa **Instalar Portal**, o antes **Opciones**. En Opciones puedes elegir otra carpeta u otra versión{{^release.asksStatistics}} y añadir un acceso directo en el escritorio{{/release.asksStatistics}}{{#release.asksStatistics}}, añadir un acceso directo en el escritorio y desactivar **Estadísticas de juego**, que una cuenta de Portal guarda para tu perfil{{/release.asksStatistics}}. En cualquier caso, el instalador hace que Portal sea la app que abre los enlaces `modrinth://` y `curseforge://`.
 4. Cuando termine, tendrás Portal en el menú Inicio.
 
 {{^config.signed}}> **¿Por qué el aviso?** El instalador de Portal todavía no tiene firma de código, y Windows avisa de todos los archivos sin firmar. Si prefieres comprobarlo en vez de fiarte, consulta [Comprueba tu descarga](/help/check-your-download).{{#config.signPath}} Cómo funcionará la firma está en la [Política de firma de código](/code-signing).{{/config.signPath}}

@@ -19,6 +19,10 @@ export default {
   // functions in api/microsoft do what the launcher does, so it is on wherever accounts are.
   // PORTAL_MICROSOFT=0 hides it.
   microsoft: process.env.PORTAL_MICROSOFT !== "0",
+  // Your year in Minecraft, the page /stats: finished, and kept back for the end of the year. Until PORTAL_YEAR=1 the page
+  // is not built, nothing links to it, and vercel.json sends its address to the settings (take that redirect out to show
+  // it: the build stops if both are there). Statistics are gathered all the same.
+  year: process.env.PORTAL_YEAR === "1",
   // Worlds friends keep going together: their guide, and what /privacy says about them. The build turns this on by
   // itself once a release after 2.2.0 is out. PORTAL_SHARED_WORLDS=1 shows it earlier, 0 hides it.
   sharedWorlds: process.env.PORTAL_SHARED_WORLDS === "1",

@@ -1,4 +1,4 @@
-source: cce76ddb
+source: 30b78975
 title: Instalar o Portal
 seo: Como instalar o Portal Launcher no Windows, Mac e Linux
 section: Comece por aqui
@@ -11,7 +11,7 @@ O Portal roda no Windows 10 e no Windows 11{{#release.dmg}}, no macOS 13 ou mais
 
 1. [Baixe o instalador]({{release.web}}). Ele é pequeno e baixa o Portal mais novo enquanto instala. Para ter tudo num só arquivo, pegue o [instalador completo]({{release.setup.url}}) ({{release.setupSize}}).
 2. Abra o arquivo.{{^config.signed}} O Windows pode mostrar uma caixa azul que diz **O Windows protegeu o computador**. Aperte **Mais informações**, depois **Executar assim mesmo**.{{/config.signed}}
-3. Aperte **Instalar o Portal**, ou antes **Opções**. Em Opções você escolhe outra pasta ou versão{{^release.asksStatistics}} e adiciona um atalho na área de trabalho{{/release.asksStatistics}}{{#release.asksStatistics}}, adiciona um atalho na área de trabalho e desliga **Estatísticas de jogo**, que uma conta do Portal guarda para mostrar o seu ano{{/release.asksStatistics}}. De um jeito ou de outro, o instalador faz do Portal o app que abre os links `modrinth://` e `curseforge://`.
+3. Aperte **Instalar o Portal**, ou antes **Opções**. Em Opções você escolhe outra pasta ou versão{{^release.asksStatistics}} e adiciona um atalho na área de trabalho{{/release.asksStatistics}}{{#release.asksStatistics}}, adiciona um atalho na área de trabalho e desliga **Estatísticas de jogo**, que uma conta do Portal guarda para o seu perfil{{/release.asksStatistics}}. De um jeito ou de outro, o instalador faz do Portal o app que abre os links `modrinth://` e `curseforge://`.
 4. Quando terminar, o Portal está no seu menu Iniciar.
 
 {{^config.signed}}> **Por que o aviso?** O instalador do Portal ainda não tem assinatura de código, e o Windows avisa sobre todo arquivo sem assinatura. Se você prefere conferir em vez de confiar, veja [Confira seu download](/help/check-your-download).{{#config.signPath}} Como a assinatura vai funcionar está na [Política de assinatura de código](/code-signing).{{/config.signPath}}

@@ -199,7 +199,11 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
       main.replaceChildren(machines(info, null, inGame) ?? "", part("What they play", null, empty(said)));
       return;
     }
-    main.replaceChildren(...[machines(info, a.setup ?? {}, inGame), ...theirs(y, a, year)].filter(Boolean));
+    main.replaceChildren(
+      ...[machines(info, a.setup ?? {}, inGame), ...theirs(y, a, year, info?.account ? helping(info.account.prefs) : "unread")].filter(
+        Boolean,
+      ),
+    );
   }
 
   // Every badge there is, whether they have it and why, and the way to give it or remove it.
@@ -297,7 +301,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
         facts(
           [
             ["Keeps statistics", yes(p.stats)],
-            ["Helps make Portal better", yes(p.help ?? p.stats)],
+            ["Helps make Portal better", { yes: "Yes", no: "No", open: "Not answered yet" }[helping(p)]],
             ["Friends", count(hub.friends ?? 0)],
             ["Requests sent and waiting", `${count(hub.requestsSent ?? 0)} and ${count(hub.requestsWaiting ?? 0)}`],
             ["Has blocked", many(hub.blocks ?? 0, "person", "people")],
@@ -335,12 +339,24 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
   return { open };
 }
 
+// why nothing says how their games ended
+const SILENT = {
+  yes: "Their launcher hasn't said yet how their games ended.",
+  no: "They said no to helping make Portal better, so nothing says how their games ended.",
+  open: "They haven't answered yet whether they help make Portal better, so nothing says how their games ended.",
+  unread: "Nothing says how their games ended.",
+};
+/* What they said to "Help make Portal better": "yes", "no", or "open" while they have not answered, and until then nothing
+   is sent. A service from before the question does not have it, and there it went with the statistics. */
+export const helping = ({ help, stats } = {}) =>
+  help === undefined ? (stats ? "yes" : "no") : help === null ? "open" : help ? "yes" : "no";
+
 // ---- their statistics ----
-function theirs(y, a, year) {
+function theirs(y, a, year, helps) {
   const crashes = a.crashes ?? [],
     // the games that say how they ended: only those of somebody who helps make Portal better do
     told = Object.values(y.ended ?? {}).reduce((t, n) => t + n, 0),
-    silent = !told && !crashes.length,
+    silent = !told && !crashes.length && SILENT[helps],
     out = [];
   if (!y.plays) {
     out.push(part(`Played in ${year}`, null, empty(`No games that Portal knows of in ${year}.`)));
@@ -356,7 +372,7 @@ function theirs(y, a, year) {
         "p",
         { class: "bit__about" },
         ...(silent
-          ? ["They don't help make Portal better, so nobody can say how their games ended."]
+          ? [silent]
           : crashes.length
             ? say`${share(y.crashes, told)}${words(told < 50 ? " games" : " of games")} crashed. Fix it got ${count(back)} of the last ${count(crashes.length)} going again.`
             : say`None of ${many(told, "game")} crashed.`),
@@ -479,7 +495,11 @@ function machines(info, setup, playing) {
     others = [...known.slice(1), ...info.devices.filter((d) => !d.pc)],
     when = (d) => [d.used && lately(d.used), d.created && `signed in ${ago(d.created)}`].filter(Boolean).join(", "),
     // why there is nothing about a PC
-    why = prefs.help === true ? "Its launcher has sent nothing about it yet." : "They don't share what kind of PC it is.",
+    why = {
+      yes: "Its launcher has sent nothing about it yet.",
+      no: "They said no to helping make Portal better, so it isn't known what kind of PC it is.",
+      open: "They haven't answered yet whether they help make Portal better, so it isn't known what kind of PC it is.",
+    }[helping(prefs)],
     unnamed =
       prefs.names === true
         ? "The names of its parts have not come yet."

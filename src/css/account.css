@@ -133,7 +133,7 @@ a.pack:hover img { scale: 1.03; }
 .set__part { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 720px); gap: 16px 72px; padding: 36px 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--bar) + 8px); }
 .set__part h2 { font-size: 19px; font-weight: 600; } .set__part > div:first-child p { margin-top: 6px; color: var(--muted); font-size: 15px; }
 .set__part .opt:first-child { padding-top: 0; } .set__part .rows { margin-top: -10px; } .set__part .empty { padding-top: 0; } .set__part .held { margin-top: 18px; }
-.set .card__go { margin-top: 20px; }
+.set .card__go { margin-top: 20px; } .set .card__go:first-child { margin-top: 0; }
 
 [data-visibility] .opt .field { width: 176px; flex: none; } [data-visibility] > .opt:first-child .field { width: 220px; }
 [data-visibility] .held { margin-top: 8px; } .sees { margin-top: 16px; color: var(--muted); font-size: 15px; }

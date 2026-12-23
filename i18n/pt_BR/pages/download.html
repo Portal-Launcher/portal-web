@@ -1,4 +1,4 @@
-source: 3effda92
+source: 61755e89
 title: Download
 seo: Baixar o Portal Launcher: launcher de Minecraft grátis
 ld: app
@@ -29,7 +29,7 @@ css: pages
 <ol class="dl__steps">
 <li class="on-win"><strong>Abra o arquivo.</strong> O Portal é instalado só para você. Se faltar no seu PC o runtime do Visual C++ da Microsoft, o instalador o baixa, e essa parte pode pedir permissão de administrador.</li>
 {{^config.signed}}<li class="on-win"><strong>O Windows pode avisar você.</strong> Aperte <em>Mais informações</em>, depois <em>Executar assim mesmo</em>. Isso acontece porque o instalador ainda não tem assinatura de código. <a class="link" href="/help/check-your-download">Confira você mesmo</a></li>{{/config.signed}}
-{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Escolha o que ele guarda.</strong> Com uma conta do Portal, o launcher guarda estatísticas de jogo para mostrar o seu ano. O instalador avisa isso, e em Opções está a chave para desligá-las. <a class="link" href="/privacy#statistics">O que fica guardado</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Escolha o que ele guarda.</strong> Com uma conta do Portal, o launcher guarda estatísticas de jogo para o seu perfil. O instalador avisa isso, e em Opções está a chave para desligá-las. <a class="link" href="/privacy#statistics">O que fica guardado</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>Abra a imagem de disco.</strong> Arraste o <em>Portal Launcher</em> para <em>Aplicativos</em>.</li>
 <li class="on-mac"><strong>O macOS pergunta na primeira vez.</strong> O Portal ainda não é notarizado pela Apple, então o macOS diz que não consegue verificá-lo. Aperte <em>Concluído</em>, abra os <em>Ajustes do Sistema</em>, depois <em>Privacidade e Segurança</em>, e aperte <em>Abrir Mesmo Assim</em> ao lado do Portal Launcher. No macOS 13 e 14, em vez disso, clique no app com a tecla Control apertada e escolha <em>Abrir</em>. <a class="link" href="/help/install#on-a-mac">Passo a passo</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="on-linux"><strong>Deixe ele rodar.</strong> No seu gerenciador de arquivos, abra as <em>Propriedades</em> do arquivo e permita que ele seja executado como programa, ou rode <code>chmod +x {{release.appimage.name}}</code>.</li>

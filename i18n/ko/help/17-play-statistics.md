@@ -1,12 +1,12 @@
-source: 37e007ab
-title: 나의 한 해: 플레이 통계
+source: 6a4b9b12
+title: 플레이 통계
 seo: 나의 Minecraft 통계 - Portal Launcher
 section: 내 게임
-description: 내 세계와 서버에서 Portal이 플레이에 관해 무엇을 기록하는지, 웹사이트에서 나의 한 해를 보는 방법, 기록을 끄거나 삭제하는 방법이에요.
-keywords: 통계, 플레이 통계, 마인크래프트 통계, 연말 결산, 한 해 돌아보기, wrapped, 플레이 시간, 몇 시간 했는지, 연속 플레이, 캔 블록 수, 서버, 기록, 추적, 통계 끄기, 통계 삭제, stats
+description: 내 세계와 서버에서 Portal이 플레이에 관해 무엇을 기록하는지, 기록을 끄거나 삭제하는 방법이에요.
+keywords: 통계, 플레이 통계, 마인크래프트 통계, 플레이 시간, 몇 시간 했는지, 연속 플레이, 캔 블록 수, 서버, 기록, 추적, 통계 끄기, 통계 삭제, stats
 needs: accounts
 ---
-Portal은 [Portal 계정](/help/portal-account)에 플레이 기록을 남기고, Minecraft에서 보낸 나의 한 해를 보여 줘요. 새 계정은 이 기능이 켜진 채로 시작해요. 언제든 끄거나, 지금까지 기록된 것을 삭제할 수 있어요.
+Portal은 [Portal 계정](/help/portal-account)에 플레이 기록을 남겨요. [내 프로필](/help/your-profile)의 시간과 숫자가 여기에서 나와요. 새 계정은 이 기능이 켜진 채로 시작해요. 언제든 끄거나, 지금까지 기록된 것을 삭제할 수 있어요.
 
 ## 기록하는 것
 
@@ -19,7 +19,7 @@ Portal은 [Portal 계정](/help/portal-account)에 플레이 기록을 남기고
 
 세계 이름, 시드, 좌표, 채팅은 절대 기록하지 않아요.
 
-이 모든 내용은 이 웹사이트에서 볼 수 있어요. Portal의 관리자도 무언가 고장 나는 이유를 찾기 위해 볼 수 있어요. 관리자가 무엇을 보는지, 볼 때마다 어떻게 기록되는지는 [개인정보 보호 페이지](/privacy)에 있어요.
+[계정 페이지](/account)의 **Download my data**(내 데이터 다운로드)로 이 모든 내용을 파일 하나로 받을 수 있어요. Portal의 관리자도 무언가 고장 나는 이유를 찾기 위해 볼 수 있어요. 관리자가 무엇을 보는지, 볼 때마다 어떻게 기록되는지는 [개인정보 보호 페이지](/privacy)에 있어요.
 
 {{#release.asksHelp}}어떤 Portal 기능을 쓰는지, 어떤 PC를 쓰는지, 게임이 어떻게 시작되는지, 무엇이 튕겼는지는 여기에 들어가지 않아요. 그건 따로 고르는 [Portal 개선에 참여하기](#help-make-portal-better)에 들어가요.
 
@@ -35,20 +35,10 @@ Realms는 아직 세지 않아요.
 
 인스턴스 하나에서 도우미를 빼려면 그 인스턴스 설정에서 **Portal 에이전트 없이**를 켜세요. 통계를 끄면 모든 인스턴스에서 빠져요.
 
-## 페이지에 나오는 것
-
-- **Time played**(플레이 시간), **Sessions**(세션) 수, **Longest sitting**(가장 오래 한 번에 플레이한 시간), 며칠 연속으로 플레이했는지 보여 주는 **Longest streak**(최장 연속 기록).
-- **Through the year**(한 해 동안): 하루에 한 칸씩, 적게 플레이한 날부터 많이 플레이한 날까지 색의 진하기로 보여 줘요.
-- **When you play**(언제 플레이하는지): 어느 요일, 어느 시간에 가장 많이 플레이하는지.
-- **What you played**(무엇을 플레이했는지): **Minecraft versions**(Minecraft 버전)과 **Mod loaders**(모드 로더)도 함께, 각각 플레이 시간을 기준으로 보여 줘요.
-- **In the game**(게임 속에서): 그해 플레이한 세계들에서 모은 게임 자체의 수치.
-
-[나의 한 해](/stats)에서 열어 보세요. 로그인해야 해요. [Portal 계정](/help/portal-account#sign-in-to-the-website)을 참고하세요.
-
 ## 끄거나 켜기
 
 - **런처에서:** **설정**의 {{^release.asksHelp}}**Portal 계정**{{/release.asksHelp}}{{#release.asksHelp}}**계정**{{/release.asksHelp}}에서 **플레이 통계 보관**.
-- **이 웹사이트에서:** [계정 페이지](/account)의 **Privacy**(개인정보 보호)에 있는 **Play statistics**(플레이 통계), 또는 [나의 한 해](/stats) 맨 아래의 버튼.
+- **이 웹사이트에서:** [계정 페이지](/account)의 **Privacy**(개인정보 보호)에 있는 **Play statistics**(플레이 통계).
 {{#release.asksStatistics}}- **설치할 때:** 설치 프로그램의 **옵션**에서 **플레이 통계**를 끄거나, 전체 설치 파일의 **구성 요소** 페이지에서 **Play statistics**를 선택 해제하세요. 그러면 Portal이 처음 로그인할 때, 무엇이든 보내기 전에 계정에서 통계를 꺼요.{{/release.asksStatistics}}
 
 끄면 기록이 멈추고, 꺼져 있는 동안 계정 서비스는 플레이에 관한 어떤 것도 받지 않아요. 지금까지 모은 것은 삭제하기 전까지 남아 있어요.
@@ -61,7 +51,7 @@ Portal은 처음 설정할 때 이걸 한 번 물어봐요. 미리 골라 둔 �
 
 프로세서와 그래픽 카드 이름만 따로 끌 수도 있어요. 이 스위치 바로 아래에 있는 **프로세서와 그래픽 카드 이름 보내기**를 끄면 돼요. Portal이 이 이름들에 대해 묻기 전에 돕겠다고 했다면, 그 스위치를 켜기 전까지 이름은 보내지 않아요.
 
-플레이 통계와는 상관이 없어서, 둘 중 하나만 켜 둘 수도 있어요. 이걸 켜지 않으면 나의 한 해는 어떤 세션이 튕겼는지 알지 못해요. 언제든 다시 끌 수 있어요. 끄면 더는 보내지 않고, 전에 보낸 것은 바로 삭제돼요.
+플레이 통계와는 상관이 없어서, 둘 중 하나만 켜 둘 수도 있어요. 언제든 다시 끌 수 있어요. 끄면 더는 보내지 않고, 전에 보낸 것은 바로 삭제돼요.
 
 - **런처에서:** **설정**의 **계정**에서 **Portal 개선에 참여하기**.
 - **이 웹사이트에서:** [계정 페이지](/account)의 **Privacy**(개인정보 보호)에 있는 **Help make Portal better**(Portal 개선에 참여하기).
@@ -70,6 +60,6 @@ Portal이 이걸 묻기 전에 만든 계정에는 둘을 함께 맡는 스위�
 
 {{/release.asksHelp}}## 모은 기록 삭제하기
 
-[나의 한 해](/stats) 맨 아래의 **Delete my statistics**(내 통계 삭제)를 누르거나, 런처의 {{^release.asksHelp}}**Portal 계정**{{/release.asksHelp}}{{#release.asksHelp}}**계정**{{/release.asksHelp}} 설정에서 **내 통계 제거**를 누르세요. 지금까지 모은 모든 해의 기록이 지워지고, 되돌릴 수 없어요.{{#release.asksHelp}} Portal 개선에 참여하며 보낸 것도 함께 지워져요. 참여를 켜 둔 동안에는 런처가 곧 어떤 PC를 쓰는지 다시 보내요.{{/release.asksHelp}} 새 기록을 남길지는 스위치가 정하니, 기록을 멈추려면 스위치도 꺼 두세요.
+[계정 페이지](/account)의 **Your data**(내 데이터)에서 **Delete my statistics**(내 통계 삭제)를 누르거나, 런처의 {{^release.asksHelp}}**Portal 계정**{{/release.asksHelp}}{{#release.asksHelp}}**계정**{{/release.asksHelp}} 설정에서 **내 통계 제거**를 누르세요. 지금까지 모은 모든 해의 기록이 지워지고, 되돌릴 수 없어요.{{#release.asksHelp}} Portal 개선에 참여하며 보낸 것도 함께 지워져요. 참여를 켜 둔 동안에는 런처가 곧 어떤 PC를 쓰는지 다시 보내요.{{/release.asksHelp}} 새 기록을 남길지는 스위치가 정하니, 기록을 멈추려면 스위치도 꺼 두세요.
 
 계정 전체를 삭제하면 통계도 함께 지워져요. [계정 데이터 다운로드 또는 삭제](/help/account-data)를 참고하세요.

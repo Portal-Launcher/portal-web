@@ -152,9 +152,7 @@ export function collections({ call, me, reload, counted }) {
         ),
         card(
           "Made by curators",
-          got.curators.length
-            ? `${got.curators.length === 1 ? "One person has" : `${got.curators.length} people have`} the Curator badge: ${got.curators.map((p) => p.name).join(", ")}. You can change everything here.`
-            : "Nobody has the Curator badge yet. Give it on somebody's page under People.",
+          `Every admin can make their own under Collections on their account page. Anybody else needs the Curator badge, which you give on their page under People.${got.curators.length ? ` Now: ${new Intl.ListFormat("en").format(got.curators.map((p) => p.name))}.` : ""} You can change everything here.`,
           theirs.length ? made.el : null,
         ),
       ].filter(Boolean),

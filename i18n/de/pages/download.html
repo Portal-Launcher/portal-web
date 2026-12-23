@@ -1,4 +1,4 @@
-source: 3effda92
+source: 61755e89
 title: Download
 seo: Portal Launcher: kostenloser Minecraft-Launcher, Download
 ld: app
@@ -29,7 +29,7 @@ css: pages
 <ol class="dl__steps">
 <li class="on-win"><strong>Öffne die Datei.</strong> Portal wird nur für dich installiert. Fehlt deinem PC die Visual-C++-Laufzeit von Microsoft, holt der Installer sie, und dieser Teil fragt vielleicht nach einem Administrator.</li>
 {{^config.signed}}<li class="on-win"><strong>Windows warnt dich vielleicht.</strong> Drück auf <em>Weitere Informationen</em> und dann auf <em>Trotzdem ausführen</em>. Das liegt daran, dass der Installer noch nicht codesigniert ist. <a class="link" href="/help/check-your-download">Prüf ihn selbst</a></li>{{/config.signed}}
-{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Wähl, was er speichert.</strong> Mit einem Portal-Konto speichert der Launcher Spielstatistiken, um dir dein Jahr zu zeigen. Der Installer sagt es dir, und unter „Optionen“ ist der Schalter, um sie auszuschalten. <a class="link" href="/privacy#statistics">Was gespeichert wird</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Wähl, was er speichert.</strong> Mit einem Portal-Konto speichert der Launcher Spielstatistiken für dein Profil. Der Installer sagt es dir, und unter „Optionen“ ist der Schalter, um sie auszuschalten. <a class="link" href="/privacy#statistics">Was gespeichert wird</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>Öffne das Disk-Image.</strong> Zieh <em>Portal Launcher</em> in <em>Programme</em>.</li>
 <li class="on-mac"><strong>macOS fragt beim ersten Mal nach.</strong> Portal ist noch nicht von Apple notarisiert, deshalb sagt macOS, dass es die App nicht überprüfen kann. Drück auf <em>Fertig</em>, öffne die <em>Systemeinstellungen</em>, dann <em>Datenschutz &amp; Sicherheit</em>, und drück neben Portal Launcher auf <em>Dennoch öffnen</em>. Unter macOS 13 und 14 klickst du stattdessen bei gedrückter Ctrl-Taste auf die App und wählst <em>Öffnen</em>. <a class="link" href="/help/install#on-a-mac">Schritt für Schritt</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="on-linux"><strong>Mach sie ausführbar.</strong> Öffne in deinem Dateimanager die <em>Eigenschaften</em> der Datei und erlaube, sie als Programm auszuführen, oder führ <code>chmod +x {{release.appimage.name}}</code> aus.</li>

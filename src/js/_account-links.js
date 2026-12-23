@@ -153,7 +153,7 @@ export function accounts({ mine, again, shown, change, settle }) {
     );
     li.classList.toggle("is-off", !one.on);
     // signing in there again brings what was added to it since. A channel that came by its title alone, which others can use
-    // too, gets its @name that way, and with it the check mark
+    // too, gets its @name that way
     const title = one.site === "youtube" && !one.name.startsWith("@"),
       way = (mine.connect ?? []).find((w) => w.at === one.site && (title || missing(w).length)),
       again =
@@ -164,7 +164,7 @@ export function accounts({ mine, again, shown, change, settle }) {
             class: "acc__again",
             type: "button",
             title: title
-              ? "Sign in to YouTube, and your profile shows your @name with a check mark. Others can use the same title."
+              ? "Sign in to YouTube, and your profile shows your @name. Others can use the same title."
               : `Finds ${names(missing(way))}, if you connected them on ${site}.`,
           },
           title ? "Show your @name" : "Check for new accounts",

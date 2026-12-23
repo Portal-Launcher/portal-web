@@ -42,11 +42,11 @@ If a link ran out, the page offers **Get a code** instead.
 |---|---|---|
 | **Friend requests** | Anybody who knows your name can ask to be your friend. | Requests are held out of sight, and the sender is not told. They appear if you turn this back on. |
 | **Show friends what I'm doing** | Friends see when you are online and what you are playing. | Friends do not see that. |
-| **Play statistics** | Portal keeps a record of when and what you play, for your year in review. This is how a new account starts. | Nothing is recorded. |
+| **Play statistics** | Portal keeps a record of when and what you play. The hours and numbers on your profile come from it. This is how a new account starts. | Nothing is recorded. |
 {{#release.asksHelp}}| **Help make Portal better** | Portal sends which features you use, what kind of PC you have, and how games start and crash. | None of that is sent, and what was sent before is deleted. This is how it stays until you say yes. |
 | **Name my processor and graphics card** | Your PC's details include those names, such as AMD Ryzen 7 5800X. | The names are not sent, and those sent before are deleted. |
 {{/release.asksHelp}}
-Turning **Play statistics** off stops the recording. What was gathered so far is kept until you delete it. See [Your year](/help/your-year).
+Turning **Play statistics** off stops the recording. What was gathered so far is kept until you delete it. See [Play statistics](/help/play-statistics).
 
 ## Modrinth
 

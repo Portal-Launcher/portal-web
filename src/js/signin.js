@@ -7,7 +7,7 @@ import { microsoftSignIn, titleOf } from "./_microsoft.js";
 // keep the first address; a ticket works once and for one minute, so that copy is worthless.
 const ticket = new URLSearchParams(location.hash.slice(1)).get("ticket");
 // Where to go once signed in. Only this site's own signed-in pages, so the address cannot send anybody elsewhere.
-const PLACES = ["/account", "/admin", "/stats"];
+const PLACES = ["/account", "/admin", ...(YEAR ? ["/stats"] : [])];
 const asked = new URLSearchParams(location.search).get("next");
 const next = PLACES.includes(asked) ? asked : "/account";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);

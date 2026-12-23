@@ -1,4 +1,4 @@
-source: cce76ddb
+source: 30b78975
 title: Portalをインストール
 seo: Portal LauncherをWindows、Mac、Linuxに入れる方法
 section: はじめに
@@ -11,7 +11,7 @@ PortalはWindows 10とWindows 11{{#release.dmg}}、macOS 13以降{{/release.dmg}
 
 1. [インストーラーをダウンロード]({{release.web}})します。小さなファイルで、インストールしながら最新のPortalを取得します。すべてを1つのファイルにまとめたものがよければ、[フルインストーラー]({{release.setup.url}})（{{release.setupSize}}）を使います。
 2. ファイルを開きます。{{^config.signed}}Windowsが**WindowsによってPCが保護されました**という青い画面を出すことがあります。**詳細情報**を押してから、**実行**を押します。{{/config.signed}}
-3. **Portalをインストール**を押すか、先に**オプション**を開きます。オプションでは、別のフォルダーやバージョンを選んだり{{^release.asksStatistics}}、デスクトップにショートカットを追加したりできます{{/release.asksStatistics}}{{#release.asksStatistics}}、デスクトップにショートカットを追加したり、**プレイ統計**をオフにしたりできます。プレイ統計は、1年の振り返りを見せるためにPortalアカウントが保存するものです{{/release.asksStatistics}}。どちらの場合も、インストーラーはPortalを`modrinth://`と`curseforge://`のリンクを開くアプリにします。
+3. **Portalをインストール**を押すか、先に**オプション**を開きます。オプションでは、別のフォルダーやバージョンを選んだり{{^release.asksStatistics}}、デスクトップにショートカットを追加したりできます{{/release.asksStatistics}}{{#release.asksStatistics}}、デスクトップにショートカットを追加したり、**プレイ統計**をオフにしたりできます。プレイ統計は、プロフィールのためにPortalアカウントが保存するものです{{/release.asksStatistics}}。どちらの場合も、インストーラーはPortalを`modrinth://`と`curseforge://`のリンクを開くアプリにします。
 4. 終わると、Portalがスタートメニューに入っています。
 
 {{^config.signed}}> **なぜ警告が出るのか。** Portalのインストーラーにはまだコード署名がなく、Windowsは署名のないファイルすべてに警告を出します。信用するより確かめたい場合は、[ダウンロードを確認](/help/check-your-download)を見てください。{{#config.signPath}}署名をどう行うかは[コード署名ポリシー](/code-signing)に書いてあります。{{/config.signPath}}

@@ -1,4 +1,4 @@
-source: cce76ddb
+source: 30b78975
 title: Portal installieren
 seo: Portal Launcher auf Windows, Mac und Linux installieren
 section: Leg los
@@ -11,7 +11,7 @@ Portal läuft unter Windows 10 und Windows 11{{#release.dmg}}, unter macOS 13 od
 
 1. [Lad den Installer herunter]({{release.web}}). Er ist klein und holt beim Installieren das neueste Portal. Willst du stattdessen alles in einer Datei, nimm den [vollständigen Installer]({{release.setup.url}}) ({{release.setupSize}}).
 2. Öffne die Datei.{{^config.signed}} Windows zeigt vielleicht ein blaues Fenster mit **Der Computer wurde durch Windows geschützt**. Drück **Weitere Informationen** und dann **Trotzdem ausführen**.{{/config.signed}}
-3. Drück **Portal installieren** oder zuerst **Optionen**. In den Optionen kannst du einen anderen Ordner oder eine andere Version wählen{{^release.asksStatistics}} und eine Desktopverknüpfung hinzufügen{{/release.asksStatistics}}{{#release.asksStatistics}}, eine Desktopverknüpfung hinzufügen und **Spielstatistiken** ausschalten, die ein Portal-Konto speichert, um dir dein Jahr zu zeigen{{/release.asksStatistics}}. So oder so macht der Installer Portal zu der App, die `modrinth://`- und `curseforge://`-Links öffnet.
+3. Drück **Portal installieren** oder zuerst **Optionen**. In den Optionen kannst du einen anderen Ordner oder eine andere Version wählen{{^release.asksStatistics}} und eine Desktopverknüpfung hinzufügen{{/release.asksStatistics}}{{#release.asksStatistics}}, eine Desktopverknüpfung hinzufügen und **Spielstatistiken** ausschalten, die ein Portal-Konto für dein Profil speichert{{/release.asksStatistics}}. So oder so macht der Installer Portal zu der App, die `modrinth://`- und `curseforge://`-Links öffnet.
 4. Wenn er fertig ist, findest du Portal in deinem Startmenü.
 
 {{^config.signed}}> **Warum die Warnung?** Der Installer von Portal ist noch nicht codesigniert, und Windows warnt vor jeder unsignierten Datei. Wenn du lieber prüfst als vertraust, siehe [Deinen Download prüfen](/help/check-your-download).{{#config.signPath}} Wie das Signieren ablaufen wird, steht in der [Richtlinie zur Codesignierung](/code-signing).{{/config.signPath}}

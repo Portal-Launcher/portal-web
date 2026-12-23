@@ -1,4 +1,4 @@
-source: 3effda92
+source: 61755e89
 title: Скачать
 seo: Скачать Portal Launcher: бесплатный лаунчер Minecraft
 ld: app
@@ -29,7 +29,7 @@ css: pages
 <ol class="dl__steps">
 <li class="on-win"><strong>Откройте файл.</strong> Portal устанавливается только для вас. Если на ПК нет среды выполнения Visual C++ от Microsoft, установщик скачает её, и на этом шаге могут понадобиться права администратора.</li>
 {{^config.signed}}<li class="on-win"><strong>Windows может предупредить.</strong> Нажмите <em>Подробнее</em>, затем <em>Выполнить в любом случае</em>. Это потому, что установщик пока не подписан. <a class="link" href="/help/check-your-download">Проверьте его сами</a></li>{{/config.signed}}
-{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Выберите, что сохранять.</strong> С учётной записью Portal лаунчер ведёт игровую статистику, чтобы показать вам итоги года. Установщик об этом говорит, а в его настройках есть переключатель, чтобы её отключить. <a class="link" href="/privacy#statistics">Что сохраняется</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Выберите, что сохранять.</strong> С учётной записью Portal лаунчер ведёт игровую статистику для вашего профиля. Установщик об этом говорит, а в его настройках есть переключатель, чтобы её отключить. <a class="link" href="/privacy#statistics">Что сохраняется</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>Откройте образ диска.</strong> Перетащите <em>Portal Launcher</em> в папку <em>Программы</em>.</li>
 <li class="on-mac"><strong>В первый раз macOS спросит.</strong> Apple пока не заверила Portal, поэтому macOS сообщает, что не может его проверить. Нажмите <em>Готово</em>, откройте <em>Системные настройки</em>, затем <em>Конфиденциальность и безопасность</em> и нажмите <em>Всё равно открыть</em> рядом с Portal Launcher. В macOS 13 и 14 вместо этого щёлкните приложение, удерживая Control, и выберите <em>Открыть</em>. <a class="link" href="/help/install#on-a-mac">Пошагово</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="on-linux"><strong>Разрешите запуск.</strong> В файловом менеджере откройте <em>Свойства</em> файла и разрешите запускать его как программу или выполните <code>chmod +x {{release.appimage.name}}</code>.</li>
