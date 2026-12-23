@@ -1,7 +1,8 @@
 // The log: what admins changed, and every look at one person. Nobody can remove an entry.
 import { shaped } from "./_api.js";
 import { clock, h, hold } from "./_dom.js";
-import { choose, count, empty, part, who } from "./_admin-kit.js";
+import { nameOf } from "./_admin-badges.js";
+import { choose, count, date, empty, part, who } from "./_admin-kit.js";
 import { face } from "./_face.js";
 
 // What each line means. A change is always written down; a look at one person once an hour, and those have a list of
@@ -26,6 +27,15 @@ export const ACTIONS = {
   review_mute: "Stopped from writing reviews:",
   maker_give: "Named as maker:",
   maker_take: "No longer a maker:",
+  words_keep: "Kept the profile text of",
+  words_clear: "Removed the profile text of",
+  words_again: "Took back a decision about the profile text of",
+  words_close: "Closed reports about a profile text that was gone already:",
+  mute: "Stopped from writing on their profile:",
+  unmute: "May write on their profile again:",
+  badge_give: "Gave a badge:",
+  badge_take: "Took back a badge:",
+  badge_rule: "Changed who has a badge for being early:",
   search: "Searched for",
   inspect: "Looked into the account of",
   "stats.view": "Looked at the statistics of",
@@ -73,6 +83,12 @@ export function log({ call, meet, known, note }) {
       ];
     if (a.action === "search" && !ID.test(a.target)) return [what, h("span", { class: "as-written" }, `“${a.target}”`)];
     const [first, ...rest] = a.target.split(" ");
+    // a badge, then whose it is, or the day accounts have to be older than
+    if (a.action.startsWith("badge_")) {
+      const [to] = rest,
+        whom = ID.test(to) ? account(to) : Number(to) ? `accounts from before ${date(Number(to))}` : "nobody";
+      return about ? [what.replace(/:$/, ""), nameOf(first)] : [what, nameOf(first), h("span", { class: "muted" }, whom)];
+    }
     if (ID.test(first)) return [what, account(first), rest.length ? h("span", { class: "muted" }, rest.join(" ")) : null];
     return [what, h("span", { class: "as-written" }, a.target)];
   }

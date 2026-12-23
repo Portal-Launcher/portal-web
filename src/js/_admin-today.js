@@ -17,7 +17,7 @@ import {
   movedShare,
   people,
   playing,
-  row,
+  card,
   say,
   share,
   short,
@@ -27,6 +27,8 @@ import { about, failure, limits } from "./_admin-service.js";
 import { shaped } from "./_api.js";
 import { gameName, losing, rated, release as byRelease, since as reach } from "./_admin-hardware.js";
 import { h } from "./_dom.js";
+import { bust } from "./_figure.js";
+import { pic } from "./_packs.js";
 
 const TO = { friends: "World open to friends", ask: "World open, asks first", list: "World open to chosen friends" };
 // everybody here now, with the world they have open: those in a game first, then those who opened a world
@@ -40,14 +42,37 @@ export async function here(call) {
   list.sort((a, b) => (b.state === "playing") - (a.state === "playing") || !!b.world - !!a.world || a.name.localeCompare(b.name));
   return { online: list, worlds, total: total ?? online.length, open: open ?? worlds.length };
 }
-export const hereRow = (p) => {
-  const g = playing(p.game);
-  return row(p, {
-    words: p.state === "playing" ? (g ? [g[0], h("small", {}, g[1])] : "In a game") : "In the launcher",
+export const hereCard = (p, has) => {
+  const g = p.state === "playing" ? (playing(p.game) ?? ["In a game"]) : ["In the launcher"];
+  return card(p, {
+    words: g[0],
+    more: g[1],
     tags: [p.world && TO[p.world.audience], p.hidden && "Appears offline to friends"],
-    side: lasting(p.since),
+    side: `Here ${lasting(p.since)}`,
+    has,
   });
 };
+// everybody who is here, side by side in Portal's own valley: those in a game first, as many as there is room for
+const CROWD = 7;
+function crowd(list) {
+  return h(
+    "div",
+    { class: "crowd__all" },
+    list.slice(0, CROWD).map((p) => {
+      const g = playing(p.game);
+      return h(
+        "a",
+        {
+          class: "crowd__one",
+          href: `#person/${p.id}`,
+          title: p.state === "playing" ? `${p.name}: ${g ? g[0] : "in a game"}` : `${p.name}: in the launcher`,
+        },
+        bust(p),
+        h("span", { class: "as-written" }, p.name),
+      );
+    }),
+  );
+}
 
 const VERDICT = (way) =>
   way > 0
@@ -57,14 +82,26 @@ const VERDICT = (way) =>
       : [way ? "No clear difference yet" : "About the same as before", ""];
 
 export function today({ call, box, swap, title, figures, waits, badge }) {
-  const saying = h("p", { class: "saying" }),
+  const saying = h("p", { class: "crowd__say" }),
+    lot = h("div", { class: "crowd__lot" }),
+    front = h(
+      "section",
+      { class: "crowd", "aria-label": "Online now" },
+      h(
+        "div",
+        { class: "crowd__back", "aria-hidden": "true" },
+        pic(`/valley/dusk.avif?v=${FILES.valley?.["dusk.avif"] ?? ""}`, "", { eager: true }),
+      ),
+      h("div", { class: "crowd__words" }, saying),
+      lot,
+    ),
     needs = h("div", { class: "needs" }),
-    folk = h("section", { class: "bit" }),
     release = h("section", { class: "card release", hidden: true }),
     month = h("section", { class: "bit" });
   let o = null,
     asked = 0;
-  box.append(saying, h("div", { class: "today" }, h("div", {}, needs, folk), release), month);
+  let stood = "";
+  box.append(front, h("div", { class: "today" }, h("div", {}, needs), release), month);
 
   async function live() {
     const [over, now, days] = await Promise.all([
@@ -77,24 +114,33 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     ]);
     o = over;
     const inGame = now.total <= now.online.length ? now.online.filter((p) => p.state === "playing").length : o.playing;
+    const n = now.total,
+      words = !n
+        ? "Nobody is here right now"
+        : inGame === n
+          ? n === 1
+            ? "is playing"
+            : "are playing"
+          : `${n === 1 ? "is" : "are"} here${inGame ? `, ${count(inGame)} playing` : ""}`;
     swap(
       saying,
-      ...(now.total
-        ? say`${people(now.total)} ${words(now.total === 1 ? "is" : "are")} online${words(!inGame ? "" : inGame === now.total ? (inGame === 1 ? " and playing" : ", all of them playing") : ", ")}${inGame && inGame < now.total ? count(inGame) : words("")}${words(inGame && inGame < now.total ? " playing" : "")}. `
-        : ["Nobody is online right now. "]),
-      ...(days
-        ? say`${people(days.get(iso(Date.now())) ?? 0)} opened Portal ${words(daySince() ? `since ${daySince()}` : "so far today")}, ${count(days.get(iso(Date.now() - DAY)) ?? 0)} in the day before that.`
-        : []),
+      h("strong", {}, n ? h("b", {}, count(n)) : null, n ? ` ${n === 1 ? "person" : "people"} ${words}` : words),
+      days &&
+        h(
+          "span",
+          {},
+          `${people(days.get(iso(Date.now())) ?? 0)} opened Portal ${daySince() ? `since ${daySince()}` : "so far today"}, ${count(days.get(iso(Date.now() - DAY)) ?? 0)} in the day before that.`,
+        ),
+      n ? h("a", { class: "btn btn--sm", href: "#people/online" }, "See who is online") : null,
     );
     badge("people", now.total, "online");
-    swap(
-      folk,
-      h("h2", {}, "Online now"),
-      now.online.length
-        ? h("ul", { class: "prows" }, now.online.slice(0, 8).map(hereRow))
-        : empty("When somebody opens Portal, they show here."),
-      now.total > 8 && h("a", { class: "link", href: "#people/online" }, `See all ${count(now.total)}`),
-    );
+    // the same people as half a minute ago stay as they are, instead of being drawn again
+    const all = now.online
+      .slice(0, CROWD)
+      .map((p) => p.id + p.state)
+      .join();
+    if (all !== stood) lot.replaceChildren(crowd(now.online));
+    stood = all;
   }
   // What somebody has to look at, the most pressing first. Each line says what it means and goes where it is dealt with.
   async function wants() {
