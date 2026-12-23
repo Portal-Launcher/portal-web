@@ -1,4 +1,4 @@
-source: 2bc2e4a6
+source: 373771a6
 title: Mundos e backups
 seo: Backup e restauração de mundos no Portal Launcher
 section: Seu jogo
@@ -65,3 +65,9 @@ Um mundo não pode ser excluído enquanto o jogo está com ele aberto.
 **Abrir pasta** no menu de um mundo vai direto para ela. Como os backups ficam dentro da instância, excluir a instância também os exclui. Para ter uma cópia a salvo disso, [exporte a instância](/help/export-and-import) com os mundos dela, ou copie os zips de backup para outro lugar.
 
 **Configurações**, depois **Armazenamento**, mostra quanto espaço todos os seus backups ocupam.
+{{#config.accounts}}{{#config.sharedWorlds}}
+
+## Compartilhar um mundo com amigos
+
+Os amigos podem se revezar num mesmo mundo, sem servidor. Veja [Manter um mundo com amigos](/help/shared-worlds).
+{{/config.sharedWorlds}}{{/config.accounts}}

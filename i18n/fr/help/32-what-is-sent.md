@@ -1,4 +1,4 @@
-source: 45e97cd5
+source: e95eced4
 title: Ce que Portal envoie, et à qui
 seo: Ce que Portal Launcher envoie, et à qui
 section: Aide et sécurité
@@ -48,7 +48,8 @@ Une fois Minecraft lancé, le jeu et ses mods établissent leurs propres connexi
 | Une adresse que vous donnez | Cette adresse | Quand vous ajoutez un skin depuis un lien, ou créez une instance depuis un lien. |
 | Modrinth | `api.modrinth.com` | Si le [Boost d’exécution](/help/runtime-boost) est activé pour une instance : demander quels mods de performance conviennent, et les télécharger. |
 | Discord, sur votre propre PC | Aucune adresse | Seulement si vous activez **Montrer sur Discord que je joue**. Portal communique avec l’app Discord de votre PC, pas avec les serveurs de Discord. |
-| Mojang | `launchercontent.mojang.com` | Pendant la configuration du premier démarrage : l’image de la dernière version de Minecraft, tirée des notes de mise à jour de Mojang. |
+{{#config.googleDrive}}| Google | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` | Si vous connectez Google Drive : vous connecter, et y garder les mondes que vous partagez. Aussi quand vous récupérez un monde partagé dans le Drive d’un ami. |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | Pendant la configuration du premier démarrage : l’image de la dernière version de Minecraft, tirée des notes de mise à jour de Mojang. |
 | Microsoft | `aka.ms` | Pendant l’installation, si **Visual Studio Runtime** est coché : l’installateur télécharge le runtime Visual C++ de Microsoft. |
 
 La [fenêtre classique](/help/find-your-way#the-classic-window) a quelques fonctions que la fenêtre principale n’a pas. Si vous les y utilisez, Portal contacte aussi Imgur (`api.imgur.com`) pour envoyer une capture d’écran, et Feed The Beast, ATLauncher et Technic (`api.feed-the-beast.com`, `dist.creeper.host`, `api.atlauncher.com`, `download.nodecdn.net`, `api.technicpack.net`) pour parcourir et installer leurs packs.
@@ -93,7 +94,8 @@ Votre [compte Portal](/help/portal-account) est hébergé sur un service propre 
 | Les amis | Vos amis, demandes et blocages. Les invitations sont gardées 30 minutes, et les invitations à un pack 7 jours. |
 | Ce que voient vos amis | Si vous êtes en ligne et à quoi vous jouez, sauf si vous désactivez **Show friends what I'm doing** (Montrer à mes amis ce que je fais). |
 | Un monde ouvert | Qu’un monde est ouvert et qui le rejoint, seulement tant qu’il est ouvert. Portal ne détient aucune adresse pour ce monde, et le jeu lui-même ne passe pas par Portal. |
-| Ce que vous synchronisez | Les paramètres et les listes que vous choisissez de garder identiques entre vos PC. |
+{{#config.sharedWorlds}}| Les mondes que vous continuez ensemble | Le nom du monde et sa version de Minecraft, qui peut le rejoindre ou le continuer, qui l’a ouvert, et qui a fait les 200 derniers enregistrements et quand. Quels PC en ont une copie, sous forme de mots aléatoires. Jamais le monde. Voir [Continuer un monde ensemble](/help/shared-worlds). |
+{{/config.sharedWorlds}}| Ce que vous synchronisez | Les paramètres et les listes que vous choisissez de garder identiques entre vos PC. |
 | Modrinth | Si vous l’associez : votre ID et votre nom Modrinth. La connexion sert une seule fois à demander à Modrinth à qui elle appartient, et n’est pas gardée. |
 | Avis | Ce que vous avez répondu, votre texte, qui peut le lire, combien de temps vous aviez joué et sur quelle version. Une réponse que personne ne peut lire est gardée aussi, car elle compte dans la note. Les avis que vous avez marqués comme utiles ou signalés sont gardés, et ne sont pas montrés aux autres. |
 | Créateurs que vous suivez | La liste, pour qu’elle soit la même sur tous vos PC. |

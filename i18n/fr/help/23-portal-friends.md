@@ -1,4 +1,4 @@
-source: 50f3f7f8
+source: dad22388
 title: Demandes d’ami et confidentialité
 seo: Demandes d’ami, confidentialité et blocage - Portal
 section: Comptes et amis
@@ -61,4 +61,6 @@ Un monde est fermé jusqu’à ce que la personne qui l’héberge l’ouvre dan
 - Comme la connexion est directe, vous pouvez voir l’adresse IP l’un de l’autre, comme dans tout jeu auquel on joue sans serveur entre les deux. Le launcher vous le dit avant la première fois.
 - Fermer le monde, quitter le jeu, retirer un ami ou le bloquer lui coupe l’accès immédiatement.
 
-Certains réseaux n’autorisent pas de connexion directe. Le launcher peut alors utiliser un relais géré par Cloudflare pour la faire passer.
+Certains réseaux n’autorisent pas de connexion directe. Le launcher peut alors utiliser un relais géré par Cloudflare pour la faire passer.{{#config.sharedWorlds}}
+
+Le monde d’un ami n’est ouvert que tant que cet ami joue. Pour continuer à jouer en son absence, voir [Continuer un monde ensemble](/help/shared-worlds).{{/config.sharedWorlds}}

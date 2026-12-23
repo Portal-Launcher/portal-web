@@ -1,4 +1,4 @@
-source: 45e97cd5
+source: e95eced4
 title: Portalが送るものと送り先
 seo: Portal Launcherが送るものと送り先
 section: ヘルプと安全
@@ -48,7 +48,8 @@ Minecraftが起動した後は、ゲームとそのModが独自に通信しま�
 | 自分で指定したアドレス | そのアドレス | リンクからスキンを追加するときや、リンクから起動構成を作るとき。 |
 | Modrinth | `api.modrinth.com` | 起動構成で[ランタイムブースト](/help/runtime-boost)がオンの場合：合うパフォーマンス系Modの問い合わせとダウンロード。 |
 | 自分のPC上のDiscord | アドレスなし | **プレイ中であることをDiscordに表示**をオンにした場合だけ。PortalはPC上のDiscordアプリと通信し、Discordのサーバーとは通信しません。 |
-| Mojang | `launchercontent.mojang.com` | 初回セットアップのとき：Mojangのパッチノートにある、最新のMinecraftバージョンの画像。 |
+{{#config.googleDrive}}| Google | `accounts.google.com`、`oauth2.googleapis.com`、`www.googleapis.com` | Google Driveと連携した場合：サインインと、共有するワールドのDriveへの保存。フレンドのDriveから共有ワールドを取得するときも通信します。 |
+{{/config.googleDrive}}| Mojang | `launchercontent.mojang.com` | 初回セットアップのとき：Mojangのパッチノートにある、最新のMinecraftバージョンの画像。 |
 | Microsoft | `aka.ms` | セットアップで**Visual Studio Runtime**を選んでいる場合：インストーラーがMicrosoftのVisual C++ランタイムをダウンロードします。 |
 
 [クラシックウィンドウ](/help/find-your-way#the-classic-window)には、メインのウィンドウにない機能がいくつかあります。そこでそれらを使うと、PortalはスクリーンショットのアップロードのためにImgur（`api.imgur.com`）と、パックの閲覧とインストールのためにFeed The Beast、ATLauncher、Technic（`api.feed-the-beast.com`、`dist.creeper.host`、`api.atlauncher.com`、`download.nodecdn.net`、`api.technicpack.net`）とも通信します。
@@ -93,7 +94,8 @@ Portalがパスワードを見ることはありません。サインインは�
 | フレンド | フレンド、申請、ブロック。招待は30分間、パックへの招待は7日間保存されます。 |
 | フレンドに見えるもの | オンラインかどうかと、何をプレイしているか。**Show friends what I'm doing**（フレンドに自分の状況を表示）をオフにすれば伝わりません。 |
 | 公開中のワールド | ワールドが公開中であることと、誰が参加しようとしているか。公開している間だけです。Portalはそのワールドのアドレスを持たず、ゲーム自体がPortalを経由することもありません。 |
-| 同期するもの | PC間でそろえておくよう選んだ設定と一覧。 |
+{{#config.sharedWorlds}}| みんなで続けるワールド | ワールドの名前とMinecraftのバージョン、誰が参加または続きをプレイできるか、誰が開いているか、直近200回の保存を誰がいつ行ったか。どのPCにコピーがあるかは、ランダムな語として保存します。ワールドそのものは決して保存しません。[ワールドをみんなで続ける](/help/shared-worlds)をご覧ください。 |
+{{/config.sharedWorlds}}| 同期するもの | PC間でそろえておくよう選んだ設定と一覧。 |
 | Modrinth | 連携した場合：ModrinthのIDと名前。サインイン情報は、それが誰のものかをModrinthに尋ねるために一度だけ使い、保存しません。 |
 | レビュー | あなたの回答、書いた文章、誰が読めるか、そのときまでのプレイ時間とバージョン。誰にも読めない回答も、評価に数えられるので保存されます。役に立ったと印を付けたレビューや報告したレビューも保存されますが、ほかの人には表示されません。 |
 | フォローしている作者 | そのリスト。すべてのPCで同じになるようにするためです。 |

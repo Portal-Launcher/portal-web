@@ -1,4 +1,4 @@
-source: c2ecc9d2
+source: 04447ce3
 title: 계정 데이터 다운로드하거나 삭제하기
 seo: Portal Launcher 데이터 다운로드하거나 삭제하기
 section: 도움말과 안전
@@ -41,7 +41,9 @@ needs: accounts
 
 - **내 Minecraft 계정.** Microsoft와 Mojang의 것이라서 Portal이 바꿀 수 없어요.
 - **내 인스턴스와 세계.** 내 PC에 있는 파일이에요. 이것들도 지우고 싶다면 [Portal 업데이트하거나 제거하기](/help/update-or-remove)를 보세요.
-- **내 Modrinth 계정.** Modrinth의 친구와 공유 팩은 Modrinth가 보관해요. 계정 페이지에서 Modrinth 연결을 끊으면 Portal이 내 Modrinth ID와 이름을 잊고, Modrinth 자체에서는 아무것도 바뀌지 않아요.
+{{#config.sharedWorlds}}- **공유한 세계의 사본.** 세계를 이어서 플레이할 수 있던 친구의 PC에는 사본이 그대로 남아요.
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **내 Google Drive에 있는 세계.** 직접 삭제할 때까지 거기에 남아요. 계정을 삭제하기 전에, 연결했던 PC마다 런처에서 **삭제하고 연결 끊기**로 Google Drive 연결을 끊으세요. 또는 Google Drive에서 ‘Portal shared worlds’ 폴더를 직접 삭제하세요. 이건 계정을 삭제한 뒤에도 할 수 있어요.
+{{/config.googleDrive}}- **내 Modrinth 계정.** Modrinth의 친구와 공유 팩은 Modrinth가 보관해요. 계정 페이지에서 Modrinth 연결을 끊으면 Portal이 내 Modrinth ID와 이름을 잊고, Modrinth 자체에서는 아무것도 바뀌지 않아요.
 
 ## 더 작은 방법
 

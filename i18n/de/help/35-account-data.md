@@ -1,4 +1,4 @@
-source: c2ecc9d2
+source: 04447ce3
 title: Deine Kontodaten herunterladen oder löschen
 seo: Deine Portal-Launcher-Daten herunterladen oder löschen
 section: Hilfe und Sicherheit
@@ -41,7 +41,9 @@ Das entfernt deine Freunde, deine synchronisierten Einstellungen und deine Stati
 
 - **Dein Minecraft-Konto.** Es gehört Microsoft und Mojang, und Portal kann es nicht ändern.
 - **Deine Instanzen und Welten.** Sie sind Dateien auf deinem PC. Siehe [Portal aktualisieren oder entfernen](/help/update-or-remove), wenn die auch weg sollen.
-- **Dein Modrinth-Konto.** Freunde und geteilte Pakete auf Modrinth speichert Modrinth. Wenn du Modrinth auf deiner Kontoseite trennst, vergisst Portal deine Modrinth-ID und deinen Namen, und auf Modrinth selbst ändert sich nichts.
+{{#config.sharedWorlds}}- **Kopien von Welten, die du geteilt hast.** Freunde, die eine Welt weiterspielen durften, behalten die Kopie auf ihrem PC.
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **Welten in deinem Google Drive.** Sie bleiben dort, bis du sie löschst. Trenn Google Drive, bevor du das Konto löschst, im Launcher mit **Löschen und trennen**, auf jedem PC, den du verbunden hast. Oder lösch den Ordner „Portal shared worlds“ in Google Drive selbst, das geht auch danach noch.
+{{/config.googleDrive}}- **Dein Modrinth-Konto.** Freunde und geteilte Pakete auf Modrinth speichert Modrinth. Wenn du Modrinth auf deiner Kontoseite trennst, vergisst Portal deine Modrinth-ID und deinen Namen, und auf Modrinth selbst ändert sich nichts.
 
 ## Kleinere Schritte
 
