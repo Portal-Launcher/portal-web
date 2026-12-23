@@ -1,151 +1,50 @@
-/* The opening story. One stage stays put behind it, the parts scroll over it like any page. */
-.tale { position: relative; background: #0b0911; isolation: isolate; }
-.tale__stage { position: absolute; inset: 0 0 auto; height: 100svh; overflow: clip; z-index: 0; }
-.tale__still, .tale__still img, .tale__valley, .tale__people { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tale__still img { object-fit: cover; object-position: 66% 50%; }
-.js .tale:not(.is-plain) .tale__still { display: none; }
-.is-plain .tale__stage, html:not(.js) .tale__stage { position: sticky; inset: auto; top: 0; }
-.is-plain .tale__beats, html:not(.js) .tale__beats { margin-top: -100svh; }
-.is-plain .tale__still::after, html:not(.js) .tale__still::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 6 14 / .86), rgb(8 6 14 / .5)); }
-.tale__valley { opacity: 0; }
-.tale__ruler { position: absolute; top: 0; width: 0; height: 100svh; visibility: hidden; }
-.tale__people, .tale__tags { visibility: hidden; pointer-events: none; }
-.js .tale:not(.is-plain) .tale__stage { position: sticky; inset: auto; top: 0; height: 100vh; height: 100lvh; }
-.is-live .tale__valley { opacity: 1; }
-.is-live .tale__tags { visibility: visible; }
-.js .tale:not(.is-plain) .tale__beats { margin-top: -100vh; margin-top: -100lvh; }
-.tale__beats { position: relative; z-index: 1; }
-.step__portal { position: absolute; z-index: 2; max-width: none; image-rendering: pixelated; opacity: 0; transition: opacity 600ms var(--ease-strong); pointer-events: none; }
-.step__portal.is-live { opacity: 1; }
-/* the end of the story comes apart into the page, in the same dither the portal is drawn with */
-.tale::after { content: ""; position: absolute; z-index: 2; inset: auto 0 -1px; height: 168px; background: var(--window); mask: url(/static/dither-top.png) bottom / 48px 168px repeat-x, linear-gradient(#000 0 0) bottom / 100% 9px no-repeat; pointer-events: none; }
-:root[data-theme="light"] .tale::after { background: #f3f0f8; }
-
-.beat { position: relative; }
-.beat__in { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--bar) + 20px) var(--gutter) 44px; width: 100%; max-width: var(--wrap); margin-inline: auto; }
-.beat__in > * { width: 100%; max-width: min(540px, 43vw); }
-.beat__in h2 { max-width: min(680px, 47vw); font-size: clamp(44px, min(5.6vw, 10.5vh), 104px); line-height: .98; text-shadow: 0 2px 34px rgb(7 4 14 / .55); }
-.beat__in .lead { margin-top: 20px; color: #ddd5ec; text-shadow: 0 1px 18px rgb(7 4 14 / .8); }
-/* morning is bright: the words carry their own shadow instead of a dark patch behind them */
-.beat--dawn h2 { text-shadow: 0 2px 3px rgb(16 22 58 / .55), 0 0 26px rgb(16 22 58 / .6); } .beat--dawn .beat__in .lead { color: #fff; font-weight: 500; text-shadow: 0 1px 2px rgb(12 16 44 / .9), 0 0 10px rgb(12 16 44 / .75), 0 0 22px rgb(12 16 44 / .6); }
-.beat__fine { margin-top: 18px; font-size: 14.5px; line-height: 1.55; color: var(--muted); text-shadow: 0 1px 12px rgb(7 4 14 / .9); }
-/* the four who are in, along the foot of the window, in the order their houses stand */
-@media (min-width: 861px) {
-  .beat--join .beat__in { justify-content: flex-start; padding-top: max(calc(var(--bar) + 40px), 15vh); }
-  .beat__in > .piece--rows { margin-top: auto; max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .piece--rows [data-friend="4"] { order: 1; } .piece--rows [data-friend="3"] { order: 2; } .piece--rows [data-friend="2"] { order: 3; }
-}
-/* the morning stays bright: only the air behind the words is a deeper blue */
-.beat--dawn .beat__in::before { content: ""; position: absolute; z-index: -1; left: -14vw; top: 50%; width: 74vw; height: 88vh; transform: translateY(-50%); background: radial-gradient(closest-side, rgb(18 28 66 / .3), rgb(20 32 74 / .2) 52%, transparent); pointer-events: none; }
-.beat--push h2 { font-size: calc(var(--fit-push, 1) * clamp(36px, min(4.2vw, 8vh), 78px)); line-height: 1.02; }
-/* how long each part holds; words taller than the window scroll through it first (--tall, _night.js) */
-.beat { --hold: 100vh; } .beat--open { --hold: 135vh; } .beat--home { --hold: 100vh; } .beat--play { --hold: 114vh; } .beat--join { --hold: 112vh; }
-.beat--whole { --hold: 40vh; } .beat--push { --hold: 118vh; } .beat--crash { --hold: 118vh; } .beat--dawn { --hold: 150vh; }
-.js .tale:not(.is-plain) .beat { height: calc(var(--hold) + max(0px, var(--tall, 0px) - 100vh)); }
-.js .tale:not(.is-plain) .beat__in { top: min(0px, 100vh - var(--tall, 0px)); }
-.beat--whole .beat__in { min-height: 0; padding: 0; }
-.is-live .beat:not(.beat--open) .beat__in { opacity: 0; }
-/* a press on a lit house has to reach the house */
-.beat, .beat__in { pointer-events: none; } .beat__in > * { pointer-events: auto; }
-.tale.is-window { cursor: pointer; }
-/* before the paintings are here, the first of them, small; if the graphics card lets go, the night and every word until it is back */
-.tale__first { display: none; position: absolute; inset: 0; background: url(/img/valley-first-960.avif) 66% 50% / cover; } .tale:is(.is-early, .is-arriving) .tale__first { display: block; } .tale.is-arriving .tale__first { opacity: 0; transition: opacity 800ms var(--ease); @starting-style { opacity: 1; } } .tale.is-early .step__portal { visibility: hidden; }
-.tale.is-lost .tale__still { display: block !important; } .tale.is-lost :is(.tale__valley, .tale__people, .tale__tags, .step__portal) { visibility: hidden !important; } .tale.is-lost .beat__in { opacity: 1 !important; visibility: visible !important; }
-/* a browser that cannot draw the valley gets it as a picture for each part of the night, and nothing that would not answer */
-.is-plain .tale__stage, html:not(.js) .tale__stage { display: none; } .is-plain .tale__beats, html:not(.js) .tale__beats { margin-top: 0; }
-.is-plain .beat, html:not(.js) .beat { --time: url(/valley/sunset.avif); isolation: isolate; }
-.is-plain .beat::before, html:not(.js) .beat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(8 6 14 / .84), rgb(8 6 14 / .5) 55%, rgb(8 6 14 / .12)), var(--time) 66% 50% / cover; }
-.is-plain .beat--home, html:not(.js) .beat--home { --time: url(/valley/dusk.avif); }
-.is-plain :is(.beat--play, .beat--join, .beat--push, .beat--crash), html:not(.js) :is(.beat--play, .beat--join, .beat--push, .beat--crash) { --time: url(/img/valley-night-1600.avif); }
-.is-plain .beat--play, html:not(.js) .beat--play { --time: url(/img/valley-you-1600.avif); }
-.is-plain .beat--crash, html:not(.js) .beat--crash { --time: url(/img/valley-without-1600.avif); }
-.is-plain .beat--dawn, html:not(.js) .beat--dawn { --time: url(/valley/dawn.avif); }
-.is-plain .beat--whole, html:not(.js) .beat--whole { display: none; }
-.is-plain :is(.only-live, .piece__press, .step__sound, .dress__pick), html:not(.js) :is(.only-live, .piece__press, .step__sound, .dress__pick) { display: none; }
-
-.step__copy { justify-content: center; }
+/* The way in. With motion: a tall track with one stage that stays put while you scroll through it.
+   Without: the portal, then the window under it, like any page. */
+.step { position: relative; background: #0b0911; }
+.step__stage { position: relative; overflow: clip; display: flex; flex-direction: column-reverse; }
+.step__back { position: relative; z-index: 3; padding: 0 var(--gutter) 72px; background: var(--window); }
+.step__shot { border-radius: var(--r-md); overflow: hidden; box-shadow: 0 0 0 1px rgb(199 173 255 / .16), var(--shade); max-width: 1216px; margin-inline: auto; }
+.step__shot img { width: 100%; }
+.step__world, .step__line { display: none; }
+.step__copy { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: calc(var(--bar) + 16px) var(--gutter) 40px; max-width: var(--wrap); margin-inline: auto; width: 100%; }
 .step__copy > * { max-width: min(620px, 46vw); }
 .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(64px, min(11.4vw, 21vh), 196px)); line-height: .94; margin-left: -.02em; }
 /* what Portal is, in plain words, over the big line: the first thing a newcomer reads */
 .step__copy .lead { margin-top: 26px; color: var(--muted); }
 .step__go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-/* the page has a score; this says so where somebody will see it */
-.step__sound { position: absolute; z-index: 3; right: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); top: calc(100svh - 66px); color: #d8cfe8; } .step__sound .icon { color: var(--accent-text); }
-.step__sound .on, .step__sound[aria-pressed="true"] .off { display: none; } .step__sound[aria-pressed="true"] .on { display: inline; }
 .step__meta { margin-top: 20px; font-size: 14px; color: var(--dim); }
+.step__portal { position: absolute; z-index: 2; max-width: none; image-rendering: pixelated; opacity: 0; transition: opacity 600ms var(--ease-strong); pointer-events: none; }
+.step__portal.is-live { opacity: 1; }
 
-/* a piece of the launcher, held up in front of the valley */
-.piece { position: relative; margin-top: 30px; border-radius: var(--r-md); overflow: hidden; background: #0b0911; box-shadow: 0 0 0 1px rgb(199 173 255 / .18), 0 24px 60px rgb(3 1 8 / .6); }
-.piece img { width: 100%; }
-.piece__press { position: absolute; border-radius: 7px; cursor: pointer; transition: box-shadow var(--fast) var(--ease), background-color var(--fast) var(--ease), transform var(--press) var(--ease); }
-.piece__press:hover { background: rgb(255 255 255 / .14); }
-.piece__press:active { transform: scale(.98); background: rgb(0 0 0 / .18); }
-.piece__press::before { content: ""; position: absolute; inset: -8px; }
-.piece--play .piece__press { left: 4.7%; top: 80.7%; width: 36.3%; height: 12.1%; border-radius: 9px; }
-.piece--push .piece__press { left: 72.6%; top: 61.8%; width: 24.4%; height: 26.5%; }
-.piece--crash .piece__press { left: 18.7%; top: 67%; width: 38.8%; height: 19.4%; }
-/* it asks once, softly, while the light it belongs to is still off */
-.tale:not(.is-playing) .piece--play .piece__press, .tale:not(.is-pushed) .piece--push .piece__press, .tale:not(.is-fixed) .piece--crash .piece__press { box-shadow: 0 0 0 1px rgb(255 255 255 / .28), 0 0 34px rgb(180 108 255 / .55); }
-.tale[data-pressing="play"] .piece--play .piece__press, .tale[data-pressing="push"] .piece--push .piece__press, .tale[data-pressing="fix"] .piece--crash .piece__press { transform: scale(.98); background: rgb(0 0 0 / .26); box-shadow: 0 0 0 2px rgb(255 255 255 / .8); }
-/* what the launcher shows once it is done */
-.piece__after { position: absolute; inset: 0; opacity: 0; transition: opacity 260ms var(--ease); }
-.is-playing .piece--play .piece__after, .is-pushed .piece--push .piece__after, .is-fixed .piece--crash .piece__after { opacity: 1; }
-/* where one card takes the place of the other, the one the keyboard is on stays in sight */
-.is-live.is-pushed .piece--push .piece__one:has(:focus-visible) { opacity: 1; } .is-live.is-pushed .piece--push:has(.piece__one :focus-visible) .piece__two { opacity: var(--stacked, 1); }
-.piece__press[aria-pressed="true"] { cursor: default; background: none; box-shadow: none; transform: none; }
-/* the heading has the moment to itself first */
-.is-live .beat--crash .piece, .is-live .beat--crash .lead, .is-live .beat--crash .beat__fine { opacity: 0; transform: translateY(10px); transition: opacity 360ms var(--ease-strong), transform 360ms var(--ease-strong); }
-.is-live.is-explained .beat--crash :is(.piece, .lead, .beat__fine) { opacity: 1; transform: none; }
-/* whose screen it is */
-.whose { display: flex; align-items: center; gap: 9px; margin: 0 0 8px; font: 500 14px/1.3 var(--mono); color: #fff; text-shadow: 0 1px 10px rgb(7 4 14 / .9); }
-.face { width: 22px; height: 22px; border-radius: 4px; background: var(--skin) -22px -22px / 176px 176px; image-rendering: pixelated; } .face--you { --skin: url(/skins/makena.png); } .face--novaa { --skin: url(/skins/ari.png); }
-/* one row for each friend who is in: no list waiting to be filled */
-.piece--rows { background: none; box-shadow: none; overflow: visible; display: grid; gap: 6px; }
-.piece--rows > div { border-radius: 9px; overflow: hidden; background: #0b0911; box-shadow: 0 0 0 1px rgb(199 173 255 / .16), 0 14px 34px rgb(3 1 8 / .45); opacity: 0; transform: translateY(8px); transition: opacity 320ms var(--ease-strong), transform 320ms var(--ease-strong); }
-.piece--rows > .is-on, .tale:not(.is-live) .piece--rows > div { opacity: 1; transform: none; }
-.piece--push { display: grid; overflow: visible; background: none; box-shadow: none; }
-.piece__card { position: relative; border-radius: var(--r-md); overflow: hidden; background: #13101b; box-shadow: 0 0 0 1px rgb(199 173 255 / .18), 0 24px 60px rgb(3 1 8 / .6); }
-.piece__two { margin: 14px -34px 0 34px; opacity: 0; transform: translateY(14px); transition: opacity 380ms var(--ease-strong), transform 380ms var(--ease-strong); }
-.is-pushed .piece__two, .tale:not(.is-live) .piece__two { opacity: 1; transform: none; }
-
-/* a name over a house, the way the game writes one over a player */
-.tag { position: absolute; left: 0; top: 0; padding: 3px 9px 4px; font: 500 14px/1.3 var(--mono); color: #fff; background: rgb(0 0 0 / .42); white-space: nowrap; opacity: 0; transition: opacity 260ms var(--ease); will-change: transform; }
-.tag.is-on { opacity: 1; } .tag.is-on.is-away { opacity: .62; } .tag.is-new { color: #ffe3a3; }
-
-.dress__pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-.dress__pick button { width: 48px; height: 48px; border-radius: var(--r); overflow: hidden; background: var(--raised); box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--fast) var(--ease), transform var(--press) var(--ease); }
-.dress__pick button:hover { box-shadow: 0 0 0 2px var(--line-strong); }
-.dress__pick button:active { transform: scale(.92); }
-.dress__pick [aria-checked="true"], .dress__pick [aria-checked="true"]:hover { box-shadow: 0 0 0 2px var(--window), 0 0 0 4px var(--ring); }
-.dress__pick canvas { width: 100%; height: 100%; image-rendering: pixelated; }
-
+.step.is-track { height: 330vh; }
+.is-track .step__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; display: block; }
+/* under the portal here: the opening is drawn over the world and eats its way to it */
+.is-track .step__back { position: absolute; inset: 0; z-index: 1; padding: 0; visibility: hidden; background: var(--window); }
+.is-track .step__back.is-shown { visibility: visible; }
+.is-track .step__shot, .is-track .step__world img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; margin: 0; will-change: transform; }
+.is-track .step__shot { width: 1440px; height: 900px; }
+.is-track .step__world { display: block; position: absolute; inset: 0; overflow: hidden; will-change: opacity; }
+.is-track .step__world img { width: 1194px; height: 672px; }
+.is-track .step__copy { position: absolute; inset: 0; height: 100svh; will-change: transform, opacity; }
+.is-track .step__line { display: block; position: absolute; z-index: 3; left: var(--gutter); bottom: 9vh; opacity: 0; color: #fff; text-shadow: 0 2px 30px rgb(20 5 20 / .5); pointer-events: none; }
 @media (max-width: 860px) {
-  .step__copy { justify-content: flex-end; padding-bottom: 66px; } .step__meta .wide { display: none; }
-  .beat__in > *, .beat__in h2 { max-width: 100%; }
+  .step__copy { justify-content: flex-end; padding-bottom: 34px; }
+  .step__copy > * { max-width: 100%; }
   /* small enough that the portal above keeps the top half of the window */
   .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(50px, 14.5vw, 104px)); }
   .step__copy .lead { margin-top: 14px; font-size: 15.5px; line-height: 1.5; }
   .step__go { margin-top: 22px; }
   .step__go .btn { flex: 1 1 auto; }
   .step__meta { margin-top: 14px; font-size: 13px; }
+  .step.is-track { height: 290vh; }
   /* the warning is on the download page too, and a phone is not where Portal is installed */
   .step__warn { display: none; }
-  /* words over the sky, the launcher over the grass, the houses between them */
-  .beat:not(.beat--open) .beat__in { justify-content: flex-start; padding-top: calc(var(--bar) + 24px); padding-bottom: 26px; }
-  .beat:not(.beat--open) h2 { font-size: clamp(38px, 11.4vw, 68px); }
-  .beat:not(.beat--open) .lead { margin-top: 12px; font-size: 16px; line-height: 1.45; }
-  .beat .piece { margin-top: auto; }
-  .beat .piece ~ .beat__fine { margin-top: 12px; font-size: 13px; }
-  /* the look over the whole village is a slow one: a thumb crosses a short part in one go */
-  .beat--whole { --hold: 80vh; }
-  /* one screen at a time: your friend's takes the place of yours */
-  .piece--push > div { grid-area: 1 / 1; align-self: end; transition: opacity 320ms var(--ease); } .piece__two { margin: 0; } .piece--push { --stacked: 0; } .is-live.is-pushed .piece__one { opacity: 0; } .tale:not(.is-live) .piece--push > div { grid-area: auto; }
   .last { align-items: flex-end; min-height: 100svh; padding-bottom: 60px; }  .last__in > * { max-width: 100%; }
-  .dress__pick { margin-top: 18px; gap: 6px; flex-wrap: nowrap; max-width: 420px; }
-  .dress__pick button { flex: 1 1 0; width: auto; height: auto; aspect-ratio: 1; }
-  .step__sound { top: calc(100svh - 58px); right: auto; left: calc(var(--gutter) - 18px); }
-  .beat--dawn .beat__in::before { left: 0; top: 0; width: 100%; height: 56%; transform: none; background: linear-gradient(transparent, rgb(18 28 66 / .32) 26%, rgb(20 32 74 / .24) 62%, transparent); }
 }
+/* The track is as tall as the largest window (100lvh), so the line over the world is placed from the bottom
+   of the smallest (100svh): on a phone with its toolbars showing, it is then on screen and over the picture. */
+.is-track .step__line { bottom: calc(100lvh - 100svh + 9svh); }
+@media (max-width: 860px) { .is-track .step__line { bottom: calc(100lvh - 100svh + 16svh); } }
 
 .tour { padding-block: clamp(90px, 15vh, 190px) clamp(80px, 12vh, 150px); }
 .tour__head, .looks__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 60px; align-items: end; }
@@ -259,6 +158,7 @@
 /* nothing to choose from until the script fills these */
 [role="radiogroup"]:empty { display: none; }
 /* the line over the world gets a soft dark of its own, whatever the picture has behind it */
+.is-track .step__line::before { content: ""; position: absolute; inset: -60px -90px; z-index: -1; background: radial-gradient(closest-side, rgb(12 5 16 / .5), transparent); }
 @media (max-width: 900px) { .mods__shot { mask-image: linear-gradient(90deg, #000 82%, transparent); } .mods__shot img { width: 160vw; } }
 /* A short window: the opening's words draw smaller and sit closer, so they still fit and the opening still plays. */
 @media (max-height: 640px) {
@@ -266,12 +166,8 @@
   .step__copy .lead { margin-top: 14px; }
   .step__go { margin-top: 18px; } .step__meta { margin-top: 12px; }
 }
-/* a phone with its bars showing: two of the friends are enough, so the houses stay in sight */
-@media (max-width: 860px) and (max-height: 740px) { .piece--rows > :nth-child(n + 3), .beat--crash .beat__fine { display: none; } }
 @media (max-width: 860px) and (max-height: 700px) {
-  /* the bar has the same switch */
-  .step__sound { display: none; }
-  .step__copy { padding-bottom: 20px; }
+  .step__copy { padding-bottom: 20px; } .step__copy .step__meta .wide { display: none; }
   .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(38px, min(22vw, 10vh), 130px)); }
   .step__copy .lead { margin-top: 8px; font-size: 14.5px; line-height: 1.42; }
   .step__go { gap: 8px; } .step__go .btn { padding-block: 12px; }
@@ -301,34 +197,26 @@
 /* The opening is tall from the first layout, before its script has run, so the pictures under it are
    not near enough to the window to be fetched with the first screen. Where it turns out not to run
    (no WebGL, a window it does not fit) the script marks it plain and it takes its own height. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .step:not(.is-plain) { height: 330vh; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .js .step:not(.is-plain) { height: 290vh; }
+}
+/* the back of the opening, drawn once unseen so its layers exist before anybody scrolls */
+.is-track .step__back.is-warm:not(.is-shown) { visibility: visible; opacity: .002; }
 /* sections far down the page are not laid out or painted until they come near */
 /* (not on a phone or tablet: Safari there moves the page when one of them turns out to be of another height) */
 @media (min-width: 861px) and (pointer: fine) { .rest, .trust { content-visibility: auto; contain-intrinsic-size: auto 760px; } }
 /* a browser that cannot draw the player keeps the room it had, and says why */
 /* the dark behind those words is a soft shadow painted once, not a blur filter the graphics card redoes on every frame */
-/* the same night behind three parts of the plain page: it stays put, so there is no seam between them */
-@media (min-width: 861px) { .is-plain .beat::before, html:not(.js) .beat::before { background-attachment: fixed; } }
-/* short windows: the same scenes, set a little smaller, so each still fits */
-@media (min-width: 861px) {
-  .beat--push h2 { font-size: calc(var(--fit-push, 1) * clamp(34px, min(3.9vw, 7.2vh), 76px)); }
-  .beat--push .beat__in { padding-bottom: 22px; } .beat--push .piece--push { margin-top: 20px; } .beat--push .beat__fine { margin-top: 14px; } .beat--push .lead { margin-top: 14px; }
-}
 @media (min-width: 861px) and (max-height: 760px) {
   .step__copy h1 { font-size: calc(var(--fit, 1) * clamp(56px, min(10vw, 17vh), 130px)); } .step__copy .lead { margin-top: 16px; font-size: 16px; line-height: 1.5; } .step__go { margin-top: 20px; } .step__copy .step__meta { margin-top: 12px; font-size: 13px; }
-  .step__copy > * { max-width: 48vw; } .beat__in { padding-top: calc(var(--bar) + 6px); padding-bottom: 20px; }
-  .beat__in h2 { font-size: clamp(38px, min(5vw, 9vh), 72px); } .beat__in .lead { margin-top: 12px; font-size: 16px; } .piece { margin-top: 18px; } .beat__fine { margin-top: 12px; font-size: 13.5px; }
+  .step__copy > * { max-width: 48vw; }
 }
 @media (max-width: 860px) {
   .home .last { padding-block: 70px 34px; align-items: flex-end; } .home .last h2 { font-size: calc(var(--fit-last, 1) * clamp(30px, 10.6vw, 92px)); white-space: nowrap; } .last .last__art { --edge: 42px; }
-  /* a tablet held upright has room to spare: the launcher's pieces keep their size */
-  .beat__in > .piece { max-width: 540px; }
 }
-/* a laptop's short window: your friend's screen takes the place of yours, as on a phone */
-@media (min-width: 861px) and (max-height: 780px) {
-  .piece--push > div { grid-area: 1 / 1; align-self: start; transition: opacity 320ms var(--ease); } .piece__two { margin: 0; } .piece--push { --stacked: 0; } .is-live.is-pushed .piece__one { opacity: 0; } .tale:not(.is-live) .piece--push > div { grid-area: auto; }
-}
-@media (min-width: 861px) and (max-height: 620px) { .is-live .beat--push .beat__fine { display: none; } }
-@media (min-width: 600px) and (max-width: 860px) { .beat__in > .piece--rows { grid-template-columns: 1fr 1fr; max-width: none; } }
 
 /* The three biggest lines are drawn for the English. A longer one in another language is drawn smaller, by as much as it
    is longer, so its words stay whole and its scene still fits the window. */
@@ -341,9 +229,7 @@ html:not([lang="en"]) .last h2 { hyphens: none; overflow-wrap: normal; }
 :root:lang(ru) { --fit: .79; --fit-push: .68; --fit-last: .88; }
 :root:lang(ja) { --fit: .93; --fit-push: .8; }
 :root:lang(zh), :root:lang(ko) { --fit: .92; }
-@media (min-width: 861px) and (max-height: 760px) { html:not([lang="en"]) .beat--push h2 { font-size: calc(var(--fit-push, 1) * clamp(38px, min(5vw, 9vh), 72px)); } }
 @media (max-width: 860px) {
   :root:lang(es) { --fit: .9; } :root:lang(pt), :root:lang(fr), :root:lang(de), :root:lang(ru), :root:lang(ja), :root:lang(zh), :root:lang(ko) { --fit: 1; }
   /* here every scene's line is one size, so the longest is set by itself */
-  html:not([lang="en"]) .beat--push h2 { font-size: calc(var(--fit-push, 1) * clamp(38px, 11.4vw, 68px)); }
 }
