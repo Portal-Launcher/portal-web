@@ -3,7 +3,7 @@
 import { ago, ask, h, hold, icon } from "./_dom.js";
 import { act, note as noteOn } from "./_account-kit.js";
 import { pic } from "./_packs.js";
-import { KIND, KINDS, coverAt, iconOf, keyOf, known, learn, nameOf, of, opened, pictureOf, poster } from "./_poster.js";
+import { KIND, KINDS, coverAt, iconOf, keyOf, known, learn, nameOf, of, opened, poster } from "./_poster.js";
 import { sorting } from "./_sort.js";
 import upload from "../icons/image.svg";
 import plus from "../icons/plus.svg";
@@ -419,22 +419,22 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     drawCovers();
     changed();
   };
+  const picturesOf = (it) => {
+    const { pictures, picture, small } = of(it);
+    return pictures?.length ? pictures : picture ? [{ full: picture, small: small || picture }] : [];
+  };
   const drawCovers = () => {
-    const found = now.items.flatMap((it) => (of(it).pictures ?? []).map((p) => ({ ...p, name: nameOf(it) }))),
+    const found = now.items.flatMap((it) => picturesOf(it).map((p) => ({ ...p, name: nameOf(it) }))),
       list = found.filter((p, i) => found.findIndex((o) => o.full === p.full) === i),
       own = now.cover && !list.some((p) => p.full === now.cover);
-    // the first tile shows this one already
-    const auto = pictureOf({ ...now, id: one.id, cover: "" }),
-      others = list.filter((p) => p.full !== auto || p.full === now.cover);
-    const shown = all ? others : others.slice(0, 11);
+    const shown = all ? list : list.slice(0, 12);
     if (!all && !own && now.cover && !shown.some((p) => p.full === now.cover))
-      shown[shown.length - 1] = others.find((p) => p.full === now.cover);
+      shown[shown.length - 1] = list.find((p) => p.full === now.cover);
     const tile = (src, on, label, run) => {
       const b = h(
         "button",
         { type: "button", class: "cur__cover", "aria-pressed": String(on), "aria-label": label, title: label },
-        pic(src || auto),
-        src ? null : h("span", {}, "Automatic"),
+        pic(src),
       );
       b.addEventListener("click", run);
       return b;
@@ -442,10 +442,11 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     const had = covers.contains(document.activeElement);
     covers.replaceChildren(
       ...(own ? [tile(coverAt(signed(now.cover)), true, "The cover it has", () => {})] : []),
-      tile("", !now.cover, "Automatic: the first picture of a project in it", () => choose("")),
       ...shown.map((p) => tile(p.small, p.full === now.cover, `A picture of ${p.name}`, () => choose(p.full))),
-      ...(others.length > shown.length ? [act(`Show all ${others.length}`, null, () => ((all = true), drawCovers()), "link")] : []),
+      ...(list.length > shown.length ? [act(`Show all ${list.length}`, null, () => ((all = true), drawCovers()), "link")] : []),
     );
+    if (!covers.childElementCount && now.items.length && now.items.every((it) => of(it).pictures))
+      covers.append(h("p", {}, "These projects have no pictures. Portal shows one of its own until you upload yours."));
     if (had) covers.querySelector('[aria-pressed="true"]')?.focus();
   };
   const up = act("Upload a picture", upload, () => put.click());
@@ -616,6 +617,10 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
         }
         if (!now.title.trim()) return (say("Give it a name first.", "bad"), title.focus());
         if (now.items.length < 3) return (say("It needs at least three projects.", "bad"), find.el.querySelector("input").focus());
+        // the first picture of a mod is seldom one for a cover, so somebody chooses it. With no picture there, Portal paints one
+        if (!now.cover) (await pictures(), drawCovers());
+        const choice = covers.querySelector(".cur__cover");
+        if (!now.cover && choice) return (say("Choose a cover first.", "bad"), choice.focus());
         if (!same(now, before) || !one.id) await store();
         const sure = await ask({
           title: `Publish "${one.title}"?`,
@@ -688,7 +693,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
         few,
         labelled("Discover page", kind),
       ),
-      part("Cover", "A picture from one of its projects, or your own.", covers, h("div", { class: "cur__up" }, up, put)),
+      part("Cover", "Choose a picture from one of its projects, or upload your own.", covers, h("div", { class: "cur__up" }, up, put)),
       one.own
         ? part(
             "Who can edit it",
