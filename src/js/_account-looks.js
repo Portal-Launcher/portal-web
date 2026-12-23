@@ -38,7 +38,7 @@ const press = (label, run, cls = "btn btn--sm") => {
 // ---- the wardrobe ----
 /** When they wore it, as exactly as the service says it to this reader. */
 export function worn(skin, rough) {
-  if (!skin.from) return "Added by hand";
+  if (!skin.from) return "From earlier";
   // the year only where it is not this one: a row of skins is read at a glance
   const year = (ms) => new Date(ms).getFullYear() !== new Date().getFullYear(),
     say = (ms) =>
