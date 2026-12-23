@@ -1,4 +1,4 @@
-source: 73dd74cf
+source: b5477379
 title: Qué envía Portal, y a quién
 seo: Qué envía Portal Launcher, y a quién
 section: Ayuda y seguridad
@@ -100,7 +100,7 @@ Tu [cuenta de Portal](/help/portal-account) vive en un servicio propio de Portal
 | Reseñas | Qué respondiste, tu texto, quién puede leerlo, cuánto habías jugado y en qué versión. Una respuesta que nadie puede leer también se guarda, porque cuenta en la valoración. A quién marcaste como útil o denunciaste se guarda, y no se muestra a otros. |
 | Creadores que sigues | La lista, para que sea la misma en todos tus PC. |
 | Tu perfil | Lo que escribiste (una descripción, el nombre que usas, tus pronombres, un lugar, lo que te gusta hacer), quién puede ver cada parte, tus [insignias](/help/badges) y cuáles de ellas muestras, los nombres, las capas y las skins que Portal ha visto, el día en que se creó tu perfil de Minecraft, que el launcher le pregunta a Minecraft, y un resumen para tus amigos: las horas totales de cada año, tus primeras veces, lo que más haces y los packs a los que más juegas. El resumen se envía como mucho cada tres días, solo mientras alguien más que tú pueda ver tu página, y nunca dice cuánto tiempo estuviste ausente. Consulta [Tu perfil](/help/your-profile). |
-| Cuentas que conectaste | Para tu perfil, solo si las conectas: el sitio, tu nombre allí y el número con el que el sitio te conoce. Si conectas Discord, también las cuentas comprobadas que vinculaste allí. El inicio de sesión se usa una vez, para preguntar de quién es la cuenta, y no se guarda. |
+| Cuentas que conectaste | Para tu perfil, solo si las conectas: el sitio, tu nombre allí y el número con el que el sitio te conoce. Si conectas Discord, también las cuentas comprobadas que vinculaste allí. El inicio de sesión se usa una vez, para preguntar de quién es la cuenta, y no se guarda. En Twitch y Bluesky, Portal también pregunta al sitio si la cuenta está verificada: cuando la conectas y, después, más o menos una vez por semana. |
 | Tu registro acumulado | Mientras las estadísticas de juego están activadas, también si no sincronizas nada: tus horas de cada mes y de cada instancia, las horas y los contadores de cada mundo, tus primeras veces y dos totales por cada PC: cuánto tiempo estuviste al teclado y cuánto ausente. Hace que tus horas totales sean correctas entre tus PC. Ningún otro jugador lo ve, y desaparece cuando eliminas tus estadísticas. |
 | Skins de tu perfil | Qué skin llevabas y desde qué día, anotado solo mientras muestras tus skins a alguien, y las más antiguas que añadiste. Portal guarda el nombre que Mojang le dio a la imagen, nunca la imagen en sí. |
 | Libros de visitas | Los mensajes que escribiste y los que hay en tu página, con el día y quién los escribió. |

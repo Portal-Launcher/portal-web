@@ -171,7 +171,11 @@ export function collections(box, { api, me, note, title }) {
     draw();
     const every = gallery(rest, { href: (one) => `#collection/${one.id}` });
     box.replaceChildren(
-      top("Collections", h("a", { class: "btn btn--primary", href: "#collection/new" }, icon(plus), "New collection")),
+      // while there is none, the way to the first one stands below, with what it is
+      top(
+        "Collections",
+        own.length || started ? h("a", { class: "btn btn--primary", href: "#collection/new" }, icon(plus), "New collection") : null,
+      ),
       h(
         "div",
         { "data-lists": "" },
