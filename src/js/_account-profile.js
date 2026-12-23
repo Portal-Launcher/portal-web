@@ -275,6 +275,13 @@ function ahead(a, b, key, them) {
   if (r < 1.95) return `${who}, by ${Math.round((r - 1) * 100)}%`;
   return `${who}, ${r < 10 ? (Math.round(r * 10) / 10).toLocaleString() : count(r)} times as ${FAR.has(key) ? "far" : key === "hours" ? "long" : "many"}`;
 }
+/** Who was there first, and by how long. `ms` is above nothing where it was you. */
+function sooner(ms, same, them) {
+  if (same) return "On the very same day";
+  const days = Math.max(1, Math.round(Math.abs(ms) / 864e5)),
+    [n, what] = days < 60 ? [days, "day"] : days < 730 ? [Math.round(days / 30.4), "month"] : [Math.round(days / 365.25), "year"];
+  return `${ms > 0 ? "You" : them}, ${n} ${what}${n === 1 ? "" : "s"} earlier`;
+}
 function tiles({ me, them }, pack) {
   const of = (side) => (pack ? { ...side.packs?.find((k) => k.key === pack) } : { seconds: side.hours?.total, stats: side.stats }),
     [a, b] = [of(me), of(them)],
@@ -290,27 +297,40 @@ function tiles({ me, them }, pack) {
       label = trait(key, 1)?.label;
     if (label && a.stats && b.stats && (x || y)) rows.push([key, label[0].toUpperCase() + label.slice(1), x, y, say(x), say(y)]);
   }
+  // the first times are only known for all of Minecraft, not for a pack
+  if (!pack)
+    for (const { key, at } of me.firsts ?? []) {
+      const other = them.firsts?.find((f) => f.key === key)?.at;
+      if (other && Object.hasOwn(FIRSTS, key)) rows.push([key, FIRSTS[key], other, at, dayOf(at), dayOf(other), true]);
+    }
   // nobody is ahead in how often they died, and a hair's breadth is nobody's either
-  const open = rows.filter((r) => r[0] !== "deaths" && !even(r[2], r[3]));
+  const open = rows.filter((r) => r[0] !== "deaths" && (r[6] ? r[4] !== r[5] : !even(r[2], r[3])));
   return { rows, mine: open.filter((r) => r[2] > r[3]).length, theirs: open.filter((r) => r[3] > r[2]).length };
 }
 const tile =
   ({ me, them }) =>
-  ([key, label, a, b, sayA, sayB]) =>
+  ([key, label, a, b, sayA, sayB, first]) =>
     h(
       "li",
-      { class: `vs${key === "hours" ? " vs--lead" : ""}` },
+      { class: `vs${key === "hours" ? " vs--lead" : first ? " vs--first" : ""}` },
+      first ? h("img", { src: `/static/firsts/${key}.webp`, alt: "", width: 44, height: 44, loading: "lazy" }) : null,
       h("h3", {}, label),
-      h("p", { class: a >= b || even(a, b) ? "is-more" : null }, face(me, "s"), h("span", { class: "sr" }, "You: "), h("b", {}, sayA)),
       h(
         "p",
-        { class: b >= a || even(a, b) ? "is-more" : null },
+        { class: a >= b || (!first && even(a, b)) ? "is-more" : null },
+        face(me, "s"),
+        h("span", { class: "sr" }, "You: "),
+        h("b", {}, sayA),
+      ),
+      h(
+        "p",
+        { class: b >= a || (!first && even(a, b)) ? "is-more" : null },
         face(them, "s"),
         h("span", { class: "sr" }, `${them.name}: `),
         h("b", {}, sayB),
       ),
-      h("i", { style: `--a:${a / (a + b)}`, "aria-hidden": "true" }),
-      h("small", {}, ahead(a, b, key, them.name)),
+      first ? null : h("i", { style: `--a:${a / (a + b)}`, "aria-hidden": "true" }),
+      h("small", {}, first ? sooner(a - b, sayA === sayB, them.name) : ahead(a, b, key, them.name)),
     );
 
 const pairOf = (...two) => {
@@ -569,6 +589,7 @@ export function profiles(box, use) {
     clear();
     const top = banner(me),
       body = h("div", { class: "pro__body" }, h("p", { class: "empty" }, "Getting your profile"));
+    top.el.classList.add("front--edit");
     box.replaceChildren(top.el, body);
     try {
       await ready();
