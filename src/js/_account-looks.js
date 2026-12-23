@@ -170,61 +170,67 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
     box.hidden = !book.open || (as && !p.guests);
     if (box.hidden) return;
     box.replaceChildren(
-      h("h2", {}, "Guest book", fresh ? h("small", {}, `${fresh} new`) : null),
-      book.lines.length
-        ? h(
-            "ul",
-            { class: "book" },
-            book.lines.map((line) =>
-              h(
-                "li",
-                {},
-                h("a", { class: "book__who", href: `#person/${line.by.id}`, tabindex: -1, "aria-hidden": "true" }, face(line.by, "s")),
+      ...[
+        h("h2", {}, "Guest book", fresh ? h("small", {}, `${fresh} new`) : null),
+        book.lines.length
+          ? h(
+              "ul",
+              { class: "book" },
+              book.lines.map((line) =>
                 h(
-                  "div",
+                  "li",
                   {},
-                  h("p", { class: "book__words", dir: "auto" }, line.words),
-                  h("small", {}, h("a", { class: "as-written", href: `#person/${line.by.id}` }, line.by.name), `, ${dayAgo(line.at)}`),
+                  h("a", { class: "book__who", href: `#person/${line.by.id}`, tabindex: -1, "aria-hidden": "true" }, face(line.by, "s")),
+                  h(
+                    "div",
+                    {},
+                    h("p", { class: "book__words", dir: "auto" }, line.words),
+                    h("small", {}, h("a", { class: "as-written", href: `#person/${line.by.id}` }, line.by.name), `, ${dayAgo(line.at)}`),
+                  ),
+                  as
+                    ? null
+                    : h(
+                        "div",
+                        { class: "book__go" },
+                        line.mayRemove
+                          ? press(
+                              "Remove",
+                              async () => show(await api(`/people/${id}/guests/${line.id}`, { method: "DELETE" })),
+                              "book__act",
+                            )
+                          : null,
+                        // your own line in their book is yours to take back, not to report
+                        self || !line.mayRemove
+                          ? press(
+                              "Report",
+                              async () => {
+                                const sent = await complain({
+                                  title: `Report what ${line.by.name} wrote?`,
+                                  shown: quoted(line.words),
+                                  after: self
+                                    ? `The line goes from your page at once, and the owner of Portal reads the report. ${line.by.name} is not told about it.`
+                                    : `The owner of Portal reads every report. ${line.by.name} is not told about it.`,
+                                  send: (why) => api(`/people/${id}/guests/${line.id}/report`, { method: "POST", body: { why } }),
+                                });
+                                if (!sent) return;
+                                note("Thank you. The report is with Portal.");
+                                show(await api(`/people/${id}/guests`));
+                              },
+                              "book__act",
+                            )
+                          : null,
+                      ),
                 ),
-                as
-                  ? null
-                  : h(
-                      "div",
-                      { class: "book__go" },
-                      line.mayRemove
-                        ? press("Remove", async () => show(await api(`/people/${id}/guests/${line.id}`, { method: "DELETE" })), "book__act")
-                        : null,
-                      // your own line in their book is yours to take back, not to report
-                      self || !line.mayRemove
-                        ? press(
-                            "Report",
-                            async () => {
-                              const sent = await complain({
-                                title: `Report what ${line.by.name} wrote?`,
-                                shown: quoted(line.words),
-                                after: self
-                                  ? `The line goes from your page at once, and the owner of Portal reads the report. ${line.by.name} is not told about it.`
-                                  : `The owner of Portal reads every report. ${line.by.name} is not told about it.`,
-                                send: (why) => api(`/people/${id}/guests/${line.id}/report`, { method: "POST", body: { why } }),
-                              });
-                              if (!sent) return;
-                              note("Thank you. The report is with Portal.");
-                              show(await api(`/people/${id}/guests`));
-                            },
-                            "book__act",
-                          )
-                        : null,
-                    ),
               ),
-            ),
-          )
-        : null,
-      h(
-        "p",
-        { class: "book__how" },
-        book.lines.length ? "" : self ? "Nobody has written in it yet. " : "Nothing written yet. ",
-        self ? "Friends write in it from Portal." : book.mayWrite ? "You can write in it from Portal." : "",
-      ),
+            )
+          : null,
+        h(
+          "p",
+          { class: "book__how" },
+          book.lines.length ? "" : self ? "Nobody has written in it yet. " : "Nothing written yet. ",
+          self ? "Friends write in it from Portal." : book.mayWrite ? "You can write in it from Portal." : "",
+        ),
+      ].filter(Boolean),
     );
   };
   // a service from before guest books, or one that is away: the page is whole without it
