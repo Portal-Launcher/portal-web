@@ -6,7 +6,7 @@ needs: accounts
 ---
 Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs.
 
-To look somebody up, open the search and type their Minecraft name. Everybody with a Minecraft account can be found, also when they never used Portal: you see their skin and cape, and can ask to be friends or follow them. What they keep to themselves stays hidden, so Portal shows the same page for somebody who hides everything and somebody who isn't here. On this website it is [your account page](/account).
+To look somebody up, open the search and type their Minecraft name. Everybody with a Minecraft account can be found, also when they never used Portal: you see their skin and cape, and can ask to be friends or follow them. What they keep to themselves stays hidden, so Portal shows the same page for somebody who hides everything and somebody who isn't here. On this website, your own profile is on [your account page](/account).
 
 ## Say who you are
 
@@ -22,7 +22,7 @@ All of it is up to you, and what you leave empty is not on your page. Other peop
 
 ## Who can see it
 
-Nobody sees your profile until you say so: Portal asks you once, on your own page. After that everything on it starts at **Friends only**. To change it, open [Settings](/account#visibility) on this website, under **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know.
+Nobody sees your profile until you say so: Portal asks you once, on your own page. After that everything on it starts at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know.
 
 What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. If you delete your Portal account and come back later, Portal asks again.
 
@@ -49,7 +49,7 @@ A badge says something true about you: that you were here when Portal was new, t
 
 [Every badge, and how to get it](/help/badges)
 
-**Staff** is for people who make or look after Portal, and everybody can see it. If somebody says they are from Portal and has no staff badge, don't believe them.
+**Portal staff** is for people who make or look after Portal, and everybody can see it. If somebody says they are from Portal and has no staff badge, don't believe them.
 
 ## Capes and names
 
@@ -59,7 +59,7 @@ Mojang no longer tells anybody which names an account had. Portal shows the ones
 
 ## When you joined
 
-Your profile can say since when you play Minecraft and since when you are on Portal. Mojang tells Portal the first only about yourself, when you are signed in, so it is there for people who use Portal and for nobody else. Who sees both is one choice, under **Edit**, and people who aren't your friends see the month and not the day.
+Your profile can say since when you play Minecraft and since when you are on Portal. Mojang tells Portal the first only about yourself, when you are signed in, so it is there for people who use Portal and for nobody else. Who sees both is one choice, under **Who sees your profile** in Settings, and people who aren't your friends see the month and not the day.
 
 ## Follow somebody
 
