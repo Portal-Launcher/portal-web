@@ -62,6 +62,6 @@ test("the page may reach what it shows", () => {
   const csp = readFileSync(new URL("../vercel.json", import.meta.url), "utf8").match(/"default-src[^"]+/)[0];
   assert.match(csp, /img-src [^;]*https:\/\/textures\.minecraft\.net/);
   assert.match(csp, /connect-src [^;]*https:\/\/api\.modrinth\.com/);
-  assert.equal(Object.keys(PARTS).length, 12);
+  assert.equal(Object.keys(PARTS).length, 13);
   assert.equal(Object.keys(LIKES).length, 10);
 });
