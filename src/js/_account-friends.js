@@ -4,7 +4,6 @@ import { api, shaped } from "./_api.js";
 import { $, $$, ago, ask, count, failed, h, hold, icon, loader } from "./_dom.js";
 import more from "../icons/ellipsis.svg";
 import check from "../icons/check.svg";
-import x from "../icons/x.svg";
 import minus from "../icons/user-minus.svg";
 import ban from "../icons/ban.svg";
 import { face } from "./_face.js";
