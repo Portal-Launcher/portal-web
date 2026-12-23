@@ -147,7 +147,6 @@ function life(p, { self, go }) {
                 h(
                   "li",
                   {},
-                  h("img", { src: `/static/firsts/${f.key}.webp`, alt: "", width: 56, height: 56, loading: "lazy" }),
                   h("span", {}, h("strong", {}, FIRSTS[f.key]), h("small", {}, p.relation === "none" ? monthOf(f.at) : dayOf(f.at))),
                 ),
               ),
@@ -313,7 +312,6 @@ const tile =
     h(
       "li",
       { class: `vs${key === "hours" ? " vs--lead" : first ? " vs--first" : ""}` },
-      first ? h("img", { src: `/static/firsts/${key}.webp`, alt: "", width: 44, height: 44, loading: "lazy" }) : null,
       h("h3", {}, label),
       h(
         "p",
