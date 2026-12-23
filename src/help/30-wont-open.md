@@ -1,4 +1,5 @@
 title: Portal will not install or open
+seo: Portal Launcher Won't Install or Open: Fixes
 section: Help and safety
 description: What to do when Windows or your antivirus blocks the installer, when nothing happens after you start Portal, or when its window does not show properly.
 keywords: virus, antivirus, defender, malware, trojan, false positive, smartscreen, blocked, unknown publisher, won't open, doesn't start, not launching, nothing happens, blank window, black screen, vcruntime140.dll, msvcp140.dll, missing dll, classic window, launcher log, white screen, wont start, doesnt open, will not start, crashing on start, closes right away

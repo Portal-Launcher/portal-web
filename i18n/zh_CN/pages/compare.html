@@ -1,0 +1,64 @@
+source: ff48f689
+title: CurseForge、Modrinth、Prism 和 Portal 对比
+seo: CurseForge、Modrinth、Prism 和 Portal 启动器对比
+crumb: guides
+published: 2026-12-18
+ld: faq app
+js: compare
+keywords: Minecraft 启动器对比, 我的世界启动器推荐, 哪个启动器好, CurseForge 和 Modrinth 哪个好, CurseForge App 和 Modrinth App 对比, Prism Launcher 对比, Modrinth App 替代, CurseForge 替代, GDLauncher, curseforge vs modrinth, prism launcher vs modrinth app, minecraft launcher comparison
+description: CurseForge、Modrinth、Prism 和 Portal 四款 Minecraft 启动器并排对比：价格、广告、Mod 来源、好友功能、共享整合包、系统和是否开源。
+lead: CurseForge App 和 Modrinth App 各自只从自己的目录安装，而且会显示广告。Prism、GDLauncher 和 Portal 从两边都能安装。其中 Portal 还能让好友之间的整合包保持一致，让他们加入你的世界，免费，也没有广告。
+group: choose
+order: 4
+card: CurseForge、Modrinth、Prism 和 Portal 对比
+say: 六款启动器，所有项目都在一张表里。
+pic: c-library
+picalt: Portal 的游戏库，里面有六个实例。
+go: /best-minecraft-launcher|我该用哪一款？
+end: 自己来看看。
+next: best-minecraft-launcher portal-vs-modrinth-app portal-vs-prism-launcher
+---
+<div class="wrap cmp">
+<h2 class="sr" id="table">六款 Minecraft 启动器并排对比</h2>
+<p class="cmp__pick" hidden><label for="rival">把 Portal 和它对比</label><select id="rival"></select></p>
+<div class="compare compare--full" role="region" aria-label="启动器并排对比" tabindex="0"><table>
+<thead><tr><th scope="col"><span class="sr">项目</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">CurseForge App</th><th scope="col">Modrinth App</th><th scope="col">Prism Launcher</th><th scope="col">GDLauncher</th><th scope="col">Minecraft Launcher</th></tr></thead>
+<tbody>
+<tr><th scope="row">价格</th><td>免费</td><td>免费</td><td>免费</td><td>免费</td><td>免费</td><td>随游戏附带</td></tr>
+<tr><th scope="row">广告</th><td>无</td><td>有，除非购买每月 $2.99 的 Premium</td><td>有，除非购买每月 $4.99 的 Modrinth+</td><td>无</td><td>一条横幅</td><td>无</td></tr>
+<tr><th scope="row">Mod 和整合包来源</th><td>Modrinth 和 CurseForge</td><td>CurseForge</td><td>Modrinth</td><td>Modrinth 和 CurseForge</td><td>Modrinth 和 CurseForge</td><td>没有内置</td></tr>
+<tr><th scope="row">其他整合包来源</th><td>FTB、ATLauncher 和 Technic，在经典窗口中</td><td>无</td><td>无</td><td>FTB、ATLauncher、Technic</td><td>未列出</td><td>无</td></tr>
+<tr><th scope="row">Mod 加载器</th><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt</td><td>Fabric、Forge、NeoForge、Quilt、LiteLoader</td><td>Fabric、Forge、NeoForge、Quilt</td><td>用各个加载器自己的安装程序</td></tr>
+<tr><th scope="row">共享整合包保持一致</th><td>是</td><td>否，只是副本</td><td>是</td><td>否，只是副本</td><td>否，只是副本</td><td>否</td></tr>
+<tr><th scope="row">好友列表</th><td>有</td><td>无</td><td>有</td><td>无</td><td>无</td><td>无</td></tr>
+{{#accounts}}<tr><th scope="row">加入好友的世界</th><td>可以，不用服务器</td><td>不可以</td><td>不可以</td><td>不可以</td><td>不可以</td><td>不可以</td></tr>
+{{/accounts}}<tr><th scope="row">运行服务器</th><td>不可以</td><td>未列出</td><td>通过 Modrinth Hosting 租用</td><td>不可以</td><td>可以</td><td>不可以</td></tr>
+<tr><th scope="row">开源</th><td>是，GPL-3.0</td><td>否</td><td>是，GPL-3.0</td><td>是，GPL-3.0</td><td>源代码可查看</td><td>否</td></tr>
+<tr><th scope="row">基岩版</th><td>不支持</td><td>不支持</td><td>不支持</td><td>不支持</td><td>不支持</td><td>支持，在 Windows 上</td></tr>
+<tr><th scope="row">支持系统</th><td>{{os.names}}</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux（部分系统上有已知问题）</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">2026 年 12 月对照各启动器自己的网站或源代码核实。“副本”可以发给好友，但之后的改动必须重新发送。</p>
+</div>
+<div class="wrap gd gd--plain"><div class="gd__main">
+<h2>哪一款适合你</h2>
+<dl class="points">
+<div><dt>选 Portal Launcher，如果</dt><dd>你和好友一起玩整合包，想同时用两个目录又不想看广告，或者想知道整合包为什么崩溃。<a class="link" href="/features">Portal 能做的一切</a></dd></div>
+<div><dt>选 CurseForge App，如果</dt><dd>你也用它来玩其他游戏。只是要玩它的 Minecraft 整合包的话，<a class="link" href="/curseforge-app-alternative">不需要这个应用</a>。</dd></div>
+<div><dt>选 Modrinth App，如果</dt><dd>你只用 Modrinth，并且喜欢它自家的启动器。它和 Portal 之间可以共享整合包。<a class="link" href="/portal-vs-modrinth-app">Portal 对比 Modrinth App</a></dd></div>
+<div><dt>选 Prism Launcher，如果</dt><dd>你喜欢经典窗口，或者想直接就能用 FTB 和 Technic 整合包。<a class="link" href="/portal-vs-prism-launcher">Portal 对比 Prism Launcher</a></dd></div>
+<div><dt>选 GDLauncher，如果</dt><dd>你想在启动器里运行服务器。<a class="link" href="/portal-vs-gdlauncher">Portal 对比 GDLauncher</a></dd></div>
+<div><dt>选 Minecraft Launcher，如果</dt><dd>你玩基岩版，或者从来不用 Mod。</dd></div>
+</dl>
+
+<h2>常见问题</h2>
+<h3>CurseForge 和 Modrinth 哪个更好？</h3>
+<p>作为目录，两个你都会想要：有些整合包和 Mod 只在其中一个上面有。作为启动器，它们各自只从自己的网站安装。Portal、Prism 和 GDLauncher 两边都能搜索。</p>
+<h3>Prism Launcher 比 Modrinth App 更好吗？</h3>
+<p>Prism 的整合包来源更多，控制更精细，而且没有广告。Modrinth App 有好友和共享整合包。Portal 基于 Prism 打造，这些全都有。<a class="link" href="/best-minecraft-launcher">按你的玩法选出最好的启动器</a></p>
+<h3>我能把整合包从一个启动器搬到另一个吗？</h3>
+<p>能。Portal 可以从十款启动器复制实例，并能把它们导出为 Modrinth 整合包、CurseForge zip 或完整副本。<a class="link" href="/help/move-in">从其他启动器搬过来</a></p>
+
+<section class="srcs"><h2 class="srcs__h">信息来源</h2>
+<p>CurseForge：<a class="link" href="https://www.curseforge.com/download/app" rel="noopener">下载页面</a>、<a class="link" href="https://www.curseforge.com/premium" rel="noopener">Premium</a>、<a class="link" href="https://support.curseforge.com/support/solutions/articles/9000198501-exporting-modpacks" rel="noopener">分享配置</a>、<a class="link" href="https://support.curseforge.com/support/solutions/articles/9000202116" rel="noopener">Mod 加载器</a>。Modrinth：<a class="link" href="https://modrinth.com/app" rel="noopener">应用</a>、<a class="link" href="https://modrinth.com/plus" rel="noopener">Modrinth+</a>、<a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">共享实例</a>、<a class="link" href="https://github.com/modrinth/code" rel="noopener">源代码</a>。Prism Launcher：<a class="link" href="https://prismlauncher.org" rel="noopener">网站</a>、<a class="link" href="https://prismlauncher.org/wiki/getting-started/download-modpacks/" rel="noopener">整合包来源</a>、<a class="link" href="https://prismlauncher.org/wiki/help-pages/loader-mods/" rel="noopener">Mod 加载器</a>。GDLauncher：<a class="link" href="https://gdlauncher.com" rel="noopener">网站</a>、<a class="link" href="https://github.com/gorilla-devs/GDLauncher-Carbon" rel="noopener">源代码</a>。Minecraft：<a class="link" href="https://www.minecraft.net/en-us/article/java-or-bedrock-edition" rel="noopener">Java 版还是基岩版</a>、Fabric 的 <a class="link" href="https://wiki.fabricmc.net/player:tutorials:install_mcl:windows" rel="noopener">Minecraft Launcher 指南</a>。</p></section>
+</div></div>

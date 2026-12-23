@@ -1,4 +1,5 @@
 title: Get new versions early
+seo: Portal Launcher Beta Channel
 section: Make it yours
 description: Switch Portal to the Beta update channel to try new features before they are finished, and switch back.
 keywords: beta, update channel, stable, preview, pre-release, early access, test version, automatic updates, how often, turn off updates

@@ -1,0 +1,62 @@
+source: f5f76206
+title: Richtlinie zur Codesignierung
+seo: Richtlinie zur Codesignierung von Portal Launcher
+changed: 2026-12-21
+keywords: Codesignierung, Code Signing, signiert, Signatur, Zertifikat, SignPath, SignPath Foundation, SmartScreen, Authenticode, Herausgeber, unbekannter Herausgeber, Genehmiger, Prüfer, Committer, Version, ist es sicher, sicher, Vertrauen
+description: Welche Dateien von Portal Launcher signiert sind, wie eine Version gebaut und signiert wird, wer jede Signierung genehmigt und was die signierten Programme senden.
+css: pages
+needs: signpath
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Richtlinie zur Codesignierung</h1>
+<p class="lead">Kostenlose Codesignierung bereitgestellt von <a class="link" href="https://about.signpath.io">SignPath.io</a>, Zertifikat von der <a class="link" href="https://signpath.org">SignPath Foundation</a>.</p>
+<p class="legal__date">Zuletzt geändert am 21. Dezember 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">Jede Änderung an dieser Seite</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<p>Eine Signatur sagt Windows, und dir, wer eine Datei gemacht hat und dass sie seitdem niemand verändert hat. Die SignPath Foundation gibt Open-Source-Projekten kostenlos ein Zertifikat, und diese Seite ist das Versprechen, das dazugehört: was Portal signiert, wie, und wer entscheidet.</p>
+{{^config.signed}}<p>Die Dateien von Portal sind noch nicht signiert. Bis eine Version signiert ist, warnt Windows, bevor es den Installer ausführt, und wie du bei einem Download sicher sein kannst: <a class="link" href="/help/check-your-download">Prüf ihn selbst</a>.</p>{{/config.signed}}
+
+<h2 id="what-is-signed">Was signiert wird</h2>
+<p>Nur die Windows-Programme, die Portal selbst baut, aus dem Quellcode in seinem <a class="link" href="https://github.com/{{config.repo}}">öffentlichen Repository</a>:</p>
+<ul>
+<li><code>PortalLauncherInstaller.exe</code>, der kleine Installer, den diese Website anbietet.</li>
+<li><code>PortalLauncher-Setup-</code><em>Version</em><code>.exe</code>, der vollständige Installer jeder Version.</li>
+<li><code>portallauncher.exe</code>, der Launcher selbst.</li>
+<li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> und <code>portallauncher_filelink.exe</code>, die Helfer daneben, die Updates einspielen und Dateiverknüpfungen einrichten.</li>
+</ul>
+{{^os.windowsOnly}}<p>Die Dateien für Mac und Linux gehören nicht dazu. Die Mac-App wird vom Build selbst signiert, nicht mit einem Zertifikat, und ist nicht von Apple notarisiert, deshalb fragt macOS einmal nach, bevor es sie öffnet. Das Linux-AppImage ist nicht signiert. Für beide sagen die Build-Provenance-Attestierung und die Prüfsummen an der Version, welcher Commit sie gebaut hat. <a class="link" href="/help/check-your-download">Deinen Download prüfen</a></p>
+{{/os.windowsOnly}}<p>Jede davon nennt Portal Launcher als Produkt und dieselbe Version wie die Version, mit der sie kommt. Der Build prüft beides, bevor irgendetwas zum Signieren geschickt wird, und bricht ab, wenn eine Datei etwas anderes sagt.</p>
+<p>Was Portal nicht selbst gemacht hat, behält die Signatur seines Herstellers oder bleibt unsigniert. Das betrifft Qt und die anderen Bibliotheken, die neben dem Launcher ausgeliefert werden, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, das Java, das Portal für jede Minecraft-Version herunterlädt, und die Visual-C++-Laufzeit von Microsoft, die Microsoft selbst signiert. Portal signiert nie Mods, Modpakete oder Minecraft. <a class="link" href="/credits">Alles, was mit Portal ausgeliefert wird</a></p>
+
+<h2 id="how-a-release-is-signed">Wie eine Version signiert wird</h2>
+<ol>
+<li>Eine Version beginnt als Tag auf einem öffentlichen Commit im Repository von Portal. Ein Tag, der nicht zur Version im Quellcode passt, bricht den Build ab.</li>
+<li>GitHub Actions baut jede Datei aus diesem Commit, auf GitHubs eigenen Rechnern. Nichts, was auf einem privaten Computer gebaut wurde, wird je signiert.</li>
+<li>Der Build schickt die Dateien als eine Signieranfrage an SignPath, direkt aus GitHub Actions.</li>
+<li>Ich prüfe die Anfrage: dass sie von einem Release-Build kommt, von einem Tag auf dem Main-Branch, von einem Commit, den ich kenne. Dann genehmige ich sie oder lehne sie ab. Jede Anfrage wird von Hand genehmigt, eine nach der anderen.</li>
+<li>SignPath signiert die Dateien mit dem Zertifikat der SignPath Foundation, und die Version erscheint mit ihnen. Jede Datei trägt weiterhin ihre Build-Provenance-Attestierung, damit du prüfen kannst, welcher Commit sie gebaut hat. <a class="link" href="/help/check-your-download">Deinen Download prüfen</a></li>
+</ol>
+
+<h2 id="team-roles">Rollen im Team</h2>
+<p>Portal wird von einer Person gemacht, deshalb habe ich jede Rolle. Falls sich das je ändert, ändert sich zuerst diese Tabelle.</p>
+<div class="table"><table>
+<thead><tr><th>Rolle</th><th>Was sie bedeutet</th><th>Wer</th></tr></thead>
+<tbody>
+<tr><td>Committer</td><td>Dürfen den Quellcode von Portal ändern, ohne dass eine andere Person die Änderung prüft.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Prüfer</td><td>Lesen jede Änderung, die jemand vorschlägt, der kein Committer ist, bevor sie übernommen werden kann.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Genehmiger</td><td>Genehmigen jede Signieranfrage, nachdem sie geprüft haben, woher sie kommt.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+</tbody></table></div>
+<p>Änderungen von allen anderen kommen als Pull Requests, und ich lese jeden vollständig, bevor er übernommen wird. Niemand sonst kann eine Signieranfrage genehmigen. <a class="link" href="/about">Über die Person, die Portal macht</a></p>
+
+<h2 id="privacy">Datenschutz</h2>
+<p>Die signierten Programme sprechen mit den Diensten, die Portal zum Funktionieren braucht: Microsoft und Mojang, um dich anzumelden und das Spiel herunterzuladen, Modrinth und CurseForge für Mods, GitHub für die eigenen Updates von Portal und der Metadatenserver von Prism Launcher für Versionslisten{{#accounts}}, dazu der eigene Kontodienst von Portal, sobald du ein Portal-Konto nutzt{{/accounts}}. <a class="link" href="/help/what-is-sent">Die vollständige Liste, und was jeder erfährt</a></p>
+{{#accounts}}<p>Mit einem Portal-Konto speichert der Launcher außerdem Spielstatistiken mit dem Konto, um dir dein Jahr zu zeigen, bis du sie ausschaltest.{{#release.asksStatistics}} Der Installer sagt das, bevor er irgendetwas installiert, und in seinen Optionen gibt es einen Schalter <strong>Spielstatistiken</strong>, um sie von Anfang an auszuschalten.{{/release.asksStatistics}} Die Einstellungen des Launchers, deine Kontoseite und dein Jahr haben denselben Schalter.</p>{{/accounts}}
+{{^accounts}}<p>Der Launcher hat keine Telemetrie. Er meldet nicht, was du tust.</p>{{/accounts}}
+<p>Alles, was gespeichert wird, warum, und wie du es entfernst, steht in der <a class="link" href="/privacy">Datenschutzerklärung</a>. Die Dienste oben haben eigene Datenschutzerklärungen, auf die diese Seite verlinkt.</p>
+
+<h2 id="removing-portal">Portal entfernen</h2>
+<p>Portal lässt sich wie jede App entfernen: Öffne in Windows die Einstellungen, dann Apps, dann Installierte Apps, und wähl neben Portal Launcher „Deinstallieren“. Auch der Installer kann es entfernen. Deine Welten und Instanzen bleiben in deinem Datenordner, bis du ihn löschst. <a class="link" href="/help/update-or-remove">Portal aktualisieren oder entfernen</a></p>
+
+<h2 id="report-a-problem">Wenn etwas nicht stimmt</h2>
+<p>Wenn du eine signierte Datei mit dem Namen von Portal findest, die nicht von dieser Website oder aus den <a class="link" href="https://github.com/{{config.repo}}/releases">GitHub-Releases</a> von Portal stammt, oder ein signiertes Portal-Programm, das etwas tut, was diese Seite nicht sagt, sag es mir: Schreib an <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a> oder nutz die private Seite <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> auf GitHub. Du kannst dich auch an die <a class="link" href="https://signpath.org">SignPath Foundation</a> wenden, deren Zertifikat es ist.</p>
+</div></div>

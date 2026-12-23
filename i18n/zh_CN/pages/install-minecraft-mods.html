@@ -1,0 +1,71 @@
+source: 8069193f
+title: 如何在 Minecraft Java 版里安装 Mod
+seo: 如何在 Minecraft Java 版里安装 Mod
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: 怎么安装 Mod, 我的世界怎么装 Mod, 我的世界模组安装教程, 模组怎么安装, Minecraft 装 Mod, 安装 Fabric, 安装 Forge, NeoForge, Quilt, mods 文件夹在哪, mods 文件夹, Mod 加载器, how to install minecraft mods
+description: 在 Minecraft: Java Edition 里安装 Mod，用启动器或手动都行：选好 Mod 加载器，对上 Minecraft 版本，再加上每个 Mod 需要的前置。
+lead: 要在 Minecraft: Java Edition 里安装 Mod，你需要一个 Mod 加载器，比如 Fabric 或 NeoForge，以及适用于这个加载器和你的 Minecraft 版本的 Mod。Portal 这样的启动器会装好加载器，并加上每个 Mod 需要的东西。手动安装的话，要运行加载器的安装程序，再把文件复制到 mods 文件夹里。
+group: mods
+order: 2
+card: 在 Minecraft Java 版里安装 Mod
+say: 选加载器，对上版本，添加 Mod。省事的办法和手动的办法都有。
+pic: c-library
+picalt: Portal 游戏库里的六个 Minecraft 实例，每个都标着 Minecraft 版本和 Mod 加载器。
+shot: c-create
+shotalt: Portal 的新建实例窗口，有名称、Minecraft 版本和一排可选的 Mod 加载器。
+go: #by-hand|手动安装
+end: 再过几分钟，你就能玩上第一个带 Mod 的世界。
+next: install-minecraft-modpacks update-minecraft-mods fix-minecraft-modpack-crash
+---
+<div class="gd">
+<h2>用启动器安装 Mod</h2>
+<ol class="steps">
+<li><strong>新建一个实例</strong>在 <a class="link" href="/download">Portal Launcher</a> 里点“新建实例”，选好 Minecraft 版本和 Mod 加载器。这是游戏的一份独立副本，所以你的其他世界都是安全的。</li>
+<li><strong>添加 Mod</strong>打开它的“内容”标签页，点“添加内容”。搜索涵盖 Modrinth 和 CurseForge，而且只显示适合你的版本和加载器的 Mod。</li>
+<li><strong>点“开始游戏”</strong>Mod 需要的东西，比如 Fabric API，已经随它一起加上了。合适的 Java 也已经下载好。</li>
+</ol>
+
+<h2>选 Fabric、Forge、NeoForge 还是 Quilt？</h2>
+<p>Mod 是针对某个加载器制作的，所以用哪个加载器，取决于你想玩的 Mod。每个 Mod 的页面都写明了它支持哪些。</p>
+<dl class="points">
+<div><dt>Fabric</dt><dd>轻量，对 Minecraft 新版本的支持来得快。很多性能 Mod 都在这里，比如 Sodium。</dd></div>
+<div><dt>NeoForge</dt><dd>面向较新 Minecraft 版本的大型内容 Mod，大多在这里。</dd></div>
+<div><dt>Forge</dt><dd>老一些的整合包和 Mod 用的是它。</dd></div>
+<div><dt>Quilt</dt><dd>和 Fabric 同源，能运行很多 Fabric 的 Mod。</dd></div>
+</dl>
+
+<h2 id="by-hand">手动安装 Mod</h2>
+<p>这个办法适用于官方的 Minecraft Launcher。</p>
+<ol class="steps">
+<li><strong>安装加载器</strong>从加载器自己的网站下载安装程序，针对你的 Minecraft 版本运行它，它就会在 Minecraft Launcher 里加上一个配置。</li>
+<li><strong>用那个配置启动一次</strong>这会生成 mods 文件夹。然后关闭游戏。</li>
+<li><strong>下载 Mod</strong>从它在 Modrinth 或 CurseForge 上的页面下载。Minecraft 版本和加载器都要对得上。</li>
+<li><strong>备齐它的前置</strong>页面上列出了它依赖的其他 Mod。在 Fabric 上，几乎总会有 Fabric API。</li>
+<li><strong>把 .jar 文件复制到 mods 文件夹</strong>不要解压它们。再次用加载器的配置启动。</li>
+</ol>
+
+<h2>Minecraft 的 mods 文件夹在哪里</h2>
+<div class="compare" role="region" aria-label="mods 文件夹的位置" tabindex="0"><table>
+<thead><tr><th scope="col">系统</th><th scope="col">官方启动器</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td><code>%APPDATA%\.minecraft\mods</code></td></tr>
+<tr><th scope="row">macOS</th><td><code>~/Library/Application Support/minecraft/mods</code></td></tr>
+<tr><th scope="row">Linux</th><td><code>~/.minecraft/mods</code></td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">在 Portal 和其他使用实例的启动器里，每个实例都有自己的 mods 文件夹。在 Portal 里你根本不用打开它：把 <code>.jar</code> 拖到 Mod 列表上就行。</p>
+
+<h2>常见问题</h2>
+<h3>为什么我的 Mod 没有出现在游戏里？</h3>
+<p>多半是你启动了原版 Minecraft，而不是加载器的配置，或者这个 Mod 是给别的加载器或版本用的。在 Forge 和 NeoForge 上，标题画面有一个“Mods”按钮，会列出已加载的 Mod。</p>
+<h3>Fabric 和 Forge 的 Mod 能一起用吗？</h3>
+<p>通常不能。每个实例选一个加载器。很多 Mod 两种版本都有。</p>
+<h3>Minecraft 的 Mod 安全吗？</h3>
+<p>Mod 是程序，所以从哪里获取很重要。用 Modrinth、CurseForge 或作者自己的页面，避开那些转载 Mod 的网站。</p>
+<h3>怎么移除 Mod？</h3>
+<p>在 Portal 里，到“内容”标签页关掉它或移除它，改变主意了就从“历史记录”里撤销。手动的话，把它的 jar 从 mods 文件夹里拿出来。来自这个 Mod 的方块和物品会从你的世界里消失，所以先备份。</p>
+<h3>光影也能这样添加吗？</h3>
+<p>差不多。光影包还需要一个光影 Mod，比如 Iris。<a class="link" href="/help/shaders-and-resource-packs">光影和资源包</a></p>
+</div>

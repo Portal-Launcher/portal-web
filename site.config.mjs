@@ -2,6 +2,10 @@
 export default {
   origin: "https://portallauncher.com",
   repo: "Portal-Launcher/PortalLauncher",
+  // The Download button's file: one address that never changes, on its own release. Its SHA-256 is written here, so
+  // the site only ever sends people to the installer that was meant: a build that goes live stops when the file at
+  // that address is another one. A new installer means a new line here, in the same change.
+  installer: { name: "PortalLauncherInstaller.exe", sha256: "fba09538fd73ad1566908c3c893ccc3a2896b68493d920cfd0eb696f037c8218" },
   // For anything that should not be said in a public issue.
   contact: "help@tinsley.dev",
   // Portal's community: questions, sharing packs, and talking to the maker.

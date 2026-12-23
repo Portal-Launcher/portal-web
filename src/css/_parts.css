@@ -22,13 +22,13 @@
 .bar__tool .face.is-head img { opacity: 1; } .bar__tool .face.is-head .face__letter { visibility: hidden; }
 .bar__tool .on { display: none; } [aria-pressed="true"] > .on { display: block; } [aria-pressed="true"] > .off { display: none; }
 .bar .btn { margin-left: 8px; }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .bar__nav a:not(.keep), .bar__tool > span:not(.face) { display: none; }
   .brand { margin-right: 4px; } .bar__nav a { padding: 0 9px; } .bar__tool { width: 38px; justify-content: center; padding: 0; height: 38px; }
   .bar .btn { margin-left: 4px; }
 }
 /* with the three tools at a size a thumb can hit, the wordmark gives way first */
-@media (max-width: 540px) { .brand span { display: none; } }
+@media (max-width: 620px) { .brand span { display: none; } }
 
 .foot { margin-top: auto; border-top: 1px solid var(--line); background: var(--sunken); color: var(--muted); font-size: 14px; }
 .foot__in { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding-block: 64px 28px; }
@@ -65,8 +65,8 @@
 .pal__row[aria-selected="true"] { background: var(--hover); outline: 2px solid var(--mark); outline-offset: -2px; }
 .pal__none { padding: 28px 12px 34px; color: var(--muted); text-align: center; }
 
-.page-head { padding-top: calc(var(--bar) + clamp(48px, 9vh, 110px)); padding-bottom: clamp(28px, 5vh, 56px); }
-.page-head .lead { margin-top: 18px; }
+.page-head { padding-top: calc(var(--bar) + clamp(28px, 4.5vh, 48px)); padding-bottom: clamp(32px, 5vh, 52px); } .page-head h1 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.06; }
+.page-head .lead { margin-top: 18px; font-size: clamp(17.5px, 1.3vw, 19px); line-height: 1.6; color: var(--read); max-width: 36em; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 6px 20px; } .foot__links a:hover { color: var(--text); }
 /* On a light page a dark world dithered into white reads as a hard checker. There it fades where it
    meets the page, and keeps the dither (over a dark strip) where one world meets the next. */
@@ -77,7 +77,14 @@
 :root[data-theme="light"] .world + .world::before { top: 0; } :root[data-theme="light"] .world:has(+ .world)::after { bottom: 0; }
 /* narrow phones: the logo keeps its size, and Download becomes its icon */
 .brand img { flex: none; }
-@media (max-width: 400px) { .bar .btn { width: 34px; padding: 0; } .bar .btn span { display: none; } .bar__nav a { padding: 0 7px; } }
+/* the arrow alone where the word has no room: every phone, and small windows */
+@media (max-width: 560px) { .bar .btn { width: 34px; padding: 0; } .bar .btn span { display: none; } }
+@media (max-width: 430px) { .bar__nav a { padding: 0 6px; } }
+/* all six links are here, and little room beside them */
+@media (min-width: 861px) and (max-width: 960px) { .bar__nav a { padding: 0 7px; } .bar__stars, .bar__tool > span:not(.face) { display: none; } }
+/* a player's name can be sixteen letters; their head says who it is until there is room for it */
+@media (min-width: 861px) and (max-width: 1040px) { .bar__tool:has(.face) > span:not(.face) { display: none; } }
+@media (max-width: 359px) { .bar__nav a[href="/guides"] { display: none; } }
 @media (max-width: 340px) { .bar__tool { width: 34px; } }
 .foot li a { padding: 7px 0; } .foot__links a { padding: 6px 0; }
 /* the footer's rule is as wide as what is in the footer */
@@ -85,7 +92,7 @@
 .foot__end::before { content: ""; position: absolute; inset: 0 var(--gutter) auto; height: 1px; background: var(--line); }
 
 /* a finger gets 44 pixels */
-@media (max-width: 760px) and (min-width: 400px) { .bar__tool { width: 44px; height: 44px; } }
+@media (max-width: 860px) and (min-width: 400px) { .bar__tool { width: 44px; height: 44px; } }
 @media (pointer: coarse) { .foot a { min-height: 44px; } }
 .foot { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 /* the footer keeps the wordmark on a phone: there is room for it there, unlike the bar */

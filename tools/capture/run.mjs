@@ -91,6 +91,11 @@ for (const file of walk(root).sort()) {
       else if (only) console.log("key hint rule did not apply:", rel, String(find));
       text = next;
     }
+    // a finished launcher starts games and nothing else, so a running one is staged here
+    if (rel === "controls/LaunchState.qml")
+      text = text.replace("instance.running === true", "(instance.running === true || instance.name === StageFriends.running)");
+    if (rel === "home/HomeHero.qml")
+      text = text.replace("hero.instance !== null && hero.instance.running", 'hero.launch.phase === "running"');
     if (rel === "onboarding/ImportPanel.qml") {
       const next = text.replace(
         "source: row.launcher.mark",

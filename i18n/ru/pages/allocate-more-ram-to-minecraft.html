@@ -1,0 +1,72 @@
+source: a891a0a1
+title: Как выделить больше памяти Minecraft
+seo: Как выделить больше оперативной памяти Minecraft
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: как выделить больше памяти майнкрафт, как выделить оперативную память майнкрафт, сколько памяти нужно майнкрафту с модами, майнкрафт не хватает памяти, outofmemoryerror, xmx, аргументы java майнкрафт, какая java нужна для майнкрафт, озу для сборки, allocate more ram to minecraft
+description: Как дать Minecraft больше памяти в официальном лаунчере, Portal, CurseForge, Modrinth и Prism, сколько нужно сборкам и какая Java подходит версии.
+lead: Чтобы выделить Minecraft больше оперативной памяти, увеличьте максимум памяти в настройках лаунчера. Игре без модов хватает 2–4 ГБ, большинству сборок нужно 4–6 ГБ, а крупным — 6–8 ГБ. Не отдавайте больше половины памяти компьютера: лишняя память игру не ускорит.
+group: fix
+order: 2
+card: Выделить Minecraft больше памяти
+say: Сколько нужно сборке и где это задать в каждом лаунчере.
+pic: c-memory
+picalt: Сведения о сборке в Portal, для неё задано 4 ГБ памяти.
+go: /help/memory-and-java|Память в Portal
+end: Или пусть число подберёт Portal.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="Сколько памяти дать Minecraft">
+<h2 id="how-much">Сколько памяти нужно Minecraft</h2>
+<table><thead><tr><th scope="col">Во что вы играете</th><th scope="col">Дайте игре</th><th scope="col">Если в компьютере</th></tr></thead><tbody>
+<tr><th scope="row">Minecraft без модов или с несколькими</th><td>2–4 ГБ</td><td>8 ГБ</td></tr>
+<tr><th scope="row">Большинство сборок</th><td>4–6 ГБ</td><td>12–16 ГБ</td></tr>
+<tr><th scope="row">Крупные сборки или большая дальность прорисовки</th><td>6–8 ГБ</td><td>16 ГБ или больше</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>Где это изменить в каждом лаунчере</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>«Настройки», Minecraft, <strong>«Память для игры».</strong> Для одной сборки: её вкладка «Настройки», раздел «Java и память». Рядом Portal показывает рекомендуемый объём.</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>Installations («Установки»), Edit («Изменить»), More options («Другие параметры»), <strong>JVM arguments («Аргументы JVM»).</strong> Замените <code>-Xmx2G</code> на <code>-Xmx4G</code>, чтобы дать 4 ГБ.</dd></div>
+<div><dt>Приложение CurseForge</dt><dd>Settings («Настройки»), Minecraft, <strong>Allocated memory («Выделенная память»).</strong> В параметрах отдельного профиля может стоять другой объём.</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings («Настройки»), Default instance options («Параметры экземпляров по умолчанию»), <strong>Memory allocated («Выделенная память»).</strong> Или настройки отдельного экземпляра.</dd></div>
+<div><dt>Prism Launcher</dt><dd>Settings («Настройки»), Java, <strong>Maximum memory allocation («Максимум памяти»).</strong> Или настройки отдельного экземпляра.</dd></div>
+</dl>
+<p class="compare__note">От версии к версии названия могут немного меняться. Декабрь 2026 года.</p>
+
+<h2>Как Portal заботится о памяти</h2>
+<dl class="points">
+<div><dt>Разумное начало</dt><dd>При первом запуске Portal выбирает осторожный объём, исходя из памяти компьютера, и показывает вам число. Для большой сборки увеличьте его, но не больше чем до половины памяти компьютера.</dd></div>
+<div><dt>Больше — тем, кому нужно</dt><dd>Задайте одной тяжёлой сборке собственный предел, а остальные не трогайте.</dd></div>
+<div><dt>Кнопка после вылета</dt><dd>Если сборке не хватило памяти, Portal так и скажет и предложит дать ей больше.</dd></div>
+<div><dt>Проверка перед игрой</dt><dd>Если столько свободной памяти на компьютере нет, Portal спросит вас и предложит запустить игру с меньшим объёмом.</dd></div>
+</dl>
+
+<h2>Памяти слишком мало или слишком много?</h2>
+<p><strong>Слишком мало:</strong> игра останавливается с <code>java.lang.OutOfMemoryError</code> или каждые несколько секунд замирает на мгновение, пока Java освобождает место.</p>
+<p><strong>Слишком много:</strong> тормозит всё остальное на компьютере или Java останавливается с сообщением «insufficient memory for the Java Runtime Environment». Уменьшите число. Не знаете, какой случай ваш? <a class="link" href="/fix-minecraft-modpack-crash#read">Вставьте журнал и посмотрите</a>.</p>
+
+<h2>Какая Java нужна каждой версии Minecraft</h2>
+<p>Нехватку памяти легко спутать с неподходящей Java: и то и другое не даёт сборке запуститься.</p>
+<div class="compare" role="region" aria-label="Java для каждой версии Minecraft" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 и новее</th><td>Java 25</td></tr>
+<tr><th scope="row">От 1.20.5 до 1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">От 1.18 до 1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17 и 1.17.1</th><td>Java 16 или новее</td></tr>
+<tr><th scope="row">1.16.5 и старше</th><td>Java 8, её же ждут и старые моды</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">По данным <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>, декабрь 2026 года. Portal сам скачивает нужную Java для каждой версии.</p>
+
+<h2>Частые вопросы</h2>
+<h3>Станет ли больше FPS, если дать Minecraft больше памяти?</h3>
+<p>Только если её не хватало. Дальше разницы не будет. Чтобы кадров стало больше, уменьшите дальность прорисовки и добавьте мод для производительности, например Sodium. <a class="link" href="/help/runtime-boost">Ускорение игры в Portal</a></p>
+<h3>Хватит ли 8 ГБ памяти для Minecraft с модами?</h3>
+<p>Для многих сборок — да. Дайте игре 3–4 ГБ и закройте на время игры браузер. Очень крупным сборкам будет тяжело.</p>
+<h3>Что значит -Xmx?</h3>
+<p>Это максимум памяти, который может занять Java. <code>-Xmx4G</code> — это 4 ГБ, а <code>-Xmx4096M</code> — столько же в мегабайтах.</p>
+</div>
