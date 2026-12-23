@@ -161,7 +161,7 @@ a.pack:hover img { scale: 1.03; }
   .front:not(.duo) .fig { mask-image: linear-gradient(#000 52%, transparent 88%); } .front--edit { padding-top: 168px; } .front--edit .fig { width: 220px; height: 240px; }
   .duo { padding-top: 0; min-height: 470px; } .duo .fig { inset: auto; left: 50%; top: 20px; width: 220px; height: 350px; margin: 0; translate: -88% 0; } .duo .fig + .fig { translate: -12% 0; }
   .duo__one { left: var(--gutter); bottom: 24px; max-width: 43cqw; } .duo__one--b { left: auto; right: var(--gutter); } .duo__one h2 { font-size: clamp(22px, calc(84cqw / var(--n)), 40px); } .duo__one p { font-size: 14px; }
-  .duo__say { font-size: 19px; } .duo__pick { width: 100%; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .vs { padding: 14px; } .vs b { font-size: 21px; } .vs--lead b { font-size: 38px; }
+  .duo__say { font-size: 19px; } .duo__pick { width: 100%; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .vs { padding: 14px; } .vs b { font-size: 21px; } .vs--first > img { top: 10px; right: 10px; width: 36px; height: 36px; } .vs--first h3 { min-height: 42px; padding-right: 40px; } .vs--first p { gap: 8px; } .vs--first .face { width: 22px; height: 22px; font-size: 12px; } .vs.vs--first b { font-size: 14.5px; white-space: nowrap; } .vs--lead b { font-size: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { .front__back img, .fig::before, .fig__me, .bust__me, .pack__pic img { transition: none; } .thing:hover { translate: none; } a.pack:hover img { scale: none; } }
 @media (forced-colors: active) { .years i { background: ButtonText; } .years .is-best i { background: Highlight; } .me__bar [aria-current="page"] { outline: 2px solid Highlight; } .vs i { forced-color-adjust: none; } }
