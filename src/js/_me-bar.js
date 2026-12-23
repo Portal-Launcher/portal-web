@@ -1,4 +1,4 @@
-// The menu of the account pages: your profile, friends, your year and settings. The same on both pages it is on.
+// The menu of the account pages: your profile, friends and settings, and your year once it is out. The same on every page it is on.
 import { signOut } from "./_api.js";
 import { $, $$, leave } from "./_dom.js";
 

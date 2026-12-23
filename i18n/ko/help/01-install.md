@@ -1,4 +1,4 @@
-source: cce76ddb
+source: 30b78975
 title: Portal 설치하기
 seo: Portal Launcher 설치 방법: Windows, Mac, Linux
 section: 시작하기
@@ -11,7 +11,7 @@ Portal은 Windows 10과 Windows 11{{#release.dmg}}, macOS 13 이상{{/release.dm
 
 1. [설치 파일을 다운로드하세요]({{release.web}}). 크기가 작고, 설치하면서 최신 Portal을 받아 와요. 모든 것을 파일 하나로 받고 싶다면 [전체 설치 파일]({{release.setup.url}})({{release.setupSize}})을 받으세요.
 2. 파일을 여세요.{{^config.signed}} Windows가 **Windows의 PC 보호**라는 파란 창을 보여 줄 수 있어요. **추가 정보**를 누른 다음 **실행**을 누르세요.{{/config.signed}}
-3. **Portal 설치**를 누르거나, 먼저 **옵션**을 누르세요. 옵션에서는 다른 폴더나 버전을 고르고{{^release.asksStatistics}} 바탕 화면 바로 가기를 추가할 수 있어요{{/release.asksStatistics}}{{#release.asksStatistics}}, 바탕 화면 바로 가기를 추가하고, **플레이 통계**를 끌 수 있어요. 플레이 통계는 Portal 계정이 나의 한 해를 보여 주려고 보관하는 기록이에요{{/release.asksStatistics}}. 어느 쪽이든 설치 파일은 `modrinth://`와 `curseforge://` 링크를 Portal이 열도록 설정해요.
+3. **Portal 설치**를 누르거나, 먼저 **옵션**을 누르세요. 옵션에서는 다른 폴더나 버전을 고르고{{^release.asksStatistics}} 바탕 화면 바로 가기를 추가할 수 있어요{{/release.asksStatistics}}{{#release.asksStatistics}}, 바탕 화면 바로 가기를 추가하고, **플레이 통계**를 끌 수 있어요. 플레이 통계는 Portal 계정이 내 프로필을 위해 보관하는 기록이에요{{/release.asksStatistics}}. 어느 쪽이든 설치 파일은 `modrinth://`와 `curseforge://` 링크를 Portal이 열도록 설정해요.
 4. 설치가 끝나면 시작 메뉴에 Portal이 있어요.
 
 {{^config.signed}}> **왜 경고가 나오나요?** Portal의 설치 파일은 아직 코드 서명이 되어 있지 않고, Windows는 서명되지 않은 모든 파일에 경고를 보여 줘요. 믿기보다 직접 확인하고 싶다면 [다운로드 확인하기](/help/check-your-download)를 참고하세요.{{#config.signPath}} 서명이 어떻게 이루어질지는 [코드 서명 정책](/code-signing)에 있어요.{{/config.signPath}}

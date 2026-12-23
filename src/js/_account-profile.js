@@ -73,14 +73,14 @@ function about(p, self) {
           l.href ? "a" : "span",
           {
             class: "about__link",
-            // a title others can use too is no proof of who this is, so it gets no mark that says so
-            title: l.title ? "This is the channel's title. Others can use the same one." : `${l.site}, checked: its owner signed in there.`,
+            // the mark is the site's own: a Partner on Twitch, a verified account on Bluesky
+            title: l.title ? "This is the channel's title. Others can use the same one." : l.verified ? `Verified on ${l.site}` : l.site,
             ...(l.href ? { href: l.href, ...away, rel: "noopener noreferrer nofollow ugc" } : {}),
           },
           siteMark(l.id),
           h("span", { class: "sr" }, `${l.site}: `),
           h("span", { dir: "auto" }, l.name),
-          l.title ? null : h("span", { class: "about__checked" }, icon(checked), h("span", { class: "sr" }, " Checked")),
+          l.verified ? h("span", { class: "about__checked" }, icon(checked), h("span", { class: "sr" }, ` Verified on ${l.site}`)) : null,
         ),
       ),
     ]
@@ -637,7 +637,7 @@ export function profiles(box, use) {
       const got = [
         life(p, {
           ...u,
-          go: you && me.prefs.stats && p.hours ? h("a", { class: "link part__go", href: "/stats" }, "See your year") : null,
+          go: YEAR && you && me.prefs.stats && p.hours ? h("a", { class: "link part__go", href: "/stats" }, "See your year") : null,
         }),
         played(p, { ...u, few: 3 }),
       ].filter(Boolean);
@@ -699,7 +699,7 @@ export function profiles(box, use) {
           h("b", {}, n),
           ` ${n === "1" ? "hour" : "hours"} in ${count(y.plays)} ${y.plays === 1 ? "session" : "sessions"}`,
         ),
-        h("a", { class: "link part__go", href: "/stats" }, "See your year"),
+        YEAR ? h("a", { class: "link part__go", href: "/stats" }, "See your year") : null,
       );
     return me.prefs.stats
       ? nothing(

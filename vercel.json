@@ -27,6 +27,21 @@
       "permanent": false
     },
     {
+      "source": "/stats",
+      "destination": "/account#settings",
+      "permanent": false
+    },
+    {
+      "source": "/help/your-year",
+      "destination": "/help/play-statistics",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|es|fr|ja|ko|pt-br|ru|zh-cn)/help/your-year",
+      "destination": "/:lang/help/play-statistics",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

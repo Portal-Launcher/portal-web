@@ -174,8 +174,9 @@ export const SITES = {
 };
 export const siteName = (site) => (Object.hasOwn(SITES, site) ? SITES[site].name : site);
 /**
- * [{id, site, name, href, title}] of what a profile links to; href is "" where there is no page to open, and `title` says
- * that a YouTube channel is known by its title alone, which others can use too.
+ * [{id, site, name, href, title, verified}] of what a profile links to; href is "" where there is no page to open, `title`
+ * says that a YouTube channel is known by its title alone, which others can use too, and `verified` that the site itself
+ * says who this is.
  */
 export const linksOf = (links) =>
   (links ?? [])
@@ -183,6 +184,7 @@ export const linksOf = (links) =>
     .map((l) => ({
       ...{ id: l.site, site: SITES[l.site].name, name: l.name, href: SITES[l.site].at(l) },
       title: l.site === "youtube" && !l.name.startsWith("@"),
+      verified: l.verified === true,
     }));
 /** The launcher's painted places, which can stand behind somebody (src/scenes; launcher/qml/Portal/controls/Scenes.qml). */
 export const SCENES = [

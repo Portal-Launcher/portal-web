@@ -1,4 +1,4 @@
-source: cce76ddb
+source: 30b78975
 title: 安装 Portal
 seo: 如何在 Windows、Mac 和 Linux 上安装 Portal
 section: 从这里开始
@@ -11,7 +11,7 @@ Portal 可以在 Windows 10 和 Windows 11{{#release.dmg}}、macOS 13 或更新�
 
 1. [下载安装程序]({{release.web}})。它很小，会在安装时获取最新的 Portal。想把一切放在一个文件里，就下载[完整安装程序]({{release.setup.url}})（{{release.setupSize}}）。
 2. 打开这个文件。{{^config.signed}}Windows 可能会显示一个蓝色窗口，写着 **Windows 已保护你的电脑**。点 **更多信息**，再点 **仍要运行**。{{/config.signed}}
-3. 点 **安装 Portal**，或者先点 **选项**。在选项里可以选择别的文件夹或版本{{^release.asksStatistics}}，以及添加桌面快捷方式{{/release.asksStatistics}}{{#release.asksStatistics}}、添加桌面快捷方式，以及关闭 **游戏统计**（Portal 账户保存它，用来为你展示你这一年）{{/release.asksStatistics}}。无论哪种方式，安装程序都会让 Portal 成为打开 `modrinth://` 和 `curseforge://` 链接的应用。
+3. 点 **安装 Portal**，或者先点 **选项**。在选项里可以选择别的文件夹或版本{{^release.asksStatistics}}，以及添加桌面快捷方式{{/release.asksStatistics}}{{#release.asksStatistics}}、添加桌面快捷方式，以及关闭 **游戏统计**（Portal 账户为你的个人资料保存它）{{/release.asksStatistics}}。无论哪种方式，安装程序都会让 Portal 成为打开 `modrinth://` 和 `curseforge://` 链接的应用。
 4. 装好后，Portal 就在你的“开始”菜单里。
 
 {{^config.signed}}> **为什么会有警告？** Portal 的安装程序还没有代码签名，而 Windows 会对每个未签名的文件发出警告。如果你宁愿检查也不愿只是相信，参见[检查你的下载](/help/check-your-download)。{{#config.signPath}}签名将如何进行，写在[代码签名政策](/code-signing)里。{{/config.signPath}}

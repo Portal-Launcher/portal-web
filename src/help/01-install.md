@@ -10,7 +10,7 @@ Portal runs on Windows 10 and Windows 11{{#release.dmg}}, on macOS 13 or newer{{
 
 1. [Download the installer]({{release.web}}). It is small, and fetches the newest Portal as it installs. To have everything in one file instead, get the [full installer]({{release.setup.url}}) ({{release.setupSize}}).
 2. Open the file.{{^config.signed}} Windows may show a blue box that says **Windows protected your PC**. Press **More info**, then **Run anyway**.{{/config.signed}}
-3. Press **Install Portal**, or **Options** first. Options let you choose another folder or version{{^release.asksStatistics}} and add a desktop shortcut{{/release.asksStatistics}}{{#release.asksStatistics}}, add a desktop shortcut, and turn off **Play statistics**, which a Portal account keeps to show you your year{{/release.asksStatistics}}. Either way, the installer makes Portal the app that opens `modrinth://` and `curseforge://` links.
+3. Press **Install Portal**, or **Options** first. Options let you choose another folder or version{{^release.asksStatistics}} and add a desktop shortcut{{/release.asksStatistics}}{{#release.asksStatistics}}, add a desktop shortcut, and turn off **Play statistics**, which a Portal account keeps for your profile{{/release.asksStatistics}}. Either way, the installer makes Portal the app that opens `modrinth://` and `curseforge://` links.
 4. When it finishes, Portal is in your Start menu.
 
 {{^config.signed}}> **Why the warning?** Portal's installer is not code signed yet, and Windows warns about every unsigned file. If you would rather check than trust, see [Check your download](/help/check-your-download).{{#config.signPath}} How signing will work is in the [Code signing policy](/code-signing).{{/config.signPath}}

@@ -1,4 +1,4 @@
-source: cce76ddb
+source: 30b78975
 title: Installer Portal
 seo: Installer Portal Launcher sur Windows, Mac et Linux
 section: Pour commencer
@@ -11,7 +11,7 @@ Portal fonctionne sous Windows 10 et Windows 11{{#release.dmg}}, sous macOS 13 o
 
 1. [Téléchargez l’installateur]({{release.web}}). Il est léger, et va chercher le Portal le plus récent pendant l’installation. Pour tout avoir dans un seul fichier, prenez plutôt l’[installateur complet]({{release.setup.url}}) ({{release.setupSize}}).
 2. Ouvrez le fichier.{{^config.signed}} Windows peut afficher un encadré bleu qui dit **Windows a protégé votre ordinateur**. Appuyez sur **Informations complémentaires**, puis sur **Exécuter quand même**.{{/config.signed}}
-3. Appuyez sur **Installer Portal**, ou d’abord sur **Options**. Les options vous permettent de choisir un autre dossier ou une autre version{{^release.asksStatistics}} et d’ajouter un raccourci sur le Bureau{{/release.asksStatistics}}{{#release.asksStatistics}}, d’ajouter un raccourci sur le Bureau, et de désactiver les **Statistiques de jeu**, qu’un compte Portal garde pour vous montrer votre année{{/release.asksStatistics}}. Dans les deux cas, l’installateur fait de Portal l’app qui ouvre les liens `modrinth://` et `curseforge://`.
+3. Appuyez sur **Installer Portal**, ou d’abord sur **Options**. Les options vous permettent de choisir un autre dossier ou une autre version{{^release.asksStatistics}} et d’ajouter un raccourci sur le Bureau{{/release.asksStatistics}}{{#release.asksStatistics}}, d’ajouter un raccourci sur le Bureau, et de désactiver les **Statistiques de jeu**, qu’un compte Portal garde pour votre profil{{/release.asksStatistics}}. Dans les deux cas, l’installateur fait de Portal l’app qui ouvre les liens `modrinth://` et `curseforge://`.
 4. Une fois l’installation terminée, Portal est dans votre menu Démarrer.
 
 {{^config.signed}}> **Pourquoi cet avertissement ?** L’installateur de Portal n’a pas encore de signature de code, et Windows avertit pour chaque fichier non signé. Si vous préférez vérifier plutôt que faire confiance, voir [Vérifier votre téléchargement](/help/check-your-download).{{#config.signPath}} La façon dont la signature fonctionnera est décrite dans la [politique de signature de code](/code-signing).{{/config.signPath}}

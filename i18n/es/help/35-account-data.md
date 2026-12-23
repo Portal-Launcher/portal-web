@@ -1,4 +1,4 @@
-source: d0397b3f
+source: 2e41d1cf
 title: Descargar o eliminar los datos de tu cuenta
 seo: Descargar o eliminar tus datos de Portal Launcher
 section: Ayuda y seguridad
@@ -22,10 +22,10 @@ Hacer esto no cambia nada. Puedes descargarlo tantas veces como quieras.
 
 Si lo que quieres borrar es el registro de lo que has jugado, no tienes que eliminar la cuenta.
 
-1. Abre [tu año](/stats).
-2. Pulsa **Delete my statistics** (Eliminar mis estadísticas) al final.
+1. Abre [la página de tu cuenta](/account) y ve a **Your data** (Tus datos).
+2. Pulsa **Delete my statistics** (Eliminar mis estadísticas).
 
-Se borran todos los años reunidos hasta ahora, junto con los días en que jugaste y las sumas de las que salieron los totales, y no se puede deshacer. Para que tampoco se registren otros nuevos, pulsa **Turn statistics off** (Desactivar las estadísticas). Consulta [Tu año](/help/your-year).{{#release.asksHelp}}
+Se borran todos los años reunidos hasta ahora, junto con los días en que jugaste y las sumas de las que salieron los totales, y no se puede deshacer. Para que tampoco se registren otros nuevos, desactiva **Play statistics** (Estadísticas de juego) en **Privacy** (Privacidad). Consulta [Estadísticas de juego](/help/play-statistics).{{#release.asksHelp}}
 
 Esto también borra lo que enviaste para ayudar a mejorar Portal. Mientras eso siga activado, tu launcher vuelve a enviar poco después qué tipo de PC tienes. Para borrar solo eso, desactiva **Help make Portal better** (Ayudar a mejorar Portal) en la página de tu cuenta: lo que se envió se elimina de inmediato.{{/release.asksHelp}}
 

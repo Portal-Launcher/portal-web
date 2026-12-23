@@ -1,12 +1,12 @@
-source: 37e007ab
-title: Seu ano: estatísticas de jogo
+source: 6a4b9b12
+title: Estatísticas de jogo
 seo: Suas estatísticas do Minecraft no Portal Launcher
 section: Seu jogo
-description: O que o Portal guarda sobre o que você joga, nos seus mundos e em servidores, como ver o seu ano no site e como desligar ou excluir isso.
-keywords: estatísticas, stats, retrospectiva, retrospectiva do ano, wrapped, tempo de jogo, horas jogadas, sequência, blocos minerados, servidores, rastreamento, desligar estatísticas, excluir estatísticas, apagar estatísticas
+description: O que o Portal guarda sobre o que você joga, nos seus mundos e em servidores, e como desligar ou excluir isso.
+keywords: estatísticas, stats, tempo de jogo, horas jogadas, sequência, blocos minerados, servidores, rastreamento, desligar estatísticas, excluir estatísticas, apagar estatísticas
 needs: accounts
 ---
-O Portal guarda um registro do que você joga junto com a sua [conta do Portal](/help/portal-account) e mostra o seu ano no Minecraft. Uma conta nova já começa com isso ligado. Você pode desligar, ou excluir o que foi guardado, quando quiser.
+O Portal guarda um registro do que você joga junto com a sua [conta do Portal](/help/portal-account). As horas e os números do [seu perfil](/help/your-profile) vêm daí. Uma conta nova já começa com isso ligado. Você pode desligar, ou excluir o que foi guardado, quando quiser.
 
 ## O que é registrado
 
@@ -19,7 +19,7 @@ O Portal guarda um registro do que você joga junto com a sua [conta do Portal](
 
 Nunca nomes de mundos, seeds, coordenadas nem o chat.
 
-Você pode ver tudo isso neste site. O administrador do Portal também pode, para descobrir por que algo quebra: a [página de privacidade](/privacy) diz o que o administrador vê e como cada consulta fica anotada.
+**Download my data** (Baixar meus dados), na [página da sua conta](/account), entrega tudo isso em um arquivo. O administrador do Portal também pode ver, para descobrir por que algo quebra: a [página de privacidade](/privacy) diz o que o administrador vê e como cada consulta fica anotada.
 
 {{#release.asksHelp}}Quais recursos do Portal você usa, que tipo de PC você tem, como os jogos iniciam e o que causou uma falha não fazem parte disso. Isso é [Ajudar a melhorar o Portal](#help-make-portal-better), uma escolha à parte.
 
@@ -35,20 +35,10 @@ Os Realms ainda não são contados.
 
 Para deixar o ajudante fora de uma instância, ligue **Sem agente do Portal** nas configurações dela. Com as estatísticas desligadas, ele fica fora de todas as instâncias.
 
-## O que a página mostra
-
-- **Time played** (Tempo jogado), o número de **Sessions** (Sessões), a sua **Longest sitting** (Sessão mais longa) e a sua **Longest streak** (Maior sequência) de dias seguidos.
-- **Through the year** (Ao longo do ano): um quadrado para cada dia, com tons que vão de menos jogo para mais.
-- **When you play** (Quando você joga): os dias da semana e as horas em que você mais joga.
-- **What you played** (O que você jogou), com **Minecraft versions** (Versões do Minecraft) e **Mod loaders** (Carregadores de mods), cada um por tempo.
-- **In the game** (No jogo): os próprios contadores do jogo, somados a partir dos mundos que você jogou naquele ano.
-
-Abra em [seu ano](/stats). Você precisa estar com login: veja [Sua conta do Portal](/help/portal-account#sign-in-to-the-website).
-
 ## Desligar ou ligar
 
 - **No launcher:** **Configurações**, depois {{^release.asksHelp}}**Conta do Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Conta**{{/release.asksHelp}}, depois **Guardar minhas estatísticas de jogo**.
-- **Neste site:** **Play statistics** (Estatísticas de jogo) na [página da sua conta](/account), em **Privacy** (Privacidade), ou o botão lá embaixo em [seu ano](/stats).
+- **Neste site:** **Play statistics** (Estatísticas de jogo) na [página da sua conta](/account), em **Privacy** (Privacidade).
 {{#release.asksStatistics}}- **Na instalação:** desligue **Estatísticas de jogo** nas **Opções** do instalador, ou desmarque **Play statistics** na página **Components** do instalador completo. Aí o Portal as desliga na sua conta na primeira vez que fizer login, antes de qualquer coisa ser enviada.{{/release.asksStatistics}}
 
 Desligar para o registro, e o serviço de contas recusa qualquer coisa sobre o que você joga enquanto estiver desligado. O que foi coletado até ali fica guardado até você excluir.
@@ -61,7 +51,7 @@ O Portal pergunta isso uma vez, na configuração inicial, sem nenhuma opção m
 
 Os nomes do seu processador e das suas placas de vídeo podem ser desligados separadamente, em **Informar meu processador e minha placa de vídeo** (neste site, **Name my processor and graphics card**), logo abaixo. Se você disse sim antes de o Portal pedir esses nomes, eles não são enviados até você ligar essa opção.
 
-Isso não tem nada a ver com as suas estatísticas de jogo: uma coisa pode estar ligada sem a outra. Sem isso, o seu ano não sabe quais sessões terminaram numa falha. Desligue de novo quando quiser: nada mais é enviado, e o que já foi enviado é excluído na hora.
+Isso não tem nada a ver com as suas estatísticas de jogo: uma coisa pode estar ligada sem a outra. Desligue de novo quando quiser: nada mais é enviado, e o que já foi enviado é excluído na hora.
 
 - **No launcher:** **Configurações**, depois **Conta**, depois **Ajudar a melhorar o Portal**.
 - **Neste site:** **Help make Portal better** (Ajudar a melhorar o Portal) na [página da sua conta](/account), em **Privacy** (Privacidade).
@@ -70,6 +60,6 @@ Uma conta de antes de o Portal fazer essa pergunta tinha uma chave só para as d
 
 {{/release.asksHelp}}## Excluir o que foi coletado
 
-Aperte **Delete my statistics** (Excluir minhas estatísticas) lá embaixo em [seu ano](/stats), ou **Remover minhas estatísticas** nas configurações de {{^release.asksHelp}}**Conta do Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Conta**{{/release.asksHelp}} do launcher. Todos os anos coletados até agora são removidos, e isso não pode ser desfeito.{{#release.asksHelp}} O que foi enviado para ajudar a melhorar o Portal também é removido. Enquanto isso estiver ligado, o seu launcher envia de novo, pouco depois, que tipo de PC você tem.{{/release.asksHelp}} A chave decide se novas estatísticas são guardadas, então desligue-a também para parar.
+Aperte **Delete my statistics** (Excluir minhas estatísticas) em **Your data** (Seus dados), na [página da sua conta](/account), ou **Remover minhas estatísticas** nas configurações de {{^release.asksHelp}}**Conta do Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Conta**{{/release.asksHelp}} do launcher. Todos os anos coletados até agora são removidos, e isso não pode ser desfeito.{{#release.asksHelp}} O que foi enviado para ajudar a melhorar o Portal também é removido. Enquanto isso estiver ligado, o seu launcher envia de novo, pouco depois, que tipo de PC você tem.{{/release.asksHelp}} A chave decide se novas estatísticas são guardadas, então desligue-a também para parar.
 
 Excluir a sua conta inteira também remove as suas estatísticas. Veja [Baixar ou excluir os dados da sua conta](/help/account-data).

@@ -1,4 +1,4 @@
-source: d0397b3f
+source: 2e41d1cf
 title: 계정 데이터 다운로드하거나 삭제하기
 seo: Portal Launcher 데이터 다운로드하거나 삭제하기
 section: 도움말과 안전
@@ -22,10 +22,10 @@ needs: accounts
 
 플레이 기록만 지우고 싶다면 계정을 삭제하지 않아도 돼요.
 
-1. [나의 한 해](/stats)를 여세요.
-2. 맨 아래의 **Delete my statistics**(내 통계 삭제)를 누르세요.
+1. [계정 페이지](/account)를 열고 **Your data**(내 데이터)로 가세요.
+2. **Delete my statistics**(내 통계 삭제)를 누르세요.
 
-지금까지 모은 모든 해의 기록이 플레이한 날짜, 합계를 계산하는 데 쓴 집계값과 함께 지워지고, 되돌릴 수 없어요. 새로 기록되는 것도 막으려면 **Turn statistics off**(통계 끄기)를 누르세요. [나의 한 해](/help/your-year)를 보세요.{{#release.asksHelp}}
+지금까지 모은 모든 해의 기록이 플레이한 날짜, 합계를 계산하는 데 쓴 집계값과 함께 지워지고, 되돌릴 수 없어요. 새로 기록되는 것도 막으려면 **Privacy**(개인정보 보호)에서 **Play statistics**(플레이 통계)를 끄세요. [플레이 통계](/help/play-statistics)를 보세요.{{#release.asksHelp}}
 
 이렇게 하면 Portal 개선에 참여하며 보낸 것도 지워져요. 참여를 계속 켜 둔 동안에는 런처가 곧 어떤 PC를 쓰는지 다시 보내요. 그것만 지우려면 계정 페이지에서 **Help make Portal better**(Portal 개선에 참여하기)를 끄세요. 보낸 것이 바로 삭제돼요.{{/release.asksHelp}}
 
