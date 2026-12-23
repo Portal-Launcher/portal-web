@@ -8,9 +8,17 @@ export const KINDS = { modpack: "Modpacks", mod: "Mods", resourcepack: "Resource
 export const KIND = { modpack: "Modpack", mod: "Mod", resourcepack: "Resource pack", shader: "Shader", datapack: "Data pack" };
 const ONE = { modpack: "modpack", mod: "mod", resourcepack: "resource pack", shader: "shader", datapack: "data pack" };
 export const keyOf = (one) => `${one.site ?? "modrinth"}:${one.id}`;
-/** "7 modpacks", or "7 projects" where it holds more than one kind. */
-export const countOf = (n, kind, mixed) => `${n} ${mixed || !ONE[kind] ? "project" : ONE[kind]}${n === 1 ? "" : "s"}`;
-export const countIn = (items) => countOf(items.length, items[0]?.kind, new Set(items.map((one) => one.kind)).size > 1);
+const amount = (n, kind) => `${n} ${ONE[kind] ?? "project"}${n === 1 ? "" : "s"}`;
+/** "7 modpacks", "4 mods, 1 shader", or "7 projects" where there are more kinds or not all are known. As the launcher says it. */
+export const countIn = (items) => {
+  const of = {};
+  for (const one of items) of[one.kind] = (of[one.kind] ?? 0) + 1;
+  const kinds = Object.keys(of).sort((a, b) => of[b] - of[a]);
+  return kinds.length && kinds.length < 3 ? kinds.map((kind) => amount(of[kind], kind)).join(", ") : amount(items.length);
+};
+/** The same for one of a list, which comes with the first of what is in it. */
+export const countOf = (one) =>
+  one.first.length === one.count ? countIn(one.first) : amount(one.count, one.mixed ? "" : (one.first[0]?.kind ?? one.kind));
 
 // what is known of projects, by "site:id"
 const told = new Map();
@@ -60,8 +68,8 @@ function shade(one) {
 }
 /** As it stands on Discover. `tag`, `props`: what the poster is, a link or nothing to press. */
 export function poster(one, { tag = "div", props = {}, large = false, by = true, note = null } = {}) {
-  const first = (one.items ?? one.first ?? []).slice(0, large ? 6 : 5);
-  const count = one.items ? countIn(one.items) : countOf(one.count, first[0]?.kind ?? one.kind, one.mixed);
+  const first = (one.items ?? one.first ?? []).slice(0, large ? 6 : 4);
+  const count = one.items ? countIn(one.items) : countOf(one);
   return h(
     tag,
     { ...props, class: `poster${large ? " poster--large" : ""}` },
