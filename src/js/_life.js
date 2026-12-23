@@ -109,23 +109,33 @@ export const FIRSTS = {
   beacon: "First beacon",
   netherite: "First netherite",
 };
-// Badges by the name the service gives them. One this page does not know yet still shows, by a plain mark.
+// Badges by the name the service gives them, in its order. One this page does not know yet still shows, by a plain mark.
+// The launcher says the same (launcher/qml/Portal/people/PeopleWords.js), and /help/badges has what each is for.
+const since = (when) => `Since ${when}`,
+  here = (when) => `Here since ${when}`;
 export const BADGES = {
   staff: {
     name: "Portal staff",
     says: "Works on Portal. Only Portal itself can give this, and it can't be hidden.",
     since: (when) => `On the team since ${when}`,
   },
-  early: {
-    name: "Early supporter",
-    says: "Was here before almost anybody else. No longer given out once that time is over.",
-    since: (when) => `Here since ${when}`,
-  },
+  early: { name: "Early supporter", says: "Was here before almost anybody else.", since: here },
+  years: { name: "Years on Portal", says: "A candle for being here this long.", since: (when) => `Reached on ${when}` },
+  creator: { name: "Creator", says: "Makes mods or packs that other people play.", since: (when) => `Creator since ${when}` },
+  maker: { name: "Contributor", says: "Made a part of Portal: code, art or words.", since },
+  guide: { name: "Guide", says: "Helps other players when they are stuck.", since },
+  bugs: { name: "Bug hunter", says: "Found a bug and helped get it fixed.", since },
+  words: { name: "Translator", says: "Helped Portal speak another language.", since },
+  tester: { name: "Tester", says: "Tried new versions first and said what broke.", since },
+  lock: { name: "Locksmith", says: "Found a weak spot and told us privately, so it could be fixed.", since },
 };
-export const badgeOf = (id) =>
-  Object.hasOwn(BADGES, id)
-    ? { known: true, ...BADGES[id] }
-    : { known: false, name: "A new badge", says: "This page doesn't know it yet. Portal itself does.", since: (when) => `Since ${when}` };
+/** `n`: of the badge for years, how many. */
+export const badgeOf = (id, n) => {
+  if (!Object.hasOwn(BADGES, id))
+    return { known: false, name: "A new badge", says: "This page doesn't know it yet. Portal itself does.", since };
+  const years = id === "years" && n > 0 && { name: `${n} ${n === 1 ? "year" : "years"} on Portal`, says: "One candle for every year." };
+  return { known: true, ...BADGES[id], ...years };
+};
 /** The parts of a profile, each with a choice of its own of who sees it. */
 export const PARTS = {
   name: "Name and pronouns",
@@ -140,6 +150,7 @@ export const PARTS = {
   names: "Names you had",
   friends: "Friends in common, and how many you have",
   badges: "Badges",
+  joined: "When you joined Minecraft and Portal",
 };
 
 // Where else somebody is. The service only takes a name on a site it knows, never an address, so the address is made here;

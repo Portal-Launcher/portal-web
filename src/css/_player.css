@@ -12,7 +12,7 @@
 .thing { width: 64px; height: 64px; border-radius: var(--r-md); transition: translate var(--arrive) var(--ease-strong); } .thing:hover { translate: 0 -3px; }
 .badge-art { width: 100%; height: 100%; object-fit: contain; }
 .badge-art.is-plain { display: grid; place-items: center; color: var(--accent-text); } .badge-art.is-plain .icon { width: 62%; height: 62%; }
-.marks { display: inline-flex; gap: 3px; margin-left: 7px; vertical-align: -4px; } .mark { width: 20px; height: 20px; display: block; }
+.marks { display: inline-flex; gap: 3px; margin-left: 7px; vertical-align: -4px; } .mark { width: 20px; height: 20px; display: block; } .mark__light, :root[data-theme="light"] .mark__dark { display: none; } :root[data-theme="light"] .mark__light { display: block; }
 .closer { width: min(420px, calc(100vw - 32px)); padding: 28px; text-align: center; }
 .closer h2 { font: 400 32px/1.1 var(--display); text-transform: uppercase; } .closer p { margin-top: 10px; color: var(--muted); text-wrap: balance; } .closer .closer__since { color: var(--text); font-weight: 600; }
 .turner { width: 240px; height: 240px; margin: 4px auto 18px; border-radius: var(--r-md); touch-action: pan-y; } .turner.is-turning { background-size: 800% 600%; cursor: grab; } .turner.is-turning:active { cursor: grabbing; }
