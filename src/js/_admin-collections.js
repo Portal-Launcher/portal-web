@@ -4,7 +4,7 @@ import { ask, clock, h, icon } from "./_dom.js";
 import { act } from "./_account-kit.js";
 import { gallery, line } from "./_account-collections.js";
 import { editor } from "./_collections.js";
-import { KIND, known, learn, poster, smallOf } from "./_poster.js";
+import { KIND, known, learn, opened, poster, smallOf } from "./_poster.js";
 import { pic } from "./_packs.js";
 import { sorting } from "./_sort.js";
 import plus from "../icons/plus.svg";
@@ -152,7 +152,7 @@ export function collections({ call, me, reload, counted }) {
         ),
         card(
           "Made by curators",
-          `Every admin can make their own under Collections on their account page. Anybody else needs the Curator badge, which you give on their page under People.${got.curators.length ? ` Now: ${new Intl.ListFormat("en").format(got.curators.map((p) => p.name))}.` : ""} You can change everything here.`,
+          `Every admin can make their own under Collections on their account page. Anybody else needs the Curator badge, which you give on their page under People.${got.curators.length ? ` Now: ${new Intl.ListFormat("en").format(got.curators.map((p) => p.name))}.` : ""} Only the owner can change what another admin made.`,
           theirs.length ? made.el : null,
         ),
       ].filter(Boolean),
@@ -185,6 +185,14 @@ export function collections({ call, me, reload, counted }) {
             h("a", { class: "link", href: "#discover/collections" }, "Decide about it"),
           )
         : null;
+    // what the owner or another admin made is theirs: only to look at
+    if (has && !has.edit) {
+      learn(has.items.filter((it) => it.title).map(({ kind, line, ...it }) => it));
+      const place = h("div", {}, opened(has));
+      box.replaceChildren(back, h("p", { class: "cur__warn" }, `${has.off ? "It was taken down. " : ""}An admin made this one. Only they and the owner can change it.`), place);
+      await known(has.items);
+      return void place.replaceChildren(opened(has));
+    }
     box.replaceChildren(
       ...[
         back,

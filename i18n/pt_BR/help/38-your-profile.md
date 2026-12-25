@@ -1,4 +1,4 @@
-source: 526dc773
+source: d02cc46e
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, os comentários, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -76,7 +76,7 @@ O **Guarda-roupa** de um perfil mostra as skins que a pessoa já foi vista usand
 - **Usar**, que muda a skin na sua conta do Minecraft. A skin que você tinha fica no seu guarda-roupa
 - **Salvar** uma cópia no [seu próprio guarda-roupa](/help/wardrobe)
 
-O Portal salva cada skin nova que você usa, então as de antes de você usá-lo podem faltar. **Adicionar minhas skins antigas** lista as que o seu PC lembra, e você escolhe quais vão para o seu perfil. Você pode excluir qualquer skin de lá. Quem vê as skins se decide nas Configurações, em **Quem vê seu perfil**, na opção **Skins** (no site, **Skins you wore**). Com **Só você**, o Portal para de salvar as novas.
+O Portal salva cada skin nova que você usa, então as de antes de você usá-lo podem faltar. **Adicionar skins mais antigas** lista as que o seu PC lembra, e você escolhe quais vão para o seu perfil. Você pode excluir qualquer skin de lá. Quem vê as skins se decide nas Configurações, em **Quem vê seu perfil**, na opção **Skins** (no site, **Skins you wore**). Com **Só você**, o Portal para de salvar as novas.
 
 ## Capas e nomes
 

@@ -1,4 +1,4 @@
-source: 526dc773
+source: d02cc46e
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -76,7 +76,7 @@ Die **Garderobe** in einem Profil zeigt die Skins, in denen jemand gesehen wurde
 - **Anziehen**: ändert den Skin in deinem Minecraft-Konto. Der Skin, den du vorher hattest, bleibt in deiner Garderobe
 - **Speichern**: legt eine Kopie in [deine eigene Garderobe](/help/wardrobe)
 
-Portal speichert jeden neuen Skin, den du trägst, deshalb können Skins aus der Zeit vor Portal fehlen. **Meine älteren Skins hinzufügen** listet die auf, die dein PC sich gemerkt hat, und du wählst aus, welche in dein Profil kommen. Du kannst jeden Skin daraus löschen. **Skins** (auf dieser Website **Skins you wore**) unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer sie sieht. Bei **Nur du** speichert Portal keine neuen mehr.
+Portal speichert jeden neuen Skin, den du trägst, deshalb können Skins aus der Zeit vor Portal fehlen. **Ältere Skins hinzufügen** listet die auf, die dein PC sich gemerkt hat, und du wählst aus, welche in dein Profil kommen. Du kannst jeden Skin daraus löschen. **Skins** (auf dieser Website **Skins you wore**) unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer sie sieht. Bei **Nur du** speichert Portal keine neuen mehr.
 
 ## Umhänge und Namen
 
