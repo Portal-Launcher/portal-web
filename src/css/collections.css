@@ -70,7 +70,7 @@
 
 /* ---- your reviews, and what others vote ---- */
 .rev { padding: 24px 0; } .rev + .rev { border-top: 1px solid var(--line); } .revs__all { max-width: 900px; }
-.rev__top { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; } .rev__top h2 { font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; } .rev__top h2 a:hover { color: var(--accent-text); } .rev__top small { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.rev__top { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; } .rev__top h3 { font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; } .rev__top h3 a:hover { color: var(--accent-text); } .rev__top small { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
 .rev__said { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; } .rev__said .icon { color: var(--accent-text); } .rev__said.is-no, .rev__said.is-no .icon { color: var(--muted); }
 .rev__words { margin-top: 14px; max-width: 44em; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; } .rev__fits { margin-top: 10px; color: var(--muted); font-size: 14.5px; } .rev .cur__warn { margin: 14px 0 0; }
 .rev__reply { margin: 14px 0 0; padding-left: 14px; border-left: 2px solid var(--accent-line); overflow-wrap: anywhere; } .rev__reply small { display: block; color: var(--muted); font-size: 14px; }

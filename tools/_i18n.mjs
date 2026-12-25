@@ -18,8 +18,10 @@ const RTL = new Set(["Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm", "Rohg"]);
 // wants (de_DE: a language and a country), and "sheet" the stylesheet its pages load: English the plain one, every
 // other language the one that adds what its script needs (src/css/site-latn.css, site-cyrl.css, site-cjk.css).
 const SHEETS = { Latn: "site-latn", Cyrl: "site-cyrl", Hans: "site-cjk", Hant: "site-cjk", Jpan: "site-cjk", Kore: "site-cjk" };
+// ONLY=en_US builds English alone, and ONLY=de,ja those two beside it: a quick look while a page is made. Never a build that ships.
+export const ONLY = process.env.ONLY && !process.env.CI && !process.env.VERCEL ? process.env.ONLY.split(",") : null;
 export const LANGS = registry.languages
-  .filter((l) => l.web)
+  .filter((l) => l.web && (!ONLY || l.code === registry.source || ONLY.includes(l.code)))
   .map((l) => {
     const likely = new Intl.Locale(l.bcp47).maximize();
     return {

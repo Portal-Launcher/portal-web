@@ -8,7 +8,7 @@ import { profiles } from "./_account-profile.js";
 import { settings } from "./_account-settings.js";
 import { privacy } from "./_account-privacy.js";
 import { collections } from "./_account-collections.js";
-import { mine } from "./_account-reviews.js";
+import { accounts } from "./_account-links.js";
 import { meAt, meBar } from "./_me-bar.js";
 import { told } from "./_account-kit.js";
 import { t } from "./_say.js";
@@ -42,11 +42,30 @@ page = profiles($('[data-panel="profile"]'), {
 });
 const set = settings(who, lists);
 const cols = collections($('[data-panel="collections"]'), { api, me: who, note: told, title });
-const revs = mine($('[data-panel="reviews"]'), { api, note: told });
+/** The accounts elsewhere, saved with every press. They stand on the profile, and are connected here. */
+function elsewhere() {
+  const now = page.mine();
+  $("[data-accounts]").replaceChildren(
+    accounts({
+      mine: now,
+      again: page.again,
+      shown: (now.profile.links ?? []).map((l) => l.site),
+      async change(links) {
+        try {
+          page.heard(await api("/people/me", { method: "PATCH", body: { links } }));
+          told(t("acc.c.saved"));
+        } catch (e) {
+          told(e.message);
+        }
+      },
+    }).el,
+  );
+}
 
 // ---- addresses ----
 // a part of the settings has an address too: help pages point at them
-const PARTS = ["visibility", "privacy", "modrinth", "devices", "data", "delete"];
+// ("modrinth" and "reviews" are what older links say)
+const PARTS = ["visibility", "privacy", "accounts", "modrinth", "devices", "data", "delete"];
 let at = "",
   signedIn = null;
 async function go(first = false) {
@@ -54,7 +73,7 @@ async function go(first = false) {
     part = PARTS.includes(name),
     else_ = /^[0-9a-f]{32}$/.test(id) && (name === "person" || name === "compare") ? name : "",
     now =
-      name === "friends" || name === "reviews"
+      name === "friends"
         ? name
         : name === "settings" || part
           ? "settings"
@@ -62,8 +81,8 @@ async function go(first = false) {
             (name === "collections" && who.curator) || (name === "collection" && id)
             ? "collections"
             : "profile",
-    moved = at !== name + id;
-  at = name + id;
+    moved = at !== (name === "friends" ? name : name + id);
+  at = name === "friends" ? name : name + id;
   for (const p of $$("[data-panel]")) p.hidden = p.dataset.panel !== now;
   // somebody else's page is reached from friends, and belongs to them in the menu
   meAt(else_ ? "friends" : now === "collections" && !who.curator ? "" : now);
@@ -72,10 +91,7 @@ async function go(first = false) {
   let doing;
   if (now === "friends") {
     title(t("acc.c.part.friends"));
-    doing = social.follows();
-  } else if (now === "reviews") {
-    title(t("acc.rev.yours"));
-    doing = revs.open();
+    doing = social.view(id);
   } else if (now === "collections") {
     doing = name === "collection" ? cols.one(id) : cols.open();
   } else if (now === "settings") {
@@ -88,8 +104,11 @@ async function go(first = false) {
       $("#visibility").dataset.made = "1";
       privacy($("[data-visibility]"), { me: who, mine: page.mine, heard: page.heard });
       $("#visibility").hidden = false;
+      $('[data-set-nav] [href="#visibility"]').hidden = false;
     }
-    if (part) $(`#${name}`).scrollIntoView({ block: "start" });
+    // read again each time: another page may have changed which of them show
+    if (page.supported()) elsewhere();
+    if (part) $(`#${name === "modrinth" ? "accounts" : name}`).scrollIntoView({ block: "start" });
   } else if (else_) doing = page[else_](id, place || undefined);
   else if (name === "edit") {
     title(t("acc.pro.edit"));
@@ -99,7 +118,7 @@ async function go(first = false) {
     doing = page.self(id, place || undefined);
   } else {
     title(who.name);
-    doing = page.self("", (name === "profile" && id) || undefined);
+    doing = page.self("", (name === "profile" && id) || (name === "reviews" ? name : undefined));
   }
   // after a press in the menu, a screen reader starts at the new heading
   if (!first) $(`[data-panel="${now}"] h1`)?.focus({ preventScroll: true });
@@ -117,6 +136,19 @@ await Promise.race([Promise.allSettled([go(true).catch(reportError), reading]), 
 app.removeAttribute("aria-busy");
 // names become links once it is known that there is something behind them
 page.known.then(() => (social.redraw(), $('[data-panel="friends"]').hidden || social.follows()));
+
+// the settings' own list marks the part that is being read
+const parts = new IntersectionObserver(
+  (seen) => {
+    for (const it of seen) it.target.dataset.seen = it.isIntersecting ? "1" : "";
+    const now = $$(".set__part").find((s) => s.dataset.seen)?.id;
+    if (now)
+      for (const a of $$("[data-set-nav] a"))
+        a.hash === `#${now}` ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  },
+  { rootMargin: "-90px 0px -45%" },
+);
+for (const s of $$(".set__part")) parts.observe(s);
 
 // a menu closes when you press elsewhere, press Escape, or move on with the keyboard
 addEventListener("click", (e) => {

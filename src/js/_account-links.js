@@ -15,9 +15,10 @@ const names = (sites) => listed(sites.map(siteName));
 
 /**
  * `mine`: what the service says of you. `shown`: the sites on your profile, in order. `change(sites)`: you showed, hid or
- * moved one. `settle(mine, sites)`: the service itself has something new. `again()`: asks it.
+ * moved one. `settle(mine, sites)`: the service itself has something new. `again()`: asks it. `few`: only shows, hides and
+ * puts them in order; connecting is somewhere else.
  */
-export function accounts({ mine, again, shown, change, settle }) {
+export function accounts({ mine, again, shown, change, settle = () => {}, few = false }) {
   const rows = h("ul", { class: "acc" }),
     ways = h("div", { class: "acc__ways" }),
     said = h("p", { class: "note-line", role: "status" }),
@@ -161,7 +162,7 @@ export function accounts({ mine, again, shown, change, settle }) {
     // signing in there again brings what was added to it since. A channel that came by its title alone, which others can use
     // too, gets its @name that way
     const title = one.site === "youtube" && !one.name.startsWith("@"),
-      way = (mine.connect ?? []).find((w) => w.at === one.site && (title || missing(w).length)),
+      way = !few && (mine.connect ?? []).find((w) => w.at === one.site && (title || missing(w).length)),
       again =
         way &&
         h(
@@ -181,7 +182,7 @@ export function accounts({ mine, again, shown, change, settle }) {
       h("span", { class: "acc__site" }, siteMark(one.site)),
       h("div", { class: "acc__who" }, h("strong", {}, site), h("span", { dir: "auto" }, one.name), again),
       on,
-      one.site === "modrinth" ? h("span", { class: "acc__gap" }) : off,
+      one.site === "modrinth" || few ? h("span", { class: "acc__gap" }) : off,
     );
     return li;
   }
@@ -230,8 +231,9 @@ export function accounts({ mine, again, shown, change, settle }) {
     rows.hidden = !all.length;
     const have = new Set(all.map((a) => a.site)),
       left = (mine.connect ?? []).filter((w) => !have.has(w.at) && w.gives.some((site) => !have.has(site)));
-    ways.replaceChildren(...left.map(way));
-    if (!all.length && !left.length) ways.replaceChildren(h("p", { class: "acc__none" }, t("acc.links.none")));
+    ways.replaceChildren(...(few ? [] : left.map(way)));
+    if (few ? !all.length : !all.length && !left.length)
+      ways.replaceChildren(h("p", { class: "acc__none" }, few ? t("acc.links.noneYet") : t("acc.links.none")));
   }
   /** What the service has now. What you moved or hid and did not save stays as you left it; a new account comes on at the end. */
   async function fresh() {

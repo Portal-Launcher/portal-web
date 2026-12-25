@@ -13,7 +13,9 @@ import { marks } from "./_badges.js";
 import { act, note } from "./_account-kit.js";
 import { monthOf } from "./_life.js";
 
-const LISTS = "[data-requests], [data-friends], [data-follows], [data-outgoing], [data-imported], [data-blocked]";
+const LISTS = "[data-requests], [data-friends], [data-following], [data-followers], [data-outgoing], [data-imported], [data-blocked]";
+// from this many on, a list is searched and sorted rather than read
+const MANY = 10;
 const KEYS = ["friends:list", "incoming:list", "outgoing:list", "imported:list", "blocked:list"];
 const INVITE = t("acc.friends.invite");
 const order = { playing: 0, idle: 1, open: 1, offline: 2 };
@@ -123,6 +125,68 @@ export function friends({ open, heard }) {
     );
   }
 
+  // ---- the friends themselves, searched and sorted ----
+  const find = $("[data-search]"),
+    sort = $("[data-sort]");
+  const quiet = (p) => (p.confirmed === false ? INVITE : p.friendsSince ? t("acc.friends.since", monthOf(p.friendsSince)) : "");
+  function people() {
+    const all = now?.friends ?? [],
+      typed = all.length < MANY ? "" : find.value.trim().toLowerCase(),
+      by = all.length < MANY ? "here" : sort.value,
+      got = all.filter((p) => p.name.toLowerCase().includes(typed)),
+      name = (a, b) => a.name.localeCompare(b.name);
+    got.sort(
+      by === "since"
+        ? (a, b) => (b.friendsSince ?? 0) - (a.friendsSince ?? 0) || name(a, b)
+        : (a, b) => (by === "here" && order[a.state] - order[b.state]) || name(a, b),
+    );
+    const on = got.filter((p) => p.state !== "offline"),
+      off = got.filter((p) => p.state === "offline");
+    const lists =
+      by === "here"
+        ? [
+            ...part(t("acc.friends.onlineList"), on.map(here), "heres"),
+            ...part(
+              on.length ? t("acc.friends.others") : t("acc.friends.yours"),
+              off.map((p) => row(p, quiet(p), menu(p))),
+              "rows rows--two",
+            ),
+          ]
+        : part(
+            t("acc.friends.yours"),
+            got.map((p) => row(p, p.state === "offline" ? quiet(p) : say(p)[0], menu(p))),
+            "rows rows--two",
+          );
+    $("[data-friends]").replaceChildren(
+      ...(got.length
+        ? lists
+        : [
+            all.length
+              ? h("p", { class: "empty" }, t("acc.friends.noMatch", find.value.trim()))
+              : h("div", { class: "nothing" }, h("h2", {}, t("acc.friends.none")), h("p", {}, t("acc.friends.noneBody"))),
+          ]),
+    );
+  }
+  find.addEventListener("input", people);
+  sort.addEventListener("change", people);
+
+  // ---- the other lists, each behind a press ----
+  let at = "";
+  const tab = (view, n) => {
+    $(`[data-fr-nav] [data-view="${view}"] small`).textContent = n ? count(n) : "";
+    // nobody waits and nobody is blocked: nothing to open
+    if (view === "waiting" || view === "blocked") $(`[data-fr-nav] [data-view="${view}"]`).hidden = !n && at !== view;
+  };
+  function view(to = "") {
+    at = $(`[data-fr="${CSS.escape(to)}"]`) ? to : "";
+    for (const box of $$("[data-fr]")) box.hidden = box.dataset.fr !== at;
+    for (const a of $$("[data-fr-nav] a")) a.hash = a.dataset.view ? `friends/${a.dataset.view}` : "friends";
+    for (const a of $$("[data-fr-nav] a"))
+      a.dataset.view === at ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    if (now) (tab("waiting", now.outgoing.length + now.imported.length), tab("blocked", now.blocked.length));
+    return follows();
+  }
+
   function draw() {
     const f = now;
     // a redraw replaces every row; whoever had the keyboard's place in one gets it back, or the nearest thing to it
@@ -131,9 +195,8 @@ export function friends({ open, heard }) {
       k = was?.closest("[data-k]")?.dataset.k,
       text = was?.textContent,
       place = was ? every().indexOf(was.closest("[data-k]")) : -1;
-    const all = [...f.friends].sort((a, b) => order[a.state] - order[b.state] || a.name.localeCompare(b.name)),
+    const all = f.friends,
       on = all.filter((p) => p.state !== "offline"),
-      off = all.filter((p) => p.state === "offline"),
       playing = on.filter((p) => p.state === "playing").length,
       waits = f.incoming.length;
     $('[data-n="friends"]').textContent = waits ? t("acc.c.nNew", count(waits)) : f.friends.length ? count(f.friends.length) : "";
@@ -144,6 +207,10 @@ export function friends({ open, heard }) {
         : playing
           ? t("acc.friends.onlinePlaying", count(on.length), count(all.length), count(playing))
           : t("acc.friends.nOnline", count(on.length), count(all.length));
+    tab("", all.length);
+    tab("waiting", f.outgoing.length + f.imported.length);
+    tab("blocked", f.blocked.length);
+    $("[data-tools]").hidden = all.length < MANY;
     $("[data-requests]").replaceChildren(
       ...f.incoming.map((r) =>
         h(
@@ -177,17 +244,7 @@ export function friends({ open, heard }) {
         ),
       ),
     );
-    $("[data-friends]").replaceChildren(
-      ...part(t("acc.friends.onlineList"), on.map(here), "heres"),
-      ...part(
-        on.length ? t("acc.friends.offline") : t("acc.friends.yours"),
-        off.map((p) =>
-          row(p, p.confirmed === false ? INVITE : p.friendsSince ? t("acc.friends.since", monthOf(p.friendsSince)) : "", menu(p)),
-        ),
-        "rows rows--two",
-      ),
-      ...(all.length ? [] : [h("div", { class: "nothing" }, h("h2", {}, t("acc.friends.none")), h("p", {}, t("acc.friends.noneBody")))]),
-    );
+    people();
     $("[data-outgoing]").replaceChildren(
       ...part(
         t("acc.friends.waiting"),
@@ -293,8 +350,8 @@ export function friends({ open, heard }) {
 
   // ---- the people you follow, and who follows you: read when the page is opened, for a service that has them ----
   async function follows() {
-    const box = $("[data-follows]");
-    if (!open()) return box.replaceChildren();
+    const [box, theirs] = [$("[data-following]"), $("[data-followers]")];
+    if (!open()) return;
     let got;
     try {
       got = shaped(await api("/follows?seen=1"), "following:list", "followers:list");
@@ -309,7 +366,11 @@ export function friends({ open, heard }) {
       }
       await follows();
     };
+    tab("following", got.following.length);
+    tab("followers", got.followers.length);
+    const none = (text) => [h("p", { class: "empty" }, text)];
     box.replaceChildren(
+      ...(got.following.length ? [] : none(t("acc.friends.noFollowing"))),
       ...part(
         t("acc.friends.youFollow"),
         got.following.map((p) =>
@@ -321,6 +382,9 @@ export function friends({ open, heard }) {
         ),
         "rows rows--two",
       ),
+    );
+    theirs.replaceChildren(
+      ...(got.followers.length ? [] : none(t("acc.friends.noFollowers"))),
       ...part(
         t("acc.friends.followYou"),
         got.followers.map((p) =>
@@ -364,6 +428,7 @@ export function friends({ open, heard }) {
     load,
     show,
     follows,
+    view,
     remove,
     block,
     get now() {

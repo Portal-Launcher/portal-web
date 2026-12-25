@@ -60,6 +60,19 @@ export const thing = (badge) => {
   return b;
 };
 
+/** In a list: what it is for and since when, beside it. */
+export const badge = (one) => {
+  const about = badgeOf(one.id, one.n),
+    b = h(
+      "button",
+      { class: "bdg", type: "button" },
+      art(one.id, 52, "", one.n),
+      h("span", {}, h("strong", {}, about.name), h("small", {}, about.says), one.at ? h("small", {}, about.since(dayOf(one.at))) : null),
+    );
+  b.addEventListener("click", () => close(one, b));
+  return b;
+};
+
 function close(badge, back) {
   const about = badgeOf(badge.id, badge.n),
     shown = h("div", { class: "turner" }, art(badge.id, 240, "", badge.n));
