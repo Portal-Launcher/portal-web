@@ -107,12 +107,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             { class: "reps" },
             open.map((one) => item(one, false)),
           )
-        : h(
-            "div",
-            { class: "notyet" },
-            h("h2", {}, "Nothing is waiting"),
-            h("p", {}, "Reported skins and comments show up here."),
-          ),
+        : h("div", { class: "notyet" }, h("h2", {}, "Nothing is waiting"), h("p", {}, "Reported skins and comments show up here.")),
       done.length ? h("h2", { class: "bg__off" }, "Decided") : null,
       done.length
         ? h(

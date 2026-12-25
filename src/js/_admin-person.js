@@ -253,9 +253,11 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
                       ? `Has it since ${date(is.at)}`
                       : is.how === "asked"
                         ? `Got it ${ago(is.at)}, when Modrinth said they made something`
-                        : is.how === "age"
-                          ? `Has it because their account is from before ${date(is.at)}`
-                          : "Doesn't have it",
+                        : is.how === "day"
+                          ? "Opened Portal on that day"
+                          : is.how === "age"
+                            ? `Has it because their account is from before ${date(is.at)}`
+                            : "Doesn't have it",
                 ),
                 wrong,
               ),

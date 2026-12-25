@@ -1,7 +1,7 @@
 // Badges, for the admin page: who has which, and giving one or removing it. Used by Profiles and by one person's page.
 // The staff badge comes with being on the team, and only an owner gives it to anybody else.
 // The service says of each how it is had: "hand", from here alone; "rule", also with an account from before a day;
-// "checked", when they ask and Modrinth says they made something.
+// "checked", when they ask and Modrinth says they made something; "day", for opening Portal on one day.
 import { ago, ask, h } from "./_dom.js";
 import { face } from "./_face.js";
 import { date } from "./_admin-kit.js";
@@ -24,12 +24,12 @@ export function badges({ call, changed }) {
     }));
   const book = (fresh = false) => (fresh ? read() : (got ?? read()));
 
-  /** How `u` stands with one badge: {has, how, at}. `how` is "team", "hand", "asked", "age", or "" without it. */
+  /** How `u` stands with one badge: {has, how, at}. `how` is "team", "hand", "asked", "day", "age", or "" without it. */
   const standing = (all, id, u) => {
     const one = all.given.find((g) => g.badge === id && g.id === u.id);
     if (one?.taken) return { has: false, how: "" };
     if (one?.team) return { has: true, how: "team", at: one.at };
-    if (one) return { has: true, how: howOf(all, id) === "checked" ? "asked" : "hand", at: one.at };
+    if (one) return { has: true, how: { checked: "asked", day: "day" }[howOf(all, id)] ?? "hand", at: one.at };
     const rule = all.rules.find((r) => r.badge === id);
     return rule && u.created && u.created < rule.before ? { has: true, how: "age", at: rule.before } : { has: false, how: "" };
   };
