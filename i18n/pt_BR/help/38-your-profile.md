@@ -1,4 +1,4 @@
-source: ffab2758
+source: 4b413c3b
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, os comentários, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -81,7 +81,7 @@ O Portal salva cada skin nova que você usa, então as de antes podem faltar. **
 
 As suas capas vêm do próprio Minecraft. Use uma delas uma vez enquanto joga com o Portal, e ela é adicionada ao seu perfil. Cada capa diz como se chama e por que foi dada. De quem não usa o Portal, aparecem as capas com que a pessoa já foi vista.
 
-A Mojang não divulga mais os nomes antigos, então o Portal mantém a própria lista: ele adiciona um nome quando vê um jogador mudá-lo. Os mais antigos podem faltar. Cada nome traz o dia em que o jogador passou a usá-lo, quando o Portal sabe. Para ocultar um dos seus, clique em **Ocultar** ao lado dele, no seu **Guarda-roupa**. **Procurar no NameMC** abre uma página no seu navegador, e aí o NameMC fica sabendo qual jogador você procurou. O Portal em si não pergunta nada ao NameMC.
+A Mojang não divulga mais os nomes antigos, então o Portal mantém a própria lista: ele adiciona um nome quando vê um jogador mudá-lo. Os mais antigos podem faltar. Cada nome traz o dia em que o jogador passou a usá-lo, quando o Portal sabe. Uma data também pode ser posterior à mudança. Para ocultar um dos seus, clique em **Ocultar** ao lado dele, no seu **Guarda-roupa**. **Procurar no NameMC** abre uma página no seu navegador, e aí o NameMC fica sabendo qual jogador você procurou. O Portal em si não pergunta nada ao NameMC.
 
 ## Comentários
 

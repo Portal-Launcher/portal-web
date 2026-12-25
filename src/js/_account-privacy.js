@@ -114,7 +114,7 @@ export function privacy(box, { me, mine, heard }) {
           h(
             "span",
             {},
-            "Your previous names, skins and capes are always public. To hide a name or skin, open the wardrobe on your profile in Portal.",
+            "Your previous names, skins and capes are always public. You can hide a name in the wardrobe on your profile, here or in Portal, and a skin in Portal.",
           ),
         ),
         chooser("Your profile", all, !all, (to) => change(Object.fromEntries(parts().map(([k]) => [k, fits(k, to)])))),

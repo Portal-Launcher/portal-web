@@ -80,7 +80,7 @@ Portal saves each new skin you wear, so skins from before you used it can be mis
 
 Your capes come from Minecraft itself. Wear one once while you play with Portal, and it is added to your profile. Each cape says what it is called and what it was given for. For players who don't use Portal, it shows the capes they were seen in.
 
-Mojang no longer shares old names, so Portal keeps its own list: it adds a name when it sees a player change it. Older ones can be missing. Each name has the day that player changed to it, where Portal knows it. To hide one of your own, press **Hide** beside it in your **Wardrobe**. **Look up on NameMC** opens a page in your browser, and NameMC then knows which player you looked up. Portal asks NameMC nothing itself.
+Mojang no longer shares old names, so Portal keeps its own list: it adds a name when it sees a player change it. Older ones can be missing. Each name has the day that player changed to it, where Portal knows it. A date can also be later than the change. To hide one of your own, press **Hide** beside it in your **Wardrobe**. **Look up on NameMC** opens a page in your browser, and NameMC then knows which player you looked up. Portal asks NameMC nothing itself.
 
 ## Comments
 

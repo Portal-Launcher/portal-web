@@ -1,4 +1,4 @@
-source: ffab2758
+source: 4b413c3b
 title: Tu perfil, tus skins y tus horas totales
 section: Cuentas y amigos
 description: Qué hay en tu perfil, las skins y las capas que muestra, los comentarios, quién puede ver cada parte, cómo se cuentan tus horas totales y cómo comparar, bloquear o denunciar.
@@ -81,7 +81,7 @@ Portal guarda cada skin nueva que llevas, así que pueden faltar las de antes de
 
 Tus capas vienen del propio Minecraft. Ponte una alguna vez mientras juegas con Portal y se añade a tu perfil. Cada capa dice cómo se llama y por qué se dio. De los jugadores que no usan Portal, muestra las capas que se les han visto.
 
-Mojang ya no comparte los nombres anteriores, así que Portal lleva su propia lista: añade un nombre cuando ve que un jugador lo cambia. Pueden faltar los más antiguos. Cada nombre lleva el día en que el jugador se lo puso, si Portal lo sabe. Para ocultar uno tuyo, haz clic en **Ocultar** a su lado, en tu **Armario**. **Buscar en NameMC** abre una página en tu navegador, y NameMC sabe entonces a qué jugador buscaste. Portal, por su parte, no le pregunta nada a NameMC.
+Mojang ya no comparte los nombres anteriores, así que Portal lleva su propia lista: añade un nombre cuando ve que un jugador lo cambia. Pueden faltar los más antiguos. Cada nombre lleva el día en que el jugador se lo puso, si Portal lo sabe. Una fecha también puede ser posterior al cambio. Para ocultar uno tuyo, haz clic en **Ocultar** a su lado, en tu **Armario**. **Buscar en NameMC** abre una página en tu navegador, y NameMC sabe entonces a qué jugador buscaste. Portal, por su parte, no le pregunta nada a NameMC.
 
 ## Comentarios
 
