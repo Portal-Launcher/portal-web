@@ -7,7 +7,7 @@ import { art, marks } from "./_badges.js";
 import { bust } from "./_figure.js";
 import { LET } from "./_profiles.js";
 import { rove, svg, table, tip } from "./_plot.js";
-import { at as page, plural, t } from "./_say.js";
+import { at as page, plural, region, t } from "./_say.js";
 import {
   DAY,
   GAP,
@@ -37,7 +37,7 @@ import {
   part,
   percent,
   put,
-  region,
+  country,
   say,
   seconds,
   share,
@@ -229,7 +229,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
       newest = knownOf(info)[0]?.pc,
       setup = { ...a.setup, ...newest },
       where = a.country ?? newest?.country;
-    if (where) about.append(GAP, t("adm.person.country", region(where)));
+    if (where) about.append(GAP, t("adm.person.country", country(where)));
     copy.hidden = !setup.launcher && !y;
     copy.onclick = async () => {
       await navigator.clipboard.writeText(summary(setup, a)).then(
@@ -685,7 +685,7 @@ function instances(a, silent) {
   };
   const one = (i) => {
     const p = i.played,
-      mods = (i.modList ?? []).map((m) => m.title || m.key.split(":")[1]).sort((x, z) => x.localeCompare(z, LANG)),
+      mods = (i.modList ?? []).map((m) => m.title || m.key.split(":")[1]).sort((x, z) => x.localeCompare(z, region())),
       average = (what) => t("adm.inst.average", what);
     return h(
       "details",
@@ -820,7 +820,7 @@ function calendar(y) {
     cells = [];
   // Monday, Wednesday and Friday; the first of January 2024 was a Monday
   for (const i of [1, 3, 5]) {
-    const name = new Date(Date.UTC(2024, 0, i)).toLocaleDateString(LANG, { weekday: "short", timeZone: "UTC" });
+    const name = new Date(Date.UTC(2024, 0, i)).toLocaleDateString(region(), { weekday: "short", timeZone: "UTC" });
     s.append(svg("text", { x: 0, y: head + i * (C + G) + C - 3 }, name));
   }
   for (let i = 0; i < all; i++) {
@@ -832,7 +832,7 @@ function calendar(y) {
     // what is still to come this year has no square
     if (day > iso(Date.now())) break;
     if (d.getUTCDate() === 1 && col < shown - 1)
-      s.append(svg("text", { x: left + col * (C + G), y: head - 8 }, d.toLocaleDateString(LANG, { month: "short", timeZone: "UTC" })));
+      s.append(svg("text", { x: left + col * (C + G), y: head - 8 }, d.toLocaleDateString(region(), { month: "short", timeZone: "UTC" })));
     const cell = svg("rect", {
       class: got ? "cell" : "cell cell--0",
       x: left + col * (C + G),
