@@ -10,6 +10,7 @@ import {
   ENGLISH,
   ENGLISH_ONLY,
   LANGS,
+  WORDED,
   WORDS,
   accepts,
   catalog,
@@ -115,6 +116,22 @@ test("the check for English left behind sees it where it stands, and leaves code
   assert.deepEqual(texts('x.textContent = `${n} left`; go("It did not work.")'), ["%1 left", "It did not work."]);
   assert.deepEqual(texts('import a from "./Some file.js"; $("[data-x] a"); box.dataset.on = "yes"; api("/me/data")'), []);
   assert.deepEqual(inPage('title: {{t.a}}\n---\n<p title="Hi there">{{t.b}} and</p>'), ["Hi there", "%1 and"]);
+});
+
+// ---- how the scripts put words together ----
+test("words are filled in, counted and listed as the page's language does it", async () => {
+  const { listed, mixed, plural, t } = await import("../src/js/_say.js"),
+    { facts } = await import("../src/js/_dom.js"),
+    { hoursLong, short } = await import("../src/js/_life.js");
+  assert.equal(t("%2 before %1", "a", "%1"), "%1 before a");
+  assert.equal(plural({ one: "%1 hour in %2", other: "%1 hours in %2" }, 1200, undefined, "x"), "1,200 hours in x");
+  assert.deepEqual(mixed("In %1, %2", 7, "%1"), ["In ", 7, ", ", "%1"]);
+  assert.equal(listed(["Robin", "Ari"]), "Robin and Ari");
+  assert.equal(facts("", null, "Fabric"), "Fabric");
+  assert.equal(facts("Fabric", 0, ["12 hours", "today"]), "Fabric, 12 hours, today");
+  assert.equal(facts(), "");
+  assert.equal(short(1_234_567), "1.2 million");
+  assert.equal(hoursLong(3700), "1 hour");
 });
 
 // ---- what the account service says ----
@@ -363,6 +380,8 @@ test("the redirects in vercel.json are the ones this build made, and each lands 
   }
   for (const r of config.redirects.filter(ours))
     for (const x of r.source.match(/\(([^)]*)\)/)?.[1].split("|") ?? [""]) {
+      // the account pages have their redirects in a build without accounts too, which has no such pages
+      if (WORDED.includes(x) && !exists("/" + x)) continue;
       const to = r.destination.replace(":page", x);
       assert.ok(exists(to), `vercel.json sends ${r.source} to ${to}, which was not built: run node build.mjs and commit vercel.json`);
     }

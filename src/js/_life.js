@@ -5,8 +5,7 @@ import { plural, region, t } from "./_say.js";
 const whole = (n) => Math.round(n || 0).toLocaleString(region());
 const tenth = (n, more) => n.toLocaleString(region(), { maximumFractionDigits: 1, ...more });
 /** 1234567 -> "1.2 million" */
-export const short = (n) =>
-  n >= 1e6 ? tenth(n, { notation: "compact", compactDisplay: "long", minimumFractionDigits: 1 }) : whole(n);
+export const short = (n) => (n >= 1e6 ? tenth(n, { notation: "compact", compactDisplay: "long", minimumFractionDigits: 1 }) : whole(n));
 /** 11460000 -> 3183: whole hours, and a tenth while there are few. */
 export const hoursIn = (seconds) => {
   const h = (seconds || 0) / 3600;
@@ -38,13 +37,7 @@ export function dayAgo(ms, now = Date.now()) {
 // [km, once, so many times, farther than it, there and back]: only a road that leads somewhere has the last two
 const roads = [
   [42.195, t("acc.c.road.marathon"), (n, s) => plural("acc.c.road.marathons", n, s)],
-  [
-    344,
-    t("acc.c.road.paris"),
-    (n, s) => plural("acc.c.road.parisTimes", n, s),
-    t("acc.c.road.parisFarther"),
-    t("acc.c.road.parisBack"),
-  ],
+  [344, t("acc.c.road.paris"), (n, s) => plural("acc.c.road.parisTimes", n, s), t("acc.c.road.parisFarther"), t("acc.c.road.parisBack")],
   [
     878,
     t("acc.c.road.berlin"),
@@ -52,39 +45,11 @@ const roads = [
     t("acc.c.road.berlinFarther"),
     t("acc.c.road.berlinBack"),
   ],
-  [
-    1184,
-    t("acc.c.road.rome"),
-    (n, s) => plural("acc.c.road.romeTimes", n, s),
-    t("acc.c.road.romeFarther"),
-    t("acc.c.road.romeBack"),
-  ],
-  [
-    3940,
-    t("acc.c.road.la"),
-    (n, s) => plural("acc.c.road.laTimes", n, s),
-    t("acc.c.road.laFarther"),
-    t("acc.c.road.laBack"),
-  ],
-  [
-    9560,
-    t("acc.c.road.tokyo"),
-    (n, s) => plural("acc.c.road.tokyoTimes", n, s),
-    t("acc.c.road.tokyoFarther"),
-    t("acc.c.road.tokyoBack"),
-  ],
-  [
-    40075,
-    t("acc.c.road.earth"),
-    (n, s) => plural("acc.c.road.earthTimes", n, s),
-  ],
-  [
-    384400,
-    t("acc.c.road.moon"),
-    (n, s) => plural("acc.c.road.moonTimes", n, s),
-    t("acc.c.road.moonFarther"),
-    t("acc.c.road.moonBack"),
-  ],
+  [1184, t("acc.c.road.rome"), (n, s) => plural("acc.c.road.romeTimes", n, s), t("acc.c.road.romeFarther"), t("acc.c.road.romeBack")],
+  [3940, t("acc.c.road.la"), (n, s) => plural("acc.c.road.laTimes", n, s), t("acc.c.road.laFarther"), t("acc.c.road.laBack")],
+  [9560, t("acc.c.road.tokyo"), (n, s) => plural("acc.c.road.tokyoTimes", n, s), t("acc.c.road.tokyoFarther"), t("acc.c.road.tokyoBack")],
+  [40075, t("acc.c.road.earth"), (n, s) => plural("acc.c.road.earthTimes", n, s)],
+  [384400, t("acc.c.road.moon"), (n, s) => plural("acc.c.road.moonTimes", n, s), t("acc.c.road.moonFarther"), t("acc.c.road.moonBack")],
 ];
 /** `used`: the roads the page has already named, so two distances never say the same one. */
 export function road(km, used = {}) {
@@ -111,22 +76,13 @@ export function split(life, rough = false) {
   return dated >= 1 && before >= Math.max(1, all * (rough ? 0.1 : 0.01)) ? { dated, before } : null;
 }
 
-const chests = (n) =>
-  n >= 3456 ? plural("acc.c.like.chests", Math.round(n / 3456)) : "";
+const chests = (n) => (n >= 3456 ? plural("acc.c.like.chests", Math.round(n / 3456)) : "");
 // what was counted -> its words, and what that much is like. Distances come in centimetres, as the game keeps them.
 const traits = {
-  mined: [
-    t("acc.c.did.mined"),
-    (n) => (n >= 1e5 ? t("acc.c.like.tunnel", whole(n / 2000)) : chests(n)),
-  ],
+  mined: [t("acc.c.did.mined"), (n) => (n >= 1e5 ? t("acc.c.like.tunnel", whole(n / 2000)) : chests(n))],
   placed: [
     t("acc.c.did.placed"),
-    (n) =>
-      n >= 26e5
-        ? t("acc.c.like.pyramid")
-        : n >= 3e4
-          ? t("acc.c.like.wall", whole(n / 3000))
-          : chests(n),
+    (n) => (n >= 26e5 ? t("acc.c.like.pyramid") : n >= 3e4 ? t("acc.c.like.wall", whole(n / 3000)) : chests(n)),
   ],
   crafted: [t("acc.c.did.crafted")],
   walked: [t("acc.c.did.walked"), "cm"],
@@ -135,22 +91,12 @@ const traits = {
   ridden: [t("acc.c.did.ridden"), "cm"],
   swum: [t("acc.c.did.swum"), "cm"],
   killed: [t("acc.c.did.killed")],
-  fished: [
-    t("acc.c.did.fished"),
-    (n) =>
-      n >= 3456 ? plural("acc.c.like.fish", Math.round(n / 345.6) / 10) : "",
-  ],
+  fished: [t("acc.c.did.fished"), (n) => (n >= 3456 ? plural("acc.c.like.fish", Math.round(n / 345.6) / 10) : "")],
   bred: [t("acc.c.did.bred")],
   traded: [t("acc.c.did.traded")],
   enchanted: [t("acc.c.did.enchanted")],
   slept: [t("acc.c.did.slept")],
-  jumped: [
-    t("acc.c.did.jumped"),
-    (n) =>
-      n * 1.25 >= 8849
-        ? plural("acc.c.like.everest", Math.round((n * 1.25) / 8849))
-        : "",
-  ],
+  jumped: [t("acc.c.did.jumped"), (n) => (n * 1.25 >= 8849 ? plural("acc.c.like.everest", Math.round((n * 1.25) / 8849)) : "")],
   raids: [t("acc.c.did.raids")],
   advancements: [t("acc.c.did.advancements")],
   deaths: [t("acc.c.did.deaths")],
