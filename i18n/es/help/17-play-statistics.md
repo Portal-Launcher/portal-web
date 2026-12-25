@@ -19,7 +19,7 @@ Portal guarda un registro de cómo juegas con tu [cuenta de Portal](/help/portal
 
 Nunca nombres de mundos, semillas, coordenadas ni el chat.
 
-**Download my data** (Descargar mis datos) en [la página de tu cuenta](/account) te lo da todo en un archivo. También puede verlo el administrador de Portal, para averiguar por qué algo falla: la [página de privacidad](/privacy) explica qué ve el administrador y cómo queda anotada cada consulta.
+**Descargar mis datos** en [la página de tu cuenta](/account) te lo da todo en un archivo. También puede verlo el administrador de Portal, para averiguar por qué algo falla: la [página de privacidad](/privacy) explica qué ve el administrador y cómo queda anotada cada consulta.
 
 {{#release.asksHelp}}Qué funciones de Portal usas, qué tipo de PC tienes, cómo se inician los juegos y qué se cerró inesperadamente no forman parte de esto. Eso es [Ayudar a mejorar Portal](#help-make-portal-better), que se decide por separado.
 
@@ -38,7 +38,7 @@ Para dejar el ayudante fuera de una instancia, activa **Iniciar sin el agente de
 ## Desactivarlo o activarlo
 
 - **En el launcher:** **Ajustes**, luego {{^release.asksHelp}}**Cuenta de Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Cuenta**{{/release.asksHelp}}, luego **Guardar mis estadísticas de juego**.
-- **En esta web:** **Play statistics** (Estadísticas de juego) en [la página de tu cuenta](/account), en **Privacy** (Privacidad).
+- **En esta web:** **Estadísticas de juego** en [la página de tu cuenta](/account), en **Privacidad**.
 {{#release.asksStatistics}}- **Al instalar:** desactiva **Estadísticas de juego** en las **Opciones** del instalador, o desmarca **Play statistics** en la página **Components** del instalador completo. Portal las desactiva entonces en tu cuenta la primera vez que inicia sesión, antes de enviar nada.{{/release.asksStatistics}}
 
 Desactivarlo detiene el registro, y el servicio de cuentas rechaza cualquier dato sobre cómo juegas mientras esté desactivado. Lo que se ha recogido hasta entonces se guarda hasta que lo elimines.
@@ -49,17 +49,17 @@ Una cuenta creada antes de Portal 2.1.0 conserva la opción que tenía, así que
 
 Portal lo pregunta una sola vez, durante la configuración inicial, sin nada elegido de antemano. Si configuraste Portal antes de que existiera la pregunta, un aviso te dice una sola vez dónde está el interruptor. Si dices que sí, envía con qué frecuencia usas las funciones de Portal, qué tipo de PC tienes (con los nombres de su procesador y sus tarjetas gráficas), hasta dónde llegaste en él, cómo fue cada inicio del juego y cuánto tardó, si el PC se apagó o Portal se cerró mientras jugabas, si se contaron los números de un servidor, cómo terminó cada sesión y, cuando un juego se cierra inesperadamente, en qué se ejecutaba y qué mod resultó ser la causa. Los datos de tu PC se envían cuando inicias sesión, antes de que hayas jugado a nada, y cuando cambian. Hasta que digas que sí, no se envía nada de esto. Nunca archivos, registros ni el chat, y nunca un número de serie ni el nombre de tu PC.
 
-Los nombres de tu procesador y tus tarjetas gráficas se pueden desactivar por separado, con **Indicar mi procesador y mi tarjeta gráfica** (en esta web, **Name my processor and graphics card**), justo debajo. Si dijiste que sí antes de que Portal pidiera esos nombres, no se envían hasta que actives esa opción.
+Los nombres de tu procesador y tus tarjetas gráficas se pueden desactivar por separado, con **Indicar mi procesador y mi tarjeta gráfica**, justo debajo. Si dijiste que sí antes de que Portal pidiera esos nombres, no se envían hasta que actives esa opción.
 
 No tiene nada que ver con tus estadísticas de juego: puedes tener activada una cosa sin la otra. Vuelve a desactivarla cuando quieras: no se envía nada más, y lo que se envió antes se elimina de inmediato.
 
 - **En el launcher:** **Ajustes**, luego **Cuenta**, luego **Ayudar a mejorar Portal**.
-- **En esta web:** **Help make Portal better** (Ayudar a mejorar Portal) en [la página de tu cuenta](/account), en **Privacy** (Privacidad).
+- **En esta web:** **Ayudar a mejorar Portal** en [la página de tu cuenta](/account), en **Privacidad**.
 
 Una cuenta de antes de que Portal lo preguntara tenía un solo interruptor para las dos cosas, y sigue con lo que este decía. Si ese interruptor estaba activado, eso cuenta como tu sí, aunque nunca lo hayas tocado.
 
 {{/release.asksHelp}}## Eliminar lo que se ha recogido
 
-Pulsa **Delete my statistics** (Eliminar mis estadísticas) en **Your data** (Tus datos), en [la página de tu cuenta](/account), o **Quitar mis estadísticas** en los ajustes de {{^release.asksHelp}}**Cuenta de Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Cuenta**{{/release.asksHelp}} del launcher. Se borran todos los años recogidos hasta ahora, y no se puede deshacer.{{#release.asksHelp}} También se borra lo que se envió para ayudar a mejorar Portal. Mientras eso siga activado, tu launcher vuelve a enviar poco después qué tipo de PC tienes.{{/release.asksHelp}} El interruptor decide si se guardan estadísticas nuevas, así que desactívalo también para que pare.
+Pulsa **Eliminar mis estadísticas** en **Tus datos**, en [la página de tu cuenta](/account), o **Quitar mis estadísticas** en los ajustes de {{^release.asksHelp}}**Cuenta de Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Cuenta**{{/release.asksHelp}} del launcher. Se borran todos los años recogidos hasta ahora, y no se puede deshacer.{{#release.asksHelp}} También se borra lo que se envió para ayudar a mejorar Portal. Mientras eso siga activado, tu launcher vuelve a enviar poco después qué tipo de PC tienes.{{/release.asksHelp}} El interruptor decide si se guardan estadísticas nuevas, así que desactívalo también para que pare.
 
 Eliminar toda tu cuenta también elimina tus estadísticas. Consulta [Descarga o elimina los datos de tu cuenta](/help/account-data).

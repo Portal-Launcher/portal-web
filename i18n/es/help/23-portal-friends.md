@@ -1,4 +1,4 @@
-source: 34a5bf88
+source: f6b43c10
 title: Solicitudes de amistad y privacidad
 seo: Solicitudes de amistad, privacidad y bloqueos en Portal
 section: Cuentas y amigos
@@ -6,13 +6,13 @@ description: Añade amigos por su nombre de Minecraft, responde a solicitudes, q
 keywords: añadir amigo, agregar amigo, solicitud de amistad, aceptar, rechazar, quitar amigo, eliminar amigo, bloquear, desbloquear, nombre de minecraft, nombre de usuario, estado en línea, unirse a un amigo, mundo de un amigo, dirección ip, acoso
 needs: accounts
 ---
-Los amigos de tu [cuenta de Portal](/help/portal-account) se añaden por su nombre de Minecraft. Puedes verlos y gestionarlos en [la página de tu cuenta](/account), en **Friends** (Amigos).
+Los amigos de tu [cuenta de Portal](/help/portal-account) se añaden por su nombre de Minecraft. Puedes verlos y gestionarlos en [la página de tu cuenta](/account), en **Amigos**.
 
 ## Añadir un amigo
 
 1. Abre [la página de tu cuenta](/account).
-2. En **Friends** (Amigos), pulsa **Add** (Añadir).
-3. Escribe su nombre de Minecraft. Un nombre tiene hasta 16 letras, números y guiones bajos.
+2. En **Amigos**, escribe su nombre de Minecraft. Un nombre tiene hasta 16 letras, números y guiones bajos.
+3. Pulsa **Añadir amigo**.
 
 Portal envía la solicitud. Si esa persona ya te lo había pedido, son amigos al instante.
 
@@ -22,13 +22,13 @@ La solicitud funciona con jugadores que todavía no tienen Portal. Se queda espe
 
 | Encabezado en la página | Qué es |
 |---|---|
-| **Wants to be your friend** (Quiere ser tu amigo) | Alguien te lo pidió. Acepta con la marca de verificación o rechaza con la cruz. |
-| **Waiting for an answer** (Esperando respuesta) | Tú se lo pediste a alguien. La cruz retira tu solicitud. |
-| **From Modrinth, not on Portal yet** (De Modrinth, todavía no están en Portal) | Amigos de una cuenta de Modrinth que conectaste. Se hacen amigos aquí en cuanto ellos también conectan Modrinth. |
+| **Te pide amistad** | Alguien te lo pidió. Pulsa **Aceptar** o **Rechazar**. |
+| **Esperando respuesta** | Tú se lo pediste a alguien. La cruz retira tu solicitud. |
+| **De Modrinth, aún no en Portal** | Amigos de una cuenta de Modrinth que conectaste. Se hacen amigos aquí en cuanto ellos también conectan Modrinth. |
 
 ## Qué ven tus amigos
 
-Cuando **Show friends what I'm doing** (Mostrar a mis amigos lo que hago) está activado, un amigo ve una de estas cosas sobre ti:
+Cuando **Mostrar a mis amigos lo que hago** está activado, un amigo ve una de estas cosas sobre ti:
 
 - que estás desconectado,
 - que el launcher está abierto,
@@ -36,7 +36,7 @@ Cuando **Show friends what I'm doing** (Mostrar a mis amigos lo que hago) está 
 - dónde se puede descargar el pack, si viene de un sitio de packs como Modrinth, para que un amigo pueda conseguir el mismo,
 - si tienes un mundo abierto a amigos, y si pregunta antes.
 
-Desactiva el interruptor en la página de tu cuenta, en **Privacy** (Privacidad), y tus amigos no verán nada de esto.
+Desactiva el interruptor en la página de tu cuenta, en **Privacidad**, y tus amigos no verán nada de esto.
 
 ## Qué hicieron tus amigos últimamente
 
@@ -44,17 +44,17 @@ En Portal, **Amigos** muestra lo que hicieron tus amigos últimamente: una skin 
 
 ## Quitar a un amigo
 
-Abre el menú de su fila y elige **Remove friend** (Quitar amigo). Dejan de verse en línea el uno al otro, y se eliminan los comentarios que dejaron en el perfil del otro. Puedes volver a añadirlo más adelante.
+Abre el menú de su fila y elige **Quitar amigo**. Dejan de verse en línea el uno al otro, y se eliminan los comentarios que dejaron en el perfil del otro. Puedes volver a añadirlo más adelante.
 
 ## Bloquear a alguien
 
-Abre el menú de su fila y elige **Block** (Bloquear). Se le quita de tus amigos y no puede enviarte solicitudes ni invitaciones. No se le avisa.
+Abre el menú de su fila y elige **Bloquear**. Se le quita de tus amigos y no puede enviarte solicitudes ni invitaciones. No se le avisa.
 
 Las personas que has bloqueado aparecen en la misma parte de la página, cada una con un botón para desbloquearla.
 
 ## Parar las solicitudes de desconocidos
 
-Desactiva **Friend requests** (Solicitudes de amistad) en **Privacy** (Privacidad). Las solicitudes enviadas mientras está desactivado se ocultan, y no se avisa a quien las envió. Las verás si vuelves a activarlo.
+Desactiva **Solicitudes de amistad** en **Privacidad**. Las solicitudes enviadas mientras está desactivado se ocultan, y no se avisa a quien las envió. Las verás si vuelves a activarlo.
 
 ## Unirse al mundo de un amigo
 

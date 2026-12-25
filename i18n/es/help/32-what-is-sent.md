@@ -91,7 +91,7 @@ Tu [cuenta de Portal](/help/portal-account) vive en un servicio propio de Portal
 | Un aviso diario | Una vez al día, el launcher dice qué sistema operativo y qué versión de Portal tiene. Con esto, Portal guarda totales diarios sin nombres: cuentas activas y nuevas, sistemas operativos y versiones del launcher. Si {{^release.asksHelp}}guardas estadísticas de juego{{/release.asksHelp}}{{#release.asksHelp}}ayudas a mejorar Portal{{/release.asksHelp}}, tu versión de Portal y el país desde el que te conectas también se guardan junto con eso. |
 | Dispositivos con sesión iniciada | El nombre que le dio el launcher a cada uno y cuándo se usó por última vez. Los tokens de sesión solo se guardan como hash. No se guardan direcciones IP. |
 | Amigos | Tus amigos, solicitudes y bloqueos. Las invitaciones se guardan 30 minutos, y las invitaciones a un pack, 7 días. |
-| Qué ven tus amigos | Si estás en línea y a qué juegas, salvo que desactives **Show friends what I'm doing** (Mostrar a mis amigos lo que hago). |
+| Qué ven tus amigos | Si estás en línea y a qué juegas, salvo que desactives **Mostrar a mis amigos lo que hago**. |
 | Un mundo abierto | Que hay un mundo abierto y quién se une a él, solo mientras está abierto. Portal no guarda ninguna dirección suya, y el juego en sí no pasa por Portal. |
 {{#config.sharedWorlds}}| Mundos compartidos | Su nombre y su versión de Minecraft, quién puede unirse o ser anfitrión, quién lo tiene abierto, y quién hizo los últimos 200 guardados y cuándo. Qué PC tienen una copia, como palabras aleatorias. Nunca el mundo. Consulta [Compartir un mundo](/help/shared-worlds). |
 {{/config.sharedWorlds}}| Lo que sincronizas | Los ajustes y las listas que eliges mantener iguales entre PCs. |

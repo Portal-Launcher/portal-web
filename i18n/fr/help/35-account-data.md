@@ -6,7 +6,7 @@ description: Récupérez en un seul fichier tout ce que Portal conserve sur votr
 keywords: supprimer mon compte, fermer mon compte, supprimer mes données, effacer, télécharger mes données, exporter mes données, demande de données, rgpd, gdpr, droit à l’oubli, supprimer les statistiques, données conservées
 needs: accounts
 ---
-Tout se trouve sur [la page de votre compte](/account#data), sous **Your data** (Vos données) et **Delete account** (Supprimer le compte). Vous devez être connecté au site : voir [Votre compte Portal](/help/portal-account#sign-in-to-the-website).
+Tout se trouve sur [la page de votre compte](/account#data), sous **Vos données** et **Supprimer le compte**. Vous devez être connecté au site : voir [Votre compte Portal](/help/portal-account#sign-in-to-the-website).
 
 ## Voir ce qui est conservé
 
@@ -14,7 +14,7 @@ La [page Confidentialité](/privacy) liste ce que garde le service de comptes, e
 
 ## Télécharger vos données
 
-Appuyez sur **Download my data** (Télécharger mes données). Votre navigateur enregistre un fichier qui contient tout ce que Portal conserve sur vous.
+Appuyez sur **Télécharger mes données**. Votre navigateur enregistre un fichier qui contient tout ce que Portal conserve sur vous.
 
 Cela ne change rien. Vous pouvez le télécharger aussi souvent que vous voulez.
 
@@ -22,18 +22,18 @@ Cela ne change rien. Vous pouvez le télécharger aussi souvent que vous voulez.
 
 Vous pouvez supprimer vos statistiques sans supprimer votre compte.
 
-1. Ouvrez [la page de votre compte](/account) et allez à **Your data** (Vos données).
-2. Appuyez sur **Delete my statistics** (Supprimer mes statistiques).
+1. Ouvrez [la page de votre compte](/account) et allez à **Vos données**.
+2. Appuyez sur **Supprimer mes statistiques**.
 
-Toutes les années recueillies jusqu’ici sont supprimées, avec les jours où vous avez joué et les sommes à partir desquelles les totaux ont été calculés, et c’est définitif. Pour que les nouvelles ne soient plus enregistrées non plus, désactivez **Play statistics** (Statistiques de jeu) sous **Privacy** (Confidentialité). Voir [Statistiques de jeu](/help/play-statistics).{{#release.asksHelp}}
+Toutes les années recueillies jusqu’ici sont supprimées, avec les jours où vous avez joué et les sommes à partir desquelles les totaux ont été calculés, et c’est définitif. Pour que les nouvelles ne soient plus enregistrées non plus, désactivez **Statistiques de jeu** sous **Confidentialité**. Voir [Statistiques de jeu](/help/play-statistics).{{#release.asksHelp}}
 
-La suppression efface aussi ce que vous avez envoyé pour aider à améliorer Portal. Tant que cette option est encore activée, votre launcher renvoie peu après le type de PC que vous avez. Pour n’effacer que cela, désactivez **Help make Portal better** (Aider à améliorer Portal) sur la page de votre compte : ce qui a été envoyé est supprimé immédiatement.{{/release.asksHelp}}
+La suppression efface aussi ce que vous avez envoyé pour aider à améliorer Portal. Tant que cette option est encore activée, votre launcher renvoie peu après le type de PC que vous avez. Pour n’effacer que cela, désactivez **Aider à améliorer Portal** sur la page de votre compte : ce qui a été envoyé est supprimé immédiatement.{{/release.asksHelp}}
 
 ## Supprimer votre compte
 
-1. Sur la page de votre compte, sous **Delete account** (Supprimer le compte), appuyez sur **Delete my account** (Supprimer mon compte).
+1. Sur la page de votre compte, sous **Supprimer le compte**, appuyez sur **Supprimer mon compte**.
 2. Lisez ce qui est indiqué. Saisissez votre nom Minecraft pour confirmer.
-3. Appuyez encore une fois sur **Delete my account** (Supprimer mon compte).
+3. Appuyez encore une fois sur **Supprimer mon compte**.
 
 Cela supprime vos amis, votre profil, vos avis, vos collections, vos paramètres synchronisés et vos statistiques, partout, immédiatement. C’est définitif.
 
@@ -49,8 +49,8 @@ Cela supprime vos amis, votre profil, vos avis, vos collections, vos paramètres
 
 Vous n’avez peut-être rien à supprimer :
 
-- Pour ne plus être vu par vos amis, désactivez **Show friends what I'm doing** (Montrer à mes amis ce que je fais).
-- Pour ne plus recevoir de demandes, désactivez **Friend requests** (Demandes d’ami).
-- Pour mettre fin à une connexion sur un PC que vous n’utilisez plus, passez par **Where you're signed in** (Où vous êtes connecté).
+- Pour ne plus être vu par vos amis, désactivez **Montrer à mes amis ce que je fais**.
+- Pour ne plus recevoir de demandes, désactivez **Demandes d’ami**.
+- Pour mettre fin à une connexion sur un PC que vous n’utilisez plus, passez par **Où vous êtes connecté**.
 
 Les trois se trouvent sur la page de votre compte. [Votre compte Portal](/help/portal-account) les décrit.
