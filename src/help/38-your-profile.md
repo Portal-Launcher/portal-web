@@ -19,7 +19,6 @@ Press **Edit profile**, in Portal or on [your account page](/account#edit). You 
 - a nickname and your pronouns. Your Minecraft name is always shown above it
 - a description, up to 300 characters
 - your location: a city, a country or a server
-- up to four things you like to do
 - links to your accounts elsewhere, such as Discord or YouTube
 - a background: artwork from a pack you play, or one of Portal's scenes
 

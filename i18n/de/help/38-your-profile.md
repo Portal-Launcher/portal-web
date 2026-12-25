@@ -1,4 +1,4 @@
-source: d02cc46e
+source: e249ae5b
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -20,7 +20,6 @@ Drück in Portal auf **Profil bearbeiten** oder auf [deiner Kontoseite](/account
 - einen Spitznamen und deine Pronomen. Dein Minecraft-Name wird immer darüber angezeigt
 - eine Beschreibung mit bis zu 300 Zeichen
 - deinen Ort: eine Stadt, ein Land oder einen Server
-- bis zu vier Dinge, die du gern machst
 - Links zu deinen Konten anderswo, etwa bei Discord oder YouTube
 - einen Hintergrund: Artwork aus einem Paket, das du spielst, oder eine von Portals Szenen
 
