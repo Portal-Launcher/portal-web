@@ -2,23 +2,45 @@
 // reviews somebody reported, and who may answer reviews as a maker. Everything else on that page makes itself.
 import { $, $$, ago, ask, clock, count, h, hold, icon } from "./_dom.js";
 import { told as told_ } from "./_account-kit.js";
-import { choose, parts } from "./_admin-kit.js";
+import { GONE, LEFT, NO_NAME, choose, commas, date, minutes, parts, written } from "./_admin-kit.js";
 import { collections } from "./_admin-collections.js";
 import { face } from "./_face.js";
+import { plural, t } from "./_say.js";
 import down from "../icons/arrow-down.svg";
 import up from "../icons/arrow-up.svg";
 import gone from "../icons/trash-2.svg";
 
-const KINDS = { modpack: "Modpacks", mod: "Mods", resourcepack: "Resource packs", shader: "Shaders", datapack: "Data packs" };
-const ANSWERS = { 3: "Loved it", 2: "Liked it", 1: "Not for me" };
-const WHYS = {
-  rude: "Rude or hateful",
-  person: "About a person, not the project",
-  spam: "Advertising or nonsense",
-  untrue: "Has not played it",
-  other: "Something else",
+const KINDS = {
+  modpack: t("adm.kind.modpack"),
+  mod: t("adm.kind.mod"),
+  resourcepack: t("adm.kind.resourcepack"),
+  shader: t("adm.kind.shader"),
+  datapack: t("adm.kind.datapack"),
 };
-const DONE = { kept: "Kept", cleared: "Words removed", removed: "Review removed", muted: "Writer muted" };
+const ANSWERS = {
+  3: t("adm.review.loved"),
+  2: t("adm.review.liked"),
+  1: t("adm.review.notForMe"),
+};
+const WHYS = {
+  rude: t("adm.why.rude"),
+  person: t("adm.why.person"),
+  spam: t("adm.why.spam"),
+  untrue: t("adm.why.untrue"),
+  other: t("adm.else"),
+};
+const DONE = {
+  kept: t("adm.social.kept"),
+  cleared: t("adm.review.done.cleared"),
+  removed: t("adm.review.done.removed"),
+  muted: t("adm.review.done.muted"),
+};
+const SAVE = t("adm.save"),
+  CANCEL = t("adm.cancel"),
+  TAKE_DOWN = t("adm.disc.takeDown"),
+  REMOVE = t("adm.remove"),
+  UNSAVED = t("adm.unsaved"),
+  OUT = t("adm.disc.out");
 
 let call, changed, badge, body;
 let kind = "modpack",
@@ -32,7 +54,7 @@ const keyOf = (one) => `${one.site ?? "modrinth"}:${one.id}`;
 const learn = (list) => {
   for (const one of list) told.set(keyOf(one), one);
 };
-const nameOf = (one) => told.get(keyOf(one))?.title ?? (one.site === "curseforge" ? `CurseForge project ${one.id}` : one.id);
+const nameOf = (one) => told.get(keyOf(one))?.title ?? (one.site === "curseforge" ? t("adm.disc.curseforge", one.id) : one.id);
 const fresh = () => Math.random().toString(36).slice(2, 10);
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
@@ -72,13 +94,14 @@ export const input = (value, more = {}) => {
 const dates = (one) => {
   const from = input(one.from, { type: "date" }),
     to = input(one.to, { type: "date" });
-  return { from, to, row: h("div", { class: "pick__dates" }, field("From (empty: now)", from), field("Until (empty: it stays)", to)) };
+  return { from, to, row: h("div", { class: "pick__dates" }, field(t("adm.disc.from"), from), field(t("adm.disc.until"), to)) };
 };
 function when(one) {
-  const now = today();
-  if (one.to && one.to < now) return ["Over", "tag"];
-  if (one.from && one.from > now) return [`From ${one.from}`, "tag"];
-  return [one.to ? `Out until ${one.to}` : "Out now", "tag tag--live"];
+  const now = today(),
+    on = (day) => date(new Date(`${day}T12:00`));
+  if (one.to && one.to < now) return [t("adm.disc.over"), "tag"];
+  if (one.from && one.from > now) return [t("adm.disc.starts", on(one.from)), "tag"];
+  return [one.to ? t("adm.disc.outUntil", on(one.to)) : OUT, "tag tag--live"];
 }
 const picture = (one) => {
   const src = told.get(keyOf(one))?.icon ?? one.icon;
@@ -87,6 +110,8 @@ const picture = (one) => {
     : h("span", { class: "pick__icon", "aria-hidden": "true" });
 };
 
+const by = (name) => t("adm.disc.by", name);
+const downloads = (n) => plural("adm.disc.downloads", n);
 // A search that hands over a project: a name, an address on Modrinth, or a CurseForge project's number.
 // What `taken` knows is there already is shown, and not offered twice.
 function finder(label, choose, only = "", taken = () => false) {
@@ -94,14 +119,14 @@ function finder(label, choose, only = "", taken = () => false) {
       type: "search",
       maxlength: 120,
       spellcheck: "false",
-      placeholder: only === "modrinth" ? "Name or Modrinth address" : "Name, Modrinth address or CurseForge number",
+      placeholder: only === "modrinth" ? t("adm.find.modrinth") : t("adm.find.both"),
       "aria-label": label,
     }),
     out = h("div", { class: "pick__found", role: "status" });
   let turn = 0,
     wait = 0;
   const look = async () => {
-    const t = ++turn,
+    const mine = ++turn,
       typed = box.value.trim();
     if (!typed) return out.replaceChildren();
     let list = [];
@@ -110,13 +135,13 @@ function finder(label, choose, only = "", taken = () => false) {
     } catch {
       return;
     }
-    if (t !== turn) return;
+    if (mine !== turn) return;
     if (/^\d{3,10}$/.test(typed) && only !== "modrinth")
       list.push({
         site: "curseforge",
         id: typed,
-        title: `CurseForge project ${typed}`,
-        line: "Its number, from About Project on its page",
+        title: t("adm.disc.curseforge", typed),
+        line: t("adm.find.number"),
       });
     learn(list);
     out.replaceChildren(
@@ -130,17 +155,11 @@ function finder(label, choose, only = "", taken = () => false) {
                 "span",
                 {},
                 h("strong", {}, one.title),
-                h(
-                  "small",
-                  {},
-                  [one.makerName && `by ${one.makerName}`, one.downloads && `${count(one.downloads)} downloads`]
-                    .filter(Boolean)
-                    .join(", ") || one.line,
-                ),
+                h("small", {}, commas([one.makerName && by(one.makerName), one.downloads && downloads(one.downloads)]) || one.line),
               ),
               taken(one)
-                ? h("span", { class: "tag" }, "Chosen")
-                : button("Choose", async () => {
+                ? h("span", { class: "tag" }, t("adm.find.chosen"))
+                : button(t("adm.find.choose"), async () => {
                     const onward = await choose(one);
                     box.value = "";
                     out.replaceChildren();
@@ -149,7 +168,7 @@ function finder(label, choose, only = "", taken = () => false) {
                   }),
             ),
           )
-        : [h("p", { class: "empty" }, "Nothing by that name.")]),
+        : [h("p", { class: "empty" }, t("adm.sheet.none"))]),
     );
   };
   box.addEventListener("input", () => {
@@ -196,14 +215,14 @@ const order = (type, list, one) => {
   return h(
     "div",
     { class: "pick__order" },
-    small(up, `Move ${title} up`, move(-1), { disabled: at === 0, "data-by": "-1" }),
-    small(down, `Move ${title} down`, move(1), { disabled: at === list.length - 1, "data-by": "1" }),
+    small(up, t("adm.disc.up", title), move(-1), { disabled: at === 0, "data-by": "-1" }),
+    small(down, t("adm.disc.down", title), move(1), { disabled: at === list.length - 1, "data-by": "1" }),
   );
 };
 const of = (type) => items.filter((one) => one.kind === kind && one.what === type);
 // one choice as a line that opens for the rest
 function choice(one, title, pictured, body, isNew = false) {
-  const [text, cls] = isNew ? ["Not saved yet", "tag"] : when(one);
+  const [text, cls] = isNew ? [UNSAVED, "tag"] : when(one);
   return h(
     "details",
     { class: "inst", open: isNew },
@@ -220,7 +239,7 @@ function leadCard() {
   const ordered = (one) =>
     h("div", { class: "pick__row", "data-item": `lead:${one.id}` }, row(one), all.length > 1 ? order("lead", all, one) : null);
   const row = (one, isNew) => {
-    const line = input(one.body.line, { maxlength: 140, placeholder: "Why this one, in a few words" }),
+    const line = input(one.body.line, { maxlength: 140, placeholder: t("adm.lead.hint") }),
       d = dates(one),
       wrong = said();
     return choice(
@@ -228,43 +247,35 @@ function leadCard() {
       nameOf(one.body),
       picture(one.body),
       [
-        field("The line above its name", line),
+        field(t("adm.lead.line"), line),
         d.row,
         wrong,
         h(
           "div",
           { class: "card__go" },
           button(
-            "Save",
+            SAVE,
             () =>
               put("lead", one.id, { ...one.body, line: line.value, from: d.from.value, to: d.to.value }).catch(
                 (e) => (wrong.textContent = e.message),
               ),
             { class: "btn btn--sm btn--primary" },
           ),
-          button(isNew ? "Cancel" : "Take down", () => (isNew ? page() : drop("lead", one.id).catch(() => {}))),
+          button(isNew ? CANCEL : TAKE_DOWN, () => (isNew ? page() : drop("lead", one.id).catch(() => {}))),
         ),
       ],
       isNew,
     );
   };
-  list.replaceChildren(
-    ...(all.length
-      ? all.map(ordered)
-      : [h("p", { class: "empty" }, "Nothing chosen. The five places fill themselves from what is rising, new and loved.")]),
-  );
+  list.replaceChildren(...(all.length ? all.map(ordered) : [h("p", { class: "empty" }, t("adm.lead.none"))]));
   return h(
     "section",
     { class: "card" },
-    h("h2", {}, "At the top"),
-    h(
-      "p",
-      {},
-      "The large picture and the four beside it. What you choose comes first, and what is left fills itself. It needs a picture of its own on its page.",
-    ),
+    h("h2", {}, t("adm.lead.title")),
+    h("p", {}, t("adm.lead.about")),
     list,
     finder(
-      "Find a project for the top",
+      t("adm.lead.find"),
       (one) => {
         const made = row({ id: fresh(), kind, what: "lead", body: { site: one.site, id: one.id, line: "" } }, true);
         $(".empty", list)?.remove();
@@ -290,7 +301,7 @@ function creatorCard() {
       learn(work);
       Object.assign(body, { name: made.creator.name, face: made.creator.face });
     } catch {}
-    const line = input(body.line, { maxlength: 200, placeholder: "What they are known for, in a sentence" }),
+    const line = input(body.line, { maxlength: 200, placeholder: t("adm.creator.hint") }),
       d = dates(one),
       wrong = said(),
       picks = new Set(body.items ?? work.slice(0, 3).map((it) => it.id));
@@ -304,15 +315,15 @@ function creatorCard() {
       body.name || body.id,
       null,
       [
-        field("The line under their name", line),
-        h("div", { class: "pick__checks", role: "group", "aria-label": "Their projects to show, three or more" }, ...boxes),
+        field(t("adm.creator.line"), line),
+        h("div", { class: "pick__checks", role: "group", "aria-label": t("adm.creator.projects") }, ...boxes),
         d.row,
         wrong,
         h(
           "div",
           { class: "card__go" },
           button(
-            "Save",
+            SAVE,
             () =>
               put("creator", one.id, {
                 ...body,
@@ -323,22 +334,18 @@ function creatorCard() {
               }).catch((e) => (wrong.textContent = e.message)),
             { class: "btn btn--sm btn--primary" },
           ),
-          button(isNew ? "Cancel" : "Take down", () => (isNew ? page() : drop("creator", one.id).catch(() => {}))),
+          button(isNew ? CANCEL : TAKE_DOWN, () => (isNew ? page() : drop("creator", one.id).catch(() => {}))),
         ),
       ],
       isNew,
     );
   };
-  const list = h(
-    "div",
-    { class: "insts" },
-    all.length ? null : h("p", { class: "empty" }, "Nobody chosen. The section is not on the page."),
-  );
+  const list = h("div", { class: "insts" }, all.length ? null : h("p", { class: "empty" }, t("adm.creator.none")));
   Promise.all(all.map((one) => form(one, false))).then((made) => made.length && list.replaceChildren(...made));
   box.append(
     list,
     finder(
-      "Find a project by the creator",
+      t("adm.creator.find"),
       async (one) => {
         if (!one.maker) return;
         const made = await form({ id: fresh(), kind, what: "creator", body: { site: "modrinth", id: one.maker, line: "" } }, true);
@@ -349,13 +356,7 @@ function creatorCard() {
       "modrinth",
     ),
   );
-  return h(
-    "section",
-    { class: "card" },
-    h("h2", {}, "A creator worth knowing"),
-    h("p", {}, "One person or group at a time, with three or more of their projects. Find one of the projects, and choose from there."),
-    box,
-  );
+  return h("section", { class: "card" }, h("h2", {}, t("adm.creator.title")), h("p", {}, t("adm.creator.about")), box);
 }
 
 // ---- what rises ----
@@ -374,24 +375,26 @@ function risingCard() {
         "div",
         {},
         h("a", { class: "link", href: `https://modrinth.com/project/${one.slug ?? one.id}`, rel: "noopener", target: "_blank" }, one.title),
-        h("small", {}, `by ${one.author}, ${count(one.size)} downloads`),
+        h("small", {}, commas([by(one.author), downloads(one.size)])),
       ),
-      h("span", { class: "num" }, `${Math.round(one.times)} times as fast`),
-      h("span", { class: off || now.has(one.id) ? "tag" : "tag tag--live" }, off ? "Left out" : now.has(one.id) ? "Out now" : "Tomorrow"),
-      button(off ? "Put back" : "Leave out", () => (off ? drop("strike", one.id) : put("strike", one.id, {})).catch(() => {}), {
-        "aria-label": `${off ? "Put back" : "Leave out"} ${one.title}`,
-      }),
+      h("span", { class: "num" }, plural("adm.rising.times", Math.round(one.times))),
+      h(
+        "span",
+        { class: off || now.has(one.id) ? "tag" : "tag tag--live" },
+        off ? t("adm.rising.left") : now.has(one.id) ? OUT : t("adm.rising.tomorrow"),
+      ),
+      button(
+        off ? t("adm.rising.back") : t("adm.rising.leave"),
+        () => (off ? drop("strike", one.id) : put("strike", one.id, {})).catch(() => {}),
+        { "aria-label": off ? t("adm.rising.backOne", one.title) : t("adm.rising.leaveOne", one.title) },
+      ),
     );
   });
   return h(
     "section",
     { class: "card" },
-    h("h2", {}, "Rising"),
-    h(
-      "p",
-      {},
-      "Worked out every night from a week of downloads and followers, against others the same size. You see it a day before anybody else does, and can leave one out.",
-    ),
+    h("h2", {}, t("adm.rising.title")),
+    h("p", {}, t("adm.rising.about")),
     h(
       "div",
       { class: "pick__list" },
@@ -401,11 +404,11 @@ function risingCard() {
             h(
               "p",
               { class: "empty" },
-              days < (state.needs ?? 0) ? `It needs ${state.needs} days of numbers and has ${days}.` : "Nothing is rising this week.",
+              days < (state.needs ?? 0) ? t(plural("adm.rising.needs", state.needs), null, count(days)) : t("adm.rising.none"),
             ),
           ]),
     ),
-    state.reading ? h("p", { class: "muted fine" }, `Tonight's numbers are being read: ${state.reading.left} lists to go.`) : null,
+    state.reading ? h("p", { class: "muted fine" }, plural("adm.rising.reading", state.reading.left)) : null,
   );
 }
 
@@ -420,8 +423,12 @@ async function page() {
 }
 
 // ---- reviews ----
-const time = (minutes) => (minutes < 60 ? `${minutes} min` : `${count(minutes / 60)} h`);
+const time = (m) => (m < 60 ? minutes(m) : t("adm.unit.h", count(m / 60)));
 const projectName = (project) => nameOf({ site: project.split(":")[0], id: project.split(":")[1] });
+const answered = (one) => {
+  const maker = one.replyName || t("adm.review.maker");
+  return one.reply_hidden ? t("adm.review.answeredHidden", maker) : t("adm.review.answered", maker);
+};
 async function reviews() {
   const { reviews: list } = await call(`/admin/reviews${what === "waiting" ? "" : `?what=${what}`}`);
   await name(list.map((one) => ({ site: one.project.split(":")[0], id: one.project.split(":")[1] })));
@@ -442,11 +449,11 @@ async function reviews() {
       { class: "card__bar" },
       h(
         "div",
-        { class: "yeartabs", role: "group", "aria-label": "Which reviews" },
+        { class: "yeartabs", role: "group", "aria-label": t("adm.review.which") },
         ...[
-          ["waiting", "Waiting"],
-          ["latest", "Latest"],
-          ["done", "Decided"],
+          ["waiting", t("adm.rep.waiting")],
+          ["latest", t("adm.review.latest")],
+          ["done", t("adm.rep.decided")],
         ].map(([key, label]) => {
           const b = h("button", { type: "button", "aria-pressed": String(what === key) }, label);
           b.addEventListener("click", () => {
@@ -457,15 +464,9 @@ async function reviews() {
         }),
       ),
     ),
-    h(
-      "p",
-      { class: "muted fine" },
-      what === "latest"
-        ? "The last hundred that everybody may read. Reviews for friends only are not shown here."
-        : "What three different people report, a review or a maker's answer, is hidden until you decide. Judge what it says about the project, not whether you agree.",
-    ),
+    h("p", { class: "muted fine" }, what === "latest" ? t("adm.review.latest.about") : t("adm.review.about")),
     ...list.map((one) => {
-      const name = one.name || "Somebody who left",
+      const name = one.name || GONE,
         reply = one.reply;
       return h(
         "article",
@@ -474,28 +475,25 @@ async function reviews() {
           "div",
           { class: "card__bar" },
           h("h2", { class: "who" }, face({ id: one.account, name }, "xs"), h("span", { class: "as-written" }, name)),
-          one.hidden ? h("span", { class: "tag tag--bad" }, "Hidden") : null,
-          one.muted ? h("span", { class: "tag tag--bad" }, "Muted") : null,
+          one.hidden ? h("span", { class: "tag tag--bad" }, t("adm.rep.hidden")) : null,
+          one.muted ? h("span", { class: "tag tag--bad" }, t("adm.review.muted")) : null,
           h(
             "span",
             { class: "tag" },
-            one.audience === "everyone" ? "Everyone" : one.audience === "friends" ? "Friends only" : "Nobody else",
+            one.audience === "everyone"
+              ? t("adm.review.sees.everyone")
+              : one.audience === "friends"
+                ? t("adm.review.sees.friends")
+                : t("adm.review.sees.nobody"),
           ),
         ),
         h(
           "p",
           { class: "muted fine" },
-          `${projectName(one.project)}: ${ANSWERS[one.answer] ?? ""}, after ${time(one.minutes)}, ${ago(one.changed ?? one.at)}`,
+          t("adm.review.line", projectName(one.project), ANSWERS[one.answer] ?? "", time(one.minutes), ago(one.changed ?? one.at)),
         ),
-        h("blockquote", { class: "pick__words" }, one.words || "No words."),
-        reply
-          ? h(
-              "blockquote",
-              { class: "pick__words" },
-              h("small", {}, `${one.replyName || "The maker"} answered${one.reply_hidden ? ", hidden until you decide" : ""}`),
-              reply,
-            )
-          : null,
+        h("blockquote", { class: "pick__words" }, one.words || t("adm.rep.noWords")),
+        reply ? h("blockquote", { class: "pick__words" }, h("small", {}, answered(one)), reply) : null,
         one.reports.length
           ? h(
               "ul",
@@ -505,11 +503,14 @@ async function reviews() {
                   "li",
                   {},
                   h("strong", {}, WHYS[r.why] ?? r.why),
-                  ` ${r.what === "reply" ? "(the maker's answer) " : ""}reported by ${r.by.name || "somebody who left"}, ${clock(r.at)}`,
+                  " ",
+                  r.what === "reply"
+                    ? t("adm.review.byReply", r.by.name || LEFT, clock(r.at))
+                    : t("adm.review.by", r.by.name || LEFT, clock(r.at)),
                   r.done ? h("span", { class: "tag" }, DONE[r.done] ?? r.done) : null,
                   // edited since: what the reporter saw is what counts
                   r.words && r.words !== (r.what === "reply" ? reply : one.words)
-                    ? h("blockquote", { class: "pick__words" }, h("small", {}, "It said then"), r.words)
+                    ? h("blockquote", { class: "pick__words" }, h("small", {}, t("adm.review.then")), r.words)
                     : null,
                 ),
               ),
@@ -520,53 +521,53 @@ async function reviews() {
           : h(
               "div",
               { class: "card__go" },
-              waiting ? button("Keep it", decide(one, "keep"), { class: "btn btn--sm btn--primary" }) : null,
+              waiting ? button(t("adm.rep.keep"), decide(one, "keep"), { class: "btn btn--sm btn--primary" }) : null,
               one.words
                 ? button(
-                    "Remove the words",
+                    t("adm.review.clear"),
                     decide(one, "clear", {
-                      title: `Remove what ${name} wrote?`,
-                      body: "Their answer still counts in the rating. This is written to the log.",
-                      yes: "Remove the words",
+                      title: t("adm.rep.clear.title", name),
+                      body: written(t("adm.review.clear.body")),
+                      yes: t("adm.review.clear"),
                       danger: true,
                     }),
                   )
                 : null,
               reply
                 ? button(
-                    "Remove the maker's answer",
+                    t("adm.review.reply"),
                     decide(one, "clear_reply", {
-                      title: "Remove the maker's answer?",
-                      body: "The review stays as it is. This is written to the log.",
-                      yes: "Remove the answer",
+                      title: t("adm.review.reply.title"),
+                      body: written(t("adm.review.reply.body")),
+                      yes: t("adm.review.reply.yes"),
                       danger: true,
                     }),
                   )
                 : null,
               button(
-                "Remove the review",
+                t("adm.review.remove"),
                 decide(one, "remove", {
-                  title: `Remove ${name}'s review?`,
-                  body: "Their answer no longer counts. They may write another. This is written to the log.",
-                  yes: "Remove",
+                  title: t("adm.review.remove.title", name),
+                  body: written(t("adm.review.remove.body")),
+                  yes: REMOVE,
                   danger: true,
                 }),
               ),
               one.muted
                 ? null
                 : button(
-                    "Stop them from writing",
+                    t("adm.rep.stop"),
                     decide(one, "mute", {
-                      title: `Stop ${name} from writing?`,
-                      body: "They can still say whether they liked something, without words, and the words of this review go. This is written to the log.",
-                      yes: "Stop them",
+                      title: t("adm.rep.stop.title", name),
+                      body: written(t("adm.review.mute.body")),
+                      yes: t("adm.rep.stop.yes"),
                       danger: true,
                     }),
                   ),
             ),
       );
     }),
-    list.length ? "" : h("p", { class: "empty" }, waiting ? "Nothing is waiting for you." : "Nothing here yet."),
+    list.length ? "" : h("p", { class: "empty" }, waiting ? t("adm.review.none") : t("adm.review.empty")),
   );
 }
 
@@ -575,25 +576,25 @@ async function makers() {
   const { makers: list } = await call("/admin/makers");
   await name(list.map((one) => ({ site: one.project.split(":")[0], id: one.project.split(":")[1] })));
   if (view !== "makers") return;
-  const person = input("", { maxlength: 36, spellcheck: "false", placeholder: "Minecraft name", "aria-label": "Minecraft name" }),
+  const person = input("", { maxlength: 36, spellcheck: "false", placeholder: t("adm.mcName"), "aria-label": t("adm.mcName") }),
     wrong = said();
   // Reviews of a project on both sites stand under Modrinth: naming somebody on CurseForge alone would leave them without an answer there.
   const both = h("div", { hidden: "" });
   const give = async (project, twin = null) => {
     const typed = person.value.trim();
     if (!typed) {
-      wrong.textContent = "Type the maker's Minecraft name first.";
+      wrong.textContent = t("adm.makers.first");
       return person.focus();
     }
     try {
       const { users } = await call(`/admin/users?q=${encodeURIComponent(typed)}`);
       const one = users.find((u) => u.name.toLowerCase() === typed.toLowerCase());
-      if (!one) return void (wrong.textContent = `Nobody called ${typed} has a Portal account.`);
+      if (!one) return void (wrong.textContent = t("adm.nobody", typed));
       if (
         !(await ask({
-          title: `${one.name} makes ${project.title}?`,
-          body: "They can answer its reviews once each, under the maker's mark, and a review of their own goes. Check that they really are who they say. This is written to the log.",
-          yes: "Yes, they do",
+          title: t("adm.makers.ask", one.name, project.title),
+          body: written(t("adm.makers.body")),
+          yes: t("adm.makers.yes"),
         }))
       )
         return;
@@ -610,10 +611,10 @@ async function makers() {
     if (both.hidden) return give(project);
     both.replaceChildren(
       field(
-        `Is ${project.title} on Modrinth too? Choose it there`,
-        finder("Find it on Modrinth", (twin) => give(project, twin), "modrinth"),
+        t("adm.makers.twin", project.title),
+        finder(t("adm.makers.twin.find"), (twin) => give(project, twin), "modrinth"),
       ),
-      button("It is only on CurseForge", () => give(project)),
+      button(t("adm.makers.single"), () => give(project)),
     );
     both.querySelector("input").focus();
     return true;
@@ -622,13 +623,16 @@ async function makers() {
     h(
       "section",
       { class: "card" },
-      h("h2", {}, "Makers who may answer reviews"),
+      h("h2", {}, t("adm.makers.title")),
+      h("p", {}, t("adm.makers.about")),
       h(
-        "p",
-        {},
-        "Somebody who connected their Modrinth account to Portal can answer for their projects by themselves. For CurseForge, or a maker who doesn't want to connect, you say so here.",
+        "div",
+        { class: "pick__form" },
+        field(t("adm.makers.who"), person),
+        field(t("adm.makers.project"), finder(t("adm.makers.find"), chosen)),
+        both,
+        wrong,
       ),
-      h("div", { class: "pick__form" }, field("Who", person), field("Which project", finder("Find the project", chosen)), both, wrong),
       h(
         "div",
         { class: "pick__list" },
@@ -641,21 +645,21 @@ async function makers() {
                   "span",
                   { class: "who" },
                   face({ id: one.id, name: one.name }, "xs"),
-                  h("span", { class: "as-written" }, one.name || "No name"),
+                  h("span", { class: "as-written" }, one.name || NO_NAME),
                 ),
                 h("div", {}, projectName(one.project)),
                 button(
-                  "Remove",
+                  REMOVE,
                   async () => {
                     await call(`/admin/makers/${one.id}/${encodeURIComponent(one.project)}`, { method: "DELETE" }).catch(() => {});
                     changed();
                     await makers();
                   },
-                  { "aria-label": `Take ${projectName(one.project)} back from ${one.name}` },
+                  { "aria-label": t("adm.makers.take", projectName(one.project), one.name) },
                 ),
               ),
             )
-          : [h("p", { class: "empty" }, "No makers added yet.")]),
+          : [h("p", { class: "empty" }, t("adm.makers.none"))]),
       ),
     ),
   );
@@ -665,7 +669,7 @@ async function makers() {
 const waits_ = { reviews: 0, collections: 0 };
 const counted = (n, where = "reviews") => {
   waits_[where] = n;
-  badge("discover", waits_.reviews + waits_.collections, "reported");
+  badge("discover", waits_.reviews + waits_.collections, t("adm.menu.reported"));
 };
 let cols = null,
   rest = "",
@@ -699,9 +703,9 @@ export function shelf(use) {
     const n = await waiting();
     return {
       n,
-      words: `${count(n)} ${n === 1 ? "review or answer was" : "reviews or answers were"} reported.`,
+      words: plural("adm.todo.reviews", n),
       href: "#discover/reviews",
-      go: "Read them",
+      go: t("adm.todo.read"),
     };
   });
   waits.push(async () => {
@@ -709,9 +713,9 @@ export function shelf(use) {
     counted(n, "collections");
     return {
       n,
-      words: `${count(n)} ${n === 1 ? "collection was" : "collections were"} reported.`,
+      words: plural("adm.todo.collections", n),
       href: "#discover/collections",
-      go: "Look at them",
+      go: t("adm.todo.social.go"),
     };
   });
   return {
@@ -721,24 +725,24 @@ export function shelf(use) {
       if (again && (rest || body.querySelector(".wk__plan"))) return;
       view = Object.hasOwn(VIEWS, part) ? part : "page";
       kind = Object.hasOwn(KINDS, which) ? which : "modpack";
-      title("Discover");
+      title(t("adm.tab.discover"));
       const at = view === "page" ? "#discover" : `#discover/${view}`;
       top.replaceChildren(
         parts(
-          "Parts of Discover",
+          t("adm.disc.parts"),
           [
-            ["#discover", "Front page"],
-            ["#discover/collections", "Collections"],
-            ["#discover/weeks", "Weeks"],
-            ["#discover/reviews", "Reviews"],
-            ["#discover/makers", "Makers"],
+            ["#discover", t("adm.disc.front")],
+            ["#discover/collections", t("adm.disc.collections")],
+            ["#discover/weeks", t("adm.disc.weeks")],
+            ["#discover/reviews", t("adm.disc.reviews")],
+            ["#discover/makers", t("adm.disc.makers")],
           ],
           at,
         ),
         ...(view === "page"
           ? [
               choose(
-                "Kind of project",
+                t("adm.disc.kind"),
                 Object.entries(KINDS),
                 kind,
                 (k) => (location.hash = k === "modpack" ? "#discover" : `#discover/page/${k}`),
@@ -746,13 +750,13 @@ export function shelf(use) {
             ]
           : []),
       );
-      if (!again) body.replaceChildren(h("p", { class: "empty" }, "Loading."));
+      if (!again) body.replaceChildren(h("p", { class: "empty" }, t("adm.loading")));
       // how many reports wait is worth knowing whichever part is open
       if (view !== "reviews") waiting().catch(() => {});
       try {
         await VIEWS[view]();
       } catch (e) {
-        body.replaceChildren(h("p", { class: "empty" }, "This could not be read just now."));
+        body.replaceChildren(h("p", { class: "empty" }, t("adm.unread")));
         throw e;
       }
     },

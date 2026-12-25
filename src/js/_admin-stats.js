@@ -4,53 +4,96 @@
 import { bars, spread, stack } from "./_admin-charts.js";
 import { compare, newcomers, owned, trouble } from "./_admin-hardware.js";
 import { crashes, marks, sum, told, yearDays } from "./_admin-figures.js";
+import { statistic } from "./_admin-game.js";
 import {
+  NOTHING,
+  TOO_FEW,
+  UNKNOWN,
+  and,
   byVersion,
   change,
   choose,
+  coming,
+  commas,
   count,
+  days as inDays,
   LATE,
   eachStarts,
   empty,
   facts,
+  flow,
   fold,
+  form,
+  games as inGames,
+  gb,
   hours,
   iso,
   lead,
   long,
   maker,
-  many,
+  minutes,
   moved,
   movedShare,
   nice,
+  ofAll,
   pair,
   part,
   parts,
   pct,
   people,
   projectOf,
-  region,
+  put,
+  range,
+  country,
   say,
   seconds,
+  secs,
   share,
   sheet,
   short,
+  soFar,
   system,
   tally,
+  times,
   useGroup,
   used,
   words,
   USES,
+  USE_GROUPS,
 } from "./_admin-kit.js";
 import { h, loader } from "./_dom.js";
+import { plural, t } from "./_say.js";
+import { javaName } from "./_admin-hardware.js";
 
-const PAGES = { players: "Players", features: "Features", crashes: "Crashes", games: "Games", pcs: "PCs" };
+const PAGES = {
+  players: t("adm.stats.players"),
+  features: t("adm.stats.features"),
+  crashes: t("adm.stats.crashes"),
+  games: t("adm.col.games"),
+  pcs: t("adm.stats.pcs"),
+};
 const SPANS = [
-  [7, "7 days"],
-  [30, "30 days"],
-  [90, "90 days"],
-  ["year", "This year"],
+  [7, inDays(7)],
+  [30, inDays(30)],
+  [90, inDays(90)],
+  ["year", t("adm.stats.year")],
 ];
+// the heads of the lists
+const VERSION = t("adm.col.version"),
+  LOADER = t("adm.inst.loader"),
+  MOD = t("adm.col.mod"),
+  TIMES = t("adm.col.times"),
+  BEFORE = t("adm.col.before"),
+  SHARE = t("adm.col.share"),
+  GAMES = t("adm.col.games"),
+  WHAT = t("adm.col.what");
+const UNREAD = t("adm.stats.countsUnread"),
+  VERSIONS = t("adm.stats.versions"),
+  USED = t("adm.feat.title"),
+  CRASHING = t("adm.crashes.what"),
+  SYSTEMS = t("adm.pcs.systems"),
+  BACK = t("adm.back.title"),
+  MEMORY = t("adm.hw.memory");
 // The short links in vercel.json, by what each one is on
 const PLACES = {
   ph: "Product Hunt",
@@ -60,11 +103,11 @@ const PLACES = {
   itch: "itch.io",
   peerlist: "Peerlist",
   alt: "AlternativeTo",
-  blog: "Articles and blogs",
-  dc: "Get Portal on Discord cards",
+  blog: t("adm.link.blog"),
+  dc: t("adm.link.discord"),
 };
-const KEEP = "From people who keep statistics.",
-  HELP = "From people who help make Portal better.";
+const KEEP = t("adm.stats.keep"),
+  HELP = t("adm.stats.help");
 
 export function statistics({ call, box, title, figures }) {
   let turn = 0,
@@ -77,35 +120,41 @@ export function statistics({ call, box, title, figures }) {
   box.append(h("div", { class: "bar-l" }, nav, spans), note, main);
 
   async function open([page, asked]) {
-    const t = ++turn;
+    const mine = ++turn;
     page = page in PAGES ? page : "players";
     // a year of a few days is not one yet
     const spansNow = SPANS.filter(([n]) => n !== "year" || yearDays() >= 7);
     span = asked === "year" && spansNow.length === SPANS.length ? "year" : SPANS.some(([n]) => n === Number(asked)) ? Number(asked) : 30;
-    title("Statistics");
+    title(t("adm.tab.statistics"));
     nav.replaceChildren(
       parts(
-        "Statistics",
+        t("adm.tab.statistics"),
         Object.entries(PAGES).map(([key, name]) => [to(key), name]),
         to(page),
       ),
     );
-    spans.replaceChildren(choose("How far back", spansNow, span, (s) => (location.hash = to(page, s))));
+    spans.replaceChildren(choose(t("adm.stats.back"), spansNow, span, (s) => (location.hash = to(page, s))));
     main.setAttribute("aria-busy", "true");
     let f;
     try {
       f = await figures.span(span);
       const made = await PAGE[page](f);
-      if (t !== turn) return;
+      if (mine !== turn) return;
       // whose days these are: see _admin-figures.js
-      const theirs = page in { features: 1, crashes: 1, games: 1 };
-      note.textContent = `${short(f.from)} to ${short(f.to)}${theirs ? ", by each player's own day" : ""}.${theirs || !eachStarts() ? "" : ` ${eachStarts()}`}${f.before ? ` Compared with the ${many(f.n, "day")} before.` : ""} Lists also have what came in since.`;
+      const theirs = page in { features: 1, crashes: 1, games: 1 },
+        over = range(f.from, f.to);
+      note.textContent = flow(
+        theirs ? t("adm.stats.spanOwn", over) : t("adm.stats.span", over),
+        !theirs && eachStarts(),
+        f.before && plural("adm.stats.compared", f.n),
+        t("adm.stats.since"),
+      );
       main.replaceChildren(...made.flat().filter(Boolean));
     } catch (e) {
-      if (t === turn && !main.children.length) main.replaceChildren(empty("The statistics could not be read just now."));
+      if (mine === turn && !main.children.length) main.replaceChildren(empty(t("adm.stats.unread")));
       throw e;
     } finally {
-      if (t === turn) main.removeAttribute("aria-busy");
+      if (mine === turn) main.removeAttribute("aria-busy");
     }
   }
   const PAGE = {
@@ -128,53 +177,62 @@ export function statistics({ call, box, title, figures }) {
         clicked = (clicks?.clicks ?? []).slice().sort((a, b) => b.n - a.n),
         day = (field, told) => (d) => ({
           ...{ label: short(d.day), long: long(d.day), value: d[field], open: d.day === iso(Date.now()) },
-          text: `${told(d[field])}${d.day === iso(Date.now()) ? " so far" : ""}`,
-        });
+          text: d.day === iso(Date.now()) ? soFar(told(d[field])) : told(d[field]),
+        }),
+        aDay = change(moved(opened, was), before && count(was / before.length)),
+        inNew = change(moved(fresh, wasNew), before && count(wasNew)),
+        inTime = change(
+          moved(time, wasTime, { n: sum(days, "plays"), was: before && sum(before, "plays"), slack: f.slack }),
+          before && hours(wasTime),
+        );
       return [
         lead(
           count(opened / days.length),
-          "people a day",
-          ...say`opened Portal, `,
-          change(moved(opened, was), before && count(was / before.length)) ?? "on average",
-          ...say`. ${count(fresh)} ${words(fresh === 1 ? "is" : "are")} new, `,
-          change(moved(fresh, wasNew), before && count(wasNew)) ?? "in this time",
-          ".",
+          plural("adm.players.lead", Math.round(opened / days.length)),
+          ...flow(
+            aDay ? put(t("adm.players.opened"), null, aDay) : [t("adm.players.average")],
+            inNew
+              ? say(plural("adm.players.new", form(fresh)), count(fresh), inNew)
+              : say(plural("adm.players.newTime", form(fresh)), count(fresh)),
+          ),
         ),
         part(
-          "Opened Portal each day",
-          "Every account, whether they played or not.",
+          t("adm.players.each"),
+          t("adm.players.each.about"),
           bars(all.map(day("active", people)), {
-            ...{ caption: "People who opened Portal", height: 230, marks: marks(releases, all) },
+            ...{ caption: t("adm.stats.openedBy"), height: 230, marks: marks(releases, all) },
             about: (i) => dayOf(all[i], releases, f.to, to("crashes")),
           }),
         ),
         adoption(f, daily?.days ?? []),
         pair(
           part(
-            "New each day",
-            "First sign-ins.",
-            bars(all.map(day("new", (n) => many(n, "new person", "new people"))), { caption: "New people", height: 170 }),
+            t("adm.players.fresh"),
+            t("adm.players.fresh.about"),
+            bars(all.map(day("new", (n) => plural("adm.players.newPeople", n))), {
+              ...{ caption: t("adm.players.fresh.caption"), height: 170 },
+            }),
           ),
           part(
-            "Hours played each day",
-            `${KEEP} By their own day. ${LATE}`,
+            t("adm.players.hours"),
+            flow(KEEP, t("adm.players.ownDay"), LATE),
             bars(
               played.map((d) => ({
                 ...{ label: short(d.day), long: long(d.day), open: d.day > f.to },
                 value: Math.round(d.seconds / 3600),
-                text: `${hours(d.seconds)} in ${many(d.plays ?? 0, "game")}${knowsPlayers(d) ? ` by ${people(d.players)}` : ""}${d.day > f.to ? ", still coming in" : ""}`,
+                text: coming(
+                  knowsPlayers(d)
+                    ? t("adm.players.hoursBy", hours(d.seconds), inGames(d.plays ?? 0), people(d.players))
+                    : t("adm.players.hoursIn", hours(d.seconds), inGames(d.plays ?? 0)),
+                  d.day > f.to,
+                ),
               })),
-              { caption: "Hours played", height: 170, blocks: false },
+              { caption: t("adm.players.hours.caption"), height: 170, blocks: false },
             ),
             h(
               "p",
               { class: "bit__about" },
-              ...say`${hours(time)} in all, `,
-              change(
-                moved(time, wasTime, { n: sum(days, "plays"), was: before && sum(before, "plays"), slack: f.slack }),
-                before && hours(wasTime),
-              ) ?? "in this time",
-              ".",
+              ...(inTime ? say(t("adm.players.inAll"), hours(time), inTime) : say(t("adm.players.inAllTime"), hours(time))),
             ),
           ),
         ),
@@ -182,35 +240,38 @@ export function statistics({ call, box, title, figures }) {
         comingBack(back?.cohorts ?? []),
         pair(
           part(
-            "Everybody",
+            t("adm.people.all"),
             null,
             facts([
-              ["Accounts", count(now.accounts)],
-              ["Opened Portal in the last 7 days", count(now.activeWeek)],
-              ["In the last 30 days", count(now.activeMonth)],
-              ["Keep statistics", share(now.statsOn, now.accounts), `${count(now.statsOn)} people`],
-              now.helping !== undefined && ["Help make Portal better", share(now.helping, now.accounts), `${count(now.helping)} people`],
+              [t("adm.players.accounts"), count(now.accounts)],
+              [t("adm.players.week"), count(now.activeWeek)],
+              [t("adm.players.month"), count(now.activeMonth)],
+              [t("adm.players.keep"), share(now.statsOn, now.accounts), people(now.statsOn)],
+              now.helping !== undefined && [t("adm.players.help"), share(now.helping, now.accounts), people(now.helping)],
             ]),
           ),
           part(
-            "Where visitors came from",
-            "Clicks on the short links, like portallauncher.com/ph. Nothing about who.",
+            t("adm.players.links"),
+            t("adm.players.links.about"),
             clicks
               ? tally(
                   clicked.map((r) => [PLACES[r.link] ?? r.link, r.n]),
                   count,
                 )
-              : empty("The counts could not be read just now."),
+              : empty(UNREAD),
           ),
         ),
-        part("Countries", `${HELP} Each is counted once for every day they opened Portal.`, counted("Country", f, "country", region)),
+        part(
+          t("adm.players.countries"),
+          flow(HELP, t("adm.players.countries.about")),
+          counted(t("adm.col.country"), f, "country", country),
+        ),
       ];
     },
 
     async features(f) {
       const o = await call("/admin/overview").catch(() => null),
         rows = (f.top.use ?? []).map((r) => ({ ...r, was: f.was("use", r.key) })),
-        groups = [...Object.keys(USES), "Everything else"],
         // every feature Portal counts has a line: one nobody used is worth knowing about too
         missing = Object.values(USES)
           .flatMap(Object.keys)
@@ -220,40 +281,41 @@ export function statistics({ call, box, title, figures }) {
       const grew = rows
         .filter((r) => r.was != null && moved(r.n, r.was, { slack: f.slack }) > 0)
         .sort((a, b) => b.n / (b.was || 1) - a.n / (a.was || 1))[0];
+      const unused = and([
+        ...missing.slice(0, 2).map((k) => t("adm.quoted", used(k))),
+        ...(missing.length > 2 ? [plural("adm.feat.more", missing.length - 2)] : []),
+      ]);
       return [
         h(
           "p",
           { class: "saying" },
           ...(most.length
-            ? [
-                ...say`${used(most[0].key)} is used most, ${many(most[0].n, "time")}. `,
-                ...(missing.length
-                  ? say`Not used in ${words(f.n === 7 ? "these 7 days" : span === "year" ? "this year so far" : `these ${f.n} days`)}: ${words(
-                      missing
-                        .slice(0, 2)
-                        .map((k) => `“${used(k)}”`)
-                        .join(missing.length > 2 ? ", " : " and "),
-                    )}${words(missing.length > 2 ? ` and ${count(missing.length - 2)} more` : "")}. `
-                  : say`${used(most.at(-1).key)} is used least, ${many(most.at(-1).n, "time")}. `),
-                ...(grew ? say`${used(grew.key)} grew the most, from ${count(grew.was)} to ${count(grew.n)}.` : []),
-              ]
-            : ["Nothing counted yet."]),
+            ? flow(
+                say(t("adm.feat.most"), used(most[0].key), times(most[0].n)),
+                !missing.length
+                  ? say(t("adm.feat.least"), used(most.at(-1).key), times(most.at(-1).n))
+                  : span === "year"
+                    ? [t("adm.feat.unusedYear", unused)]
+                    : [t(plural("adm.feat.unused", f.n), null, unused)],
+                grew && say(t("adm.feat.grew"), used(grew.key), count(grew.was), count(grew.n)),
+              )
+            : [NOTHING]),
         ),
         part(
-          "What people use",
-          `Times used. ${HELP}`,
+          USED,
+          flow(t("adm.feat.about"), HELP),
           sheet({
-            label: "What people use",
+            label: USED,
             rows: all,
             group: (r) => useGroup(r.key),
-            groups,
+            groups: USE_GROUPS,
             cols: [
-              { head: "Feature", value: (r) => used(r.key) },
-              { head: "Times", value: (r) => r.n },
+              { head: t("adm.col.feature"), value: (r) => used(r.key) },
+              { head: TIMES, value: (r) => r.n },
               ...(f.before
                 ? [
                     {
-                      head: "Before",
+                      head: BEFORE,
                       value: (r) => r.was,
                       // more use of Fix it may only be more trouble, so it is neither good nor bad
                       show: (r) =>
@@ -269,13 +331,13 @@ export function statistics({ call, box, title, figures }) {
         ),
         o &&
           part(
-            "Friends right now",
-            "Every account.",
+            t("adm.feat.friends"),
+            t("adm.feat.friends.about"),
             facts([
-              ["Friendships", count(o.friendships)],
-              ["Requests waiting for an answer", count(o.requestsWaiting)],
-              ["Invited, and not here yet", count(o.invitedPlayers)],
-              ["Have Modrinth connected", count(o.modrinthLinked)],
+              [t("adm.feat.friendships"), count(o.friendships)],
+              [t("adm.feat.requests"), count(o.requestsWaiting)],
+              [t("adm.feat.invited"), count(o.invitedPlayers)],
+              [t("adm.feat.modrinth"), count(o.modrinthLinked)],
             ]),
           ),
       ];
@@ -298,34 +360,43 @@ export function statistics({ call, box, title, figures }) {
             rows: list.map((r) => ({ ...r, of: told(r, r.n) })),
             cols: [
               { head: label, value: name },
-              { head: "Crashed", value: (r) => r.crashes ?? 0 },
-              { head: "Games", value: (r) => r.of },
+              { head: t("adm.inst.crashed"), value: (r) => r.crashes ?? 0 },
+              { head: GAMES, value: (r) => r.of },
               {
-                head: "Share",
+                head: SHARE,
                 value: (r) => (r.of ? r.crashes / r.of : null),
-                show: (r) => (r.of ? (r.of < 50 ? "Too few to say" : pct(r.crashes, r.of)) : "Not known"),
+                show: (r) => (r.of ? (r.of < 50 ? TOO_FEW : pct(r.crashes, r.of)) : UNKNOWN),
               },
             ],
           });
+      const blamed = causes[0] && [causes[0].title || causes[0].key, times(causes[0].n)],
+        fixed = s.sum.fixTried && share(s.sum.fixed, s.sum.fixTried),
+        few = s.sum.fixTried < 50;
       return [
         !c.of
-          ? h("p", { class: "saying" }, sum(days, "plays") ? "Nobody who played says how their games ended." : "No games counted yet.")
+          ? h("p", { class: "saying" }, sum(days, "plays") ? t("adm.crashes.silent") : t("adm.crashes.none"))
           : lead(
               c.of >= 50 ? pct(c.n, c.of) : count(c.n),
-              c.of >= 50 ? "of games crashed" : c.n === 1 ? "game crashed" : "games crashed",
-              ...say`${count(c.n)} of ${count(c.of)} games`,
-              ...(b?.of ? [", ", change(way, share(b.n, b.of), { better: -1 })] : []),
-              ". ",
-              ...(causes[0] || s.sum.fixTried ? ["Counting what came in since, "] : []),
-              ...(causes[0] ? say`${causes[0].title || causes[0].key} is blamed most, ${many(causes[0].n, "time")}. ` : []),
-              ...(s.sum.fixTried
-                ? say`Fix it worked ${share(s.sum.fixed, s.sum.fixTried)}${words(s.sum.fixTried < 50 ? " times" : " of the time")}.`
-                : []),
+              c.of >= 50 ? t("adm.crashes.leadShare") : plural("adm.crashes.lead", c.n),
+              ...flow(
+                b?.of
+                  ? say(
+                      plural("adm.crashes.ofBefore", form(c.of)),
+                      ...[count(c.of), count(c.n), change(way, share(b.n, b.of), { better: -1 })],
+                    )
+                  : say(plural("adm.crashes.of", form(c.of)), count(c.of), count(c.n)),
+                blamed && say(t("adm.crashes.blamed"), ...blamed),
+                !fixed
+                  ? null
+                  : blamed
+                    ? say(few ? t("adm.crashes.fixFew") : t("adm.crashes.fix"), fixed)
+                    : say(few ? t("adm.crashes.fixFewSince") : t("adm.crashes.fixSince"), fixed),
+              ),
             ),
         trouble(s),
         part(
-          "Crashes each day",
-          `${HELP} ${LATE}${alone ? ` ${many(alone, "more crash", "more crashes")} came from people who keep no statistics, and ${alone === 1 ? "is" : "are"} not in the share.` : ""}`,
+          t("adm.crashes.each"),
+          flow(HELP, LATE, alone && plural("adm.crashes.alone", alone)),
           bars(
             shown.map((d) => {
               const of = told(d, d.plays),
@@ -334,31 +405,31 @@ export function statistics({ call, box, title, figures }) {
                 ...{ label: short(d.day), long: long(d.day), open: late },
                 value: of || !d.plays ? d.crashes : null,
                 text: of
-                  ? `${count(d.crashes)} of ${many(of, "game")}${late ? ", still coming in" : ""}`
+                  ? coming(t(plural("adm.crashes.day", of), null, count(d.crashes)), late)
                   : d.plays
-                    ? "Nobody who played says how it ended"
-                    : "No games counted",
+                    ? t("adm.crashes.day.silent")
+                    : t("adm.crashes.day.none"),
               };
             }),
-            { caption: "Games that crashed", marks: marks(releases, shown), about: (i) => dayOf(shown[i], releases, f.to) },
+            { caption: t("adm.crashes.caption"), marks: marks(releases, shown), about: (i) => dayOf(shown[i], releases, f.to) },
           ),
         ),
         part(
-          "What crashes",
-          "The mod a crash report blamed, when Portal could tell.",
+          CRASHING,
+          t("adm.crashes.what.about"),
           sheet({
-            label: "What crashes",
-            nothing: "Nothing was blamed for a crash.",
+            label: CRASHING,
+            nothing: t("adm.crashes.what.none"),
             rows: causes.map((r) => ({ ...r, was: f.was("crashCause", r.key) })),
             href: projectOf,
             cols: [
-              { head: "Mod", value: (r) => r.title || r.key },
-              { head: "Times", value: (r) => r.n },
-              { head: "Of all crashes", value: (r) => r.n, show: (r) => share(r.n, listed) },
+              { head: MOD, value: (r) => r.title || r.key },
+              { head: TIMES, value: (r) => r.n },
+              { head: t("adm.col.ofCrashes"), value: (r) => r.n, show: (r) => share(r.n, listed) },
               ...(f.before
                 ? [
                     {
-                      head: "Before",
+                      head: BEFORE,
                       value: (r) => r.was,
                       show: (r) =>
                         change(moved(r.n, r.was, { slack: f.slack }), r.was != null ? count(r.was) : null, { better: -1, short: true }) ??
@@ -374,14 +445,14 @@ export function statistics({ call, box, title, figures }) {
         (s.hardware?.game?.rows.length ?? 0) < 3 &&
           pair(
             part(
-              "By Minecraft version",
+              t("adm.crashes.byVersion"),
               null,
-              rate("Version", f.top.version ?? [], (r) => r.key),
+              rate(VERSION, f.top.version ?? [], (r) => r.key),
             ),
             part(
-              "By mod loader",
+              t("adm.crashes.byLoader"),
               null,
-              rate("Loader", f.top.loader ?? [], (r) => loader(r.key)),
+              rate(LOADER, f.top.loader ?? [], (r) => loader(r.key)),
             ),
           ),
       ];
@@ -398,93 +469,87 @@ export function statistics({ call, box, title, figures }) {
         // the lists reach until now. Days from before the service counted players don't say who played their games,
         // and then a share of the players would be made up.
         reach = [...days, ...f.open],
-        players = reach.some((d) => d.plays && !knowsPlayers(d)) ? 0 : sum(reach, "players");
+        players = reach.some((d) => d.plays && !knowsPlayers(d)) ? 0 : sum(reach, "players"),
+        turned = change(moved(time, was, { n: plays, was: before && sum(before, "plays"), slack: f.slack }), before && hours(was));
       return [
         lead(
           count(time / 3600),
-          "hours played",
-          ...say`in ${many(plays, "game")}, `,
-          change(moved(time, was, { n: plays, was: before && sum(before, "plays"), slack: f.slack }), before && hours(was)) ??
-            "in this time",
-          ". ",
-          ...(packs[0] && packs[0].n >= 10
-            ? say`Counting what came in since, ${packs[0].title || packs[0].key} leads the packs with ${hours(packs[0].seconds)}.`
-            : []),
+          plural("adm.games.lead", Math.round(time / 3600)),
+          ...flow(
+            turned
+              ? say(plural("adm.games.in", form(plays)), count(plays), turned)
+              : say(plural("adm.games.inTime", form(plays)), count(plays)),
+            packs[0] && packs[0].n >= 10 && say(t("adm.games.leads"), packs[0].title || packs[0].key, hours(packs[0].seconds)),
+          ),
         ),
         part(
-          "Packs",
-          `${KEEP} Packs made by hand in the launcher are left out.`,
+          PACKS,
+          flow(KEEP, t("adm.games.packs.about")),
           sheet({
-            label: "Packs",
+            label: PACKS,
             rows: packs,
             href: projectOf,
             cols: [
-              { head: "Pack", value: (r) => r.title || r.key },
-              { head: "Time", value: (r) => r.seconds, show: (r) => hours(r.seconds) },
-              { head: "Games", value: (r) => r.n },
+              { head: t("adm.crash.pack"), value: (r) => r.title || r.key },
+              { head: t("adm.col.time"), value: (r) => r.seconds, show: (r) => hours(r.seconds) },
+              { head: GAMES, value: (r) => r.n },
               {
-                head: "A game lasts",
+                head: t("adm.col.lasts"),
                 value: (r) => r.seconds / Math.max(1, r.n),
-                show: (r) => (r.n < 10 ? "Too few to say" : `${count(r.seconds / r.n / 60)} min`),
+                show: (r) => (r.n < 10 ? TOO_FEW : minutes(r.seconds / r.n / 60)),
               },
             ],
           }),
         ),
         part(
-          "How long games take to start",
-          "From pressing Play to the game's window.",
+          t("adm.starts.title"),
+          t("adm.starts.about"),
           launch.p50
             ? [
-                h(
-                  "p",
-                  { class: "bit__say" },
-                  ...say`Half start within ${seconds(launch.p50)}. One in ten takes longer than ${seconds(launch.p90)}.`,
-                ),
+                h("p", { class: "bit__say" }, ...say(t("adm.starts.say"), seconds(launch.p50), seconds(launch.p90))),
                 starts(f.s.launch, launch),
               ]
-            : empty("Nothing counted yet."),
+            : empty(NOTHING),
         ),
         part(
-          "Mods",
-          players
-            ? `How many of the people who played on a day had it loaded, on average. ${KEEP}`
-            : `Times loaded, counted once a day for each person who played. ${KEEP}`,
+          t("adm.kind.mod"),
+          flow(players ? t("adm.games.mods.share") : t("adm.games.mods.times"), KEEP),
           sheet({
-            label: "Mods",
+            label: t("adm.kind.mod"),
             rows: top.mod ?? [],
             href: projectOf,
             cols: [
-              { head: "Mod", value: (r) => r.title || r.key },
+              { head: MOD, value: (r) => r.title || r.key },
               players
-                ? { head: "Of the players", value: (r) => r.n, show: (r) => share(r.n, players) }
-                : { head: "Times", value: (r) => r.n },
-              ...(f.before && !players ? [{ head: "Before", value: (r) => f.was("mod", r.key), show: (r) => changed(f, "mod", r) }] : []),
+                ? { head: t("adm.col.ofPlayers"), value: (r) => r.n, show: (r) => share(r.n, players) }
+                : { head: TIMES, value: (r) => r.n },
+              ...(f.before && !players ? [{ head: BEFORE, value: (r) => f.was("mod", r.key), show: (r) => changed(f, "mod", r) }] : []),
             ],
           }),
         ),
-        folded("Minecraft versions and mod loaders", () => [
+        folded(t("adm.games.versions"), () => [
           pair(
             part(
-              "Minecraft versions",
+              t("adm.play.versions"),
               null,
-              counted("Version", f, "version", (k) => k, "Games"),
+              counted(VERSION, f, "version", (k) => k, GAMES),
             ),
-            part("Mod loaders", null, counted("Loader", f, "loader", loader, "Games")),
+            part(t("adm.play.loaders"), null, counted(LOADER, f, "loader", loader, GAMES)),
           ),
         ]),
-        folded("Servers", () => [
-          h("p", { class: "bit__about" }, "Games that joined a public server. One is named once 3 people have played there."),
-          counted("Server", f, "host", (k) => k, "Games", "Nobody joined a public server."),
+        folded(t("adm.place.server"), () => [
+          h("p", { class: "bit__about" }, t("adm.games.servers.about")),
+          counted(t("adm.col.server"), f, "host", (k) => k, GAMES, t("adm.games.servers.none")),
         ]),
-        folded("Inside the game", () => [
-          h("p", { class: "bit__about" }, "Minecraft's own counts, every world and player together."),
+        folded(t("adm.games.inside"), () => [
+          h("p", { class: "bit__about" }, t("adm.games.inside.about")),
           pair(
-            part("Blocks mined", null, inside("Block", g.mined)),
-            part("Mobs defeated", null, inside("Mob", g.killed)),
-            part("What defeats players", null, inside("By", g.killedBy)),
-            part("Things crafted", null, inside("Item", g.crafted)),
-            part("Advancements", "How often each was made.", inside("Advancement", g.adv)),
-            part("Everything else", null, inside("What", g.custom)),
+            part(t("adm.game.mined"), null, inside(t("adm.col.block"), g.mined)),
+            part(t("adm.game.killed"), null, inside(t("adm.col.mob"), g.killed)),
+            part(t("adm.games.killedBy"), null, inside(t("adm.col.by"), g.killedBy)),
+            part(t("adm.game.crafted"), null, inside(t("adm.col.item"), g.crafted)),
+            part(t("adm.game.advancements"), t("adm.games.adv.about"), inside(t("adm.col.advancement"), g.adv)),
+            part(t("adm.use.group.rest"), null, inside(WHAT, g.custom, statistic)),
           ),
         ]),
       ];
@@ -502,12 +567,17 @@ export function statistics({ call, box, title, figures }) {
         ram = (top.ram ?? []).map((r) => ({ gb: Number(r.key), n: r.n })).sort((a, b) => a.gb - b.gb),
         [memory, gpus, systems] = [all(ram), all(top.gpu), all(top.os)],
         little = ram.filter((r) => r.gb <= 8).reduce((t, r) => t + r.n, 0),
-        kind = (k) => (/^windows/i.test(k) ? "Windows" : /^mac/i.test(k) ? "macOS" : "Linux and others"),
-        oses = [...new Set((top.os ?? []).map((r) => kind(r.key)))].sort(),
-        daily = "Each person is counted once for every day they opened Portal.",
+        kind = (k) => (/^windows/i.test(k) ? "windows" : /^mac/i.test(k) ? "mac" : "linux"),
+        oses = [
+          ["linux", t("adm.pcs.linux")],
+          ["windows", "Windows"],
+          ["mac", "macOS"],
+        ],
+        daily = t("adm.pcs.daily"),
+        less = words(gb(8)),
         makers = part(
-          "Graphics",
-          "Who made the card.",
+          t("adm.pc.gpu"),
+          t("adm.pcs.makers.about"),
           tally(
             (top.gpu ?? []).map((r) => [maker(r.key), r.n]),
             (n) => share(n, gpus),
@@ -515,68 +585,66 @@ export function statistics({ call, box, title, figures }) {
         ),
         java = part(
           "Java",
-          "What games were started with.",
+          t("adm.pcs.java.about"),
           tally(
-            (top.java ?? []).map((r) => [`Java ${r.key}`, r.n]),
+            (top.java ?? []).map((r) => [javaName(r.key), r.n]),
             (n) => share(n, all(top.java)),
           ),
         ),
         os = part(
-          "Systems",
+          SYSTEMS,
           null,
           sheet({
-            label: "Systems",
+            label: SYSTEMS,
             rows: top.os ?? [],
             group: (r) => kind(r.key),
             groups: oses,
             cols: [
-              { head: "Version", value: (r) => system(r.key) },
-              { head: "Share", value: (r) => r.n, show: (r) => share(r.n, systems) },
+              { head: VERSION, value: (r) => system(r.key) },
+              { head: SHARE, value: (r) => r.n, show: (r) => share(r.n, systems) },
             ],
           }),
         );
+      const MAKES = t("adm.pcs.makes"),
+        [by, most] = top.gpu?.[0] ? [maker(top.gpu[0].key), share(top.gpu[0].n, gpus)] : [];
       return [
         h(
           "p",
           { class: "saying" },
           ...(gpus && memory
             ? !now
-              ? say`${share(top.gpu[0].n, gpus)} have ${maker(top.gpu[0].key)} graphics, the most common. ${share(little, memory)} have 8 GB of memory or less.`
+              ? flow(say(t("adm.pcs.common"), most, by), say(t("adm.pcs.less"), share(little, memory), less))
               : tells
-                ? say`${share(smaller, f.s.pcs.people)} of people have 8 GB of memory or less. ${maker(top.gpu[0].key)} makes the graphics in ${share(top.gpu[0].n, gpus)} of visits, the most.`
-                : say`${maker(top.gpu[0].key)} makes the graphics in ${share(top.gpu[0].n, gpus)}${words(gpus < 50 ? " visits" : " of visits")}, the most. ${share(little, memory)} had 8 GB of memory or less.`
-            : ["Nothing counted yet."]),
+                ? flow(say(t("adm.pcs.lessPeople"), share(smaller, f.s.pcs.people), less), say(MAKES, by, most))
+                : flow(say(gpus < 50 ? t("adm.pcs.makesFew") : MAKES, by, most), say(t("adm.pcs.had"), share(little, memory), less))
+            : [NOTHING]),
         ),
         ...(now
           ? [
               h("p", { class: "bit__about" }, HELP),
-              h("h2", { class: "over" }, "What people have now"),
-              h(
-                "p",
-                { class: "bit__about" },
-                `${people(f.s.pcs.people)} who share their PC, each counted once, whatever the days chosen above.`,
-              ),
+              h("h2", { class: "over" }, t("adm.pcs.now")),
+              h("p", { class: "bit__about" }, plural("adm.pcs.now.about", f.s.pcs.people)),
               ...now,
-              h("h2", { class: "over" }, "What Portal was opened on"),
+              h("h2", { class: "over" }, t("adm.pcs.opened")),
               h("p", { class: "bit__about" }, daily),
               pair(os, h("div", {}, makers, java)),
             ]
           : [
-              h("p", { class: "bit__about" }, `${HELP} ${daily}`),
+              h("p", { class: "bit__about" }, flow(HELP, daily)),
               pair(
                 part(
-                  "Memory",
+                  MEMORY,
                   null,
                   memory
                     ? bars(
                         ram.map((r) => ({
-                          label: `${r.gb} GB`,
+                          label: gb(r.gb),
                           value: r.n,
-                          text: `${share(r.n, memory)}${memory < 50 ? "" : `, ${count(r.n)} times`}`,
+                          text: commas([share(r.n, memory), memory >= 50 && times(r.n)]),
                         })),
-                        { caption: "Memory in the PC", head: "Memory", height: 200 },
+                        { caption: t("adm.hw.ram"), head: MEMORY, height: 200 },
                       )
-                    : empty("Nothing counted yet."),
+                    : empty(NOTHING),
                 ),
                 makers,
               ),
@@ -588,6 +656,7 @@ export function statistics({ call, box, title, figures }) {
   return { open };
 }
 
+const PACKS = t("adm.games.packs");
 // whether a day says how many played: not before the service counted them
 const knowsPlayers = (d) => d.players > 0;
 
@@ -609,25 +678,28 @@ const shifted = (n, of, was, before, { visits, n: days }) =>
 // Everything known of one day, for the line under a chart. Games are added up the night after.
 function dayOf(d, releases, to, crashed) {
   const out = releases.filter((r) => r.day === d.day).map((r) => r.version),
-    of = told(d, d.plays);
-  return [
-    h("b", {}, `${long(d.day)}. `),
-    ...say`${people(d.active ?? 0)} opened Portal${words(d.day === iso(Date.now()) ? " so far" : "")}, ${count(d.new ?? 0)} of them new. `,
+    of = told(d, d.plays),
+    n = d.active ?? 0,
+    opened = d.day === iso(Date.now()) ? plural("adm.day.openedNow", form(n)) : plural("adm.day.opened", form(n)),
+    late = d.day > to;
+  return flow(
+    h("b", {}, t("adm.day.title", long(d.day))),
+    say(opened, count(n), count(d.new ?? 0)),
+    // who opened Portal goes by UTC, games by the day it was where they were played
     ...(d.plays
       ? [
-          // who opened Portal goes by UTC, games by the day it was where they were played
-          "By the players' own day, ",
-          ...(knowsPlayers(d) ? say`${people(d.players)} played ` : []),
-          ...say`${many(d.plays, "game")}${words(knowsPlayers(d) ? " in" : " took")} ${hours(d.seconds)}`,
-          ...(of ? say`, and ${count(d.crashes)} of ${count(of)} crashed` : [", and nobody says how they ended"]),
-          d.day > to ? "; more are still coming in. " : ". ",
+          knowsPlayers(d)
+            ? say(plural("adm.day.played", form(d.players)), ...[count(d.players), inGames(d.plays), hours(d.seconds)])
+            : say(t("adm.day.took"), inGames(d.plays), hours(d.seconds)),
+          of ? say(t("adm.day.crashed"), count(d.crashes), count(of)) : [t("adm.day.silent")],
+          late && [t("adm.day.more")],
         ]
-      : [d.day > to ? "Its games are still coming in. " : "No games counted. "]),
-    out.length ? `${out.length > 1 ? `${out.slice(1).reverse().join(", ")} and ${out[0]}` : out[0]} came out. ` : "",
+      : [[late ? t("adm.day.late") : t("adm.day.none")]]),
+    out.length && [t(plural("adm.day.out", out.length), null, and([...out].reverse()))],
     // where to go on from here: the newest people first, and what crashed
-    d.new ? h("a", { class: "link", href: "#people/new" }, "The newest people") : "",
-    d.crashes && crashed ? [" ", h("a", { class: "link", href: crashed }, "What crashes")] : "",
-  ].flat();
+    d.new && h("a", { class: "link", href: "#people/new" }, t("adm.day.new")),
+    d.crashes && crashed && h("a", { class: "link", href: crashed }, CRASHING),
+  );
 }
 // one of the service's lists as it is: a name, how many, what share of all of them, and how that moved. Where a
 // person counts once for every day, the counts are nobody's idea of people, so no `unit` leaves only the shares.
@@ -647,19 +719,19 @@ function counted(what, f, list, name, unit, nothing) {
     cols: [
       { head: what, value: (r) => name(r.key) },
       ...(unit ? [{ head: unit, value: (r) => r.n }] : []),
-      { head: "Share", value: (r) => r.n, show: (r) => share(r.n, all) },
-      ...(f.before ? [{ head: "Before", value: (r) => f.was(list, r.key), show: moves }] : []),
+      { head: SHARE, value: (r) => r.n, show: (r) => share(r.n, all) },
+      ...(f.before ? [{ head: BEFORE, value: (r) => f.was(list, r.key), show: moves }] : []),
     ],
   });
 }
-const inside = (what, list) =>
+const inside = (what, list, name = nice) =>
   sheet({
     label: what,
     rows: list ?? [],
     limit: 5,
     cols: [
-      { head: what, value: (r) => nice(r.key) },
-      { head: "Times", value: (r) => r.n },
+      { head: what, value: (r) => name(r.key) },
+      { head: TIMES, value: (r) => r.n },
     ],
   });
 function folded(title, build) {
@@ -679,15 +751,15 @@ function starts(list, { p50, p90 }) {
   return spread(
     bins.map((n, i) => ({
       n,
-      label: i === LAST ? "60 s +" : `${i * 2} s`,
-      long: i === LAST ? "A minute or longer" : `${i * 2} to ${i * 2 + 2} seconds`,
-      text: `${many(n, "game")}${all >= 50 ? `, ${pct(n, all)}` : ""}`,
+      label: i === LAST ? t("adm.starts.last", secs(count(60))) : secs(count(i * 2)),
+      long: i === LAST ? t("adm.starts.longest") : t(plural("adm.starts.range", i * 2 + 2), null, count(i * 2)),
+      text: commas([inGames(n), all >= 50 && pct(n, all)]),
     })),
     {
-      ...{ caption: "Games by how long they took to start", head: "Time" },
+      ...{ caption: t("adm.starts.caption"), head: t("adm.col.time") },
       marks: [
-        { at: at(p50), label: "Half are open" },
-        { at: at(p90), label: "Nine in ten are open" },
+        { at: at(p50), label: t("adm.starts.half") },
+        { at: at(p90), label: t("adm.starts.nine") },
       ],
     },
   );
@@ -698,61 +770,69 @@ function adoption(f, daily) {
   // versions are told as Portal is opened, so every day before the one that is running is whole
   const whole = [...f.days, ...f.open].filter((d) => d.day < iso(Date.now())),
     rows = daily.filter((d) => d.metric === "version" && whole.some((w) => w.day === d.day)),
-    title = "Launcher versions";
-  if (!rows.length) return part(title, null, empty("Nothing counted yet."));
+    title = VERSIONS;
+  if (!rows.length) return part(title, null, empty(NOTHING));
   const versions = [...new Set(rows.map((r) => r.item))].sort(byVersion),
     newest = versions.slice(0, 3),
     older = versions.length > 3,
-    series = [...(older ? ["Older"] : []), ...newest.slice().reverse()],
+    // every older one together has no version of its own
+    ids = [...(older ? [null] : []), ...newest.slice().reverse()],
+    series = ids.map((v) => v ?? t("adm.stats.older")),
     days = whole.map((d) => {
       const of = rows.filter((r) => r.day === d.day);
       return {
         ...{ label: short(d.day), long: long(d.day) },
-        parts: series.map((v) =>
-          of.filter((r) => (v === "Older" && older ? !newest.includes(r.item) : r.item === v)).reduce((t, r) => t + r.n, 0),
+        parts: ids.map((v) =>
+          sum(
+            of.filter((r) => (v === null ? !newest.includes(r.item) : r.item === v)),
+            "n",
+          ),
         ),
       };
     }),
     last = days.findLast((d) => d.parts.some(Boolean)),
-    all = last.parts.reduce((t, n) => t + n, 0);
+    all = last.parts.reduce((a, n) => a + n, 0);
   return part(
     title,
-    "How many opened Portal with each one.",
+    t("adm.stats.versions.about"),
     h(
       "p",
       { class: "bit__say" },
-      ...say`${share(last.parts.at(-1), all)}${words(all < 50 ? " people" : " of people")} had ${newest[0]} on ${last.label}.`,
+      ...say(all < 50 ? t("adm.stats.hadFew") : t("adm.stats.had"), ...[share(last.parts.at(-1), all), newest[0], last.label]),
     ),
     h("ul", { class: "legend" }, series.map((v, i) => h("li", {}, h("i", { class: `s${series.length - 1 - i}` }), v)).reverse()),
-    stack(days, series, { caption: "Launcher versions" }),
+    stack(days, series, { caption: VERSIONS }),
   );
 }
 
 // Of the people who joined in a week, how many were back later: a square for each person while they can be counted
 function comingBack(cohorts) {
   const WHEN = [
-      ["1", "Week 1"],
-      ["7", "Week 2"],
-      ["30", "1 month"],
-      ["90", "3 months"],
+      ["1", t("adm.back.week1")],
+      ["7", t("adm.back.week2")],
+      ["30", t("adm.back.month")],
+      ["90", t("adm.back.months")],
     ],
     // each is a week long: it starts 1, 7, 30 or 90 days after somebody joined
-    LATER = { 1: "in the week after", 7: "in their second week", 30: "a month later", 90: "three months later" };
+    LATER = {
+      1: (n) => plural("adm.back.say1", n),
+      7: (n) => plural("adm.back.say7", n),
+      30: (n) => plural("adm.back.say30", n),
+      90: (n) => plural("adm.back.say90", n),
+    };
   const list = [...cohorts].reverse().filter((c) => c.size),
     saying = h("p", { class: "bit__say" }),
     rows = h("ol", { class: "weeks" }),
     foot = h("div", { class: "sheet__foot" });
-  if (!list.length) return part("Coming back", null, empty("Nobody has signed in yet."));
+  if (!list.length) return part(BACK, null, empty(t("adm.back.nobody")));
   let when = "7",
     whole = false;
   const draw = () => {
     const over = list.filter((c) => c.kept[when] != null),
       size = sum(over, "size"),
-      kept = over.reduce((t, c) => t + c.kept[when], 0);
+      kept = over.reduce((a, c) => a + c.kept[when], 0);
     saying.replaceChildren(
-      ...(over.length
-        ? say`Of ${people(size)} who joined since ${short(over.at(-1).week)}, ${share(kept, size)} played again ${words(LATER[when])}.`
-        : ["Too early to say. Not enough time has passed for any week yet."]),
+      ...(over.length ? say(LATER[when](form(size)), count(size), short(over.at(-1).week), share(kept, size)) : [t("adm.back.early")]),
     );
     rows.replaceChildren(
       ...(whole ? list : list.slice(0, 8)).map((c) => {
@@ -761,7 +841,7 @@ function comingBack(cohorts) {
         return h(
           "li",
           {},
-          h("span", { class: "weeks__when" }, `Week of ${short(c.week)}`),
+          h("span", { class: "weeks__when" }, t("adm.back.weekOf", short(c.week))),
           h(
             "span",
             { class: "weeks__who", "aria-hidden": "true" },
@@ -772,16 +852,12 @@ function comingBack(cohorts) {
           h(
             "span",
             { class: "weeks__n" },
-            k == null
-              ? `${count(c.size)} joined, too early`
-              : many_
-                ? `${pct(k, c.size)} of ${count(c.size)}`
-                : `${count(k)} of ${count(c.size)}`,
+            k == null ? plural("adm.back.tooEarly", c.size) : many_ ? t("adm.of", pct(k, c.size), count(c.size)) : ofAll(k, c.size),
           ),
         );
       }),
     );
-    const b = h("button", { class: "link", type: "button" }, whole ? "Show fewer weeks" : `Show all ${count(list.length)} weeks`);
+    const b = h("button", { class: "link", type: "button" }, whole ? t("adm.back.fewer") : plural("adm.back.all", list.length));
     b.addEventListener("click", () => {
       whole = !whole;
       draw();
@@ -791,9 +867,9 @@ function comingBack(cohorts) {
   };
   draw();
   return part(
-    "Coming back",
-    `People who joined in the same week, and how many of them played again later. ${KEEP}`,
-    choose("How much later", WHEN, when, (w) => ((when = w), draw())),
+    BACK,
+    flow(t("adm.back.about"), KEEP),
+    choose(t("adm.back.when"), WHEN, when, (w) => ((when = w), draw())),
     saying,
     rows,
     foot,
