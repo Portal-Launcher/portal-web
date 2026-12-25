@@ -27,6 +27,7 @@ import {
   route,
   rules,
   slug,
+  speak,
   WORDED,
   words as wordsOf,
   wordsFor,
@@ -480,38 +481,23 @@ function stamps() {
 // t("key", a) the same with a for %1, and plural("key", n) every form of a word that changes with a number that the
 // language has (src/js/_say.js). So a page asks for nothing more to say anything, and each chunk carries only its own
 // words. The words in site.json are HTML, for the pages; a script sets them as text, so &amp; and the like are read
-// back into what they stand for. A key that i18n/en_US/site.json does not have stops the build.
-const unentity = (s) =>
-  s
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&(quot|lt|gt|nbsp|amp);/g, (_, e) => ({ quot: '"', lt: "<", gt: ">", nbsp: "\u00a0", amp: "&" })[e]);
+// back into what they stand for. A key that i18n/en_US does not have stops the build.
+// MARK_WORDS=1 node build.mjs: every word that comes from a word file stands in ⟦⟧, so that English written straight into a
+// page or a script shows at once.
+const marked = (s) => s.replace(/(<[^>]*>|&#?\w+;|%\d)|[^\s<&%]+/g, (w, not) => (not ? w : `⟦${w}⟧`));
 const speaking = (L, said) => ({
   name: "words",
   setup(b) {
     b.onLoad({ filter: /[\\/]src[\\/]js[\\/][^\\/]+\.js$/ }, (a) => {
       // the one file that fills the words in, and names t() and plural() in its own notes
       if (/[\\/]_say\.js$/.test(a.path)) return undefined;
-      const say = (k) => {
-        if (!(k in said))
-          throw new Error(`${a.path.split(/[\\/]/).pop()} asks for words called ${k}, which i18n/${ENGLISH.code} does not have`);
-        return JSON.stringify(unentity(said[k]));
-      };
-      const contents = readFileSync(a.path, "utf8")
-        .replace(/(?<![\w.$])t\("([\w.]+)"(\)|,)/g, (_, k, end) => (end === ")" ? say(k) : `t(${say(k)},`))
-        .replace(/(?<![\w.$])plural\("([\w.]+)",/g, (_, k) => {
-          say(`${k}.other`);
-          return `plural({${forms(L)
-            .map((f) => `${f}:${JSON.stringify(unentity(said[`${k}.${f}`] ?? said[`${k}.other`]))}`)
-            .join(",")}},`;
-        });
-      return { contents, loader: "js" };
+      return { contents: speak(readFileSync(a.path, "utf8"), said, L, a.path.split(/[\\/]/).pop()), loader: "js" };
     });
   },
 });
 // The addresses the scripts name, in the page's language where it has them: the palette's pages, the download page a
 // Mac is sent to, and the search index.
-const NAMED = ["/", "/download", "/help", "/account", "/admin", "/signin", "/connect", "/privacy"];
+const NAMED = ["/", "/download", "/help", "/help/badges", "/account", "/admin", "/signin", "/connect", "/privacy"];
 // One set of scripts for each language a page is built in, each with its own words in it. The stylesheets are the same
 // in every language (a language's own needs are in a stylesheet of its own, which every language can name), so they
 // are built once, with the English.
@@ -687,11 +673,11 @@ export async function run() {
   for (const L of live) {
     const mine = cat.langs[L.code]?.strings ?? {};
     said[L.code] = wordsFor(L, mine, english.strings);
+    if (process.env.MARK_WORDS) for (const [k, v] of Object.entries(said[L.code])) said[L.code][k] = marked(v);
     if (!L.source) {
       const w = wordsOf(L, mine, english.strings);
       for (const b of w.broken) warnings.push(`i18n/${L.code}: ${b}, so the English is used`);
-      for (const k of w.extra)
-        warnings.push(`i18n/${L.code}: ${k} is not a key the English has, or a form ${L.english} does not use`);
+      for (const k of w.extra) warnings.push(`i18n/${L.code}: ${k} is not a key the English has, or a form ${L.english} does not use`);
     }
   }
   const sayer =

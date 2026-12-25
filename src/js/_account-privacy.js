@@ -3,15 +3,20 @@ import { ask, h } from "./_dom.js";
 import { api } from "./_api.js";
 import { PARTS } from "./_life.js";
 import { note } from "./_account-kit.js";
+import { mixed, t } from "./_say.js";
 
 // what is not plain from its name
 const ABOUT = {
-  friends: "Who your friends are, and how many you have.",
-  followers: "Who follows you. How many you have always shows.",
-  following: "Whether people you follow show you in their list of followers. Your profile never says who you follow.",
-  guests: "Friends can comment on your profile. Choose Only you to turn comments off.",
+  friends: t("acc.see.friends"),
+  followers: t("acc.see.followers"),
+  following: t("acc.see.following"),
+  guests: t("acc.see.guests"),
 };
-const WHO = { everyone: "Everyone", friends: "Friends only", nobody: "Only you" };
+const WHO = {
+  everyone: t("acc.c.everyone"),
+  friends: t("acc.see.friendsOnly"),
+  nobody: t("acc.see.onlyYou"),
+};
 
 /** `me`: the account. `mine()`: what the service last said of the profile, `heard(it)`: something newer. */
 export function privacy(box, { me, mine, heard }) {
@@ -21,11 +26,11 @@ export function privacy(box, { me, mine, heard }) {
     // nobody asked them about these yet, so what they chose for the rest still says it
     told = ([key]) => !mine().ask?.includes(key) && !mine().askLists?.includes(key),
     fits = (key, to) => (key === "guests" && to === "everyone" ? "friends" : to);
-  const chooser = (label, value, own, run, all = Object.entries(WHO)) => {
+  const chooser = (part, label, value, own, run, all = Object.entries(WHO)) => {
     const pick = h(
       "select",
-      { class: "field", "aria-label": label },
-      own ? h("option", { value: "", disabled: true }, "Custom") : null,
+      { class: "field", "aria-label": label, "data-part": part },
+      own ? h("option", { value: "", disabled: true }, t("acc.see.custom")) : null,
       all.map(([key, name]) => h("option", { value: key }, name)),
     );
     pick.value = value;
@@ -41,23 +46,22 @@ export function privacy(box, { me, mine, heard }) {
     const sure =
       !Object.values(who).includes("everyone") ||
       (await ask({
-        title: "Show it to everyone?",
-        body: `${about ?? "Your whole profile"}: everyone with a Portal account will be able to see it, including people you don't know. You can change it back later, but people may have seen it by then.`,
-        yes: "Show to everyone",
-        no: "Cancel",
+        title: t("acc.see.ask"),
+        body: t("acc.see.askBody", about ?? t("acc.see.whole")),
+        yes: t("acc.see.askYes"),
       }));
     if (!sure) return draw();
-    const from = document.activeElement?.getAttribute("aria-label");
+    const from = document.activeElement?.dataset?.part;
     for (const f of box.querySelectorAll("select")) f.disabled = true;
-    note(said, "Saving");
-    let word = ["Saved.", "good"];
+    note(said, t("acc.c.saving"));
+    let word = [t("acc.c.saved"), "good"];
     try {
       heard(await api("/people/me", { method: "PATCH", body: { who } }));
     } catch (e) {
       word = [e.message, "bad"];
     }
     draw();
-    if (from && document.activeElement === document.body) box.querySelector(`[aria-label="${from}"]`)?.focus();
+    if (from && document.activeElement === document.body) box.querySelector(`[data-part="${from}"]`)?.focus();
     note(said, ...word);
   }
   function draw() {
@@ -75,13 +79,14 @@ export function privacy(box, { me, mine, heard }) {
     const each = h(
       "details",
       { class: "held", open: open || !all },
-      h("summary", {}, "Choose for each part"),
+      h("summary", {}, t("acc.see.each")),
       parts().map(([key, label]) =>
         h(
           "div",
           { class: "opt" },
           h("div", {}, h("strong", {}, label), ABOUT[key] ? h("span", {}, ABOUT[key]) : null),
           chooser(
+            key,
             label,
             who[key],
             false,
@@ -99,34 +104,31 @@ export function privacy(box, { me, mine, heard }) {
         h(
           "div",
           {},
-          h("strong", {}, "Your profile"),
+          h("strong", {}, t("acc.c.yourProfile")),
           h(
             "span",
             {},
             {
-              everyone: "Everyone with a Portal account can open it. People who aren't your friends see rounded numbers.",
-              friends: "Your friends can open it.",
-              nobody: "Only you can see it.",
-              "": "Different for each part.",
+              everyone: t("acc.see.isEveryone"),
+              friends: t("acc.see.isFriends"),
+              nobody: t("acc.see.isNobody"),
+              "": t("acc.see.isCustom"),
             }[all],
-            staff ? " Your staff badge always shows." : "",
+            staff ? ` ${t("acc.see.staff")}` : "",
           ),
-          h(
-            "span",
-            {},
-            "Your previous names, skins and capes are always public. You can hide a name in the wardrobe on your profile, here or in Portal, and a skin in Portal.",
-          ),
+          h("span", {}, t("acc.see.public")),
         ),
-        chooser("Your profile", all, !all, (to) => change(Object.fromEntries(parts().map(([k]) => [k, fits(k, to)])))),
+        chooser("all", t("acc.c.yourProfile"), all, !all, (to) => change(Object.fromEntries(parts().map(([k]) => [k, fits(k, to)])))),
       ),
       each,
       h(
         "p",
         { class: "sees" },
-        "View it as ",
-        h("a", { class: "link", href: "#as/friend" }, "a friend"),
-        " or ",
-        h("a", { class: "link", href: "#as/everyone" }, "everyone else"),
+        ...mixed(
+          t("acc.see.viewAs"),
+          h("a", { class: "link", href: "#as/friend" }, t("acc.see.asFriend")),
+          h("a", { class: "link", href: "#as/everyone" }, t("acc.see.asEveryone")),
+        ),
       ),
       said,
     );

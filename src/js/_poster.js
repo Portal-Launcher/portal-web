@@ -1,20 +1,40 @@
 // A collection the way the launcher draws it (StoreCollection.qml, StorePlace.qml): a picture with its name, what it is
 // about and the first of what is in it. What the launcher finds out by itself, a missing cover and the names of projects
 // that came without one, is asked of Modrinth here.
-import { h } from "./_dom.js";
+import { facts, h } from "./_dom.js";
 import { packs, pic } from "./_packs.js";
+import { mixed, plural, t } from "./_say.js";
 
-export const KINDS = { modpack: "Modpacks", mod: "Mods", resourcepack: "Resource packs", shader: "Shaders", datapack: "Data packs" };
-export const KIND = { modpack: "Modpack", mod: "Mod", resourcepack: "Resource pack", shader: "Shader", datapack: "Data pack" };
-const ONE = { modpack: "modpack", mod: "mod", resourcepack: "resource pack", shader: "shader", datapack: "data pack" };
+export const KINDS = {
+  modpack: t("acc.c.kinds.modpack"),
+  mod: t("acc.c.kinds.mod"),
+  resourcepack: t("acc.c.kinds.resourcepack"),
+  shader: t("acc.c.kinds.shader"),
+  datapack: t("acc.c.kinds.datapack"),
+};
+export const KIND = {
+  modpack: t("acc.c.kind.modpack"),
+  mod: t("acc.c.kind.mod"),
+  resourcepack: t("acc.c.kind.resourcepack"),
+  shader: t("acc.c.kind.shader"),
+  datapack: t("acc.c.kind.datapack"),
+};
+const AMOUNT = {
+  modpack: (n) => plural("acc.c.n.modpack", n),
+  mod: (n) => plural("acc.c.n.mod", n),
+  resourcepack: (n) => plural("acc.c.n.resourcepack", n),
+  shader: (n) => plural("acc.c.n.shader", n),
+  datapack: (n) => plural("acc.c.n.datapack", n),
+  "": (n) => plural("acc.c.n.project", n),
+};
 export const keyOf = (one) => `${one.site ?? "modrinth"}:${one.id}`;
-const amount = (n, kind) => `${n} ${ONE[kind] ?? "project"}${n === 1 ? "" : "s"}`;
+const amount = (n, kind) => (Object.hasOwn(AMOUNT, kind ?? "") ? AMOUNT[kind ?? ""] : AMOUNT[""])(n);
 /** "7 modpacks", "4 mods, 1 shader", or "7 projects" where there are more kinds or not all are known. As the launcher says it. */
 export const countIn = (items) => {
   const of = {};
   for (const one of items) of[one.kind] = (of[one.kind] ?? 0) + 1;
   const kinds = Object.keys(of).sort((a, b) => of[b] - of[a]);
-  return kinds.length && kinds.length < 3 ? kinds.map((kind) => amount(of[kind], kind)).join(", ") : amount(items.length);
+  return kinds.length && kinds.length < 3 ? facts(kinds.map((kind) => amount(of[kind], kind))) : amount(items.length);
 };
 /** The same for one of a list, which comes with the first of what is in it. */
 export const countOf = (one) =>
@@ -26,7 +46,7 @@ export const learn = (list) => {
   for (const one of list) told.set(keyOf(one), { ...told.get(keyOf(one)), ...one });
 };
 export const of = (one) => ({ ...one, ...told.get(keyOf(one)) });
-export const nameOf = (one) => of(one).title || (one.site === "curseforge" ? `CurseForge project ${one.id}` : one.id);
+export const nameOf = (one) => of(one).title || (one.site === "curseforge" ? t("acc.c.curseforge", one.id) : one.id);
 /** Asks Modrinth for names, icons and a picture of these, whatever is missing. */
 export async function known(items) {
   const ask = [...new Set(items.filter((one) => (one.site ?? "modrinth") === "modrinth" && !told.get(keyOf(one))?.asked).map(keyOf))];
@@ -90,9 +110,9 @@ export function poster(one, { tag = "div", props = {}, large = false, by = true,
     h(
       "span",
       { class: "poster__say" },
-      h("strong", { dir: "auto" }, one.title || "No name yet"),
+      h("strong", { dir: "auto" }, one.title || t("acc.col.noName")),
       one.text ? h("span", { class: "poster__text", dir: "auto" }, one.text) : null,
-      by && one.by?.name ? h("span", { class: "poster__by" }, "Picked by ", h("b", { class: "as-written" }, one.by.name)) : null,
+      by && one.by?.name ? h("span", { class: "poster__by" }, ...mixed(t("acc.col.pickedBy"), h("b", { class: "as-written" }, one.by.name))) : null,
       h("span", { class: "poster__in" }, ...first.map((it) => iconOf(it)), h("span", {}, count)),
     ),
   );
@@ -110,10 +130,10 @@ export function opened(one, { link = null } = {}) {
       h(
         "div",
         { class: "opened__say" },
-        h("strong", { dir: "auto" }, one.title || "No name yet"),
+        h("strong", { dir: "auto" }, one.title || t("acc.col.noName")),
         one.text ? h("p", { dir: "auto" }, one.text) : null,
         one.by?.name
-          ? h("p", { class: "poster__by" }, "Picked by ", link ? link(one.by) : h("b", { class: "as-written" }, one.by.name))
+          ? h("p", { class: "poster__by" }, ...mixed(t("acc.col.pickedBy"), link ? link(one.by) : h("b", { class: "as-written" }, one.by.name)))
           : null,
       ),
     ),
@@ -147,6 +167,6 @@ export function opened(one, { link = null } = {}) {
             );
           }),
         )
-      : h("p", { class: "empty" }, "Nothing in it yet."),
+      : h("p", { class: "empty" }, t("acc.col.emptyYet")),
   );
 }

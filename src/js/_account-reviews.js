@@ -1,6 +1,7 @@
 // Your reviews: what you wrote, how often it was read and what others think of it, to change or delete here.
 // Writing a new one happens in the launcher, which knows how long you played.
-import { ask, failed, h, hold, icon } from "./_dom.js";
+import { ask, facts, failed, h, hold, icon } from "./_dom.js";
+import { mixed, plural, t } from "./_say.js";
 import { act, note as noteOn } from "./_account-kit.js";
 import { packs, pic } from "./_packs.js";
 import { choose } from "./_choose.js";
@@ -13,33 +14,33 @@ import gone from "../icons/trash-2.svg";
 
 // the launcher's own words (ReviewWords.js)
 export const TAGS = {
-  exploration: "Exploration",
-  quests: "Quests",
-  story: "Story",
-  tech: "Tech",
-  magic: "Magic",
-  building: "Building",
-  combat: "Combat",
-  farming: "Farming",
-  hard: "Hard",
-  relaxed: "Relaxed",
-  "long-lasting": "Lasts for months",
-  "good-together": "Good with friends",
-  "good-alone": "Good alone",
-  beautiful: "Beautiful",
-  sounds: "Great sounds",
-  atmosphere: "Atmosphere",
-  faithful: "Close to vanilla",
-  natural: "Natural light",
-  dramatic: "Dramatic",
-  "runs-well": "Runs well",
-  heavy: "Needs a strong PC",
-  "easy-start": "Easy to start",
-  "needs-time": "Takes time to learn",
-  "many-options": "Lots of settings",
-  essential: "Can't play without it",
-  unfinished: "Feels unfinished",
-  buggy: "Crashes or bugs",
+  exploration: t("acc.tag.exploration"),
+  quests: t("acc.tag.quests"),
+  story: t("acc.tag.story"),
+  tech: t("acc.tag.tech"),
+  magic: t("acc.tag.magic"),
+  building: t("acc.tag.building"),
+  combat: t("acc.tag.combat"),
+  farming: t("acc.tag.farming"),
+  hard: t("acc.tag.hard"),
+  relaxed: t("acc.tag.relaxed"),
+  "long-lasting": t("acc.tag.longLasting"),
+  "good-together": t("acc.tag.goodTogether"),
+  "good-alone": t("acc.tag.goodAlone"),
+  beautiful: t("acc.tag.beautiful"),
+  sounds: t("acc.tag.sounds"),
+  atmosphere: t("acc.tag.atmosphere"),
+  faithful: t("acc.tag.faithful"),
+  natural: t("acc.tag.natural"),
+  dramatic: t("acc.tag.dramatic"),
+  "runs-well": t("acc.tag.runsWell"),
+  heavy: t("acc.tag.heavy"),
+  "easy-start": t("acc.tag.easyStart"),
+  "needs-time": t("acc.tag.needsTime"),
+  "many-options": t("acc.tag.manyOptions"),
+  essential: t("acc.tag.essential"),
+  unfinished: t("acc.tag.unfinished"),
+  buggy: t("acc.tag.buggy"),
 };
 const FOR = {
   modpack: "exploration quests story tech magic building combat hard relaxed long-lasting good-together good-alone runs-well heavy buggy",
@@ -48,9 +49,8 @@ const FOR = {
   resourcepack: "beautiful faithful atmosphere building sounds runs-well heavy unfinished buggy",
   datapack: "exploration building combat hard relaxed faithful good-together easy-start runs-well unfinished buggy",
 };
-const WHO = { everyone: "Everyone", friends: "Friends", nobody: "Only me" };
-const played = (minutes) =>
-  minutes < 60 ? "Played under an hour" : `Played ${count(Math.floor(minutes / 60))} ${minutes < 120 ? "hour" : "hours"}`;
+const WHO = { everyone: t("acc.c.everyone"), friends: t("acc.c.part.friends"), nobody: t("acc.rev.onlyMe") };
+const played = (minutes) => (minutes < 60 ? t("acc.rev.playedUnder") : plural("acc.rev.played", Math.floor(minutes / 60)));
 const MOST = 3,
   LETTERS = 1000;
 
@@ -58,20 +58,22 @@ export function mine(box, { api, note }) {
   let all = [],
     found = new Map(),
     turn = 0;
-  const top = (...more) => h("header", { class: "me__top" }, h("h1", { id: "h-reviews", tabindex: "-1" }, "Your reviews"), ...more);
-  const nameOf = (r) => found.get(r.project)?.title ?? `Something from ${found.get(r.project)?.site ?? "Modrinth"}`;
+  const top = (...more) => h("header", { class: "me__top" }, h("h1", { id: "h-reviews", tabindex: "-1" }, t("acc.rev.yours")), ...more);
+  const nameOf = (r) => found.get(r.project)?.title ?? t("acc.c.somethingFrom", found.get(r.project)?.site ?? "Modrinth");
 
   /** What others made of it. What nobody could have seen has no numbers. */
   const impressions = (r) => {
-    const one = (svg, n, word, words) => h("span", { class: "rev__n" }, icon(svg), h("b", {}, count(n)), n === 1 ? word : words);
+    const one = (svg, n, words) => h("span", { class: "rev__n" }, icon(svg), ...mixed(words(n), h("b", {}, count(n))));
     return h(
       "div",
       { class: "rev__made" },
-      r.audience === "everyone" ? one(eye, r.seen ?? 0, "view", "views") : null,
-      r.audience === "nobody" ? h("span", { class: "rev__n" }, "Only you can read it") : one(up, r.helpful ?? 0, "like", "likes"),
-      r.audience === "nobody" ? null : one(down, r.nays ?? 0, "dislike", "dislikes"),
+      r.audience === "everyone" ? one(eye, r.seen ?? 0, (n) => plural("acc.rev.views", n, "%1")) : null,
+      r.audience === "nobody"
+        ? h("span", { class: "rev__n" }, t("acc.rev.onlyYou"))
+        : one(up, r.helpful ?? 0, (n) => plural("acc.rev.likes", n, "%1")),
+      r.audience === "nobody" ? null : one(down, r.nays ?? 0, (n) => plural("acc.rev.dislikes", n, "%1")),
       // counting them would say which friend looked
-      r.audience === "friends" ? h("span", { class: "rev__n" }, "No view count for friends-only reviews") : null,
+      r.audience === "friends" ? h("span", { class: "rev__n" }, t("acc.rev.noViews")) : null,
     );
   };
 
@@ -97,18 +99,18 @@ export function mine(box, { api, note }) {
       class: "field cur__text",
       rows: 5,
       maxlength: LETTERS,
-      "aria-label": "Your review",
-      placeholder: "What is it like to play?",
+      "aria-label": t("acc.rev.your"),
+      placeholder: t("acc.rev.what"),
     });
     words.value = now.words;
     words.addEventListener("input", () => (now.words = words.value));
     const tags = h(
       "div",
-      { class: "rev__tags", role: "group", "aria-label": `Tags, up to ${MOST}` },
+      { class: "rev__tags", role: "group", "aria-label": t("acc.rev.tags", MOST) },
       ...(FOR[r.kind] ?? FOR.datapack).split(" ").map((key) => {
         const b = h("button", { type: "button", class: "ed__like", "aria-pressed": String(now.tags.includes(key)) }, TAGS[key]);
         b.addEventListener("click", () => {
-          if (!now.tags.includes(key) && now.tags.length >= MOST) return noteOn(said, `Up to ${MOST}. Remove one first.`, "bad");
+          if (!now.tags.includes(key) && now.tags.length >= MOST) return noteOn(said, t("acc.rev.tagsFull", MOST), "bad");
           now.tags = now.tags.includes(key) ? now.tags.filter((k) => k !== key) : [...now.tags, key];
           b.setAttribute("aria-pressed", String(now.tags.includes(key)));
           noteOn(said, "");
@@ -116,33 +118,33 @@ export function mine(box, { api, note }) {
         return b;
       }),
     );
-    const ok = h("button", { class: "btn btn--primary", type: "submit" }, "Save");
+    const ok = h("button", { class: "btn btn--primary", type: "submit" }, t("acc.c.save"));
     const form = h(
       "form",
       { class: "rev__form" },
       radios(
-        "Your answer",
+        t("acc.rev.answer"),
         [
-          [now.answer > 1 ? now.answer : 3, "Recommend", up],
-          [1, "Don't recommend", down],
+          [now.answer > 1 ? now.answer : 3, t("acc.rev.doYes"), up],
+          [1, t("acc.rev.doNo"), down],
         ],
         now.answer,
         (k) => (now.answer = k),
       ),
       words,
-      h("div", { class: "rev__who" }, h("span", {}, `Tags, up to ${MOST}`), tags),
+      h("div", { class: "rev__who" }, h("span", {}, t("acc.rev.tags", MOST)), tags),
       h(
         "div",
         { class: "rev__who" },
-        h("span", {}, "Who can read it"),
-        radios("Who can read it", Object.entries(WHO), now.audience, (k) => (now.audience = k)),
+        h("span", {}, t("acc.rev.who")),
+        radios(t("acc.rev.who"), Object.entries(WHO), now.audience, (k) => (now.audience = k)),
       ),
       said,
       h(
         "div",
         { class: "card__go" },
         ok,
-        act("Cancel", null, () => (draw(r, li), li.querySelector("[data-edit]")?.focus())),
+        act(t("acc.c.cancel"), null, () => (draw(r, li), li.querySelector("[data-edit]")?.focus())),
       ),
     );
     form.addEventListener("submit", (e) => e.preventDefault());
@@ -152,7 +154,7 @@ export function mine(box, { api, note }) {
         try {
           const got = await api(`/reviews/${r.id}`, { method: "PATCH", body: now });
           Object.assign(r, { seen: undefined, nays: 0 }, got.review ?? now);
-          note("Your review is saved.");
+          note(t("acc.rev.saved"));
           await open();
           box.querySelector(`[data-review="${r.id}"] [data-edit]`)?.focus();
         } catch (e) {
@@ -173,7 +175,7 @@ export function mine(box, { api, note }) {
         "div",
         {},
         h("h2", {}, one.href ? h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, nameOf(r)) : nameOf(r)),
-        h("small", {}, [played(r.minutes), r.version && `version ${r.version}`, ago(r.changed || r.at)].filter(Boolean).join(", ")),
+        h("small", {}, facts(played(r.minutes), r.version && t("acc.rev.version", r.version), ago(r.changed || r.at))),
       ),
       // while it is changed, the buttons below say it
       says
@@ -181,30 +183,21 @@ export function mine(box, { api, note }) {
             "span",
             { class: `rev__said${r.answer > 1 ? "" : " is-no"}` },
             icon(r.answer > 1 ? up : down),
-            r.answer > 1 ? "Recommended" : "Not recommended",
+            r.answer > 1 ? t("acc.rev.yes") : t("acc.rev.no"),
           )
         : null,
     );
   };
   function draw(r, li) {
-    const edit = act("Edit", pencil, () => changing(r, li), "btn btn--sm btn--ghost", nameOf(r));
+    const edit = act(t("acc.c.edit"), pencil, () => changing(r, li), "btn btn--sm btn--ghost", t("acc.c.editIt", nameOf(r)));
     edit.dataset.edit = "";
     li.replaceChildren(
       head(r),
       r.words ? h("p", { class: "rev__words", dir: "auto" }, r.words) : null,
-      r.tags?.length
-        ? h(
-            "p",
-            { class: "rev__fits" },
-            r.tags
-              .map((t) => TAGS[t])
-              .filter(Boolean)
-              .join(", "),
-          )
-        : null,
-      r.hidden ? h("p", { class: "cur__warn" }, "Hidden from others while Portal staff check reports about it.") : null,
+      r.tags?.length ? h("p", { class: "rev__fits" }, facts(r.tags.map((key) => TAGS[key]))) : null,
+      r.hidden ? h("p", { class: "cur__warn" }, t("acc.rev.hidden")) : null,
       r.reply
-        ? h("blockquote", { class: "rev__reply", dir: "auto" }, h("small", {}, `The maker answered ${ago(r.reply.at)}`), r.reply.words)
+        ? h("blockquote", { class: "rev__reply", dir: "auto" }, h("small", {}, t("acc.rev.reply", ago(r.reply.at))), r.reply.words)
         : null,
       h(
         "div",
@@ -213,26 +206,26 @@ export function mine(box, { api, note }) {
         h(
           "div",
           { class: "rev__acts" },
-          h("small", {}, r.audience === "everyone" ? "Everyone can read it" : r.audience === "friends" ? "Friends can read it" : ""),
+          h("small", {}, r.audience === "everyone" ? t("acc.rev.forEveryone") : r.audience === "friends" ? t("acc.rev.forFriends") : ""),
           edit,
           act(
-            "Delete",
+            t("acc.c.delete"),
             gone,
             async () => {
               const sure = await ask({
-                title: `Delete your review of ${nameOf(r)}?`,
-                body: "The review and its likes will be deleted. This can't be undone.",
-                yes: "Delete",
+                title: t("acc.rev.deleteAsk", nameOf(r)),
+                body: t("acc.rev.deleteBody"),
+                yes: t("acc.c.delete"),
                 danger: true,
                 act: () => api(`/reviews/${r.id}`, { method: "DELETE" }),
               });
               if (!sure) return;
-              note("Your review is deleted.");
+              note(t("acc.rev.deleted"));
               await open();
               box.querySelector("h1")?.focus({ preventScroll: true });
             },
             "btn btn--sm btn--ghost",
-            nameOf(r),
+            t("acc.c.deleteIt", nameOf(r)),
           ),
         ),
       ),
@@ -240,31 +233,19 @@ export function mine(box, { api, note }) {
     for (const kid of [...li.childNodes]) if (kid.nodeType === 3) kid.remove();
   }
   async function open() {
-    const t = ++turn;
-    if (!all.length) box.replaceChildren(top(), h("p", { class: "gate__busy" }, h("span", { class: "spin" }), "Getting your reviews"));
+    const my = ++turn;
+    if (!all.length) box.replaceChildren(top(), h("p", { class: "gate__busy" }, h("span", { class: "spin" }), t("acc.rev.getting")));
     try {
       const got = await api("/reviews/mine");
-      if (t !== turn) return;
+      if (my !== turn) return;
       all = got.reviews;
     } catch (e) {
-      return void (t === turn && box.replaceChildren(top(), failed(e, open)));
+      return void (my === turn && box.replaceChildren(top(), failed(e, open)));
     }
     found = await packs(all.map((r) => r.project));
-    if (t !== turn) return;
+    if (my !== turn) return;
     if (!all.length)
-      return box.replaceChildren(
-        top(),
-        h(
-          "div",
-          { class: "nothing" },
-          h("h2", {}, "You haven't written a review yet"),
-          h(
-            "p",
-            {},
-            "In the launcher, find a mod or modpack you've played for a while on Discover and review it. Your reviews show up here with their views, likes and dislikes.",
-          ),
-        ),
-      );
+      return box.replaceChildren(top(), h("div", { class: "nothing" }, h("h2", {}, t("acc.rev.none")), h("p", {}, t("acc.rev.noneBody"))));
     const sum = (key) => all.reduce((n, r) => n + (r[key] ?? 0), 0),
       seen = sum("seen"),
       liked = sum("helpful");
@@ -273,13 +254,7 @@ export function mine(box, { api, note }) {
         h(
           "p",
           { class: "fr__say" },
-          [
-            `${count(all.length)} ${all.length === 1 ? "review" : "reviews"}`,
-            seen && `${count(seen)} ${seen === 1 ? "view" : "views"}`,
-            liked && `${count(liked)} ${liked === 1 ? "like" : "likes"}`,
-          ]
-            .filter(Boolean)
-            .join(", "),
+          facts(plural("acc.rev.n", all.length), seen && plural("acc.rev.views", seen), liked && plural("acc.rev.likes", liked)),
         ),
       ),
       h(
