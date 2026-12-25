@@ -12,7 +12,7 @@ const WHYS = {
   sexual: t("adm.why.sexual"),
   private: t("adm.why.private"),
   pretending: t("adm.why.pretending"),
-  other: t("adm.other"),
+  other: t("adm.else"),
 };
 // what was decided, with the day
 const DONE = {

@@ -64,7 +64,7 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
             },
           ),
         ),
-      !query && totals.accounts > ALL && h("p", { class: "bit__about" }, t("adm.people.many", count(ALL))),
+      !query && totals.accounts > ALL && h("p", { class: "bit__about" }, t("adm.people.tooMany", count(ALL))),
       query &&
         h(
           "p",

@@ -27,7 +27,7 @@ const WHYS = {
   person: t("adm.why.person"),
   spam: t("adm.why.spam"),
   untrue: t("adm.why.untrue"),
-  other: t("adm.other"),
+  other: t("adm.else"),
 };
 const DONE = {
   kept: t("adm.social.kept"),
