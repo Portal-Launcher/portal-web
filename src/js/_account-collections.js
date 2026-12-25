@@ -1,6 +1,7 @@
 // Collections on the account page: a curator's own, those they were let into, and every other there is. One of them, open
 // for changes or to read, at an address of its own: #collections, #collection/<id>, #collection/new.
-import { ago, h, icon } from "./_dom.js";
+import { ago, facts, h, icon } from "./_dom.js";
+import { t } from "./_say.js";
 import { act } from "./_account-kit.js";
 import { failed } from "./_dom.js";
 import { complain } from "./_account-looks.js";
@@ -22,25 +23,27 @@ export function line(one, href, { by = false, waits = false } = {}) {
     h(
       "span",
       { class: "colrow__say" },
-      h("strong", { dir: "auto" }, one.title || "No name yet"),
+      h("strong", { dir: "auto" }, one.title || t("acc.col.noName")),
       h(
         "small",
         {},
-        [by && one.by?.name ? `By ${one.by.name}` : "", one.count ? n : "Empty", one.changed ? `changed ${ago(one.changed)}` : ""]
-          .filter(Boolean)
-          .join(", "),
+        facts(
+          by && one.by?.name ? t("acc.col.by", one.by.name) : "",
+          one.count ? n : t("acc.col.empty"),
+          one.changed ? t("acc.col.changed", ago(one.changed)) : "",
+        ),
       ),
     ),
     h(
       "span",
       { class: "colrow__tags" },
-      waits ? h("span", { class: "tag tag--wait" }, "Not saved") : null,
+      waits ? h("span", { class: "tag tag--wait" }, t("acc.col.notSaved")) : null,
       waits && !one.id ? null : standing(one),
     ),
   );
 }
 /** Everything there is, to look through: a field, the kinds, and the collections themselves. `href(one)`: where one opens. */
-export function gallery(all, { href, hint = "Search by name or curator" }) {
+export function gallery(all, { href, hint = t("acc.col.search") }) {
   // a phone shows one beside the other, so fewer of them make a page
   const step = matchMedia("(max-width: 640px)").matches ? 8 : 24;
   let kind = "",
@@ -66,9 +69,9 @@ export function gallery(all, { href, hint = "Search by name or curator" }) {
               note: !one.out || one.hidden || one.off ? standing(one) : null,
             }),
           )
-        : [h("p", { class: "empty" }, q || kind || now ? "No results." : "Nothing here yet.")]),
+        : [h("p", { class: "empty" }, q || kind || now ? t("acc.col.noResults") : t("acc.col.nothingHere"))]),
     );
-    foot.replaceChildren(...(list.length > most ? [act("Show more", null, () => ((most += step), show()))] : []));
+    foot.replaceChildren(...(list.length > most ? [act(t("acc.c.showMore"), null, () => ((most += step), show()))] : []));
   };
   const find = h("input", {
     class: "field",
@@ -81,18 +84,18 @@ export function gallery(all, { href, hint = "Search by name or curator" }) {
   find.addEventListener("input", () => ((q = find.value.trim()), show()));
   const only = h(
     "select",
-    { class: "field", "aria-label": "Kind" },
-    h("option", { value: "" }, "All kinds"),
+    { class: "field", "aria-label": t("acc.col.kind") },
+    h("option", { value: "" }, t("acc.col.allKinds")),
     ...Object.entries(KINDS).map(([k, name]) => h("option", { value: k }, name)),
   );
   only.addEventListener("change", () => ((kind = only.value), show()));
   const which = h(
     "select",
-    { class: "field", "aria-label": "Which ones" },
+    { class: "field", "aria-label": t("acc.col.which") },
     ...[
-      ["", "Any status"],
-      ["week", "On Discover this week"],
-      ["draft", "Drafts"],
+      ["", t("acc.col.any")],
+      ["week", t("acc.col.thisWeek")],
+      ["draft", t("acc.col.drafts")],
     ].map(([k, name]) => h("option", { value: k }, name)),
   );
   which.addEventListener("change", () => ((now = which.value), show()));
@@ -110,20 +113,23 @@ export function collections(box, { api, me, note, title }) {
       (e) => ((book = null), Promise.reject(e)),
     ));
   const top = (name, ...more) => h("header", { class: "me__top" }, h("h1", { tabindex: "-1" }, name), ...more);
-  const backTo = () => h("a", { class: "pro__back", href: "#collections" }, icon(back), "Collections");
+  const backTo = () => h("a", { class: "pro__back", href: "#collections" }, icon(back), t("acc.nav.collections"));
 
   async function open() {
-    const t = ++turn;
-    title("Collections");
+    const my = ++turn;
+    title(t("acc.nav.collections"));
     if (!box.querySelector("[data-lists]"))
-      box.replaceChildren(top("Collections"), h("p", { class: "gate__busy" }, h("span", { class: "spin" }), "Getting the collections"));
+      box.replaceChildren(
+        top(t("acc.nav.collections")),
+        h("p", { class: "gate__busy" }, h("span", { class: "spin" }), t("acc.col.getting")),
+      );
     let got;
     try {
       got = await api("/collections");
     } catch (e) {
-      return void (t === turn && box.replaceChildren(top("Collections"), failed(e, open)));
+      return void (my === turn && box.replaceChildren(top(t("acc.nav.collections")), failed(e, open)));
     }
-    if (t !== turn) return;
+    if (my !== turn) return;
     const own = got.collections.filter((one) => one.own),
       may = got.collections.filter((one) => one.edit && !one.own),
       rest = got.collections.filter((one) => !one.edit);
@@ -139,10 +145,10 @@ export function collections(box, { api, me, note, title }) {
       sorting({
         list,
         all: own,
-        name: (one) => one.title || "A collection without a name",
+        name: (one) => one.title || t("acc.col.unnamed"),
         done: () =>
           api("/collections", { method: "PUT", body: { ids: own.map((one) => one.id) } }).then(
-            () => note("The new order is saved."),
+            () => note(t("acc.col.ordered")),
             (e) => note(e.message),
           ),
       });
@@ -173,8 +179,8 @@ export function collections(box, { api, me, note, title }) {
     box.replaceChildren(
       // while there is none, the way to the first one stands below, with what it is
       top(
-        "Collections",
-        own.length || started ? h("a", { class: "btn btn--primary", href: "#collection/new" }, icon(plus), "New collection") : null,
+        t("acc.nav.collections"),
+        own.length || started ? h("a", { class: "btn btn--primary", href: "#collection/new" }, icon(plus), t("acc.col.new")) : null,
       ),
       h(
         "div",
@@ -183,31 +189,23 @@ export function collections(box, { api, me, note, title }) {
           ? h(
               "section",
               { class: "part" },
-              h("h2", {}, "Yours"),
-              h(
-                "p",
-                { class: "cols__about" },
-                own.length > 1 ? "In the order they have on your profile. Drag to change it." : "Published ones are on your profile too.",
-              ),
+              h("h2", {}, t("acc.col.yours")),
+              h("p", { class: "cols__about" }, own.length > 1 ? t("acc.col.yoursOrder") : t("acc.col.yoursOne")),
               list,
             )
           : h(
               "section",
               { class: "part cols__first" },
-              h("h2", {}, "Make your first collection"),
-              h(
-                "p",
-                {},
-                "Choose three or more mods, modpacks, shaders or packs that belong together, and say why. Once it is published, Discover shows it with your name when its week comes.",
-              ),
-              h("a", { class: "btn btn--primary btn--lg", href: "#collection/new" }, icon(plus), "New collection"),
+              h("h2", {}, t("acc.col.first")),
+              h("p", {}, t("acc.col.firstBody")),
+              h("a", { class: "btn btn--primary btn--lg", href: "#collection/new" }, icon(plus), t("acc.col.new")),
             ),
         may.length
           ? h(
               "section",
               { class: "part" },
-              h("h2", {}, "Shared with you"),
-              h("p", { class: "cols__about" }, "Other curators let you change these. Only they can publish or delete them."),
+              h("h2", {}, t("acc.col.shared")),
+              h("p", { class: "cols__about" }, t("acc.col.sharedBody")),
               h(
                 "ul",
                 { class: "colrows" },
@@ -215,43 +213,37 @@ export function collections(box, { api, me, note, title }) {
               ),
             )
           : "",
-        h(
-          "section",
-          { class: "part" },
-          h("h2", {}, "All collections"),
-          h(
-            "p",
-            { class: "cols__about" },
-            "Everything Discover can pick from, and what other curators are working on. You can open these, not change them.",
-          ),
-          every.el,
-        ),
+        h("section", { class: "part" }, h("h2", {}, t("acc.col.all")), h("p", { class: "cols__about" }, t("acc.col.allBody")), every.el),
       ),
     );
     await known(got.collections.flatMap((one) => one.first));
-    if (t !== turn) return;
+    if (my !== turn) return;
     draw();
     every.show();
   }
 
   async function one(id) {
-    const t = ++turn,
+    const my = ++turn,
       again = () => one(id);
-    title(id === "new" ? "New collection" : "Collection");
+    title(id === "new" ? t("acc.col.new") : t("acc.col.one"));
     if (id === "new" && !me.curator) return void (location.hash = "#profile");
     let got = null;
     if (id !== "new") {
-      box.replaceChildren(h("p", { class: "gate__busy" }, h("span", { class: "spin" }), "Getting the collection"));
+      box.replaceChildren(h("p", { class: "gate__busy" }, h("span", { class: "spin" }), t("acc.col.gettingOne")));
       try {
         got = (await api(`/collections/${encodeURIComponent(id)}`)).collection;
       } catch (e) {
-        return void (t === turn && box.replaceChildren(me.curator ? backTo() : "", failed(e, again)));
+        return void (my === turn && box.replaceChildren(me.curator ? backTo() : "", failed(e, again)));
       }
-      if (t !== turn) return;
+      if (my !== turn) return;
     }
     if (!got || got.edit) {
-      title(got?.title || "New collection");
-      const name = h("h1", { class: "cur__name", tabindex: "-1", dir: "auto" }, got?.title || (got ? "No name yet" : "New collection"));
+      title(got?.title || t("acc.col.new"));
+      const name = h(
+        "h1",
+        { class: "cur__name", tabindex: "-1", dir: "auto" },
+        got?.title || (got ? t("acc.col.noName") : t("acc.col.new")),
+      );
       return box.replaceChildren(
         backTo(),
         name,
@@ -278,17 +270,17 @@ export function collections(box, { api, me, note, title }) {
     const link = (by) => h("a", { class: "as-written", href: `#person/${by.id}` }, by.name),
       place = h("div", {}, opened(got, { link }));
     const wrong = act(
-      "Report",
+      t("acc.c.report"),
       null,
       async () => {
         const sent = await complain({
-          title: "Report this collection?",
+          title: t("acc.col.report"),
           shown: h("blockquote", { class: "reported", dir: "auto" }, [got.title, got.text].filter(Boolean).join("\n")),
-          after: h("p", {}, "Portal staff check its name, text and cover. The person who made it isn't told who reported it."),
+          after: h("p", {}, t("acc.col.reportAfter")),
           send: (why) => api(`/collections/${got.id}/report`, { method: "POST", body: { why } }),
           back: wrong,
         });
-        if (sent) note("Report sent. Thank you.");
+        if (sent) note(t("acc.c.reported"));
       },
       "btn btn--sm btn--ghost",
     );
@@ -308,7 +300,7 @@ export function collections(box, { api, me, note, title }) {
       got.by && got.by.id !== me.id && !got.by.staff ? h("p", { class: "cols__end" }, wrong) : "",
     );
     await known(got.items);
-    if (t === turn) place.replaceChildren(opened(got, { link }));
+    if (my === turn) place.replaceChildren(opened(got, { link }));
   }
   return { open, one };
 }
