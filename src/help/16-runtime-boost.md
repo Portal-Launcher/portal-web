@@ -41,7 +41,7 @@ The **Logs** tab lists everything the boost did for a launch, in lines that begi
 
 If a step fails, such as Modrinth not answering, Portal skips that step and starts the game anyway.
 
-## When something misbehaves
+## If something goes wrong
 
 Turn the switch off and start the game again. If the problem is gone, the boost was part of it, and the log from the launch with it on says what it added. This is also the first thing to try when a mod acts up in an instance that has the boost on.
 
@@ -52,7 +52,7 @@ Under the same **Performance** heading, **Steadier frames** sets Java's garbage 
 - **G1**, with settings tuned for Minecraft. It works on every Java version.
 - **Shenandoah**, which keeps pauses shortest. It needs Java 11 or newer.
 
-While Runtime boost is on it picks the collector itself, and these two rows wait. They can also be set for every instance at once, in **Settings**, under **Minecraft**.
+While Runtime boost is on it picks the collector itself, and these two settings aren't used. They can also be set for every instance at once, in **Settings**, under **Minecraft**.
 
 ## More memory
 

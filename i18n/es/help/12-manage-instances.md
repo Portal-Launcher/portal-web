@@ -1,4 +1,4 @@
-source: cb7c73e6
+source: 3beee478
 title: Gestiona tus instancias
 seo: Renombrar, copiar y cambiar instancias en Portal Launcher
 section: Tu juego
@@ -31,7 +31,7 @@ Elige **Duplicar**, ponle un nombre a la copia y decide dos cosas:
 - **Copiar también los mundos y las capturas de pantalla**
 - **Conservar el tiempo jugado**
 
-Una copia es una buena forma de probar un cambio arriesgado. Si rompes la copia, el original sigue como lo dejaste.
+Una copia es una buena forma de probar un cambio arriesgado. Si la copia se estropea, el original no se ve afectado.
 
 ## Cambiar la versión de Minecraft o el loader de mods
 
@@ -43,15 +43,15 @@ Esto no cambia tus mods. Tras pasar a otra versión, la instancia muestra los mo
 
 > Los mundos que se abren en un Minecraft más reciente no pueden volver a uno más antiguo. [Haz una copia de seguridad](/help/worlds-and-backups) antes de cambiar la versión.
 
-**Pasar siempre al Minecraft más reciente**, en el mismo lugar, hace que Portal busque un Minecraft más reciente antes de cada inicio y pase la instancia a él. Los mods no se actualizan con él, así que conviene para instancias sin mods.
+**Actualizar siempre al Minecraft más reciente**, en el mismo lugar, hace que Portal busque un Minecraft más reciente antes de cada inicio y pase la instancia a él. Los mods no se actualizan con él, así que conviene para instancias sin mods.
 
 ## Eliminar
 
 Elige **Eliminar**. La instancia va a la papelera de reciclaje de Windows, y Portal te ofrece **Deshacer** en ese momento. Si eliminas varias, un solo Deshacer las recupera todas.
 
-Si la papelera de reciclaje no puede recibirla, Portal te pregunta antes de eliminarla para siempre. **Mantenerlo** cancela.
+Si la papelera de reciclaje no puede recibirla, Portal te pregunta antes de eliminarla para siempre. **Cancelar** la conserva.
 
-## Guardar una sin eliminarla
+## Archivar una instancia
 
 En **Ajustes**, luego **Almacenamiento**, puedes **Archivar** una instancia. Se empaqueta en un solo archivo y sale de tu biblioteca, y **Restaurar** la devuelve tal como estaba. La misma página muestra las instancias a las que no has jugado en meses.
 

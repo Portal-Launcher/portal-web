@@ -35,7 +35,7 @@ export function settings(who, lists) {
         next === false &&
         !(await ask({
           title: "Turn statistics off?",
-          body: "Portal stops recording when and what you play. What was gathered so far is kept until you delete it on the statistics page.",
+          body: "Portal stops recording when and what you play. Your existing statistics are kept until you delete them on the statistics page.",
           yes: "Turn off",
         }))
       )
@@ -44,9 +44,9 @@ export function settings(who, lists) {
         key === "help" &&
         next === false &&
         !(await ask({
-          title: "Stop helping?",
-          body: "Portal deletes right away what it holds about your PC, the features you used and how your games started and ended. Your play statistics stay, but no longer know which sessions crashed.",
-          yes: "Stop and delete",
+          title: "Turn this off?",
+          body: "Portal deletes what it has about your PC, the features you used and how your games started and ended. Your play statistics stay, but won't show which sessions crashed.",
+          yes: "Turn off and delete",
         }))
       )
         return;
@@ -91,7 +91,7 @@ export function settings(who, lists) {
             if (
               !(await ask({
                 title: "Disconnect Modrinth?",
-                body: "Portal forgets your Modrinth ID and name. Your friends here stay. Nothing changes on Modrinth itself.",
+                body: "Portal deletes your Modrinth ID and name. You keep your friends here, and your Modrinth account doesn't change.",
                 yes: "Disconnect",
               }))
             )
@@ -258,9 +258,9 @@ export function settings(who, lists) {
       h(
         "p",
         { class: "note-line" },
-        "Friends, sign-ins, Modrinth and statistics can be changed on this page, and what you sync in the launcher's settings. When an admin looks at one account, that look is written down. Deleting the account removes all of this; ",
+        "Friends, sign-ins, Modrinth and statistics can be changed on this page, and what you sync in the launcher's settings. When an admin opens an account, that's logged. Deleting the account removes all of this; ",
         h("a", { class: "link", href: "/privacy" }, "the privacy page"),
-        " names the few traces that stay with others.",
+        " lists what is kept.",
       ),
     );
   }
@@ -271,7 +271,7 @@ export function settings(who, lists) {
     hold(wipe, async () => {
       const sure = await ask({
         title: "Delete your statistics?",
-        body: `Everything gathered about your play is removed, for every year. It can't be undone.${who.prefs.stats ? " Statistics stay on and start again from nothing. To stop them, turn off Play statistics above." : ""}`,
+        body: `This deletes your play statistics for every year. It can't be undone.${who.prefs.stats ? " Statistics stay on and start again from zero. To stop them, turn off Play statistics above." : ""}`,
         yes: "Delete",
         danger: true,
       });

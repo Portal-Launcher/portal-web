@@ -68,7 +68,7 @@ $("[data-wipe]").addEventListener(
     if (
       !(await ask({
         title: "Delete your statistics?",
-        body: "Every year gathered so far is removed. This cannot be undone. Statistics stay on, and start again from nothing.",
+        body: "This deletes your statistics for every year and can't be undone. Statistics stay on and start again from zero.",
         yes: "Delete",
         danger: true,
       }))
@@ -182,7 +182,7 @@ function calendar(y) {
       ? [
           "You played on ",
           h("b", {}, `${count(y.days.length)} days`),
-          ". The biggest was ",
+          ". You played most on ",
           h("b", {}, dayName(best.day)),
           `, with ${span(best.seconds)}.`,
         ]

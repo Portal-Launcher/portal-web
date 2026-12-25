@@ -1,4 +1,4 @@
-source: 264dc9a8
+source: 4d96bd1a
 title: Arbeitsspeicher und Java
 seo: Arbeitsspeicher und Java in Portal Launcher einstellen
 section: Dein Spiel
@@ -20,14 +20,14 @@ Mehr ist nicht immer besser. Die Einstellung selbst rät: Große Modpakete brauc
 | Einstellung | Was sie ist |
 |---|---|
 | **Arbeitsspeicher für das Spiel** | Der meiste Arbeitsspeicher, den Minecraft nutzen darf. Diese Einstellung änderst du. |
-| **Anfänglicher Arbeitsspeicher** | Was Java belegt, sobald das Spiel startet, bevor es bis zur Menge darüber anwächst. |
+| **Arbeitsspeicher beim Start** | Was Java belegt, sobald das Spiel startet, bevor es bis zur Menge darüber anwächst. |
 | **Warnen, wenn der PC wenig Arbeitsspeicher hat** | Vor einem Start prüft Portal, ob der PC so viel Arbeitsspeicher frei hat, wie das Spiel bekommt, und sagt dir Bescheid, wenn nicht. |
 
 ## Für eine Instanz ändern
 
 Ein schweres Modpaket kann mehr bekommen als der Rest.
 
-1. Öffne die Instanz und geh zu ihrem Reiter **Einstellungen**.
+1. Öffne die Instanz und geh zu ihrem Tab **Einstellungen**.
 2. Ändere unter **Java und Arbeitsspeicher** den Wert **Arbeitsspeicher**. Portal zeigt daneben eine empfohlene Menge.
 
 Eine Zeile, die du änderst, gilt nur für diese Instanz. Der Pfeil daneben setzt die Zeile auf das zurück, was in **Einstellungen** steht.
@@ -57,7 +57,7 @@ Manche dieser Zeilen erscheinen nur, wenn **Erweiterte Einstellungen** eingescha
 
 ## Ein anderes Java für eine Instanz
 
-Drück auf dem Reiter **Einstellungen** der Instanz unter **Java und Arbeitsspeicher** neben **Java** auf **Anderes verwenden**, oder wähl über **Durchsuchen** eines aus. Die Instanz startet dann immer mit dem Java, das du gewählt hast, und Portal aktualisiert oder ersetzt es nicht.
+Drück auf dem Tab **Einstellungen** der Instanz unter **Java und Arbeitsspeicher** neben **Java** auf **Anderes verwenden**, oder wähl über **Durchsuchen** eines aus. Die Instanz startet dann immer mit dem Java, das du gewählt hast, und Portal aktualisiert oder ersetzt es nicht.
 
 ## Wo Java liegt
 

@@ -1,4 +1,4 @@
-source: 5e0e7eb8
+source: 5cd95b95
 title: Votre compte Portal
 seo: Compte Portal Launcher : confidentialité et appareils
 section: Comptes et amis
@@ -41,7 +41,7 @@ Si un lien a expiré, la page propose **Get a code** (Obtenir un code) à la pla
 
 | Interrupteur | Activé | Désactivé |
 |---|---|---|
-| **Friend requests** (Demandes d’ami) | N’importe qui connaissant votre nom peut vous demander en ami. | Les demandes sont mises de côté, hors de vue, et l’expéditeur n’en est pas informé. Elles apparaissent si vous le réactivez. |
+| **Friend requests** (Demandes d’ami) | N’importe qui connaissant votre nom peut vous demander en ami. | Les demandes sont masquées, et l’expéditeur n’en est pas informé. Vous les verrez si vous réactivez cette option. |
 | **Show friends what I'm doing** (Montrer à mes amis ce que je fais) | Vos amis voient quand vous êtes en ligne et à quoi vous jouez. | Vos amis ne le voient pas. |
 | **Play statistics** (Statistiques de jeu) | Portal garde une trace de quand et à quoi vous jouez. Les heures et les chiffres de votre profil en viennent. C’est le réglage de départ d’un nouveau compte. | Rien n’est enregistré. |
 {{#release.asksHelp}}| **Help make Portal better** (Aider à améliorer Portal) | Portal envoie quelles fonctions vous utilisez, quel type de PC vous avez, et comment les jeux démarrent et plantent. | Rien de tout cela n’est envoyé, et ce qui l’a été avant est supprimé. Cela reste ainsi tant que vous n’avez pas dit oui. |

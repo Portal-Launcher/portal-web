@@ -8,9 +8,9 @@ keywords: friends list, add a friend, friend request, online, presence, status, 
 
 ![The Friends page. Two packs are being played right now, each with a Join button, with the friends who are in them.](c-rows)
 
-## Switch it on
+## Turn it on
 
-Friends come with your [Portal account](/help/portal-account), which is your Minecraft account. There is no second sign-up and no password. The first time, press **Switch on** on the Friends page.
+Friends come with your [Portal account](/help/portal-account), which is your Minecraft account. There is no second sign-up and no password. The first time, press **Turn on** on the Friends page.
 
 Sign out again from the same page, or from **Settings**, then **Account**.
 

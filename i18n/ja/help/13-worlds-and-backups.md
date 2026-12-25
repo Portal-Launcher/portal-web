@@ -1,4 +1,4 @@
-source: 373771a6
+source: 1f3f801f
 title: ワールドとバックアップ
 seo: Minecraftのワールドのバックアップと復元 - Portal Launcher
 section: ゲーム
@@ -69,5 +69,5 @@ Portalに任せることもできます。オンにするまではオフで、�
 
 ## ワールドをフレンドと共有する
 
-サーバーがなくても、フレンドと交代で1つのワールドを遊べます。[ワールドをみんなで続ける](/help/shared-worlds)をご覧ください。
+サーバーがなくても、フレンドと交代で1つのワールドをホストできます。[ワールドを共有する](/help/shared-worlds)をご覧ください。
 {{/config.sharedWorlds}}{{/config.accounts}}

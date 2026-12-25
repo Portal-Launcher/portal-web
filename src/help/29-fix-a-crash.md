@@ -17,7 +17,7 @@ When Minecraft crashes, open the instance. The Overview says **Crashed the last 
 | The wrong Java for this Minecraft | Switch to the right one. |
 | A mod is out of date | Update it. |
 | It worked before the last update | Undo that update. |
-| It worked before you changed several things | Go back to the last working set. |
+| It worked before you changed several things | Go back to the last mods that worked. |
 | One mod is named in the crash | Turn that mod off. |
 
 **Other ways** next to the main button lists everything else that could apply.

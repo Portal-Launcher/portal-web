@@ -115,7 +115,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     const inGame = now.total <= now.online.length ? now.online.filter((p) => p.state === "playing").length : o.playing;
     const n = now.total,
       words = !n
-        ? "Nobody is here right now"
+        ? "Nobody is online right now"
         : inGame === n
           ? n === 1
             ? "is playing"
@@ -189,7 +189,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
             h(
               "section",
               { class: "card" },
-              h("h2", {}, "Needs you"),
+              h("h2", {}, "To do"),
               h(
                 "ul",
                 {},
@@ -197,7 +197,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
               ),
             ),
           ]
-        : [h("p", { class: "needs__none" }, "Nothing needs you.")]),
+        : [h("p", { class: "needs__none" }, "Nothing to do right now.")]),
     );
   }
   // The newest release: who is on it, and whether games crash more since it came out than in as many days before. The

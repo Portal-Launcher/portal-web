@@ -1,4 +1,4 @@
-source: 62a89a9c
+source: 04ab2a24
 title: Alles finden
 seo: Suche und Tastenkürzel in Portal Launcher
 section: Leg los
@@ -9,7 +9,7 @@ Drück irgendwo in Portal **Strg K** und fang an zu tippen.{{#release.dmg}} Auf 
 
 ![Das Suchfenster, mit den letzten Instanzen, dann den Seiten mit ihren Tasten von Strg 1 bis Strg 5, dann Aktionen wie „Neue Instanz“.](p-palette)
 
-- **Eingabe** tut das Naheliegende: spielt die Instanz, öffnet die Seite, führt die Aktion aus.
+- **Eingabe** spielt die Instanz, öffnet die Seite oder führt die Aktion aus.
 - **Strg Eingabe** öffnet bei einer Instanz ihre Seite, statt sie zu spielen.
 - **Tab** springt zur nächsten Gruppe von Ergebnissen.
 - **Esc** schließt die Suche.
@@ -26,7 +26,7 @@ Drück irgendwo in Portal **Strg K** und fang an zu tippen.{{#release.dmg}} Auf 
 | Strg , | Einstellungen |
 | Strg N | Neue Instanz |
 | Strg F | Die aktuelle Seite durchsuchen. Auf „Start“ springt es zum Filter der Bibliothek. |
-| Strg B | Die Seitenleiste einklappen oder wieder ausklappen |
+| Strg B | Die Seitenleiste ausblenden oder einblenden |
 | Alt Pfeil links | Zurück |
 | Alt Pfeil rechts | Vorwärts |
 
@@ -38,7 +38,7 @@ Füg irgendwo in Portal einen Link von `modrinth.com/share` ein, und er wird erk
 
 ## Das klassische Fenster
 
-Portal hat immer noch das Fenster dabei, das es vor 2.0 hatte. Starte es mit `--classic`:
+Portal enthält noch das alte Fenster aus der Zeit vor 2.0. Starte es mit `--classic`:
 
 ```
 portallauncher.exe --classic

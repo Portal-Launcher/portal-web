@@ -97,18 +97,18 @@ export function mine(box, { api, note }) {
       class: "field cur__text",
       rows: 5,
       maxlength: LETTERS,
-      "aria-label": "Your words",
+      "aria-label": "Your review",
       placeholder: "What is it like to play?",
     });
     words.value = now.words;
     words.addEventListener("input", () => (now.words = words.value));
     const tags = h(
       "div",
-      { class: "rev__tags", role: "group", "aria-label": `What fits it, up to ${MOST}` },
+      { class: "rev__tags", role: "group", "aria-label": `Tags, up to ${MOST}` },
       ...(FOR[r.kind] ?? FOR.datapack).split(" ").map((key) => {
         const b = h("button", { type: "button", class: "ed__like", "aria-pressed": String(now.tags.includes(key)) }, TAGS[key]);
         b.addEventListener("click", () => {
-          if (!now.tags.includes(key) && now.tags.length >= MOST) return noteOn(said, `Up to ${MOST}. Take one away first.`, "bad");
+          if (!now.tags.includes(key) && now.tags.length >= MOST) return noteOn(said, `Up to ${MOST}. Remove one first.`, "bad");
           now.tags = now.tags.includes(key) ? now.tags.filter((k) => k !== key) : [...now.tags, key];
           b.setAttribute("aria-pressed", String(now.tags.includes(key)));
           noteOn(said, "");
@@ -130,7 +130,7 @@ export function mine(box, { api, note }) {
         (k) => (now.answer = k),
       ),
       words,
-      h("div", { class: "rev__who" }, h("span", {}, `What fits it, up to ${MOST}`), tags),
+      h("div", { class: "rev__who" }, h("span", {}, `Tags, up to ${MOST}`), tags),
       h(
         "div",
         { class: "rev__who" },
@@ -202,7 +202,7 @@ export function mine(box, { api, note }) {
               .join(", "),
           )
         : null,
-      r.hidden ? h("p", { class: "cur__warn" }, "Hidden from others while reports about it are looked at.") : null,
+      r.hidden ? h("p", { class: "cur__warn" }, "Hidden from others while Portal staff check reports about it.") : null,
       r.reply
         ? h("blockquote", { class: "rev__reply", dir: "auto" }, h("small", {}, `The maker answered ${ago(r.reply.at)}`), r.reply.words)
         : null,
@@ -221,7 +221,7 @@ export function mine(box, { api, note }) {
             async () => {
               const sure = await ask({
                 title: `Delete your review of ${nameOf(r)}?`,
-                body: "Your answer, your words and the likes on it go for good.",
+                body: "The review and its likes will be deleted. This can't be undone.",
                 yes: "Delete",
                 danger: true,
                 act: () => api(`/reviews/${r.id}`, { method: "DELETE" }),
@@ -261,7 +261,7 @@ export function mine(box, { api, note }) {
           h(
             "p",
             {},
-            "Open a mod or a modpack you have played for a while on Discover, in the launcher, and say what you think of it. Your reviews are listed here, with their views, likes and dislikes.",
+            "In the launcher, find a mod or modpack you've played for a while on Discover and review it. Your reviews show up here with their views, likes and dislikes.",
           ),
         ),
       );

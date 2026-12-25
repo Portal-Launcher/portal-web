@@ -1,4 +1,4 @@
-source: 3676dba0
+source: 4c750f4e
 title: Ajouter et rejoindre des amis
 seo: Liste d’amis et invitations dans Portal Launcher
 section: Comptes et amis

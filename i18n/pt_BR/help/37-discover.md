@@ -1,4 +1,4 @@
-source: 5cbafc50
+source: a5acedf7
 title: Descobrir, criadores e avaliações
 section: Mods e packs
 description: O que a página inicial de Descobrir mostra e por quê, como seguir quem faz o que você gosta e como funcionam as notas.
@@ -12,7 +12,7 @@ Abra **Descobrir**. A pesquisa e os filtros ficam no alto e funcionam como sempr
 - **Em alta nesta semana** mostra o que cresceu muito mais rápido do que outros do mesmo tamanho. Um pack pequeno que dobrou está aqui, e um que sempre foi grande não está. O Portal calcula isso toda noite, a partir dos números que o Modrinth mostra a todos.
 - **Porque você joga** parte de um pack da sua biblioteca e mostra outros que têm em comum os mods que fazem dele o que ele é. No caso dos mods, mostra o que combina com os que você tem. Isso é calculado no seu PC.
 - **Coleções** são montadas à mão, pelo Portal e por curadores, com uma linha sobre por que cada item está ali. Toda segunda-feira chegam outras, escolhidas ao acaso. Aperte o nome de quem fez uma para abrir o perfil dessa pessoa.
-- **Novos e já adorados** e **Favoritos discretos** são para o que é recente, e para o que pouca gente encontrou e a maioria dessas pessoas manteve.
+- **Novos e populares** mostra projetos novos de que as pessoas gostam. **Joias escondidas** mostra os menos conhecidos que a maioria das pessoas mantém.
 
 Uma parte que não tem nada que valha a pena mostrar fica de fora naquele dia. O que você já tem vem marcado: **Instalado**, **Atualização pendente** ou **Na fila**.
 
@@ -26,7 +26,7 @@ Ninguém fica sabendo que você segue essa pessoa. Você não precisa de uma con
 
 “8 em cada 10 recomendam” quer dizer que, de todos no Portal que jogaram e responderam, oito em cada dez recomendam. A nota aparece quando dez jogadores já responderam. Antes disso, o Portal diz que ainda são poucos e mostra o que já há para ler.
 
-Para avaliar algo, primeiro jogue por meia hora. Há duas respostas, **Recomendo** e **Não recomendo**, e você pode acrescentar até três palavras e algumas linhas. Você pode mudar a resposta ou retirá-la quando quiser. Dá para responder:
+Para avaliar algo, primeiro jogue por meia hora. Há duas respostas, **Recomendo** e **Não recomendo**, e você pode acrescentar até três palavras e algumas linhas. Você pode mudar ou excluir a sua resposta a qualquer momento. Dá para responder:
 
 - na página do pack ou do mod em Descobrir, em **Avaliações**
 - ao lado de cada mod, na lista de mods de uma instância
@@ -35,7 +35,7 @@ Para avaliar algo, primeiro jogue por meia hora. Há duas respostas, **Recomendo
 
 **Você decide quem lê**: todos, seus amigos ou ninguém. Uma resposta que ninguém pode ler ainda conta na nota. Quanto tempo você jogou só aparece ao lado dela para quem pode ver as suas horas no seu perfil.
 
-As avaliações de amigos e de pessoas que você segue vêm primeiro. Quando um amigo recomenda algo, o nome dele aparece ao lado, em Descobrir e na sua lista de mods. Tudo o que você recomenda e que outras pessoas podem ler está no [seu perfil](/help/your-profile).
+As avaliações de amigos e de pessoas que você segue vêm primeiro. Quando um amigo recomenda algo, você vê o nome dele ao lado, em Descobrir e na sua lista de mods. Tudo o que você recomenda e que outras pessoas podem ler está no [seu perfil](/help/your-profile).
 
 Abaixo de uma avaliação há um joinha para cima e um para baixo, para dizer se ela ajudou você. [Suas avaliações](/account#reviews) ficam juntas neste site: ali você pode mudá-las ou excluí-las, e ver quantas pessoas viram cada uma e o que acharam. O Portal conta as visualizações sem guardar quem olhou.
 
@@ -49,6 +49,6 @@ Você não pode avaliar o seu próprio trabalho.
 
 A equipe do Portal dá a alguns jogadores a [insígnia Curadoria](/help/badges). Eles criam coleções na [página da conta](/account#collections): procuram mods, packs e shaders, dizem por que cada um está ali e escolhem uma capa. Uma coleção publicada espera a sua semana em Descobrir e, até lá, fica no perfil de quem a fez, neste site.
 
-## Se uma avaliação passar dos limites
+## Denunciar uma avaliação
 
-Abra o menu da avaliação e escolha **Denunciar esta avaliação**. Uma avaliação é sobre o pack, não sobre quem o fez. O dono do Portal lê todas as denúncias, e quem escreveu a avaliação não fica sabendo quem denunciou. Uma coleção pode ser denunciada do mesmo jeito.
+Abra o menu da avaliação e escolha **Denunciar esta avaliação**. Uma avaliação é sobre o pack, não sobre quem o fez. A equipe do Portal verifica todas as denúncias, e quem escreveu a avaliação não fica sabendo quem denunciou. Uma coleção pode ser denunciada do mesmo jeito.

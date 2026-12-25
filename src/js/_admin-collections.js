@@ -4,7 +4,7 @@ import { ask, clock, h, icon } from "./_dom.js";
 import { act } from "./_account-kit.js";
 import { gallery, line } from "./_account-collections.js";
 import { editor } from "./_collections.js";
-import { KIND, known, learn, poster, smallOf } from "./_poster.js";
+import { KIND, known, learn, opened, poster, smallOf } from "./_poster.js";
 import { pic } from "./_packs.js";
 import { sorting } from "./_sort.js";
 import plus from "../icons/plus.svg";
@@ -111,7 +111,7 @@ export function collections({ call, me, reload, counted }) {
                   null,
                   decide("mute", {
                     title: `Stop ${name} from writing?`,
-                    body: "This collection comes down, and they can write nothing in public anywhere on Portal: no collections, reviews or profile text. This is written to the log.",
+                    body: "This collection is taken down, and they can't post collections, reviews or profile text on Portal. This is written to the log.",
                     yes: "Stop them",
                   }),
                 )
@@ -152,7 +152,7 @@ export function collections({ call, me, reload, counted }) {
         ),
         card(
           "Made by curators",
-          `Every admin can make their own under Collections on their account page. Anybody else needs the Curator badge, which you give on their page under People.${got.curators.length ? ` Now: ${new Intl.ListFormat("en").format(got.curators.map((p) => p.name))}.` : ""} You can change everything here.`,
+          `Every admin can make their own under Collections on their account page. Anybody else needs the Curator badge, which you give on their page under People.${got.curators.length ? ` Now: ${new Intl.ListFormat("en").format(got.curators.map((p) => p.name))}.` : ""} Only the owner can change what another admin made.`,
           theirs.length ? made.el : null,
         ),
       ].filter(Boolean),
@@ -170,12 +170,14 @@ export function collections({ call, me, reload, counted }) {
           "p",
           { class: "cur__warn" },
           "It was taken down, and its maker cannot publish it. ",
-          act(
-            "Let it be published again",
-            null,
-            async () => (await call(`/admin/collections/${id}`, { method: "PATCH", body: { what: "allow" } }), reload()),
-            "link",
-          ),
+          has.mayAllow === false
+            ? "Only the owner can let it be published again."
+            : act(
+                "Let it be published again",
+                null,
+                async () => (await call(`/admin/collections/${id}`, { method: "PATCH", body: { what: "allow" } }), reload()),
+                "link",
+              ),
         )
       : has?.hidden
         ? h(
@@ -185,6 +187,14 @@ export function collections({ call, me, reload, counted }) {
             h("a", { class: "link", href: "#discover/collections" }, "Decide about it"),
           )
         : null;
+    // what the owner or another admin made is theirs: only to look at
+    if (has && !has.edit) {
+      learn(has.items.filter((it) => it.title).map(({ kind, line, ...it }) => it));
+      const place = h("div", {}, opened(has));
+      box.replaceChildren(back, h("p", { class: "cur__warn" }, `${has.off ? "It was taken down. " : ""}An admin made this one. Only they and the owner can change it.`), place);
+      await known(has.items);
+      return void place.replaceChildren(opened(has));
+    }
     box.replaceChildren(
       ...[
         back,
@@ -231,7 +241,7 @@ export function collections({ call, me, reload, counted }) {
           if (
             await ask({
               title: `Make ${spanOf(week.week)} a normal week again?`,
-              body: "What was chosen for it goes, and its collections are picked at random like every other week.",
+              body: "The collections you chose are removed, and this week's are picked at random like every other week.",
               yes: "Back to random",
               act: async () => {
                 await call(`/admin/weeks/${week.week}`, { method: "DELETE" });
@@ -296,7 +306,7 @@ export function collections({ call, me, reload, counted }) {
           h(
             "p",
             { class: "muted fine" },
-            `${spanOf(now.week)}. ${now.special ? `${now.title || "A special week"}, with collections an admin chose${now.fill ? ", and the rest picked at random" : ""}.` : "Picked at random. None comes back before all the others had their turn."}`,
+            `${spanOf(now.week)}. ${now.special ? `${now.title || "A special week"}, with collections an admin chose${now.fill ? ", and the rest picked at random" : ""}.` : "Picked at random. None repeats until all the others have been shown."}`,
           ),
           h("div", { class: "wk__all" }, ...rows(now).map((one) => thumb(one, one.id === now.star))),
         ),
@@ -457,7 +467,7 @@ export function collections({ call, me, reload, counted }) {
           h(
             "p",
             {},
-            "The name stands over the collections on Discover, in every language as you write it here. Leave it empty for the normal heading.",
+            "The name is shown above the collections on Discover, the same in every language. Leave it empty for the normal heading.",
           ),
           field("Name of the week", name),
           field("Text", text),

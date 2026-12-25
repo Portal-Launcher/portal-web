@@ -1,4 +1,4 @@
-source: 30b78975
+source: 89aee778
 title: 安装 Portal
 seo: 如何在 Windows、Mac 和 Linux 上安装 Portal
 section: 从这里开始
@@ -66,7 +66,7 @@ Linux 版 Portal 是一个 AppImage，适用于 64 位 x86 电脑，包括 Steam
 {{/release.appimage}}
 在 Windows 上，把任意一个粘贴到文件资源管理器的地址栏里，就能打开它。想把实例放在另一个驱动器上，参见[移动你的实例和数据](/help/folders)。
 
-## 我不想用安装程序
+## 不用安装程序
 
 改为[下载 zip]({{release.zip.url}})，解压到任意位置，然后运行 `portallauncher.exe`。“开始”菜单里不会添加任何东西。你的实例和设置仍然会放到 `%APPDATA%\PortalLauncher`，和用安装程序时一样。
 

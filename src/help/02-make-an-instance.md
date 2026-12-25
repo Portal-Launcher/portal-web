@@ -29,7 +29,7 @@ Open an instance to see its page. Each tab is one thing:
 
 | Tab | What is there |
 |---|---|
-| Overview | Play, what happened last time, and anything that needs you. |
+| Overview | Play, what happened last time, and anything that needs your attention. |
 | Content | Mods, resource packs, shaders and data packs. Updates and their history. |
 | Worlds | Your worlds, with backups. |
 | Servers | The server list, with which are up and how many are playing. |

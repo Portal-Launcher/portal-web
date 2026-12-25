@@ -1,4 +1,4 @@
-source: 373771a6
+source: 1f3f801f
 title: Mundos y copias de seguridad
 seo: Copias de seguridad de mundos de Minecraft - Portal Launcher
 section: Tu juego
@@ -69,5 +69,5 @@ No se puede eliminar un mundo mientras el juego lo tiene abierto.
 
 ## Compartir un mundo con amigos
 
-Los amigos pueden turnarse con un mismo mundo, sin servidor. Consulta [Continuar un mundo juntos](/help/shared-worlds).
+Tú y tus amigos pueden turnarse para ser anfitriones de un mundo, sin servidor. Consulta [Compartir un mundo](/help/shared-worlds).
 {{/config.sharedWorlds}}{{/config.accounts}}

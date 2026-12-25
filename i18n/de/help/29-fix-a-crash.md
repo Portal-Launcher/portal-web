@@ -1,4 +1,4 @@
-source: 666262d4
+source: 8948f9a7
 title: Einen Absturz beheben
 seo: Hilfe bei Abstürzen: was jede Schaltfläche in Portal tut
 section: Hilfe und Sicherheit
@@ -18,7 +18,7 @@ Wenn Minecraft abstürzt, öffne die Instanz. Die Übersicht zeigt **Beim letzte
 | Das falsche Java für dieses Minecraft | Zum richtigen wechseln. |
 | Ein Mod ist veraltet | Ihn aktualisieren. |
 | Vor dem letzten Update ging es | Dieses Update rückgängig machen. |
-| Bevor du mehreres geändert hast, ging es | Zum letzten funktionierenden Stand zurückkehren. |
+| Bevor du mehreres geändert hast, ging es | Zu den letzten Mods zurückkehren, die funktioniert haben. |
 | Ein Mod wird im Absturz genannt | Diesen Mod ausschalten. |
 
 **Andere Wege** neben der Hauptschaltfläche listet alles andere auf, was infrage kommt.
@@ -33,6 +33,6 @@ Wenn es fertig ist, wird jeder Mod wieder eingeschaltet, auch der gefundene. Du 
 
 Ist in der Instanz der [Laufzeit-Boost](/help/runtime-boost) an, schalte ihn aus und versuch es noch einmal, um ihn auszuschließen.
 
-Der Reiter **Logs** enthält alles, was das Spiel ausgegeben hat. Wenn du [um Hilfe bittest](/help/get-help), macht genau dieses Log das Problem lösbar.
+Der Tab **Logs** enthält alles, was das Spiel ausgegeben hat. Wenn du [um Hilfe bittest](/help/get-help), macht genau dieses Log das Problem lösbar.
 
 Du nutzt Portal nicht oder willst das Log selbst lesen? [Füg es in den Absturzleser ein](/fix-minecraft-modpack-crash#read).

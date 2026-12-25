@@ -1,4 +1,4 @@
-source: a853f468
+source: 505311d0
 title: Mudar de outro launcher
 seo: Mover instâncias de outro launcher para o Portal Launcher
 section: Comece por aqui
@@ -24,7 +24,7 @@ Mods, mundos, pacotes de recursos, pacotes de shaders, capturas de tela e ajuste
 
 Você pode importar de novo quando quiser. Aperte **Ctrl K**, digite **importar** e escolha **Importar de outro launcher**. A mesma opção está em **Nova instância**, na Biblioteca.
 
-## O launcher está num lugar diferente
+## Se o Portal não encontrar o seu launcher
 
 Um MultiMC portátil em outro disco, por exemplo. Na tela de importação, aperte **Procurar em outra pasta** e mostre ao Portal onde ele está. Ele descobre se você escolheu a pasta de dados do launcher, a pasta de instâncias ou uma instância só.
 

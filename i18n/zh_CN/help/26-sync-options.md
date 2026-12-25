@@ -1,4 +1,4 @@
-source: 26c6a3b3
+source: 7780a617
 title: 让各处的游戏选项保持一致
 seo: 在实例之间同步 Minecraft 选项 - Portal
 section: 个性化

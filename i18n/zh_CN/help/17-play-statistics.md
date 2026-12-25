@@ -1,4 +1,4 @@
-source: 6a4b9b12
+source: 54c77e40
 title: 游戏统计
 seo: Portal Launcher 里的 Minecraft 统计
 section: 你的游戏
@@ -33,7 +33,7 @@ Portal 会用你的 [Portal 账户](/help/portal-account)记下你的游戏情�
 
 暂时还不统计 Realms。
 
-想让某个实例不带这个助手，在那个实例的设置里打开 **不使用 Portal 代理**。统计关闭时，每个实例都不会带它。
+想让某个实例不带这个助手，在那个实例的设置里打开 **不使用 Portal 代理启动**。统计关闭时，每个实例都不会带它。
 
 ## 关闭或开启
 

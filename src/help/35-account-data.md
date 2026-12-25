@@ -19,7 +19,7 @@ Nothing changes when you do this. You can download it as often as you like.
 
 ## Delete only your statistics
 
-If the record of your play is what you want gone, you do not have to delete the account.
+You can delete your statistics without deleting your account.
 
 1. Open [your account page](/account) and go to **Your data**.
 2. Press **Delete my statistics**.
@@ -36,11 +36,11 @@ Deleting also removes what you sent to help make Portal better. While that is st
 
 This removes your friends, your profile, your reviews, your collections, your synced settings and your statistics, everywhere, at once. It cannot be undone.
 
-## What deleting does not touch
+## What isn't deleted
 
 - **Your Minecraft account.** It belongs to Microsoft and Mojang, and Portal cannot change it.
 - **Your instances and worlds.** They are files on your PC. See [Update or remove Portal](/help/update-or-remove) if you want those gone too.
-{{#config.sharedWorlds}}- **Copies of worlds you shared.** Friends who could carry a world on keep the copy on their PC.
+{{#config.sharedWorlds}}- **Copies of worlds you shared.** Friends who could host a world keep the copy on their PC.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Worlds in your Google Drive.** They stay there until you delete them. Before you delete the account, disconnect Google Drive in the launcher with **Delete them and disconnect**, on each PC you connected. Or delete the folder "Portal shared worlds" in Google Drive yourself, which also works afterwards.
 {{/config.googleDrive}}- **Your Modrinth account.** Friends and shared packs on Modrinth are kept by Modrinth. Disconnecting Modrinth on your account page makes Portal forget your Modrinth ID and name, and changes nothing on Modrinth itself.
 

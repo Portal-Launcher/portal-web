@@ -1,4 +1,4 @@
-source: af6e48be
+source: c53a2217
 title: Boost d’exécution
 seo: Boost d’exécution : démarrer Minecraft plus vite
 section: Votre jeu
@@ -42,7 +42,7 @@ L’onglet **Journaux** liste tout ce que le boost a fait pour un lancement, dan
 
 Si une étape échoue, par exemple si Modrinth ne répond pas, Portal saute cette étape et démarre quand même le jeu.
 
-## Quand quelque chose se comporte mal
+## Si quelque chose ne va pas
 
 Désactivez l’interrupteur et relancez le jeu. Si le problème a disparu, le boost y était pour quelque chose, et le journal du lancement où il était activé dit ce qu’il a ajouté. C’est aussi la première chose à essayer quand un mod fait des siennes dans une instance où le boost est activé.
 
@@ -53,7 +53,7 @@ Sous le même titre **Performance**, **Images plus régulières** règle le rama
 - **G1**, avec des réglages adaptés à Minecraft. Il fonctionne avec toutes les versions de Java.
 - **Shenandoah**, qui garde les pauses les plus courtes. Il demande Java 11 ou plus récent.
 
-Tant que le Boost d’exécution est activé, c’est lui qui choisit le ramasse-miettes, et ces deux lignes sont en attente. Elles peuvent aussi être réglées pour toutes les instances à la fois, dans **Paramètres**, sous **Minecraft**.
+Tant que le Boost d’exécution est activé, c’est lui qui choisit le ramasse-miettes, et ces deux réglages ne sont pas utilisés. Ils peuvent aussi être définis pour toutes les instances à la fois, dans **Paramètres**, sous **Minecraft**.
 
 ## Plus de mémoire
 

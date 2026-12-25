@@ -1,4 +1,4 @@
-source: 06ce829f
+source: 2eb1ed0f
 title: Exporter et importer un pack
 seo: Passer un modpack ou un monde sur un autre PC
 section: Mods et packs
@@ -32,7 +32,7 @@ Depuis la page de l’instance elle-même, **Inclure aussi** propose trois cases
 
 Les journaux, les rapports de plantage et les caches sont toujours laissés de côté.
 
-> Un fichier de pack qui contient vos mondes peut être lourd, et celui qui le reçoit reçoit aussi vos mondes. Laissez **Mondes et leurs sauvegardes** décoché quand vous voulez seulement transmettre les mods.
+> Un fichier de pack qui contient vos mondes peut être lourd, et toute personne à qui vous l’envoyez reçoit aussi vos mondes. Laissez **Mondes et leurs sauvegardes** décoché quand vous voulez seulement transmettre les mods.
 
 ## Importer un fichier de pack
 

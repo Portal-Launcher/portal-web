@@ -232,7 +232,7 @@ export function accounts({ mine, again, shown, change, settle }) {
     const have = new Set(all.map((a) => a.site)),
       left = (mine.connect ?? []).filter((w) => !have.has(w.at) && w.gives.some((site) => !have.has(site)));
     ways.replaceChildren(...left.map(way));
-    if (!all.length && !left.length) ways.replaceChildren(h("p", { class: "acc__none" }, "There is nothing to connect at the moment."));
+    if (!all.length && !left.length) ways.replaceChildren(h("p", { class: "acc__none" }, "No accounts to connect right now."));
   }
   /** What the service has now. What you moved or hid and did not save stays as you left it; a new account comes on at the end. */
   async function fresh() {

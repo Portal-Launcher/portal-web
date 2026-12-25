@@ -1,4 +1,4 @@
-source: 32184875
+source: cb7b5ed2
 title: Espacio en disco
 seo: Cómo ahorra espacio en disco Portal Launcher
 section: Mods y packs
@@ -19,9 +19,9 @@ Un archivo solo se sustituye por uno compartido después de comparar sus bytes, 
 
 ## Cuánto ha ahorrado
 
-**Ajustes** y luego **Almacenamiento** muestra cuánto espacio usa Portal, cuánto ahorran las copias compartidas y cuánto ocupa cada instancia. **Volver a buscar** revisa ahora todas las instancias en lugar de esperar.
+**Ajustes** y luego **Almacenamiento** muestra cuánto espacio usa Portal, cuánto ahorran las copias compartidas y cuánto ocupa cada instancia. **Volver a comprobar** revisa ahora todas las instancias en lugar de esperar.
 
-Los archivos que ya no usa ninguna instancia se descartan solos. Un archivo se guarda un tiempo más cuando un deshacer o la papelera de reciclaje todavía podrían recuperarlo.
+Los archivos que ya no usa ninguna instancia se eliminan automáticamente. Portal los conserva un tiempo más si todavía podrían hacer falta para deshacer algo o para restaurarlo desde la papelera de reciclaje.
 
 ## Instancias que guardan sus propias copias
 
@@ -38,5 +38,5 @@ La página Almacenamiento indica cada carpeta a la que le pasa esto, y por qué.
 La misma página tiene más:
 
 - **Archivar** empaqueta en un solo archivo una instancia a la que no estás jugando y la saca de tu biblioteca. **Restaurar** la devuelve tal como estaba.
-- **Recuperar espacio** borra lo que Portal puede volver a descargar: packs e imágenes descargados, listas de versiones y registros de hace más de 30 días.
+- **Liberar espacio** borra lo que Portal puede volver a descargar: packs e imágenes descargados, listas de versiones y registros de hace más de 30 días.
 - **Comprobar archivos guardados** lee cada archivo compartido y lo compara con lo que se descargó. Un archivo dañado se vuelve a descargar.

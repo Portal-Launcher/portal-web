@@ -1,4 +1,4 @@
-source: f8f5b750
+source: 5dc5b1f9
 title: Shaders e pacotes de recursos
 seo: Adicionar shaders e pacotes de recursos no Portal Launcher
 section: Mods e packs
@@ -30,7 +30,7 @@ Depois disso, abra o jogo e escolha o pacote de shaders nas configurações do p
 
 ## Pacotes de recursos
 
-Um pacote de recursos precisa estar selecionado no jogo para mudar alguma coisa. Você pode fazer isso pelo Portal: abra o menu do pacote na linha dele e escolha **Selecionar no jogo**. **Tirar da seleção do jogo** desfaz. A escolha é gravada nos ajustes do próprio jogo, então ela aparece depois que a instância tiver sido jogada pelo menos uma vez.
+Um pacote de recursos precisa estar selecionado no jogo para mudar alguma coisa. Você pode fazer isso pelo Portal: abra o menu do pacote na linha dele e escolha **Selecionar no jogo**. **Desmarcar no jogo** desfaz. A escolha é gravada nos ajustes do próprio jogo, então ela aparece depois que a instância tiver sido jogada pelo menos uma vez.
 
 Cada linha também tem um botão de ligar e desligar, igual aos mods. Um pacote desligado continua na instância, mas o jogo não o vê.
 

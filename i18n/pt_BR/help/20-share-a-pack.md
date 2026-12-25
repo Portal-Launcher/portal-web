@@ -1,4 +1,4 @@
-source: 1e99d84c
+source: da5cf9ee
 title: Compartilhar um pack
 seo: Compartilhar um modpack com amigos no Portal Launcher
 section: Contas e amigos
@@ -23,7 +23,7 @@ Aperte **Publicar atualização** na Visão geral da instância, ou abra **Compa
 
 ![A janela de um pack compartilhado na aba Atualizar, listando três mudanças desde a versão 14, com uma caixa para uma nota e um botão Publicar atualização para 4 membros.](p-share)
 
-## O que vai junto
+## O que é compartilhado
 
 - Os mods, nas versões exatas que você tem.
 - Seus arquivos de configuração, se você ligar **Compartilhar arquivos de configuração**.
@@ -35,7 +35,7 @@ Os mods que você desligou ficam de fora.
 
 ## Mods opcionais
 
-Alguns mods são questão de gosto: um minimapa, shaders. Marque esses como **Opcional** na lista que aparece quando você compartilha o pack pela primeira vez. Um membro pode desligar esses mods e continuar recebendo todas as outras atualizações. Se um mod opcional que ele desligou for atualizado, continua desligado.
+Nem todo mundo quer todos os mods, como um minimapa ou shaders. Marque esses como **Opcional** na lista que aparece quando você compartilha o pack pela primeira vez. Um membro pode desligar esses mods e continuar recebendo todas as outras atualizações. Se um mod opcional que ele desligou for atualizado, continua desligado.
 
 ## Membros
 

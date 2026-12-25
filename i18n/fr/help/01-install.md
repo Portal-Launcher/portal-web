@@ -1,4 +1,4 @@
-source: 30b78975
+source: 89aee778
 title: Installer Portal
 seo: Installer Portal Launcher sur Windows, Mac et Linux
 section: Pour commencer
@@ -66,7 +66,7 @@ Portal vous demande quelques petites choses la première fois qu’il s’ouvre�
 {{/release.appimage}}
 Sous Windows, collez l’un ou l’autre dans la barre d’adresse de l’Explorateur de fichiers pour l’ouvrir. Pour garder vos instances sur un autre disque, voir [Déplacer vos instances et vos données](/help/folders).
 
-## Sans installateur, merci
+## Sans l’installateur
 
 [Téléchargez plutôt le zip]({{release.zip.url}}), décompressez-le où vous voulez, et lancez `portallauncher.exe`. Rien n’est ajouté au menu Démarrer. Vos instances et vos paramètres vont quand même dans `%APPDATA%\PortalLauncher`, comme avec l’installateur.
 

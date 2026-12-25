@@ -1,4 +1,4 @@
-source: 2e41d1cf
+source: 266989f7
 title: Deine Kontodaten herunterladen oder löschen
 seo: Deine Portal-Launcher-Daten herunterladen oder löschen
 section: Hilfe und Sicherheit
@@ -20,7 +20,7 @@ Dadurch ändert sich nichts. Du kannst sie so oft herunterladen, wie du willst.
 
 ## Nur deine Statistiken löschen
 
-Wenn du nur die Aufzeichnung deines Spielens loswerden willst, musst du nicht das Konto löschen.
+Du kannst deine Statistiken löschen, ohne dein Konto zu löschen.
 
 1. Öffne [deine Kontoseite](/account) und geh zu **Your data** (Deine Daten).
 2. Drück auf **Delete my statistics** (Meine Statistiken löschen).
@@ -37,11 +37,11 @@ Das Löschen entfernt auch, was du gesendet hast, um Portal besser zu machen. So
 
 Das entfernt deine Freunde, dein Profil, deine Bewertungen, deine Sammlungen, deine synchronisierten Einstellungen und deine Statistiken, überall und sofort. Es lässt sich nicht rückgängig machen.
 
-## Was das Löschen nicht berührt
+## Was nicht gelöscht wird
 
 - **Dein Minecraft-Konto.** Es gehört Microsoft und Mojang, und Portal kann es nicht ändern.
 - **Deine Instanzen und Welten.** Sie sind Dateien auf deinem PC. Siehe [Portal aktualisieren oder entfernen](/help/update-or-remove), wenn die auch weg sollen.
-{{#config.sharedWorlds}}- **Kopien von Welten, die du geteilt hast.** Freunde, die eine Welt weiterspielen durften, behalten die Kopie auf ihrem PC.
+{{#config.sharedWorlds}}- **Kopien von Welten, die du geteilt hast.** Freunde, die eine Welt hosten durften, behalten die Kopie auf ihrem PC.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Welten in deinem Google Drive.** Sie bleiben dort, bis du sie löschst. Trenn Google Drive, bevor du das Konto löschst, im Launcher mit **Löschen und trennen**, auf jedem PC, den du verbunden hast. Oder lösch den Ordner „Portal shared worlds“ in Google Drive selbst, das geht auch danach noch.
 {{/config.googleDrive}}- **Dein Modrinth-Konto.** Freunde und geteilte Pakete auf Modrinth speichert Modrinth. Wenn du Modrinth auf deiner Kontoseite trennst, vergisst Portal deine Modrinth-ID und deinen Namen, und auf Modrinth selbst ändert sich nichts.
 

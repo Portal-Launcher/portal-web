@@ -1,31 +1,31 @@
-source: 0a0ef0a5
+source: 88af88f2
 title: Todas las insignias y cómo conseguirlas
 section: Cuentas y amigos
 description: Todas las insignias de Portal, para qué es cada una, cuáles puedes ganar, cuáles solo da el equipo de Portal y cómo elegir las de tu perfil.
 keywords: insignia, insignias, badge, badges, medalla, logro, guía de insignias, lista de insignias, ganar, desbloquear, conseguir una insignia, apoyo desde el principio, early supporter, equipo de portal, staff, creación, creador, colaboración, traducción, traductor, cazabugs, cerrajería, tester, mostrar insignia, ocultar insignia, elegir insignias, curaduría, curador
 needs: accounts
 ---
-Una insignia dice algo cierto sobre alguien que Portal pudo comprobar. Ninguna es por horas jugadas, ninguna está a la venta y ninguna te pide que vuelvas cada día.
+Las insignias muestran lo que alguien ha hecho. No se pueden comprar ni conseguir por horas jugadas.
 
 ## Estas puedes conseguirlas por tu cuenta
 
 | Insignia | Nombre | Para qué es | Cómo conseguirla |
 | --- | --- | --- | --- |
-| ![Girar la insignia Apoyo desde el principio](badge:early) | Apoyo desde el principio | Ya estaba aquí antes que casi nadie. | Únete mientras Portal es nuevo. Cuando termine ese periodo, nadie más podrá conseguirla, y esta página lo dirá. |
+| ![Girar la insignia Apoyo desde el principio](badge:early) | Apoyo desde el principio | Está entre los primeros jugadores de Portal. | Únete mientras Portal es nuevo. Cuando termine ese periodo, nadie más podrá conseguirla, y esta página lo dirá. |
 | ![Girar la insignia Creación](badge:creator) | Creación | Hace mods o packs que juegan otras personas. | Ten en Modrinth un mod o un pack con más de 10 000 descargas, y conecta esa cuenta de Modrinth a Portal. Después abre tus insignias y pulsa el botón que hay junto a Creación. |
 
 ## Las da el equipo de Portal
 
-Nadie tiene que solicitarlas. Haz lo que piden, y la insignia llega después.
+No hace falta solicitarlas. Las da el equipo de Portal.
 
 | Insignia | Nombre | Para qué es | Cómo conseguirla |
 | --- | --- | --- | --- |
-| ![Girar la insignia Colaboración](badge:maker) | Colaboración | Hizo una parte de Portal: código, arte o textos. | Haz algo que pase a formar parte de Portal. Su código está [abierto a todo el mundo](https://github.com/Portal-Launcher/PortalLauncher). |
-| ![Girar la insignia Cazabugs](badge:bugs) | Cazabugs | Encontró un error y ayudó a que se corrigiera. | Informa de un error tan bien que se corrija gracias a ti. [Informar de uno](https://github.com/Portal-Launcher/PortalLauncher/issues) |
-| ![Girar la insignia Tester](badge:tester) | Tester | Prueba las versiones nuevas de Portal antes que nadie. | Ayuda a probar Portal. Con esta insignia puedes elegir [versiones anticipadas](/help/beta-channel) en Ajustes. |
-| ![Girar la insignia Curaduría](badge:guide) | Curaduría | Crea colecciones para Descubrir. | El equipo de Portal se la da a jugadores que saben qué es bueno. Con esta insignia puedes [crear colecciones](/help/discover#make-collections). |
-| ![Girar la insignia Traducción](badge:words) | Traducción | Ayudó a que Portal hable otro idioma. | Traduce Portal o mejora una traducción. |
-| ![Girar la insignia Cerrajería](badge:lock) | Cerrajería | Encontró un punto débil y nos avisó en privado para que se pudiera corregir. | Encuentra una forma de saltarte la seguridad de Portal y [cuéntasela solo al equipo de Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
+| ![Girar la insignia Colaboración](badge:maker) | Colaboración | Aportó código, arte o textos a Portal. | Haz algo que pase a formar parte de Portal. Su código está [abierto a todo el mundo](https://github.com/Portal-Launcher/PortalLauncher). |
+| ![Girar la insignia Cazabugs](badge:bugs) | Cazabugs | Encontró un error y ayudó a que se corrigiera. | Informa de un error y ayuda a que se corrija. [Informar de uno](https://github.com/Portal-Launcher/PortalLauncher/issues) |
+| ![Girar la insignia Tester](badge:tester) | Tester | Prueba versiones anticipadas de Portal. | Ayuda a probar Portal. Con esta insignia puedes elegir [versiones anticipadas](/help/beta-channel) en Ajustes. |
+| ![Girar la insignia Curaduría](badge:guide) | Curaduría | Crea colecciones para Descubrir. | El equipo de Portal elige quién la recibe. Con esta insignia puedes [crear colecciones](/help/discover#make-collections). |
+| ![Girar la insignia Traducción](badge:words) | Traducción | Ayudó a traducir Portal. | Traduce Portal o mejora una traducción. |
+| ![Girar la insignia Cerrajería](badge:lock) | Cerrajería | Encontró un problema de seguridad y lo comunicó en privado. | Encuentra un problema de seguridad en Portal y [comunícaselo solo al equipo de Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 
 ## Solo para el equipo de Portal
 
@@ -43,6 +43,6 @@ La misma ventana enumera todas las insignias que hay, con cómo conseguir cada u
 
 Quién ve tus insignias se elige por separado: abre los ajustes, en Portal o [en este sitio web](/account#visibility), y elige **Todos**, **Solo amigos** o **Solo tú** en **Quién ve tu perfil**. En el sitio web, esos nombres están en inglés: **Everyone**, **Friends only** y **Only you**, en **Who sees your profile**.
 
-## Cuando una insignia se va
+## Perder una insignia
 
 Una insignia que se dio por error se quita. Si eliminas tu cuenta de Portal, tus insignias se van con ella. **Apoyo desde el principio** depende de cuándo se creó tu cuenta, así que puede que una cuenta nueva no la reciba otra vez.

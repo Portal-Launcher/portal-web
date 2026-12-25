@@ -22,7 +22,7 @@ You choose which. Many people sync controls and sound everywhere, and leave vide
 
 ## How it works
 
-Pick the instance whose options you like and the instances that should get them. Portal shows what would change in each one first. The first time, nothing is written until you agree. After that Portal copies what you changed each time you close the game. Turn off **Sync on its own** to sync only when you press **Sync now**.
+Pick the instance whose options you like and the instances that should get them. Portal shows what would change in each one first. The first time, nothing is written until you agree. After that Portal copies what you changed each time you close the game. Turn off **Sync automatically** to sync only when you press **Sync now**.
 
 If the result is not what you wanted, undo it. The options go back to what they were.
 

@@ -110,7 +110,7 @@ async function waitFor({ from, state, code, left, who, ranOut }) {
       const passing = (e.status === 0 || e.status === 429 || e.status >= 500) && Date.now() < expires;
       if (!passing) {
         stop();
-        if (e.status === 410 || Date.now() >= expires) return late("That code ran out", ranOut);
+        if (e.status === 410 || Date.now() >= expires) return late("This code has expired", ranOut);
         return down(e);
       }
     } finally {
@@ -181,7 +181,7 @@ async function withMicrosoft() {
         ? "Microsoft signed you in. Portal isn't answering yet, so this page keeps trying."
         : "Signing you in"
       : on === "portal"
-        ? "Portal isn't answering right now. This page keeps trying, and your code stays good."
+        ? "Portal isn't answering right now. This page keeps trying, and your code still works."
         : `Waiting for Microsoft. The code works for ${s > 60 ? `${Math.ceil(s / 60)} more minutes` : `${s} more seconds`}.`;
   };
   say();
@@ -204,7 +204,7 @@ async function withMicrosoft() {
       if (mine !== round) return;
       stop();
       if (e.code === "code_gone")
-        return late("That code ran out", "A Microsoft code works for fifteen minutes. Get a new one and try again.");
+        return late("This code has expired", "A Microsoft code works for fifteen minutes. Get a new one and try again.");
       if (e.code === "code_used") return late("That code was already used", "Get a new one and try again.");
       if (e.code === "proof_late") return late("Portal didn't answer in time", e.message);
       return down(e);
@@ -264,17 +264,17 @@ if (ticket) {
   if (name) {
     $("[data-ticket-title]").textContent = `Sign in as ${name}?`;
     $("[data-ticket-who]").textContent =
-      `This signs this browser in to ${name}'s Portal account. Go on only if that is you and you just pressed the button in Portal. If somebody sent you this link, choose Not now: they could see what you do here.`;
+      `This signs this browser in to ${name}'s Portal account. Continue only if that's you and you just pressed the button in Portal. If someone sent you this link, choose Not now. They could see what you do here.`;
     $("[data-yes]").textContent = `Sign in as ${name}`;
   }
   if (before && before.id === ticket.split(".")[0]) {
     $("[data-ticket-title]").textContent = `You're already signed in as ${before.name}`;
-    $("[data-ticket-who]").textContent = "This link is for the account this browser is on, so there is nothing left to do.";
+    $("[data-ticket-who]").textContent = "This link is for the same account.";
     $("[data-yes]").textContent = "Continue";
     $("[data-no]").hidden = true;
   } else if (before) {
     const p = $("[data-now]");
-    p.textContent = `This browser is signed in as ${before.name} now. Going on ends that sign-in.`;
+    p.textContent = `This browser is signed in as ${before.name} now. If you continue, that account is signed out.`;
     p.hidden = false;
   }
   show("ticket");
@@ -290,7 +290,7 @@ if (ticket) {
         done();
       } catch (err) {
         if (err.status === 410)
-          late("That link ran out", "A sign-in link works once, for one minute. You can sign in with a code instead.");
+          late("This link has expired", "A sign-in link works once, for one minute. You can sign in with a code instead.");
         else down(err);
       }
     },

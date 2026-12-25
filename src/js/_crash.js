@@ -107,7 +107,7 @@ function fatal(text) {
     return {
       kind: "memory",
       title: "The computer ran out of memory to give Java",
-      why: "Java asked the system for memory of its own and did not get it. That happens when the game is told it may take most of the computer's memory.",
+      why: "Java couldn't get enough memory from the computer. This happens when the game is allowed to use most of the computer's memory.",
       fix: "Give the game less memory, not more, or close other programs before you play.",
       line: lineAt(text, memory),
     };
@@ -283,7 +283,7 @@ export function analyze(raw) {
     add(
       "mod",
       mods.length ? `${mods[0]} is in the pack twice` : "The same mod is in the pack twice",
-      "Usually an old version is sitting next to the new one, and the mod loader will not choose.",
+      "Usually an old version is sitting next to the new one, and the mod loader can't load both.",
       "Open the mods folder and take out the older of the two files.",
       at,
       mods,
@@ -347,7 +347,7 @@ export function analyze(raw) {
         add(
           "mod",
           `The crash happened inside ${frame[1]}`,
-          "It is the first mod in the error's trail. That is where the trouble showed, which is not always where it began.",
+          "It's the first mod named in the error. The real cause can be a different mod.",
           `Update ${frame[1]} (${frame[2].trim()}) if there is a newer version. If not, try without it.`,
           from + frame.index + 1,
           [frame[1]],

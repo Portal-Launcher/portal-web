@@ -34,7 +34,7 @@ Se o jogo roda, mas um mod faz a coisa errada, isso é com o autor do mod. A pá
 
 ## Não pergunte ao Prism Launcher
 
-O Portal é feito a partir do Prism Launcher, mas é um projeto separado. Se algo no Portal está quebrado, a culpa é do Portal e não deles, e eles não podem resolver.
+O Portal é baseado no Prism Launcher, mas é um projeto separado. Se algo no Portal está quebrado, a culpa é do Portal e não deles, e eles não podem resolver.
 
 ## Pergunte a outros jogadores
 

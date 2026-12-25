@@ -1,4 +1,4 @@
-source: 62a89a9c
+source: 04ab2a24
 title: Encontre qualquer coisa
 seo: Pesquisa e atalhos no Portal Launcher
 section: Comece por aqui
@@ -9,7 +9,7 @@ Aperte **Ctrl K** em qualquer lugar do Portal e comece a digitar.{{#release.dmg}
 
 ![A janela de pesquisa, com as instâncias recentes, depois as páginas com suas teclas de Ctrl 1 a Ctrl 5, depois ações como Nova instância.](p-palette)
 
-- **Enter** faz o óbvio: joga a instância, abre a página, executa a ação.
+- **Enter** inicia a instância, abre a página ou executa a ação.
 - **Ctrl Enter** numa instância abre a página dela em vez de jogar.
 - **Tab** pula para o próximo grupo de resultados.
 - **Esc** fecha.
@@ -26,7 +26,7 @@ Aperte **Ctrl K** em qualquer lugar do Portal e comece a digitar.{{#release.dmg}
 | Ctrl , | Configurações |
 | Ctrl N | Nova instância |
 | Ctrl F | Pesquisa na página em que você está. No Início, vai para o filtro da Biblioteca. |
-| Ctrl B | Recolhe a barra lateral, ou traz de volta |
+| Ctrl B | Mostrar ou esconder a barra lateral |
 | Alt Esquerda | Voltar |
 | Alt Direita | Avançar |
 
@@ -38,7 +38,7 @@ Cole um link `modrinth.com/share` em qualquer lugar do Portal e ele é reconheci
 
 ## A janela clássica
 
-O Portal ainda traz a janela que tinha antes da versão 2.0. Abra com `--classic`:
+O Portal ainda inclui a janela antiga, de antes da versão 2.0. Abra com `--classic`:
 
 ```
 portallauncher.exe --classic

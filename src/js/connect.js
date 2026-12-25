@@ -32,10 +32,10 @@ const ENDS = {
     "That took too long",
     "The sign-in has to be finished within ten minutes, and works once. Go back to your profile and connect the account again.",
   ],
-  no: ["Nothing was connected", "You said no at the other site, so Portal was told nothing. You can close this page."],
+  no: ["Nothing was connected", "You cancelled on the other site. You can close this page."],
   nothing: [
-    "There is no account to show",
-    "The site didn't name an account Portal can put on a profile. On Discord, only accounts Discord has checked itself count.",
+    "No account found",
+    "There's no account that can go on your profile. On Discord, only accounts that Discord has verified work.",
   ],
   down: ["The other site didn't answer", "Portal couldn't reach it just now. Go back to your profile and try again in a moment."],
 };
@@ -110,7 +110,7 @@ async function pick() {
     hold(no, async () => {
       // the ticket ends either way: by itself in a few minutes, if this does not arrive
       await finish([]).catch(() => {});
-      end("Nothing was connected", "If somebody sent you that link, don't open links from them again. You can close this page.");
+      end("Nothing was connected", "If someone sent you that link, don't open other links from them. You can close this page.");
     }),
   );
   show("pick");

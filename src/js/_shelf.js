@@ -242,7 +242,7 @@ function leadCard() {
               ),
             { class: "btn btn--sm btn--primary" },
           ),
-          button(isNew ? "Never mind" : "Take down", () => (isNew ? page() : drop("lead", one.id).catch(() => {}))),
+          button(isNew ? "Cancel" : "Take down", () => (isNew ? page() : drop("lead", one.id).catch(() => {}))),
         ),
       ],
       isNew,
@@ -323,7 +323,7 @@ function creatorCard() {
               }).catch((e) => (wrong.textContent = e.message)),
             { class: "btn btn--sm btn--primary" },
           ),
-          button(isNew ? "Never mind" : "Take down", () => (isNew ? page() : drop("creator", one.id).catch(() => {}))),
+          button(isNew ? "Cancel" : "Take down", () => (isNew ? page() : drop("creator", one.id).catch(() => {}))),
         ),
       ],
       isNew,
@@ -403,7 +403,7 @@ function risingCard() {
               { class: "empty" },
               days < (state.needs ?? 0)
                 ? `It needs ${state.needs} days of numbers and has ${days}.`
-                : "Nothing outgrew its size this week.",
+                : "Nothing is rising this week.",
             ),
           ]),
     ),
@@ -647,7 +647,7 @@ async function makers() {
                 ),
                 h("div", {}, projectName(one.project)),
                 button(
-                  "Take back",
+                  "Remove",
                   async () => {
                     await call(`/admin/makers/${one.id}/${encodeURIComponent(one.project)}`, { method: "DELETE" }).catch(() => {});
                     changed();
@@ -657,7 +657,7 @@ async function makers() {
                 ),
               ),
             )
-          : [h("p", { class: "empty" }, "Nobody was named by hand.")]),
+          : [h("p", { class: "empty" }, "No makers added yet.")]),
       ),
     ),
   );

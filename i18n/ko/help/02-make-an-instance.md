@@ -1,4 +1,4 @@
-source: 90a784be
+source: 5bb529f7
 title: 인스턴스 만들기
 seo: Portal Launcher에서 Minecraft 인스턴스 만들기
 section: 시작하기

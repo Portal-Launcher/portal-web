@@ -1,4 +1,4 @@
-source: 26c6a3b3
+source: 7780a617
 title: Deine Optionen überall gleich halten
 seo: Minecraft-Optionen zwischen Instanzen gleich halten - Portal
 section: Mach es zu deinem
@@ -23,7 +23,7 @@ Du wählst aus, was. Viele synchronisieren Steuerung und Ton überall und lassen
 
 ## So funktioniert es
 
-Wähl die Instanz, deren Optionen dir gefallen, und die Instanzen, die sie bekommen sollen. Portal zeigt dir zuerst, was sich in jeder ändern würde. Beim ersten Mal wird nichts geschrieben, bevor du zustimmst. Danach kopiert Portal jedes Mal, wenn du das Spiel schließt, was du geändert hast. Schalte **Von selbst synchronisieren** aus, um nur zu synchronisieren, wenn du **Jetzt synchronisieren** drückst.
+Wähl die Instanz, deren Optionen dir gefallen, und die Instanzen, die sie bekommen sollen. Portal zeigt dir zuerst, was sich in jeder ändern würde. Beim ersten Mal wird nichts geschrieben, bevor du zustimmst. Danach kopiert Portal jedes Mal, wenn du das Spiel schließt, was du geändert hast. Schalte **Automatisch synchronisieren** aus, um nur zu synchronisieren, wenn du **Jetzt synchronisieren** drückst.
 
 Ist das Ergebnis nicht das, was du wolltest, mach es rückgängig. Die Optionen sind dann wieder so wie vorher.
 

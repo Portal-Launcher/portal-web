@@ -1,4 +1,4 @@
-source: be67cdf6
+source: 7852f2b9
 title: 外观和语言
 seo: Portal Launcher 的主题、颜色和语言
 section: 个性化
@@ -43,7 +43,7 @@ Portal 的外观在 **设置** 的 **外观** 下。那里的所有选项点一�
 
 这只会改变 Portal。Minecraft 在游戏里有它自己的语言设置。
 
-> Portal 的翻译来自 Portal 所基于的 Prism Launcher 项目，从它的服务器获取。Portal 中比那些翻译更新的部分，可能仍然显示为英文。
+列表中是 Portal 已完整翻译的语言：英语、德语、西班牙语、法语、日语、韩语、巴西葡萄牙语、俄语和简体中文。**与此电脑相同** 会跟随你电脑的语言；如果 Portal 没有这种语言，就使用英语。
 
 ## 日期和数字
 

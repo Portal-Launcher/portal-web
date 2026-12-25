@@ -42,7 +42,7 @@ Both folders have to be on the **Instance folders** list. If you would rather no
 
 ## A drive that is not plugged in
 
-If Portal cannot reach an instance folder, it says so in **Settings**, under **Folders**. Plug the drive in and its instances come back. Nothing is forgotten in between.
+If Portal cannot reach an instance folder, it says so in **Settings**, under **Folders**. Plug the drive in and its instances come back.
 
 ## Take a folder off the list
 
@@ -61,7 +61,7 @@ The same page sets where a few more things go:
 
 A path that does not start with a drive letter (or with `/` on a Mac or Linux) is inside Portal's data folder.
 
-## Move everything, or carry Portal on a drive
+## Move everything, or put Portal on a drive
 
 Portal decides where its data is each time it starts. It uses the first of these that applies:
 
@@ -73,7 +73,7 @@ Portal decides where its data is each time it starts. It uses the first of these
 
 {{#release.dmg}}On a Mac only the first two apply. {{/release.dmg}}{{#release.appimage}}On Linux, the AppImage takes `--dir` and the environment variable the same way: `PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`.{{/release.appimage}}
 
-To carry Portal around on a drive, [download the zip](/download), unzip it onto the drive, and make an empty file called `portable.txt` beside `portallauncher.exe` before the first start. Everything Portal writes then stays in that folder.
+To use Portal from a drive, [download the zip](/download), unzip it onto the drive, and make an empty file called `portable.txt` beside `portallauncher.exe` before the first start. Everything Portal writes then stays in that folder.
 
 To move data you already have, close Portal, copy the contents of `%APPDATA%\PortalLauncher` to the new place, and start Portal one of the ways above. Keep the old folder until you have seen your instances in the new one.
 

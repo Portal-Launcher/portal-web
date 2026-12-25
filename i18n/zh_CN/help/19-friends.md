@@ -1,4 +1,4 @@
-source: 3676dba0
+source: 4c750f4e
 title: 添加好友，一起玩
 seo: Portal Launcher 的好友列表和邀请
 section: 账户与好友

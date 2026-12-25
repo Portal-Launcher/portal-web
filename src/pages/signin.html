@@ -34,14 +34,14 @@ needs: accounts
 
 <div data-state="ticket" hidden>
 <h1 class="display display--s" data-ticket-title>Sign in to Portal in this browser?</h1>
-<p class="muted" data-ticket-who>The launcher on your PC sent you here. Say yes only if you just pressed the button in Portal yourself.</p>
+<p class="muted" data-ticket-who>The launcher on your PC sent you here. Continue only if you just pressed the button in Portal.</p>
 <p class="muted" data-now hidden></p>
 <div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-yes>Sign in</button><a class="btn btn--lg" href="/" data-no>Not now</a></div>
 </div>
 
 <div data-state="code" hidden>
 <h1 class="display display--s">Sign in with the launcher</h1>
-<p class="muted">Your Portal account is your Minecraft account, so there is no password to type here. The launcher vouches for you.</p>
+<p class="muted">Your Portal account is your Minecraft account, so there's no password to type.</p>
 <ol class="gate__steps">
 <li>Open Portal Launcher on your PC.</li>
 <li>Choose <strong>Sign in to the website</strong> in your account menu.</li>
@@ -53,7 +53,7 @@ needs: accounts
 </div>
 
 <div data-state="late" hidden>
-<h1 class="display display--s" data-late-title>That link ran out</h1>
+<h1 class="display display--s" data-late-title>This link has expired</h1>
 <p class="muted" data-late-body>A sign-in link works once, for one minute. You can sign in with a code instead.</p>
 <div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again>Get a new code</button></div>
 </div>

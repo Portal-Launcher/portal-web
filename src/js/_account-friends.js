@@ -63,7 +63,7 @@ export function friends({ open, heard }) {
   const remove = async (f, back) =>
     (await ask({
       title: `Remove ${f.name}?`,
-      body: "You stop seeing each other online, and lines you wrote in each other's guest books go for good. You can add them again later.",
+      body: "You stop seeing each other online, and the comments you left on each other's profiles are deleted. You can add them again later.",
       yes: "Remove",
       danger: true,
       back,
@@ -71,7 +71,7 @@ export function friends({ open, heard }) {
   const block = async (f, back) =>
     (await ask({
       title: `Block ${f.name}?`,
-      body: "They are removed from your friends and can't send you requests or invites. Lines you wrote in each other's guest books go for good. They are not told.",
+      body: "They are removed from your friends and can't send you requests or invites. The comments you left on each other's profiles are deleted. They aren't told.",
       yes: "Block",
       danger: true,
       back,
@@ -141,8 +141,8 @@ export function friends({ open, heard }) {
     $("[data-say]").textContent = !all.length
       ? ""
       : !on.length
-        ? `${count(all.length)}, nobody here right now`
-        : `${count(on.length)} of ${count(all.length)} here now${playing ? `, ${count(playing)} playing` : ""}`;
+        ? `${count(all.length)}, none online`
+        : `${count(on.length)} of ${count(all.length)} online${playing ? `, ${count(playing)} playing` : ""}`;
     $("[data-requests]").replaceChildren(
       ...f.incoming.map((r) =>
         h(
@@ -166,9 +166,9 @@ export function friends({ open, heard }) {
       ),
     );
     $("[data-friends]").replaceChildren(
-      ...part("Here now", on.map(here), "heres"),
+      ...part("Online", on.map(here), "heres"),
       ...part(
-        on.length ? "Everybody else" : "Your friends",
+        on.length ? "Offline" : "Your friends",
         off.map((p) => row(p, p.confirmed === false ? INVITE : p.friendsSince ? `Friends since ${monthOf(p.friendsSince)}` : "", menu(p))),
         "rows rows--two",
       ),
@@ -178,8 +178,8 @@ export function friends({ open, heard }) {
             h(
               "div",
               { class: "nothing" },
-              h("h2", {}, "Nobody here yet"),
-              h("p", {}, "Add a friend by their Minecraft name. You see what each other plays, and can join each other's worlds."),
+              h("h2", {}, "No friends yet"),
+              h("p", {}, "Add a friend by their Minecraft name. You can see what they're playing and join their worlds."),
             ),
           ]),
     );
@@ -207,7 +207,7 @@ export function friends({ open, heard }) {
         f.imported.map((r) =>
           row(
             r,
-            "Friends here once they connect Modrinth too, or accept a request from you",
+            "You'll be friends here when they connect Modrinth or accept your request",
             act(
               "Forget",
               null,
@@ -304,7 +304,7 @@ export function friends({ open, heard }) {
         got.following.map((p) =>
           row(
             p,
-            p.open ? `Since ${monthOf(p.at)}` : "Shows nothing at the moment",
+            p.open ? `Since ${monthOf(p.at)}` : "Private profile",
             act("Stop following", null, gone(`/follows/${p.id}`), undefined, p.name),
           ),
         ),
@@ -340,7 +340,7 @@ export function friends({ open, heard }) {
       await load().catch(() => {});
       note(
         said,
-        r.status === "friends" ? `You and ${who} are friends now.` : `Request sent. If ${who} isn't on Portal yet, it waits for them.`,
+        r.status === "friends" ? `You and ${who} are friends now.` : `Request sent. If ${who} isn't on Portal yet, they'll see it when they join.`,
         "good",
       );
     } catch (err) {

@@ -1,4 +1,4 @@
-source: 264dc9a8
+source: 4d96bd1a
 title: Memória e Java
 seo: Memória e Java nas configurações do Portal Launcher
 section: Seu jogo

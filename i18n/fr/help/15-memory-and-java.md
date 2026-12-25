@@ -1,4 +1,4 @@
-source: 264dc9a8
+source: 4d96bd1a
 title: Mémoire et Java
 seo: Régler la mémoire et Java dans Portal Launcher
 section: Votre jeu

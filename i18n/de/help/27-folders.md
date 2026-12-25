@@ -1,4 +1,4 @@
-source: 6d304df0
+source: 8b48eaee
 title: Deine Instanzen und Daten verschieben
 seo: Portal-Launcher-Daten auf ein anderes Laufwerk verschieben
 section: Mach es zu deinem
@@ -43,7 +43,7 @@ Beide Ordner müssen in der Liste **Instanzordner** stehen. Wenn du Ordner liebe
 
 ## Ein Laufwerk, das nicht angeschlossen ist
 
-Wenn Portal einen Instanzordner nicht erreichen kann, sagt es das in **Einstellungen** unter **Ordner**. Schließ das Laufwerk an, dann kommen seine Instanzen zurück. In der Zwischenzeit geht nichts verloren.
+Wenn Portal einen Instanzordner nicht erreichen kann, sagt es das in **Einstellungen** unter **Ordner**. Schließ das Laufwerk an, dann kommen seine Instanzen zurück.
 
 ## Einen Ordner aus der Liste nehmen
 
@@ -62,7 +62,7 @@ Auf derselben Seite legst du fest, wo ein paar weitere Dinge hinkommen:
 
 Ein Pfad, der nicht mit einem Laufwerksbuchstaben (oder auf einem Mac oder unter Linux mit `/`) beginnt, liegt im Datenordner von Portal.
 
-## Alles verschieben oder Portal auf einem Laufwerk mitnehmen
+## Alles verschieben oder Portal auf ein Laufwerk legen
 
 Portal entscheidet bei jedem Start, wo seine Daten liegen. Es nimmt das Erste davon, das zutrifft:
 
@@ -74,7 +74,7 @@ Portal entscheidet bei jedem Start, wo seine Daten liegen. Es nimmt das Erste da
 
 {{#release.dmg}}Auf einem Mac gelten nur die ersten beiden. {{/release.dmg}}{{#release.appimage}}Unter Linux nimmt das AppImage `--dir` und die Umgebungsvariable genauso an: `PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`.{{/release.appimage}}
 
-Um Portal auf einem Laufwerk mitzunehmen, [lad die ZIP-Datei herunter](/download), entpack sie auf das Laufwerk und leg vor dem ersten Start eine leere Datei namens `portable.txt` neben `portallauncher.exe`. Alles, was Portal schreibt, bleibt dann in diesem Ordner.
+Um Portal von einem Laufwerk aus zu benutzen, [lad die ZIP-Datei herunter](/download), entpack sie auf das Laufwerk und leg vor dem ersten Start eine leere Datei namens `portable.txt` neben `portallauncher.exe`. Alles, was Portal schreibt, bleibt dann in diesem Ordner.
 
 Um vorhandene Daten zu verschieben, schließ Portal, kopier den Inhalt von `%APPDATA%\PortalLauncher` an den neuen Ort und starte Portal auf einem der Wege oben. Behalte den alten Ordner, bis du deine Instanzen im neuen gesehen hast.
 

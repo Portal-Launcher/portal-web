@@ -1,4 +1,4 @@
-source: 06ce829f
+source: 2eb1ed0f
 title: Ein Paket exportieren und importieren
 seo: Modpack oder Welt auf anderen PC umziehen - Portal Launcher
 section: Mods und Pakete
@@ -32,7 +32,7 @@ Auf der eigenen Seite der Instanz hat **Außerdem einschließen** drei Kästchen
 
 Logs, Absturzberichte und Caches werden immer weggelassen.
 
-> Eine Paketdatei mit deinen Welten darin kann groß sein, und wer sie bekommt, bekommt auch deine Welten. Lass **Welten und ihre Sicherungen** leer, wenn du nur die Mods weitergeben willst.
+> Eine Paketdatei mit deinen Welten darin kann groß sein, und jeder, dem du sie schickst, bekommt auch deine Welten. Lass **Welten und ihre Sicherungen** leer, wenn du nur die Mods weitergeben willst.
 
 ## Eine Paketdatei importieren
 

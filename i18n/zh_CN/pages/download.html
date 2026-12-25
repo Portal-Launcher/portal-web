@@ -1,4 +1,4 @@
-source: 61755e89
+source: 5e4d10cd
 title: 下载
 seo: 下载 Portal Launcher：免费 Minecraft 启动器
 ld: app
@@ -29,13 +29,13 @@ css: pages
 <ol class="dl__steps">
 <li class="on-win"><strong>打开文件。</strong>Portal 只为你自己安装。如果你的电脑缺少 Microsoft 的 Visual C++ 运行库，安装程序会去下载它，这一步可能需要管理员权限。</li>
 {{^config.signed}}<li class="on-win"><strong>Windows 可能会警告你。</strong>点<em>更多信息</em>，再点<em>仍要运行</em>。这是因为安装程序还没有代码签名。<a class="link" href="/help/check-your-download">自己检查一下</a></li>{{/config.signed}}
-{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>选择它保存什么。</strong>有 Portal 账户时，启动器会为你的个人资料保存游戏统计。安装程序会说明这一点，“选项”里有关掉它的开关。<a class="link" href="/privacy#statistics">会保存什么</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>游戏统计。</strong>有 Portal 账户时，启动器会为你的个人资料保存游戏统计。安装程序会说明这一点，“选项”里有关掉它的开关。<a class="link" href="/privacy#statistics">会保存什么</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>打开磁盘映像。</strong>把 <em>Portal Launcher</em> 拖进<em>应用程序</em>。</li>
 <li class="on-mac"><strong>第一次打开时 macOS 会询问。</strong>Portal 还没有经过 Apple 公证，所以 macOS 会说无法检查它。点<em>完成</em>，打开<em>系统设置</em>，再进入<em>隐私与安全性</em>，在 Portal Launcher 旁边点<em>仍要打开</em>。在 macOS 13 和 14 上，改为按住 Control 键点按这个应用，选择<em>打开</em>。<a class="link" href="/help/install#on-a-mac">分步说明</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="on-linux"><strong>允许它运行。</strong>在文件管理器里打开这个文件的<em>属性</em>，允许它作为程序运行，或者运行 <code>chmod +x {{release.appimage.name}}</code>。</li>
 <li class="on-linux"><strong>打开它。</strong>不用安装：Portal 会把自己加到你的应用程序菜单里，并在同一个文件里自动保持最新。<a class="link" href="/help/install#on-linux">分步说明</a></li>{{/release.appimage}}
 <li><strong>登录 Minecraft。</strong>在 Microsoft 自己的页面上登录。之后 Portal 会提出把你的实例从其他启动器搬过来。</li>
-<li><strong>来打个招呼。</strong>想提问、找人一起玩，就去 <a class="link" href="{{config.discord}}" rel="noopener">Portal 的 Discord</a>。</li>
+<li><strong>加入 Discord。</strong>想提问、找人一起玩，就去 <a class="link" href="{{config.discord}}" rel="noopener">Portal 的 Discord</a>。</li>
 </ol>
 </div>
 <div class="wrap dl__shot"><div class="shot dl__close">{{img c-play sizes="92vw" alt="Portal 里的“Cherry Valley SMP”，已准备好开始游戏。"}}</div><div class="shot dl__wide">{{img home sizes="(max-width: 1300px) 92vw, 1234px" alt="Portal Launcher 的首页：“Cherry Valley SMP”已准备好开始游戏，下面是其他整合包。"}}</div></div>

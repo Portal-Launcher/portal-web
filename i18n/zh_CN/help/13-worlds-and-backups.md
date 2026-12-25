@@ -1,4 +1,4 @@
-source: 373771a6
+source: 1f3f801f
 title: 世界和备份
 seo: 在 Portal 里备份和还原 Minecraft 世界
 section: 你的游戏
@@ -69,5 +69,5 @@ Portal 可以替你做这件事。它默认关闭，需要你为每个想要它�
 
 ## 和好友共享一个世界
 
-好友可以轮流玩同一个世界，不需要服务器。参见[和好友一起接着玩同一个世界](/help/shared-worlds)。
+你和好友可以轮流当同一个世界的房主，不需要服务器。参见[共享世界](/help/shared-worlds)。
 {{/config.sharedWorlds}}{{/config.accounts}}

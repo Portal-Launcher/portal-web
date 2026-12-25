@@ -28,13 +28,13 @@ css: pages
 <ol class="dl__steps">
 <li class="on-win"><strong>Open the file.</strong> Portal installs for you alone. If your PC is missing Microsoft's Visual C++ runtime, the installer fetches it, and that part may ask for an administrator.</li>
 {{^config.signed}}<li class="on-win"><strong>Windows may warn you.</strong> Press <em>More info</em>, then <em>Run anyway</em>. That is because the installer is not code signed yet. <a class="link" href="/help/check-your-download">Check it yourself</a></li>{{/config.signed}}
-{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Choose what it keeps.</strong> With a Portal account, the launcher keeps play statistics for your profile. The installer says so, and Options has the switch to turn them off. <a class="link" href="/privacy#statistics">What's kept</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Play statistics.</strong> With a Portal account, the launcher keeps play statistics for your profile. The installer says so, and Options has the switch to turn them off. <a class="link" href="/privacy#statistics">What's kept</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>Open the disk image.</strong> Drag <em>Portal Launcher</em> into <em>Applications</em>.</li>
 <li class="on-mac"><strong>macOS asks the first time.</strong> Portal is not notarized by Apple yet, so macOS says it cannot check it. Press <em>Done</em>, open <em>System Settings</em>, then <em>Privacy &amp; Security</em>, and press <em>Open Anyway</em> beside Portal Launcher. On macOS 13 and 14, Control-click the app and choose <em>Open</em> instead. <a class="link" href="/help/install#on-a-mac">Step by step</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="on-linux"><strong>Let it run.</strong> In your file manager, open the file's <em>Properties</em> and allow it to run as a program, or run <code>chmod +x {{release.appimage.name}}</code>.</li>
 <li class="on-linux"><strong>Open it.</strong> Nothing to install: Portal adds itself to your applications menu, and keeps itself up to date in the same file. <a class="link" href="/help/install#on-linux">Step by step</a></li>{{/release.appimage}}
 <li><strong>Sign in to Minecraft.</strong> On Microsoft's own page. Portal then offers to bring your instances over from other launchers.</li>
-<li><strong>Come and say hi.</strong> The <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a> is where to ask questions and find people to play with.</li>
+<li><strong>Join the Discord.</strong> The <a class="link" href="{{config.discord}}" rel="noopener">Portal Discord</a> is where to ask questions and find people to play with.</li>
 </ol>
 </div>
 <div class="wrap dl__shot"><div class="shot dl__close">{{img c-play sizes="92vw" alt="Cherry Valley SMP in Portal, ready to play."}}</div><div class="shot dl__wide">{{img home sizes="(max-width: 1300px) 92vw, 1234px" alt="Portal Launcher's Home: Cherry Valley SMP ready to play, with other packs under it."}}</div></div>

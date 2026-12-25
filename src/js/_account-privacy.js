@@ -6,18 +6,21 @@ import { note } from "./_account-kit.js";
 
 // what is not plain from its name
 const ABOUT = {
-  skins: "From the day you show them. Older ones you add in Portal.",
-  guests: "Whoever sees it can also write in it. Only friends ever can.",
+  skins: "Your current and previous skins.",
+  friends: "Who your friends are, and how many you have.",
+  followers: "Who follows you. How many you have always shows.",
+  following: "Whether people you follow show you in their list of followers. Your profile never says who you follow.",
+  guests: "Friends can comment on your profile. Choose Only you to turn comments off.",
 };
 const WHO = { everyone: "Everyone", friends: "Friends only", nobody: "Only you" };
 
 /** `me`: the account. `mine()`: what the service last said of the profile, `heard(it)`: something newer. */
 export function privacy(box, { me, mine, heard }) {
   const said = h("p", { class: "note-line", role: "status" });
-  // a service from before a part has nothing to choose for it, and a guest book is never open to people you don't know
+  // a service from before a part has nothing to choose for it, and comments are never open to people you don't know
   const parts = () => Object.entries(PARTS).filter(([key]) => mine().who[key]),
     // nobody asked them about these yet, so what they chose for the rest still says it
-    told = ([key]) => !mine().ask?.includes(key),
+    told = ([key]) => !mine().ask?.includes(key) && !mine().askLists?.includes(key),
     fits = (key, to) => (key === "guests" && to === "everyone" ? "friends" : to);
   const chooser = (label, value, own, run, all = Object.entries(WHO)) => {
     const pick = h(
@@ -32,14 +35,17 @@ export function privacy(box, { me, mine, heard }) {
   };
   let open = false;
   async function change(who, about) {
+    // The three lists open together: whoever chooses for one has the others said as they stand, which is shut.
+    if (["friends", "followers", "following"].some((key) => key in who))
+      for (const key of mine().askLists ?? []) who = { [key]: "nobody", ...who };
     // the one choice that opens it to people you don't know is asked for once more
     const sure =
       !Object.values(who).includes("everyone") ||
       (await ask({
         title: "Show it to everyone?",
-        body: `${about ?? "Your whole profile"}: everybody with a Portal account can see it then, also people you don't know. You can change it back any time; what somebody already saw, they saw.`,
+        body: `${about ?? "Your whole profile"}: everyone with a Portal account will be able to see it, including people you don't know. You can change it back later, but people may have seen it by then.`,
         yes: "Show to everyone",
-        no: "Keep it as it is",
+        no: "Cancel",
       }));
     if (!sure) return draw();
     const from = document.activeElement?.getAttribute("aria-label");
@@ -99,10 +105,10 @@ export function privacy(box, { me, mine, heard }) {
             "span",
             {},
             {
-              everyone: "Everybody with a Portal account can open it. People who aren't your friends see rounded numbers.",
+              everyone: "Everyone with a Portal account can open it. People who aren't your friends see rounded numbers.",
               friends: "Your friends can open it.",
-              nobody: "Nobody else sees anything on it.",
-              "": "You chose for each part.",
+              nobody: "Only you can see it.",
+              "": "Different for each part.",
             }[all],
             staff ? " Your staff badge always shows." : "",
           ),
@@ -113,10 +119,10 @@ export function privacy(box, { me, mine, heard }) {
       h(
         "p",
         { class: "sees" },
-        "See it as ",
+        "View it as ",
         h("a", { class: "link", href: "#as/friend" }, "a friend"),
         " or ",
-        h("a", { class: "link", href: "#as/everyone" }, "anybody else"),
+        h("a", { class: "link", href: "#as/everyone" }, "everyone else"),
       ),
       said,
     );

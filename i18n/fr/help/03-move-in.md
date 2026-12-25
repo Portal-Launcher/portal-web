@@ -1,4 +1,4 @@
-source: a853f468
+source: 505311d0
 title: Venir d’un autre launcher
 seo: Transférer ses instances vers Portal Launcher
 section: Pour commencer
@@ -24,7 +24,7 @@ Les mods, les mondes, les packs de ressources, les packs de shaders, les capture
 
 Vous pouvez importer de nouveau à tout moment. Appuyez sur **Ctrl K**, tapez **importer**, et choisissez **Importer depuis un autre launcher**. Le même choix se trouve sous **Nouvelle instance** dans la Bibliothèque.
 
-## Le launcher est dans un endroit inhabituel
+## Si Portal ne trouve pas votre launcher
 
 Un MultiMC portable sur un autre disque, par exemple. Sur l’écran d’import, appuyez sur **Chercher dans un autre dossier** et indiquez-le à Portal. Il comprend tout seul si vous avez choisi le dossier de données du launcher, son dossier d’instances, ou une seule instance.
 
