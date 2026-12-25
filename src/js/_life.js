@@ -65,28 +65,28 @@ export function split(life, rough = false) {
 const chests = (n, words) => (n >= 3456 ? `${whole(n / 3456)} double chests${words}` : "");
 // what was counted -> its words, and what that much is like. Distances come in centimetres, as the game keeps them.
 const traits = {
-  mined: ["blocks mined", (n) => (n >= 1e5 ? `A tunnel you could walk ${whole(n / 2000)} km through` : chests(n, ", full to the lid"))],
+  mined: ["blocks mined", (n) => (n >= 1e5 ? `A tunnel ${whole(n / 2000)} km long` : chests(n, " of blocks"))],
   placed: [
     "blocks placed",
     (n) =>
-      n >= 26e5 ? "More than the Great Pyramid" : n >= 3e4 ? `A wall three high, ${whole(n / 3000)} km long` : chests(n, ", emptied"),
+      n >= 26e5 ? "More than the Great Pyramid" : n >= 3e4 ? `A wall three high, ${whole(n / 3000)} km long` : chests(n, " of blocks"),
   ],
-  crafted: ["things made by hand"],
+  crafted: ["items crafted"],
   walked: ["on foot", "cm"],
-  flown: ["on wings", "cm"],
+  flown: ["by elytra", "cm"],
   sailed: ["by boat", "cm"],
-  ridden: ["on rails and hooves", "cm"],
-  swum: ["under water", "cm"],
-  killed: ["monsters beaten"],
-  fished: ["fish landed", (n) => (n >= 3456 ? `${(Math.round(n / 345.6) / 10).toLocaleString()} double chests of them` : "")],
-  bred: ["animals raised"],
-  traded: ["deals with villagers"],
-  enchanted: ["things enchanted"],
-  slept: ["nights slept through"],
+  ridden: ["riding", "cm"],
+  swum: ["in water", "cm"],
+  killed: ["monsters defeated"],
+  fished: ["fish caught", (n) => (n >= 3456 ? `${(Math.round(n / 345.6) / 10).toLocaleString()} double chests of fish` : "")],
+  bred: ["animals bred"],
+  traded: ["villager trades"],
+  enchanted: ["items enchanted"],
+  slept: ["nights slept"],
   jumped: ["jumps", (n) => (n * 1.25 >= 8849 ? `Everest, climbed ${whole((n * 1.25) / 8849)} times` : "")],
-  raids: ["villages defended"],
+  raids: ["raids won"],
   advancements: ["advancements"],
-  deaths: ["times back on their feet"],
+  deaths: ["deaths"],
 };
 /** {number, unit, label, like} of one thing, or null for one this page does not know. */
 export function trait(key, n, used) {
@@ -102,7 +102,7 @@ export const FIRSTS = {
   world: "First world",
   diamonds: "First diamonds",
   nether: "First Nether trip",
-  end: "First sight of the End",
+  end: "First End trip",
   dragon: "First dragon",
   elytra: "First flight",
   wither: "First Wither",
@@ -116,23 +116,23 @@ const since = (when) => `Since ${when}`,
 export const BADGES = {
   staff: {
     name: "Portal staff",
-    says: "Works on Portal. Only Portal itself can give this, and it can't be hidden.",
+    says: "Works on Portal. Only the Portal team can give this badge, and it can't be hidden.",
     since: (when) => `On the team since ${when}`,
   },
-  early: { name: "Early supporter", says: "Was here before almost anybody else.", since: here },
+  early: { name: "Early supporter", says: "One of the first players on Portal.", since: here },
   years: { name: "Years on Portal", says: "A candle for being here this long.", since: (when) => `Reached on ${when}` },
   creator: { name: "Creator", says: "Makes mods or packs that other people play.", since: (when) => `Creator since ${when}` },
-  maker: { name: "Contributor", says: "Made a part of Portal: code, art or words.", since },
+  maker: { name: "Contributor", says: "Contributed code, art or text to Portal.", since },
   guide: { name: "Curator", says: "Makes collections for Discover.", since },
   bugs: { name: "Bug hunter", says: "Found a bug and helped get it fixed.", since },
-  words: { name: "Translator", says: "Helped Portal speak another language.", since },
-  tester: { name: "Tester", says: "Tries new versions of Portal before everybody else.", since },
-  lock: { name: "Locksmith", says: "Found a weak spot and told us privately, so it could be fixed.", since },
+  words: { name: "Translator", says: "Helped translate Portal.", since },
+  tester: { name: "Tester", says: "Tests early versions of Portal.", since },
+  lock: { name: "Locksmith", says: "Found a security problem and reported it privately.", since },
 };
 /** `n`: of the badge for years, how many. */
 export const badgeOf = (id, n) => {
   if (!Object.hasOwn(BADGES, id))
-    return { known: false, name: "A new badge", says: "This page doesn't know it yet. Portal itself does.", since };
+    return { known: false, name: "A new badge", says: "This badge is new and has no description here yet.", since };
   const years = id === "years" && n > 0 && { name: `${n} ${n === 1 ? "year" : "years"} on Portal`, says: "One candle for every year." };
   return { known: true, art: id, ...BADGES[id], ...years };
 };
@@ -144,13 +144,15 @@ export const PARTS = {
   links: "Links",
   likes: "What you like to do",
   hours: "Hours",
-  stats: "First times and what you are known for",
+  stats: "First times and top statistics",
   packs: "What you play",
   skins: "Skins you wore",
   capes: "Capes",
-  names: "Names you had",
-  friends: "Friends in common, and how many you have",
-  guests: "Guest book",
+  names: "Previous names",
+  friends: "Friends",
+  followers: "Followers",
+  following: "Following",
+  guests: "Comments",
   badges: "Badges",
   joined: "When you joined Minecraft and Portal",
 };

@@ -37,15 +37,13 @@ When **Show friends what I'm doing** is on, a friend sees one of these for you:
 
 Turn the switch off on your account page, under **Privacy**, and friends do not see this.
 
-## Lately, and up for a game
+## What friends did lately
 
-**Friends** in Portal shows what your friends did lately: a new skin, something they recommend, or a line in your guest book. Only what they let friends see is there.
-
-When you feel like playing, press **Up for a game?** and choose a pack, or any game. Your friends see it for up to 12 hours, until you start playing or until you take it back. Nobody gets a notification. A friend who presses **I'm in** is invited by itself as soon as you open your world to friends. Take it back, and nobody is invited.
+**Friends** in Portal shows what your friends did lately: a new skin, something they recommend, or a comment on your profile. Only what they let friends see is there.
 
 ## Remove a friend
 
-Open the menu on their row and choose **Remove friend**. You stop seeing each other online, and lines you wrote in each other's guest books go for good. You can add them again later.
+Open the menu on their row and choose **Remove friend**. You stop seeing each other online, and the comments you left on each other's profiles are deleted. You can add them again later.
 
 ## Block somebody
 
@@ -55,7 +53,7 @@ People you blocked are listed in the same part of the page, each with a button t
 
 ## Stop requests from strangers
 
-Turn off **Friend requests** under **Privacy**. Requests sent while it is off are held out of sight, and the sender is not told. They appear if you turn it back on.
+Turn off **Friend requests** under **Privacy**. Requests sent while it's off are hidden, and the sender isn't told. You'll see them if you turn it back on.
 
 ## Joining a friend's world
 
@@ -68,4 +66,4 @@ A world is closed until the person hosting it opens it in their launcher and say
 
 Some networks do not allow a direct connection. The launcher may then use a relay run by Cloudflare to carry it.{{#config.sharedWorlds}}
 
-A friend's world is open only while that friend plays. To play on when they are away, see [Keep a world going together](/help/shared-worlds).{{/config.sharedWorlds}}
+A friend's world is open only while that friend plays. To play when they are away, see [Share a world](/help/shared-worlds).{{/config.sharedWorlds}}

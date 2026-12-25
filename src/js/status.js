@@ -128,7 +128,7 @@ async function look() {
     const away = !navigator.onLine;
     summary.textContent = away
       ? "You're offline, so nothing could be checked. This page checks again when you're back."
-      : "The check itself could not be reached. It tries again in half a minute.";
+      : "The status check didn't respond. Trying again in 30 seconds.";
     for (const row of list.querySelectorAll("[data-part]")) {
       delete row.dataset.is;
       $("[data-state]", row).textContent = "Unknown";

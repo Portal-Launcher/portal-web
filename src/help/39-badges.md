@@ -4,27 +4,27 @@ description: All the badges on Portal, what each one is for, which you can earn,
 keywords: badge, badges, badge guide, badge list, earn, unlock, get a badge, early supporter, staff, creator, contributor, translator, bug hunter, locksmith, tester, show badge, hide badge, pick badges, curator
 needs: accounts
 ---
-A badge says something true about somebody that Portal could check. None is for hours played, none is for sale, and none asks you to come back every day.
+Badges show what someone has done. You can't buy them or get them for hours played.
 
 ## You can get these yourself
 
 | Badge | Name | What it is for | How to get it |
 | --- | --- | --- | --- |
-| ![Turn the Early supporter badge round](badge:early) | Early supporter | Was here before almost anybody else. | Join while Portal is new. Once that time is over, nobody new can get it, and this page will say so. |
+| ![Turn the Early supporter badge round](badge:early) | Early supporter | One of the first players on Portal. | Join while Portal is new. Once that time is over, nobody new can get it, and this page will say so. |
 | ![Turn the Creator badge round](badge:creator) | Creator | Makes mods or packs that other people play. | Have a mod or a pack on Modrinth with more than 10,000 downloads, and connect that Modrinth account to Portal. Then open your badges and press the button beside Creator. |
 
 ## Given by the Portal team
 
-Nobody has to apply for these. Do the thing, and the badge follows.
+You don't need to apply for these. The Portal team gives them out.
 
 | Badge | Name | What it is for | How to get it |
 | --- | --- | --- | --- |
-| ![Turn the Contributor badge round](badge:maker) | Contributor | Made a part of Portal: code, art or words. | Make something that becomes a part of Portal. Its code is [open to everybody](https://github.com/Portal-Launcher/PortalLauncher). |
-| ![Turn the Bug hunter badge round](badge:bugs) | Bug hunter | Found a bug and helped get it fixed. | Report a bug well enough that it gets fixed because of you. [Report one](https://github.com/Portal-Launcher/PortalLauncher/issues) |
-| ![Turn the Tester badge round](badge:tester) | Tester | Tries new versions of Portal before everybody else. | Help test Portal. With this badge you can choose [early versions](/help/beta-channel) in Settings. |
-| ![Turn the Curator badge round](badge:guide) | Curator | Makes collections for Discover. | The Portal team gives it to players who know what is good. With this badge you can [make collections](/help/discover#make-collections). |
-| ![Turn the Translator badge round](badge:words) | Translator | Helped Portal speak another language. | Translate Portal, or make a translation better. |
-| ![Turn the Locksmith badge round](badge:lock) | Locksmith | Found a weak spot and told us privately, so it could be fixed. | Find a way around Portal's security, and [tell only the Portal team](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
+| ![Turn the Contributor badge round](badge:maker) | Contributor | Contributed code, art or text to Portal. | Make something that becomes a part of Portal. Its code is [open to everybody](https://github.com/Portal-Launcher/PortalLauncher). |
+| ![Turn the Bug hunter badge round](badge:bugs) | Bug hunter | Found a bug and helped get it fixed. | Report a bug and help get it fixed. [Report one](https://github.com/Portal-Launcher/PortalLauncher/issues) |
+| ![Turn the Tester badge round](badge:tester) | Tester | Tests early versions of Portal. | Help test Portal. With this badge you can choose [early versions](/help/beta-channel) in Settings. |
+| ![Turn the Curator badge round](badge:guide) | Curator | Makes collections for Discover. | The Portal team chooses who gets it. With this badge you can [make collections](/help/discover#make-collections). |
+| ![Turn the Translator badge round](badge:words) | Translator | Helped translate Portal. | Translate Portal, or make a translation better. |
+| ![Turn the Locksmith badge round](badge:lock) | Locksmith | Found a security problem and reported it privately. | Find a security problem in Portal, and [report it only to the Portal team](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 
 ## Only for the Portal team
 
@@ -42,6 +42,6 @@ The same window lists every badge there is, with how to get it. When you are giv
 
 Who sees your badges is a choice of its own: open Settings, in Portal or [on this website](/account#visibility), and choose **Everyone**, **Friends only** or **Only you** under **Who sees your profile**.
 
-## When a badge goes
+## Losing a badge
 
 A badge that was given by mistake is removed. If you delete your Portal account, your badges go with it. **Early supporter** goes by when your account was made, so a new account may not get it again.

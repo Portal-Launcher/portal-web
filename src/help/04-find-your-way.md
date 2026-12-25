@@ -8,7 +8,7 @@ Press **Ctrl K** anywhere in Portal and start typing.{{#release.dmg}} On a Mac, 
 
 ![The search window, listing recent instances, then the pages with their keys from Ctrl 1 to Ctrl 5, then actions such as New instance.](p-palette)
 
-- **Enter** does the obvious thing: plays the instance, opens the page, runs the action.
+- **Enter** plays the instance, opens the page or runs the action.
 - **Ctrl Enter** on an instance opens its page instead of playing it.
 - **Tab** jumps to the next group of results.
 - **Esc** closes it.
@@ -25,7 +25,7 @@ Press **Ctrl K** anywhere in Portal and start typing.{{#release.dmg}} On a Mac, 
 | Ctrl , | Settings |
 | Ctrl N | New instance |
 | Ctrl F | Search the page you are on. From Home it jumps to the Library filter. |
-| Ctrl B | Fold the sidebar away, or bring it back |
+| Ctrl B | Hide or show the sidebar |
 | Alt Left | Go back |
 | Alt Right | Go forward |
 
@@ -37,7 +37,7 @@ Paste a `modrinth.com/share` link anywhere in Portal and it is picked up. A `por
 
 ## The classic window
 
-Portal still carries the window it had before 2.0. Start it with `--classic`:
+Portal still includes the old window from before 2.0. Start it with `--classic`:
 
 ```
 portallauncher.exe --classic

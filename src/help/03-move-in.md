@@ -23,7 +23,7 @@ Mods, worlds, resource packs, shader packs, screenshots and game options come wi
 
 You can import again at any time. Press **Ctrl K**, type **import**, and choose **Import from another launcher**. The same choice is under **New instance** in the Library.
 
-## The launcher is somewhere unusual
+## If Portal can't find your launcher
 
 A portable MultiMC on another drive, for example. On the import screen, press **Look in another folder** and point Portal at it. It works out whether you chose the launcher's data folder, its instances folder, or one instance.
 

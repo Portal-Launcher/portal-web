@@ -29,7 +29,7 @@ After that, start the game and choose the shader pack in the shader mod's own se
 
 ## Resource packs
 
-A resource pack has to be selected in the game before it changes anything. You can do that from Portal: open the pack's menu on its row and choose **Select in the game**. **Take out of the game's selection** undoes it. The choice is written to the game's own options, so it appears once the instance has been played at least once.
+A resource pack has to be selected in the game before it changes anything. You can do that from Portal: open the pack's menu on its row and choose **Select in the game**. **Deselect in the game** undoes it. The choice is written to the game's own options, so it appears once the instance has been played at least once.
 
 Each row also has a switch, the same as mods. A pack that is switched off stays in the instance but the game does not see it.
 

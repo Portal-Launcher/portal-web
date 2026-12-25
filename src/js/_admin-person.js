@@ -67,7 +67,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
       now = new Date().getFullYear(),
       year = Number(asked) || now;
     title("Person");
-    box.replaceChildren(empty("Looking them up."));
+    box.replaceChildren(empty("Loading."));
     if (!/^[0-9a-f]{32}$/.test(id ?? "")) return void box.replaceChildren(empty("That is not a Minecraft ID."));
     const got = await find(id);
     if (t !== turn) return;

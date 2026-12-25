@@ -19,7 +19,7 @@ Open **Settings**, then **Minecraft**. The **Memory** group has:
 | Setting | What it is |
 |---|---|
 | **Memory for the game** | The most memory Minecraft may use. This is the one to change. |
-| **Memory to start with** | What Java takes the moment the game starts, before it grows towards the amount above. |
+| **Starting memory** | What Java takes the moment the game starts, before it grows towards the amount above. |
 | **Warn when the PC is short on memory** | Before a launch, Portal checks that the PC has as much memory free as the game is given, and tells you when it does not. |
 
 ## Change it for one instance

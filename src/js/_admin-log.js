@@ -45,9 +45,9 @@ export const ACTIONS = {
   words_close: "Closed reports about a profile text that was gone already:",
   mute: "Stopped from writing on their profile:",
   unmute: "May write on their profile again:",
-  line_keep: "Kept a line in a guest book:",
-  line_remove: "Removed a line from a guest book:",
-  line_mute: "Stopped somebody from writing, for a line in a guest book:",
+  line_keep: "Kept a comment:",
+  line_remove: "Deleted a comment:",
+  line_mute: "Turned off posting, because of a comment by:",
   skin_keep: "Kept a reported skin:",
   skin_bar: "Took a reported skin off every profile:",
   badge_give: "Gave a badge:",
@@ -57,7 +57,7 @@ export const ACTIONS = {
   admin_drop: "No longer an admin:",
   admin_code: "Made a new passkey code for",
   search: "Searched for",
-  inspect: "Looked into the account of",
+  inspect: "Opened the account of",
   "stats.view": "Looked at the statistics of",
   // written down before December 2026, when opening a page was a look too
   online: "Looked at who is online",
@@ -96,7 +96,7 @@ export function log({ call, meet, known, note }) {
       return [
         what
           .replace(/( of|:)$/, "")
-          .replace(/^Looked into the account$/, "Looked into their account")
+          .replace(/^Opened the account$/, "Opened their account")
           .replace(/^Looked at the statistics$/, "Looked at their statistics")
           .replace(/^Lifted the suspension$/, "Lifted their suspension")
           .replace(/^Suspended$/, "Suspended them"),

@@ -18,7 +18,7 @@ You need to be signed in to Modrinth for either. That is on the Friends page too
 
 ## After that
 
-Nothing. Each time you press Play, Portal checks the pack. If the owner pushed an update, it is applied before the game starts, and a message tells you the pack is up to date with the owner's.
+Each time you press Play, Portal checks the pack. If the owner pushed an update, it is applied before the game starts, and a message tells you the pack is up to date with the owner's.
 
 To look before you take it, open the pack from the Friends page, or press **Get update** on the instance. You see which mods are new, which were updated and which were taken out, with the owner's note if they wrote one.
 

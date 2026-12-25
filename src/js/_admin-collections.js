@@ -111,7 +111,7 @@ export function collections({ call, me, reload, counted }) {
                   null,
                   decide("mute", {
                     title: `Stop ${name} from writing?`,
-                    body: "This collection comes down, and they can write nothing in public anywhere on Portal: no collections, reviews or profile text. This is written to the log.",
+                    body: "This collection is taken down, and they can't post collections, reviews or profile text on Portal. This is written to the log.",
                     yes: "Stop them",
                   }),
                 )
@@ -231,7 +231,7 @@ export function collections({ call, me, reload, counted }) {
           if (
             await ask({
               title: `Make ${spanOf(week.week)} a normal week again?`,
-              body: "What was chosen for it goes, and its collections are picked at random like every other week.",
+              body: "The collections you chose are removed, and this week's are picked at random like every other week.",
               yes: "Back to random",
               act: async () => {
                 await call(`/admin/weeks/${week.week}`, { method: "DELETE" });
@@ -296,7 +296,7 @@ export function collections({ call, me, reload, counted }) {
           h(
             "p",
             { class: "muted fine" },
-            `${spanOf(now.week)}. ${now.special ? `${now.title || "A special week"}, with collections an admin chose${now.fill ? ", and the rest picked at random" : ""}.` : "Picked at random. None comes back before all the others had their turn."}`,
+            `${spanOf(now.week)}. ${now.special ? `${now.title || "A special week"}, with collections an admin chose${now.fill ? ", and the rest picked at random" : ""}.` : "Picked at random. None repeats until all the others have been shown."}`,
           ),
           h("div", { class: "wk__all" }, ...rows(now).map((one) => thumb(one, one.id === now.star))),
         ),
@@ -457,7 +457,7 @@ export function collections({ call, me, reload, counted }) {
           h(
             "p",
             {},
-            "The name stands over the collections on Discover, in every language as you write it here. Leave it empty for the normal heading.",
+            "The name is shown above the collections on Discover, the same in every language. Leave it empty for the normal heading.",
           ),
           field("Name of the week", name),
           field("Text", text),

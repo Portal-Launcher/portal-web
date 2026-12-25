@@ -11,7 +11,7 @@ Open **Discover**. The search and the filters are at the top and work as they al
 - **Rising this week** is what grew far faster than others its size. A small pack that doubled is here, and one that was always big is not. Portal works this out each night from the numbers Modrinth shows everybody.
 - **Because you play** starts from a pack in your library, and shows others that share the mods that make it what it is. For mods, it is what goes with the ones you have. This is worked out on your PC.
 - **Collections** are put together by hand, by Portal and by curators, with a line on why each thing is in there. New ones come every Monday, picked at random. Press the name of whoever made one to open their profile.
-- **New, and already loved** and **Quiet favorites** are for what is young, and for what few have found and most of those kept.
+- **New and popular** shows new projects that people like. **Hidden gems** shows lesser-known ones that most people keep.
 
 A part with nothing worth showing is left out for the day. Whatever you already have says so: **Installed**, **Update waiting** or **Queued**.
 
@@ -25,7 +25,7 @@ Nobody is told that you follow them. You don't need an account for this. With a 
 
 "8 in 10 recommend it" means that of everybody on Portal who played it and answered, eight in ten recommend it. It is there once ten players have answered. Before that, Portal says that too few have, and shows what there is to read.
 
-To rate something, play it for half an hour first. There are two answers, **Recommend** and **Don't recommend**, and you can add up to three words and a few lines. You can change your answer or take it back whenever you like. You can give it:
+To rate something, play it for half an hour first. There are two answers, **Recommend** and **Don't recommend**, and you can add up to three words and a few lines. You can change or delete your answer at any time. You can give it:
 
 - on the pack's or the mod's page in Discover, under **Reviews**
 - beside each mod in an instance's list of mods
@@ -34,7 +34,7 @@ To rate something, play it for half an hour first. There are two answers, **Reco
 
 **You decide who reads it**: everybody, your friends, or nobody. An answer nobody can read still counts in the rating. How long you have played shows beside it only to people who may see your hours on your profile.
 
-Reviews from friends and people you follow come first. When a friend recommends something, their name stands beside it, in Discover and in your list of mods. Everything you recommend that others may read is on [your profile](/help/your-profile).
+Reviews from friends and people you follow come first. When a friend recommends something, you see their name next to it, in Discover and in your list of mods. Everything you recommend that others may read is on [your profile](/help/your-profile).
 
 Below a review are a thumb up and a thumb down, for whether it helped you. [Your reviews](/account#reviews) are together on this website: change or delete them there, and see how many people saw each one and what they thought of it. Portal counts views without keeping who looked.
 
@@ -48,6 +48,6 @@ You can't rate your own work.
 
 The Portal team gives some players the [Curator badge](/help/badges). They make collections on [their account page](/account#collections): find mods, packs and shaders, say why each one is in there, and choose a cover. A published collection waits for its week on Discover, and is on its maker's profile on this website until then.
 
-## If a review is out of line
+## Report a review
 
-Open the menu on a review and choose **Report this review**. A review is about the pack, not about the person who made it. The owner of Portal reads every report, and whoever wrote the review is not told who sent it. A collection can be reported the same way.
+Open the menu on a review and choose **Report this review**. A review is about the pack, not about the person who made it. Portal staff check every report, and the person who wrote the review isn't told who sent it. A collection can be reported the same way.

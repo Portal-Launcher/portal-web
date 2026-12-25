@@ -42,7 +42,7 @@ Portal switches as soon as you pick one. The very first screen of setup has the 
 
 This changes Portal only. Minecraft keeps its own language setting, inside the game.
 
-> Portal's translations come from the Prism Launcher project, which Portal is built on, and are fetched from its server. Parts of Portal that are newer than that may still appear in English.
+The list has the languages Portal is fully translated into: English, German, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian and Simplified Chinese. **Same as this PC** follows the language of your computer, or uses English if Portal does not have it.
 
 ## Dates and numbers
 

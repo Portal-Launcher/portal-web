@@ -1,5 +1,5 @@
-// What makes a profile somebody's own place: the skins they wore, their capes and earlier names, their guest book, and what
-// they recommend. Wearing one of those skins and writing in a guest book happen in Portal itself; this page shows both.
+// What makes a profile somebody's own place: the skins they wore, their capes and earlier names, the comments, and what
+// they recommend. Wearing one of those skins and commenting happen in Portal itself; this page shows both.
 import { ask, count, h, hold, icon } from "./_dom.js";
 import { CAPES, bust, savePicture } from "./_figure.js";
 import { face } from "./_face.js";
@@ -11,8 +11,8 @@ import { dayAgo, dayOf, hoursLong, monthOf } from "./_life.js";
 const WHY = [
   ["rude", "It is rude or hateful"],
   ["sexual", "It is sexual"],
-  ["private", "It gives away somebody's private details"],
-  ["pretending", "They pretend to be somebody else"],
+  ["private", "It shares someone's private details"],
+  ["pretending", "They're pretending to be someone else"],
   ["other", "Something else"],
 ];
 /** Asks what is wrong with something, showing it once more. `send(why)` reports it. True once it went through. */
@@ -92,9 +92,9 @@ export function wardrobe(p, { self, figure, api, note, id }) {
         said.replaceChildren(
           ...(on
             ? [
-                h("p", {}, now ? "The skin of today." : `${when}.`, " In Portal you can wear it or keep it in your wardrobe."),
+                h("p", {}, now ? "Current skin." : `${when}.`, " Open Portal to wear it or save it."),
                 press("Save the picture", () => savePicture(skin.hash, `${p.name}-skin`)),
-                self
+                self || isStaff(p)
                   ? ""
                   : press(
                       "Report",
@@ -102,11 +102,11 @@ export function wardrobe(p, { self, figure, api, note, id }) {
                         const sent = await complain({
                           title: `Report this skin of ${p.name}?`,
                           shown: h("div", { class: "looks__one" }, bust({ skin: skin.hash, slim: skin.slim })),
-                          after: `The owner of Portal looks at every report. ${p.name} is not told about it.`,
+                          after: `Portal staff check every report. ${p.name} isn't told.`,
                           send: (why) => api(`/people/${id}/skins/${skin.hash}/report`, { method: "POST", body: { why } }),
                           back: b,
                         });
-                        if (sent) note("Thank you. The report is with Portal.");
+                        if (sent) note("Report sent. Thank you.");
                       },
                       "btn btn--sm btn--quiet",
                     ),
@@ -121,15 +121,15 @@ export function wardrobe(p, { self, figure, api, note, id }) {
     capes = (p.capes ?? []).map((c) => {
       const b = button(
         "cape",
-        `${c.name || "A cape"}: put it on the figure`,
+        `${c.name || "Unknown cape"}: put it on the figure`,
         h("span", { class: "cape__cloth", style: `background-image:url("${CAPES}${encodeURIComponent(c.hash)}")` }),
-        h("span", {}, c.name || "A cape"),
+        h("span", {}, c.name || "Unknown cape"),
       );
       b.addEventListener("click", () =>
         toggle(b, (on) => {
           figure()?.cape(on ? c.hash : "");
           capeSaid.textContent = on
-            ? `${self ? "You are" : `${p.name} is`} wearing ${c.name || "it"} in the picture. In the game nothing changes.`
+            ? `${c.name || "Unknown cape"}${c.about ? `. ${c.about}` : ""}`
             : "";
         }),
       );
@@ -143,7 +143,7 @@ export function wardrobe(p, { self, figure, api, note, id }) {
       capes.length ? part(`${whose} capes`, h("div", { class: "capes" }, capes), capeSaid) : null,
       p.names?.length
         ? part(
-            self ? "Names you had" : "Names they had",
+            "Previous names",
             h(
               "ul",
               { class: "names" },
@@ -152,7 +152,7 @@ export function wardrobe(p, { self, figure, api, note, id }) {
                   "li",
                   {},
                   h("strong", { class: "as-written" }, n.name),
-                  h("small", {}, `until ${rough ? monthOf(n.until) : dayOf(n.until)}`),
+                  h("small", {}, n.until ? `until ${rough ? monthOf(n.until) : dayOf(n.until)}` : "Date unknown"),
                 ),
               ),
             ),
@@ -161,19 +161,21 @@ export function wardrobe(p, { self, figure, api, note, id }) {
     ),
   ].filter((one) => one?.childElementCount);
 }
+/** Portal's own staff, whom nobody reports. */
+export const isStaff = (who) => (who.badges ?? []).some((one) => (one.id ?? one) === "staff");
 export const hasWardrobe = (p) => !!(p.skins?.length || p.capes?.length || p.names?.length);
 
-// ---- the guest book ----
-/** Lines friends left. Fills itself; stays away while the book is shut. `fresh`: how many lines you have not read yet. */
+// ---- comments ----
+/** Comments friends left. Fills itself; stays away while they are turned off. `fresh`: how many you have not read yet. */
 export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
-  const box = h("section", { class: "part", hidden: true, "aria-label": "Guest book" });
+  const box = h("section", { class: "part", hidden: true, "aria-label": "Comments" });
   const show = (book) => {
     // yours is there for you whoever may see it; to others it only is once you let them in
     box.hidden = !book.open || (as && !p.guests);
     if (box.hidden) return;
     box.replaceChildren(
       ...[
-        h("h2", {}, "Guest book", fresh ? h("small", {}, `${fresh} new`) : null),
+        h("h2", {}, "Comments", fresh ? h("small", {}, `${fresh} new`) : null),
         book.lines.length
           ? h(
               "ul",
@@ -196,26 +198,26 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
                         { class: "book__go" },
                         line.mayRemove
                           ? press(
-                              "Remove",
+                              "Delete",
                               async () => show(await api(`/people/${id}/guests/${line.id}`, { method: "DELETE" })),
                               "book__act",
                             )
                           : null,
-                        // your own line in their book is yours to take back, not to report
-                        self || !line.mayRemove
+                        // your own comment is yours to delete, not to report. Nobody reports Portal's own staff
+                        (self || !line.mayRemove) && !isStaff(line.by)
                           ? press(
                               "Report",
                               async () => {
                                 const sent = await complain({
-                                  title: `Report what ${line.by.name} wrote?`,
+                                  title: `Report the comment by ${line.by.name}?`,
                                   shown: quoted(line.words),
                                   after: self
-                                    ? `The line goes from your page at once, and the owner of Portal reads the report. ${line.by.name} is not told about it.`
-                                    : `The owner of Portal reads every report. ${line.by.name} is not told about it.`,
+                                    ? `The comment is hidden from your profile, and Portal staff read the report. ${line.by.name} isn't told.`
+                                    : `Portal staff read every report. ${line.by.name} isn't told.`,
                                   send: (why) => api(`/people/${id}/guests/${line.id}/report`, { method: "POST", body: { why } }),
                                 });
                                 if (!sent) return;
-                                note("Thank you. The report is with Portal.");
+                                note("Report sent. Thank you.");
                                 show(await api(`/people/${id}/guests`));
                               },
                               "book__act",
@@ -229,13 +231,13 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
         h(
           "p",
           { class: "book__how" },
-          book.lines.length ? "" : self ? "Nobody has written in it yet. " : "Nothing written yet. ",
-          self ? "Friends write in it from Portal." : book.mayWrite ? "You can write in it from Portal." : "",
+          book.lines.length ? "" : "No comments yet. ",
+          self ? "Friends can comment from the launcher." : book.mayWrite ? "You can comment from the launcher." : "",
         ),
       ].filter(Boolean),
     );
   };
-  // a service from before guest books, or one that is away: the page is whole without it
+  // a service from before comments, or one that is away: the page is whole without it
   api(`/people/${id}/guests${self && !as ? "?seen=1" : ""}`).then(show, () => {});
   return box;
 }

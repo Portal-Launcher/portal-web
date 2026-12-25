@@ -11,7 +11,7 @@ Some authors on CurseForge do not allow other launchers to download their mods. 
 1. For each file in the list, press **Open download page**. The mod's page opens in your browser.
 2. Download the file there. Leave it where your browser puts it.
 3. Come back to Portal. The file's label changes from **Waiting for the download** to **Found in Downloads**.
-4. When every required file is found, the install carries on by itself.
+4. When every required file is found, the install continues by itself.
 
 Portal watches your Downloads folder the whole time, so you do not have to move or rename anything. If a file does not show up, press **Check now**.
 

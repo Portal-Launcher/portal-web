@@ -294,7 +294,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   async function discard() {
     const sure = await ask({
       title: "Discard your changes?",
-      body: "What you typed here and did not save is lost.",
+      body: "Your unsaved changes will be lost.",
       yes: "Discard",
       danger: true,
     });
@@ -306,8 +306,8 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   // refused, because somebody else saved it: theirs may still be the one to give up
   async function mineInstead() {
     const sure = await ask({
-      title: "Save yours instead?",
-      body: "What somebody else saved after you started is replaced by what you have here.",
+      title: "Replace their changes?",
+      body: "Someone else saved changes after you started. Saving replaces them with yours.",
       yes: "Save mine",
       danger: true,
       act: async () => (version = (await call(`${base}/collections/${one.id}`)).collection.changed),
@@ -318,7 +318,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   let left = !!kept;
   const remind = () => {
     if (said.querySelector(".link")) return;
-    say(version === one.changed ? "You have changes here that are not saved." : "Somebody else changed this since you typed here.");
+    say(version === one.changed ? "You have unsaved changes." : "Someone else has changed this since you started.");
     said.append(" ", act(version === one.changed ? "Discard them" : "Open the newest version", null, discard, "link"));
   };
   const forget = () => unsaved.delete(keptAs(base, one.id));

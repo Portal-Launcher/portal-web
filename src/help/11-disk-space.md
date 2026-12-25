@@ -18,9 +18,9 @@ A file is only replaced by a shared one after its bytes have been compared, and 
 
 ## What it saved
 
-**Settings**, then **Storage**, shows how much room Portal uses, how much the shared copies save, and how much each instance takes. **Look again** goes over every instance now instead of waiting.
+**Settings**, then **Storage**, shows how much room Portal uses, how much the shared copies save, and how much each instance takes. **Check again** goes over every instance now instead of waiting.
 
-Files that no instance uses any more are let go by themselves. A file is kept a while longer when an undo or the recycle bin could still bring it back.
+Files that no instance uses any more are deleted automatically. Portal keeps them a while longer if an undo or the recycle bin might still need them.
 
 ## Instances that keep their own copies
 
@@ -37,5 +37,5 @@ The Storage page names any folder this applies to, and says why.
 The same page has more:
 
 - **Archive** packs an instance you are not playing into one file and takes it out of your library. **Restore** brings it back as it was.
-- **Get space back** clears things Portal can download again: downloaded packs and pictures, version lists, and logs older than 30 days.
+- **Free up space** clears things Portal can download again: downloaded packs and pictures, version lists, and logs older than 30 days.
 - **Check stored files** reads every shared file and compares it with what was downloaded. A damaged file is fetched again.

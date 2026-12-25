@@ -26,8 +26,8 @@ body: home
 <section class="tour" id="tour" data-bed="still">
 <div class="wrap">
 <div class="tour__head">
-<h2 class="display display--m arrive">Five places.<br>Everything has one.</h2>
-<p class="lead arrive i1">Everything you do between games happens in one of five places. Press one to look inside.</p>
+<h2 class="display display--m arrive">Take a look<br>inside</h2>
+<p class="lead arrive i1">Press a page to see it.</p>
 </div>
 <div class="tour__tabs" role="tablist" aria-label="Parts of the launcher">
 <button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}Home</button>
@@ -62,7 +62,7 @@ body: home
 <div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="A mod list with eight updates waiting, and buttons to review them or update them all."}}</div>
 <dl class="trio">
 <div class="arrive"><dt>Hold a mod where it is</dt><dd>Or skip just the one bad version. Portal stops asking about it.</dd></div>
-<div class="arrive i1"><dt>Undo from the history</dt><dd>Every add, update and removal is written down, and can be taken back.</dd></div>
+<div class="arrive i1"><dt>Undo from the history</dt><dd>You can undo any add, update or removal.</dd></div>
 <div class="arrive i2"><dt>One copy of each file</dt><dd>Packs that use the same mod file keep a single copy of it between them.</dd></div>
 </dl>
 </div>
@@ -86,13 +86,13 @@ body: home
 <div class="wrap rest__in">
 <h2 class="display display--s arrive">More things it does</h2>
 <dl class="rest__list">
-<div><dt>Keeps your options in step</dt><dd>Change a keybind once and have it in every instance.</dd></div>
-<div><dt>Backs up worlds</dt><dd>One press puts a copy of a world away, ready to bring back.</dd></div>
-<div><dt>Pings your servers</dt><dd>See which are up, and how busy, before you start the game.</dd></div>
-<div><dt>Remembers your usual mods</dt><dd>Save the ones you always add, then add them all at once.</dd></div>
-<div><dt>Tunes how the game starts</dt><dd>Runtime boost picks Java settings and the faster graphics card for an instance, and times each start. Off until you turn it on.</dd></div>
-<div><dt>Finds anything</dt><dd>One search covers your instances, worlds, servers, mods, settings and everything Portal can do.</dd></div>
-<div><dt>Tells Discord, if you like</dt><dd>Off until you turn it on and give it a Discord application ID. Then friends there see what you're playing.</dd></div>
+<div><dt>Settings sync</dt><dd>Change a keybind once and have it in every instance.</dd></div>
+<div><dt>World backups</dt><dd>Back up a world with one press and restore it later.</dd></div>
+<div><dt>Server list</dt><dd>See which are up, and how busy, before you start the game.</dd></div>
+<div><dt>Mod lists</dt><dd>Save the ones you always add, then add them all at once.</dd></div>
+<div><dt>Runtime boost</dt><dd>Picks Java settings and the faster graphics card for an instance, and times each start. Off until you turn it on.</dd></div>
+<div><dt>Search</dt><dd>One search covers your instances, worlds, servers, mods, settings and everything Portal can do.</dd></div>
+<div><dt>Discord status</dt><dd>Show friends on Discord what you're playing. To turn it on, you need a Discord application ID.</dd></div>
 <div><dt>Still choosing?</dt><dd><a class="link" href="/best-minecraft-launcher">The best Minecraft launcher for 2026</a> puts six launchers side by side, so you can pick by how you play. Or see <a class="link" href="/features">everything Portal does</a>.</dd></div>
 </dl>
 </div>
@@ -105,7 +105,7 @@ body: home
 <div class="arrive"><dt>{{icon code}}Open source</dt><dd>GPL-3.0, like Prism Launcher, which it is built on. Every release is built in public from code you can read.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Source code</a></dd></div>
 <div class="arrive i1"><dt>{{icon eye-off}}No ads, no trackers</dt><dd>No paid tier, nothing to buy. Portal talks only to the services it needs, and they are all listed{{#accounts}}, with what your play statistics keep and the switch that turns them off{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">What Portal sends, and to whom</a></dd></div>
 <div class="arrive i2"><dt>{{icon folder}}Your files stay yours</dt><dd>Instances are ordinary folders on your PC. Worlds, mods and screenshots are where you would look for them.</dd><dd><a class="link" href="/help/move-in">Bring your instances over</a></dd></div>
-{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Honest about the warning</dt><dd>The installer is not code signed yet, so Windows asks before running it. Every release comes with a checksum to compare{{#config.signPath}}, and the code signing policy says how signing will work{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Check your download</a>{{#config.signPath}} · <a class="link" href="/code-signing">Code signing policy</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Signed and checkable</dt><dd>{{#config.signPath}}Free code signing provided by SignPath.io, certificate by SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Portal's Windows files are signed.{{/config.signPath}} Every release also comes with a checksum to compare.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Code signing policy</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Check your download</a></dd></div>{{/config.signed}}
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}The Windows warning</dt><dd>The installer is not code signed yet, so Windows asks before running it. Every release comes with a checksum to compare{{#config.signPath}}, and the code signing policy says how signing will work{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Check your download</a>{{#config.signPath}} · <a class="link" href="/code-signing">Code signing policy</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Signed and checkable</dt><dd>{{#config.signPath}}Free code signing provided by SignPath.io, certificate by SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Portal's Windows files are signed.{{/config.signPath}} Every release also comes with a checksum to compare.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Code signing policy</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Check your download</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
 {{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> downloads</span>{{#github.starry}}<span><strong data-gh="stars">{{github.starsText}}</strong> stars on GitHub</span>{{/github.starry}}</p>{{/github}}
