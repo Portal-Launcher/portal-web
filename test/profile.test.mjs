@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LIKES, PARTS, SITES, linksOf } from "../src/js/_life.js";
+import { PARTS, SITES, linksOf } from "../src/js/_life.js";
 
 test("a link on a profile only ever leads to the site it names", () => {
   const refs = { youtube: "UC" + "a".repeat(22), discord: "80351110224678912", bluesky: "did:plc:ab12", modrinth: "AbC123" };
@@ -55,6 +55,5 @@ test("the page may reach what it shows", () => {
   const csp = readFileSync(new URL("../vercel.json", import.meta.url), "utf8").match(/"default-src[^"]+/)[0];
   assert.match(csp, /img-src [^;]*https:\/\/textures\.minecraft\.net/);
   assert.match(csp, /connect-src [^;]*https:\/\/api\.modrinth\.com/);
-  assert.equal(Object.keys(PARTS).length, 17);
-  assert.equal(Object.keys(LIKES).length, 10);
+  assert.equal(Object.keys(PARTS).length, 16);
 });

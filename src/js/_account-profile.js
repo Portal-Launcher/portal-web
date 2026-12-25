@@ -4,7 +4,6 @@
 import { count, failed, h, hold, icon } from "./_dom.js";
 import back from "../icons/arrow-right.svg";
 import more from "../icons/ellipsis.svg";
-import boxed from "../icons/package.svg";
 import pencil from "../icons/pencil.svg";
 import pin from "../icons/map-pin.svg";
 import since from "../icons/calendar.svg";
@@ -17,7 +16,7 @@ import { editor } from "./_account-edit.js";
 import { complain, guestbook, hasWardrobe, isStaff, reviews, wardrobe } from "./_account-looks.js";
 import { known as learnt, learn, poster } from "./_poster.js";
 import { packs as lookUp, pic } from "./_packs.js";
-import { FIRSTS, LIKES, SCENES, dayOf, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
+import { FIRSTS, SCENES, dayOf, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
 
 const part = (title, ...kids) => h("section", { class: "part" }, h("h2", {}, title), ...kids);
 const list = (names) => (names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
@@ -48,7 +47,6 @@ function about(p, self) {
             h("b", {}, count(n[key])),
             ` ${n[key] === 1 ? word : many}`,
           ),
-    likes = (p.likes ?? []).filter((k) => Object.hasOwn(LIKES, k)).map((k) => LIKES[k]),
     rows = [
       [
         one("friends", "friend", "friends", "#friends"),
@@ -66,7 +64,6 @@ function about(p, self) {
             )
           : null,
         p.joined ? h("span", { class: "about__fact" }, icon(since), `On Portal since ${monthOf(p.joined)}`) : null,
-        likes.length ? h("span", { class: "about__fact" }, icon(boxed), `Likes ${list(likes)}`) : null,
       ],
       linksOf(p.links).map((l) =>
         h(

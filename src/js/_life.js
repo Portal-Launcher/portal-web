@@ -142,7 +142,6 @@ export const PARTS = {
   words: "Description",
   place: "Location",
   links: "Links",
-  likes: "What you like to do",
   hours: "Hours",
   stats: "First times and top statistics",
   packs: "What you play",
@@ -205,16 +204,3 @@ export const SCENES = [
   "brass-works",
   "hollow-woods",
 ];
-/** What somebody likes to do, by the ids the service has for it. */
-export const LIKES = {
-  building: "building",
-  redstone: "redstone",
-  exploring: "exploring",
-  fighting: "fighting",
-  farming: "farming",
-  speedrunning: "speedrunning",
-  modding: "making mods",
-  servers: "running servers",
-  roleplay: "roleplay",
-  collecting: "collecting",
-};

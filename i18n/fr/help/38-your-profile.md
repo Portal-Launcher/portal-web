@@ -1,4 +1,4 @@
-source: d02cc46e
+source: e249ae5b
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -20,7 +20,6 @@ Appuyez sur **Modifier le profil** dans Portal, ou sur **Edit profile** (Modifie
 - un surnom et vos pronoms. Votre nom Minecraft est toujours affiché au-dessus
 - une description, de 300 caractères au plus
 - votre lieu : une ville, un pays ou un serveur
-- jusqu’à quatre choses que vous aimez faire
 - des liens vers vos comptes ailleurs, comme Discord ou YouTube
 - un arrière-plan : l’illustration d’un pack auquel vous jouez, ou l’un des décors de Portal
 

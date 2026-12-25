@@ -1,4 +1,4 @@
-source: d02cc46e
+source: e249ae5b
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, os comentários, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -20,7 +20,6 @@ Aperte **Editar perfil** no Portal, ou **Edit profile** na [página da sua conta
 - um apelido e os seus pronomes. O seu nome do Minecraft sempre aparece acima dele
 - uma descrição, com até 300 caracteres
 - a sua localização: uma cidade, um país ou um servidor
-- até quatro coisas que você gosta de fazer
 - links para as suas contas em outros lugares, como Discord ou YouTube
 - um fundo: a arte de um pack que você joga ou um dos cenários do Portal
 
