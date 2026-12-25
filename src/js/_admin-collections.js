@@ -23,7 +23,7 @@ const WHYS = {
   spam: t("adm.why.spam"),
   private: t("adm.why.gives"),
   pretending: t("adm.why.pretending"),
-  other: t("adm.other"),
+  other: t("adm.else"),
 };
 /** "December 21 – 27", or "December 28 – January 3" */
 const spanOf = (week) =>

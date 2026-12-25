@@ -179,7 +179,7 @@ export const nice = (key) => {
     .trim();
   return cap(name) || String(key ?? "");
 };
-const GPU = { nvidia: "NVIDIA", amd: "AMD", intel: "Intel", other: t("adm.gpu.other") };
+const GPU = { nvidia: "NVIDIA", amd: "AMD", intel: "Intel", other: t("adm.gpu.else") };
 export const maker = (k) => GPU[k] ?? k;
 export const system = (k) =>
   ({ windows: "Windows", macos: "macOS", linux: "Linux" })[k] ??
