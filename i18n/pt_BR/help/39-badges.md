@@ -42,7 +42,7 @@ Abra o seu perfil e aperte **Insígnias**. Você pode mostrar cinco, na ordem qu
 
 A mesma janela lista todas as insígnias que existem, e como ganhar cada uma. Quando você ganha uma nova, o Portal avisa você e mais ninguém. Ela aparece no seu perfil quando você a coloca lá.
 
-Quem vê as suas insígnias é uma escolha à parte: abra as Configurações, no Portal ou [neste site](/account#visibility), e escolha **Todos**, **Só amigos** ou **Só você** em **Quem vê seu perfil**. No site, as opções se chamam **Everyone**, **Friends only** e **Only you**, em **Who sees your profile**.
+Quem vê as suas insígnias é uma escolha à parte: abra as Configurações, no Portal ou [neste site](/account#visibility), e escolha **Todos**, **Só amigos** ou **Só você** em **Quem vê seu perfil**.
 
 ## Perder uma insígnia
 

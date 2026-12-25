@@ -504,7 +504,7 @@ function theirs(y, a, year, helps) {
         ? [silent]
         : crashes.length
           ? flow(
-              say(told < 50 ? t("adm.crash.few") : t("adm.crash.share"), share(y.crashes, told)),
+              say(told < 50 ? t("adm.crash.outOf") : t("adm.crash.share"), share(y.crashes, told)),
               say(plural("adm.crash.back", form(crashes.length)), count(crashes.length), count(back)),
             )
           : say(plural("adm.crash.none", form(told)), count(told))),
@@ -643,7 +643,7 @@ function machines(info, setup, playing) {
       why,
       facts(
         info.devices.map((d) => [
-          h("span", { class: "as-written" }, d.device || t("adm.pc.one")),
+          h("span", { class: "as-written" }, d.device || t("adm.pc.unnamed")),
           d.used ? cap(lately(d.used)) : t("adm.pc.unused"),
         ]),
       ),

@@ -15,7 +15,7 @@ Para mandar o seu perfil a alguém, abra o menu ao lado dos botões dele e copie
 
 ## Diga quem você é
 
-Aperte **Editar perfil** no Portal, ou **Edit profile** na [página da sua conta](/account#edit). Você pode acrescentar:
+Aperte **Editar perfil** no Portal ou na [página da sua conta](/account#edit). Você pode acrescentar:
 
 - um apelido e os seus pronomes. O seu nome do Minecraft sempre aparece acima dele
 - uma descrição, com até 300 caracteres
@@ -39,7 +39,7 @@ O Portal guarda o nome e o número da conta, e nada que permita entrar nela. Se 
 
 ## Quem pode ver
 
-Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil** (no site, **Who sees your profile**): todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha. Você pode ocultar qualquer nome ou skin, mas não uma capa.
+Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil**: todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha. Você pode ocultar qualquer nome ou skin, mas não uma capa.
 
 O que você esconde fica escondido em todo lugar: um amigo não consegue descobrir por uma comparação, por uma contagem nem por uma lista de amigos em comum. Se você excluir a sua conta do Portal e voltar mais tarde, o Portal pergunta de novo.
 

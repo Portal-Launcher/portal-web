@@ -22,7 +22,7 @@ You sign in to this website through the launcher on your PC, because the launche
 | A sign-in link | Once, and for one minute |
 | A code | Five minutes |
 
-If a link ran out, the page offers **Get a code** instead.
+If a link ran out, the page offers **Get a new code** instead.
 
 ## Your account page
 

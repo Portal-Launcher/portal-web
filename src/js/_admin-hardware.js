@@ -39,7 +39,7 @@ export const STOPPED = {
   crash: t("adm.stopped.crash"),
   account: t("adm.stopped.account"),
   cancelled: t("adm.stopped.cancelled"),
-  other: t("adm.other"),
+  other: t("adm.else"),
 };
 // "1.21.1 fabric" as people say it
 export const gameName = (key) => {
@@ -273,7 +273,7 @@ export function newcomers(s) {
   return part(
     t("adm.new.title"),
     t("adm.new.about"),
-    h("p", { class: "bit__say" }, ...say(signedIn < 50 ? t("adm.new.few") : t("adm.new.share"), share(up, signedIn))),
+    h("p", { class: "bit__say" }, ...say(signedIn < 50 ? t("adm.new.outOf") : t("adm.new.share"), share(up, signedIn))),
     h(
       "div",
       { class: "pair" },

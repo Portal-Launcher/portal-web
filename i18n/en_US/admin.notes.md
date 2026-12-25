@@ -79,7 +79,7 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.stuck.*` | How far somebody got before a game opened. %1 is "3 hours ago". |
 | `adm.sum.*` | A few lines to paste into a support chat. |
 | `adm.inst.*` | One of a player's instances. `adm.inst.changed`, `.made`: past participles before a date. `adm.inst.shaderOn`: %1 is a shader that is switched on. |
-| `adm.mode.*`, `adm.stat.*`, `adm.game.*` | Minecraft's own words: use what the game itself says in your language (its Statistics screen). `adm.stat.*_one_cm` are distances. |
+| `adm.mode.*`, `adm.stat.*`, `adm.game.*` | Minecraft's own words: use what the game itself says in your language (its Statistics screen). The `adm.stat.` keys that end in `_one_cm` are distances. |
 | `adm.game.mostly` | %1 is a block, mob or item. These names are always English. |
 | `adm.players.lead`, `adm.games.lead`, `adm.crashes.lead*` | Small words behind a very large number: "150 people a day", "4% of games crashed". The number is not in the text. |
 | `adm.players.opened`, `.average`, `adm.games.in*` | Go on from those words, so begin small: "150 people a day / opened Portal, up from 130." If that does not work in your language, make it a sentence that can stand under the number. |
@@ -88,3 +88,6 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.back.say*` | %1 how many people, %2 a date, %3 a share. |
 | `adm.back.week1` … `.months` | Buttons in a row, short. |
 | `adm.stats.pcs` | PCs, plural, a page. |
+| `adm.new.outOf`, `adm.crash.outOf` | %1 is "3 of 12", so these are said with a few people or games; `.share` is the same with a percentage. |
+| `adm.else` | An answer in a list of reasons: something not named above. |
+| `adm.gpu.else` | A graphics card of a maker not named. |

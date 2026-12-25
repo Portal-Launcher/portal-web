@@ -275,7 +275,7 @@ if (ticket) {
     $("[data-no]").hidden = true;
   } else if (before) {
     const p = $("[data-now]");
-    p.textContent = t("acc.in.other", before.name);
+    p.textContent = t("acc.in.otherAccount", before.name);
     p.hidden = false;
   }
   show("ticket");

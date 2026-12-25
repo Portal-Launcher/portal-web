@@ -42,7 +42,7 @@ Ouvrez votre profil et appuyez sur **Badges**. Vous pouvez en afficher cinq, dan
 
 La même fenêtre liste tous les badges qui existent, avec la façon de les obtenir. Quand vous en recevez un nouveau, Portal vous le dit à vous et à personne d’autre. Il apparaît sur votre profil une fois que vous l’y avez mis.
 
-Qui voit vos badges est un choix à part : ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et choisissez **Tout le monde**, **Amis uniquement** ou **Vous uniquement** sous **Qui voit votre profil**. Sur ce site, ces choix sont en anglais : **Everyone**, **Friends only** et **Only you**, sous **Who sees your profile**.
+Qui voit vos badges est un choix à part : ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et choisissez **Tout le monde**, **Amis uniquement** ou **Vous uniquement** sous **Qui voit votre profil**.
 
 ## Perdre un badge
 

@@ -15,7 +15,7 @@ Um jemandem dein Profil zu schicken, öffne das Menü neben den Schaltflächen u
 
 ## Sag, wer du bist
 
-Drück in Portal auf **Profil bearbeiten** oder auf [deiner Kontoseite](/account#edit) auf **Edit profile** (Profil bearbeiten). Du kannst hinzufügen:
+Drück in Portal oder auf [deiner Kontoseite](/account#edit) auf **Profil bearbeiten**. Du kannst hinzufügen:
 
 - einen Spitznamen und deine Pronomen. Dein Minecraft-Name wird immer darüber angezeigt
 - eine Beschreibung mit bis zu 300 Zeichen
@@ -39,7 +39,7 @@ Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich do
 
 ## Wer es sehen kann
 
-Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht** (auf der Website **Who sees your profile**): alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
+Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
 
 Was du verbirgst, ist überall verborgen: Ein Freund kann es nicht aus einem Vergleich, einer Zahl oder einer Liste gemeinsamer Freunde herausfinden. Wenn du dein Portal-Konto löschst und später zurückkommst, fragt Portal noch einmal.
 

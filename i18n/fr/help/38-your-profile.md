@@ -15,7 +15,7 @@ Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses bouton
 
 ## Dire qui vous êtes
 
-Appuyez sur **Modifier le profil** dans Portal, ou sur **Edit profile** (Modifier le profil) sur [la page de votre compte](/account#edit). Vous pouvez ajouter :
+Appuyez sur **Modifier le profil**, dans Portal ou sur [la page de votre compte](/account#edit). Vous pouvez ajouter :
 
 - un surnom et vos pronoms. Votre nom Minecraft est toujours affiché au-dessus
 - une description, de 300 caractères au plus
@@ -39,7 +39,7 @@ Portal garde le nom et le numéro du compte, et rien qui permette de s’y conne
 
 ## Qui peut le voir
 
-Vos amis voient votre profil dès le début : tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** (**Who sees your profile** sur ce site) : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas. Vos anciens noms, vos skins et vos capes sont toujours publics, quel que soit votre choix. Vous pouvez masquer n’importe quel nom ou skin, mais pas une cape.
+Vos amis voient votre profil dès le début : tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas. Vos anciens noms, vos skins et vos capes sont toujours publics, quel que soit votre choix. Vous pouvez masquer n’importe quel nom ou skin, mais pas une cape.
 
 Ce que vous masquez est masqué partout : un ami ne peut le déduire ni d’une comparaison, ni d’un nombre, ni d’une liste d’amis en commun. Si vous supprimez votre compte Portal et revenez plus tard, Portal vous repose la question.
 

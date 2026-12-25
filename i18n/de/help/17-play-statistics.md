@@ -19,7 +19,7 @@ Portal führt mit deinem [Portal-Konto](/help/portal-account) Buch über dein Sp
 
 Nie Weltnamen, Seeds, Koordinaten oder Chat.
 
-**Download my data** (Meine Daten herunterladen) auf [deiner Kontoseite](/account) gibt dir alles davon in einer Datei. Der Admin von Portal kann es auch sehen, um herauszufinden, warum etwas kaputtgeht: Die [Datenschutzseite](/privacy) sagt, was der Admin sieht und wie jeder Blick festgehalten wird.
+**Meine Daten herunterladen** auf [deiner Kontoseite](/account) gibt dir alles davon in einer Datei. Der Admin von Portal kann es auch sehen, um herauszufinden, warum etwas kaputtgeht: Die [Datenschutzseite](/privacy) sagt, was der Admin sieht und wie jeder Blick festgehalten wird.
 
 {{#release.asksHelp}}Welche Funktionen von Portal du nutzt, was für einen PC du hast, wie Spiele starten und was abgestürzt ist, gehört nicht dazu. Das ist [Portal besser machen](#help-make-portal-better), eine eigene Entscheidung.
 
@@ -38,7 +38,7 @@ Um den Helfer aus einer Instanz herauszulassen, schalte in den Einstellungen die
 ## Aus- oder einschalten
 
 - **Im Launcher:** **Einstellungen**, dann {{^release.asksHelp}}**Portal-Konto**{{/release.asksHelp}}{{#release.asksHelp}}**Konto**{{/release.asksHelp}}, dann **Meine Spielstatistiken speichern**.
-- **Auf dieser Website:** **Play statistics** (Spielstatistiken) auf [deiner Kontoseite](/account), unter **Privacy** (Datenschutz).
+- **Auf dieser Website:** **Spielstatistiken** auf [deiner Kontoseite](/account), unter **Datenschutz**.
 {{#release.asksStatistics}}- **Beim Installieren:** Schalte **Spielstatistiken** in den **Optionen** des Installers aus oder entferne das Häkchen bei **Spielstatistiken** auf der Seite **Komponenten** des vollständigen Installers. Portal schaltet sie dann in deinem Konto aus, wenn es sich zum ersten Mal anmeldet, bevor irgendetwas gesendet wird.{{/release.asksStatistics}}
 
 Ausschalten beendet die Aufzeichnung, und der Kontodienst lehnt alles über dein Spielen ab, solange es aus ist. Was bis dahin gesammelt wurde, bleibt, bis du es löschst.
@@ -54,12 +54,12 @@ Die Namen deines Prozessors und deiner Grafikkarten lassen sich für sich allein
 Mit deinen Spielstatistiken hat das nichts zu tun: Beides kann ohne das andere an sein. Schalte es wieder aus, wann immer du willst: Dann wird nichts mehr gesendet, und was vorher gesendet wurde, wird sofort gelöscht.
 
 - **Im Launcher:** **Einstellungen**, dann **Konto**, dann **Portal besser machen**.
-- **Auf dieser Website:** **Help make Portal better** (Portal besser machen) auf [deiner Kontoseite](/account), unter **Privacy** (Datenschutz).
+- **Auf dieser Website:** **Portal besser machen** auf [deiner Kontoseite](/account), unter **Datenschutz**.
 
 Ein Konto aus der Zeit, bevor Portal danach fragte, hatte einen einzigen Schalter für beides und macht mit dem weiter, was er gesagt hat. War dieser Schalter eingeschaltet, zählt das als dein Ja, auch wenn du ihn nie angerührt hast.
 
 {{/release.asksHelp}}## Löschen, was gesammelt wurde
 
-Drück **Delete my statistics** (Meine Statistiken löschen) unter **Your data** (Deine Daten) auf [deiner Kontoseite](/account) oder **Meine Statistiken entfernen** im Launcher in den Einstellungen unter {{^release.asksHelp}}**Portal-Konto**{{/release.asksHelp}}{{#release.asksHelp}}**Konto**{{/release.asksHelp}}. Jedes bisher gesammelte Jahr wird entfernt, und das lässt sich nicht rückgängig machen.{{#release.asksHelp}} Was gesendet wurde, um Portal besser zu machen, wird auch entfernt. Solange das eingeschaltet ist, sendet dein Launcher kurz danach wieder, was für einen PC du hast.{{/release.asksHelp}} Der Schalter entscheidet, ob neue Statistiken gespeichert werden, schalte ihn also auch aus, um aufzuhören.
+Drück **Meine Statistiken löschen** unter **Deine Daten** auf [deiner Kontoseite](/account) oder **Meine Statistiken entfernen** im Launcher in den Einstellungen unter {{^release.asksHelp}}**Portal-Konto**{{/release.asksHelp}}{{#release.asksHelp}}**Konto**{{/release.asksHelp}}. Jedes bisher gesammelte Jahr wird entfernt, und das lässt sich nicht rückgängig machen.{{#release.asksHelp}} Was gesendet wurde, um Portal besser zu machen, wird auch entfernt. Solange das eingeschaltet ist, sendet dein Launcher kurz danach wieder, was für einen PC du hast.{{/release.asksHelp}} Der Schalter entscheidet, ob neue Statistiken gespeichert werden, schalte ihn also auch aus, um aufzuhören.
 
 Wenn du dein ganzes Konto löschst, werden auch deine Statistiken entfernt. Siehe [Deine Kontodaten herunterladen oder löschen](/help/account-data).
