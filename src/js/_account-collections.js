@@ -225,7 +225,7 @@ export function collections(box, { api, me, note, title }) {
   async function one(id) {
     const my = ++turn,
       again = () => one(id);
-    title(id === "new" ? t("acc.col.new") : t("acc.col.one"));
+    title(id === "new" ? t("acc.col.new") : t("acc.col.single"));
     if (id === "new" && !me.curator) return void (location.hash = "#profile");
     let got = null;
     if (id !== "new") {

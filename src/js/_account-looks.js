@@ -15,7 +15,7 @@ const WHY = [
   ["sexual", t("acc.why.sexual")],
   ["private", t("acc.why.private")],
   ["pretending", t("acc.why.pretending")],
-  ["other", t("acc.why.other")],
+  ["other", t("acc.why.else")],
 ];
 /** Asks what is wrong with something, showing it once more. `send(why)` reports it. True once it went through. */
 export function complain({ title, shown, after, send, back }) {
