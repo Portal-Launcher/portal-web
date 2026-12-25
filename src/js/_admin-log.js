@@ -2,69 +2,71 @@
 import { shaped } from "./_api.js";
 import { clock, h, hold } from "./_dom.js";
 import { nameOf } from "./_admin-badges.js";
-import { choose, count, date, empty, part, who } from "./_admin-kit.js";
+import { choose, count, date, empty, part, put, times, who } from "./_admin-kit.js";
 import { face } from "./_face.js";
+import { plural, t } from "./_say.js";
 
-// What each line means. A change is always written down; a look at one person once an hour, and those have a list of
-// their own so the rest of the log stays about what matters. A section adds its own words here.
+// What each line means: with whom or what it was done to for %1, and, for what is done to a person, the same on a page
+// that is about that person already. A change is always written down; a look at one person once an hour, and those have
+// a list of their own so the rest of the log stays about what matters. A section adds its own words here.
 export const ACTIONS = {
-  key_added: "Added a passkey:",
-  key_removed: "Removed the passkey",
-  suspend: "Suspended",
-  unsuspend: "Lifted the suspension of",
-  close_lines: "Closed everybody's live connections",
-  relay_on: "Turned the relay on",
-  relay_off: "Turned the relay off",
-  agent_on: "Turned counting inside the game on",
-  agent_off: "Turned counting inside the game off",
-  agent_on_for: "Turned counting inside the game on for",
-  agent_off_for: "Turned counting inside the game off for",
-  shelf_put: "Changed Discover:",
-  shelf_drop: "Took off Discover:",
-  collection_put: "Saved the collection",
-  collection_drop: "Deleted the collection",
-  collection_out: "Published or unpublished the collection",
-  collection_editor: "Changed who can edit the collection",
-  collection_maker: "Changed whose collection it is:",
-  collection_keep: "Kept the reported collection",
-  collection_off: "Took down the collection",
-  collection_allow: "Lets this collection be published again:",
-  collection_mute: "Stopped from writing, for a collection:",
-  week_plan: "Chose the collections of the week from",
-  week_clear: "Back to random for the week from",
-  week_draw: "Picked other collections for the week from",
-  review_keep: "Kept the review by",
-  review_clear: "Removed the words of a review by",
-  review_remove: "Removed the review by",
-  review_mute: "Stopped from writing reviews:",
-  maker_give: "Named as maker:",
-  maker_take: "No longer a maker:",
-  words_keep: "Kept the profile text of",
-  words_clear: "Removed the profile text of",
-  words_again: "Took back a decision about the profile text of",
-  words_close: "Closed reports about a profile text that was gone already:",
-  mute: "Stopped from writing on their profile:",
-  unmute: "May write on their profile again:",
-  line_keep: "Kept a comment:",
-  line_remove: "Deleted a comment:",
-  line_mute: "Turned off posting, because of a comment by:",
-  skin_keep: "Kept a reported skin:",
-  skin_bar: "Took a reported skin off every profile:",
-  badge_give: "Gave a badge:",
-  badge_take: "Removed a badge:",
-  badge_rule: "Changed who has a badge for being early:",
-  admin_add: "Made an admin:",
-  admin_drop: "No longer an admin:",
-  admin_code: "Made a new passkey code for",
-  search: "Searched for",
-  inspect: "Opened the account of",
-  "stats.view": "Looked at the statistics of",
+  key_added: [t("adm.log.key_added")],
+  key_removed: [t("adm.log.key_removed")],
+  suspend: [t("adm.log.suspend"), t("adm.log.suspend.them")],
+  unsuspend: [t("adm.log.unsuspend"), t("adm.log.unsuspend.them")],
+  close_lines: [t("adm.log.close_lines")],
+  relay_on: [t("adm.log.relay_on")],
+  relay_off: [t("adm.log.relay_off")],
+  agent_on: [t("adm.log.agent_on")],
+  agent_off: [t("adm.log.agent_off")],
+  agent_on_for: [t("adm.log.agent_on_for")],
+  agent_off_for: [t("adm.log.agent_off_for")],
+  shelf_put: [t("adm.log.shelf_put")],
+  shelf_drop: [t("adm.log.shelf_drop")],
+  collection_put: [t("adm.log.collection_put")],
+  collection_drop: [t("adm.log.collection_drop")],
+  collection_out: [t("adm.log.collection_out")],
+  collection_editor: [t("adm.log.collection_editor")],
+  collection_maker: [t("adm.log.collection_maker")],
+  collection_keep: [t("adm.log.collection_keep")],
+  collection_off: [t("adm.log.collection_off")],
+  collection_allow: [t("adm.log.collection_allow")],
+  collection_mute: [t("adm.log.collection_mute")],
+  week_plan: [t("adm.log.week_plan")],
+  week_clear: [t("adm.log.week_clear")],
+  week_draw: [t("adm.log.week_draw")],
+  review_keep: [t("adm.log.review_keep")],
+  review_clear: [t("adm.log.review_clear")],
+  review_remove: [t("adm.log.review_remove")],
+  review_mute: [t("adm.log.review_mute")],
+  maker_give: [t("adm.log.maker_give")],
+  maker_take: [t("adm.log.maker_take")],
+  words_keep: [t("adm.log.words_keep"), t("adm.log.words_keep.them")],
+  words_clear: [t("adm.log.words_clear"), t("adm.log.words_clear.them")],
+  words_again: [t("adm.log.words_again"), t("adm.log.words_again.them")],
+  words_close: [t("adm.log.words_close"), t("adm.log.words_close.them")],
+  mute: [t("adm.log.mute"), t("adm.log.mute.them")],
+  unmute: [t("adm.log.unmute"), t("adm.log.unmute.them")],
+  line_keep: [t("adm.log.line_keep")],
+  line_remove: [t("adm.log.line_remove")],
+  line_mute: [t("adm.log.line_mute")],
+  skin_keep: [t("adm.log.skin_keep")],
+  skin_bar: [t("adm.log.skin_bar")],
+  badge_give: [t("adm.log.badge_give")],
+  badge_take: [t("adm.log.badge_take")],
+  badge_rule: [t("adm.log.badge_rule")],
+  admin_add: [t("adm.log.admin_add"), t("adm.log.admin_add.them")],
+  admin_drop: [t("adm.log.admin_drop"), t("adm.log.admin_drop.them")],
+  admin_code: [t("adm.log.admin_code"), t("adm.log.admin_code.them")],
+  search: [t("adm.log.search")],
+  inspect: [t("adm.log.inspect"), t("adm.log.inspect.them")],
+  "stats.view": [t("adm.log.stats_view"), t("adm.log.stats_view.them")],
   // written down before December 2026, when opening a page was a look too
-  online: "Looked at who is online",
-  worlds: "Looked at open worlds",
-  list: "Looked at the list of accounts",
-  stats: "Looked at the player base",
-  retention: "Looked at who comes back",
+  online: [t("adm.log.online")],
+  worlds: [t("adm.log.worlds")],
+  list: [t("adm.log.list")],
+  stats: [t("adm.log.stats")],
+  retention: [t("adm.log.retention")],
 };
 const LOOKS = new Set(["search", "inspect", "stats.view"]),
   ID = /^[0-9a-f]{32}$/;
@@ -83,38 +85,54 @@ export function log({ call, meet, known, note }) {
   const account = (id) =>
     h(
       "a",
-      { class: "who who--go", href: `#service/log/${id}`, title: id, "aria-label": `${name(id) ?? id}: only entries about this account` },
+      { class: "who who--go", href: `#service/log/${id}`, title: id, "aria-label": t("adm.log.onlyOf", name(id) ?? id) },
       face({ id, name: name(id) ?? "?" }, "xs"),
       name(id) ? h("span", { class: "as-written" }, name(id)) : h("span", { class: "mono" }, `${id.slice(0, 8)}…`),
     );
+  const written = (text) => h("span", { class: "as-written" }, text);
+  // the service writes how a passkey was added behind the name it was given
+  const ADDED = [
+    [", in place of the others", t("adm.log.key.alone")],
+    [", with the one-time code", t("adm.log.key.code")],
+  ];
   // one line of the log as one sentence: what was done, and to whom or to what
   function said(a, about) {
-    const what = ACTIONS[a.action] ?? a.action;
-    if (!a.target) return [what];
+    const [words, alone] = Object.hasOwn(ACTIONS, a.action) ? ACTIONS[a.action] : [`${a.action} %1`],
+      what = (to) => put(words, null, to);
     // on a page about one person the sentence is about them already
-    if (a.target === about)
-      return [
-        what
-          .replace(/( of|:)$/, "")
-          .replace(/^Opened the account$/, "Opened their account")
-          .replace(/^Looked at the statistics$/, "Looked at their statistics")
-          .replace(/^Lifted the suspension$/, "Lifted their suspension")
-          .replace(/^Suspended$/, "Suspended them"),
-      ];
-    if (a.action === "search" && !ID.test(a.target)) return [what, h("span", { class: "as-written" }, `“${a.target}”`)];
+    if (a.target === about && alone) return [alone];
+    if (!a.target) return what(null);
+    if (a.action === "search" && !ID.test(a.target)) return what(written(t("adm.quoted", a.target)));
+    if (a.action === "key_added") {
+      let name = a.target;
+      const how = [];
+      for (const [end, words] of ADDED)
+        if (name.endsWith(end)) {
+          name = name.slice(0, -end.length);
+          how.unshift(h("span", { class: "muted" }, words));
+        }
+      return [...what(written(name)), ...how];
+    }
     const [first, ...rest] = a.target.split(" ");
     if (a.action.startsWith("collection_")) {
-      const id = rest.at(-1) ?? first;
-      return [what, h("a", { class: "link", href: `#discover/collections/${id}` }, id), ID.test(first) ? account(first) : null];
+      const id = rest.at(-1) ?? first,
+        link = h("a", { class: "link", href: `#discover/collections/${id}` }, id);
+      return [...what(link), ID.test(first) ? account(first) : null];
     }
     // a badge, then whose it is, or the day accounts have to be older than
     if (a.action.startsWith("badge_")) {
       const [to] = rest,
-        whom = ID.test(to) ? account(to) : Number(to) ? `accounts from before ${date(Number(to))}` : "nobody";
-      return about ? [what.replace(/:$/, ""), nameOf(first)] : [what, nameOf(first), h("span", { class: "muted" }, whom)];
+        whom = ID.test(to)
+          ? account(to)
+          : Number(to)
+            ? t("adm.log.before", date(Number(to)))
+            : t("adm.log.nobody");
+      return [...what(nameOf(first)), about ? null : h("span", { class: "muted" }, whom)];
     }
-    if (ID.test(first)) return [what, account(first), rest.length ? h("span", { class: "muted" }, rest.join(" ")) : null];
-    return [what, h("span", { class: "as-written" }, a.target)];
+    // a week is named by its Monday
+    if (a.action.startsWith("week_") && /^\d{4}-\d\d-\d\d$/.test(a.target)) return what(date(Date.parse(`${a.target}T12:00:00Z`)));
+    if (ID.test(first)) return [...what(account(first)), rest.length ? h("span", { class: "muted" }, rest.join(" ")) : null];
+    return what(written(a.target));
   }
   // looks one after another by the same admin at the same person on the same day are one line: "3 times"
   function grouped(list) {
@@ -142,7 +160,7 @@ export function log({ call, meet, known, note }) {
             "span",
             { class: "said" },
             ...said(a, about).filter(Boolean),
-            a.times > 1 ? h("span", { class: "muted" }, `${a.times} times`) : null,
+            a.times > 1 ? h("span", { class: "muted" }, times(a.times)) : null,
           ),
         ),
       ),
@@ -166,31 +184,39 @@ export function log({ call, meet, known, note }) {
     if (target && !ID.test(target)) target = "";
     const list = h("div", {}),
       status = h("p", { class: "sr", role: "status" }),
-      more = h("button", { class: "btn btn--sm", type: "button", hidden: true }, "Show older"),
+      more = h("button", { class: "btn btn--sm", type: "button", hidden: true }, t("adm.older")),
       field = h("input", {
         class: "field",
         type: "search",
         maxlength: 36,
-        placeholder: "Name or Minecraft ID",
-        "aria-label": "Only entries about one account, by Minecraft name or ID",
+        placeholder: t("adm.log.field"),
+        "aria-label": t("adm.log.fieldLong"),
         autocomplete: "off",
         spellcheck: "false",
       }),
-      b = h("button", { class: "btn" }, "Filter"),
+      b = h("button", { class: "btn" }, t("adm.log.filter")),
       form = h("form", { class: "find", role: "search" }, field, b);
     const load = async (fresh) => {
-      const t = ++turn,
+      const mine = ++turn,
         got = await ask(kind, target, fresh ? null : next);
-      if (t !== turn) return;
+      if (mine !== turn) return;
       entries = fresh ? got.audit : [...entries, ...got.audit];
       next = got.next ?? null;
       more.hidden = !next;
       list.replaceChildren(
         entries.length
           ? lines(entries, "")
-          : empty(target ? "Nothing about this account." : kind ? "No looks at one person yet." : "No changes yet."),
+          : empty(
+              target
+                ? t("adm.log.none.about")
+                : kind
+                  ? t("adm.log.none.looks")
+                  : t("adm.log.none"),
+            ),
       );
-      status.textContent = `${count(entries.length)}${next ? " or more" : ""} ${entries.length === 1 ? "entry" : "entries"}`;
+      status.textContent = next
+        ? plural("adm.log.countMore", entries.length)
+        : plural("adm.log.count", entries.length);
     };
     more.addEventListener(
       "click",
@@ -208,12 +234,12 @@ export function log({ call, meet, known, note }) {
         if (!typed) return void (location.hash = "#service/log");
         let id = ID.test(plain) ? plain : same();
         if (!id) {
-          if (!/^[A-Za-z0-9_]{1,16}$/.test(typed)) return note("Type a Minecraft name or ID.");
+          if (!/^[A-Za-z0-9_]{1,16}$/.test(typed)) return note(t("adm.log.type"));
           const found = await call(`/admin/users?q=${encodeURIComponent(typed)}`).catch(() => null);
           if (!found) return;
           meet(found.users ?? []);
           id = same();
-          if (!id) return note(`Nobody called ${typed} has a Portal account.`);
+          if (!id) return note(t("adm.nobody", typed));
         }
         location.hash = `#service/log/${id}`;
       }),
@@ -221,8 +247,8 @@ export function log({ call, meet, known, note }) {
     await learn();
     out.replaceChildren(
       part(
-        "Log",
-        "What admins changed, and each look at one person: once an hour for each admin and person. Kept for a year, and nobody can remove an entry.",
+        t("adm.service.log"),
+        t("adm.log.about"),
         h(
           "div",
           { class: "bar-l" },
@@ -230,20 +256,23 @@ export function log({ call, meet, known, note }) {
             ? h(
                 "p",
                 { class: "log__only" },
-                "Only about ",
-                h(
-                  "a",
-                  { class: "who who--go", href: `#person/${target}` },
-                  face({ id: target, name: name(target) ?? "?" }, "xs"),
-                  h("span", { class: "as-written" }, name(target) ?? target.slice(0, 8)),
+                ...put(
+                  t("adm.log.only"),
+                  null,
+                  h(
+                    "a",
+                    { class: "who who--go", href: `#person/${target}` },
+                    face({ id: target, name: name(target) ?? "?" }, "xs"),
+                    written(name(target) ?? target.slice(0, 8)),
+                  ),
                 ),
-                h("a", { class: "link", href: "#service/log" }, "Show everything"),
+                h("a", { class: "link", href: "#service/log" }, t("adm.log.everything")),
               )
             : choose(
-                "Which entries",
+                t("adm.log.which"),
                 [
-                  ["", "Changes"],
-                  ["looks", "Looks"],
+                  ["", t("adm.log.changes")],
+                  ["looks", t("adm.log.looks")],
                 ],
                 kind,
                 (k) => ((kind = k), load(true).catch(() => {})),
@@ -259,16 +288,16 @@ export function log({ call, meet, known, note }) {
   }
   // the latest about one person, for their own page
   async function about(id, out) {
-    out.replaceChildren(empty("Reading the log."));
+    out.replaceChildren(empty(t("adm.log.reading")));
     try {
       const got = await ask("", id);
       const n = grouped(got.audit).length;
       out.replaceChildren(
-        got.audit.length ? lines(got.audit.slice(0, 8), id) : empty("Nothing yet."),
-        ...(n > 8 || got.next ? [h("a", { class: "link", href: `#service/log/${id}` }, "Everything about them")] : []),
+        got.audit.length ? lines(got.audit.slice(0, 8), id) : empty(t("adm.log.nothing")),
+        ...(n > 8 || got.next ? [h("a", { class: "link", href: `#service/log/${id}` }, t("adm.log.all"))] : []),
       );
     } catch {
-      out.replaceChildren(empty("The log could not be read just now."));
+      out.replaceChildren(empty(t("adm.log.unread")));
     }
   }
   return { page, about };

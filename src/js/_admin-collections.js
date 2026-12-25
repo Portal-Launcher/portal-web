@@ -7,6 +7,8 @@ import { editor } from "./_collections.js";
 import { KIND, known, learn, opened, poster, smallOf } from "./_poster.js";
 import { pic } from "./_packs.js";
 import { sorting } from "./_sort.js";
+import { LEFT, and, commas, flow, range, written } from "./_admin-kit.js";
+import { plural, t } from "./_say.js";
 import plus from "../icons/plus.svg";
 
 const DAY = 864e5;
@@ -16,24 +18,38 @@ const BESIDE = [400, 403, 404, 409, 413, 429];
 const plans = new Map();
 addEventListener("beforeunload", (e) => plans.size && e.preventDefault());
 const WHYS = {
-  rude: "Rude or hateful",
-  sexual: "Sexual",
-  private: "Gives away private details",
-  pretending: "Pretends to be somebody else",
-  other: "Something else",
+  rude: t("adm.why.rude"),
+  sexual: t("adm.why.sexual"),
+  spam: t("adm.why.spam"),
+  private: t("adm.why.gives"),
+  pretending: t("adm.why.pretending"),
+  other: t("adm.other"),
 };
-const dated = (day, year) =>
-  new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    ...(year ? { year: "numeric" } : {}),
-    timeZone: "UTC",
+/** "December 21 – 27", or "December 28 – January 3" */
+const spanOf = (week) =>
+  range(week, new Date(Date.parse(`${week}T12:00:00Z`) + 6 * DAY).toISOString().slice(0, 10), {
+    ...{ day: "numeric", month: "long", timeZone: "UTC" },
   });
-/** "21 to 27 December", or "28 December to 3 January" */
-const spanOf = (week) => {
-  const last = new Date(Date.parse(`${week}T12:00:00Z`) + 6 * DAY).toISOString().slice(0, 10);
-  return week.slice(0, 7) === last.slice(0, 7) ? `${Number(week.slice(8))} to ${dated(last)}` : `${dated(week)} to ${dated(last)}`;
+const REMOVE = t("adm.remove"),
+  RANDOM = t("adm.week.random"),
+  OTHERS = t("adm.week.others"),
+  UNSAVED = t("adm.week.unsaved"),
+  STAR = t("adm.week.star"),
+  FILL = t("adm.week.fill"),
+  ALL = "#discover/collections";
+const byline = (one) => one.by && t("adm.disc.by", one.by.name);
+// a button that says more to a screen reader than there is room for
+const saying = (button, label) => (button.setAttribute("aria-label", label), button);
+
+const chosenOf = (n) => plural("adm.week.chosen", n);
+const aboutWeek = (week) => {
+  if (!week.special) return t("adm.week.about.random");
+  const name = week.title || t("adm.week.about.special");
+  return week.fill
+    ? t("adm.week.about.fill", name)
+    : t("adm.week.about.chosen", name);
 };
+const NEW = t("adm.cols.new");
 
 export function collections({ call, me, reload, counted }) {
   let got = null;
@@ -58,8 +74,8 @@ export function collections({ call, me, reload, counted }) {
       : got.reports.reduce((m, r) => m.set(r.collection, [...(m.get(r.collection) ?? []), r]), new Map());
     if (!by.size) return null;
     return card(
-      "Reported",
-      "After three reports a collection is hidden until you decide. Portal's own are never hidden by reports.",
+      t("adm.cols.reported"),
+      t("adm.cols.reported.about"),
       ...[...by].map(([id, reports]) => {
         const one = byId(id);
         if (!one) return null;
@@ -73,7 +89,7 @@ export function collections({ call, me, reload, counted }) {
           { class: "colrep" },
           line(one, one.deleted ? null : `#discover/collections/${id}`),
           one.deleted
-            ? h("p", { class: "muted fine" }, `${name || "Its maker"} deleted it before you decided. Nobody else can see it.`)
+            ? h("p", { class: "muted fine" }, t("adm.cols.deleted", name || t("adm.cols.maker")))
             : null,
           h(
             "ul",
@@ -83,9 +99,10 @@ export function collections({ call, me, reload, counted }) {
                 "li",
                 {},
                 h("strong", {}, WHYS[r.why] ?? r.why),
-                ` reported by ${r.by.name || "somebody who left"}, ${clock(r.at)}`,
+                " ",
+                t("adm.review.by", r.by.name || LEFT, clock(r.at)),
                 one.deleted || r.version !== one.changed
-                  ? h("blockquote", { class: "pick__words" }, h("small", {}, "It said then"), r.words)
+                  ? h("blockquote", { class: "pick__words" }, h("small", {}, t("adm.review.then")), r.words)
                   : null,
               ),
             ),
@@ -93,26 +110,28 @@ export function collections({ call, me, reload, counted }) {
           h(
             "div",
             { class: "card__go" },
-            act(one.deleted ? "Close the report" : "Keep it", null, decide("keep"), "btn btn--sm btn--primary"),
+            act(one.deleted ? t("adm.rep.close") : t("adm.rep.keep"), null, decide("keep"), "btn btn--sm btn--primary"),
             one.deleted
               ? null
               : act(
-                  "Take it down",
+                  t("adm.cols.off"),
                   null,
                   decide("off", {
-                    title: `Take down "${one.title}"?`,
-                    body: "Its maker can still read it, and cannot publish it again until you let them. This is written to the log.",
-                    yes: "Take it down",
+                    title: t("adm.cols.off.title", one.title),
+                    body: written(t("adm.cols.off.body")),
+                    yes: t("adm.cols.off"),
                   }),
                 ),
             name
               ? act(
-                  `Stop ${name} from writing`,
+                  t("adm.cols.stop", name),
                   null,
                   decide("mute", {
-                    title: `Stop ${name} from writing?`,
-                    body: "This collection is taken down, and they can't post collections, reviews or profile text on Portal. This is written to the log.",
-                    yes: "Stop them",
+                    title: t("adm.rep.stop.title", name),
+                    body: written(
+                      t("adm.cols.stop.body"),
+                    ),
+                    yes: t("adm.rep.stop.yes"),
                   }),
                 )
               : null,
@@ -129,7 +148,7 @@ export function collections({ call, me, reload, counted }) {
       own = all.filter((one) => !one.by),
       theirs = all.filter((one) => one.by);
     const href = (one) => `#discover/collections/${one.id}`;
-    const mine = gallery(own, { href, hint: "Search by name" }),
+    const mine = gallery(own, { href, hint: t("adm.cols.search") }),
       made = gallery(theirs, { href });
     box.replaceChildren(
       ...[
@@ -140,19 +159,23 @@ export function collections({ call, me, reload, counted }) {
           h(
             "div",
             { class: "card__bar" },
-            h("h2", {}, "Portal's own"),
-            h("a", { class: "btn btn--sm btn--primary", href: "#discover/collections/new" }, "New collection"),
+            h("h2", {}, t("adm.cols.own")),
+            h("a", { class: "btn btn--sm btn--primary", href: "#discover/collections/new" }, NEW),
           ),
           h(
             "p",
             { class: "muted fine" },
-            "The ones the launcher came with, and what admins add. Changes reach every launcher within a day.",
+            t("adm.cols.own.about"),
           ),
           mine.el,
         ),
         card(
-          "Made by curators",
-          `Every admin can make their own under Collections on their account page. Anybody else needs the Curator badge, which you give on their page under People.${got.curators.length ? ` Now: ${new Intl.ListFormat("en").format(got.curators.map((p) => p.name))}.` : ""} Only the owner can change what another admin made.`,
+          t("adm.cols.theirs"),
+          flow(
+            t("adm.cols.theirs.about"),
+            got.curators.length && t("adm.cols.theirs.now", and(got.curators.map((p) => p.name))),
+            t("adm.cols.theirs.owner"),
+          ),
           theirs.length ? made.el : null,
         ),
       ].filter(Boolean),
@@ -163,28 +186,32 @@ export function collections({ call, me, reload, counted }) {
   // ---- one, open ----
   async function one(box, id, { note, title }) {
     const has = id === "new" ? null : (await call(`/admin/collections/${encodeURIComponent(id)}`)).collection;
-    title(has?.title || "New collection");
-    const back = h("p", {}, h("a", { class: "link", href: "#discover/collections" }, "All collections"));
+    title(has?.title || NEW);
+    const back = h("p", {}, h("a", { class: "link", href: ALL }, t("adm.cols.all")));
     const barred = has?.off
       ? h(
           "p",
           { class: "cur__warn" },
-          "It was taken down, and its maker cannot publish it. ",
-          has.mayAllow === false
-            ? "Only the owner can let it be published again."
-            : act(
-                "Let it be published again",
-                null,
-                async () => (await call(`/admin/collections/${id}`, { method: "PATCH", body: { what: "allow" } }), reload()),
-                "link",
-              ),
+          ...flow(
+            [t("adm.cols.barred")],
+            has.mayAllow === false
+              ? t("adm.cols.barred.owner")
+              : act(
+                  t("adm.cols.allow"),
+                  null,
+                  async () => (await call(`/admin/collections/${id}`, { method: "PATCH", body: { what: "allow" } }), reload()),
+                  "link",
+                ),
+          ),
         )
       : has?.hidden
         ? h(
             "p",
             { class: "cur__warn" },
-            "Hidden because several people reported it. ",
-            h("a", { class: "link", href: "#discover/collections" }, "Decide about it"),
+            ...flow(
+              t("adm.cols.hidden"),
+              h("a", { class: "link", href: ALL }, t("adm.cols.decide")),
+            ),
           )
         : null;
     // what the owner or another admin made is theirs: only to look at
@@ -196,7 +223,10 @@ export function collections({ call, me, reload, counted }) {
         h(
           "p",
           { class: "cur__warn" },
-          `${has.off ? "It was taken down. " : ""}An admin made this one. Only they and the owner can change it.`,
+          flow(
+            has.off && t("adm.cols.down"),
+            t("adm.cols.look"),
+          ),
         ),
         place,
       );
@@ -232,7 +262,7 @@ export function collections({ call, me, reload, counted }) {
       { class: "wk__one", href: `#discover/collections/${one.id}` },
       h("span", { class: "colrow__pic" }, smallOf(one) ? pic(smallOf(one)) : null),
       h("strong", {}, one.title),
-      h("small", {}, [star ? "Highlighted" : "", KIND[one.kind], one.by ? `by ${one.by.name}` : ""].filter(Boolean).join(", ")),
+      h("small", {}, commas([star && STAR, KIND[one.kind], byline(one)])),
     );
   let shown = 6;
   async function weeks(box) {
@@ -240,17 +270,22 @@ export function collections({ call, me, reload, counted }) {
     await known(got.collections.flatMap((one) => one.first));
     const rows = (week) => [...week.chosen, ...week.drawn.filter((id) => !week.chosen.includes(id))].map(byId).filter(Boolean);
     const plan = (week) =>
-      act(week.special ? "Change" : "Choose collections", null, (e) => void planning(week), "btn btn--sm", spanOf(week.week));
+      saying(
+        act(week.special ? t("adm.week.change") : t("adm.week.choose"), null, () => void planning(week), "btn btn--sm"),
+        week.special
+          ? t("adm.week.changeOne", spanOf(week.week))
+          : t("adm.week.chooseOne", spanOf(week.week)),
+      );
     const random = (week) =>
       act(
-        "Back to random",
+        RANDOM,
         null,
         async () => {
           if (
             await ask({
-              title: `Make ${spanOf(week.week)} a normal week again?`,
-              body: "The collections you chose are removed, and this week's are picked at random like every other week.",
-              yes: "Back to random",
+              title: t("adm.week.random.title", spanOf(week.week)),
+              body: t("adm.week.random.body"),
+              yes: RANDOM,
               act: async () => {
                 await call(`/admin/weeks/${week.week}`, { method: "DELETE" });
                 plans.delete(week.week);
@@ -273,8 +308,8 @@ export function collections({ call, me, reload, counted }) {
           "div",
           { class: "wk__top" },
           h("strong", {}, spanOf(week.week)),
-          plans.has(week.week) ? h("span", { class: "tag tag--wait" }, "Not saved") : null,
-          h("span", { class: "muted" }, week.special ? week.title || `${week.chosen.length} chosen` : "Random"),
+          plans.has(week.week) ? h("span", { class: "tag tag--wait" }, UNSAVED) : null,
+          h("span", { class: "muted" }, week.special ? week.title || chosenOf(week.chosen.length) : t("adm.week.isRandom")),
           h("span", { class: "wk__go" }, week.special ? random(week) : null, plan(week)),
         ),
         week.special ? h("div", { class: "wk__all" }, ...rows(week).map((one) => thumb(one, one.id === week.star))) : null,
@@ -283,7 +318,7 @@ export function collections({ call, me, reload, counted }) {
       more = h("div", { class: "posters__foot" });
     const draw = () => {
       list.replaceChildren(...later.filter((week, i) => i < shown || week.special).map(line_));
-      more.replaceChildren(...(shown < later.length ? [act("Show later weeks", null, () => ((shown = 99), draw()))] : []));
+      more.replaceChildren(...(shown < later.length ? [act(t("adm.week.later"), null, () => ((shown = 99), draw()))] : []));
     };
     draw();
     box.replaceChildren(
@@ -294,16 +329,16 @@ export function collections({ call, me, reload, counted }) {
           h(
             "div",
             { class: "card__bar" },
-            h("h2", {}, "This week"),
-            plans.has(now.week) ? h("span", { class: "tag tag--wait" }, "Not saved") : null,
+            h("h2", {}, t("adm.week.this")),
+            plans.has(now.week) ? h("span", { class: "tag tag--wait" }, UNSAVED) : null,
             now.special
               ? random(now)
-              : act("Pick others", null, async () => {
+              : act(OTHERS, null, async () => {
                   if (
                     await ask({
-                      title: "Pick other collections for this week?",
-                      body: "New ones are picked at random now. Launchers show them within a day.",
-                      yes: "Pick others",
+                      title: t("adm.week.others.title"),
+                      body: t("adm.week.others.body"),
+                      yes: OTHERS,
                       act: () => call(`/admin/weeks/${now.week}/draw`, { method: "POST" }),
                     })
                   )
@@ -314,13 +349,13 @@ export function collections({ call, me, reload, counted }) {
           h(
             "p",
             { class: "muted fine" },
-            `${spanOf(now.week)}. ${now.special ? `${now.title || "A special week"}, with collections an admin chose${now.fill ? ", and the rest picked at random" : ""}.` : "Picked at random. None repeats until all the others have been shown."}`,
+            t("adm.week.about", spanOf(now.week), aboutWeek(now)),
           ),
           h("div", { class: "wk__all" }, ...rows(now).map((one) => thumb(one, one.id === now.star))),
         ),
         card(
-          "Coming weeks",
-          "Every Monday brings new collections. For a holiday or an event, choose them yourself, as far ahead as you like.",
+          t("adm.week.coming"),
+          t("adm.week.coming.about"),
           list,
           more,
         ),
@@ -328,7 +363,7 @@ export function collections({ call, me, reload, counted }) {
           ? h(
               "details",
               { class: "card wk__last" },
-              h("summary", {}, "Last week"),
+              h("summary", {}, t("adm.week.last")),
               h("div", { class: "wk__all" }, ...rows(last).map((one) => thumb(one, one.id === last.star))),
             )
           : null,
@@ -341,14 +376,14 @@ export function collections({ call, me, reload, counted }) {
       const some = (ids) => ids.map((id) => live.find((one) => one.id === id)).filter(Boolean);
       const chosen = some(week.chosen);
       let star = week.star;
-      const name = h("input", { class: "field", maxlength: 60, autocomplete: "off", placeholder: "Halloween" }),
-        text = h("input", { class: "field", maxlength: 200, autocomplete: "off", placeholder: "One sentence under the heading" }),
+      const name = h("input", { class: "field", maxlength: 60, autocomplete: "off", placeholder: t("adm.week.nameHint") }),
+        text = h("input", { class: "field", maxlength: 200, autocomplete: "off", placeholder: t("adm.week.textHint") }),
         fill = h("button", {
           class: "switch",
           type: "button",
           role: "switch",
           "aria-checked": String(week.fill),
-          "aria-label": "Add random ones",
+          "aria-label": FILL,
         }),
         said = h("p", { class: "note-line is-bad", role: "alert" }),
         list = h("ol", { class: "cur__items" });
@@ -360,8 +395,8 @@ export function collections({ call, me, reload, counted }) {
         find = h("input", {
           class: "field",
           type: "search",
-          placeholder: "Search by name or curator",
-          "aria-label": "Search the collections",
+          placeholder: t("adm.week.search"),
+          "aria-label": t("adm.week.searchLong"),
           autocomplete: "off",
         });
       const row = (one) => {
@@ -369,7 +404,7 @@ export function collections({ call, me, reload, counted }) {
         const b = h(
           "button",
           { type: "button", class: "btn btn--sm btn--ghost wk__star", "aria-pressed": String(star === one.id) },
-          star === one.id ? "Highlighted" : "Highlight",
+          star === one.id ? STAR : t("adm.week.highlight"),
         );
         b.addEventListener("click", () => ((star = star === one.id ? "" : one.id), draw()));
         li.append(
@@ -379,15 +414,17 @@ export function collections({ call, me, reload, counted }) {
             "div",
             { class: "cur__one" },
             h("strong", {}, one.title),
-            h("small", {}, [KIND[one.kind], one.by && `by ${one.by.name}`].filter(Boolean).join(", ")),
+            h("small", {}, commas([KIND[one.kind], byline(one)])),
           ),
           b,
-          act(
-            "Remove",
-            null,
-            () => (chosen.splice(chosen.indexOf(one), 1), star === one.id && (star = ""), draw()),
-            "btn btn--sm btn--ghost",
-            one.title,
+          saying(
+            act(
+              REMOVE,
+              null,
+              () => (chosen.splice(chosen.indexOf(one), 1), star === one.id && (star = ""), draw()),
+              "btn btn--sm btn--ghost",
+            ),
+            t("adm.removeOne", one.title),
           ),
         );
         return li;
@@ -418,8 +455,8 @@ export function collections({ call, me, reload, counted }) {
       fill.addEventListener("click", keep);
       const many = h("strong", { role: "status" });
       const draw = () => {
-        list.replaceChildren(...(chosen.length ? chosen.map(row) : [h("li", { class: "muted fine" }, "Nothing yet. Add some below.")]));
-        many.textContent = `${chosen.length} chosen`;
+        list.replaceChildren(...(chosen.length ? chosen.map(row) : [h("li", { class: "muted fine" }, t("adm.week.empty"))]));
+        many.textContent = chosenOf(chosen.length);
         said.textContent = "";
         keep();
         const q = find.value.trim().toLowerCase();
@@ -430,20 +467,20 @@ export function collections({ call, me, reload, counted }) {
           ...rest.slice(0, 24).map((one) =>
             poster(one, {
               tag: "button",
-              props: { type: "button", "aria-label": `Add ${one.title}`, onclick: () => (chosen.push(one), draw()) },
-              note: h("span", { class: "poster__add", "aria-hidden": "true" }, icon(plus), "Add"),
+              props: { type: "button", "aria-label": t("adm.week.addOne", one.title), onclick: () => (chosen.push(one), draw()) },
+              note: h("span", { class: "poster__add", "aria-hidden": "true" }, icon(plus), t("adm.week.add")),
             }),
           ),
-          ...(rest.length ? [] : [h("p", { class: "empty" }, "No others.")]),
+          ...(rest.length ? [] : [h("p", { class: "empty" }, t("adm.week.noOthers"))]),
         );
       };
       find.addEventListener("input", draw);
       draw();
       const save = act(
-        "Save this week",
+        t("adm.week.save"),
         null,
         async () => {
-          if (!chosen.length) return void (said.textContent = "Choose at least one collection.");
+          if (!chosen.length) return void (said.textContent = t("adm.week.least"));
           try {
             await call(`/admin/weeks/${week.week}`, {
               method: "PUT",
@@ -466,7 +503,7 @@ export function collections({ call, me, reload, counted }) {
         "btn btn--primary",
       );
       const field = (label, input) => h("label", { class: "cur__field" }, h("span", {}, label), input);
-      const heading = h("h2", { tabindex: "-1" }, `Special week, ${spanOf(week.week)}`);
+      const heading = h("h2", { tabindex: "-1" }, t("adm.week.special", spanOf(week.week)));
       box.replaceChildren(
         h(
           "section",
@@ -475,33 +512,38 @@ export function collections({ call, me, reload, counted }) {
           h(
             "p",
             {},
-            "The name is shown above the collections on Discover, the same in every language. Leave it empty for the normal heading.",
+            t("adm.week.name.about"),
           ),
-          field("Name of the week", name),
-          field("Text", text),
-          h("h3", { class: "wk__h" }, "Chosen"),
+          field(t("adm.week.name"), name),
+          field(t("adm.week.text"), text),
+          h("h3", { class: "wk__h" }, t("adm.week.chosen.title")),
           list,
-          h("p", { class: "muted fine" }, "The highlighted one comes first and largest, on the page of every kind."),
+          h("p", { class: "muted fine" }, t("adm.week.star.about")),
           h(
             "div",
             { class: "opt" },
-            h("div", {}, h("strong", {}, "Add random ones"), h("span", {}, "Fills what is left with collections picked at random.")),
+            h("div", {}, h("strong", {}, FILL), h("span", {}, t("adm.week.fill.about"))),
             fill,
           ),
         ),
-        h("section", { class: "card" }, h("h2", {}, "Add collections"), h("div", { class: "cols__find" }, find), grid),
+        h("section", { class: "card" }, h("h2", {}, t("adm.week.add.title")), h("div", { class: "cols__find" }, find), grid),
         h(
           "div",
           { class: "cur__bar wk__bar" },
           many,
           said,
           act(
-            "Cancel",
+            t("adm.cancel"),
             null,
             async () => {
               if (
                 was === has() ||
-                (await ask({ title: "Discard your changes?", body: "What you chose for this week is lost.", yes: "Discard", danger: true }))
+                (await ask({
+                  title: t("adm.week.discard"),
+                  body: t("adm.week.discard.body"),
+                  yes: t("adm.week.discard.yes"),
+                  danger: true,
+                }))
               ) {
                 plans.delete(week.week);
                 weeks(box);

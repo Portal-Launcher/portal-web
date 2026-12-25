@@ -1,4 +1,6 @@
 // What the charts share: SVG elements, and one tooltip per plot that follows the pointer or keyboard focus.
+import { t } from "./_say.js";
+
 const NS = "http://www.w3.org/2000/svg";
 export function svg(tag, attrs = {}, ...kids) {
   const e = document.createElementNS(NS, tag);
@@ -41,32 +43,37 @@ export function rove(chart, marks, { across = 1, down = 0 } = {}) {
 // The same two lines are the mark's name, for a screen reader moving through the chart.
 export function tip(box, mark, text) {
   mark.setAttribute("role", "img");
-  mark.setAttribute("aria-label", text().filter(Boolean).join(": "));
+  mark.setAttribute(
+    "aria-label",
+    text()
+      .filter(Boolean)
+      .reduce((a, b) => t("adm.colon", a, b)),
+  );
   const on = () => {
-    let t = box.querySelector(".tip");
-    if (!t) {
-      t = document.createElement("div");
-      t.className = "tip";
-      t.setAttribute("role", "status");
-      box.append(t);
+    let shown = box.querySelector(".tip");
+    if (!shown) {
+      shown = document.createElement("div");
+      shown.className = "tip";
+      shown.setAttribute("role", "status");
+      box.append(shown);
     }
     const [title, detail] = text(),
       b = document.createElement("b"),
       s = document.createElement("span");
     b.textContent = title;
     s.textContent = detail ?? "";
-    t.replaceChildren(b, s);
+    shown.replaceChildren(b, s);
     const m = mark.getBoundingClientRect(),
       r = box.getBoundingClientRect(),
-      half = t.offsetWidth / 2;
-    t.style.left = Math.min(r.width - half, Math.max(half, m.left + m.width / 2 - r.left)) + "px";
-    t.style.top = m.top - r.top + "px";
-    t.hidden = false;
+      half = shown.offsetWidth / 2;
+    shown.style.left = Math.min(r.width - half, Math.max(half, m.left + m.width / 2 - r.left)) + "px";
+    shown.style.top = m.top - r.top + "px";
+    shown.hidden = false;
     mark.classList.add("is-on");
   };
   const off = () => {
-    const t = box.querySelector(".tip");
-    if (t) t.hidden = true;
+    const shown = box.querySelector(".tip");
+    if (shown) shown.hidden = true;
     mark.classList.remove("is-on");
   };
   mark.addEventListener("pointerenter", on);
@@ -84,36 +91,36 @@ export function table(caption, heads, rows) {
     for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
     return e;
   };
-  const t = document.createElement("table"),
+  const all = document.createElement("table"),
     head = document.createElement("tr"),
     body = document.createElement("tbody");
-  t.append(el("caption", caption));
+  all.append(el("caption", caption));
   head.append(...heads.map((x) => el("th", x, { scope: "col" })));
-  t.createTHead().append(head);
+  all.createTHead().append(head);
   for (const r of rows) {
     const tr = document.createElement("tr");
     tr.append(el("th", r[0], { scope: "row" }), ...r.slice(1).map((c) => el("td", c)));
     body.append(tr);
   }
-  t.append(body);
+  all.append(body);
   // hidden by its wrapper, not by itself: some browsers stop treating a table as one when its own display changes
   const wrap = document.createElement("div"),
     b = document.createElement("button"),
-    all = document.createDocumentFragment();
+    out = document.createDocumentFragment();
   wrap.className = "sr";
-  wrap.append(t);
+  wrap.append(all);
   b.type = "button";
   b.className = "link plot__as";
-  b.textContent = "Show as a table";
+  b.textContent = t("adm.plot.show");
   b.setAttribute("aria-expanded", "false");
   b.addEventListener("click", () => {
     const shown = wrap.classList.toggle("plot__table");
     wrap.classList.toggle("sr", !shown);
     b.setAttribute("aria-expanded", String(shown));
-    b.textContent = shown ? "Hide the table" : "Show as a table";
+    b.textContent = shown ? t("adm.plot.hide") : t("adm.plot.show");
   });
-  all.append(b, wrap);
-  return all;
+  out.append(b, wrap);
+  return out;
 }
 
 // A line over days with a crosshair. rows: [{label, value}]. One measure, one axis.
