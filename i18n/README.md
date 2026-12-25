@@ -30,7 +30,7 @@ Folders are named by the language's `code` (`de`, `pt_BR`, `zh_CN`). Addresses u
 6. Use the glossary for your language, `i18n/glossary/<code>.json` in the launcher's repository, and the launcher's own words for anything it names (a button, a page, a setting): `grep -A1 '<source>Find the mod that breaks it</source>' i18n/launcher/<code>.ts` in the launcher's repository. The launcher, its installer and the site say the same thing the same way.
 7. A translated privacy page starts its body with a `<p class="legal-note">` that says the English is the one that applies. The build puts it at the head of the page, and writes one from `privacy.english` in site.json if it is missing.
 
-The changelog's release notes come from GitHub in English. A translated changelog shows them as they are, under a line that says so, and with `lang="en"` for screen readers. The sign-in, connecting an account, account, year in Portal, admin, invite and status pages and the guide to finding what broke a modpack are English only: their scripts, or the server, write whole English sentences into them.
+The changelog's release notes come from GitHub in English. A translated changelog shows them as they are, under a line that says so, and with `lang="en"` for screen readers. The year in Portal, invite and status pages and the guide to finding what broke a modpack are English only: their scripts, or the server, write whole English sentences into them.
 
 ## The shared words: site.json
 
@@ -44,6 +44,14 @@ The changelog's release notes come from GitHub in English. A translated changelo
 - `pal.themeWords` and `pal.soundWords` are what people type to find an action in the search box. Give the words people in your language would type, and keep the English ones too.
 - `lang.later` is shown in your language beside your language's name, on pages that are not in your language yet.
 - `ld.*` are what search engines and answer engines read about Portal: say exactly what the English says.
+
+## The account and admin pages: account.json and admin.json
+
+These pages are the English ones with other words in them, so they are translated by their word file alone: `account.json` for signing in, connecting an account and the account pages, `admin.json` for the admin page. Their keys work as those of site.json do, and `i18n/en_US/account.notes.md` says where a word stands and what goes into `%1` where the word itself does not.
+
+- What the account service answers comes in English. `src/js/_answers.js` looks each sentence up and says it in the page's language, `src/js/_capes.js` does the same for what a cape was for. A new sentence in the service needs a line there and a key.
+- What players write (names, descriptions, comments, reviews, collections) stays as they wrote it.
+- `test/i18n.test.mjs` finds English written straight into a script. `MARK_WORDS=1 npm run demo` puts ⟦⟧ around every word that comes from a word file, so what is left over shows on the page.
 
 ## Checking
 
