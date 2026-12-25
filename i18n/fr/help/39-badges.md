@@ -1,4 +1,4 @@
-source: 88af88f2
+source: 04d954f5
 title: Tous les badges, et comment les obtenir
 section: Comptes et amis
 description: Tous les badges de Portal, à quoi sert chacun, ceux que vous pouvez gagner, ceux que seule l’équipe de Portal donne, et comment choisir ceux de votre profil.
@@ -13,6 +13,7 @@ Les badges montrent ce que quelqu’un a fait. On ne peut ni les acheter, ni les
 | --- | --- | --- | --- |
 | ![Faire tourner le badge Soutien de la première heure](badge:early) | Soutien de la première heure | L’un des premiers joueurs sur Portal. | Rejoignez Portal tant qu’il est nouveau. Une fois cette période passée, aucun nouveau venu ne pourra l’obtenir, et cette page le dira. |
 | ![Faire tourner le badge Créateur](badge:creator) | Créateur | Crée des mods ou des packs pour les autres joueurs. | Ayez sur Modrinth un mod ou un pack à plus de 10 000 téléchargements, et associez ce compte Modrinth à Portal. Ouvrez ensuite vos badges et appuyez sur le bouton à côté de Créateur. |
+| ![Faire tourner le badge Noël 2026](badge:christmas) | Noël 2026 | A ouvert Portal le jour de Noël 2026. | Il a été donné à tous ceux qui ont ouvert Portal le 25 décembre 2026, à l’heure de New York. Plus personne ne peut l’obtenir. |
 
 ## Donnés par l’équipe de Portal
 
