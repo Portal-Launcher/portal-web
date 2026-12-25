@@ -1,4 +1,4 @@
-source: 4b413c3b
+source: 046a014f
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -81,7 +81,7 @@ Portal enregistre chaque nouveau skin que vous portez : ceux d’avant peuvent d
 
 Vos capes viennent de Minecraft lui-même. Portez-en une une fois pendant que vous jouez avec Portal, et elle est ajoutée à votre profil. Chaque cape indique son nom et pourquoi elle a été donnée. Pour les joueurs qui n’utilisent pas Portal, on voit les capes avec lesquelles ils ont été vus.
 
-Mojang ne partage plus les anciens noms, Portal tient donc sa propre liste : il ajoute un nom quand il voit un joueur en changer. Les plus anciens peuvent manquer. Chaque nom indique le jour où le joueur l’a pris, quand Portal le connaît. Une date peut aussi être postérieure au changement. Pour masquer l’un des vôtres, cliquez sur **Masquer** à côté, dans votre **Garde-robe**. **Chercher sur NameMC** ouvre une page dans votre navigateur, et NameMC sait alors quel joueur vous avez cherché. Portal lui-même ne demande rien à NameMC.
+Mojang ne partage plus les anciens noms, Portal tient donc sa propre liste : il ajoute un nom quand il voit un joueur en changer. Les plus anciens peuvent manquer. Chaque nom indique le jour où le joueur l’a pris, quand Portal le connaît. Une date peut aussi être postérieure au changement. Les noms d’avant viennent de [Crafty](https://crafty.gg). Pour masquer l’un des vôtres, cliquez sur **Masquer** à côté, dans votre **Garde-robe**. **Chercher sur NameMC** ouvre une page dans votre navigateur, et NameMC sait alors quel joueur vous avez cherché. Portal lui-même ne demande rien à NameMC.
 
 ## Commentaires
 

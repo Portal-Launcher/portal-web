@@ -1,4 +1,4 @@
-source: 4b413c3b
+source: 046a014f
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -81,7 +81,7 @@ Portal speichert jeden neuen Skin, den du trägst, daher können Skins aus der Z
 
 Deine Umhänge kommen von Minecraft selbst. Trag einen einmal, während du mit Portal spielst, dann wird er zu deinem Profil hinzugefügt. Bei jedem Umhang steht, wie er heißt und wofür es ihn gab. Bei Spielern, die Portal nicht benutzen, siehst du die Umhänge, die an ihnen gesehen wurden.
 
-Mojang gibt alte Namen nicht mehr weiter, daher führt Portal eine eigene Liste: Es fügt einen Namen hinzu, wenn es sieht, dass ein Spieler ihn ändert. Ältere können fehlen. Bei jedem Namen steht der Tag, an dem der Spieler zu ihm gewechselt ist, soweit Portal ihn kennt. Ein Datum kann auch später sein als der Wechsel. Um einen eigenen zu verbergen, klick daneben in deiner **Garderobe** auf **Ausblenden**. **Auf NameMC nachsehen** öffnet eine Seite in deinem Browser, und NameMC weiß dann, welchen Spieler du nachgesehen hast. Portal selbst fragt NameMC nichts.
+Mojang gibt alte Namen nicht mehr weiter, daher führt Portal eine eigene Liste: Es fügt einen Namen hinzu, wenn es sieht, dass ein Spieler ihn ändert. Ältere können fehlen. Bei jedem Namen steht der Tag, an dem der Spieler zu ihm gewechselt ist, soweit Portal ihn kennt. Ein Datum kann auch später sein als der Wechsel. Namen aus der Zeit davor kommen von [Crafty](https://crafty.gg). Um einen eigenen zu verbergen, klick daneben in deiner **Garderobe** auf **Ausblenden**. **Auf NameMC nachsehen** öffnet eine Seite in deinem Browser, und NameMC weiß dann, welchen Spieler du nachgesehen hast. Portal selbst fragt NameMC nichts.
 
 ## Kommentare
 
