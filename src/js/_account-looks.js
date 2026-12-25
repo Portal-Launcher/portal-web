@@ -55,10 +55,11 @@ export function worn(skin, rough) {
 }
 /**
  * Everything they wore. A press puts it on the figure at the top. `figure()`: who stands there, `api`, `note(text)`,
- * `id`: whose it is.
+ * `id`: whose it is, `as`: seen as somebody else.
  */
-export function wardrobe(p, { self, figure, api, note, id }) {
-  const rough = !self && p.relation === "none",
+export function wardrobe(p, { self, as = "", figure, api, note, id }) {
+  // strangers get the month of a skin, not the day
+  const rough = as === "everyone" || (!self && p.relation === "none"),
     whose = self ? "Your" : "Their",
     all = [],
     said = h("div", { class: "looks__say", role: "status" });
@@ -84,7 +85,7 @@ export function wardrobe(p, { self, figure, api, note, id }) {
         "look",
         `${now ? "The skin they wear now" : `A skin, ${when}`}: put it on the figure`,
         bust({ skin: skin.hash, slim: skin.slim }),
-        h("span", {}, now ? "Now" : when, skin.hidden ? h("small", {}, "Only you see it") : null),
+        h("span", {}, now ? "Now" : when, skin.hidden || skin.off ? h("small", {}, "Only you see it") : null),
       );
     b.addEventListener("click", () =>
       toggle(b, (on) => {
@@ -117,6 +118,32 @@ export function wardrobe(p, { self, figure, api, note, id }) {
     );
     return b;
   });
+  // each with the day they changed to it, and yours with a way to hide it from everybody else
+  const names = h("ul", { class: "names" });
+  const line = (n) => {
+    const li = named(n);
+    if (self && !as) {
+      const b = press(
+        n.off ? "Show" : "Hide",
+        async () => {
+          try {
+            await api("/people/me", { method: "PATCH", body: { [n.off ? "showName" : "hideName"]: n.name } });
+          } catch (e) {
+            return note(e.message);
+          }
+          n.off = !n.off;
+          const next = line(n);
+          li.replaceWith(next);
+          next.querySelector("button").focus();
+        },
+        "btn btn--sm btn--quiet",
+      );
+      b.setAttribute("aria-label", `${n.off ? "Show" : "Hide"} ${n.name}`);
+      li.append(b);
+    }
+    return li;
+  };
+  names.append(...(p.names ?? []).map(line));
   const capeSaid = h("p", { class: "capes__say", role: "status" }),
     capes = (p.capes ?? []).map((c) => {
       const b = button(
@@ -128,9 +155,7 @@ export function wardrobe(p, { self, figure, api, note, id }) {
       b.addEventListener("click", () =>
         toggle(b, (on) => {
           figure()?.cape(on ? c.hash : "");
-          capeSaid.textContent = on
-            ? `${c.name || "Unknown cape"}${c.about ? `. ${c.about}` : ""}`
-            : "";
+          capeSaid.textContent = on ? `${c.name || "Unknown cape"}${c.about ? `. ${c.about}` : ""}` : "";
         }),
       );
       return b;
@@ -144,23 +169,23 @@ export function wardrobe(p, { self, figure, api, note, id }) {
       p.names?.length
         ? part(
             "Previous names",
-            h(
-              "ul",
-              { class: "names" },
-              p.names.map((n) =>
-                h(
-                  "li",
-                  {},
-                  h("strong", { class: "as-written" }, n.name),
-                  h("small", {}, n.until ? `until ${rough ? monthOf(n.until) : dayOf(n.until)}` : "Date unknown"),
-                ),
-              ),
-            ),
+            names,
+            self && !as ? h("p", { class: "book__how" }, "Everyone can see your previous names, except the ones you hide.") : null,
           )
         : null,
     ),
   ].filter((one) => one?.childElementCount);
 }
+/** A previous name and the day they changed to it. */
+const named = (n) =>
+  h(
+    "li",
+    { class: n.off ? "is-off" : null },
+    h("strong", { class: "as-written" }, n.name),
+    n.off ? h("small", {}, "Hidden") : n.since ? h("small", {}, dayOf(n.since)) : null,
+  );
+/** Their previous names, to read, on the first page of a profile. They are hidden and shown in the wardrobe. */
+export const namesOf = (p) => (p.names?.length ? part("Previous names", h("ul", { class: "names" }, p.names.map(named))) : null);
 /** Portal's own staff, whom nobody reports. */
 export const isStaff = (who) => (who.badges ?? []).some((one) => (one.id ?? one) === "staff");
 export const hasWardrobe = (p) => !!(p.skins?.length || p.capes?.length || p.names?.length);

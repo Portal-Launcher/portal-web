@@ -137,7 +137,7 @@ export const badgeOf = (id, n) => {
   const years = id === "years" && n > 0 && { name: `${n} ${n === 1 ? "year" : "years"} on Portal`, says: "One candle for every year." };
   return { known: true, art: id, ...BADGES[id], ...years };
 };
-/** The parts of a profile, each with a choice of its own of who sees it. */
+/** The parts of a profile, each with a choice of its own of who sees it. Names, skins and capes have none: everybody sees them. */
 export const PARTS = {
   name: "Name and pronouns",
   words: "Description",
@@ -146,9 +146,6 @@ export const PARTS = {
   hours: "Hours",
   stats: "First times and top statistics",
   packs: "What you play",
-  skins: "Skins you wore",
-  capes: "Capes",
-  names: "Previous names",
   friends: "Friends",
   followers: "Followers",
   following: "Following",

@@ -1,4 +1,4 @@
-source: 1b1fb61f
+source: fea98699
 title: Die Garderobe
 seo: Die Garderobe: Skins, Umhänge, Outfits - Portal Launcher
 section: Mach es zu deinem
@@ -33,7 +33,7 @@ Ein Outfit ist ein Skin und ein Umhang, unter einem Namen gespeichert. Ein Outfi
 
 Portal merkt sich ab jetzt jeden Skin, den es an deinen Konten sieht, damit du zurückscrollen und einen alten wieder tragen kannst. **Auf diesem PC suchen** findet ältere.
 
-Diese Liste bleibt auf deinem PC. Die Skins in deinem Profil sind eine eigene Liste, und du entscheidest, wer sie sieht.
+Diese Liste bleibt auf deinem PC. Die Skins in deinem Profil sind eine eigene Liste. Alle können sie sehen, außer den Skins, die du ausblendest.
 
 ## Farben und Design
 

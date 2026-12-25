@@ -1,4 +1,4 @@
-source: 9aa20627
+source: ffab2758
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -7,7 +7,7 @@ needs: accounts
 ---
 Klick unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um dein Profil zu sehen. Klick irgendwo in Portal auf das Gesicht oder den Namen von jemand anderem, um dessen Profil zu sehen.
 
-Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Du siehst auch die Namen, Skins und Umhänge von früher, soweit Portal sie kennt. Portal speichert jede Änderung, die es sieht, ab dem ersten Mal, dass jemand diesen Spieler ansieht. Mitglieder von Portal wählen selbst, wer ihre sieht. Auf dieser Website findest du dein eigenes Profil auf [deiner Kontoseite](/account).
+Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Du siehst auch die Namen, Skins und Umhänge von früher, soweit Portal sie kennt. Portal speichert jede Änderung, die es sieht, ab dem ersten Mal, dass jemand diesen Spieler ansieht. Alle können sie sehen, aber wer Portal benutzt, kann einzelne eigene Namen und Skins ausblenden. Auf dieser Website findest du dein eigenes Profil auf [deiner Kontoseite](/account).
 
 Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Paketen und Premieren und **Bewertungen**. Leere Tabs werden nicht angezeigt.
 
@@ -39,7 +39,7 @@ Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich do
 
 ## Wer es sehen kann
 
-Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht** (auf der Website **Who sees your profile**): alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst.
+Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht** (auf der Website **Who sees your profile**): alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
 
 Was du verbirgst, ist überall verborgen: Ein Freund kann es nicht aus einem Vergleich, einer Zahl oder einer Liste gemeinsamer Freunde herausfinden. Wenn du dein Portal-Konto löschst und später zurückkommst, fragt Portal noch einmal.
 
@@ -75,13 +75,13 @@ Die **Garderobe** in einem Profil zeigt die Skins, in denen jemand gesehen wurde
 - **Anziehen**: ändert den Skin in deinem Minecraft-Konto. Der Skin, den du vorher hattest, bleibt in deiner Garderobe
 - **Speichern**: legt eine Kopie in [deine eigene Garderobe](/help/wardrobe)
 
-Portal speichert jeden neuen Skin, den du trägst, deshalb können Skins aus der Zeit vor Portal fehlen. **Ältere Skins hinzufügen** listet die auf, die dein PC sich gemerkt hat, und du wählst aus, welche in dein Profil kommen. Du kannst jeden Skin daraus löschen. **Skins** (auf dieser Website **Skins you wore**) unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer sie sieht. Bei **Nur du** speichert Portal keine neuen mehr.
+Portal speichert jeden neuen Skin, den du trägst, daher können Skins aus der Zeit davor fehlen. **Ältere Skins hinzufügen** zeigt dir die, an die sich dein PC erinnert, und du wählst, welche in dein Profil kommen. Alle können sie sehen. Um einen älteren zu verbergen, klick ihn an und wähl **Ausblenden**: Ab dann siehst nur du ihn. **Anzeigen** holt ihn zurück.
 
 ## Umhänge und Namen
 
 Deine Umhänge kommen von Minecraft selbst. Trag einen einmal, während du mit Portal spielst, dann wird er zu deinem Profil hinzugefügt. Bei jedem Umhang steht, wie er heißt und wofür es ihn gab. Bei Spielern, die Portal nicht benutzen, siehst du die Umhänge, die an ihnen gesehen wurden.
 
-Mojang gibt alte Namen nicht mehr weiter, daher führt Portal eine eigene Liste: Es fügt einen Namen hinzu, wenn es sieht, dass ein Spieler ihn ändert. Ältere können fehlen. **Auf NameMC nachsehen** öffnet eine Seite in deinem Browser, und NameMC weiß dann, welchen Spieler du nachgesehen hast. Portal selbst fragt NameMC nichts.
+Mojang gibt alte Namen nicht mehr weiter, daher führt Portal eine eigene Liste: Es fügt einen Namen hinzu, wenn es sieht, dass ein Spieler ihn ändert. Ältere können fehlen. Bei jedem Namen steht der Tag, an dem der Spieler zu ihm gewechselt ist, soweit Portal ihn kennt. Um einen eigenen zu verbergen, klick daneben in deiner **Garderobe** auf **Ausblenden**. **Auf NameMC nachsehen** öffnet eine Seite in deinem Browser, und NameMC weiß dann, welchen Spieler du nachgesehen hast. Portal selbst fragt NameMC nichts.
 
 ## Kommentare
 

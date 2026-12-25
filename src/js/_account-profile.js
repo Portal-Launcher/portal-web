@@ -13,7 +13,7 @@ import { face } from "./_face.js";
 import { bust, stand } from "./_figure.js";
 import { thing } from "./_badges.js";
 import { editor } from "./_account-edit.js";
-import { complain, guestbook, hasWardrobe, isStaff, reviews, wardrobe } from "./_account-looks.js";
+import { complain, guestbook, hasWardrobe, isStaff, namesOf, reviews, wardrobe } from "./_account-looks.js";
 import { known as learnt, learn, poster } from "./_poster.js";
 import { packs as lookUp, pic } from "./_packs.js";
 import { FIRSTS, SCENES, dayOf, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
@@ -48,19 +48,10 @@ function about(p, self) {
             ` ${n[key] === 1 ? word : many}`,
           ),
     rows = [
-      [
-        one("friends", "friend", "friends", "#friends"),
-        one("followers", "follower", "followers", "#friends"),
-      ],
+      [one("friends", "friend", "friends", "#friends"), one("followers", "follower", "followers", "#friends")],
       [
         p.place
-          ? h(
-              "span",
-              { class: "about__fact" },
-              icon(pin),
-              h("span", { class: "sr" }, "Location: "),
-              h("span", { dir: "auto" }, p.place),
-            )
+          ? h("span", { class: "about__fact" }, icon(pin), h("span", { class: "sr" }, "Location: "), h("span", { dir: "auto" }, p.place))
           : null,
         p.joined ? h("span", { class: "about__fact" }, icon(since), `On Portal since ${monthOf(p.joined)}`) : null,
       ],
@@ -484,7 +475,8 @@ export function profiles(box, use) {
           ...first,
           empty,
           said,
-          u.as === "everyone" ? null : guestbook(p, { ...u, api, note, id, fresh: u.self && !u.as ? (mine?.newLines ?? 0) : 0 }),
+          u.shut || u.as === "everyone" ? null : guestbook(p, { ...u, api, note, id, fresh: u.self && !u.as ? (mine?.newLines ?? 0) : 0 }),
+          names,
           ...last,
         ];
       },
@@ -504,6 +496,7 @@ export function profiles(box, use) {
     };
     // comes in once it was asked for, without moving what is above it
     const said = h("div", {}),
+      names = h("div", {}),
       empty = h("div", { hidden: true });
     const there = () =>
       [
@@ -517,6 +510,8 @@ export function profiles(box, use) {
       if (!there().some(([k]) => k === to)) to = "overview";
       open = to;
       kept[to] ??= make[to]().filter(Boolean);
+      // one of them may have been hidden in the wardrobe since
+      if (to === "overview") names.replaceChildren(...[namesOf(p)].filter(Boolean));
       room.replaceChildren(...kept[to]);
       menu();
       if (pressed) history.replaceState(null, "", to === "overview" ? base : `${base}/${to}`);
@@ -540,6 +535,8 @@ export function profiles(box, use) {
     };
     const wanted = open;
     show(open);
+    // names, skins and capes are for everybody, also of a profile that is private otherwise. There is no more than that
+    if (u.shut) return [nav, room];
     // a service from before reviews has none to give
     api(`/people/${id}/reviews`).then(
       (got) => {
@@ -603,9 +600,7 @@ export function profiles(box, use) {
       shut ? null : p,
       goesBy(p),
       wordsIn(p),
-      you && !wrote(p) && !mine.muted
-        ? h("p", { class: "front__sub" }, "Add a description, a location and links to your accounts.")
-        : null,
+      you && !wrote(p) && !mine.muted ? h("p", { class: "front__sub" }, "Add a description, a location and links to your accounts.") : null,
       you ? h("div", { class: "front__acts" }, h("a", { class: "btn btn--lg", href: "#edit" }, icon(pencil), "Edit profile")) : null,
       you && mine.wordsHidden
         ? h(
@@ -618,13 +613,19 @@ export function profiles(box, use) {
     );
     // whoever stood here before goes at once, not once everything about you is in
     if (you) box.replaceChildren(top.el, body);
-    if (shut)
+    if (shut) {
+      const some = nothing(
+        as === "friend" ? "Your friends can't see your profile" : "Other people can't see your profile",
+        "They only see your name, skins, capes and previous names, and how many people follow you.",
+      );
       return body.replaceChildren(
-        nothing(
-          as === "friend" ? "Your friends can't see your profile" : "Other people can't see your profile",
-          "They only see how many people you follow and how many follow you. Your name and skin are always public in Minecraft.",
+        ...places(
+          { ...p, name: me.name },
+          { self: true, as, shut, figure: () => figures[0] },
+          { base: `#as/${as}`, open: place, front: () => ({ first: [some], last: [] }), note: use.note },
         ),
       );
+    }
     const u = { self: true, as, figure: () => figures[0] },
       start = you && !p.hours ? await year() : null;
     if (t !== turn) return;
@@ -641,9 +642,7 @@ export function profiles(box, use) {
       const bare =
         you || got.length || hasWardrobe(p)
           ? null
-          : nothing(
-              `${as === "friend" ? "Friends" : "Other people"} only see your name${p.badges?.length ? " and your badges" : ""}`,
-            );
+          : nothing(`${as === "friend" ? "Friends" : "Other people"} only see your name${p.badges?.length ? " and your badges" : ""}`);
       return { first, last: [], bare };
     };
     body.replaceChildren(
@@ -698,10 +697,7 @@ export function profiles(box, use) {
         YEAR ? h("a", { class: "link part__go", href: "/stats" }, "See your year") : null,
       );
     return me.prefs.stats
-      ? nothing(
-          "No statistics yet",
-          "Play Minecraft from Portal to see your hours, packs and first times here.",
-        )
+      ? nothing("No statistics yet", "Play Minecraft from Portal to see your hours, packs and first times here.")
       : nothing(
           "Play statistics are off",
           "Your hours, first times and top statistics come from them. ",
@@ -744,8 +740,16 @@ export function profiles(box, use) {
       top.show(null, h("div", { class: "front__acts" }, menu(one, friend, null)));
       const n = p.counts ?? {},
         numbers = n.followers ? `${count(n.followers)} ${n.followers === 1 ? "follower" : "followers"}.` : "";
+      const some = [
+        nothing(hasWardrobe(p) ? "Nothing else to show" : "No profile to show", "This player has a private profile or doesn't use Portal."),
+        numbers ? h("p", { class: "front__note" }, numbers) : null,
+      ].filter(Boolean);
       return void body.replaceChildren(
-        ...[nothing("No profile to show", "This player has a private profile or doesn't use Portal."), numbers ? h("p", { class: "front__note" }, numbers) : null].filter(Boolean),
+        ...places(
+          { ...p, name: one.name, relation: "none" },
+          { self: false, id, shut: true, figure: () => figures[0] },
+          { base: `#person/${id}`, open: place, front: () => ({ first: some, last: [] }), note: use.note },
+        ),
       );
     }
     const doing = friend && near?.state && near.state !== "offline" ? use.say(near) : null;
