@@ -735,9 +735,9 @@ export function profiles(box, use) {
     here = id;
     const my = ++turn,
       near = nearOf(id),
-      up = home("#friends", "Friends");
+      up = home("#friends", t("acc.c.part.friends"));
     clear();
-    box.replaceChildren(up, h("p", { class: "empty" }, "Getting their profile"));
+    box.replaceChildren(up, h("p", { class: "empty" }, t("acc.pro.gettingTheirs")));
     let p;
     try {
       p = (await api(`/people/${id}`)).profile;
@@ -750,7 +750,7 @@ export function profiles(box, use) {
       return;
     }
     if (my !== turn) return;
-    const one = { id, name: p.name ?? near?.name ?? "Minecraft player" },
+    const one = { id, name: p.name ?? near?.name ?? t("acc.c.aPlayer") },
       top = banner(one),
       body = h("div", { class: "pro__body" }),
       friend = p.relation === "friend" || (p.shown === false && near?.friendsSince != null),
@@ -760,9 +760,9 @@ export function profiles(box, use) {
     if (p.shown === false) {
       top.show(null, h("div", { class: "front__acts" }, menu(one, friend, null)));
       const n = p.counts ?? {},
-        numbers = n.followers ? `${count(n.followers)} ${n.followers === 1 ? "follower" : "followers"}.` : "";
+        numbers = n.followers ? plural("acc.pro.followersOnly", n.followers) : "";
       const some = [
-        nothing(hasWardrobe(p) ? "Nothing else to show" : "No profile to show", "This player has a private profile or doesn't use Portal."),
+        nothing(hasWardrobe(p) ? t("acc.pro.bare") : t("acc.pro.none"), t("acc.pro.noneBody")),
         numbers ? h("p", { class: "front__note" }, numbers) : null,
       ].filter(Boolean);
       return void body.replaceChildren(

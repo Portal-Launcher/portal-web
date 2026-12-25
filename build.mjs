@@ -481,8 +481,10 @@ function stamps() {
 // t("key", a) the same with a for %1, and plural("key", n) every form of a word that changes with a number that the
 // language has (src/js/_say.js). So a page asks for nothing more to say anything, and each chunk carries only its own
 // words. The words in site.json are HTML, for the pages; a script sets them as text, so &amp; and the like are read
-// back into what they stand for. A key that i18n/en_US/site.json does not have stops the build.
-
+// back into what they stand for. A key that i18n/en_US does not have stops the build.
+// MARK_WORDS=1 node build.mjs: every word that comes from a word file stands in ⟦⟧, so that English written straight into a
+// page or a script shows at once.
+const marked = (s) => s.replace(/(<[^>]*>|&#?\w+;|%\d)|[^\s<&%]+/g, (w, not) => (not ? w : `⟦${w}⟧`));
 const speaking = (L, said) => ({
   name: "words",
   setup(b) {
@@ -671,6 +673,7 @@ export async function run() {
   for (const L of live) {
     const mine = cat.langs[L.code]?.strings ?? {};
     said[L.code] = wordsFor(L, mine, english.strings);
+    if (process.env.MARK_WORDS) for (const [k, v] of Object.entries(said[L.code])) said[L.code][k] = marked(v);
     if (!L.source) {
       const w = wordsOf(L, mine, english.strings);
       for (const b of w.broken) warnings.push(`i18n/${L.code}: ${b}, so the English is used`);

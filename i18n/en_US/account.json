@@ -1112,5 +1112,11 @@
   "acc.err.tooManyKb": "That is larger than the %1 KB allowed.",
   "acc.err.noPlayer": "No Minecraft account is called %1.",
   "acc.err.siteDown": "%1 can't be reached right now. Try again in a moment.",
-  "acc.err.slow": "That was a lot in a short time. Wait a while, then try again."
+  "acc.err.slow": "That was a lot in a short time. Wait a while, then try again.",
+  "acc.pro.gettingTheirs": "Getting their profile",
+  "acc.c.aPlayer": "Minecraft player",
+  "acc.pro.followersOnly.one": "%1 follower.",
+  "acc.pro.followersOnly.other": "%1 followers.",
+  "acc.pro.none": "No profile to show",
+  "acc.pro.noneBody": "This player has a private profile or doesn't use Portal."
 }
