@@ -1,4 +1,4 @@
-source: 9aa20627
+source: ffab2758
 title: Tu perfil, tus skins y tus horas totales
 section: Cuentas y amigos
 description: Qué hay en tu perfil, las skins y las capas que muestra, los comentarios, quién puede ver cada parte, cómo se cuentan tus horas totales y cómo comparar, bloquear o denunciar.
@@ -7,7 +7,7 @@ needs: accounts
 ---
 Haz clic en tu cara, abajo en la barra lateral, y luego en tu nombre para ver tu perfil. Haz clic en la cara o el nombre de cualquier otra persona en Portal para ver el suyo.
 
-Para buscar a alguien, abre la búsqueda y escribe su nombre de Minecraft. Se puede encontrar a cualquiera que tenga una cuenta de Minecraft, aunque nunca haya usado Portal: ves su skin y su capa, y puedes pedirle amistad o seguirle. También ves los nombres, las skins y las capas que tuvo antes, hasta donde Portal los conoce. Portal guarda cada cambio que ve, a partir de la primera vez que alguien busca a ese jugador. Quienes usan Portal eligen quién ve los suyos. En este sitio web, tu propio perfil está en [la página de tu cuenta](/account).
+Para buscar a alguien, abre la búsqueda y escribe su nombre de Minecraft. Se puede encontrar a cualquiera que tenga una cuenta de Minecraft, aunque nunca haya usado Portal: ves su skin y su capa, y puedes pedirle amistad o seguirle. También ves los nombres, las skins y las capas que tuvo antes, hasta donde Portal los conoce. Portal guarda cada cambio que ve, a partir de la primera vez que alguien busca a ese jugador. Todo el mundo puede verlos, pero quienes usan Portal pueden ocultar cualquiera de sus nombres o skins. En este sitio web, tu propio perfil está en [la página de tu cuenta](/account).
 
 Un perfil tiene hasta cuatro pestañas: **Resumen**, **Armario**, con sus skins y capas, **Jugado**, con sus packs y sus primeras veces, y **Reseñas**. Las pestañas vacías no se muestran.
 
@@ -39,7 +39,7 @@ Portal guarda el nombre y el número de la cuenta, y nada con lo que pueda entra
 
 ## Quién puede verlo
 
-Tus amigos ven tu perfil desde el principio: todo lo que hay en él empieza en **Solo amigos**. Para cambiarlo, abre los ajustes, en Portal o [en este sitio web](/account#visibility), y busca **Quién ve tu perfil** (en el sitio web, **Who sees your profile**): todos, solo amigos o solo tú, para todo a la vez o para cada parte. Las personas que no conoces solo pueden ver lo que has puesto para todos.
+Tus amigos ven tu perfil desde el principio: todo lo que hay en él empieza en **Solo amigos**. Para cambiarlo, abre los ajustes, en Portal o [en este sitio web](/account#visibility), y busca **Quién ve tu perfil** (en el sitio web, **Who sees your profile**): todos, solo amigos o solo tú, para todo a la vez o para cada parte. Las personas que no conoces solo pueden ver lo que has puesto para todos. Tus nombres, skins y capas anteriores son siempre públicos, elijas lo que elijas ahí. Puedes ocultar cualquier nombre o skin, pero no una capa.
 
 Lo que ocultas queda oculto en todas partes: un amigo no puede deducirlo de una comparación, de un número ni de una lista de amigos en común. Si eliminas tu cuenta de Portal y vuelves más adelante, Portal te lo pregunta de nuevo.
 
@@ -75,13 +75,13 @@ El **Armario** de un perfil muestra las skins que se le han visto a esa persona,
 - **Usarla**, que cambia la skin de tu cuenta de Minecraft. La skin que llevabas se queda en tu armario
 - **Guardar** una copia en [tu propio armario](/help/wardrobe)
 
-Portal guarda cada skin nueva que te pones, así que pueden faltar las de antes de que lo usaras. **Añadir skins anteriores** enseña las que tu PC recuerda, y tú eliges cuáles pasan a tu perfil. Puedes eliminar de él cualquier skin. Quién las ve se decide en Ajustes, en **Quién ve tu perfil**, con **Skins** (en el sitio web, **Skins you wore**). Con **Solo tú**, Portal deja de guardar las nuevas.
+Portal guarda cada skin nueva que llevas, así que pueden faltar las de antes de usarlo. **Añadir skins anteriores** muestra las que tu PC recuerda, y tú eliges cuáles van a tu perfil. Todo el mundo puede verlas. Para ocultar una anterior, haz clic en ella y elige **Ocultar**: desde entonces solo la ves tú. **Mostrar** la devuelve.
 
 ## Capas y nombres
 
 Tus capas vienen del propio Minecraft. Ponte una alguna vez mientras juegas con Portal y se añade a tu perfil. Cada capa dice cómo se llama y por qué se dio. De los jugadores que no usan Portal, muestra las capas que se les han visto.
 
-Mojang ya no comparte los nombres anteriores, así que Portal lleva su propia lista: añade un nombre cuando ve que un jugador lo cambia. Pueden faltar los más antiguos. **Buscar en NameMC** abre una página en tu navegador, y NameMC sabe entonces a qué jugador buscaste. Portal, por su parte, no le pregunta nada a NameMC.
+Mojang ya no comparte los nombres anteriores, así que Portal lleva su propia lista: añade un nombre cuando ve que un jugador lo cambia. Pueden faltar los más antiguos. Cada nombre lleva el día en que el jugador se lo puso, si Portal lo sabe. Para ocultar uno tuyo, haz clic en **Ocultar** a su lado, en tu **Armario**. **Buscar en NameMC** abre una página en tu navegador, y NameMC sabe entonces a qué jugador buscaste. Portal, por su parte, no le pregunta nada a NameMC.
 
 ## Comentarios
 

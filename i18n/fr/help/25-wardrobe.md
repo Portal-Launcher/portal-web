@@ -1,4 +1,4 @@
-source: 1b1fb61f
+source: fea98699
 title: La garde-robe
 seo: La garde-robe : skins, capes et tenues - Portal Launcher
 section: À votre façon
@@ -33,7 +33,7 @@ Une tenue, c’est un skin et une cape, enregistrés sous un nom. Une tenue peut
 
 À partir de maintenant, Portal se souvient de chaque skin qu’il voit porté par vos comptes : vous pouvez donc remonter le temps et remettre un ancien skin. **Chercher sur ce PC** trouve les plus anciens.
 
-Cette liste reste sur votre PC. Les skins de votre profil forment une liste à part, et vous choisissez qui la voit.
+Cette liste reste sur votre PC. Les skins de votre profil forment une liste à part. Tout le monde peut la voir, sauf les skins que vous masquez.
 
 ## Couleurs et thème
 

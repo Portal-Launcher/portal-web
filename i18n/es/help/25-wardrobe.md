@@ -1,4 +1,4 @@
-source: 1b1fb61f
+source: fea98699
 title: El armario
 seo: El armario: skins, capas y atuendos - Portal Launcher
 section: Hazlo tuyo
@@ -33,7 +33,7 @@ Un atuendo es una skin y una capa, guardadas con un nombre. Un atuendo también 
 
 A partir de ahora, Portal recuerda cada skin que ve llevar a tus cuentas, así que puedes volver atrás y ponerte otra vez una antigua. **Buscar en este PC** encuentra las más antiguas.
 
-Esta lista se queda en tu PC. Las skins de tu perfil son una lista aparte, y tú eliges quién la ve.
+Esta lista se queda en tu PC. Las skins de tu perfil son una lista aparte. Todo el mundo puede verla, excepto las skins que ocultes.
 
 ## Colores y tema
 

@@ -6,7 +6,6 @@ import { note } from "./_account-kit.js";
 
 // what is not plain from its name
 const ABOUT = {
-  skins: "Your current and previous skins.",
   friends: "Who your friends are, and how many you have.",
   followers: "Who follows you. How many you have always shows.",
   following: "Whether people you follow show you in their list of followers. Your profile never says who you follow.",
@@ -111,6 +110,11 @@ export function privacy(box, { me, mine, heard }) {
               "": "Different for each part.",
             }[all],
             staff ? " Your staff badge always shows." : "",
+          ),
+          h(
+            "span",
+            {},
+            "Your previous names, skins and capes are always public. To hide a name or skin, open the wardrobe on your profile in Portal.",
           ),
         ),
         chooser("Your profile", all, !all, (to) => change(Object.fromEntries(parts().map(([k]) => [k, fits(k, to)])))),

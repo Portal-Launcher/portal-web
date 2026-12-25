@@ -6,7 +6,7 @@ needs: accounts
 ---
 Click your face at the bottom of the sidebar, then your name, to see your profile. Click anybody else's face or name in Portal to see theirs.
 
-To look somebody up, open the search and type their Minecraft name. Everybody with a Minecraft account can be found, also when they never used Portal: you see their skin and cape, and can ask to be friends or follow them. You also see the names, skins and capes they had before, as far as Portal knows them. Portal saves each change it sees, starting the first time somebody looks that player up. Members of Portal choose who sees theirs. On this website, your own profile is on [your account page](/account).
+To look somebody up, open the search and type their Minecraft name. Everybody with a Minecraft account can be found, also when they never used Portal: you see their skin and cape, and can ask to be friends or follow them. You also see the names, skins and capes they had before, as far as Portal knows them. Portal saves each change it sees, starting the first time somebody looks that player up. Everyone can see them, but people on Portal can hide any name or skin of their own. On this website, your own profile is on [your account page](/account).
 
 A profile has up to four tabs: **Overview**, **Wardrobe** with their skins and capes, **Played** with their packs and first times, and **Reviews**. Empty tabs aren't shown.
 
@@ -38,7 +38,7 @@ Portal keeps the name and number of the account, and no way to sign in to it. If
 
 ## Who can see it
 
-Your friends see your profile from the start: everything on it begins at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know.
+Your friends see your profile from the start: everything on it begins at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know. Your previous names, skins and capes are always public, whatever you choose there. You can hide any name or skin, but not a cape.
 
 What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. If you delete your Portal account and come back later, Portal asks again.
 
@@ -74,13 +74,13 @@ The **Wardrobe** on a profile shows the skins somebody was seen in, each with it
 - **Wear it**, which changes the skin on your Minecraft account. The skin you had stays in your wardrobe
 - **Save** a copy to [your own wardrobe](/help/wardrobe)
 
-Portal saves each new skin you wear, so skins from before you used it can be missing. **Add older skins** lists those your PC remembers, and you pick which go on your profile. You can delete any skin from it. **Skins**, under **Who sees your profile** in Settings, decides who sees them (on this website it is called **Skins you wore**). At **Only you**, Portal stops saving new ones.
+Portal saves each new skin you wear, so skins from before you used it can be missing. **Add older skins** lists those your PC remembers, and you pick which go on your profile. Everyone can see them. To hide an older one, press it and choose **Hide**: from then on only you see it. **Show** brings it back.
 
 ## Capes and names
 
 Your capes come from Minecraft itself. Wear one once while you play with Portal, and it is added to your profile. Each cape says what it is called and what it was given for. For players who don't use Portal, it shows the capes they were seen in.
 
-Mojang no longer shares old names, so Portal keeps its own list: it adds a name when it sees a player change it. Older ones can be missing. **Look up on NameMC** opens a page in your browser, and NameMC then knows which player you looked up. Portal asks NameMC nothing itself.
+Mojang no longer shares old names, so Portal keeps its own list: it adds a name when it sees a player change it. Older ones can be missing. Each name has the day that player changed to it, where Portal knows it. To hide one of your own, press **Hide** beside it in your **Wardrobe**. **Look up on NameMC** opens a page in your browser, and NameMC then knows which player you looked up. Portal asks NameMC nothing itself.
 
 ## Comments
 

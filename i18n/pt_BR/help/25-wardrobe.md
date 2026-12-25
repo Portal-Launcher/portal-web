@@ -1,4 +1,4 @@
-source: 1b1fb61f
+source: fea98699
 title: O guarda-roupa
 seo: O guarda-roupa: skins, capas e visuais - Portal Launcher
 section: Do seu jeito
@@ -33,7 +33,7 @@ Um visual é uma skin e uma capa, salvas com um nome. Um visual também pode fic
 
 O Portal lembra, daqui para a frente, cada skin que ele vê as suas contas usarem, então você pode voltar na lista e usar uma antiga de novo. **Procurar neste PC** encontra as mais antigas.
 
-Esta lista fica no seu PC. As skins do seu perfil são uma lista à parte, e você escolhe quem a vê.
+Esta lista fica no seu PC. As skins do seu perfil são uma lista à parte. Todos podem vê-la, menos as skins que você ocultar.
 
 ## Cores e tema
 
