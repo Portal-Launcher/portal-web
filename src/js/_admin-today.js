@@ -32,7 +32,7 @@ import { gameName, losing, rated, release as byRelease, since as reach } from ".
 import { h } from "./_dom.js";
 import { bust } from "./_figure.js";
 import { pic } from "./_packs.js";
-import { plural, t } from "./_say.js";
+import { plural, region, t } from "./_say.js";
 
 const TO = {
   friends: t("adm.here.world.friends"),
@@ -50,7 +50,7 @@ export async function here(call) {
   ]);
   const by = new Map(worlds.map((w) => [w.host, w]));
   const list = online.map((p) => ({ ...p, world: by.get(p.id) }));
-  list.sort((a, b) => (b.state === "playing") - (a.state === "playing") || !!b.world - !!a.world || a.name.localeCompare(b.name, LANG));
+  list.sort((a, b) => (b.state === "playing") - (a.state === "playing") || !!b.world - !!a.world || a.name.localeCompare(b.name, region()));
   return { online: list, worlds, total: total ?? online.length, open: open ?? worlds.length };
 }
 export const hereCard = (p, has) => {

@@ -38,8 +38,6 @@ const REMOVE = t("adm.remove"),
   FILL = t("adm.week.fill"),
   ALL = "#discover/collections";
 const byline = (one) => one.by && t("adm.disc.by", one.by.name);
-// a button that says more to a screen reader than there is room for
-const saying = (button, label) => (button.setAttribute("aria-label", label), button);
 
 const chosenOf = (n) => plural("adm.week.chosen", n);
 const aboutWeek = (week) => {
@@ -242,8 +240,11 @@ export function collections({ call, me, reload, counted }) {
     await known(got.collections.flatMap((one) => one.first));
     const rows = (week) => [...week.chosen, ...week.drawn.filter((id) => !week.chosen.includes(id))].map(byId).filter(Boolean);
     const plan = (week) =>
-      saying(
-        act(week.special ? t("adm.week.change") : t("adm.week.choose"), null, () => void planning(week), "btn btn--sm"),
+      act(
+        week.special ? t("adm.week.change") : t("adm.week.choose"),
+        null,
+        () => void planning(week),
+        "btn btn--sm",
         week.special ? t("adm.week.changeOne", spanOf(week.week)) : t("adm.week.chooseOne", spanOf(week.week)),
       );
     const random = (week) =>
@@ -373,13 +374,11 @@ export function collections({ call, me, reload, counted }) {
           h("span", { class: "colrow__pic" }, smallOf(one) ? pic(smallOf(one)) : ""),
           h("div", { class: "cur__one" }, h("strong", {}, one.title), h("small", {}, commas([KIND[one.kind], byline(one)]))),
           b,
-          saying(
-            act(
-              REMOVE,
-              null,
-              () => (chosen.splice(chosen.indexOf(one), 1), star === one.id && (star = ""), draw()),
-              "btn btn--sm btn--ghost",
-            ),
+          act(
+            REMOVE,
+            null,
+            () => (chosen.splice(chosen.indexOf(one), 1), star === one.id && (star = ""), draw()),
+            "btn btn--sm btn--ghost",
             t("adm.removeOne", one.title),
           ),
         );
