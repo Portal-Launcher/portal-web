@@ -19,7 +19,7 @@ Portal garde une trace de vos parties avec votre [compte Portal](/help/portal-ac
 
 Jamais les noms de mondes, les graines, les coordonnées ni le chat.
 
-**Download my data** (Télécharger mes données), sur [la page de votre compte](/account), vous donne le tout dans un seul fichier. L’admin de Portal peut aussi le voir, pour comprendre pourquoi quelque chose ne marche pas : la [page de confidentialité](/privacy) dit ce que voit l’admin et comment chaque consultation est consignée.
+**Télécharger mes données**, sur [la page de votre compte](/account), vous donne le tout dans un seul fichier. L’admin de Portal peut aussi le voir, pour comprendre pourquoi quelque chose ne marche pas : la [page de confidentialité](/privacy) dit ce que voit l’admin et comment chaque consultation est consignée.
 
 {{#release.asksHelp}}Les fonctions de Portal que vous utilisez, le type de PC que vous avez, la façon dont les jeux démarrent et ce qui a planté n’en font pas partie. Cela relève de [Aider à améliorer Portal](#help-make-portal-better), un choix à part.
 
@@ -38,7 +38,7 @@ Pour laisser l’assistant de côté dans une instance, activez **Démarrer sans
 ## Désactiver ou activer
 
 - **Dans le launcher :** **Paramètres**, puis {{^release.asksHelp}}**Compte Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Compte**{{/release.asksHelp}}, puis **Garder mes statistiques de jeu**.
-- **Sur ce site :** **Play statistics** (Statistiques de jeu) sur [la page de votre compte](/account), sous **Privacy** (Confidentialité).
+- **Sur ce site :** **Statistiques de jeu** sur [la page de votre compte](/account), sous **Confidentialité**.
 {{#release.asksStatistics}}- **Pendant l’installation :** désactivez **Statistiques de jeu** dans les **Options** de l’installateur, ou décochez **Play statistics** sur la page **Components** de l’installateur complet. Portal les désactive alors sur votre compte la première fois qu’il s’y connecte, avant que quoi que ce soit soit envoyé.{{/release.asksStatistics}}
 
 Les désactiver arrête l’enregistrement, et le service des comptes refuse tout ce qui concerne vos parties tant qu’elles sont désactivées. Ce qui a été réuni jusque-là est gardé jusqu’à ce que vous le supprimiez.
@@ -54,12 +54,12 @@ Les noms de votre processeur et de vos cartes graphiques peuvent être désactiv
 Cela n’a rien à voir avec vos statistiques de jeu : l’un peut être activé sans l’autre. Désactivez-le quand vous voulez : plus rien n’est envoyé, et ce qui l’a déjà été est supprimé immédiatement.
 
 - **Dans le launcher :** **Paramètres**, puis **Compte**, puis **Aider à améliorer Portal**.
-- **Sur ce site :** **Help make Portal better** (Aider à améliorer Portal) sur [la page de votre compte](/account), sous **Privacy** (Confidentialité).
+- **Sur ce site :** **Aider à améliorer Portal** sur [la page de votre compte](/account), sous **Confidentialité**.
 
 Un compte créé avant que Portal pose la question avait un seul interrupteur pour les deux, et continue avec ce qu’il disait. Si cet interrupteur était activé, cela compte comme votre oui, même si vous n’y avez jamais touché.
 
 {{/release.asksHelp}}## Supprimer ce qui a été réuni
 
-Appuyez sur **Delete my statistics** (Supprimer mes statistiques) sous **Your data** (Vos données), sur [la page de votre compte](/account), ou sur **Supprimer mes statistiques** dans les paramètres {{^release.asksHelp}}**Compte Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Compte**{{/release.asksHelp}} du launcher. Toutes les années réunies jusqu’ici sont effacées, et c’est irréversible.{{#release.asksHelp}} Ce qui a été envoyé pour aider à améliorer Portal est effacé aussi. Tant que cette option est activée, votre launcher renvoie peu après le type de PC que vous avez.{{/release.asksHelp}} L’interrupteur décide si de nouvelles statistiques sont gardées : désactivez-le aussi pour arrêter.
+Appuyez sur **Supprimer mes statistiques** sous **Vos données**, sur [la page de votre compte](/account), ou sur **Supprimer mes statistiques** dans les paramètres {{^release.asksHelp}}**Compte Portal**{{/release.asksHelp}}{{#release.asksHelp}}**Compte**{{/release.asksHelp}} du launcher. Toutes les années réunies jusqu’ici sont effacées, et c’est irréversible.{{#release.asksHelp}} Ce qui a été envoyé pour aider à améliorer Portal est effacé aussi. Tant que cette option est activée, votre launcher renvoie peu après le type de PC que vous avez.{{/release.asksHelp}} L’interrupteur décide si de nouvelles statistiques sont gardées : désactivez-le aussi pour arrêter.
 
 Supprimer tout votre compte supprime aussi vos statistiques. Voir [Télécharger ou supprimer les données de votre compte](/help/account-data).

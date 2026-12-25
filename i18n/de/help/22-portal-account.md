@@ -1,4 +1,4 @@
-source: 5cd95b95
+source: 62d849a4
 title: Dein Portal-Konto
 seo: Dein Portal-Launcher-Konto: Datenschutz und Geräte
 section: Konten und Freunde
@@ -14,7 +14,7 @@ Deine Anmeldung bei Microsoft und Minecraft geht nie an Portal. Sie bleibt zwisc
 
 Auf dieser Website meldest du dich über den Launcher auf deinem PC an, denn im Launcher bist du schon bei Minecraft angemeldet. Es gibt zwei Wege.
 
-**Aus dem Launcher.** Der Launcher öffnet diese Website in deinem Browser mit einem Anmeldelink. Die Seite fragt **Sign in to Portal in this browser?** (In diesem Browser bei Portal anmelden?). Drück auf **Sign in** (Anmelden). Sag nur Ja, wenn du die Schaltfläche in Portal gerade eben selbst gedrückt hast. Wenn nicht, drück auf **Not now** (Nicht jetzt).
+**Aus dem Launcher.** Der Launcher öffnet diese Website in deinem Browser mit einem Anmeldelink. Die Seite fragt **In diesem Browser bei Portal anmelden?** Drück auf **Anmelden**. Sag nur Ja, wenn du die Schaltfläche in Portal gerade eben selbst gedrückt hast. Wenn nicht, drück auf **Nicht jetzt**.
 
 **Mit einem Code.** Öffne die [Anmeldeseite](/signin) in einem beliebigen Browser. Sie zeigt einen Code. Öffne Portal Launcher auf deinem PC und gib den Code ein, wenn der Launcher danach fragt. Die Seite meldet dich von selbst an, sobald der Launcher geantwortet hat.
 
@@ -23,7 +23,7 @@ Auf dieser Website meldest du dich über den Launcher auf deinem PC an, denn im 
 | Ein Anmeldelink | Einmal, und eine Minute lang |
 | Ein Code | Fünf Minuten |
 
-Wenn ein Link abgelaufen ist, bietet die Seite stattdessen **Get a code** an, um einen Code zu holen.
+Wenn ein Link abgelaufen ist, bietet die Seite stattdessen **Neuen Code holen** an.
 
 ## Deine Kontoseite
 
@@ -31,23 +31,23 @@ Wenn ein Link abgelaufen ist, bietet die Seite stattdessen **Get a code** an, um
 
 | Teil | Was dort ist |
 |---|---|
-| **Friends** (Freunde) | Deine Freunde, Anfragen, die auf dich warten, und Anfragen, die du geschickt hast. Siehe [Freundschaftsanfragen und Datenschutz](/help/portal-friends). |
-| **Privacy** (Datenschutz) | Die Schalter, die unten beschrieben sind. |
+| **Freunde** | Deine Freunde, Anfragen, die auf dich warten, und Anfragen, die du geschickt hast. Siehe [Freundschaftsanfragen und Datenschutz](/help/portal-friends). |
+| **Datenschutz** | Die Schalter, die unten beschrieben sind. |
 | **Modrinth** | Ob ein Modrinth-Konto verbunden ist. |
-| **Where you're signed in** (Wo du angemeldet bist) | Jeder Launcher und jeder Browser, der bei deinem Konto angemeldet ist. |
-| **Your data** (Deine Daten) | Alles herunterladen, was Portal über dich speichert. Das Konto löschst du darunter, bei **Delete account** (Konto löschen). Siehe [Deine Kontodaten herunterladen oder löschen](/help/account-data). |
+| **Wo du angemeldet bist** | Jeder Launcher und jeder Browser, der bei deinem Konto angemeldet ist. |
+| **Deine Daten** | Alles herunterladen, was Portal über dich speichert. Das Konto löschst du darunter, bei **Konto löschen**. Siehe [Deine Kontodaten herunterladen oder löschen](/help/account-data). |
 
 ## Datenschutz
 
 | Schalter | An | Aus |
 |---|---|---|
-| **Friend requests** (Freundschaftsanfragen) | Jeder, der deinen Namen kennt, kann dich als Freund anfragen. | Anfragen werden ausgeblendet, und der Absender erfährt es nicht. Du siehst sie, wenn du das wieder einschaltest. |
-| **Show friends what I'm doing** (Freunden zeigen, was ich mache) | Freunde sehen, wann du online bist und was du spielst. | Freunde sehen das nicht. |
-| **Play statistics** (Spielstatistiken) | Portal hält fest, wann und was du spielst. Die Stunden und Zahlen in deinem Profil kommen daher. So beginnt ein neues Konto. | Es wird nichts festgehalten. |
-{{#release.asksHelp}}| **Help make Portal better** (Portal besser machen) | Portal sendet, welche Funktionen du nutzt, was für einen PC du hast und wie Spiele starten und abstürzen. | Nichts davon wird gesendet, und was vorher gesendet wurde, wird gelöscht. So bleibt es, bis du Ja sagst. |
-| **Name my processor and graphics card** (Meinen Prozessor und meine Grafikkarte nennen) | Zu den Angaben über deinen PC gehören diese Namen, etwa AMD Ryzen 7 5800X. | Die Namen werden nicht gesendet, und die vorher gesendeten werden gelöscht. |
+| **Freundschaftsanfragen** | Jeder, der deinen Namen kennt, kann dich als Freund anfragen. | Anfragen werden ausgeblendet, und der Absender erfährt es nicht. Du siehst sie, wenn du das wieder einschaltest. |
+| **Freunden zeigen, was ich mache** | Freunde sehen, wann du online bist und was du spielst. | Freunde sehen das nicht. |
+| **Spielstatistiken** | Portal hält fest, wann und was du spielst. Die Stunden und Zahlen in deinem Profil kommen daher. So beginnt ein neues Konto. | Es wird nichts festgehalten. |
+{{#release.asksHelp}}| **Portal besser machen** | Portal sendet, welche Funktionen du nutzt, was für einen PC du hast und wie Spiele starten und abstürzen. | Nichts davon wird gesendet, und was vorher gesendet wurde, wird gelöscht. So bleibt es, bis du Ja sagst. |
+| **Meinen Prozessor und meine Grafikkarte nennen** | Zu den Angaben über deinen PC gehören diese Namen, etwa AMD Ryzen 7 5800X. | Die Namen werden nicht gesendet, und die vorher gesendeten werden gelöscht. |
 {{/release.asksHelp}}
-**Play statistics** (Spielstatistiken) auszuschalten, stoppt das Festhalten. Was bis dahin gesammelt wurde, bleibt gespeichert, bis du es löschst. Siehe [Spielstatistiken](/help/play-statistics).
+**Spielstatistiken** auszuschalten, stoppt das Festhalten. Was bis dahin gesammelt wurde, bleibt gespeichert, bis du es löschst. Siehe [Spielstatistiken](/help/play-statistics).
 
 ## Modrinth
 
@@ -57,16 +57,16 @@ Wenn eins verbunden ist, zeigt die Kontoseite seinen Namen und hat eine Schaltfl
 
 ## Wo du angemeldet bist
 
-Die Liste zeigt jede Anmeldung als **Website** oder **Launcher**, mit dem Zeitpunkt, an dem sie zuletzt benutzt wurde. Die, die du gerade ansiehst, ist mit **Here** (Hier) markiert.
+Die Liste zeigt jede Anmeldung als **Website** oder **Launcher**, mit dem Zeitpunkt, an dem sie zuletzt benutzt wurde. Die, die du gerade ansiehst, ist mit **Hier** markiert.
 
-- **Sign out** (Abmelden) neben einer beendet diese Anmeldung.
-- **Sign out everywhere else** (Überall sonst abmelden) beendet alle außer diesem Browser.
+- **Abmelden** neben einer beendet diese Anmeldung.
+- **Überall sonst abmelden** beendet alle außer diesem Browser.
 
 Nutz das, wenn du dich auf einem PC angemeldet hast, den du nicht mehr benutzt.
 
 ## Abmelden
 
-Drück oben auf deiner Kontoseite auf **Sign out** (Abmelden). Das meldet diesen Browser ab. Der Launcher bleibt angemeldet.
+Drück oben auf deiner Kontoseite auf **Abmelden**. Das meldet diesen Browser ab. Der Launcher bleibt angemeldet.
 
 ## Was Portal speichert
 

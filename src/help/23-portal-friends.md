@@ -10,8 +10,8 @@ Friends on your [Portal account](/help/portal-account) are added by Minecraft na
 ## Add a friend
 
 1. Open [your account page](/account).
-2. Under **Friends**, press **Add**.
-3. Type their Minecraft name. A name is up to 16 letters, numbers and underscores.
+2. Under **Friends**, type their Minecraft name. A name is up to 16 letters, numbers and underscores.
+3. Press **Add friend**.
 
 Portal sends the request. If they had already asked you, you are friends right away.
 
@@ -21,7 +21,7 @@ The request works for players who do not have Portal yet. It waits for them. Por
 
 | Heading on the page | What it is |
 |---|---|
-| **Wants to be your friend** | Somebody asked you. Accept with the check mark, or decline with the cross. |
+| **Wants to be your friend** | Somebody asked you. Press **Accept** or **Decline**. |
 | **Waiting for an answer** | You asked somebody. The cross takes your request back. |
 | **From Modrinth, not on Portal yet** | Friends from a Modrinth account you connected. You become friends here once they connect Modrinth too. |
 

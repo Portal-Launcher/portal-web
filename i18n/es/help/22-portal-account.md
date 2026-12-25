@@ -1,4 +1,4 @@
-source: 5cd95b95
+source: 62d849a4
 title: Tu cuenta de Portal
 seo: Tu cuenta de Portal Launcher: privacidad y dispositivos
 section: Cuentas y amigos
@@ -14,7 +14,7 @@ Tu sesión de Microsoft y de Minecraft nunca llega a Portal. Se queda entre tu P
 
 Inicias sesión en este sitio web a través del launcher de tu PC, porque el launcher es donde ya tienes iniciada la sesión de Minecraft. Hay dos formas.
 
-**Desde el launcher.** El launcher abre este sitio en tu navegador con un enlace de inicio de sesión. La página pregunta **Sign in to Portal in this browser?** (¿Iniciar sesión en Portal en este navegador?). Pulsa **Sign in** (Iniciar sesión). Di que sí solo si hace un momento pulsaste tú mismo el botón en Portal. Si no lo hiciste, pulsa **Not now** (Ahora no).
+**Desde el launcher.** El launcher abre este sitio en tu navegador con un enlace de inicio de sesión. La página pregunta **¿Iniciar sesión en Portal en este navegador?**. Pulsa **Iniciar sesión**. Di que sí solo si hace un momento pulsaste tú mismo el botón en Portal. Si no lo hiciste, pulsa **Ahora no**.
 
 **Con un código.** Abre la [página de inicio de sesión](/signin) en cualquier navegador. Muestra un código. Abre Portal Launcher en tu PC y escribe el código cuando el launcher te lo pida. La página inicia la sesión por sí sola cuando el launcher ha respondido.
 
@@ -23,7 +23,7 @@ Inicias sesión en este sitio web a través del launcher de tu PC, porque el lau
 | Un enlace de inicio de sesión | Una vez, y durante un minuto |
 | Un código | Cinco minutos |
 
-Si un enlace caducó, la página te ofrece **Get a code** (conseguir un código) en su lugar.
+Si un enlace caducó, la página te ofrece **Obtener un código nuevo** en su lugar.
 
 ## La página de tu cuenta
 
@@ -31,23 +31,23 @@ Si un enlace caducó, la página te ofrece **Get a code** (conseguir un código)
 
 | Parte | Qué hay |
 |---|---|
-| **Friends** (Amigos) | Tus amigos, las solicitudes que te esperan y las que enviaste. Consulta [Solicitudes de amistad y privacidad](/help/portal-friends). |
-| **Privacy** (Privacidad) | Los interruptores que se describen abajo. |
+| **Amigos** | Tus amigos, las solicitudes que te esperan y las que enviaste. Consulta [Solicitudes de amistad y privacidad](/help/portal-friends). |
+| **Privacidad** | Los interruptores que se describen abajo. |
 | **Modrinth** | Si hay una cuenta de Modrinth conectada. |
-| **Where you're signed in** (Dónde has iniciado sesión) | Cada launcher y navegador con la sesión de tu cuenta iniciada. |
-| **Your data** (Tus datos) | Descarga todo lo que Portal guarda sobre ti. Para eliminar la cuenta, ve más abajo, a **Delete account** (Eliminar la cuenta). Consulta [Descargar o eliminar los datos de tu cuenta](/help/account-data). |
+| **Dónde tienes la sesión iniciada** | Cada launcher y navegador con la sesión de tu cuenta iniciada. |
+| **Tus datos** | Descarga todo lo que Portal guarda sobre ti. Para eliminar la cuenta, ve más abajo, a **Eliminar cuenta**. Consulta [Descargar o eliminar los datos de tu cuenta](/help/account-data). |
 
 ## Privacidad
 
 | Interruptor | Activado | Desactivado |
 |---|---|---|
-| **Friend requests** (Solicitudes de amistad) | Cualquiera que sepa tu nombre puede pedirte ser tu amigo. | Las solicitudes se ocultan, y no se avisa a quien las envía. Las verás si vuelves a activarlo. |
-| **Show friends what I'm doing** (Mostrar a mis amigos lo que hago) | Tus amigos ven cuándo estás en línea y a qué juegas. | Tus amigos no ven eso. |
-| **Play statistics** (Estadísticas de juego) | Portal lleva un registro de cuándo y a qué juegas. Las horas y los números de tu perfil salen de ahí. Así empieza una cuenta nueva. | No se registra nada. |
-{{#release.asksHelp}}| **Help make Portal better** (Ayudar a mejorar Portal) | Portal envía qué funciones usas, qué tipo de PC tienes y cómo se inician y se cierran inesperadamente los juegos. | No se envía nada de eso, y lo que se envió antes se elimina. Se queda así hasta que digas que sí. |
-| **Name my processor and graphics card** (Indicar mi procesador y mi tarjeta gráfica) | Los datos de tu PC incluyen esos nombres, como AMD Ryzen 7 5800X. | Los nombres no se envían, y los que se enviaron antes se eliminan. |
+| **Solicitudes de amistad** | Cualquiera que sepa tu nombre puede pedirte ser tu amigo. | Las solicitudes se ocultan, y no se avisa a quien las envía. Las verás si vuelves a activarlo. |
+| **Mostrar a mis amigos lo que hago** | Tus amigos ven cuándo estás en línea y a qué juegas. | Tus amigos no ven eso. |
+| **Estadísticas de juego** | Portal lleva un registro de cuándo y a qué juegas. Las horas y los números de tu perfil salen de ahí. Así empieza una cuenta nueva. | No se registra nada. |
+{{#release.asksHelp}}| **Ayudar a mejorar Portal** | Portal envía qué funciones usas, qué tipo de PC tienes y cómo se inician y se cierran inesperadamente los juegos. | No se envía nada de eso, y lo que se envió antes se elimina. Se queda así hasta que digas que sí. |
+| **Indicar mi procesador y mi tarjeta gráfica** | Los datos de tu PC incluyen esos nombres, como AMD Ryzen 7 5800X. | Los nombres no se envían, y los que se enviaron antes se eliminan. |
 {{/release.asksHelp}}
-Desactivar **Play statistics** (Estadísticas de juego) detiene el registro. Lo que se haya reunido hasta entonces se conserva hasta que lo elimines. Consulta [Estadísticas de juego](/help/play-statistics).
+Desactivar **Estadísticas de juego** detiene el registro. Lo que se haya reunido hasta entonces se conserva hasta que lo elimines. Consulta [Estadísticas de juego](/help/play-statistics).
 
 ## Modrinth
 
@@ -57,16 +57,16 @@ Cuando hay una conectada, la página de la cuenta muestra su nombre y tiene un b
 
 ## Dónde tienes la sesión iniciada
 
-La lista muestra cada inicio de sesión como **Website** (Sitio web) o **Launcher**, con cuándo se usó por última vez. El que estás mirando lleva la marca **Here** (Aquí).
+La lista muestra cada inicio de sesión como **Sitio web** o **Launcher**, con cuándo se usó por última vez. El que estás mirando lleva la marca **Aquí**.
 
-- **Sign out** (Cerrar sesión), junto a uno, cierra esa sesión.
-- **Sign out everywhere else** (Cerrar sesión en todos los demás) las cierra todas menos la de este navegador.
+- **Cerrar sesión**, junto a uno, cierra esa sesión.
+- **Cerrar las demás sesiones** las cierra todas menos la de este navegador.
 
 Úsalo cuando iniciaste sesión en un PC que ya no usas.
 
 ## Cerrar sesión
 
-Pulsa **Sign out** (Cerrar sesión) arriba de la página de tu cuenta. Eso cierra la sesión de este navegador. El launcher sigue con la sesión iniciada.
+Pulsa **Cerrar sesión** arriba de la página de tu cuenta. Eso cierra la sesión de este navegador. El launcher sigue con la sesión iniciada.
 
 ## Qué guarda Portal
 

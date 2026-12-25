@@ -42,7 +42,7 @@ Abre tu perfil y pulsa **Insignias**. Puedes mostrar cinco, en el orden que quie
 
 La misma ventana enumera todas las insignias que hay, con cómo conseguir cada una. Cuando te dan una nueva, Portal te lo dice a ti y a nadie más. Aparece en tu perfil cuando tú la pones ahí.
 
-Quién ve tus insignias se elige por separado: abre los ajustes, en Portal o [en este sitio web](/account#visibility), y elige **Todos**, **Solo amigos** o **Solo tú** en **Quién ve tu perfil**. En el sitio web, esos nombres están en inglés: **Everyone**, **Friends only** y **Only you**, en **Who sees your profile**.
+Quién ve tus insignias se elige por separado: abre los ajustes, en Portal o [en este sitio web](/account#visibility), y elige **Todos**, **Solo amigos** o **Solo tú** en **Quién ve tu perfil**.
 
 ## Perder una insignia
 
