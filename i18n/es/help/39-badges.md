@@ -1,4 +1,4 @@
-source: 04d954f5
+source: e92d6092
 title: Todas las insignias y cómo conseguirlas
 section: Cuentas y amigos
 description: Todas las insignias de Portal, para qué es cada una, cuáles puedes ganar, cuáles solo da el equipo de Portal y cómo elegir las de tu perfil.
@@ -13,7 +13,7 @@ Las insignias muestran lo que alguien ha hecho. No se pueden comprar ni consegui
 | --- | --- | --- | --- |
 | ![Girar la insignia Apoyo desde el principio](badge:early) | Apoyo desde el principio | Está entre los primeros jugadores de Portal. | Únete mientras Portal es nuevo. Cuando termine ese periodo, nadie más podrá conseguirla, y esta página lo dirá. |
 | ![Girar la insignia Creación](badge:creator) | Creación | Hace mods o packs que juegan otras personas. | Ten en Modrinth un mod o un pack con más de 10 000 descargas, y conecta esa cuenta de Modrinth a Portal. Después abre tus insignias y pulsa el botón que hay junto a Creación. |
-| ![Girar la insignia Navidad 2026](badge:christmas) | Navidad 2026 | Abrió Portal el día de Navidad de 2026. | Se dio a todos los que abrieron Portal el 25 de diciembre de 2026, según la hora de Nueva York. Ya nadie más puede conseguirla. |
+| ![Girar la insignia Navidad](badge:christmas) | Navidad | Abrió Portal el día de Navidad. | Abre Portal el 25 de diciembre, según la hora de Nueva York. Se puede conseguir cada año. |
 
 ## Las da el equipo de Portal
 

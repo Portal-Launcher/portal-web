@@ -1,4 +1,4 @@
-source: 04d954f5
+source: e92d6092
 title: Todas as insígnias, e como ganhar cada uma
 section: Contas e amigos
 description: Todas as insígnias do Portal, o que cada uma significa, quais você pode ganhar, quais só a equipe do Portal dá e como escolher as do seu perfil.
@@ -13,7 +13,7 @@ As insígnias mostram o que alguém fez. Não dá para comprá-las nem ganhá-la
 | --- | --- | --- | --- |
 | ![Girar a insígnia Apoio desde o início](badge:early) | Apoio desde o início | Uma das primeiras pessoas a usar o Portal. | Entre enquanto o Portal é novo. Quando esse período acabar, ninguém mais poderá ganhar, e esta página vai dizer isso. |
 | ![Girar a insígnia Criação](badge:creator) | Criação | Cria mods ou packs que outras pessoas jogam. | Tenha um mod ou um pack no Modrinth com mais de 10.000 downloads, e conecte essa conta do Modrinth ao Portal. Depois abra as suas insígnias e aperte o botão ao lado de Criação. |
-| ![Girar a insígnia Natal de 2026](badge:christmas) | Natal de 2026 | Abriu o Portal no Natal de 2026. | Foi dada a todos que abriram o Portal em 25 de dezembro de 2026, no horário de Nova York. Ninguém mais pode ganhar. |
+| ![Girar a insígnia Natal](badge:christmas) | Natal | Abriu o Portal no dia de Natal. | Abra o Portal em 25 de dezembro, no horário de Nova York. Dá para ganhar todo ano. |
 
 ## Dadas pela equipe do Portal
 

@@ -12,7 +12,7 @@ Badges show what someone has done. You can't buy them or get them for hours play
 | --- | --- | --- | --- |
 | ![Turn the Early supporter badge round](badge:early) | Early supporter | One of the first players on Portal. | Join while Portal is new. Once that time is over, nobody new can get it, and this page will say so. |
 | ![Turn the Creator badge round](badge:creator) | Creator | Makes mods or packs that other people play. | Have a mod or a pack on Modrinth with more than 10,000 downloads, and connect that Modrinth account to Portal. Then open your badges and press the button beside Creator. |
-| ![Turn the Christmas 2026 badge round](badge:christmas) | Christmas 2026 | Opened Portal on Christmas Day 2026. | It was given to everyone who opened Portal on December 25, 2026, by New York time. Nobody new can get it. |
+| ![Turn the Christmas badge round](badge:christmas) | Christmas | Opened Portal on Christmas Day. | Open Portal on December 25, by New York time. You can get it every year. |
 
 ## Given by the Portal team
 
