@@ -1,7 +1,7 @@
 // One person: what somebody asks who has to help them. Their PC first, whether they played or not, then what went
 // wrong, then what they play. Their statistics are the same year they see themselves. Each look is written to the log.
 import { shaped } from "./_api.js";
-import { ask, clock, count, h, hold, loader, span } from "./_dom.js";
+import { ask, clock, count, h, hold, icon, loader, span } from "./_dom.js";
 import { nameOf } from "./_admin-badges.js";
 import { art, marks } from "./_badges.js";
 import { bust } from "./_figure.js";
@@ -35,6 +35,7 @@ import {
   ofAll,
   pair,
   part,
+  parts,
   percent,
   put,
   country,
@@ -56,6 +57,10 @@ import {
 } from "./_admin-kit.js";
 import { STOPPED, cardsOf, javaName } from "./_admin-hardware.js";
 import { here } from "./_admin-today.js";
+import { looked } from "./_admin-find.js";
+import { VALLEY } from "./_scenes.js";
+import { pic } from "./_packs.js";
+import back from "../icons/arrow-right.svg";
 
 const PLACE = { single: t("adm.place.single"), server: t("adm.place.server"), realms: "Realms", lan: "LAN" };
 const MODES = {
@@ -84,6 +89,21 @@ const BUDGET = {
   writes: t("adm.budget.writes"),
   rolled: t("adm.budget.rolled"),
 };
+const PARTS = {
+  account: t("adm.person.account"),
+  played: t("adm.person.played"),
+  pc: t("adm.person.pc"),
+  history: t("adm.person.history"),
+};
+// a button that copies and says so
+const copies = (b, text, name) =>
+  (b.onclick = async () => {
+    b.textContent = await navigator.clipboard.writeText(text()).then(
+      () => t("adm.copied"),
+      () => t("adm.copyFailed"),
+    );
+    setTimeout(() => (b.textContent = name), 2500);
+  });
 const YES = t("adm.yes"),
   NO = t("adm.no"),
   NOTYET = t("adm.helps.open"),
@@ -104,9 +124,11 @@ const listOf = (o) =>
     .sort((a, b) => b.n - a.n);
 const sumOf = (o) => listOf(o).reduce((sum, x) => sum + x.n, 0);
 
-export function person({ call, box, title, meet, known, mine, changed, logOf, badges }) {
+export function person({ call, box, title, meet, known, mine, changed, log, badges }) {
   let u = null,
-    turn = 0;
+    turn = 0,
+    // whose page stands there, and the way to another part of it without reading it all again
+    stands = null;
   // Who this is: from a list this page has already read when it can be. Otherwise it is a search, and written down.
   async function find(id) {
     const had = known.get(id);
@@ -117,10 +139,15 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
     return known.get(id)?.created ? known.get(id) : null;
   }
 
-  async function open([id, asked]) {
-    const round = ++turn,
-      now = new Date().getFullYear(),
-      year = Number(asked) || now;
+  async function open([id, part_, asked], { fresh } = {}) {
+    // an address from before the parts had a year in this place
+    if (/^\d{4}$/.test(part_ ?? "")) [part_, asked] = ["played", part_];
+    const now = new Date().getFullYear(),
+      year = Number(asked) || now,
+      view = Object.hasOwn(PARTS, part_) ? part_ : "account";
+    if (!fresh && stands?.key === `${id} ${year}`) return stands.show(view);
+    const round = ++turn;
+    stands = null;
     title(t("adm.tab.person"));
     box.replaceChildren(empty(t("adm.loading")));
     if (!/^[0-9a-f]{32}$/.test(id ?? "")) return void box.replaceChildren(empty(t("adm.person.noId")));
@@ -128,18 +155,21 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
     if (round !== turn) return;
     if (!got) return void box.replaceChildren(empty(t("adm.person.nobody")));
     u = got;
-    title(u.name, true, bust(u));
-    const head = h("header", { class: "person" }),
-      about = h("p", { class: "person__about" }),
+    title(u.name, true, h("a", { class: "adm__up", href: "#people" }, icon(back), t("adm.tab.people")));
+    looked(u);
+    const about = h("p", { class: "pban__about" }),
+      badged = h("span", { class: "pban__marks" }),
       main = h("div", {}),
       status = h("span", {}),
       years = Array.from({ length: now - new Date(u.created).getFullYear() + 1 }, (_, i) => now - i);
-    const act = h("div", { class: "person__act" }),
+    const act = h("div", { class: "pban__act" }),
+      idCopy = h("button", { class: "btn btn--sm", type: "button", title: u.id }, t("adm.person.copyId")),
       copy = h("button", { class: "btn btn--sm", type: "button", hidden: true }, COPY);
     const flag = () => {
       status.replaceChildren(...[u.suspended && SUSPENDED, u.muted && MUTED, u.id === mine() && t("adm.you")].filter(Boolean).map(tag));
       act.replaceChildren(
         h("a", { class: "btn btn--sm", href: `${page("/account")}#person/${u.id}` }, t("adm.person.profile")),
+        idCopy,
         copy,
         ...(u.muted ? [write] : []),
         ...(u.id === mine() ? [] : [suspend]),
@@ -170,6 +200,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
       }),
     );
     flag();
+    copies(idCopy, () => u.id, t("adm.person.copyId"));
     const last = h("span", {}, t("adm.person.last", lastDay(u.seen, { exact: true })));
     about.append(last, GAP, t("adm.person.joined", date(u.created)));
     // whoever is here now is on the list Today shows
@@ -190,26 +221,59 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
       },
       () => null,
     );
-    head.append(h("div", { class: "person__who" }, h("p", { class: "person__tags" }, status), about, h("p", { class: "mono" }, u.id)), act);
     const account = h("div", {}, empty(t("adm.person.looking"))),
-      worn = h("div", {});
-    wears(u, worn, () => round === turn);
+      worn = h("div", {}),
+      machine = h("div", {}, empty(t("adm.person.looking")));
+    wears(u, worn, badged, () => round === turn);
+    const nav = h("div", {}),
+      boxes = {
+        account: h("div", {}, account, worn),
+        played: h("div", {}, main),
+        pc: h("div", {}, machine),
+        history: h("div", {}),
+      },
+      show = (view) => {
+        nav.replaceChildren(
+          parts(
+            u.name,
+            Object.entries(PARTS).map(([key, name]) => [`#person/${u.id}${key === "account" ? "" : `/${key}`}`, name]),
+            `#person/${u.id}${view === "account" ? "" : `/${view}`}`,
+          ),
+        );
+        for (const [key, one] of Object.entries(boxes)) one.hidden = key !== view;
+        if (view === "history" && !boxes.history.children.length) boxes.history.append(...story(u));
+      };
+    main.append(empty(t("adm.person.looking")));
+    stands = { key: `${id} ${year}`, show };
+    show(view);
+    const chooseYear =
+      years.length > 1
+        ? choose(
+            t("adm.person.year"),
+            years.map((y) => [y, String(y)]),
+            year,
+            (y) => (location.hash = `#person/${u.id}/played${y === now ? "" : `/${y}`}`),
+          )
+        : null;
+    if (chooseYear) boxes.played.prepend(chooseYear);
     box.replaceChildren(
-      head,
-      worn,
-      ...(years.length > 1
-        ? [
-            choose(
-              t("adm.person.year"),
-              years.map((y) => [y, String(y)]),
-              year,
-              (y) => (location.hash = `#person/${u.id}${y === now ? "" : `/${y}`}`),
-            ),
-          ]
-        : []),
-      main,
-      account,
-      story(u, logOf),
+      h(
+        "header",
+        { class: "pban night" },
+        h("div", { class: "pban__back", "aria-hidden": "true" }, pic(VALLEY(), "", { eager: true })),
+        bust(u),
+        h(
+          "div",
+          { class: "pban__say" },
+          // the page's heading has the name already
+          h("p", { class: "pban__name as-written", "aria-hidden": "true" }, u.name),
+          h("p", { class: "pban__tags" }, status, badged),
+          about,
+        ),
+      ),
+      act,
+      nav,
+      ...Object.values(boxes),
     );
     // Both are written to the log, once an hour at most. Their PCs come with the account, so that they show for
     // somebody who has not played too. Nothing of one person is drawn once another was opened.
@@ -231,13 +295,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
       where = a.country ?? newest?.country;
     if (where) about.append(GAP, t("adm.person.country", country(where)));
     copy.hidden = !setup.launcher && !y;
-    copy.onclick = async () => {
-      await navigator.clipboard.writeText(summary(setup, a)).then(
-        () => (copy.textContent = t("adm.copied")),
-        () => (copy.textContent = t("adm.copyFailed")),
-      );
-      setTimeout(() => (copy.textContent = COPY), 2500);
-    };
+    copies(copy, () => summary(setup, a), COPY);
     if (e) {
       // no games ever is not the same as none kept: statistics that were deleted leave none either
       const never = info?.vault?.counted?.plays === 0 && info.devices?.length && info.devices.every((d) => d.pc && stuck(d.pc));
@@ -253,24 +311,20 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
                   : t("adm.play.never")
                 : t("adm.play.none")
             : e.message;
-      main.replaceChildren(machines(info, null, inGame) ?? "", part(PLAY, null, empty(said)));
+      machine.replaceChildren(machines(info, null, inGame) ?? empty(t("adm.person.unread")));
+      main.replaceChildren(part(PLAY, null, empty(said)));
       return;
     }
-    main.replaceChildren(
-      ...[machines(info, a.setup ?? {}, inGame), ...theirs(y, a, year, info?.account ? helping(info.account.prefs) : "unread")].filter(
-        Boolean,
-      ),
-    );
+    const { crash, rest } = theirs(y, a, year, info?.account ? helping(info.account.prefs) : "unread");
+    machine.replaceChildren(...[machines(info, a.setup ?? {}, inGame), crash].filter(Boolean));
+    main.replaceChildren(...rest);
   }
 
   // Every badge there is, whether they have it and why, and the way to give it or remove it.
-  async function wears(u, out, here) {
+  async function wears(u, out, badged, here) {
     const all = await badges.book().catch(() => null);
     if (!all || !here()) return;
-    const beside = document.querySelector("[data-title] .marks");
-    beside?.remove();
-    const has = marks(badges.of(all, u));
-    if (has) document.querySelector("[data-title]").append(has);
+    badged.replaceChildren(marks(badges.of(all, u)) ?? "");
     out.replaceChildren(
       part(
         t("adm.badges"),
@@ -287,7 +341,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
               hold(b, async () => {
                 wrong.textContent = "";
                 try {
-                  if (await badges[is.has ? "take" : "give"](one, u)) await wears(u, out, here);
+                  if (await badges[is.has ? "take" : "give"](one, u)) await wears(u, out, badged, here);
                 } catch (e) {
                   wrong.textContent = e.message;
                 }
@@ -361,8 +415,9 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
       yes = (x) => (x ? YES : NO),
       last = (at) => t("adm.held.used", ago(at)),
       full = v && Object.entries(v.budgets ?? {}).filter(([k, most]) => typeof v.spent?.[k] === "number" && v.spent[k] / most >= 0.8);
-    return more(THEIRS, () => [
-      h("p", { class: "bit__about" }, t("adm.held.about")),
+    return part(
+      THEIRS,
+      t("adm.held.about"),
       pair(
         facts(
           [
@@ -399,12 +454,16 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
           v?.closed && [t("adm.held.storage"), t("adm.held.closed")],
         ]),
       ),
-    ]);
+    );
   }
-  function story(u, logOf) {
-    const out = h("div", {});
-    logOf(u.id, out);
-    return part(t("adm.person.log"), t("adm.person.log.about"), out);
+  // what was done to the account, and folded under it who looked: looking is most of a log and says the least
+  function story(u) {
+    const out = h("div", {}),
+      looks = h("div", {}),
+      d = fold(t("adm.person.looks"), looks);
+    log.about(u.id, out);
+    d.addEventListener("toggle", () => d.open && !looks.children.length && log.looks(u.id, looks));
+    return [part(t("adm.person.history"), t("adm.person.log.about"), out), d];
   }
   return { open };
 }
@@ -428,57 +487,58 @@ function theirs(y, a, year, helps) {
     told = Object.values(y.ended ?? {}).reduce((sum, n) => sum + n, 0),
     silent = !told && !crashes.length && SILENT[helps],
     out = [];
+  let crash = silent ? part(t("adm.crash.title"), null, h("p", { class: "bit__about" }, silent)) : null;
   if (!y.plays) {
     out.push(part(t("adm.play.year", year), null, empty(t("adm.play.noYear", year))));
     if (listOf(a.uses).length) out.push(part(USE, t("adm.play.uses.about"), uses(a)));
-    return out;
+    return { crash, rest: out };
   }
   const back = crashes.filter((c) => c.fixed).length;
-  out.push(
-    part(
-      t("adm.crash.title"),
-      null,
-      h(
-        "p",
-        { class: "bit__about" },
-        ...(silent
-          ? [silent]
-          : crashes.length
-            ? flow(
-                say(told < 50 ? t("adm.crash.few") : t("adm.crash.share"), share(y.crashes, told)),
-                say(plural("adm.crash.back", form(crashes.length)), count(crashes.length), count(back)),
-              )
-            : say(plural("adm.crash.none", form(told)), count(told))),
-      ),
-      crashes.length
-        ? sheet({
-            label: t("adm.crash.label"),
-            limit: 5,
-            line: 0,
-            cols: [
-              {
-                head: t("adm.crash.blamed"),
-                value: (c) => c.causeTitle || UNKNOWN,
-                // under it how the game ended, in words, and the number for whoever wants to look it up
-                show: (c) => [
-                  c.causeTitle || UNKNOWN,
-                  h(
-                    "small",
-                    { class: "why" },
-                    ended(c.code) ?? t("adm.crash.noEnd"),
-                    c.code != null && h("span", { class: "mono" }, String(c.code)),
-                  ),
-                ],
-              },
-              { head: t("adm.crash.when"), value: (c) => c.start, show: (c) => clock(c.start) },
-              { head: t("adm.crash.pack"), value: (c) => c.pack, show: (c) => h("span", { class: "as-written" }, c.pack || NO_NAME) },
-              { head: "Minecraft", value: (c) => c.minecraft, show: (c) => version(c.minecraft, c.loader) },
-              { head: t("adm.crash.fixed"), value: (c) => (c.fixed ? 1 : 0), show: (c) => (c.fixed ? YES : NO) },
-            ],
-            rows: crashes,
-          })
-        : null,
+  crash = part(
+    t("adm.crash.title"),
+    null,
+    h(
+      "p",
+      { class: "bit__about" },
+      ...(silent
+        ? [silent]
+        : crashes.length
+          ? flow(
+              say(told < 50 ? t("adm.crash.few") : t("adm.crash.share"), share(y.crashes, told)),
+              say(plural("adm.crash.back", form(crashes.length)), count(crashes.length), count(back)),
+            )
+          : say(plural("adm.crash.none", form(told)), count(told))),
     ),
+    crashes.length
+      ? sheet({
+          label: t("adm.crash.label"),
+          limit: 5,
+          line: 0,
+          cols: [
+            {
+              head: t("adm.crash.blamed"),
+              value: (c) => c.causeTitle || UNKNOWN,
+              // under it how the game ended, in words, and the number for whoever wants to look it up
+              show: (c) => [
+                c.causeTitle || UNKNOWN,
+                h(
+                  "small",
+                  { class: "why" },
+                  ended(c.code) ?? t("adm.crash.noEnd"),
+                  c.code != null && h("span", { class: "mono" }, String(c.code)),
+                ),
+              ],
+            },
+            { head: t("adm.crash.when"), value: (c) => c.start, show: (c) => clock(c.start) },
+            { head: t("adm.crash.pack"), value: (c) => c.pack, show: (c) => h("span", { class: "as-written" }, c.pack || NO_NAME) },
+            { head: "Minecraft", value: (c) => c.minecraft, show: (c) => version(c.minecraft, c.loader) },
+            { head: t("adm.crash.fixed"), value: (c) => (c.fixed ? 1 : 0), show: (c) => (c.fixed ? YES : NO) },
+          ],
+          rows: crashes,
+        })
+      : null,
+  );
+  out.push(
     part(
       PLAY,
       null,
@@ -519,7 +579,7 @@ function theirs(y, a, year, helps) {
       ),
     ]),
   );
-  return out;
+  return { crash, rest: out };
 }
 // folded, and only built when it is opened
 function more(title, build) {

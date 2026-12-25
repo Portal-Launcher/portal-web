@@ -78,12 +78,12 @@ export function about(p, more = []) {
             h("span", { dir: "auto" }, l.name),
           ),
           l.verified
-            ? h("span", { class: "who__checked" }, icon(checked), h("span", { class: "sr" }, " ", t("acc.pro.verified", l.site)))
+            ? h("span", { class: "abouts__checked" }, icon(checked), h("span", { class: "sr" }, " ", t("acc.pro.verified", l.site)))
             : null,
         ),
       ),
     ].filter(Boolean);
-  return rows.length ? part(t("acc.pro.aboutTitle"), h("ul", { class: "who" }, rows)) : null;
+  return rows.length ? part(t("acc.pro.aboutTitle"), h("ul", { class: "abouts" }, rows)) : null;
 }
 export const badges = (p) =>
   p.badges?.length
@@ -120,13 +120,9 @@ export function years(p, { tall = false } = {}) {
     const y = new Date(f.at).getUTCFullYear();
     first.set(y, [...(first.get(y) ?? []), f]);
   }
-  const what = (y) =>
-      facts(
-        byYear[y] ? hoursLong(byYear[y]) : t("acc.c.nothing"),
-        (first.get(y) ?? []).map((f) => FIRSTS[f.key]),
-      ),
+  const what = (y) => [byYear[y] ? hoursLong(byYear[y]) : t("acc.c.nothing"), ...(first.get(y) ?? []).map((f) => FIRSTS[f.key])],
     line = h("p", { class: "years__say", "aria-hidden": "true" }),
-    say = (y) => line.replaceChildren(h("b", {}, y), " ", what(y));
+    say = (y) => line.replaceChildren(h("b", {}, y), ...what(y).map((one) => h("span", {}, one)));
   const bars = span.map((y) => {
     const s = byYear[y] ?? 0,
       b = h(
@@ -135,7 +131,7 @@ export function years(p, { tall = false } = {}) {
           type: "button",
           tabindex: y === best ? 0 : -1,
           style: `--k:${s ? Math.max(0.02, s / most) : 0}`,
-          "aria-label": t("acc.c.labelled", y, what(y)),
+          "aria-label": t("acc.c.labelled", y, facts(what(y))),
         },
         h(
           "span",

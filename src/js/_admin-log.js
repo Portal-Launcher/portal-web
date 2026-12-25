@@ -286,5 +286,21 @@ export function log({ call, meet, known, note }) {
       out.replaceChildren(empty(t("adm.log.unread")));
     }
   }
-  return { page, about };
+  /** The last `n` changes into `out`, whoever made them; false when there are none. */
+  async function latest(out, n) {
+    const { audit } = await ask("", "");
+    out.replaceChildren(lines(audit.slice(0, n), ""));
+    return audit.length > 0;
+  }
+  // who looked at somebody, for the fold under what was changed
+  async function looks(id, out) {
+    out.replaceChildren(empty(t("adm.log.reading")));
+    try {
+      const got = await ask("looks", id);
+      out.replaceChildren(got.audit.length ? lines(got.audit, id) : empty(t("adm.log.none.looks")));
+    } catch {
+      out.replaceChildren(empty(t("adm.log.unread")));
+    }
+  }
+  return { page, about, latest, looks };
 }

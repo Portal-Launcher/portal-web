@@ -2,7 +2,9 @@
 import { shaped } from "./_api.js";
 import { h, hold } from "./_dom.js";
 import { MUTED, SUSPENDED, card, choose, count, dayOnly, empty, lastDay, lasting, parts, playing, row } from "./_admin-kit.js";
-import { HIDDEN, here, hereCard } from "./_admin-today.js";
+import { HIDDEN, crowd, here, hereCard } from "./_admin-today.js";
+import { VALLEY } from "./_scenes.js";
+import { pic } from "./_packs.js";
 import { t } from "./_say.js";
 
 const OPEN = {
@@ -76,14 +78,14 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
       all.length
         ? h(
             "ul",
-            { class: "prows prows--dense" },
+            { class: "prows prows--all" },
             shown.map((u) =>
               row(u, {
                 size: "s",
                 tags: [u.suspended && SUSPENDED, u.muted && MUTED],
                 has: badges.of(book, u),
-                words: t("adm.joined", dayOnly(u.created)),
-                side: online.has(u.id) ? t("adm.crowd.label") : t("adm.people.opened", lastDay(u.seen)),
+                more: t("adm.joined", dayOnly(u.created)),
+                side: online.has(u.id) ? h("b", {}, t("adm.crowd.label")) : t("adm.people.opened", lastDay(u.seen)),
               }),
             ),
           )
@@ -128,6 +130,14 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
     if (view === "online")
       swap(
         list,
+        got.online.length
+          ? h(
+              "div",
+              { class: "crowd night" },
+              h("div", { class: "crowd__back", "aria-hidden": "true" }, pic(VALLEY(), "", { eager: true })),
+              crowd(got.online),
+            )
+          : null,
         got.online.length
           ? h(
               "ul",

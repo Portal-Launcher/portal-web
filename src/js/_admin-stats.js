@@ -64,6 +64,7 @@ import {
 import { h, loader } from "./_dom.js";
 import { plural, t } from "./_say.js";
 import { javaName } from "./_admin-hardware.js";
+import { SAVE, save } from "./_admin-csv.js";
 
 const PAGES = {
   players: t("adm.stats.players"),
@@ -133,7 +134,12 @@ export function statistics({ call, box, title, figures }) {
         to(page),
       ),
     );
-    spans.replaceChildren(choose(t("adm.stats.back"), spansNow, span, (s) => (location.hash = to(page, s))));
+    const csv = h("button", { class: "btn btn--sm", type: "button" }, SAVE);
+    csv.addEventListener("click", () => save(main, `portal-${page}-${span}`));
+    spans.replaceChildren(
+      choose(t("adm.stats.back"), spansNow, span, (s) => (location.hash = to(page, s))),
+      csv,
+    );
     main.setAttribute("aria-busy", "true");
     let f;
     try {

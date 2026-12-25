@@ -2,7 +2,7 @@
 // reviews somebody reported, and who may answer reviews as a maker. Everything else on that page makes itself.
 import { $, $$, ago, ask, clock, count, h, hold, icon } from "./_dom.js";
 import { told as told_ } from "./_account-kit.js";
-import { GONE, LEFT, NO_NAME, choose, commas, date, minutes, parts, written } from "./_admin-kit.js";
+import { GONE, LEFT, NO_NAME, choose, commas, date, flow, minutes, parts, written } from "./_admin-kit.js";
 import { collections } from "./_admin-collections.js";
 import { face } from "./_face.js";
 import { plural, t } from "./_say.js";
@@ -232,6 +232,65 @@ function choice(one, title, pictured, body, isNew = false) {
 }
 const said = () => h("p", { class: "note-line is-bad", role: "alert" });
 
+// ---- the page as players see it ----
+// The five places at the top, in their order: what was chosen stands in the first ones, and the rest fill themselves.
+const PLACES = 5,
+  SOON = 7 * 864e5;
+const wide = (one) => {
+  const p = told.get(keyOf(one)),
+    src = p?.pictures?.[0]?.full ?? p?.icon;
+  return typeof src === "string" && /^https:\/\/[\w.-]*\.?modrinth\.com\//.test(src)
+    ? h("img", { src, alt: "", loading: "lazy", referrerpolicy: "no-referrer", class: src === p?.icon ? "is-icon" : null, onerror: (e) => e.target.remove() })
+    : null;
+};
+function frontCard() {
+  const now = today(),
+    all = of("lead"),
+    out = all.filter((one) => !(one.to && one.to < now) && !(one.from && one.from > now)).slice(0, PLACES),
+    coming = all.filter((one) => one.from && one.from > now).length,
+    ending = out.filter((one) => one.to && Date.parse(`${one.to}T12:00`) - Date.now() < SOON).sort((a, b) => (a.to < b.to ? -1 : 1));
+  // to the line below where it is changed, opened
+  const change = (one) => () => {
+    const line = $(`[data-item="lead:${one.id}"] details`);
+    if (!line) return;
+    line.open = true;
+    line.scrollIntoView({ block: "center" });
+    line.querySelector(".field")?.focus({ preventScroll: true });
+  };
+  const place = (_, i) => {
+    const one = out[i];
+    if (!one)
+      return h(
+        "li",
+        { class: "shop__none" },
+        h("span", {}, t("adm.shop.fills")),
+        i === out.length ? button(t("adm.shop.choose"), () => $(".pick__find .field", body)?.focus()) : null,
+      );
+    return h(
+      "li",
+      { class: "night" },
+      wide(one.body),
+      h("div", {}, one.body.line ? h("small", {}, one.body.line) : null, h("strong", {}, nameOf(one.body)), h("small", {}, when(one)[0])),
+      button(t("adm.shop.change"), change(one), { "aria-label": t("adm.shop.changeOne", nameOf(one.body)) }),
+    );
+  };
+  return h(
+    "section",
+    { class: "shop" },
+    h("h2", {}, t("adm.shop.title")),
+    h(
+      "p",
+      { class: "bit__about" },
+      flow(
+        out.length ? t("adm.shop.chosen", count(out.length), count(PLACES)) : t("adm.shop.none"),
+        ending[0] && t("adm.shop.ends", nameOf(ending[0].body), date(Date.parse(`${ending[0].to}T12:00`))),
+        coming && plural("adm.shop.coming", coming),
+      ),
+    ),
+    h("ol", { class: "shop__all" }, Array.from({ length: PLACES }, place)),
+  );
+}
+
 // ---- picked for the top ----
 function leadCard() {
   const list = h("div", { class: "insts" }),
@@ -419,7 +478,7 @@ async function page() {
   for (const list of [got.now?.[kind], got.next?.[kind]]) learn((list ?? []).filter((one) => !told.has(keyOf(one))));
   await name(of("lead").map((one) => one.body));
   if (view !== "page") return;
-  body.replaceChildren(leadCard(), creatorCard(), risingCard());
+  body.replaceChildren(frontCard(), leadCard(), creatorCard(), risingCard());
 }
 
 // ---- reviews ----

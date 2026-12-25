@@ -2,12 +2,16 @@
 import { bars } from "./_admin-charts.js";
 import { crashes, marks, settled, sum } from "./_admin-figures.js";
 import {
-  LATE,
-  dayStarts,
-  eachStarts,
   DAY,
+  LATE,
+  NO_NAME,
+  UNKNOWN,
+  ago,
+  card,
   change,
   count,
+  dayOnly,
+  eachStarts,
   flow,
   form,
   iso,
@@ -18,18 +22,18 @@ import {
   ofAll,
   people,
   playing,
-  card,
   range,
   say,
   share,
   short,
-  sinceYesterday,
   soFar,
 } from "./_admin-kit.js";
 import { about, failure, limits } from "./_admin-service.js";
 import { shaped } from "./_api.js";
 import { gameName, losing, rated, release as byRelease, since as reach } from "./_admin-hardware.js";
 import { h } from "./_dom.js";
+import { face } from "./_face.js";
+import { inShort } from "./_admin-health.js";
 import { bust } from "./_figure.js";
 import { pic } from "./_packs.js";
 import { plural, region, t } from "./_say.js";
@@ -65,8 +69,9 @@ export const hereCard = (p, has) => {
   });
 };
 // everybody who is here, side by side in Portal's own valley: those in a game first, as many as there is room for
-const CROWD = 7;
-function crowd(list) {
+const CROWD = 7,
+  HERE = 7;
+export function crowd(list) {
   return h(
     "div",
     { class: "crowd__all" },
@@ -92,93 +97,164 @@ const VERDICT = (way) =>
     : way < 0
       ? [t("adm.release.better"), ""]
       : [way ? t("adm.release.unclear") : t("adm.release.same"), ""];
-// who opened Portal since the UTC day began, and how many did in the one before: `before` is said in the second part
-function opened(n, before) {
-  const time = dayStarts(),
-    b = count(before);
-  if (!time) return t(plural("adm.crowd.today", n), null, null, b);
-  return sinceYesterday() ? t(plural("adm.crowd.sinceYesterday", n), null, time, b) : t(plural("adm.crowd.since", n), null, time, b);
-}
-
+const VISIT = "portal-admin-visit";
 const lost = (rate, game, since) => t("adm.todo.lost", rate, game, since);
 
-export function today({ call, box, swap, title, figures, waits, badge }) {
-  const saying = h("p", { class: "crowd__say" }),
-    lot = h("div", { class: "crowd__lot" }),
-    front = h(
-      "section",
-      { class: "crowd", "aria-label": t("adm.crowd.label") },
-      h(
-        "div",
-        { class: "crowd__back", "aria-hidden": "true" },
-        pic(`/valley/dusk.avif?v=${FILES.valley?.["dusk.avif"] ?? ""}`, "", { eager: true }),
-      ),
-      h("div", { class: "crowd__words" }, saying),
-      lot,
-    ),
-    needs = h("div", { class: "needs" }),
-    release = h("section", { class: "card release", hidden: true }),
-    month = h("section", { class: "bit" });
-  let o = null,
-    asked = 0;
-  let stood = "";
-  box.append(front, h("div", { class: "today" }, h("div", {}, needs), release), month);
+// What Today opens with: one sentence, four numbers, what waits for somebody, and who is here.
+export function today({ call, box, swap, title, figures, waits, badge, health, log, meet }) {
+  const saying = h("p", { class: "now" }),
+    strip = h("ul", { class: "stats4", "aria-label": t("adm.today.numbers") }),
+    needs = h("section", { class: "box", "aria-label": t("adm.todo.title") }),
+    around = h("section", { class: "box", "aria-label": t("adm.crowd.label") }),
+    month = h("section", { class: "bit" }),
+    release = h("section", { class: "bit release", hidden: true }),
+    fresh = h("section", { class: "bit", hidden: true }),
+    done = h("section", { class: "bit", hidden: true });
+  box.append(saying, h("div", { class: "today" }, strip, needs, around), month, h("div", { class: "thirds" }, release, fresh, done));
+  let asked = 0,
+    stood = "";
 
   async function live() {
-    const [over, now, days] = await Promise.all([
-      call("/admin/overview"),
-      here(call),
-      figures.daily(62).then(
-        (d) => new Map(d.days.filter((r) => r.metric === "active").map((r) => [r.day, r.n])),
-        () => null,
-      ),
-    ]);
-    o = over;
-    const inGame = now.total <= now.online.length ? now.online.filter((p) => p.state === "playing").length : o.playing;
-    const n = now.total,
-      words = !n
-        ? [t("adm.crowd.none")]
+    const [now, state] = await Promise.all([here(call), health.read()]);
+    meet(now.online);
+    const inGame = now.total <= now.online.length ? now.online.filter((p) => p.state === "playing").length : (state.over?.playing ?? 0),
+      n = now.total,
+      who = !n
+        ? t("adm.today.nobody")
         : inGame === n
-          ? say(plural("adm.crowd.playing", form(n)), count(n))
+          ? plural("adm.today.playing", n)
           : inGame
-            ? say(plural("adm.crowd.some", form(n)), count(n), [count(inGame)])
-            : say(plural("adm.crowd.here", form(n)), count(n));
-    swap(
-      saying,
-      h("strong", {}, ...words),
-      days && h("span", {}, opened(days.get(iso(Date.now())) ?? 0, days.get(iso(Date.now() - DAY)) ?? 0)),
-      n ? h("a", { class: "btn btn--sm", href: "#people/online" }, t("adm.crowd.who")) : null,
-    );
-    badge("people", now.total, t("adm.menu.online"));
+            ? t(plural("adm.today.some", n), null, count(inGame))
+            : plural("adm.today.here", n),
+      [, bad] = inShort(state);
+    const service = !bad
+      ? t("adm.today.fine")
+      : h(
+          "a",
+          { class: "link is-bad", href: "#service" },
+          t("adm.today.look"),
+        );
+    swap(saying, ...flow(document.createTextNode(who), service));
+    badge("people", n, t("adm.menu.online"));
     // the same people as half a minute ago stay as they are, instead of being drawn again
     const all = now.online
-      .slice(0, CROWD)
-      .map((p) => p.id + p.state)
+      .slice(0, HERE)
+      .map((p) => p.id + p.state + (lasting(p.since) ?? ""))
       .join();
-    if (all !== stood) lot.replaceChildren(crowd(now.online));
+    if (all === stood && around.children.length) return;
     stood = all;
+    swap(
+      around,
+      h("h2", {}, t("adm.crowd.label")),
+      n
+        ? h(
+            "ul",
+            { class: "nows" },
+            now.online.slice(0, HERE).map((p) => {
+              const g = p.state === "playing" ? (playing(p.game) ?? [IN_GAME]) : null;
+              return h(
+                "li",
+                {},
+                h(
+                  "a",
+                  { class: "nows__one", href: `#person/${p.id}` },
+                  bust(p),
+                  h(
+                    "span",
+                    { class: "nows__say" },
+                    h("strong", { class: "as-written" }, p.name || NO_NAME),
+                    h("span", { class: "as-written" }, g ? g[0] : IN_LAUNCHER),
+                  ),
+                  h("small", {}, lasting(p.since) ?? t("adm.here.just")),
+                ),
+              );
+            }),
+          )
+        : h("p", { class: "box__none" }, t("adm.crowd.none")),
+      n > HERE ? h("a", { class: "link", href: "#people/online" }, t("adm.showAll", count(n))) : null,
+      n && n <= HERE ? h("a", { class: "link", href: "#people/online" }, t("adm.crowd.who")) : null,
+    );
   }
+
+  /* Four numbers, each with the days it is about. A day that is not over is never held against a whole one: beside it
+     stands what the same weekday came to, from the last four of them, and nothing while there are fewer. */
+  async function numbers() {
+    const quiet = (p) => p.catch(() => null),
+      [d, f] = await Promise.all([quiet(figures.daily(62)), quiet(figures.span(7))]),
+      cell = (name, value, more) =>
+        h(
+          "li",
+          {},
+          h("span", { class: "stats4__name" }, name),
+          h("strong", {}, value ?? UNKNOWN),
+          more ? h("span", { class: "stats4__more" }, more) : null,
+        );
+    const of = (metric) => new Map((d?.days ?? []).filter((r) => r.metric === metric).map((r) => [r.day, r.n])),
+      day = (back) => iso(Date.now() - back * DAY),
+      active = of("active"),
+      joined = of("new"),
+      same = [7, 14, 21, 28].map((back) => active.get(day(back))),
+      usual = same.every((n) => n != null)
+        ? sum(
+            same.map((n) => ({ n })),
+            "n",
+          ) / 4
+        : null,
+      weekday = new Date().toLocaleDateString(region(), { weekday: "long", timeZone: "UTC" }),
+      week = (from) =>
+        sum(
+          Array.from({ length: 7 }, (_, i) => ({ n: joined.get(day(from + i)) ?? 0 })),
+          "n",
+        ),
+      [news, before] = [week(0), week(7)],
+      // a change is said once there is enough to tell it from chance; below that only what it was
+      against = (way, was) => (way === 1 || way === -1 ? was : null);
+    const span = f && range(f.from, f.to),
+      games = f && sum(f.days, "plays"),
+      gamesWere = f?.before && sum(f.before, "plays"),
+      c = f && crashes(f.days),
+      cWas = f?.before && crashes(f.before);
+    swap(
+      strip,
+      cell(
+        t("adm.today.opened"),
+        d && t("adm.today.soFar", count(active.get(day(0)) ?? 0)),
+        usual != null && t("adm.today.usual", weekday, count(usual)),
+      ),
+      cell(t("adm.today.new"), d && count(news), d && against(moved(news, before), change(moved(news, before), count(before)))),
+      cell(
+        f ? t("adm.today.games", span) : t("adm.col.games"),
+        f && count(games),
+        gamesWere != null && against(moved(games, gamesWere), change(moved(games, gamesWere), count(gamesWere))),
+      ),
+      cell(
+        f ? t("adm.today.crashed", span) : t("adm.release.crashedShort"),
+        f && (c.of ? share(c.n, c.of) : t("adm.release.none")),
+        c?.of >= 50 && cWas?.of >= 50
+          ? against(
+              movedShare(c.n, c.of, cWas.n, cWas.of),
+              change(movedShare(c.n, c.of, cWas.n, cWas.of), share(cWas.n, cWas.of), { better: -1 }),
+            )
+          : null,
+      ),
+    );
+  }
+
   // What somebody has to look at, the most pressing first. Each line says what it means and goes where it is dealt with.
   async function wants() {
     const quiet = (p) => p.catch(() => null);
-    const [trouble, relay, agent, door, s, ...others] = await Promise.all([
-      quiet(call("/admin/trouble")),
-      quiet(call("/admin/relay")),
-      quiet(call("/admin/stats-agent")),
-      quiet(call("/admin/door")),
+    const [{ over, trouble, relay, agent, door, failed, nightly }, s, ...others] = await Promise.all([
+      health.read(),
       // as few days as it gives, which is this month mostly: a version that was put right leaves the list by itself
       quiet(figures.stats(7)),
       ...waits.map((w) => quiet(w())),
     ]);
     const list = [],
-      since = Date.now() - DAY,
-      late = (trouble?.trouble ?? []).filter((one) => (one.last ?? one.hour) >= since),
-      failed = late.filter((one) => one.kind !== "nightly"),
       n = sum(failed, "n"),
       WHAT = t("adm.todo.failed.go"),
       SWITCHES = t("adm.todo.switches");
-    for (const one of late.filter((one) => one.kind === "nightly")) list.push([t("adm.todo.nightly", failure(one)), "#service", WHAT]);
-    list.push(...limits(o?.pace).map((words) => [words, "#service", t("adm.todo.limits")]));
+    for (const one of nightly) list.push([t("adm.todo.nightly", failure(one)), "#service", WHAT]);
+    list.push(...limits(over?.pace).map((words) => [words, "#service", t("adm.todo.limits")]));
     if (n) {
       const most = [...failed].sort((a, b) => b.n - a.n)[0].what,
         words = plural("adm.todo.failed", n);
@@ -190,24 +266,57 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     else if (agent && s) for (const r of losing(s, agent.off)) list.push([lost(rated(r), gameName(r.key), reach(s)), "#service", SWITCHES]);
     if (door?.on && door.keys.length === 1) list.push([t("adm.todo.passkey"), "#service/passkeys", t("adm.todo.passkey.go")]);
     if (!trouble) list.push([t("adm.todo.unread"), "#service", t("adm.todo.unread.go")]);
-    badge("today", list.length);
     swap(
       needs,
-      ...(list.length
-        ? [
+      h("h2", {}, t("adm.todo.title")),
+      list.length
+        ? h(
+            "ul",
+            { class: "todo" },
+            list.map(([words, href, go]) => h("li", {}, h("a", { class: "todo__one", href }, h("span", {}, words), h("b", {}, go)))),
+          )
+        : h("p", { class: "box__none" }, t("adm.todo.none")),
+    );
+  }
+
+  // Who joined lately, and how many since this browser was here before.
+  async function joinedLately() {
+    const { users } = await call("/admin/users?q=");
+    meet(users);
+    const list = users.filter((u) => u.created > Date.now() - 30 * DAY).sort((a, b) => b.created - a.created),
+      since = list.filter((u) => u.created > before).length;
+    fresh.hidden = !list.length;
+    swap(
+      fresh,
+      h("h2", {}, t("adm.fresh.title")),
+      before && since ? h("p", { class: "bit__about" }, t(plural("adm.fresh.since", since), null, ago(before))) : null,
+      h(
+        "ul",
+        { class: "fresh" },
+        list
+          .slice(0, 6)
+          .map((u) =>
             h(
-              "section",
-              { class: "card" },
-              h("h2", {}, t("adm.todo.title")),
+              "li",
+              {},
               h(
-                "ul",
-                {},
-                list.map(([words, href, go]) => h("li", {}, h("span", {}, words), h("a", { class: "link", href }, go))),
+                "a",
+                { class: "fresh__one", href: `#person/${u.id}` },
+                face(u, "s"),
+                h("strong", { class: "as-written" }, u.name),
+                h("small", {}, dayOnly(u.created)),
               ),
             ),
-          ]
-        : [h("p", { class: "needs__none" }, t("adm.todo.none"))]),
+          ),
+      ),
+      h("a", { class: "link", href: "#people/new" }, t("adm.people.new")),
     );
+  }
+  async function doneLately() {
+    const out = h("div", {}),
+      any = await log.latest(out, 5);
+    done.hidden = !any;
+    swap(done, h("h2", {}, t("adm.done.title")), out, h("a", { class: "link", href: "#service/log" }, t("adm.done.all")));
   }
   // The newest release: who is on it, and whether games crash more since it came out than in as many days before. The
   // service does not say which launcher a crashed game was started from, so these are everybody's games, and say so.
@@ -268,8 +377,8 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     release.hidden = false;
     swap(
       release,
-      h("p", { class: "release__out" }, out < 1 ? t("adm.release.today") : plural("adm.release.out", out)),
-      h("h2", { class: "release__v" }, r.version),
+      h("h2", {}, t("adm.release.title")),
+      h("p", { class: "release__v" }, r.version, h("small", {}, out < 1 ? t("adm.release.today") : plural("adm.release.out", out))),
       all && last >= r.day ? h("div", { class: "meter", "aria-hidden": "true" }, h("i", { style: `width:${(its / all) * 100}%` })) : null,
       h("dl", {}, ...rows.map(([k, v, more]) => h("div", {}, h("dt", {}, k), h("dd", {}, v, more && h("small", {}, more))))),
       h("p", { class: `release__say ${verdict[1]}` }, verdict[0]),
@@ -311,6 +420,15 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       h("a", { class: "link", href: "#statistics/players" }, t("adm.month.more")),
     );
   }
+  // when this browser had this page open before; a reload within the hour is the same visit
+  let before = 0;
+  try {
+    const seen = Number(localStorage.getItem(VISIT)) || 0,
+      mine = Number(sessionStorage.getItem(VISIT));
+    before = mine || (Date.now() - seen > 36e5 ? seen : 0);
+    if (before) sessionStorage.setItem(VISIT, String(before));
+    localStorage.setItem(VISIT, String(Date.now()));
+  } catch {}
   return {
     live: true,
     async open(_, { again } = {}) {
@@ -320,7 +438,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       // on its own, so one that can't be read leaves the others standing
       if (again && Date.now() - asked < 5 * 60_000) return;
       asked = Date.now();
-      await Promise.allSettled([wants(), newest(), ...(again ? [] : [thirty()])]);
+      await Promise.allSettled([wants(), numbers(), newest(), ...(again ? [] : [thirty(), joinedLately(), doneLately()])]);
     },
   };
 }

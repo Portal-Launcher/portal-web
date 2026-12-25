@@ -13,6 +13,8 @@ import { face } from "./_face.js";
 import { profiles } from "./_profiles.js";
 import { figures as makeFigures } from "./_admin-figures.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
+import { finder } from "./_admin-find.js";
+import { health as makeHealth, inShort } from "./_admin-health.js";
 import { log as makeLog } from "./_admin-log.js";
 import { people } from "./_admin-people.js";
 import { person } from "./_admin-person.js";
@@ -59,7 +61,10 @@ async function begin() {
     h("span", {}, h("strong", { class: "as-written" }, who.name), h("small", {}, t("foot.account"))),
   );
   open = true;
-  if (!wrong) return go();
+  if (!wrong) {
+    go();
+    return void tell();
+  }
   if (DOOR.includes(wrong.code)) return atDoor();
   if (wrong.code === "sign_in_again") return again();
   note(wrong.message);
@@ -69,7 +74,7 @@ $("[data-out]").addEventListener("click", () => leave(signOut, `${page("/signin"
 // signed out here or in another tab: stop showing what was on screen, and be a missing page again
 guard(() => location.reload());
 const lock = () => {
-  for (const e of $$("[data-body], [data-menu], [data-tools]")) e.hidden = true;
+  for (const e of $$("[data-body], [data-menu], [data-tools], [data-menu-open]")) e.hidden = true;
   title(t("adm.name"));
 };
 function again() {
@@ -186,6 +191,13 @@ function badge(name, n, what = "%1") {
   const b = $(`[data-tab="${name}"] small`);
   if (b) b.replaceChildren(...(n ? put(what, (rest) => h("span", {}, rest), document.createTextNode(count(n))) : []));
 }
+// how the service does, in a word or two under its name in the menu, wherever somebody is
+async function tell() {
+  const [words, bad] = inShort(await health.read()),
+    b = $('[data-tab="service"] small');
+  b.textContent = words;
+  b.classList.toggle("is-bad", bad);
+}
 // The people this page has been told of, by Minecraft ID, so a line of the log can say whom it is about without
 // asking the service (asking would be a search, and a search is written down).
 const known = new Map();
@@ -195,12 +207,13 @@ const meet = (list, key = "id") => {
       known.set(p[key], key === "id" ? Object.assign(known.get(p.id) ?? {}, p) : { id: p[key], ...known.get(p[key]), name: p.name });
 };
 const figures = makeFigures(call),
+  health = makeHealth(call),
   log = makeLog({ call, meet, known, note });
 // What waits for somebody in other sections, for "Needs you" on Today: functions that resolve to
 // {n, words, href, go}, such as {n: 2, words: "2 reviews were reported.", href: "#discover", go: "Read them"}.
 const waits = [];
 const ctx = {
-  ...{ call, swap, title, badge, figures, meet, known, waits, note },
+  ...{ call, swap, title, badge, figures, meet, known, waits, note, health, log },
   // something was changed or looked at: what was read before is out of date
   changed: () => {},
   mine: () => mine,
@@ -211,7 +224,7 @@ const panel = (name) => $(`[data-panel="${name}"]`);
 const sections = {
   today: today({ ...ctx, box: panel("today") }),
   people: people({ ...ctx, box: panel("people") }),
-  person: person({ ...ctx, box: panel("person"), logOf: log.about }),
+  person: person({ ...ctx, box: panel("person") }),
   profiles: profiles({ ...ctx, box: panel("profiles") }),
   statistics: statistics({ ...ctx, box: panel("statistics") }),
   discover: shelf({ ...ctx, box: panel("discover") }),
@@ -219,6 +232,20 @@ const sections = {
 };
 // one person's page belongs to People in the menu
 const UNDER = { person: "people" };
+
+// on a phone the menu is a button with the name of where you are
+const menu = $("[data-menu]"),
+  menuButton = $("[data-menu-open]");
+function openMenu(on) {
+  menu.classList.toggle("is-open", on);
+  menuButton.setAttribute("aria-expanded", String(on));
+}
+menuButton.addEventListener("click", () => openMenu(!menu.classList.contains("is-open")));
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !menu.classList.contains("is-open")) return;
+  openMenu(false);
+  menuButton.focus();
+});
 
 // ---- addresses: every section and every part of one has its own, so a reload, Back and a bookmark all work ----
 const EVERY = 30_000;
@@ -243,10 +270,16 @@ async function go({ again = false, fresh = false } = {}) {
     else a.removeAttribute("aria-current");
     if (on && moved && !again) a.scrollIntoView({ block: "nearest", inline: "center" });
   }
+  $("[data-menu-now]").textContent = $('[data-tab][aria-current="page"] span').textContent;
+  openMenu(false);
   for (const p of $$("[data-panel]")) p.hidden = p.dataset.panel !== name;
   if (moved && !again) scrollTo(0, 0);
-  if (fresh) figures.forget();
-  const doing = sections[name].open(rest, { again }),
+  if (fresh) {
+    figures.forget();
+    health.forget();
+  }
+  if (at[0] && (fresh || again)) tell();
+  const doing = sections[name].open(rest, { again, fresh }),
     slow = again ? 0 : setTimeout(() => round === turn && stamp(t("adm.stamp.reading")), 300);
   // after a press in the menu, a screen reader starts at the new heading
   if (moved && !again && read) heading.focus({ preventScroll: true });
@@ -287,13 +320,14 @@ addEventListener("hashchange", () => {
   go();
 });
 // a name is looked for from wherever you are; the exact one opens that person
-$("[data-find]").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const typed = e.target.elements.q.value.trim();
-  if (!typed) return;
-  sections.people.find(typed);
-  if (location.hash === "#people") go();
-  else location.hash = "#people";
+finder({
+  form: $("[data-find]"),
+  known,
+  search(typed) {
+    sections.people.find(typed);
+    if (location.hash === "#people") go();
+    else location.hash = "#people";
+  },
 });
 $("[data-refresh]").addEventListener(
   "click",

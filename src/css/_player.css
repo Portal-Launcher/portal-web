@@ -46,12 +46,12 @@
 .thing { width: 42px; height: 42px; border-radius: var(--r); transition: translate var(--arrive) var(--ease-strong); } .thing:hover { translate: 0 -2px; }
 .front__as { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 4px; font-size: 22px; line-height: 1.35; } .front__as strong { font-weight: 600; overflow-wrap: anywhere; } .front__as span { font-size: 16px; color: var(--read); }
 .front__words { margin-top: 10px; max-width: 32em; white-space: pre-line; font-size: 18px; line-height: 1.5; color: var(--text); text-wrap: pretty; overflow-wrap: anywhere; }
-.front__sub { margin-top: 10px; max-width: 34em; color: var(--read); } .front__sub strong { font-weight: 600; color: var(--text); }
+.front__sub, .front__note { margin-top: 10px; max-width: 34em; color: var(--read); } .front__sub strong { font-weight: 600; color: var(--text); }
 @media (max-width: 1040px) { .front__name { max-width: 60cqw; } .front__say { width: min(100%, 620px); } .front__words { max-width: 54cqw; } }
 @media (max-width: 640px) {
   /* them above, to the right, and their words below */
   .front { height: auto; min-height: 420px; } .front__wrap { min-height: 420px; padding-top: 190px; }
   .front__back::after { background: linear-gradient(0deg, rgb(8 6 14 / .95) 6%, rgb(8 6 14 / .72) 42%, rgb(8 6 14 / .05) 82%); }
   .fig { top: 16px; bottom: auto; right: calc(var(--gutter) - 8px); width: 55cqw; height: 290px; mask-image: linear-gradient(#000 58%, transparent 96%); }
-  .front__say { padding-bottom: 22px; } .front__name { max-width: none; } .front__words { max-width: none; font-size: 17px; } .front h1 { font-size: clamp(36px, calc(150cqw / var(--n)), 58px); } .front__up { left: calc(var(--gutter) - 10px); top: 8px; min-height: 44px; }
+  .front__say { padding-bottom: 22px; } .front__in { max-width: 48cqw; } .front__name { max-width: none; } .front__words { max-width: none; font-size: 17px; } .front h1 { font-size: clamp(36px, calc(150cqw / var(--n)), 58px); } .front__up { left: calc(var(--gutter) - 10px); top: 8px; min-height: 44px; }
 }

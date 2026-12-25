@@ -464,7 +464,7 @@ export const SUSPENDED = [t("adm.tag.suspended"), true];
 export const MUTED = [t("adm.tag.muted"), true];
 export const tag = (one) => h("em", { class: Array.isArray(one) && one[1] ? "is-bad" : null }, [one].flat()[0]);
 // one person in a list: the whole line opens them
-export const row = (p, { size = "s", words, side, tags = [], label, has = [] }) =>
+export const row = (p, { size = "s", words, more, side, tags = [], label, has = [] }) =>
   h(
     "li",
     {},
@@ -479,6 +479,7 @@ export const row = (p, { size = "s", words, side, tags = [], label, has = [] }) 
         ...tags.filter(Boolean).map(tag),
         words && h("span", {}, words),
       ),
+      more && h("span", { class: "prow__side" }, more),
       side && h("span", { class: "prow__side" }, side),
     ),
   );
