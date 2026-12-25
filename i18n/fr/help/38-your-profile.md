@@ -1,4 +1,4 @@
-source: e249ae5b
+source: 9aa20627
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -97,7 +97,7 @@ Votre profil peut dire depuis quand vous jouez à Minecraft et depuis quand vous
 
 **Suivre** est pour les personnes qui ne sont pas vos amis. Vous voyez ce qu’elles ont rendu public, comme leurs avis, et rien de plus. Vous pouvez suivre n’importe qui ; si la personne ne montre rien, il n’y a rien à voir tant que cela ne change pas. Chacun peut voir qui le suit et peut retirer n’importe qui.
 
-Chaque profil montre combien d’abonnés a la personne et combien de personnes elle suit, même un profil que vous ne pouvez pas voir. Appuyez sur un nombre pour voir de qui il s’agit, si ce joueur le permet. **Abonnés** et **Suivi**, sous **Qui voit votre profil** dans les paramètres, décident de qui voit vos deux listes. **Amis** décide à la fois de qui voit vos amis et de qui voit combien vous en avez. Une personne qui garde une liste privée n’est pas nommée non plus dans les listes des autres.
+Chaque profil montre combien d’abonnés a la personne, même un profil que vous ne pouvez pas voir. Il ne dit pas qui elle suit. Appuyez sur un nombre pour voir de qui il s’agit, si ce joueur le permet. **Abonnés**, sous **Qui voit votre profil** dans les paramètres, décide de qui voit les vôtres. **Suivi** décide si vous apparaissez dans la liste d’abonnés des personnes que vous suivez. **Amis** décide à la fois de qui voit vos amis et de qui voit combien vous en avez. Une personne qui garde une liste privée n’est pas nommée non plus dans les listes des autres.
 
 ## Comparer
 

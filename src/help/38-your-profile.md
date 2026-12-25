@@ -96,7 +96,7 @@ Your profile can say since when you play Minecraft and since when you are on Por
 
 **Follow** is for people who aren't your friends. You see what they made public, such as their reviews, and nothing more. You can follow anybody; if they show nothing, there is nothing to see until they do. They can see who follows them and can remove anybody.
 
-Every profile shows how many followers somebody has and how many they follow, even one you can't see. Press a number to see who they are, if that player lets you. **Followers** and **Following**, under **Who sees your profile** in Settings, decide who sees your two lists. **Friends** decides both who your friends are and how many you have. Somebody who keeps a list private is not named in other people's lists either.
+Every profile shows how many followers somebody has, even one you can't see. It doesn't say who they follow. Press a number to see who they are, if that player lets you. **Followers**, under **Who sees your profile** in Settings, decides who sees yours. **Following** decides whether people you follow show you in their list. **Friends** decides both who your friends are and how many you have. Somebody who keeps a list private is not named in other people's lists either.
 
 ## Compare
 

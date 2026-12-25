@@ -1,4 +1,4 @@
-source: e249ae5b
+source: 9aa20627
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, os comentários, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -97,7 +97,7 @@ O seu perfil pode dizer desde quando você joga Minecraft e desde quando está n
 
 **Seguir** é para pessoas que não são suas amigas. Você vê o que elas tornaram público, como as avaliações, e nada além disso. Você pode seguir qualquer pessoa; se ela não mostra nada, não há nada para ver até ela mostrar. Ela pode ver quem a segue e pode remover qualquer um.
 
-Todo perfil mostra quantos seguidores a pessoa tem e quantas pessoas ela segue, até um que você não pode ver. Aperte um número para ver quem são, se aquele jogador permitir. **Seguidores** e **Seguindo**, em **Quem vê seu perfil** nas Configurações, decidem quem vê as suas duas listas. **Amigos** decide tanto quem vê quais são os seus amigos quanto quem vê quantos você tem. Quem mantém uma lista privada também não aparece nas listas de outras pessoas.
+Todo perfil mostra quantos seguidores a pessoa tem, até um que você não pode ver. Ele não diz quem ela segue. Aperte um número para ver quem são, se aquele jogador permitir. **Seguidores**, em **Quem vê seu perfil** nas Configurações, decide quem vê os seus. **Seguindo** decide se você aparece na lista de seguidores das pessoas que você segue. **Amigos** decide tanto quem vê quais são os seus amigos quanto quem vê quantos você tem. Quem mantém uma lista privada também não aparece nas listas de outras pessoas.
 
 ## Comparar
 
