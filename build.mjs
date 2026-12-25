@@ -27,6 +27,7 @@ import {
   route,
   rules,
   slug,
+  WORDED,
   words as wordsOf,
   wordsFor,
 } from "./tools/_i18n.mjs";
@@ -419,7 +420,7 @@ const value = (key, data) => key.split(".").reduce((o, k) => o?.[k], data);
 // typo, and a page must never show one.
 function words(data, key, ...a) {
   const s = data.t?.[key];
-  if (s === undefined) throw new Error(`nothing called t.${key} in i18n/${ENGLISH.code}/site.json`);
+  if (s === undefined) throw new Error(`nothing called t.${key} in i18n/${ENGLISH.code}`);
   return fill(s, ...a);
 }
 // A page or article with "needs: accounts", "needs: year", "needs: shared-worlds" or "needs: signpath" in its first lines is built only while that part of
@@ -454,6 +455,8 @@ const assets = {
 // The help articles that also go out as step-by-step guides (schema.org HowTo)
 const HOWTO = ["install", "share-a-pack", "fix-a-crash"];
 const ACCOUNT_ONLY = ["css/app.css", "css/account.css", "js/account.js", "js/admin.js", "js/connect.js", "js/signin.js", "js/stats.js"];
+// the one of them that is English only
+const ENGLISH_CODE = ["js/stats.js"];
 // A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
 // With it in the address, those files can be kept by browsers for a year and still change.
 function stamps() {
@@ -491,7 +494,7 @@ const speaking = (L, said) => ({
       if (/[\\/]_say\.js$/.test(a.path)) return undefined;
       const say = (k) => {
         if (!(k in said))
-          throw new Error(`${a.path.split(/[\\/]/).pop()} asks for words called ${k}, which i18n/${ENGLISH.code}/site.json does not have`);
+          throw new Error(`${a.path.split(/[\\/]/).pop()} asks for words called ${k}, which i18n/${ENGLISH.code} does not have`);
         return JSON.stringify(unentity(said[k]));
       };
       const contents = readFileSync(a.path, "utf8")
@@ -508,7 +511,7 @@ const speaking = (L, said) => ({
 });
 // The addresses the scripts name, in the page's language where it has them: the palette's pages, the download page a
 // Mac is sent to, and the search index.
-const NAMED = ["/", "/download", "/help", "/account", "/privacy"];
+const NAMED = ["/", "/download", "/help", "/account", "/admin", "/signin", "/connect", "/privacy"];
 // One set of scripts for each language a page is built in, each with its own words in it. The stylesheets are the same
 // in every language (a language's own needs are in a stylesheet of its own, which every language can name), so they
 // are built once, with the English.
@@ -516,7 +519,7 @@ async function code(langs, here, said) {
   const outdir = join(dist, "a");
   const one = async (L) => {
     const r = await bundle({
-      // without accounts, their pages are not built, so neither is their code; the account pages are English only
+      // without accounts, their pages are not built, so neither is their code
       entryPoints: [
         ...(L.source
           ? readdirSync(join(src, "css"))
@@ -527,7 +530,8 @@ async function code(langs, here, said) {
           .filter((f) => f.endsWith(".js") && !f.startsWith("_"))
           .map((f) => `js/${f}`),
       ]
-        .filter((f) => (L.source && config.accounts) || !ACCOUNT_ONLY.includes(f))
+        .filter((f) => config.accounts || !ACCOUNT_ONLY.includes(f))
+        .filter((f) => L.source || !ENGLISH_CODE.includes(f))
         .filter((f) => config.year || f !== "js/stats.js")
         .map((f) => join(src, f)),
       outdir,
@@ -628,7 +632,7 @@ export async function run() {
     english = cat.english;
   for (const [k, v] of Object.entries(english.strings)) {
     const bad = flaws(v);
-    if (bad.length) throw new Error(`i18n/${ENGLISH.code}/site.json: ${k} ${bad.join(", ")}`);
+    if (bad.length) throw new Error(`i18n/${ENGLISH.code}: ${k} ${bad.join(", ")}`);
   }
   const pagePath = (name) => (name === "index" ? "/" : "/" + name);
   const enPages = readdirSync(join(src, "pages"))
@@ -667,7 +671,12 @@ export async function run() {
     [ENGLISH.code]: new Set([...enPages.map((p) => pagePath(p.name)), ...enArticles.map((a) => "/help/" + a.slug)]),
   };
   for (const L of LANGS.filter((l) => !l.source))
-    has[L.code] = new Set([...[...plan[L.code].pages.keys()].map(pagePath), ...[...plan[L.code].articles.keys()].map((s) => "/help/" + s)]);
+    has[L.code] = new Set([
+      ...[...plan[L.code].pages.keys()].map(pagePath),
+      ...[...plan[L.code].articles.keys()].map((s) => "/help/" + s),
+      // the account pages are made of the words alone, so they are in every language that has any page
+      ...(plan[L.code].pages.size ? enPages.filter((p) => WORDED.includes(p.name)).map((p) => pagePath(p.name)) : []),
+    ]);
   // the languages with a page to show; a language with none is not offered anywhere yet
   const live = LANGS.filter((L) => L.source || has[L.code].size);
   // where a page is in a language: there if it has been translated, the English page if not
@@ -680,15 +689,15 @@ export async function run() {
     said[L.code] = wordsFor(L, mine, english.strings);
     if (!L.source) {
       const w = wordsOf(L, mine, english.strings);
-      for (const b of w.broken) warnings.push(`i18n/${L.code}/site.json: ${b}, so the English is used`);
+      for (const b of w.broken) warnings.push(`i18n/${L.code}: ${b}, so the English is used`);
       for (const k of w.extra)
-        warnings.push(`i18n/${L.code}/site.json: ${k} is not a key the English has, or a form ${L.english} does not use`);
+        warnings.push(`i18n/${L.code}: ${k} is not a key the English has, or a form ${L.english} does not use`);
     }
   }
   const sayer =
     (L) =>
     (k, ...a) => {
-      if (!(k in said[L.code])) throw new Error(`nothing called ${k} in i18n/${ENGLISH.code}/site.json`);
+      if (!(k in said[L.code])) throw new Error(`nothing called ${k} in i18n/${ENGLISH.code}`);
       return fill(said[L.code][k], ...a);
     };
 
@@ -1310,7 +1319,7 @@ export async function run() {
     for (const pg of enPages) {
       const name = pg.name,
         tr = L.source ? null : plan_.pages.get(name);
-      if (!L.source && !tr) continue;
+      if (!L.source && !tr && !(WORDED.includes(name) && there(L, pagePath(name)))) continue;
       // a page's title and description may name what the release has, such as {{os.names}}
       const B = bases[L.code],
         filled = (head) => Object.fromEntries(Object.entries(head).map(([k, v]) => [k, v.includes("{{") ? render(v, B) : v]));
@@ -1472,8 +1481,11 @@ export async function run() {
       const head = pg ? pg.head : art ? parts(art.text)[0] : { needs: "?" };
       return !head.needs && head.index !== "no";
     });
+  // The account pages take part whether or not this build has them: where accounts are off their English address leads
+  // nowhere either, and where they are on everybody lands in their own language, from the launcher's links too.
+  const guided = (L) => [...steady(L), ...(live.includes(L) ? WORDED.map(pagePath) : [])];
   const made =
-      live.length > 1 ? rules(Object.fromEntries(live.map((L) => [L.code, steady(L)])), steady(ENGLISH)) : { redirects: [], headers: [] },
+      live.length > 1 ? rules(Object.fromEntries(live.map((L) => [L.code, guided(L)])), guided(ENGLISH)) : { redirects: [], headers: [] },
     vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")),
     next = {
       ...vercel,
@@ -1492,6 +1504,7 @@ export async function run() {
       const missing = (vercel.redirects ?? [])
         .filter(ours)
         .flatMap((r) => (r.source.match(/\(([^)]*)\)/)?.[1].split("|") ?? [""]).map((x) => r.destination.replace(":page", x)))
+        .filter((d) => config.accounts || !WORDED.includes(d.split("/").pop()))
         .filter((d) => !existsSync(join(dist, (d === "/" ? "index" : d.slice(1)) + ".html")));
       if (missing.length) throw new Error(`vercel.json sends visitors to pages this build does not have: ${missing.join(", ")}`);
       console.warn("vercel.json's language redirects are behind the translations: build on your PC and commit vercel.json");
@@ -1533,7 +1546,7 @@ function links() {
   walk(dist);
   const ids = new Map([...pages].map(([u, html]) => [u, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
   // the parts of the account page are shown by its script, each at an address of its own
-  for (const part of DRAWN) ids.get("/account")?.add(part);
+  for (const L of LANGS) for (const part of DRAWN) ids.get(L.prefix + "/account")?.add(part);
   for (const [from, html] of pages)
     for (const m of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
       const href = m[1].replace(/&amp;/g, "&");
@@ -1547,7 +1560,7 @@ function links() {
           : from;
       if (path && !pages.has(to) && !existsSync(join(dist, path.split("?")[0]))) bad.push(`${from || "/"} -> ${href}`);
       // the account page's own parts are drawn by its script (src/js/account.js)
-      else if (hash && pages.has(to) && !(to === "/account" && DRAWN.includes(hash)) && !ids.get(to).has(hash) && !hash.includes("="))
+      else if (hash && pages.has(to) && !(to.endsWith("/account") && DRAWN.includes(hash)) && !ids.get(to).has(hash) && !hash.includes("="))
         bad.push(`${from || "/"} -> ${href} (no such heading)`);
     }
   return bad;

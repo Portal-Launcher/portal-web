@@ -43,12 +43,31 @@ export const LANGS = registry.languages
 export const ENGLISH = LANGS.find((l) => l.source);
 export const byCode = (code) => LANGS.find((l) => l.code === code);
 
-// The account pages speak to one person about their own account, through the accounts service's own English, so they
-// stay English. So do the pages whose script writes whole sentences of its own, and would answer in English under a
-// translated heading: the invite page (its server puts the pack's name into the English), the status page, and the
-// guide that reads a crash log. The 404 page is made from the words in site.json, so it has no page file to translate.
-export const ENGLISH_ONLY = ["signin", "connect", "account", "stats", "admin", "join", "status", "fix-minecraft-modpack-crash"];
-export const FROM_WORDS = ["404"];
+// The pages whose script or server still writes whole English sentences of its own, and would answer in English under a
+// translated heading: the invite page (its server puts the pack's name into the English), the status page, your year,
+// and the guide that reads a crash log.
+export const ENGLISH_ONLY = ["stats", "join", "status", "fix-minecraft-modpack-crash"];
+// The account pages: every word on them is a key in the word files, in the page as {{t.key}} and in its scripts as
+// t("key"), so there is one page file, and it is built in every language. The 404 page is made from the words too, but
+// is one file for every address.
+export const WORDED = ["signin", "connect", "account", "admin"];
+export const FROM_WORDS = ["404", ...WORDED];
+// The word files of a language, i18n/<code>/: what every page shares, the account pages, and the admin page. A key is in
+// one of them, and everything reads them as one list.
+export const WORD_FILES = ["site.json", "account.json", "admin.json"];
+export function wordFiles(dir) {
+  const out = {},
+    from = {};
+  for (const f of WORD_FILES) {
+    if (!existsSync(join(dir, f))) continue;
+    for (const [k, v] of Object.entries(JSON.parse(read(join(dir, f))))) {
+      if (k in out) throw new Error(`${k} is in ${from[k]} and in ${f} of ${dir}`);
+      out[k] = v;
+      from[k] = f;
+    }
+  }
+  return out;
+}
 // What a translation's head may change. The rest (css, js, ld, body, needs, crumb and so on) is how the page is built,
 // and always comes from the English, so a change there reaches every language at once.
 // The last seven are a guide's: what it says at its top, on its card, about its pictures, on its second button and
@@ -104,7 +123,7 @@ export function catalog() {
       const text = read(join(src, "help", f));
       return { slug: slugOf(f), name: f.replace(/\.md$/, ""), file: `src/help/${f}`, text, hash: fingerprint(text), meta: parts(text)[0] };
     }),
-    strings: JSON.parse(read(join(i18n, ENGLISH.code, "site.json"))),
+    strings: wordFiles(join(i18n, ENGLISH.code)),
   };
   const langs = {};
   for (const L of LANGS.filter((l) => !l.source)) {
@@ -140,7 +159,7 @@ export function catalog() {
       pages: pages.found,
       articles: articles.found,
       orphans: [...pages.orphans, ...articles.orphans],
-      strings: existsSync(join(dir, "site.json")) ? JSON.parse(read(join(dir, "site.json"))) : {},
+      strings: wordFiles(dir),
     };
   }
   return { english, langs };
