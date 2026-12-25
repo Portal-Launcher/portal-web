@@ -114,13 +114,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     meet([...open, ...done].flatMap((one) => [one.about, one.page, ...one.reports.map((r) => r.by)]).filter((p) => p?.id && p.name));
     swap(
       list,
-      open.length
-        ? h(
-            "p",
-            { class: "bit__about" },
-            t("adm.social.about"),
-          )
-        : null,
+      open.length ? h("p", { class: "bit__about" }, t("adm.social.about")) : null,
       open.length
         ? h(
             "div",
@@ -179,9 +173,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             skin
               ? t("adm.social.skin")
               : flow(
-                  one.page.name
-                    ? t("adm.social.comment", one.page.name)
-                    : t("adm.social.comment.left"),
+                  one.page.name ? t("adm.social.comment", one.page.name) : t("adm.social.comment.left"),
                   one.gone && t("adm.social.gone"),
                 ),
           ),
@@ -234,9 +226,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
                       POSTING,
                       decide("mute", {
                         title: t("adm.social.mute.title", by),
-                        body: written(
-                          t("adm.social.mute.body"),
-                        ),
+                        body: written(t("adm.social.mute.body")),
                         yes: POSTING,
                       }),
                       "btn btn--sm btn--quiet",
@@ -250,15 +240,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
   const page = (from, decided) =>
     call(`/admin/reports?from=${from}${decided ? "&done=1" : ""}`, { quiet: [404] }).then((r) => shaped(r, "people:list"));
   const missing = () =>
-    swap(
-      list,
-      h(
-        "div",
-        { class: "notyet" },
-        h("h2", {}, t("adm.rep.missing")),
-        h("p", {}, t("adm.rep.missing.about")),
-      ),
-    );
+    swap(list, h("div", { class: "notyet" }, h("h2", {}, t("adm.rep.missing")), h("p", {}, t("adm.rep.missing.about"))));
   // for "Needs you" on Today
   waits.push(async () => {
     const { total } = await page(0, false);
@@ -303,27 +285,14 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     rest();
     swap(
       list,
-      all.length &&
-        h(
-          "p",
-          { class: "bit__about" },
-          decided
-            ? t("adm.rep.decided.about")
-            : t("adm.rep.about"),
-        ),
+      all.length && h("p", { class: "bit__about" }, decided ? t("adm.rep.decided.about") : t("adm.rep.about")),
       all.length
         ? cards
         : h(
             "div",
             { class: "notyet" },
             h("h2", {}, decided ? t("adm.rep.decided.none") : WAITS),
-            h(
-              "p",
-              {},
-              decided
-                ? t("adm.rep.decided.empty")
-                : t("adm.rep.empty"),
-            ),
+            h("p", {}, decided ? t("adm.rep.decided.empty") : t("adm.rep.empty")),
           ),
       more,
     );
@@ -334,11 +303,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     // among the decided ones this very decision is one of these, so a single one says nothing new
     if (!said.length || (decided && Object.values(before).reduce((sum, n) => sum + n, 0) < 2)) return null;
     const all = commas(said.map(([key, words]) => words(before[key])));
-    return h(
-      "p",
-      { class: "rep__before" },
-      decided ? t("adm.rep.soFar", all) : t("adm.rep.earlier", all),
-    );
+    return h("p", { class: "rep__before" }, decided ? t("adm.rep.soFar", all) : t("adm.rep.earlier", all));
   }
   function reported(one, decided, told) {
     const name = one.name || GONE,
@@ -373,11 +338,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     const kept = decided && one.now && one.reports.some((r) => r.done === "kept" && r.wordsAt === one.nowAt),
       // nobody reported what it says now, and it is not hidden either: there is nothing to decide about it
       gone = !one.now || (!one.hidden && !nowSaid),
-      state = one.hidden
-        ? t("adm.rep.until")
-        : one.suspended
-          ? t("adm.rep.suspended")
-          : "";
+      state = one.hidden ? t("adm.rep.until") : one.suspended ? t("adm.rep.suspended") : "";
     /** What stands there now, or the part of it in `text`: who may read it once, or beside each line where that differs. */
     const standing = (text, ...under) => {
       const lines = (one.lines ?? [{ text, sees: one.sees }]).filter((l) => text.includes(l.text)),
@@ -426,9 +387,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             ),
           );
           // what the reporter saw is what counts, so an edit since then is pointed out and hides nothing
-          return from[0].wordsAt === one.nowAt && one.now
-            ? standing(from[0].words, by)
-            : quote(from[0].words, t("adm.rep.then"), by);
+          return from[0].wordsAt === one.nowAt && one.now ? standing(from[0].words, by) : quote(from[0].words, t("adm.rep.then"), by);
         }),
         one.now && !nowSaid ? standing(one.now) : null,
         h(
@@ -597,9 +556,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             ? t(plural("adm.early.give", will.gain), null, name)
             : t("adm.early.day", day(before)),
         body: [
-          will.lose || will.gain
-            ? t("adm.early.then", day(before))
-            : t("adm.early.thenCount", day(before), people(will.people)),
+          will.lose || will.gain ? t("adm.early.then", day(before)) : t("adm.early.thenCount", day(before), people(will.people)),
           written(
             flow(
               will.gain && plural("adm.early.gain", will.gain),
@@ -629,13 +586,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     return h(
       "div",
       { class: "bg__rule" },
-      h(
-        "h3",
-        {},
-        rule
-          ? plural("adm.early.have", rule.people)
-          : t("adm.early.title"),
-      ),
+      h("h3", {}, rule ? plural("adm.early.have", rule.people) : t("adm.early.title")),
       h("p", { class: "bit__about" }, t("adm.early.about")),
       h(
         "div",

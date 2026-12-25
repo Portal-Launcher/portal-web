@@ -64,12 +64,8 @@ export function limits(pace) {
   if (!pace) return [];
   const [top] = fullest(pace),
     out = [];
-  if (pace.level === "slow")
-    out.push(t("adm.limit.slow", percent(top?.percent ?? SLOW)));
-  if (pace.level === "hold")
-    out.push(
-      t("adm.limit.hold", percent(top?.percent ?? HOLD), clock(pace.until ?? Date.now())),
-    );
+  if (pace.level === "slow") out.push(t("adm.limit.slow", percent(top?.percent ?? SLOW)));
+  if (pace.level === "hold") out.push(t("adm.limit.hold", percent(top?.percent ?? HOLD), clock(pace.until ?? Date.now())));
   if (pace.trouble) out.push(t("adm.limit.trouble"));
   return out;
 }
@@ -104,16 +100,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
   function allowance(pace) {
     const rows = fullest(pace),
       top = rows[0];
-    if (!top)
-      return part(
-        t("adm.limits.title"),
-        null,
-        empty(
-          pace?.trouble
-            ? t("adm.limits.unread")
-            : t("adm.limits.none"),
-        ),
-      );
+    if (!top) return part(t("adm.limits.title"), null, empty(pace?.trouble ? t("adm.limits.unread") : t("adm.limits.none")));
     const at = pace.measured ?? Date.now(),
       gone = (at % DAY) / DAY,
       // a guess from the day so far, once there is enough of it
@@ -126,21 +113,13 @@ export function service({ call, box, title, changed, person, log, waiting, figur
     const word = (p) => (p > HOLD ? "is-bad" : p > SLOW ? "is-warm" : "");
     return part(
       t("adm.limits.title"),
-      flow(
-        t("adm.limits.about", ago(at)),
-        pace.trouble && t("adm.limits.stale"),
-      ),
+      flow(t("adm.limits.about", ago(at)), pace.trouble && t("adm.limits.stale")),
       h(
         "p",
         { class: "bit__say" },
         flow(
           end
-            ? say(
-                t("adm.limits.heading"),
-                top.name,
-                percent(top.percent),
-                percent(end),
-              )
+            ? say(t("adm.limits.heading"), top.name, percent(top.percent), percent(end))
             : say(t("adm.limits.fullest"), top.name, percent(top.percent)),
           state[pace.level] ?? state.normal,
         ),
@@ -209,12 +188,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       }),
     );
     draw();
-    return part(
-      t("adm.fails.title"),
-      t("adm.fails.about"),
-      out,
-      more,
-    );
+    return part(t("adm.fails.title"), t("adm.fails.about"), out, more);
   }
   function switches(relay, agent, o) {
     const line = (name, about, on, state, path, title, off) => {
@@ -224,11 +198,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
         "click",
         hold(b, async () => {
           const want = b.getAttribute("aria-checked") !== "true";
-          if (
-            !want &&
-            !(await ask({ title, body: [off, t("adm.logged")], yes: TURN_OFF, danger: true }))
-          )
-            return;
+          if (!want && !(await ask({ title, body: [off, t("adm.logged")], yes: TURN_OFF, danger: true }))) return;
           try {
             await call(path, { method: "PUT", body: { on: want } });
             b.setAttribute("aria-checked", String(want));
@@ -245,11 +215,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       hold(all, async () => {
         const sure = await ask({
           title: t("adm.lines.title"),
-          body: [
-            written(
-              t("adm.lines.body"),
-            ),
-          ],
+          body: [written(t("adm.lines.body"))],
           yes: t("adm.lines.close"),
           danger: true,
           type: "close",
@@ -260,8 +226,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
         changed("log");
       }),
     );
-    const unread = (name) =>
-      h("div", { class: "opt" }, h("div", {}, h("strong", {}, name), h("span", {}, t("adm.switch.unread"))));
+    const unread = (name) => h("div", { class: "opt" }, h("div", {}, h("strong", {}, name), h("span", {}, t("adm.switch.unread"))));
     return part(
       t("adm.todo.switches"),
       null,
@@ -283,16 +248,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       !agent
         ? unread(COUNTING)
         : agent.env === false || agent.env === "off"
-          ? h(
-              "div",
-              { class: "opt" },
-              h(
-                "div",
-                {},
-                h("strong", {}, COUNTING),
-                h("span", {}, t("adm.switch.counting.fixed")),
-              ),
-            )
+          ? h("div", { class: "opt" }, h("div", {}, h("strong", {}, COUNTING), h("span", {}, t("adm.switch.counting.fixed"))))
           : line(
               COUNTING,
               t("adm.switch.counting.about"),
@@ -371,11 +327,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       rate = (r) => percent(r.rate, 0, 1);
     return part(
       title,
-      stopped
-        ? t("adm.byVersion.stopped")
-        : rows.length
-          ? t("adm.byVersion.since", since(s))
-          : t("adm.byVersion.about"),
+      stopped ? t("adm.byVersion.stopped") : rows.length ? t("adm.byVersion.since", since(s)) : t("adm.byVersion.about"),
       sheet({
         ...{ label: title, nothing: t("adm.byVersion.none"), rows: list, limit: 12 },
         cols: [
@@ -412,10 +364,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
     main.replaceChildren(card);
     draw(state);
     function draw(state) {
-      if (!state.on)
-        return card.replaceChildren(
-          part(PASSKEYS, null, empty(t("adm.key.unused"))),
-        );
+      if (!state.on) return card.replaceChildren(part(PASSKEYS, null, empty(t("adm.key.unused"))));
       const said = h("p", { class: "note-line is-bad", role: "alert" }),
         name = h("input", {
           class: "field",
@@ -475,9 +424,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
                 h(
                   "span",
                   { class: "muted" },
-                  key.used
-                    ? t("adm.key.used", ago(key.created), ago(key.used))
-                    : t("adm.key.added", ago(key.created)),
+                  key.used ? t("adm.key.used", ago(key.created), ago(key.used)) : t("adm.key.added", ago(key.created)),
                 ),
                 state.keys.length > 1
                   ? h(
@@ -492,9 +439,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
               ),
             ),
           ),
-          state.keys.length === 1
-            ? h("p", { class: "bit__about" }, t("adm.key.second"))
-            : null,
+          state.keys.length === 1 ? h("p", { class: "bit__about" }, t("adm.key.second")) : null,
           canPasskey() && state.keys.length < state.most ? form : null,
           said,
         ),

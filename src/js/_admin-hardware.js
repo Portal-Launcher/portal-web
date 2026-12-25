@@ -51,13 +51,7 @@ const KINDS = [
   ["gpu", t("adm.hw.gpu"), String],
   ["cpu", t("adm.hw.cpu"), String],
   ["ram", t("adm.hw.memory"), (k) => gb(k), t("adm.hw.ram"), (k) => t("adm.hw.ram.whole", gb(k))],
-  [
-    "memory",
-    t("adm.hw.given"),
-    (k) => gb(k),
-    t("adm.hw.given.long"),
-    (k) => t("adm.hw.given.whole", gb(k)),
-  ],
+  ["memory", t("adm.hw.given"), (k) => gb(k), t("adm.hw.given.long"), (k) => t("adm.hw.given.whole", gb(k))],
   ["java", "Java", javaName],
   ["os", t("adm.hw.os"), system],
   ["game", "Minecraft", gameName],
@@ -152,12 +146,7 @@ export function since(s) {
 const took = (n) => secs(n >= 10 ? count(n) : digits(n));
 export const rated = (r) => percent(r.rate, 1);
 
-const wrong = (s) =>
-  flow(
-    t("adm.hw.wrong"),
-    t("adm.hw.from", since(s)),
-    t("adm.hw.capped"),
-  );
+const wrong = (s) => flow(t("adm.hw.wrong"), t("adm.hw.from", since(s)), t("adm.hw.capped"));
 // Crashes: which PCs and versions have more trouble than the others, when some do
 export function trouble(s) {
   const found = standing(s);
@@ -167,23 +156,11 @@ export function trouble(s) {
     wrong(s),
     h("ul", { class: "stands" }, found.slice(0, 5).map(stand)),
     found.length > 1
-      ? h(
-          "p",
-          { class: "bit__about" },
-          flow(
-            t("adm.hw.overlap"),
-            found.length > 5 && plural("adm.hw.more", found.length - 5),
-          ),
-        )
+      ? h("p", { class: "bit__about" }, flow(t("adm.hw.overlap"), found.length > 5 && plural("adm.hw.more", found.length - 5)))
       : null,
   );
 }
-const fewer = (n) =>
-  h(
-    "p",
-    { class: "bit__about" },
-    plural("adm.hw.few", n),
-  );
+const fewer = (n) => h("p", { class: "bit__about" }, plural("adm.hw.few", n));
 // Crashes: every name beside the others of its kind
 export function compare(s) {
   const kinds = KINDS.filter(([k]) => rowsOf(s, k).length);
@@ -227,9 +204,7 @@ export function compare(s) {
   return part(
     t("adm.hw.compare"),
     standing(s).length ? t("adm.hw.compare.about") : wrong(s),
-    standing(s).length
-      ? null
-      : h("p", { class: "bit__say" }, rates ? t("adm.hw.nothing") : t("adm.hw.early")),
+    standing(s).length ? null : h("p", { class: "bit__say" }, rates ? t("adm.hw.nothing") : t("adm.hw.early")),
     choose(
       t("adm.hw.by"),
       kinds.map(([k, name]) => [k, name]),
@@ -258,15 +233,8 @@ const stand = (f) =>
         "p",
         {},
         flow(
-          f.rate != null &&
-            say(
-              t("adm.hw.stands"),
-              rated(f.row),
-              words(percent(f.rate, 1)),
-              ofAll(f.row.hit, f.row.people),
-            ),
-          f.seconds != null &&
-            say(t("adm.hw.slow"), took(f.row.seconds), words(took(f.seconds))),
+          f.rate != null && say(t("adm.hw.stands"), rated(f.row), words(percent(f.rate, 1)), ofAll(f.row.hit, f.row.people)),
+          f.seconds != null && say(t("adm.hw.slow"), took(f.row.seconds), words(took(f.seconds))),
           ...(f.notes ?? []),
         ),
       ),
@@ -305,14 +273,7 @@ export function newcomers(s) {
   return part(
     t("adm.new.title"),
     t("adm.new.about"),
-    h(
-      "p",
-      { class: "bit__say" },
-      ...say(
-        signedIn < 50 ? t("adm.new.few") : t("adm.new.share"),
-        share(up, signedIn),
-      ),
-    ),
+    h("p", { class: "bit__say" }, ...say(signedIn < 50 ? t("adm.new.few") : t("adm.new.share"), share(up, signedIn))),
     h(
       "div",
       { class: "pair" },
@@ -335,9 +296,7 @@ export function newcomers(s) {
         {},
         h("h3", { class: "steps__why" }, t("adm.new.why")),
         why.length || unsaid
-          ? tally([...why.map(([k, n]) => [STOPPED[k] ?? k, n]), ...(unsaid ? [[t("adm.new.unsaid"), unsaid]] : [])], (n) =>
-              people(n),
-            )
+          ? tally([...why.map(([k, n]) => [STOPPED[k] ?? k, n]), ...(unsaid ? [[t("adm.new.unsaid"), unsaid]] : [])], (n) => people(n))
           : empty(t("adm.new.nothing")),
       ),
     ),
@@ -367,10 +326,7 @@ export function owned(s) {
   };
   const ram = (s.pcs.ram?.rows ?? []).map((r) => ({ gb: Number(r.key), n: r.n })).sort((a, b) => a.gb - b.gb);
   return [
-    pair(
-      list(["gpu", t("adm.hw.gpus"), t("adm.hw.card")]),
-      list(["cpu", t("adm.hw.cpus"), t("adm.hw.cpu")]),
-    ),
+    pair(list(["gpu", t("adm.hw.gpus"), t("adm.hw.card")]), list(["cpu", t("adm.hw.cpus"), t("adm.hw.cpu")])),
     part(
       t("adm.hw.memory"),
       null,

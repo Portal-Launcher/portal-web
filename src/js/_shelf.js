@@ -155,11 +155,7 @@ function finder(label, choose, only = "", taken = () => false) {
                 "span",
                 {},
                 h("strong", {}, one.title),
-                h(
-                  "small",
-                  {},
-                  commas([one.makerName && by(one.makerName), one.downloads && downloads(one.downloads)]) || one.line,
-                ),
+                h("small", {}, commas([one.makerName && by(one.makerName), one.downloads && downloads(one.downloads)]) || one.line),
               ),
               taken(one)
                 ? h("span", { class: "tag" }, t("adm.find.chosen"))
@@ -271,20 +267,12 @@ function leadCard() {
       isNew,
     );
   };
-  list.replaceChildren(
-    ...(all.length
-      ? all.map(ordered)
-      : [h("p", { class: "empty" }, t("adm.lead.none"))]),
-  );
+  list.replaceChildren(...(all.length ? all.map(ordered) : [h("p", { class: "empty" }, t("adm.lead.none"))]));
   return h(
     "section",
     { class: "card" },
     h("h2", {}, t("adm.lead.title")),
-    h(
-      "p",
-      {},
-      t("adm.lead.about"),
-    ),
+    h("p", {}, t("adm.lead.about")),
     list,
     finder(
       t("adm.lead.find"),
@@ -352,11 +340,7 @@ function creatorCard() {
       isNew,
     );
   };
-  const list = h(
-    "div",
-    { class: "insts" },
-    all.length ? null : h("p", { class: "empty" }, t("adm.creator.none")),
-  );
+  const list = h("div", { class: "insts" }, all.length ? null : h("p", { class: "empty" }, t("adm.creator.none")));
   Promise.all(all.map((one) => form(one, false))).then((made) => made.length && list.replaceChildren(...made));
   box.append(
     list,
@@ -372,13 +356,7 @@ function creatorCard() {
       "modrinth",
     ),
   );
-  return h(
-    "section",
-    { class: "card" },
-    h("h2", {}, t("adm.creator.title")),
-    h("p", {}, t("adm.creator.about")),
-    box,
-  );
+  return h("section", { class: "card" }, h("h2", {}, t("adm.creator.title")), h("p", {}, t("adm.creator.about")), box);
 }
 
 // ---- what rises ----
@@ -416,11 +394,7 @@ function risingCard() {
     "section",
     { class: "card" },
     h("h2", {}, t("adm.rising.title")),
-    h(
-      "p",
-      {},
-      t("adm.rising.about"),
-    ),
+    h("p", {}, t("adm.rising.about")),
     h(
       "div",
       { class: "pick__list" },
@@ -430,9 +404,7 @@ function risingCard() {
             h(
               "p",
               { class: "empty" },
-              days < (state.needs ?? 0)
-                ? t(plural("adm.rising.needs", state.needs), null, count(days))
-                : t("adm.rising.none"),
+              days < (state.needs ?? 0) ? t(plural("adm.rising.needs", state.needs), null, count(days)) : t("adm.rising.none"),
             ),
           ]),
     ),
@@ -492,13 +464,7 @@ async function reviews() {
         }),
       ),
     ),
-    h(
-      "p",
-      { class: "muted fine" },
-      what === "latest"
-        ? t("adm.review.latest.about")
-        : t("adm.review.about"),
-    ),
+    h("p", { class: "muted fine" }, what === "latest" ? t("adm.review.latest.about") : t("adm.review.about")),
     ...list.map((one) => {
       const name = one.name || GONE,
         reply = one.reply;
@@ -527,14 +493,7 @@ async function reviews() {
           t("adm.review.line", projectName(one.project), ANSWERS[one.answer] ?? "", time(one.minutes), ago(one.changed ?? one.at)),
         ),
         h("blockquote", { class: "pick__words" }, one.words || t("adm.rep.noWords")),
-        reply
-          ? h(
-              "blockquote",
-              { class: "pick__words" },
-              h("small", {}, answered(one)),
-              reply,
-            )
-          : null,
+        reply ? h("blockquote", { class: "pick__words" }, h("small", {}, answered(one)), reply) : null,
         one.reports.length
           ? h(
               "ul",
@@ -634,9 +593,7 @@ async function makers() {
       if (
         !(await ask({
           title: t("adm.makers.ask", one.name, project.title),
-          body: written(
-            t("adm.makers.body"),
-          ),
+          body: written(t("adm.makers.body")),
           yes: t("adm.makers.yes"),
         }))
       )
@@ -667,12 +624,15 @@ async function makers() {
       "section",
       { class: "card" },
       h("h2", {}, t("adm.makers.title")),
+      h("p", {}, t("adm.makers.about")),
       h(
-        "p",
-        {},
-        t("adm.makers.about"),
+        "div",
+        { class: "pick__form" },
+        field(t("adm.makers.who"), person),
+        field(t("adm.makers.project"), finder(t("adm.makers.find"), chosen)),
+        both,
+        wrong,
       ),
-      h("div", { class: "pick__form" }, field(t("adm.makers.who"), person), field(t("adm.makers.project"), finder(t("adm.makers.find"), chosen)), both, wrong),
       h(
         "div",
         { class: "pick__list" },

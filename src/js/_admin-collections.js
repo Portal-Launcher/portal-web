@@ -45,9 +45,7 @@ const chosenOf = (n) => plural("adm.week.chosen", n);
 const aboutWeek = (week) => {
   if (!week.special) return t("adm.week.about.random");
   const name = week.title || t("adm.week.about.special");
-  return week.fill
-    ? t("adm.week.about.fill", name)
-    : t("adm.week.about.chosen", name);
+  return week.fill ? t("adm.week.about.fill", name) : t("adm.week.about.chosen", name);
 };
 const NEW = t("adm.cols.new");
 
@@ -88,9 +86,7 @@ export function collections({ call, me, reload, counted }) {
           "div",
           { class: "colrep" },
           line(one, one.deleted ? null : `#discover/collections/${id}`),
-          one.deleted
-            ? h("p", { class: "muted fine" }, t("adm.cols.deleted", name || t("adm.cols.maker")))
-            : null,
+          one.deleted ? h("p", { class: "muted fine" }, t("adm.cols.deleted", name || t("adm.cols.maker"))) : null,
           h(
             "ul",
             { class: "pick__reports" },
@@ -128,9 +124,7 @@ export function collections({ call, me, reload, counted }) {
                   null,
                   decide("mute", {
                     title: t("adm.rep.stop.title", name),
-                    body: written(
-                      t("adm.cols.stop.body"),
-                    ),
+                    body: written(t("adm.cols.stop.body")),
                     yes: t("adm.rep.stop.yes"),
                   }),
                 )
@@ -162,11 +156,7 @@ export function collections({ call, me, reload, counted }) {
             h("h2", {}, t("adm.cols.own")),
             h("a", { class: "btn btn--sm btn--primary", href: "#discover/collections/new" }, NEW),
           ),
-          h(
-            "p",
-            { class: "muted fine" },
-            t("adm.cols.own.about"),
-          ),
+          h("p", { class: "muted fine" }, t("adm.cols.own.about")),
           mine.el,
         ),
         card(
@@ -205,31 +195,13 @@ export function collections({ call, me, reload, counted }) {
           ),
         )
       : has?.hidden
-        ? h(
-            "p",
-            { class: "cur__warn" },
-            ...flow(
-              t("adm.cols.hidden"),
-              h("a", { class: "link", href: ALL }, t("adm.cols.decide")),
-            ),
-          )
+        ? h("p", { class: "cur__warn" }, ...flow(t("adm.cols.hidden"), h("a", { class: "link", href: ALL }, t("adm.cols.decide"))))
         : null;
     // what the owner or another admin made is theirs: only to look at
     if (has && !has.edit) {
       learn(has.items.filter((it) => it.title).map(({ kind, line, ...it }) => it));
       const place = h("div", {}, opened(has));
-      box.replaceChildren(
-        back,
-        h(
-          "p",
-          { class: "cur__warn" },
-          flow(
-            has.off && t("adm.cols.down"),
-            t("adm.cols.look"),
-          ),
-        ),
-        place,
-      );
+      box.replaceChildren(back, h("p", { class: "cur__warn" }, flow(has.off && t("adm.cols.down"), t("adm.cols.look"))), place);
       await known(has.items);
       return void place.replaceChildren(opened(has));
     }
@@ -272,9 +244,7 @@ export function collections({ call, me, reload, counted }) {
     const plan = (week) =>
       saying(
         act(week.special ? t("adm.week.change") : t("adm.week.choose"), null, () => void planning(week), "btn btn--sm"),
-        week.special
-          ? t("adm.week.changeOne", spanOf(week.week))
-          : t("adm.week.chooseOne", spanOf(week.week)),
+        week.special ? t("adm.week.changeOne", spanOf(week.week)) : t("adm.week.chooseOne", spanOf(week.week)),
       );
     const random = (week) =>
       act(
@@ -346,19 +316,10 @@ export function collections({ call, me, reload, counted }) {
                 }),
             plan(now),
           ),
-          h(
-            "p",
-            { class: "muted fine" },
-            t("adm.week.about", spanOf(now.week), aboutWeek(now)),
-          ),
+          h("p", { class: "muted fine" }, t("adm.week.about", spanOf(now.week), aboutWeek(now))),
           h("div", { class: "wk__all" }, ...rows(now).map((one) => thumb(one, one.id === now.star))),
         ),
-        card(
-          t("adm.week.coming"),
-          t("adm.week.coming.about"),
-          list,
-          more,
-        ),
+        card(t("adm.week.coming"), t("adm.week.coming.about"), list, more),
         last && (last.drawn.length || last.chosen.length)
           ? h(
               "details",
@@ -410,12 +371,7 @@ export function collections({ call, me, reload, counted }) {
         li.append(
           grip(one, li),
           h("span", { class: "colrow__pic" }, smallOf(one) ? pic(smallOf(one)) : ""),
-          h(
-            "div",
-            { class: "cur__one" },
-            h("strong", {}, one.title),
-            h("small", {}, commas([KIND[one.kind], byline(one)])),
-          ),
+          h("div", { class: "cur__one" }, h("strong", {}, one.title), h("small", {}, commas([KIND[one.kind], byline(one)]))),
           b,
           saying(
             act(
@@ -509,22 +465,13 @@ export function collections({ call, me, reload, counted }) {
           "section",
           { class: "card wk__plan" },
           heading,
-          h(
-            "p",
-            {},
-            t("adm.week.name.about"),
-          ),
+          h("p", {}, t("adm.week.name.about")),
           field(t("adm.week.name"), name),
           field(t("adm.week.text"), text),
           h("h3", { class: "wk__h" }, t("adm.week.chosen.title")),
           list,
           h("p", { class: "muted fine" }, t("adm.week.star.about")),
-          h(
-            "div",
-            { class: "opt" },
-            h("div", {}, h("strong", {}, FILL), h("span", {}, t("adm.week.fill.about"))),
-            fill,
-          ),
+          h("div", { class: "opt" }, h("div", {}, h("strong", {}, FILL), h("span", {}, t("adm.week.fill.about"))), fill),
         ),
         h("section", { class: "card" }, h("h2", {}, t("adm.week.add.title")), h("div", { class: "cols__find" }, find), grid),
         h(

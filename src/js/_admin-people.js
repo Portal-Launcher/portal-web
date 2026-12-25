@@ -64,16 +64,12 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
             },
           ),
         ),
-      !query &&
-        totals.accounts > ALL &&
-        h("p", { class: "bit__about" }, t("adm.people.many", count(ALL))),
+      !query && totals.accounts > ALL && h("p", { class: "bit__about" }, t("adm.people.many", count(ALL))),
       query &&
         h(
           "p",
           { class: "bit__about", role: "status" },
-          all.length
-            ? t("adm.people.start", query)
-            : t("adm.people.nobody", query),
+          all.length ? t("adm.people.start", query) : t("adm.people.nobody", query),
           " ",
           h("a", { class: "link", href: "#people", onclick: clear }, t("adm.people.showAll")),
         ),
@@ -139,8 +135,7 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
               got.online.map((p) => hereCard(p, badges.of(book, p))),
             )
           : empty(t("adm.people.offline")),
-        got.total > got.online.length &&
-          h("p", { class: "bit__about" }, t("adm.people.first", count(got.online.length), count(got.total))),
+        got.total > got.online.length && h("p", { class: "bit__about" }, t("adm.people.first", count(got.online.length), count(got.total))),
       );
     else
       swap(

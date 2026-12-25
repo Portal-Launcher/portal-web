@@ -2,7 +2,7 @@
 import { shaped } from "./_api.js";
 import { clock, h, hold } from "./_dom.js";
 import { nameOf } from "./_admin-badges.js";
-import { choose, count, date, empty, part, put, times, who } from "./_admin-kit.js";
+import { choose, date, empty, part, put, times, who } from "./_admin-kit.js";
 import { face } from "./_face.js";
 import { plural, t } from "./_say.js";
 
@@ -122,11 +122,7 @@ export function log({ call, meet, known, note }) {
     // a badge, then whose it is, or the day accounts have to be older than
     if (a.action.startsWith("badge_")) {
       const [to] = rest,
-        whom = ID.test(to)
-          ? account(to)
-          : Number(to)
-            ? t("adm.log.before", date(Number(to)))
-            : t("adm.log.nobody");
+        whom = ID.test(to) ? account(to) : Number(to) ? t("adm.log.before", date(Number(to))) : t("adm.log.nobody");
       return [...what(nameOf(first)), about ? null : h("span", { class: "muted" }, whom)];
     }
     // a week is named by its Monday
@@ -204,19 +200,9 @@ export function log({ call, meet, known, note }) {
       next = got.next ?? null;
       more.hidden = !next;
       list.replaceChildren(
-        entries.length
-          ? lines(entries, "")
-          : empty(
-              target
-                ? t("adm.log.none.about")
-                : kind
-                  ? t("adm.log.none.looks")
-                  : t("adm.log.none"),
-            ),
+        entries.length ? lines(entries, "") : empty(target ? t("adm.log.none.about") : kind ? t("adm.log.none.looks") : t("adm.log.none")),
       );
-      status.textContent = next
-        ? plural("adm.log.countMore", entries.length)
-        : plural("adm.log.count", entries.length);
+      status.textContent = next ? plural("adm.log.countMore", entries.length) : plural("adm.log.count", entries.length);
     };
     more.addEventListener(
       "click",
