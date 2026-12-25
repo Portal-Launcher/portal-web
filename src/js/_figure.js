@@ -5,6 +5,7 @@
 // while nothing moves: a figure that is not looked at costs nothing.
 import { h } from "./_dom.js";
 import { box, move, mul, rot } from "./_model.js";
+import { t } from "./_say.js";
 
 export const SKINS = "https://mc-heads.net/skin/";
 export const CAPES = "https://textures.minecraft.net/texture/";
@@ -296,7 +297,7 @@ export function stand(out, person, side = -1) {
       class: "fig__me",
       tabindex: 0,
       role: "img",
-      "aria-label": `${person.name} in their skin. Left and Right turn the figure.`,
+      "aria-label": t("acc.fig.turn", person.name),
     }),
     calm = matchMedia("(prefers-reduced-motion: reduce)"),
     home = rest(side),
@@ -311,11 +312,11 @@ export function stand(out, person, side = -1) {
     gone = false;
   out.replaceChildren(me);
   out.classList.remove("is-there");
-  const draw = (t) => {
+  const draw = (time) => {
     raf = 0;
     if (gone || !skin || !me.clientWidth) return;
-    const dt = Math.min(50, t - last || 16);
-    last = t;
+    const dt = Math.min(50, time - last || 16);
+    last = time;
     let moving = false;
     for (const k in to) {
       const left = to[k] - now[k];
@@ -332,7 +333,7 @@ export function stand(out, person, side = -1) {
         h("img", {
           class: "fig__still",
           src: `https://mc-heads.net/body/${person.id}/600`,
-          alt: `${person.name} in their skin`,
+          alt: t("acc.fig.alt", person.name),
           referrerpolicy: "no-referrer",
         }),
       );

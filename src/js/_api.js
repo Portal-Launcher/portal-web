@@ -1,6 +1,8 @@
 // Calls to Portal's account service. The sign-in is a cookie that scripts cannot read; nothing
 // about it is ever put in storage. The only note kept is "this browser has signed in before",
 // so that other pages know whether asking who you are is worth a request.
+import { at, t } from "./_say.js";
+
 export class Problem extends Error {
   constructor(status, code, message) {
     super(message);
@@ -8,7 +10,26 @@ export class Problem extends Error {
     this.code = code;
   }
 }
-const unread = () => new Problem(502, "bad_answer", "Something went wrong. Try again in a minute.");
+const unread = () => new Problem(502, "bad_answer", t("acc.err.badAnswer"));
+/**
+ * What an answer that is a refusal says. The service speaks English to every page and launcher, so in another language
+ * its words are looked up (_answers.js), which is fetched only once there is something to say.
+ */
+export async function refused(status, data) {
+  const code = data?.error ?? "error";
+  let words = data?.message ?? t("acc.c.wrong");
+  if (LANG !== "en" && data?.message)
+    if (code === "signed_out") words = t("acc.err.signIn");
+    else
+      try {
+        words = (await import("./_answers.js")).inWords(code, words);
+      } catch {
+        // it could not be fetched: English says more than nothing
+      }
+  return new Problem(status, code, words);
+}
+export const unreached = () =>
+  new Problem(0, "offline", t("acc.err.offline"));
 // Checks that an answer has what the page is about to use: "name" (anything), "name:list", "name:text", "name:number".
 export function shaped(o, ...keys) {
   for (const k of keys) {
@@ -68,7 +89,7 @@ async function call(path, { method = "GET", body } = {}) {
     });
     text = await r.text();
   } catch {
-    throw new Problem(0, "offline", "Portal can't be reached right now. Check your connection and try again.");
+    throw unreached();
   }
   // An answer that is not the service's own (a sign-in page from a hotel's network, a host's error page)
   // is a failure, however cheerful its status.
@@ -86,7 +107,7 @@ async function call(path, { method = "GET", body } = {}) {
       hint(false);
       dispatchEvent(new Event("portal-out"));
     }
-    throw new Problem(r.status, data?.error ?? "error", data?.message ?? "Something went wrong. Try again.");
+    throw await refused(r.status, data);
   }
   return Object.assign(data ?? {}, { waiting: r.status === 202 });
 }
@@ -101,7 +122,7 @@ export function me(must = false, fresh = false) {
     return who;
   });
   if (must) {
-    guard(() => location.replace("/signin"));
+    guard(() => location.replace(at("/signin")));
     asked.then(
       (who) => {
         bound = who.id;
@@ -112,7 +133,7 @@ export function me(must = false, fresh = false) {
   return asked.catch((e) => {
     if (e.status === 401 && must) {
       keepPlace();
-      location.replace("/signin");
+      location.replace(at("/signin"));
       return new Promise(() => {});
     }
     if (e.status === 401) return null;
@@ -121,7 +142,7 @@ export function me(must = false, fresh = false) {
 }
 /** Somebody sent them the address of a profile, and they sign in first: it opens after (signin.js). For this tab only. */
 function keepPlace() {
-  if (location.pathname === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(location.hash))
+  if ((location.pathname === "/account" || location.pathname === at("/account")) && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(location.hash))
     try {
       sessionStorage.setItem("portal-after", location.hash);
     } catch {}

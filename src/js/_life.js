@@ -1,54 +1,103 @@
 // How a life in Minecraft is said: hours, what somebody is known for in sizes a person can picture, first times, badges.
 // The launcher says the same things in the same words (launcher/qml/Portal/people/PeopleWords.js): change them there first.
-const whole = (n) => Math.round(n || 0).toLocaleString();
-const one = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-export const short = (n) => (n >= 1e9 ? `${one(n / 1e9)} billion` : n >= 1e6 ? `${one(n / 1e6)} million` : whole(n));
-/** 11460000 -> "3,183": whole hours, and a tenth while there are few. */
-export function hoursOf(seconds) {
+import { plural, region, t } from "./_say.js";
+
+const whole = (n) => Math.round(n || 0).toLocaleString(region());
+const tenth = (n, more) => n.toLocaleString(region(), { maximumFractionDigits: 1, ...more });
+/** 1234567 -> "1.2 million" */
+export const short = (n) =>
+  n >= 1e6 ? tenth(n, { notation: "compact", compactDisplay: "long", minimumFractionDigits: 1 }) : whole(n);
+/** 11460000 -> 3183: whole hours, and a tenth while there are few. */
+export const hoursIn = (seconds) => {
   const h = (seconds || 0) / 3600;
-  return h >= 10 ? whole(Math.floor(h)) : (Math.floor(h * 10) / 10).toLocaleString(undefined, { maximumFractionDigits: 1 });
-}
+  return h >= 10 ? Math.floor(h) : Math.floor(h * 10) / 10;
+};
+export const hoursOf = (seconds) => tenth(hoursIn(seconds));
 export function hoursLong(seconds) {
   const h = Math.floor((seconds || 0) / 3600);
-  return h < 1 ? "Under an hour" : h === 1 ? "1 hour" : `${whole(h)} hours`;
+  return h < 1 ? t("acc.c.underHour") : plural("acc.c.hours", h);
 }
 // The service rounds some dates to a day or a month, and rounds them in UTC: those are read in UTC too, or somebody west of
 // Greenwich would see the day before.
 const zone = (ms) => (ms % 864e5 ? undefined : "UTC");
-export const monthOf = (ms) => new Date(ms).toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: zone(ms) });
+export const monthOf = (ms) => new Date(ms).toLocaleDateString(region(), { month: "long", year: "numeric", timeZone: zone(ms) });
 export const dayOf = (ms) =>
-  new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: zone(ms) });
+  new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric", timeZone: zone(ms) });
 /** A day, for what is only known by the day. */
 export function dayAgo(ms, now = Date.now()) {
-  const start = (t) => new Date(t).setHours(0, 0, 0, 0),
+  const start = (at) => new Date(at).setHours(0, 0, 0, 0),
     then = new Date(ms),
     day = zone(ms) ? new Date(then.getUTCFullYear(), then.getUTCMonth(), then.getUTCDate()).getTime() : start(ms),
     days = Math.round((start(now) - day) / 864e5);
-  return days <= 0 ? "today" : days === 1 ? "yesterday" : days < 14 ? `${days} days ago` : `on ${dayOf(ms)}`;
+  return days < 14
+    ? new Intl.RelativeTimeFormat(region(), { numeric: "auto" }).format(-Math.max(0, days), "day")
+    : t("acc.c.onDay", dayOf(ms));
 }
 
 // Roads people know, in kilometres. A distance is said with the longest one it covers that is not on the page yet.
+// [km, once, so many times, farther than it, there and back]: only a road that leads somewhere has the last two
 const roads = [
-  [42.195, "A marathon", "marathons"],
-  [344, "From London to Paris", "times from London to Paris", true],
-  [878, "From Paris to Berlin", "times from Paris to Berlin", true],
-  [1184, "From Berlin to Rome", "times from Berlin to Rome", true],
-  [3940, "From New York to Los Angeles", "times from New York to Los Angeles", true],
-  [9560, "From London to Tokyo", "times from London to Tokyo", true],
-  [40075, "Once around the Earth", "times around the Earth"],
-  [384400, "From here to the Moon", "times to the Moon", true],
+  [42.195, t("acc.c.road.marathon"), (n, s) => plural("acc.c.road.marathons", n, s)],
+  [
+    344,
+    t("acc.c.road.paris"),
+    (n, s) => plural("acc.c.road.parisTimes", n, s),
+    t("acc.c.road.parisFarther"),
+    t("acc.c.road.parisBack"),
+  ],
+  [
+    878,
+    t("acc.c.road.berlin"),
+    (n, s) => plural("acc.c.road.berlinTimes", n, s),
+    t("acc.c.road.berlinFarther"),
+    t("acc.c.road.berlinBack"),
+  ],
+  [
+    1184,
+    t("acc.c.road.rome"),
+    (n, s) => plural("acc.c.road.romeTimes", n, s),
+    t("acc.c.road.romeFarther"),
+    t("acc.c.road.romeBack"),
+  ],
+  [
+    3940,
+    t("acc.c.road.la"),
+    (n, s) => plural("acc.c.road.laTimes", n, s),
+    t("acc.c.road.laFarther"),
+    t("acc.c.road.laBack"),
+  ],
+  [
+    9560,
+    t("acc.c.road.tokyo"),
+    (n, s) => plural("acc.c.road.tokyoTimes", n, s),
+    t("acc.c.road.tokyoFarther"),
+    t("acc.c.road.tokyoBack"),
+  ],
+  [
+    40075,
+    t("acc.c.road.earth"),
+    (n, s) => plural("acc.c.road.earthTimes", n, s),
+  ],
+  [
+    384400,
+    t("acc.c.road.moon"),
+    (n, s) => plural("acc.c.road.moonTimes", n, s),
+    t("acc.c.road.moonFarther"),
+    t("acc.c.road.moonBack"),
+  ],
 ];
 /** `used`: the roads the page has already named, so two distances never say the same one. */
 export function road(km, used = {}) {
   for (let i = roads.length - 1; i >= 0; i--) {
-    const [far, once, times, there] = roads[i],
+    const [far, once, times, farther, back] = roads[i],
       n = km / far;
     if (n < 0.97 || used[i]) continue;
     used[i] = true;
     if (n < 1.15) return once;
-    if (there && n < 1.9) return `Farther than ${once[0].toLowerCase()}${once.slice(1)}`;
-    if (there && n < 2.2) return far > 1e5 ? "To the Moon and back" : `${once} and back`;
-    return `${n < 10 ? (Math.round(n * 10) / 10).toLocaleString() : whole(n)} ${times}`;
+    if (farther && n < 1.9) return farther;
+    if (back && n < 2.2) return back;
+    const said = n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+    return times(said, tenth(said));
   }
   return "";
 }
@@ -62,96 +111,145 @@ export function split(life, rough = false) {
   return dated >= 1 && before >= Math.max(1, all * (rough ? 0.1 : 0.01)) ? { dated, before } : null;
 }
 
-const chests = (n, words) => (n >= 3456 ? `${whole(n / 3456)} double chests${words}` : "");
+const chests = (n) =>
+  n >= 3456 ? plural("acc.c.like.chests", Math.round(n / 3456)) : "";
 // what was counted -> its words, and what that much is like. Distances come in centimetres, as the game keeps them.
 const traits = {
-  mined: ["blocks mined", (n) => (n >= 1e5 ? `A tunnel ${whole(n / 2000)} km long` : chests(n, " of blocks"))],
-  placed: [
-    "blocks placed",
-    (n) =>
-      n >= 26e5 ? "More than the Great Pyramid" : n >= 3e4 ? `A wall three high, ${whole(n / 3000)} km long` : chests(n, " of blocks"),
+  mined: [
+    t("acc.c.did.mined"),
+    (n) => (n >= 1e5 ? t("acc.c.like.tunnel", whole(n / 2000)) : chests(n)),
   ],
-  crafted: ["items crafted"],
-  walked: ["on foot", "cm"],
-  flown: ["by elytra", "cm"],
-  sailed: ["by boat", "cm"],
-  ridden: ["riding", "cm"],
-  swum: ["in water", "cm"],
-  killed: ["monsters defeated"],
-  fished: ["fish caught", (n) => (n >= 3456 ? `${(Math.round(n / 345.6) / 10).toLocaleString()} double chests of fish` : "")],
-  bred: ["animals bred"],
-  traded: ["villager trades"],
-  enchanted: ["items enchanted"],
-  slept: ["nights slept"],
-  jumped: ["jumps", (n) => (n * 1.25 >= 8849 ? `Everest, climbed ${whole((n * 1.25) / 8849)} times` : "")],
-  raids: ["raids won"],
-  advancements: ["advancements"],
-  deaths: ["deaths"],
+  placed: [
+    t("acc.c.did.placed"),
+    (n) =>
+      n >= 26e5
+        ? t("acc.c.like.pyramid")
+        : n >= 3e4
+          ? t("acc.c.like.wall", whole(n / 3000))
+          : chests(n),
+  ],
+  crafted: [t("acc.c.did.crafted")],
+  walked: [t("acc.c.did.walked"), "cm"],
+  flown: [t("acc.c.did.flown"), "cm"],
+  sailed: [t("acc.c.did.sailed"), "cm"],
+  ridden: [t("acc.c.did.ridden"), "cm"],
+  swum: [t("acc.c.did.swum"), "cm"],
+  killed: [t("acc.c.did.killed")],
+  fished: [
+    t("acc.c.did.fished"),
+    (n) =>
+      n >= 3456 ? plural("acc.c.like.fish", Math.round(n / 345.6) / 10) : "",
+  ],
+  bred: [t("acc.c.did.bred")],
+  traded: [t("acc.c.did.traded")],
+  enchanted: [t("acc.c.did.enchanted")],
+  slept: [t("acc.c.did.slept")],
+  jumped: [
+    t("acc.c.did.jumped"),
+    (n) =>
+      n * 1.25 >= 8849
+        ? plural("acc.c.like.everest", Math.round((n * 1.25) / 8849))
+        : "",
+  ],
+  raids: [t("acc.c.did.raids")],
+  advancements: [t("acc.c.did.advancements")],
+  deaths: [t("acc.c.did.deaths")],
 };
-/** {number, unit, label, like} of one thing, or null for one this page does not know. */
+/** {number, label, like} of one thing, or null for one this page does not know. A distance has its unit in the number. */
 export function trait(key, n, used) {
   const known = Object.hasOwn(traits, key) && traits[key];
   if (!known || !(n > 0)) return null;
   const [label, like] = known;
-  if (like !== "cm") return { number: short(n), unit: "", label, like: like?.(n) ?? "" };
-  const km = n / 1e5;
-  return { number: km >= 10 ? whole(km) : one(km), unit: "km", label, like: km >= 42 ? road(km, used) : "" };
+  if (like !== "cm") return { number: short(n), label, like: like?.(n) ?? "" };
+  const km = n / 1e5,
+    digits = km >= 10 ? 0 : 1;
+  return {
+    number: km.toLocaleString(region(), {
+      style: "unit",
+      unit: "kilometer",
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    }),
+    label,
+    like: km >= 42 ? road(km, used) : "",
+  };
 }
 
 export const FIRSTS = {
-  world: "First world",
-  diamonds: "First diamonds",
-  nether: "First Nether trip",
-  end: "First End trip",
-  dragon: "First dragon",
-  elytra: "First flight",
-  wither: "First Wither",
-  beacon: "First beacon",
-  netherite: "First netherite",
+  world: t("acc.c.first.world"),
+  diamonds: t("acc.c.first.diamonds"),
+  nether: t("acc.c.first.nether"),
+  end: t("acc.c.first.end"),
+  dragon: t("acc.c.first.dragon"),
+  elytra: t("acc.c.first.elytra"),
+  wither: t("acc.c.first.wither"),
+  beacon: t("acc.c.first.beacon"),
+  netherite: t("acc.c.first.netherite"),
 };
 // Badges by the name the service gives them, in its order. Years is not given at the moment, and waits here with its model. One this page does not know yet still shows, by a plain mark.
 // The launcher says the same (launcher/qml/Portal/people/PeopleWords.js), and /help/badges has what each is for.
-const since = (when) => `Since ${when}`,
-  here = (when) => `Here since ${when}`;
+const since = (when) => t("acc.c.since", when),
+  here = (when) => t("acc.c.badge.here", when);
 export const BADGES = {
   staff: {
-    name: "Portal staff",
-    says: "Works on Portal. Only the Portal team can give this badge, and it can't be hidden.",
-    since: (when) => `On the team since ${when}`,
+    name: t("acc.c.badge.staff"),
+    says: t("acc.c.badge.staffSays"),
+    since: (when) => t("acc.c.badge.staffSince", when),
   },
-  early: { name: "Early supporter", says: "One of the first players on Portal.", since: here },
-  years: { name: "Years on Portal", says: "A candle for being here this long.", since: (when) => `Reached on ${when}` },
-  creator: { name: "Creator", says: "Makes mods or packs that other people play.", since: (when) => `Creator since ${when}` },
-  christmas: { name: "Christmas", says: "Opened Portal on Christmas Day.", since },
-  maker: { name: "Contributor", says: "Contributed code, art or text to Portal.", since },
-  guide: { name: "Curator", says: "Makes collections for Discover.", since },
-  bugs: { name: "Bug hunter", says: "Found a bug and helped get it fixed.", since },
-  words: { name: "Translator", says: "Helped translate Portal.", since },
-  tester: { name: "Tester", says: "Tests early versions of Portal.", since },
-  lock: { name: "Locksmith", says: "Found a security problem and reported it privately.", since },
+  early: { name: t("acc.c.badge.early"), says: t("acc.c.badge.earlySays"), since: here },
+  years: {
+    name: t("acc.c.badge.years"),
+    says: t("acc.c.badge.yearsSays"),
+    since: (when) => t("acc.c.badge.yearsSince", when),
+  },
+  creator: {
+    name: t("acc.c.badge.creator"),
+    says: t("acc.c.badge.creatorSays"),
+    since: (when) => t("acc.c.badge.creatorSince", when),
+  },
+  christmas: { name: t("acc.c.badge.christmas"), says: t("acc.c.badge.christmasSays"), since },
+  maker: { name: t("acc.c.badge.maker"), says: t("acc.c.badge.makerSays"), since },
+  guide: { name: t("acc.c.badge.guide"), says: t("acc.c.badge.guideSays"), since },
+  bugs: { name: t("acc.c.badge.bugs"), says: t("acc.c.badge.bugsSays"), since },
+  words: { name: t("acc.c.badge.words"), says: t("acc.c.badge.wordsSays"), since },
+  tester: { name: t("acc.c.badge.tester"), says: t("acc.c.badge.testerSays"), since },
+  lock: {
+    name: t("acc.c.badge.lock"),
+    says: t("acc.c.badge.lockSays"),
+    since,
+  },
 };
 /** `n`: of the badge for years, how many. */
 export const badgeOf = (id, n) => {
   if (!Object.hasOwn(BADGES, id))
-    return { known: false, name: "A new badge", says: "This badge is new and has no description here yet.", since };
-  const years = id === "years" && n > 0 && { name: `${n} ${n === 1 ? "year" : "years"} on Portal`, says: "One candle for every year." };
+    return {
+      known: false,
+      name: t("acc.c.badge.new"),
+      says: t("acc.c.badge.newSays"),
+      since,
+    };
+  const years = id === "years" &&
+    n > 0 && {
+      name: plural("acc.c.badge.yearsN", n),
+      says: t("acc.c.badge.yearsNSays"),
+    };
   return { known: true, art: id, ...BADGES[id], ...years };
 };
 /** The parts of a profile, each with a choice of its own of who sees it. Names, skins and capes have none: everybody sees them. */
 export const PARTS = {
-  name: "Name and pronouns",
-  words: "Description",
-  place: "Location",
-  links: "Links",
-  hours: "Hours",
-  stats: "First times and top statistics",
-  packs: "What you play",
-  friends: "Friends",
-  followers: "Followers",
-  following: "Following",
-  guests: "Comments",
-  badges: "Badges",
-  joined: "When you joined Minecraft and Portal",
+  name: t("acc.c.part.name"),
+  words: t("acc.c.part.words"),
+  place: t("acc.c.part.place"),
+  links: t("acc.c.part.links"),
+  hours: t("acc.c.part.hours"),
+  stats: t("acc.c.part.stats"),
+  packs: t("acc.c.part.packs"),
+  friends: t("acc.c.part.friends"),
+  followers: t("acc.c.part.followers"),
+  following: t("acc.c.part.following"),
+  guests: t("acc.c.part.guests"),
+  badges: t("acc.c.part.badges"),
+  joined: t("acc.c.part.joined"),
 };
 
 // Where else somebody is: accounts they signed in to there, so each is theirs. The service never sends an address. It is

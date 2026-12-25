@@ -1,6 +1,8 @@
 // What makes a profile somebody's own place: the skins they wore, their capes and earlier names, the comments, and what
 // they recommend. Wearing one of those skins and commenting happen in Portal itself; this page shows both.
-import { ask, count, h, hold, icon } from "./_dom.js";
+import { ask, count, facts, h, hold, icon } from "./_dom.js";
+import { mixed, plural, region, t } from "./_say.js";
+import { capeSays } from "./_capes.js";
 import { CAPES, bust, savePicture } from "./_figure.js";
 import { face } from "./_face.js";
 import { packs as lookUp, pic } from "./_packs.js";
@@ -9,11 +11,11 @@ import down from "../icons/thumbs-down.svg";
 import { dayAgo, dayOf, hoursLong, monthOf } from "./_life.js";
 
 const WHY = [
-  ["rude", "It is rude or hateful"],
-  ["sexual", "It is sexual"],
-  ["private", "It shares someone's private details"],
-  ["pretending", "They're pretending to be someone else"],
-  ["other", "Something else"],
+  ["rude", t("acc.why.rude")],
+  ["sexual", t("acc.why.sexual")],
+  ["private", t("acc.why.private")],
+  ["pretending", t("acc.why.pretending")],
+  ["other", t("acc.why.other")],
 ];
 /** Asks what is wrong with something, showing it once more. `send(why)` reports it. True once it went through. */
 export function complain({ title, shown, after, send, back }) {
@@ -22,9 +24,9 @@ export function complain({ title, shown, after, send, back }) {
   );
   return ask({
     title,
-    body: [shown, h("div", { role: "radiogroup", "aria-label": "What is wrong with it" }, why), after],
-    yes: "Report",
-    busy: "Sending",
+    body: [shown, h("div", { role: "radiogroup", "aria-label": t("acc.why.what") }, why), after],
+    yes: t("acc.c.report"),
+    busy: t("acc.c.sending"),
     back,
     act: () => send(why.map((l) => l.firstChild).find((i) => i.checked).value),
   });
@@ -40,7 +42,7 @@ const press = (label, run, cls = "btn btn--sm") => {
 // ---- the wardrobe ----
 /** When they wore it, as exactly as the service says it to this reader. */
 export function worn(skin, rough) {
-  if (!skin.from) return "From earlier";
+  if (!skin.from) return t("acc.skin.earlier");
   // the year only where it is not this one: a row of skins is read at a glance
   const year = (ms) => new Date(ms).getFullYear() !== new Date().getFullYear(),
     say = (ms) =>
@@ -48,10 +50,10 @@ export function worn(skin, rough) {
         ? monthOf(ms)
         : year(skin.from)
           ? dayOf(ms)
-          : new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" }),
+          : new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", timeZone: "UTC" }),
     [from, until] = [say(skin.from), skin.until ? say(skin.until) : ""];
-  if (!until) return `Since ${from}`;
-  return from === until ? (rough ? `In ${from}` : from) : `${from} to ${until}`;
+  if (!until) return t("acc.c.since", from);
+  return from === until ? (rough ? t("acc.skin.in", from) : from) : t("acc.skin.fromTo", from, until);
 }
 /**
  * Everything they wore. A press puts it on the figure at the top. `figure()`: who stands there, `api`, `note(text)`,
@@ -60,7 +62,6 @@ export function worn(skin, rough) {
 export function wardrobe(p, { self, as = "", figure, api, note, id }) {
   // strangers get the month of a skin, not the day
   const rough = as === "everyone" || (!self && p.relation === "none"),
-    whose = self ? "Your" : "Their",
     all = [],
     said = h("div", { class: "looks__say", role: "status" });
   const toggle = (b, on) => {
@@ -83,9 +84,9 @@ export function wardrobe(p, { self, as = "", figure, api, note, id }) {
       now = i === 0 && skin.from && !skin.until,
       b = button(
         "look",
-        `${now ? "The skin they wear now" : `A skin, ${when}`}: put it on the figure`,
+        now ? t("acc.skin.putNow") : t("acc.skin.put", when),
         bust({ skin: skin.hash, slim: skin.slim }),
-        h("span", {}, now ? "Now" : when, skin.hidden || skin.off ? h("small", {}, "Only you see it") : null),
+        h("span", {}, now ? t("acc.skin.now") : when, skin.hidden || skin.off ? h("small", {}, t("acc.skin.onlyYou")) : null),
       );
     b.addEventListener("click", () =>
       toggle(b, (on) => {
@@ -93,21 +94,21 @@ export function wardrobe(p, { self, as = "", figure, api, note, id }) {
         said.replaceChildren(
           ...(on
             ? [
-                h("p", {}, now ? "Current skin." : `${when}.`, " Open Portal to wear it or save it."),
-                press("Save the picture", () => savePicture(skin.hash, `${p.name}-skin`)),
+                h("p", {}, now ? t("acc.skin.current") : t("acc.skin.worn", when)),
+                press(t("acc.skin.save"), () => savePicture(skin.hash, `${p.name}-skin`)),
                 self || isStaff(p)
                   ? ""
                   : press(
-                      "Report",
+                      t("acc.c.report"),
                       async () => {
                         const sent = await complain({
-                          title: `Report this skin of ${p.name}?`,
+                          title: t("acc.skin.report", p.name),
                           shown: h("div", { class: "looks__one" }, bust({ skin: skin.hash, slim: skin.slim })),
-                          after: `Portal staff check every report. ${p.name} isn't told.`,
+                          after: t("acc.c.reportAfter", p.name),
                           send: (why) => api(`/people/${id}/skins/${skin.hash}/report`, { method: "POST", body: { why } }),
                           back: b,
                         });
-                        if (sent) note("Report sent. Thank you.");
+                        if (sent) note(t("acc.c.reported"));
                       },
                       "btn btn--sm btn--quiet",
                     ),
@@ -124,7 +125,7 @@ export function wardrobe(p, { self, as = "", figure, api, note, id }) {
     const li = named(n);
     if (self && !as) {
       const b = press(
-        n.off ? "Show" : "Hide",
+        n.off ? t("acc.c.show") : t("acc.c.hide"),
         async () => {
           try {
             await api("/people/me", { method: "PATCH", body: { [n.off ? "showName" : "hideName"]: n.name } });
@@ -138,7 +139,7 @@ export function wardrobe(p, { self, as = "", figure, api, note, id }) {
         },
         "btn btn--sm btn--quiet",
       );
-      b.setAttribute("aria-label", `${n.off ? "Show" : "Hide"} ${n.name}`);
+      b.setAttribute("aria-label", n.off ? t("acc.c.showIt", n.name) : t("acc.c.hideIt", n.name));
       li.append(b);
     }
     return li;
@@ -146,33 +147,28 @@ export function wardrobe(p, { self, as = "", figure, api, note, id }) {
   names.append(...(p.names ?? []).map(line));
   const capeSaid = h("p", { class: "capes__say", role: "status" }),
     capes = (p.capes ?? []).map((c) => {
+      const name = c.name || t("acc.cape.unknown");
       const b = button(
         "cape",
-        `${c.name || "Unknown cape"}: put it on the figure`,
+        t("acc.cape.put", name),
         h("span", { class: "cape__cloth", style: `background-image:url("${CAPES}${encodeURIComponent(c.hash)}")` }),
-        h("span", {}, c.name || "Unknown cape"),
+        h("span", {}, name),
       );
       b.addEventListener("click", () =>
         toggle(b, (on) => {
           figure()?.cape(on ? c.hash : "");
-          capeSaid.textContent = on ? `${c.name || "Unknown cape"}${c.about ? `. ${c.about}` : ""}` : "";
+          capeSaid.textContent = !on ? "" : c.about ? t("acc.cape.about", name, capeSays(c.about)) : name;
         }),
       );
       return b;
     });
   return [
-    skins.length ? part(`${whose} skins`, h("div", { class: "looks" }, skins), said) : null,
+    skins.length ? part(self ? t("acc.skin.yours") : t("acc.skin.theirs"), h("div", { class: "looks" }, skins), said) : null,
     h(
       "div",
       { class: "two" },
-      capes.length ? part(`${whose} capes`, h("div", { class: "capes" }, capes), capeSaid) : null,
-      p.names?.length
-        ? part(
-            "Previous names",
-            names,
-            self && !as ? h("p", { class: "book__how" }, "Everyone can see your previous names, except the ones you hide.") : null,
-          )
-        : null,
+      capes.length ? part(self ? t("acc.cape.yours") : t("acc.cape.theirs"), h("div", { class: "capes" }, capes), capeSaid) : null,
+      p.names?.length ? part(t("acc.names.title"), names, self && !as ? h("p", { class: "book__how" }, t("acc.names.how")) : null) : null,
     ),
   ].filter((one) => one?.childElementCount);
 }
@@ -182,10 +178,10 @@ const named = (n) =>
     "li",
     { class: n.off ? "is-off" : null },
     h("strong", { class: "as-written" }, n.name),
-    n.off ? h("small", {}, "Hidden") : n.since ? h("small", {}, dayOf(n.since)) : null,
+    n.off ? h("small", {}, t("acc.names.hidden")) : n.since ? h("small", {}, dayOf(n.since)) : null,
   );
 /** Their previous names, to read, on the first page of a profile. They are hidden and shown in the wardrobe. */
-export const namesOf = (p) => (p.names?.length ? part("Previous names", h("ul", { class: "names" }, p.names.map(named))) : null);
+export const namesOf = (p) => (p.names?.length ? part(t("acc.names.title"), h("ul", { class: "names" }, p.names.map(named))) : null);
 /** Portal's own staff, whom nobody reports. */
 export const isStaff = (who) => (who.badges ?? []).some((one) => (one.id ?? one) === "staff");
 export const hasWardrobe = (p) => !!(p.skins?.length || p.capes?.length || p.names?.length);
@@ -193,14 +189,14 @@ export const hasWardrobe = (p) => !!(p.skins?.length || p.capes?.length || p.nam
 // ---- comments ----
 /** Comments friends left. Fills itself; stays away while they are turned off. `fresh`: how many you have not read yet. */
 export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
-  const box = h("section", { class: "part", hidden: true, "aria-label": "Comments" });
+  const box = h("section", { class: "part", hidden: true, "aria-label": t("acc.c.part.guests") });
   const show = (book) => {
     // yours is there for you whoever may see it; to others it only is once you let them in
     box.hidden = !book.open || (as && !p.guests);
     if (box.hidden) return;
     box.replaceChildren(
       ...[
-        h("h2", {}, "Comments", fresh ? h("small", {}, `${fresh} new`) : null),
+        h("h2", {}, t("acc.c.part.guests"), fresh ? h("small", {}, t("acc.c.nNew", count(fresh))) : null),
         book.lines.length
           ? h(
               "ul",
@@ -214,7 +210,15 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
                     "div",
                     {},
                     h("p", { class: "book__words", dir: "auto" }, line.words),
-                    h("small", {}, h("a", { class: "as-written", href: `#person/${line.by.id}` }, line.by.name), `, ${dayAgo(line.at)}`),
+                    h(
+                      "small",
+                      {},
+                      ...mixed(
+                        t("acc.c.facts"),
+                        h("a", { class: "as-written", href: `#person/${line.by.id}` }, line.by.name),
+                        dayAgo(line.at),
+                      ),
+                    ),
                   ),
                   as
                     ? null
@@ -223,7 +227,7 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
                         { class: "book__go" },
                         line.mayRemove
                           ? press(
-                              "Delete",
+                              t("acc.c.delete"),
                               async () => show(await api(`/people/${id}/guests/${line.id}`, { method: "DELETE" })),
                               "book__act",
                             )
@@ -231,18 +235,16 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
                         // your own comment is yours to delete, not to report. Nobody reports Portal's own staff
                         (self || !line.mayRemove) && !isStaff(line.by)
                           ? press(
-                              "Report",
+                              t("acc.c.report"),
                               async () => {
                                 const sent = await complain({
-                                  title: `Report the comment by ${line.by.name}?`,
+                                  title: t("acc.book.report", line.by.name),
                                   shown: quoted(line.words),
-                                  after: self
-                                    ? `The comment is hidden from your profile, and Portal staff read the report. ${line.by.name} isn't told.`
-                                    : `Portal staff read every report. ${line.by.name} isn't told.`,
+                                  after: self ? t("acc.book.reportMine", line.by.name) : t("acc.book.reportAfter", line.by.name),
                                   send: (why) => api(`/people/${id}/guests/${line.id}/report`, { method: "POST", body: { why } }),
                                 });
                                 if (!sent) return;
-                                note("Report sent. Thank you.");
+                                note(t("acc.c.reported"));
                                 show(await api(`/people/${id}/guests`));
                               },
                               "book__act",
@@ -256,8 +258,8 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
         h(
           "p",
           { class: "book__how" },
-          book.lines.length ? "" : "No comments yet. ",
-          self ? "Friends can comment from the launcher." : book.mayWrite ? "You can comment from the launcher." : "",
+          book.lines.length ? "" : `${t("acc.book.none")} `,
+          self ? t("acc.book.friendsCan") : book.mayWrite ? t("acc.book.youCan") : "",
         ),
       ].filter(Boolean),
     );
@@ -302,7 +304,7 @@ function votes(r, { api, note }) {
   const one = (svg, word, on, n, path) => {
     const b = h(
       "button",
-      { type: "button", class: "votes__one", "aria-pressed": String(!!on), "aria-label": `${word}, ${n}`, title: word },
+      { type: "button", class: "votes__one", "aria-pressed": String(!!on), "aria-label": facts(word, count(n)), title: word },
       icon(svg),
       n ? count(n) : "",
     );
@@ -322,7 +324,10 @@ function votes(r, { api, note }) {
     return b;
   };
   const draw = () =>
-    box.replaceChildren(one(up, "Like", r.marked, r.helpful ?? 0, "helpful"), one(down, "Dislike", r.disliked, r.nays ?? 0, "disliked"));
+    box.replaceChildren(
+      one(up, t("acc.rev.like"), r.marked, r.helpful ?? 0, "helpful"),
+      one(down, t("acc.rev.dislike"), r.disliked, r.nays ?? 0, "disliked"),
+    );
   draw();
   return box;
 }
@@ -344,13 +349,14 @@ export function reviews(all, { few = false, onAll = null, use = null } = {}) {
           h(
             "div",
             {},
-            h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, one.title ?? `Something from ${one.site}`),
+            h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, one.title ?? t("acc.c.somethingFrom", one.site)),
             h(
               "small",
               { class: r.answer > 1 ? null : "is-no" },
-              [few ? "" : r.answer > 1 ? "Recommended" : "Not recommended", r.minutes >= 60 ? `${hoursLong(r.minutes * 60)} played` : ""]
-                .filter(Boolean)
-                .join(", "),
+              facts(
+                few ? "" : r.answer > 1 ? t("acc.rev.yes") : t("acc.rev.no"),
+                r.minutes >= 60 ? plural("acc.rev.hoursPlayed", Math.floor(r.minutes / 60)) : "",
+              ),
             ),
             r.words ? h("p", { dir: "auto" }, r.words) : null,
             use && r.words ? votes(r, use) : null,
@@ -362,8 +368,8 @@ export function reviews(all, { few = false, onAll = null, use = null } = {}) {
     );
   });
   return part(
-    few ? "Recommends" : "Reviews",
+    few ? t("acc.rev.recommends") : t("acc.nav.reviews"),
     box,
-    few && all.length > shown.length && onAll ? press("See all", onAll, "link part__go") : null,
+    few && all.length > shown.length && onAll ? press(t("acc.c.seeAll"), onAll, "link part__go") : null,
   );
 }
