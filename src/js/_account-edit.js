@@ -131,12 +131,12 @@ export function editor({ mine, show, again, save, done }) {
     },
   });
 
-  // ---- the picture behind you ----
+  // ---- the background ----
   // from what you play first, then the places Portal painted
   const own = (mine.profile.packs ?? []).slice(0, 4),
     behind = h(
       "div",
-      { class: "ed__packs", role: "radiogroup", "aria-label": "The picture behind you" },
+      { class: "ed__packs", role: "radiogroup", "aria-label": "Background" },
       SCENES.map((name) => {
         const pick = h("input", {
           type: "radio",
@@ -185,7 +185,7 @@ export function editor({ mine, show, again, save, done }) {
     group(
       "About you",
       "Your Minecraft name is always shown above it.",
-      h("div", { class: "ed__two" }, line("as", "Name you go by", 24, "Robin"), line("pronouns", "Pronouns", 20, "they/them")),
+      h("div", { class: "ed__two" }, line("as", "Nickname", 24, "Robin"), line("pronouns", "Pronouns", 20, "they/them")),
       labelled("Description", words, left),
       line("place", "Location", 40, "A city, a country or a server"),
     ),
