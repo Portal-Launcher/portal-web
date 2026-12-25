@@ -3,7 +3,9 @@
 // drawn at the width it is shown at, again when that changes, and every chart has its numbers as a table.
 import { h } from "./_dom.js";
 import { count } from "./_dom.js";
+import { commas, colon } from "./_admin-kit.js";
 import { rove, svg, table, tip } from "./_plot.js";
+import { t } from "./_say.js";
 
 const drawn = new WeakMap(),
   watch = new ResizeObserver((all) => {
@@ -37,9 +39,12 @@ const top = (max) => {
   return [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].map((n) => n * p).find((n) => n >= max && Number.isInteger(n / 2)) ?? 10 * p;
 };
 const text = (x, y, words, anchor) => svg("text", { x, y, "text-anchor": anchor }, words);
-function axis(s, W, y, max, unit = "") {
+const DAY = t("adm.charts.day"),
+  // what happened on a day, and a release that came out on it
+  withRelease = (what, out) => (out ? t("adm.charts.out", what, out) : what);
+function axis(s, W, y, max) {
   for (const g of [0, max / 2, max])
-    s.append(svg("line", { class: "grid", x1: LEFT, x2: W, y1: y(g), y2: y(g) }), text(LEFT - 8, y(g) + 4, `${count(g)}${unit}`, "end"));
+    s.append(svg("line", { class: "grid", x1: LEFT, x2: W, y1: y(g), y2: y(g) }), text(LEFT - 8, y(g) + 4, count(g), "end"));
 }
 // the names under the columns: all of them when they fit, else evenly spaced ones and always the last
 function names(s, rows, x, W, y) {
@@ -50,15 +55,15 @@ function names(s, rows, x, W, y) {
   });
 }
 const frame = (W, H, label) =>
-  svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "group", "aria-label": `${label}. The arrow keys move along it.` });
+  svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "group", "aria-label": t("adm.charts.keys", label) });
 
 /* rows: [{label, long, value, text, open}] - `open` is a day that is not over, drawn as an outline; a value of null is
    not known. marks: [{at, label}] - a release, on the day it came out. about(i) - everything known of a day, shown under
    the chart when that day is pressed. */
-export function bars(rows, { caption, head = "Day", height = 190, marks = [], blocks = true, unit = "", about }) {
-  const told = about && h("p", { class: "plot__day", role: "status" }, "Press a day to read about it.");
+export function bars(rows, { caption, head = DAY, height = 190, marks = [], blocks = true, about }) {
+  const told = about && h("p", { class: "plot__day", role: "status" }, t("adm.charts.press"));
   let picked = -1;
-  const out = new Map(marks.map((m) => [m.at, `${m.all ?? m.label} came out`]));
+  const out = new Map(marks.map((m) => [m.at, m.all ?? m.label]));
   const chart = plot((box, W) => {
     const max = top(Math.max(0, ...rows.map((r) => r.value ?? 0))),
       over = marks.length ? 26 : 8,
@@ -72,7 +77,7 @@ export function bars(rows, { caption, head = "Day", height = 190, marks = [], bl
       x = (i) => LEFT + step * (i + 0.5),
       y = (v) => over + tall - (v / max) * tall;
     const s = frame(W, H, caption);
-    axis(s, W, y, max, unit);
+    axis(s, W, y, max);
     let free = W + 1;
     for (const m of [...marks].reverse()) {
       if (m.at < 0) continue;
@@ -103,7 +108,7 @@ export function bars(rows, { caption, head = "Day", height = 190, marks = [], bl
           }),
         );
       s.append(g);
-      tip(box, g, () => [r.text, [r.long ?? r.label, out.get(i)].filter(Boolean).join(". ")]);
+      tip(box, g, () => [r.text, withRelease(r.long ?? r.label, out.get(i))]);
       if (about) {
         const pick = () => {
           cells[picked]?.classList.remove("is-picked");
@@ -125,7 +130,7 @@ export function bars(rows, { caption, head = "Day", height = 190, marks = [], bl
       table(
         caption,
         [head, caption],
-        rows.map((r, i) => [r.long ?? r.label, [r.text, out.get(i)].filter(Boolean).join(". ")]),
+        rows.map((r, i) => [r.long ?? r.label, withRelease(r.text, out.get(i))]),
       ),
     ];
   });
@@ -136,7 +141,7 @@ export function bars(rows, { caption, head = "Day", height = 190, marks = [], bl
    series is the one the chart is about and has the accent; the others are quieter the older they are. */
 export function stack(rows, series, { caption, height = 190 }) {
   return plot((box, W) => {
-    const sum = (r) => r.parts.reduce((t, n) => t + n, 0),
+    const sum = (r) => r.parts.reduce((a, n) => a + n, 0),
       max = top(Math.max(0, ...rows.map(sum))),
       over = 8,
       tall = height - over - 24,
@@ -169,11 +174,7 @@ export function stack(rows, series, { caption, height = 190 }) {
       s.append(g);
       tip(box, g, () => [
         r.long,
-        series
-          .map((name, j) => r.parts[j] && `${name}: ${count(r.parts[j])}`)
-          .filter(Boolean)
-          .reverse()
-          .join(", ") || "Nobody",
+        commas(series.map((name, j) => r.parts[j] && colon(name, count(r.parts[j]))).reverse()) || t("adm.charts.nobody"),
       ]);
       return g;
     });
@@ -183,7 +184,7 @@ export function stack(rows, series, { caption, height = 190 }) {
       s,
       table(
         caption,
-        ["Day", ...series],
+        [DAY, ...series],
         rows.map((r) => [r.long, ...r.parts.map(count)]),
       ),
     ];
@@ -203,9 +204,9 @@ export function spread(bins, { caption, head, marks = [], height = 200, every = 
     s.append(svg("line", { class: "grid", x1: 0, x2: W, y1: base, y2: base }));
     const cells = bins.map((b, i) => {
       const g = svg("g", {}),
-        t = b.n ? Math.max(2, (b.n / most) * tall) : 0;
+        up = b.n ? Math.max(2, (b.n / most) * tall) : 0;
       g.append(svg("rect", { class: "hit", x: i * step, y: over, width: step, height: tall }));
-      if (t) g.append(svg("rect", { class: "col", x: i * step + 1, y: base - t, width: Math.max(1, step - 2), height: t, rx: 2 }));
+      if (up) g.append(svg("rect", { class: "col", x: i * step + 1, y: base - up, width: Math.max(1, step - 2), height: up, rx: 2 }));
       if (i % every === 0)
         s.append(i === bins.length - 1 ? text(W, height - 4, b.label, "end") : text(i * step, height - 4, b.label, "start"));
       s.append(g);

@@ -4,17 +4,24 @@
 import { bars } from "./_admin-charts.js";
 import { h, loader } from "./_dom.js";
 import {
+  TOO_FEW,
   byVersion,
   choose,
+  commas,
   count,
+  digits,
   empty,
-  many,
+  flow,
+  gb,
   maker,
   movedShare,
+  ofAll,
   pair,
   part,
   people,
+  percent,
   say,
+  secs,
   sheet,
   share,
   swing,
@@ -22,29 +29,37 @@ import {
   tally,
   words,
 } from "./_admin-kit.js";
+import { plural, t } from "./_say.js";
 
 // why somebody's game never opened, as their launcher says it
 export const STOPPED = {
-  download: "A download failed",
-  java: "No Java that fits",
-  memory: "Not enough memory",
-  crash: "It crashed before its window opened",
-  account: "The Minecraft sign-in failed",
-  cancelled: "They stopped it themselves",
-  other: "Something else",
+  download: t("adm.stopped.download"),
+  java: t("adm.stopped.java"),
+  memory: t("adm.stopped.memory"),
+  crash: t("adm.stopped.crash"),
+  account: t("adm.stopped.account"),
+  cancelled: t("adm.stopped.cancelled"),
+  other: t("adm.other"),
 };
 // "1.21.1 fabric" as people say it
 export const gameName = (key) => {
   const [version, kind] = key.split(" ");
-  return `${version} ${kind === "vanilla" ? "without mods" : loader(kind)}`;
+  return kind === "vanilla" ? t("adm.hw.vanilla", version) : `${version} ${loader(kind)}`;
 };
+export const javaName = (k) => `Java ${k}`;
 const KINDS = [
-  ["gpu", "Graphics card", String],
-  ["cpu", "Processor", String],
-  ["ram", "Memory", (k) => `${k} GB`, "Memory in the PC", (k) => `PCs with ${k} GB of memory`],
-  ["memory", "Memory given", (k) => `${k} GB`, "Memory given to the game", (k) => `Games given ${k} GB of memory`],
-  ["java", "Java", (k) => `Java ${k}`],
-  ["os", "System", system],
+  ["gpu", t("adm.hw.gpu"), String],
+  ["cpu", t("adm.hw.cpu"), String],
+  ["ram", t("adm.hw.memory"), (k) => gb(k), t("adm.hw.ram"), (k) => t("adm.hw.ram.whole", gb(k))],
+  [
+    "memory",
+    t("adm.hw.given"),
+    (k) => gb(k),
+    t("adm.hw.given.long"),
+    (k) => t("adm.hw.given.whole", gb(k)),
+  ],
+  ["java", "Java", javaName],
+  ["os", t("adm.hw.os"), system],
   ["game", "Minecraft", gameName],
   ["launcher", "Portal", (k) => `Portal ${k}`],
 ];
@@ -69,7 +84,7 @@ export const apart = (a, b) => (a.rate - b.rate) / 100 / swing(cases(a), solid(a
 // everything else in the same list, as one
 function rest(rows, but, field) {
   const of = rows.filter((r) => r !== but && r[field] != null),
-    add = (f) => of.reduce((t, r) => t + f(r), 0),
+    add = (f) => of.reduce((a, r) => a + f(r), 0),
     starts = add((r) => r.starts);
   return starts ? { starts, people: add((r) => r.people), [field]: add((r) => r[field] * r.starts) / starts } : null;
 }
@@ -93,9 +108,9 @@ function together(s, found) {
     const game = most.key.slice(f.row.key.length + 1),
       same = found.find((x) => x.key === "game" && x.rate != null && x.row.key === game);
     if (same && (f.seconds == null || same.seconds != null)) {
-      (same.notes ??= []).push(`${f.name} stands out for the same reason: most of its trouble is with this version.`);
+      (same.notes ??= []).push(t("adm.hw.same", f.name));
       gone.add(f);
-    } else if (!same) (f.notes ??= []).push(`Most of it is with ${gameName(game)}.`);
+    } else if (!same) (f.notes ??= []).push(t("adm.hw.mostly", gameName(game)));
   }
   return found.filter((f) => !gone.has(f));
 }
@@ -127,35 +142,48 @@ export function standing(s) {
 }
 // the first day these lists count from; a service that does not say keeps them by month, six at most
 export function since(s) {
-  if (s.hardwareSince)
-    return `since ${new Date(`${s.hardwareSince}T00:00Z`).toLocaleDateString(undefined, { month: "long", day: "numeric", timeZone: "UTC" })}`;
+  const say = (day, how) => new Date(`${day}T00:00Z`).toLocaleDateString(LANG, { month: "long", timeZone: "UTC", ...how });
+  if (s.hardwareSince) return t("adm.hw.since", say(s.hardwareSince, { day: "numeric" }));
   const to = new Date(`${s.to.slice(0, 7)}-01T00:00Z`),
     most = new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth() - 5, 1)).toISOString().slice(0, 10),
     from = `${s.from.slice(0, 7)}-01`;
-  return `by whole months back to ${new Date(`${from > most ? from : most}T00:00Z`).toLocaleDateString(undefined, { month: "long", timeZone: "UTC" })} at most`;
+  return t("adm.hw.months", say(from > most ? from : most));
 }
-const secs = (n) => `${n >= 10 ? Math.round(n) : n.toFixed(1)} s`;
-export const rated = (r) => `${r.rate.toFixed(1)}%`;
+const took = (n) => secs(n >= 10 ? count(n) : digits(n));
+export const rated = (r) => percent(r.rate, 1);
 
 const wrong = (s) =>
-  `Went wrong: the game crashed, or never opened. Slow: half as long again to start as the others, or more. From people who help make Portal better, ${since(s)}. Up to 20 starts count for each person.`;
+  flow(
+    t("adm.hw.wrong"),
+    t("adm.hw.from", since(s)),
+    t("adm.hw.capped"),
+  );
 // Crashes: which PCs and versions have more trouble than the others, when some do
 export function trouble(s) {
   const found = standing(s);
   if (!found.length) return null;
   return part(
-    "Which PCs and versions have more trouble",
+    t("adm.hw.trouble"),
     wrong(s),
     h("ul", { class: "stands" }, found.slice(0, 5).map(stand)),
     found.length > 1
       ? h(
           "p",
           { class: "bit__about" },
-          `One start counts under its card, its version and its memory, so these can be the same trouble.${found.length > 5 ? ` ${count(found.length - 5)} more stand out less.` : ""}`,
+          flow(
+            t("adm.hw.overlap"),
+            found.length > 5 && plural("adm.hw.more", found.length - 5),
+          ),
         )
       : null,
   );
 }
+const fewer = (n) =>
+  h(
+    "p",
+    { class: "bit__about" },
+    plural("adm.hw.few", n),
+  );
 // Crashes: every name beside the others of its kind
 export function compare(s) {
   const kinds = KINDS.filter(([k]) => rowsOf(s, k).length);
@@ -170,36 +198,40 @@ export function compare(s) {
           cols: [
             { head, value: (r) => name(r.key) },
             {
-              head: "Went wrong",
+              head: t("adm.hw.col.wrong"),
               value: (r) => r.rate,
-              show: (r) => (r.rate == null ? "Too few to say" : rated(r)),
+              show: (r) => (r.rate == null ? TOO_FEW : rated(r)),
             },
             {
-              head: "People it happened to",
+              head: t("adm.hw.col.hit"),
               value: (r) => r.hit / Math.max(1, r.people),
-              show: (r) => `${count(r.hit)} of ${count(r.people)}`,
+              show: (r) => ofAll(r.hit, r.people),
             },
-            { head: "Starts", value: (r) => r.starts },
+            { head: t("adm.hw.col.starts"), value: (r) => r.starts },
             // a freeze, a power cut: no crash report tells of it
             ...((key === "cpu" || key === "gpu") && rows.some((r) => r.down)
-              ? [{ head: "The PC went off", value: (r) => r.down ?? 0 }]
+              ? [{ head: t("adm.hw.col.off"), value: (r) => r.down ?? 0 }]
               : []),
-            { head: "Takes to start", value: (r) => r.seconds, show: (r) => (r.seconds == null ? "Too few to say" : secs(r.seconds)) },
+            {
+              head: t("adm.hw.col.takes"),
+              value: (r) => r.seconds,
+              show: (r) => (r.seconds == null ? TOO_FEW : took(r.seconds)),
+            },
           ],
         }),
-        few ? h("p", { class: "bit__about" }, `${many(few, "more name")} ${few === 1 ? "has" : "have"} fewer than five people each.`) : "",
+        few ? fewer(few) : "",
       );
     };
   draw(kinds[0][0]);
   const rates = kinds.some(([k]) => rowsOf(s, k).filter((r) => r.rate != null).length > 1);
   return part(
-    "Compare PCs and versions",
-    standing(s).length ? "Each beside the others of its kind, counted as above." : wrong(s),
+    t("adm.hw.compare"),
+    standing(s).length ? t("adm.hw.compare.about") : wrong(s),
     standing(s).length
       ? null
-      : h("p", { class: "bit__say" }, rates ? "Nothing stands out for certain yet." : "Too few starts to compare yet."),
+      : h("p", { class: "bit__say" }, rates ? t("adm.hw.nothing") : t("adm.hw.early")),
     choose(
-      "Compare by",
+      t("adm.hw.by"),
       kinds.map(([k, name]) => [k, name]),
       kinds[0][0],
       draw,
@@ -207,7 +239,7 @@ export function compare(s) {
     out,
   );
 }
-const times = (a, b) => (a / b).toFixed(1);
+const times = (a, b) => `${digits(a / b)}×`;
 const stand = (f) =>
   h(
     "li",
@@ -215,8 +247,8 @@ const stand = (f) =>
     h(
       "p",
       { class: "stands__n" },
-      `${f.rate != null ? times(f.row.rate, f.rate) : times(f.row.seconds, f.seconds)}×`,
-      h("small", {}, f.rate != null ? "as much trouble" : "as long to start"),
+      f.rate != null ? times(f.row.rate, f.rate) : times(f.row.seconds, f.seconds),
+      h("small", {}, f.rate != null ? t("adm.hw.times.wrong") : t("adm.hw.times.slow")),
     ),
     h(
       "div",
@@ -225,11 +257,18 @@ const stand = (f) =>
       h(
         "p",
         {},
-        ...(f.rate != null
-          ? say`${rated(f.row)} of starts went wrong, and ${words(`${f.rate.toFixed(1)}%`)} with the others. It happened to ${`${count(f.row.hit)} of ${count(f.row.people)}`} people. `
-          : []),
-        ...(f.seconds != null ? say`It takes ${secs(f.row.seconds)} to start, and ${words(secs(f.seconds))} with the others.` : []),
-        f.notes ? ` ${f.notes.join(" ")}` : null,
+        flow(
+          f.rate != null &&
+            say(
+              t("adm.hw.stands"),
+              rated(f.row),
+              words(percent(f.rate, 1)),
+              ofAll(f.row.hit, f.row.people),
+            ),
+          f.seconds != null &&
+            say(t("adm.hw.slow"), took(f.row.seconds), words(took(f.seconds))),
+          ...(f.notes ?? []),
+        ),
       ),
     ),
   );
@@ -256,17 +295,24 @@ export function newcomers(s) {
   // only of launchers that say how far somebody got
   if (!signedIn) return null;
   const steps = [
-      ["Signed in", signedIn],
-      ["Made an instance", instance],
-      ["Pressed Play", play],
-      ["Got a game to open", up],
+      [t("adm.new.signedIn"), signedIn],
+      [t("adm.new.instance"), instance],
+      [t("adm.new.play"), play],
+      [t("adm.new.up"), up],
     ],
     why = Object.entries(stopped).sort((a, b) => b[1] - a[1]),
-    unsaid = Math.max(0, play - up - why.reduce((t, [, n]) => t + n, 0));
+    unsaid = Math.max(0, play - up - why.reduce((a, [, n]) => a + n, 0));
   return part(
-    "Do new people get to play?",
-    "People who joined in the last 30 days and share their PC, whatever the days chosen above. Only from launchers new enough to say.",
-    h("p", { class: "bit__say" }, ...say`${share(up, signedIn)}${words(signedIn < 50 ? " people" : " of people")} got a game to open.`),
+    t("adm.new.title"),
+    t("adm.new.about"),
+    h(
+      "p",
+      { class: "bit__say" },
+      ...say(
+        signedIn < 50 ? t("adm.new.few") : t("adm.new.share"),
+        share(up, signedIn),
+      ),
+    ),
     h(
       "div",
       { class: "pair" },
@@ -279,7 +325,7 @@ export function newcomers(s) {
             {},
             h("span", {}, name),
             h("b", {}, count(n)),
-            i ? h("small", {}, n < steps[i - 1][1] ? `${count(steps[i - 1][1] - n)} not yet` : "Everybody so far") : null,
+            i ? h("small", {}, n < steps[i - 1][1] ? t("adm.new.notYet", count(steps[i - 1][1] - n)) : t("adm.new.all")) : null,
             h("i", { style: `width:${(n / signedIn) * 100}%`, "aria-hidden": "true" }),
           ),
         ),
@@ -287,17 +333,18 @@ export function newcomers(s) {
       h(
         "div",
         {},
-        h("h3", { class: "steps__why" }, "Why no game opened"),
+        h("h3", { class: "steps__why" }, t("adm.new.why")),
         why.length || unsaid
-          ? tally([...why.map(([k, n]) => [STOPPED[k] ?? k, n]), ...(unsaid ? [["Their launcher didn't say", unsaid]] : [])], (n) =>
+          ? tally([...why.map(([k, n]) => [STOPPED[k] ?? k, n]), ...(unsaid ? [[t("adm.new.unsaid"), unsaid]] : [])], (n) =>
               people(n),
             )
-          : empty("Nothing stopped anybody."),
+          : empty(t("adm.new.nothing")),
       ),
     ),
   );
 }
 
+const NONE = t("adm.hw.none");
 // PCs: what people have now, each person once
 export function owned(s) {
   const all = s.pcs?.people;
@@ -308,30 +355,31 @@ export function owned(s) {
       title,
       null,
       sheet({
-        ...{ label: title, nothing: "None is shared by five people yet.", rows },
+        ...{ label: title, nothing: NONE, rows },
         cols: [
           { head, value: (r) => r.key },
-          { head: "People", value: (r) => r.n },
-          { head: "Share", value: (r) => r.n, show: (r) => share(r.n, all) },
+          { head: t("adm.col.people"), value: (r) => r.n },
+          { head: t("adm.col.share"), value: (r) => r.n, show: (r) => share(r.n, all) },
         ],
       }),
-      few
-        ? h("p", { class: "bit__about" }, `${count(few)} more ${few === 1 ? "name has" : "names have"} fewer than five people each.`)
-        : null,
+      few ? fewer(few) : null,
     );
   };
   const ram = (s.pcs.ram?.rows ?? []).map((r) => ({ gb: Number(r.key), n: r.n })).sort((a, b) => a.gb - b.gb);
   return [
-    pair(list(["gpu", "Graphics cards", "Card"]), list(["cpu", "Processors", "Processor"])),
+    pair(
+      list(["gpu", t("adm.hw.gpus"), t("adm.hw.card")]),
+      list(["cpu", t("adm.hw.cpus"), t("adm.hw.cpu")]),
+    ),
     part(
-      "Memory",
+      t("adm.hw.memory"),
       null,
       ram.length
         ? bars(
-            ram.map((r) => ({ label: `${r.gb} GB`, value: r.n, text: `${people(r.n)}, ${share(r.n, all)}` })),
-            { caption: "Memory in the PC", head: "Memory", height: 200 },
+            ram.map((r) => ({ label: gb(r.gb), value: r.n, text: commas([people(r.n), share(r.n, all)]) })),
+            { caption: t("adm.hw.ram"), head: t("adm.hw.memory"), height: 200 },
           )
-        : empty("None is shared by five people yet."),
+        : empty(NONE),
     ),
   ];
 }
@@ -350,4 +398,4 @@ export const losing = (s, off = []) =>
 
 // the cards of one PC, by name where its owner said yes to that
 export const cardsOf = (st) =>
-  st.gpus?.length ? st.gpus : st.gpuName ? [{ name: st.gpuName }] : st.gpu ? [{ name: `${maker(st.gpu)} graphics` }] : [];
+  st.gpus?.length ? st.gpus : st.gpuName ? [{ name: st.gpuName }] : st.gpu ? [{ name: t("adm.pc.graphics", maker(st.gpu)) }] : [];
