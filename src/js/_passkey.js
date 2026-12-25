@@ -14,8 +14,7 @@ export const canPasskey = () => typeof PublicKeyCredential === "function" && !!n
 
 // What the browser says when it did not work out, in words that lead somewhere.
 const reason = (e) => {
-  if (e?.name === "NotAllowedError" || e?.name === "AbortError")
-    return new Error(t("acc.key.notConfirmed"));
+  if (e?.name === "NotAllowedError" || e?.name === "AbortError") return new Error(t("acc.key.notConfirmed"));
   if (e?.name === "InvalidStateError") return new Error(t("acc.key.hasOne"));
   if (e?.name === "SecurityError") return new Error(t("acc.key.onlyHere"));
   if (e?.name === "NotSupportedError") return new Error(t("acc.key.cannotMake"));

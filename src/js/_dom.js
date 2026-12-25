@@ -42,7 +42,7 @@ export const facts = (...list) =>
   list
     .flat()
     .filter(Boolean)
-    .reduce((a, b) => t("acc.c.facts", a, b), "") || "";
+    .reduce((a, b) => (a ? t("acc.c.facts", a, b) : b), "");
 // 5400 -> "1 h 30 min"
 export function span(seconds) {
   const m = Math.round(seconds / 60);
@@ -107,7 +107,8 @@ export function ask({ title, body, yes, no = t("acc.c.cancel"), danger = false, 
         { method: "dialog" },
         h("h2", { id: `ask-title-${n}` }, title),
         h("div", { class: "ask__body", id: `ask-body-${n}` }, ...[body].flat().map((b) => (typeof b === "string" ? h("p", {}, b) : b))),
-        field && h("label", { class: "ask__label", for: field.id }, ...mixed(t("acc.c.typeIt"), h("strong", { class: "as-written" }, type))),
+        field &&
+          h("label", { class: "ask__label", for: field.id }, ...mixed(t("acc.c.typeIt"), h("strong", { class: "as-written" }, type))),
         field,
         act && said,
         h("div", { class: "ask__go" }, stop, go),

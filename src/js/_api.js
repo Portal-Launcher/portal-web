@@ -28,8 +28,7 @@ export async function refused(status, data) {
       }
   return new Problem(status, code, words);
 }
-export const unreached = () =>
-  new Problem(0, "offline", t("acc.err.offline"));
+export const unreached = () => new Problem(0, "offline", t("acc.err.offline"));
 // Checks that an answer has what the page is about to use: "name" (anything), "name:list", "name:text", "name:number".
 export function shaped(o, ...keys) {
   for (const k of keys) {
@@ -142,7 +141,10 @@ export function me(must = false, fresh = false) {
 }
 /** Somebody sent them the address of a profile, and they sign in first: it opens after (signin.js). For this tab only. */
 function keepPlace() {
-  if ((location.pathname === "/account" || location.pathname === at("/account")) && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(location.hash))
+  if (
+    (location.pathname === "/account" || location.pathname === at("/account")) &&
+    /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(location.hash)
+  )
     try {
       sessionStorage.setItem("portal-after", location.hash);
     } catch {}
