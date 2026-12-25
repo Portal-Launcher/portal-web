@@ -1,4 +1,4 @@
-source: 5cd95b95
+source: 62d849a4
 title: Votre compte Portal
 seo: Compte Portal Launcher : confidentialité et appareils
 section: Comptes et amis
@@ -14,7 +14,7 @@ Votre connexion Microsoft et Minecraft ne va jamais à Portal. Elle reste entre 
 
 Vous vous connectez à ce site par le launcher de votre PC, parce que c’est dans le launcher que vous êtes déjà connecté à Minecraft. Il y a deux façons de faire.
 
-**Depuis le launcher.** Le launcher ouvre ce site dans votre navigateur avec un lien de connexion. La page demande **Sign in to Portal in this browser?** (Se connecter à Portal dans ce navigateur ?). Appuyez sur **Sign in** (Se connecter). Ne dites oui que si vous avez vous-même appuyé sur le bouton dans Portal il y a un instant. Sinon, appuyez sur **Not now** (Pas maintenant).
+**Depuis le launcher.** Le launcher ouvre ce site dans votre navigateur avec un lien de connexion. La page demande **Se connecter à Portal dans ce navigateur ?**. Appuyez sur **Se connecter**. Ne dites oui que si vous avez vous-même appuyé sur le bouton dans Portal il y a un instant. Sinon, appuyez sur **Pas maintenant**.
 
 **Avec un code.** Ouvrez la [page de connexion](/signin) dans n’importe quel navigateur. Elle affiche un code. Ouvrez Portal Launcher sur votre PC et saisissez le code quand le launcher vous le demande. La page se connecte d’elle-même quand le launcher a répondu.
 
@@ -23,7 +23,7 @@ Vous vous connectez à ce site par le launcher de votre PC, parce que c’est da
 | Un lien de connexion | Une fois, et pendant une minute |
 | Un code | Cinq minutes |
 
-Si un lien a expiré, la page propose **Get a code** (Obtenir un code) à la place.
+Si un lien a expiré, la page propose **Obtenir un nouveau code** à la place.
 
 ## La page de votre compte
 
@@ -31,23 +31,23 @@ Si un lien a expiré, la page propose **Get a code** (Obtenir un code) à la pla
 
 | Partie | Ce qu’on y trouve |
 |---|---|
-| **Friends** (Amis) | Vos amis, les demandes qui vous attendent, et celles que vous avez envoyées. Voir [Demandes d’ami et confidentialité](/help/portal-friends). |
-| **Privacy** (Confidentialité) | Les interrupteurs décrits ci-dessous. |
+| **Amis** | Vos amis, les demandes qui vous attendent, et celles que vous avez envoyées. Voir [Demandes d’ami et confidentialité](/help/portal-friends). |
+| **Confidentialité** | Les interrupteurs décrits ci-dessous. |
 | **Modrinth** | Si un compte Modrinth est associé. |
-| **Where you're signed in** (Où vous êtes connecté) | Chaque launcher et chaque navigateur connecté à votre compte. |
-| **Your data** (Vos données) | Téléchargez tout ce que Portal conserve sur vous. Pour supprimer le compte, allez juste en dessous, à **Delete account** (Supprimer le compte). Voir [Télécharger ou supprimer les données de votre compte](/help/account-data). |
+| **Où vous êtes connecté** | Chaque launcher et chaque navigateur connecté à votre compte. |
+| **Vos données** | Téléchargez tout ce que Portal conserve sur vous. Pour supprimer le compte, allez juste en dessous, à **Supprimer le compte**. Voir [Télécharger ou supprimer les données de votre compte](/help/account-data). |
 
 ## Confidentialité
 
 | Interrupteur | Activé | Désactivé |
 |---|---|---|
-| **Friend requests** (Demandes d’ami) | N’importe qui connaissant votre nom peut vous demander en ami. | Les demandes sont masquées, et l’expéditeur n’en est pas informé. Vous les verrez si vous réactivez cette option. |
-| **Show friends what I'm doing** (Montrer à mes amis ce que je fais) | Vos amis voient quand vous êtes en ligne et à quoi vous jouez. | Vos amis ne le voient pas. |
-| **Play statistics** (Statistiques de jeu) | Portal garde une trace de quand et à quoi vous jouez. Les heures et les chiffres de votre profil en viennent. C’est le réglage de départ d’un nouveau compte. | Rien n’est enregistré. |
-{{#release.asksHelp}}| **Help make Portal better** (Aider à améliorer Portal) | Portal envoie quelles fonctions vous utilisez, quel type de PC vous avez, et comment les jeux démarrent et plantent. | Rien de tout cela n’est envoyé, et ce qui l’a été avant est supprimé. Cela reste ainsi tant que vous n’avez pas dit oui. |
-| **Name my processor and graphics card** (Nommer mon processeur et ma carte graphique) | Les informations sur votre PC comprennent ces noms, comme AMD Ryzen 7 5800X. | Les noms ne sont pas envoyés, et ceux qui l’ont été avant sont supprimés. |
+| **Demandes d’ami** | N’importe qui connaissant votre nom peut vous demander en ami. | Les demandes sont masquées, et l’expéditeur n’en est pas informé. Vous les verrez si vous réactivez cette option. |
+| **Montrer à mes amis ce que je fais** | Vos amis voient quand vous êtes en ligne et à quoi vous jouez. | Vos amis ne le voient pas. |
+| **Statistiques de jeu** | Portal garde une trace de quand et à quoi vous jouez. Les heures et les chiffres de votre profil en viennent. C’est le réglage de départ d’un nouveau compte. | Rien n’est enregistré. |
+{{#release.asksHelp}}| **Aider à améliorer Portal** | Portal envoie quelles fonctions vous utilisez, quel type de PC vous avez, et comment les jeux démarrent et plantent. | Rien de tout cela n’est envoyé, et ce qui l’a été avant est supprimé. Cela reste ainsi tant que vous n’avez pas dit oui. |
+| **Nommer mon processeur et ma carte graphique** | Les informations sur votre PC comprennent ces noms, comme AMD Ryzen 7 5800X. | Les noms ne sont pas envoyés, et ceux qui l’ont été avant sont supprimés. |
 {{/release.asksHelp}}
-Désactiver **Play statistics** (Statistiques de jeu) arrête l’enregistrement. Ce qui a été recueilli jusque-là est gardé jusqu’à ce que vous le supprimiez. Voir [Statistiques de jeu](/help/play-statistics).
+Désactiver **Statistiques de jeu** arrête l’enregistrement. Ce qui a été recueilli jusque-là est gardé jusqu’à ce que vous le supprimiez. Voir [Statistiques de jeu](/help/play-statistics).
 
 ## Modrinth
 
@@ -57,16 +57,16 @@ Quand un compte est associé, la page du compte affiche son nom et propose un bo
 
 ## Où vous êtes connecté
 
-La liste affiche chaque connexion comme **Website** (Site) ou **Launcher**, avec la date de sa dernière utilisation. Celle que vous êtes en train de regarder est marquée **Here** (Ici).
+La liste affiche chaque connexion comme **Site web** ou **Launcher**, avec la date de sa dernière utilisation. Celle que vous êtes en train de regarder est marquée **Ici**.
 
-- **Sign out** (Se déconnecter) à côté d’une connexion y met fin.
-- **Sign out everywhere else** (Se déconnecter partout ailleurs) met fin à toutes, sauf à ce navigateur.
+- **Se déconnecter** à côté d’une connexion y met fin.
+- **Se déconnecter partout ailleurs** met fin à toutes, sauf à ce navigateur.
 
 Servez-vous-en quand vous vous êtes connecté sur un PC que vous n’utilisez plus.
 
 ## Se déconnecter
 
-Appuyez sur **Sign out** (Se déconnecter) en haut de la page de votre compte. Cela déconnecte ce navigateur. Le launcher reste connecté.
+Appuyez sur **Se déconnecter** en haut de la page de votre compte. Cela déconnecte ce navigateur. Le launcher reste connecté.
 
 ## Ce que Portal garde
 

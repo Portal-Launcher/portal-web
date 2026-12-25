@@ -42,7 +42,7 @@ Wenn jemand sagt, er sei von Portal, und das Abzeichen „Portal-Team“ nicht h
 
 Dasselbe Fenster zeigt alle Abzeichen, die es gibt, und wie du sie bekommst. Wenn du ein neues bekommst, sagt Portal es dir und niemandem sonst. In deinem Profil ist es zu sehen, sobald du es dort hinsetzt.
 
-Wer deine Abzeichen sieht, ist eine eigene Auswahl: Öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und wähl unter **Wer dein Profil sieht** (auf der Website **Who sees your profile**) für die Abzeichen **Alle**, **Nur Freunde** oder **Nur du**.
+Wer deine Abzeichen sieht, ist eine eigene Auswahl: Öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und wähl unter **Wer dein Profil sieht** für die Abzeichen **Alle**, **Nur Freunde** oder **Nur du**.
 
 ## Ein Abzeichen verlieren
 
