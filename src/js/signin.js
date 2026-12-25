@@ -26,7 +26,9 @@ const done = () => {
     after = sessionStorage.getItem("portal-after") ?? "";
     sessionStorage.removeItem("portal-after");
   } catch {}
-  location.replace(next === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(after) ? at(next) + after : at(next));
+  location.replace(
+    next === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(after) ? at(next) + after : at(next),
+  );
 };
 const down = (e) => {
   $("[data-down-title]").textContent = titleOf(e);
@@ -128,14 +130,7 @@ function withCode() {
     state: "code",
     code: "[data-code]",
     left: "[data-left]",
-    waits: (s) =>
-      s > 60
-        ? plural("acc.in.launcherMinutes",
-            Math.ceil(s / 60),
-          )
-        : plural("acc.in.launcherSeconds",
-            s,
-          ),
+    waits: (s) => (s > 60 ? plural("acc.in.launcherMinutes", Math.ceil(s / 60)) : plural("acc.in.launcherSeconds", s)),
     ranOut: t("acc.in.codeLateBody"),
   });
 }
@@ -189,12 +184,8 @@ async function withMicrosoft() {
       : on === "portal"
         ? t("acc.in.portalLate")
         : s > 60
-          ? plural("acc.in.msMinutes",
-              Math.ceil(s / 60),
-            )
-          : plural("acc.in.msSeconds",
-              s,
-            );
+          ? plural("acc.in.msMinutes", Math.ceil(s / 60))
+          : plural("acc.in.msSeconds", s);
   };
   say();
   tick = setInterval(say, 1000);
@@ -215,13 +206,8 @@ async function withMicrosoft() {
     } catch (e) {
       if (mine !== round) return;
       stop();
-      if (e.code === "code_gone")
-        return late(
-          t("acc.in.codeLate"),
-          t("acc.in.msLateBody"),
-        );
-      if (e.code === "code_used")
-        return late(t("acc.in.codeUsed"), t("acc.in.codeUsedBody"));
+      if (e.code === "code_gone") return late(t("acc.in.codeLate"), t("acc.in.msLateBody"));
+      if (e.code === "code_used") return late(t("acc.in.codeUsed"), t("acc.in.codeUsedBody"));
       if (e.code === "proof_late") return late(t("acc.in.portalLateTitle"), e.message);
       return down(e);
     } finally {
@@ -279,9 +265,7 @@ if (ticket) {
   }
   if (name) {
     $("[data-ticket-title]").textContent = t("acc.in.asWho", name);
-    $("[data-ticket-who]").textContent = t("acc.in.asWhoBody",
-      name,
-    );
+    $("[data-ticket-who]").textContent = t("acc.in.asWhoBody", name);
     $("[data-yes]").textContent = t("acc.in.as", name);
   }
   if (before && before.id === ticket.split(".")[0]) {
@@ -306,11 +290,7 @@ if (ticket) {
         await api("/auth/web/finish", { method: "POST", body: { ticket } });
         done();
       } catch (err) {
-        if (err.status === 410)
-          late(
-            t("acc.in.linkLate"),
-            t("acc.in.linkLateBody"),
-          );
+        if (err.status === 410) late(t("acc.in.linkLate"), t("acc.in.linkLateBody"));
         else down(err);
       }
     },

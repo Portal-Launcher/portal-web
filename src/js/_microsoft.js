@@ -61,12 +61,7 @@ export function microsoftSignIn({ api, here, now = Date.now }) {
         return "done";
       } catch (e) {
         if (passing(e) && now() - since < GOOD) return "portal";
-        if (passing(e) || e.code === "old_challenge")
-          throw new Problem(
-            410,
-            "proof_late",
-            t("acc.in.proofLate"),
-          );
+        if (passing(e) || e.code === "old_challenge") throw new Problem(410, "proof_late", t("acc.in.proofLate"));
         throw e;
       }
     },

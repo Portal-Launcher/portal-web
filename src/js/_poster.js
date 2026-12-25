@@ -112,7 +112,9 @@ export function poster(one, { tag = "div", props = {}, large = false, by = true,
       { class: "poster__say" },
       h("strong", { dir: "auto" }, one.title || t("acc.col.noName")),
       one.text ? h("span", { class: "poster__text", dir: "auto" }, one.text) : null,
-      by && one.by?.name ? h("span", { class: "poster__by" }, ...mixed(t("acc.col.pickedBy"), h("b", { class: "as-written" }, one.by.name))) : null,
+      by && one.by?.name
+        ? h("span", { class: "poster__by" }, ...mixed(t("acc.col.pickedBy"), h("b", { class: "as-written" }, one.by.name)))
+        : null,
       h("span", { class: "poster__in" }, ...first.map((it) => iconOf(it)), h("span", {}, count)),
     ),
   );
@@ -133,7 +135,11 @@ export function opened(one, { link = null } = {}) {
         h("strong", { dir: "auto" }, one.title || t("acc.col.noName")),
         one.text ? h("p", { dir: "auto" }, one.text) : null,
         one.by?.name
-          ? h("p", { class: "poster__by" }, ...mixed(t("acc.col.pickedBy"), link ? link(one.by) : h("b", { class: "as-written" }, one.by.name)))
+          ? h(
+              "p",
+              { class: "poster__by" },
+              ...mixed(t("acc.col.pickedBy"), link ? link(one.by) : h("b", { class: "as-written" }, one.by.name)),
+            )
           : null,
       ),
     ),
