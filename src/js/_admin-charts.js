@@ -46,13 +46,20 @@ function axis(s, W, y, max) {
   for (const g of [0, max / 2, max])
     s.append(svg("line", { class: "grid", x1: LEFT, x2: W, y1: y(g), y2: y(g) }), text(LEFT - 8, y(g) + 4, count(g), "end"));
 }
-// the names under the columns: all of them when they fit, else evenly spaced ones and always the last
+// the names under the columns: all of them when they fit, else evenly spaced ones and always the last. One that would run
+// into the name after it is left out: dates are longer in some languages
+const wide = (words) => [...words].reduce((sum, c) => sum + (c > "\u2fff" ? 12 : 6.5), 0);
 function names(s, rows, x, W, y) {
   const every = Math.max(1, Math.ceil((rows.length * 64) / (W - LEFT)));
-  rows.forEach((r, i) => {
-    if ((rows.length - 1 - i) % every) return;
-    s.append(text(x(i), y, r.label, x(i) > W - 24 ? "end" : "middle"));
-  });
+  let free = Infinity;
+  for (let i = rows.length - 1; i >= 0; i -= every) {
+    const { label } = rows[i],
+      end = x(i) > W - 24,
+      right = x(i) + (end ? 0 : wide(label) / 2);
+    if (right + 4 > free) continue;
+    free = right - wide(label);
+    s.append(text(x(i), y, label, end ? "end" : "middle"));
+  }
 }
 const frame = (W, H, label) =>
   svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "group", "aria-label": t("adm.charts.keys", label) });
