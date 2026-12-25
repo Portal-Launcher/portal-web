@@ -1,6 +1,7 @@
 // Making a collection: its name and text, what is in it, its cover and who may change it, with the launcher's own look of
 // it beside them. The curators' area on the account page and the admin page use this same editor.
 import { ago, ask, h, hold, icon } from "./_dom.js";
+import { mixed, plural, t } from "./_say.js";
 import { act, note as noteOn } from "./_account-kit.js";
 import { pic } from "./_packs.js";
 import { KIND, KINDS, coverAt, iconOf, keyOf, known, learn, nameOf, of, opened, painted, poster } from "./_poster.js";
@@ -14,14 +15,14 @@ const COVER = { width: 1280, least: 640, most: 190 * 1024 };
 /** What there is to say about where a collection stands: [words, whether that is good or bad news]. */
 export const stands = (one) =>
   one.off
-    ? ["Taken down by Portal's team", "tag--bad"]
+    ? [t("acc.col.off"), "tag--bad"]
     : one.hidden
-      ? ["Hidden while reports are looked at", "tag--bad"]
+      ? [t("acc.col.hidden"), "tag--bad"]
       : !one.out
-        ? ["Draft", ""]
+        ? [t("acc.col.draft"), ""]
         : one.week
-          ? ["On Discover this week", "tag--live"]
-          : ["Published", "tag--live"];
+          ? [t("acc.col.thisWeek"), "tag--live"]
+          : [t("acc.col.published"), "tag--live"];
 export const standing = (one) => h("span", { class: `tag ${stands(one)[1]}`.trim() }, stands(one)[0]);
 
 // Changes that were not saved, kept while another part of the page is open. Leaving the page altogether asks first.
@@ -41,7 +42,7 @@ const textField = (tag, value, props) => {
 /** How many letters are left, once few are. */
 const counting = (field, most) => {
   const left = h("small", { class: "cur__left" }),
-    show = () => (left.textContent = most - field.value.length <= 30 ? `${most - field.value.length} left` : "");
+    show = () => (left.textContent = most - field.value.length <= 30 ? t("acc.col.left", most - field.value.length) : "");
   field.addEventListener("input", show);
   show();
   return left;
@@ -52,23 +53,31 @@ const select = (label, options, value) => {
   return e;
 };
 
+const NONE = {
+  "": (q, site) => t("acc.col.none", q, site),
+  modpack: (q, site) => t("acc.col.noneModpack", q, site),
+  mod: (q, site) => t("acc.col.noneMod", q, site),
+  resourcepack: (q, site) => t("acc.col.noneResourcepack", q, site),
+  shader: (q, site) => t("acc.col.noneShader", q, site),
+  datapack: (q, site) => t("acc.col.noneDatapack", q, site),
+};
 /** Searching Modrinth and CurseForge, all kinds or one. `there(one)`: whether it is in already; `add(one)` puts it in. */
 export function finder({ call, base, kind, there, add }) {
   const site = select(
-      "Site",
+      t("acc.col.site"),
       [
         ["modrinth", "Modrinth"],
         ["curseforge", "CurseForge"],
       ],
       "modrinth",
     ),
-    only = select("Kind", [["", "All kinds"], ...Object.entries(KINDS)], kind),
+    only = select(t("acc.col.kind"), [["", t("acc.col.allKinds")], ...Object.entries(KINDS)], kind),
     box = textField("input", "", {
       type: "search",
       maxlength: 200,
       spellcheck: "false",
-      placeholder: "Search by name, or paste an address",
-      "aria-label": "Search for a project",
+      placeholder: t("acc.col.find"),
+      "aria-label": t("acc.col.findSay"),
     }),
     out = h("div", { class: "cur__hits", role: "status" });
   let turn = 0,
@@ -77,9 +86,9 @@ export function finder({ call, base, kind, there, add }) {
     const b = h("button", { class: "btn btn--sm", type: "button" });
     const show = () => {
       const has = there(one);
-      b.replaceChildren(...(has ? ["Added"] : [icon(plus), "Add"]));
+      b.replaceChildren(...(has ? [t("acc.col.added")] : [icon(plus), t("acc.col.add")]));
       b.disabled = has;
-      b.setAttribute("aria-label", `${has ? "Added" : "Add"} ${one.title}`);
+      b.setAttribute("aria-label", has ? t("acc.col.addedIt", one.title) : t("acc.col.addIt", one.title));
     };
     b.addEventListener("click", () => {
       add(one);
@@ -95,46 +104,48 @@ export function finder({ call, base, kind, there, add }) {
         "div",
         {},
         h("strong", {}, one.title),
-        h("small", {}, [KIND[one.kind], one.maker && `by ${one.maker}`].filter(Boolean).join(" ")),
+        h(
+          "small",
+          {},
+          KIND[one.kind]
+            ? one.maker
+              ? t("acc.col.kindBy", KIND[one.kind], one.maker)
+              : KIND[one.kind]
+            : one.maker && t("acc.col.byMaker", one.maker),
+        ),
         one.line ? h("p", {}, one.line) : null,
       ),
       b,
     );
   };
   const look = async (from = 0) => {
-    const t = ++turn,
+    const my = ++turn,
       q = box.value.trim();
     if (!q) return out.replaceChildren();
-    if (!from) out.replaceChildren(h("p", { class: "empty" }, "Searching"));
+    if (!from) out.replaceChildren(h("p", { class: "empty" }, t("acc.col.searching")));
     try {
       const got = await call(
         `${base}/projects/find?q=${encodeURIComponent(q)}&site=${site.value}${only.value ? `&kind=${only.value}` : ""}${from ? `&from=${from}` : ""}`,
       );
-      if (t !== turn) return;
+      if (my !== turn) return;
       learn(got.projects);
-      const more = got.next ? act("Show more", null, () => (more.remove(), look(got.next))) : "";
+      const more = got.next ? act(t("acc.c.showMore"), null, () => (more.remove(), look(got.next))) : "";
       if (from) return out.append(...got.projects.map(line), more);
       out.replaceChildren(
         ...(got.projects.length
           ? got.projects.map(line)
-          : [
-              h(
-                "p",
-                { class: "empty" },
-                `Nothing called "${q}"${only.value ? ` among ${KINDS[only.value].toLowerCase()}` : ""} on ${site.value === "modrinth" ? "Modrinth" : "CurseForge"}.`,
-              ),
-            ]),
+          : [h("p", { class: "empty" }, NONE[only.value](q, site.value === "modrinth" ? "Modrinth" : "CurseForge"))]),
         more,
       );
     } catch (e) {
-      if (t === turn)
+      if (my === turn)
         out.replaceChildren(
           h(
             "p",
             { class: "note-line is-bad" },
             e.message,
             " ",
-            act("Try again", null, () => look(from), "link"),
+            act(t("acc.c.again"), null, () => look(from), "link"),
           ),
         );
     }
@@ -161,16 +172,16 @@ async function cropped(file) {
   try {
     picture = await createImageBitmap(file);
   } catch {
-    throw new Error("That file is not a picture this browser can open.");
+    throw new Error(t("acc.cover.notOne"));
   }
   const wide = picture.width / picture.height > 16 / 9,
     [w, h_] = wide ? [(picture.height * 16) / 9, picture.height] : [picture.width, (picture.width * 9) / 16];
-  if (w < COVER.least) throw new Error(`That picture is too small. It needs to be ${COVER.least} by 360 pixels or larger.`);
-  const canvas = h("canvas", { class: "cur__crop", role: "img", "aria-label": "Your picture as a cover" });
+  if (w < COVER.least) throw new Error(t("acc.cover.small", COVER.least, 360));
+  const canvas = h("canvas", { class: "cur__crop", role: "img", "aria-label": t("acc.cover.asCover") });
   canvas.width = Math.round(Math.min(COVER.width, w));
   canvas.height = Math.round((canvas.width * 9) / 16);
   const spare = wide ? picture.width - w : picture.height - h_,
-    slide = h("input", { type: "range", min: 0, max: 1000, value: 500, "aria-label": "Which part of it shows" }),
+    slide = h("input", { type: "range", min: 0, max: 1000, value: 500, "aria-label": t("acc.cover.part") }),
     brush = canvas.getContext("2d");
   const draw = () => {
     const at = (spare * slide.value) / 1000;
@@ -195,18 +206,15 @@ async function cropped(file) {
   });
   let made = null;
   const yes = await ask({
-    title: "Your cover",
-    body: [
-      canvas,
-      spare > 8 ? h("label", { class: "cur__slide" }, h("span", {}, "Drag the picture to choose which part shows."), slide) : null,
-    ].filter(Boolean),
-    yes: "Use it",
+    title: t("acc.cover.yours"),
+    body: [canvas, spare > 8 ? h("label", { class: "cur__slide" }, h("span", {}, t("acc.cover.drag")), slide) : null].filter(Boolean),
+    yes: t("acc.cover.use"),
     act: async () => {
       for (let q = 0.9; q > 0.3; q -= 0.1) {
         made = await new Promise((ok) => canvas.toBlob(ok, "image/jpeg", q));
         if (made && made.size <= COVER.most) return;
       }
-      throw new Error("That picture could not be made small enough. Try another one.");
+      throw new Error(t("acc.cover.big"));
     },
   });
   picture.close();
@@ -256,10 +264,10 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   // ---- how it looks in the launcher ----
   let view = "poster";
   const look = h("div", { class: "cur__shown" });
-  const views = h("div", { class: "yeartabs", role: "group", "aria-label": "Preview" });
+  const views = h("div", { class: "yeartabs", role: "group", "aria-label": t("acc.col.preview") });
   for (const [key, name] of [
-    ["poster", "On Discover"],
-    ["opened", "Opened"],
+    ["poster", t("acc.col.onDiscover")],
+    ["opened", t("acc.col.opened")],
   ]) {
     const b = h("button", { type: "button", "aria-pressed": String(key === view) }, name);
     b.addEventListener("click", () => {
@@ -293,9 +301,9 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
 
   async function discard() {
     const sure = await ask({
-      title: "Discard your changes?",
-      body: "Your unsaved changes will be lost.",
-      yes: "Discard",
+      title: t("acc.col.discard"),
+      body: t("acc.col.discardBody"),
+      yes: t("acc.col.discardYes"),
       danger: true,
     });
     if (!sure) return;
@@ -306,9 +314,9 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   // refused, because somebody else saved it: theirs may still be the one to give up
   async function mineInstead() {
     const sure = await ask({
-      title: "Replace their changes?",
-      body: "Someone else saved changes after you started. Saving replaces them with yours.",
-      yes: "Save mine",
+      title: t("acc.col.replace"),
+      body: t("acc.col.replaceBody"),
+      yes: t("acc.col.replaceYes"),
       danger: true,
       act: async () => (version = (await call(`${base}/collections/${one.id}`)).collection.changed),
     });
@@ -318,8 +326,8 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   let left = !!kept;
   const remind = () => {
     if (said.querySelector(".link")) return;
-    say(version === one.changed ? "You have unsaved changes." : "Someone else has changed this since you started.");
-    said.append(" ", act(version === one.changed ? "Discard them" : "Open the newest version", null, discard, "link"));
+    say(version === one.changed ? t("acc.col.unsaved") : t("acc.col.meanwhile"));
+    said.append(" ", act(version === one.changed ? t("acc.col.discardThem") : t("acc.col.newest"), null, discard, "link"));
   };
   const forget = () => unsaved.delete(keptAs(base, one.id));
   const changed = () => {
@@ -332,9 +340,9 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   };
 
   // ---- the words ----
-  const title = textField("input", now.title, { maxlength: 80, placeholder: "Slow days" }),
-    text = textField("textarea", now.text, { maxlength: 400, rows: 3, placeholder: "What these have in common" }),
-    kind = select("Discover page", Object.entries(KINDS), now.kind);
+  const title = textField("input", now.title, { maxlength: 80, placeholder: t("acc.col.titleEg") }),
+    text = textField("textarea", now.text, { maxlength: 400, rows: 3, placeholder: t("acc.col.textEg") }),
+    kind = select(t("acc.col.page"), Object.entries(KINDS), now.kind);
   title.addEventListener("input", () => ((now.title = title.value), changed()));
   text.addEventListener("input", () => ((now.text = text.value), changed()));
   kind.addEventListener("change", () => ((now.kind = kind.value), changed()));
@@ -350,15 +358,20 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
       class: "field cur__note",
       rows: 1,
       maxlength: 140,
-      placeholder: "Why it is in here",
-      "aria-label": `Note for ${nameOf(it)}`,
+      placeholder: t("acc.col.noteEg"),
+      "aria-label": t("acc.col.note", nameOf(it)),
     });
     line.addEventListener("keydown", (e) => e.key === "Enter" && e.preventDefault());
     line.addEventListener("input", () => ((it.line = line.value), changed()));
     const li = h("li", { class: "cur__item", "data-key": keyOf(it) });
     const off = h(
       "button",
-      { class: "btn btn--icon btn--sm btn--ghost", type: "button", title: "Remove", "aria-label": `Remove ${nameOf(it)}` },
+      {
+        class: "btn btn--icon btn--sm btn--ghost",
+        type: "button",
+        title: t("acc.c.remove"),
+        "aria-label": t("acc.c.removeIt", nameOf(it)),
+      },
       icon(x),
     );
     off.addEventListener("click", () => {
@@ -377,12 +390,12 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     return li;
   };
   const count = () => (
-    (many.textContent = now.items.length ? `${now.items.length} added` : ""),
+    (many.textContent = now.items.length ? plural("acc.col.nAdded", now.items.length) : ""),
     (few.textContent = !now.items.length
-      ? "Nothing in it yet. Search above and add at least three."
+      ? t("acc.col.addThree")
       : now.items.length < 3
-        ? `${3 - now.items.length} more and it can be published.`
-        : `${now.items.length} of up to 40. The first ones show on the cover.`)
+        ? plural("acc.col.addMore", 3 - now.items.length)
+        : t("acc.col.upTo", now.items.length, 40))
   );
   const many = h("small", { class: "cur__many", role: "status" });
   const listed = () => {
@@ -397,7 +410,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     kind: "",
     there: (it) => now.items.some((has) => keyOf(has) === keyOf(it)),
     add(it) {
-      if (now.items.length >= 40) return void say("A collection holds up to 40 projects.", "bad");
+      if (now.items.length >= 40) return void say(plural("acc.err.items", 40), "bad");
       // the first thing in it says what it is a collection of, until somebody says otherwise
       if (!now.items.length && !one.id && !kind.dataset.set) kind.value = now.kind = it.kind;
       const has = { site: it.site, id: it.id, kind: it.kind, line: "" };
@@ -413,7 +426,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   kind.addEventListener("change", () => (kind.dataset.set = "1"));
 
   // ---- its cover ----
-  const covers = h("div", { class: "cur__covers", role: "group", "aria-label": "Cover" });
+  const covers = h("div", { class: "cur__covers", role: "group", "aria-label": t("acc.cover.title") });
   let all = false;
   const put = h("input", { type: "file", accept: "image/*", hidden: true });
   const choose = (cover) => {
@@ -443,15 +456,15 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     };
     const had = covers.contains(document.activeElement);
     covers.replaceChildren(
-      ...(own ? [tile(coverAt(signed(now.cover)), true, "The cover it has", () => {})] : []),
-      ...shown.map((p) => tile(p.small, p.full === now.cover, `A picture of ${p.name}`, () => choose(p.full))),
-      ...(list.length > shown.length ? [act(`Show all ${list.length}`, null, () => ((all = true), drawCovers()), "link")] : []),
+      ...(own ? [tile(coverAt(signed(now.cover)), true, t("acc.cover.has"), () => {})] : []),
+      ...shown.map((p) => tile(p.small, p.full === now.cover, t("acc.cover.of", p.name), () => choose(p.full))),
+      ...(list.length > shown.length ? [act(t("acc.cover.all", list.length), null, () => ((all = true), drawCovers()), "link")] : []),
     );
     if (!covers.childElementCount && now.items.length && now.items.every((it) => of(it).pictures))
-      covers.append(h("p", {}, "These projects have no pictures. Portal shows one of its own until you upload yours."));
+      covers.append(h("p", {}, t("acc.cover.none")));
     if (had) covers.querySelector('[aria-pressed="true"]')?.focus();
   };
-  const up = act("Upload a picture", upload, () => put.click());
+  const up = act(t("acc.cover.upload"), upload, () => put.click());
   put.addEventListener("change", async () => {
     const file = put.files[0];
     put.value = "";
@@ -462,7 +475,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
       if (!made) return;
       // it belongs to a collection, so there has to be one
       if (!one.id) await store();
-      say("Uploading");
+      say(t("acc.cover.uploading"));
       const { cover } = await call(`${base}/collections/${one.id}/cover`, { method: "POST", body: made });
       say("");
       choose(cover);
@@ -475,7 +488,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   const editors = h("div", { class: "cur__who" });
   const drawEditors = async () => {
     if (!one.own) return;
-    if (!one.id) return editors.replaceChildren(h("p", { class: "muted" }, "Save it first, then you can let other curators change it."));
+    if (!one.id) return editors.replaceChildren(h("p", { class: "muted" }, t("acc.col.saveFirst")));
     const has = one.editors ?? [];
     const everybody = (await curators().catch(() => [])).filter(
       (p) => p.id !== one.by?.id && !has.some((e) => e.id === p.id) && (admin || p.id !== me.id),
@@ -490,8 +503,8 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
       }
     };
     const pick = select(
-      "Curator",
-      [["", everybody.length ? "Choose a curator" : "Nobody else is a curator yet"], ...everybody.map((p) => [p.id, p.name])],
+      t("acc.c.badge.guide"),
+      [["", everybody.length ? t("acc.col.choose") : t("acc.col.noCurators")], ...everybody.map((p) => [p.id, p.name])],
       "",
     );
     pick.disabled = !everybody.length;
@@ -506,8 +519,14 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
                 h(
                   "li",
                   {},
-                  h("span", { class: "as-written" }, p.name || "Somebody"),
-                  act("Remove", null, () => change("DELETE", p.id), "btn btn--sm btn--ghost", p.name),
+                  h("span", { class: "as-written" }, p.name || t("acc.col.somebody")),
+                  act(
+                    t("acc.c.remove"),
+                    null,
+                    () => change("DELETE", p.id),
+                    "btn btn--sm btn--ghost",
+                    t("acc.c.removeIt", p.name || t("acc.col.somebody")),
+                  ),
                 ),
               ),
             ),
@@ -523,16 +542,14 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     if (!admin || !one.id) return;
     const everybody = await curators().catch(() => []);
     const list = [["", "Portal"], ...everybody.map((p) => [p.id, p.name])];
-    if (one.by && !everybody.some((p) => p.id === one.by.id)) list.push([one.by.id, one.by.name || "Somebody who is no curator now"]);
-    const pick = select("Made by", list, one.by?.id ?? "");
+    if (one.by && !everybody.some((p) => p.id === one.by.id)) list.push([one.by.id, one.by.name || t("acc.col.noCuratorNow")]);
+    const pick = select(t("acc.col.madeBy"), list, one.by?.id ?? "");
     pick.addEventListener("change", async () => {
       const name = pick.selectedOptions[0].textContent;
       const yes = await ask({
-        title: `Give this collection to ${name}?`,
-        body: pick.value
-          ? "Their name stands on it, and they can change, publish and delete it. This is written to the log."
-          : "It becomes one of Portal's own, and only admins can change it. This is written to the log.",
-        yes: "Give it",
+        title: t("acc.col.give", name),
+        body: pick.value ? t("acc.col.giveBody") : t("acc.col.givePortal"),
+        yes: t("acc.col.giveYes"),
         act: () => call(`/admin/collections/${one.id}/maker`, { method: "PUT", body: { to: pick.value } }),
       });
       if (yes) reload();
@@ -542,9 +559,9 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   };
 
   // ---- saving ----
-  const save = h("button", { class: "btn", type: "button" }, "Save"),
+  const save = h("button", { class: "btn", type: "button" }, t("acc.c.save")),
     out = h("button", { class: "btn btn--primary", type: "button" }),
-    drop = act("Delete", gone, () => remove(), "btn btn--ghost"),
+    drop = act(t("acc.c.delete"), gone, () => remove(), "btn btn--ghost"),
     where = h("span", {});
   const has = (got, stored = false) => {
     const name = one.id;
@@ -554,7 +571,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
     one = got.collection;
     if (one.cover) seen.set(one.cover.split("?")[0], one.cover);
     before = draftOf(one);
-    named(one.title || "No name yet");
+    named(one.title || t("acc.col.noName"));
     if (same(now, before)) forget();
     if (!name) at(one.id);
     state();
@@ -585,9 +602,9 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
         h(
           "span",
           { class: "cur__ways" },
-          act("Open the newest version", null, discard, "link"),
+          act(t("acc.col.newest"), null, discard, "link"),
           " ",
-          act("Save mine instead", null, mineInstead, "link"),
+          act(t("acc.col.mineInstead"), null, mineInstead, "link"),
         ),
       );
   };
@@ -597,7 +614,7 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
       try {
         const fresh = !one.id;
         await store();
-        say(fresh ? "Saved as a draft." : one.out ? "Saved. Launchers show it within a day." : "Saved.", "good");
+        say(fresh ? t("acc.col.savedDraft") : one.out ? t("acc.col.savedOut") : t("acc.c.saved"), "good");
         if (fresh) (drawEditors(), drawMaker());
       } catch (e) {
         failed(e);
@@ -610,31 +627,29 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
       try {
         if (one.out) {
           const sure = await ask({
-            title: `Unpublish "${one.title}"?`,
-            body: "It becomes a draft again. You can publish it again at any time. Launchers may show it until tomorrow.",
-            yes: "Unpublish",
+            title: t("acc.col.unpublishAsk", one.title),
+            body: t("acc.col.unpublishBody"),
+            yes: t("acc.col.unpublish"),
             act: async () => has(await call(`${base}/collections/${one.id}/out`, { method: "PUT", body: { out: false } })),
           });
-          return void (sure && say("It is a draft again.", "good"));
+          return void (sure && say(t("acc.col.unpublished"), "good"));
         }
-        if (!now.title.trim()) return (say("Give it a name first.", "bad"), title.focus());
-        if (now.items.length < 3) return (say("It needs at least three projects.", "bad"), find.el.querySelector("input").focus());
+        if (!now.title.trim()) return (say(t("acc.err.noTitle"), "bad"), title.focus());
+        if (now.items.length < 3) return (say(t("acc.col.needsThree"), "bad"), find.el.querySelector("input").focus());
         // the first picture of a mod is seldom one for a cover, so somebody chooses it. With no picture there, Portal paints one
         const answered = now.cover || (await pictures());
         drawCovers();
         const choice = covers.querySelector(".cur__cover");
-        if (!now.cover && choice) return (say("Choose a cover first.", "bad"), choice.focus());
-        if (!answered) return say("The pictures did not load. Try again, or upload your own.", "bad");
+        if (!now.cover && choice) return (say(t("acc.cover.first"), "bad"), choice.focus());
+        if (!answered) return say(t("acc.cover.notLoaded"), "bad");
         if (!same(now, before) || !one.id) await store();
         const sure = await ask({
-          title: `Publish "${one.title}"?`,
-          body: one.by
-            ? `Everybody can see it, with ${one.by.id === me.id ? "your" : "its maker's"} Minecraft name and a link to ${one.by.id === me.id ? "your" : "their"} profile. Discover picks new collections every week, so its turn will come.`
-            : "Everybody can see it. Discover picks new collections every week, so its turn will come.",
-          yes: "Publish",
+          title: t("acc.col.publishAsk", one.title),
+          body: !one.by ? t("acc.col.publishBody") : one.by.id === me.id ? t("acc.col.publishMine") : t("acc.col.publishTheirs"),
+          yes: t("acc.col.publish"),
           act: async () => has(await call(`${base}/collections/${one.id}/out`, { method: "PUT", body: { out: true } })),
         });
-        if (sure) say("It is published.", "good");
+        if (sure) say(t("acc.col.isOut"), "good");
         drawEditors();
       } catch (e) {
         failed(e);
@@ -644,21 +659,21 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
   async function remove() {
     if (!one.id) return (forget(), done(""));
     const sure = await ask({
-      title: one.title ? `Delete "${one.title}"?` : "Delete this collection?",
-      body: "It goes for good, with its cover and its notes.",
-      yes: "Delete",
+      title: one.title ? t("acc.col.deleteIt", one.title) : t("acc.col.deleteThis"),
+      body: t("acc.col.deleteBody"),
+      yes: t("acc.c.delete"),
       danger: true,
       act: () => call(`${base}/collections/${one.id}`, { method: "DELETE" }),
     });
-    if (sure) (forget(), done(`${one.title || "The collection"} is deleted.`));
+    if (sure) (forget(), done(one.title ? t("acc.col.deleted", one.title) : t("acc.col.deletedThis")));
   }
   const state = () => {
-    out.textContent = one.out ? "Unpublish" : "Publish";
+    out.textContent = one.out ? t("acc.col.unpublish") : t("acc.col.publish");
     out.className = one.out ? "btn btn--ghost" : "btn btn--primary";
     save.className = one.out ? "btn btn--primary" : "btn";
     out.hidden = !one.own || (!admin && !!one.off);
     drop.hidden = !one.own || !one.id;
-    where.replaceChildren(standing(one), one.changed ? h("small", {}, `Changed ${ago(one.changed)}`) : "");
+    where.replaceChildren(standing(one), one.changed ? h("small", {}, t("acc.col.changedAt", ago(one.changed))) : "");
   };
 
   const part = (name, about, ...kids) =>
@@ -669,48 +684,24 @@ export function editor({ call, base, one, me, curators, at, named = () => {}, do
       "div",
       { class: "cur__form" },
       h("div", { class: "cur__where" }, where),
-      one.off && !admin
-        ? h(
-            "p",
-            { class: "cur__warn" },
-            "Portal's team took this one down. You can still read it. Only they can let it be published again.",
-          )
-        : null,
-      one.hidden && !admin
-        ? h("p", { class: "cur__warn" }, "Several people reported it, so it is hidden until Portal's team has looked.")
-        : null,
+      one.off && !admin ? h("p", { class: "cur__warn" }, t("acc.col.offBody")) : null,
+      one.hidden && !admin ? h("p", { class: "cur__warn" }, t("acc.col.hiddenBody")) : null,
       !one.own && !one.off && !one.hidden && one.by
-        ? h(
-            "p",
-            { class: "cur__warn" },
-            h("b", { class: "as-written" }, one.by.name),
-            "'s collection. You can change it. Only they can publish or delete it.",
-          )
+        ? h("p", { class: "cur__warn" }, ...mixed(t("acc.col.theirs"), h("b", { class: "as-written" }, one.by.name)))
         : null,
-      labelled("Name", title, counting(title, 80)),
-      labelled("What it is about", text, counting(text, 400)),
-      part(
-        ["Projects", many],
-        "Mods, modpacks, resource packs, shaders and data packs, mixed if you like. Drag them into order.",
-        find.el,
-        wrap,
-        few,
-        labelled("Discover page", kind),
-      ),
-      part("Cover", "Choose a picture from one of its projects, or upload your own.", covers, h("div", { class: "cur__up" }, up, put)),
+      labelled(t("acc.col.name"), title, counting(title, 80)),
+      labelled(t("acc.col.text"), text, counting(text, 400)),
+      part([t("acc.col.projects"), many], t("acc.col.projectsBody"), find.el, wrap, few, labelled(t("acc.col.page"), kind)),
+      part(t("acc.cover.title"), t("acc.cover.body"), covers, h("div", { class: "cur__up" }, up, put)),
       one.own
-        ? part(
-            "Who can edit it",
-            `${admin ? (one.by ? "Its maker, admins" : "Admins") : "You"} and the curators you add. Only ${admin ? (one.by ? "its maker and admins" : "admins") : "you"} can publish or delete it.`,
-            editors,
-          )
+        ? part(t("acc.col.who"), !admin ? t("acc.col.whoYou") : one.by ? t("acc.col.whoMaker") : t("acc.col.whoAdmins"), editors)
         : null,
-      admin && one.id ? part("Made by", null, maker) : null,
+      admin && one.id ? part(t("acc.col.madeBy"), null, maker) : null,
     ),
     h(
       "aside",
-      { class: "cur__look", "aria-label": "Preview" },
-      h("div", { class: "cur__views" }, h("h2", {}, "In the launcher"), views),
+      { class: "cur__look", "aria-label": t("acc.col.preview") },
+      h("div", { class: "cur__views" }, h("h2", {}, t("acc.col.inLauncher")), views),
       look,
     ),
     h("div", { class: "cur__bar" }, drop, said, save, out),

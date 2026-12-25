@@ -1,6 +1,7 @@
 // The settings of an account: privacy, Modrinth, where you are signed in, your data, and deleting it all.
 import { api, hint, shaped } from "./_api.js";
-import { $, $$, ago, ask, failed, h, hold, icon } from "./_dom.js";
+import { $, $$, ago, ask, facts, failed, h, hold, icon } from "./_dom.js";
+import { at, mixed, plural, t } from "./_say.js";
 import x from "../icons/x.svg";
 import laptop from "../icons/laptop.svg";
 import globe from "../icons/globe.svg";
@@ -34,9 +35,9 @@ export function settings(who, lists) {
         key === "stats" &&
         next === false &&
         !(await ask({
-          title: "Turn statistics off?",
-          body: "Portal stops recording when and what you play. Your existing statistics are kept until you delete them on the statistics page.",
-          yes: "Turn off",
+          title: t("acc.set.statsAsk"),
+          body: t("acc.set.statsAskBody"),
+          yes: t("acc.set.turnOff"),
         }))
       )
         return;
@@ -44,9 +45,9 @@ export function settings(who, lists) {
         key === "help" &&
         next === false &&
         !(await ask({
-          title: "Turn this off?",
-          body: "Portal deletes what it has about your PC, the features you used and how your games started and ended. Your play statistics stay, but won't show which sessions crashed.",
-          yes: "Turn off and delete",
+          title: t("acc.set.helpAsk"),
+          body: t("acc.set.helpAskBody"),
+          yes: t("acc.set.helpYes"),
         }))
       )
         return;
@@ -62,7 +63,7 @@ export function settings(who, lists) {
         Object.assign(who.prefs, said?.prefs ?? { [key]: next });
         delete s.dataset.busy;
         showPrefs();
-        note($("[data-pref-note]"), "Saved.", "good");
+        note($("[data-pref-note]"), t("acc.c.saved"), "good");
       } catch (e) {
         set(who.prefs[key]);
         note($("[data-pref-note]"), e.message, "bad");
@@ -76,8 +77,7 @@ export function settings(who, lists) {
   function links() {
     const m = who.links.find((l) => l.provider === "modrinth"),
       box = $("[data-links]");
-    if (!m)
-      return box.replaceChildren(h("p", { class: "empty" }, "Not connected. Portal works without it. You connect it in the launcher."));
+    if (!m) return box.replaceChildren(h("p", { class: "empty" }, t("acc.set.modrinthNone")));
     box.replaceChildren(
       h(
         "div",
@@ -86,13 +86,18 @@ export function settings(who, lists) {
           "div",
           { class: "row" },
           face({ name: m.name }, "s"),
-          h("div", { class: "row__main" }, h("strong", { class: "as-written" }, m.name), h("span", {}, `Connected ${ago(m.created)}`)),
-          act("Disconnect", unlink, async () => {
+          h(
+            "div",
+            { class: "row__main" },
+            h("strong", { class: "as-written" }, m.name),
+            h("span", {}, t("acc.set.connected", ago(m.created))),
+          ),
+          act(t("acc.links.disconnect"), unlink, async () => {
             if (
               !(await ask({
-                title: "Disconnect Modrinth?",
-                body: "Portal deletes your Modrinth ID and name. You keep your friends here, and your Modrinth account doesn't change.",
-                yes: "Disconnect",
+                title: t("acc.links.disconnectAsk", "Modrinth"),
+                body: t("acc.set.modrinthOff"),
+                yes: t("acc.links.disconnect"),
               }))
             )
               return;
@@ -126,9 +131,9 @@ export function settings(who, lists) {
     all.onclick = async () => {
       if (
         !(await ask({
-          title: "Sign out everywhere else?",
-          body: `This ends ${others.length === 1 ? "the one other sign-in" : `all ${others.length} other sign-ins`}: launchers and browsers. This browser stays signed in.`,
-          yes: "Sign out the others",
+          title: t("acc.set.outElseAsk"),
+          body: others.length === 1 ? t("acc.set.outOne") : plural("acc.set.outAll", others.length),
+          yes: t("acc.set.outElseYes"),
           danger: true,
         }))
       )
@@ -136,11 +141,7 @@ export function settings(who, lists) {
       const failed = (
         await Promise.allSettled(others.map((s) => api(`/me/sessions/${encodeURIComponent(s.id)}`, { method: "DELETE" })))
       ).filter((r) => r.status === "rejected").length;
-      note(
-        $("[data-sessions-note]"),
-        failed ? `${failed} could not be signed out. Try again.` : "Signed out everywhere else.",
-        failed ? "bad" : "",
-      );
+      note($("[data-sessions-note]"), failed ? plural("acc.set.outFailed", failed) : t("acc.set.outDone"), failed ? "bad" : "");
       sessions().catch(() => {});
     };
     $("[data-sessions]").replaceChildren(
@@ -154,16 +155,20 @@ export function settings(who, lists) {
             h(
               "div",
               { class: "row__main" },
-              h("strong", {}, s.current ? "This browser" : s.device || (s.kind === "web" ? "A browser" : "A PC")),
-              h("span", {}, `${s.kind === "web" ? "Website" : "Launcher"} · used ${ago(s.used)}`),
+              h(
+                "strong",
+                {},
+                s.current ? t("acc.set.thisBrowser") : s.device || (s.kind === "web" ? t("acc.set.aBrowser") : t("acc.set.aPc")),
+              ),
+              h("span", {}, s.kind === "web" ? t("acc.set.usedWeb", ago(s.used)) : t("acc.set.usedPc", ago(s.used))),
             ),
             h(
               "div",
               { class: "row__go" },
               s.current
-                ? h("span", { class: "tag" }, "Here")
+                ? h("span", { class: "tag" }, t("acc.set.here"))
                 : act(
-                    "Sign out",
+                    t("acc.nav.out"),
                     x,
                     async () => {
                       try {
@@ -175,7 +180,7 @@ export function settings(who, lists) {
                       sessions().catch(() => {});
                     },
                     undefined,
-                    s.device || (s.kind === "web" ? "a browser" : "a PC"),
+                    s.device ? t("acc.set.outIt", s.device) : s.kind === "web" ? t("acc.set.outBrowser") : t("acc.set.outPc"),
                   ),
             ),
           ),
@@ -185,11 +190,18 @@ export function settings(who, lists) {
 
   // ---- what Portal has ----
   // Asked for when somebody opens it, and again each time, so it is never an old answer.
-  const several = (n, one, more = one + "s") => (n ? `${n.toLocaleString()} ${n === 1 ? one : more}` : "");
-  const SYNCED = { settings: "settings", look: "look", favorites: "favorites", people: "people", packs: "packs", hosting: "hosting" };
+  const some = (n, say) => (n ? say(n) : "");
+  const SYNCED = {
+    settings: t("acc.held.settings"),
+    look: t("acc.held.look"),
+    favorites: t("acc.held.favorites"),
+    people: t("acc.held.people"),
+    packs: t("acc.held.packs"),
+    hosting: t("acc.held.hosting"),
+  };
   async function whatIsHeld() {
     const box = $("[data-held-list]");
-    box.replaceChildren(h("p", { class: "empty" }, "Looking it up…"));
+    box.replaceChildren(h("p", { class: "empty" }, t("acc.held.looking")));
     let social, devices, sync, year;
     try {
       [social, devices, sync, year] = await Promise.all([
@@ -202,65 +214,62 @@ export function settings(who, lists) {
       box.replaceChildren(failed(e, whatIsHeld));
       return;
     }
-    const some = (...parts) => parts.filter(Boolean).join(", ");
     const names = sync.documents.map((doc) => SYNCED[doc.key] ?? doc.key);
     const kinds = [
-      ["Your Minecraft name and ID", who.name],
-      ["Your privacy choices", "The switches on this page"],
+      [t("acc.held.name"), who.name],
+      [t("acc.held.choices"), t("acc.held.choicesAre")],
       [
-        "People",
-        some(
-          several(social.friends.length, "friend"),
-          several(social.incoming.length + social.outgoing.length, "waiting request"),
-          several(social.imported.length, "Modrinth friend not on Portal", "Modrinth friends not on Portal"),
-          several(social.blocked.length, "blocked player"),
-          several(social.turnedDown?.length ?? 0, "player you turned down before", "players you turned down before"),
+        t("acc.held.peopleRow"),
+        facts(
+          some(social.friends.length, (n) => plural("acc.pro.nFriends", n)),
+          some(social.incoming.length + social.outgoing.length, (n) => plural("acc.held.requests", n)),
+          some(social.imported.length, (n) => plural("acc.held.imported", n)),
+          some(social.blocked.length, (n) => plural("acc.held.blocked", n)),
+          some(social.turnedDown?.length, (n) => plural("acc.held.turnedDown", n)),
         ),
       ],
-      ["Sign-ins", several(devices.length, "PC or browser", "PCs and browsers")],
-      ["Modrinth", some(...who.links.map((l) => `Your ID and name there, ${l.name}`))],
+      [t("acc.held.signIns"), some(devices.length, (n) => plural("acc.held.devices", n))],
+      ["Modrinth", facts(who.links.map((l) => t("acc.held.modrinth", l.name)))],
       [
-        "Lists you sync",
-        names.length ? `${names.join(", ")}; last saved ${ago(Math.max(...sync.documents.map((doc) => doc.updated)))}` : "",
+        t("acc.held.lists"),
+        names.length ? t("acc.held.listsAre", facts(names), ago(Math.max(...sync.documents.map((doc) => doc.updated)))) : "",
       ],
-      ["Synced config files", several(sync.files.files ?? 0, "file")],
+      [t("acc.held.files"), some(sync.files.files, (n) => plural("acc.held.nFiles", n))],
       [
-        "Play statistics",
-        some(
-          several(year.used.plays ?? 0, "session"),
-          several(year.used.worlds ?? 0, "world"),
-          several(year.used.instances ?? 0, "instance"),
-          !asksHelp && year.used.pc ? "what kind of PC you play on" : "",
-          year.years.length ? `from ${Math.min(...year.years)}` : "",
-        ) || (who.prefs.stats ? "" : "Nothing, and they are turned off"),
+        t("acc.set.stats"),
+        facts(
+          some(year.used.plays, (n) => plural("acc.c.sessions", n)),
+          some(year.used.worlds, (n) => plural("acc.held.worlds", n)),
+          some(year.used.instances, (n) => plural("acc.held.instances", n)),
+          !asksHelp && year.used.pc ? t("acc.held.pcPlay") : "",
+          year.years.length ? t("acc.held.from", Math.min(...year.years)) : "",
+        ) || (who.prefs.stats ? "" : t("acc.held.statsOff")),
       ],
       ...(asksHelp
         ? [
             [
-              "Help make Portal better",
-              some(
-                year.used.pc
-                  ? who.prefs.names === true
-                    ? "what kind of PC you have, with its processor and graphics card, the country you connect from and how far you got"
-                    : "what kind of PC you have, the country you connect from and how far you got"
-                  : "",
-                who.prefs.help && year.used.plays ? "how your sessions ended" : "",
-                several(year.used.uses ?? 0, "day of which features you used", "days of which features you used"),
-                several(year.used.starts ?? 0, "start of the game", "starts of the game"),
-                several(year.used.crashes ?? 0, "crash that was counted", "crashes that were counted"),
-              ) || (who.prefs.help ? "" : "Nothing, and it is not turned on"),
+              t("acc.set.help"),
+              facts(
+                year.used.pc ? (who.prefs.names === true ? t("acc.held.pcNames") : t("acc.held.pc")) : "",
+                who.prefs.help && year.used.plays ? t("acc.held.ended") : "",
+                some(year.used.uses, (n) => plural("acc.held.uses", n)),
+                some(year.used.starts, (n) => plural("acc.held.starts", n)),
+                some(year.used.crashes, (n) => plural("acc.held.crashes", n)),
+              ) || (who.prefs.help ? "" : t("acc.held.helpOff")),
             ],
           ]
         : []),
     ];
     box.replaceChildren(
-      h("dl", { class: "held__list" }, ...kinds.map(([kind, what]) => h("div", {}, h("dt", {}, kind), h("dd", {}, what || "Nothing")))),
+      h(
+        "dl",
+        { class: "held__list" },
+        ...kinds.map(([kind, what]) => h("div", {}, h("dt", {}, kind), h("dd", {}, what || t("acc.c.nothing")))),
+      ),
       h(
         "p",
         { class: "note-line" },
-        "Friends, sign-ins, Modrinth and statistics can be changed on this page, and what you sync in the launcher's settings. When an admin opens an account, that's logged. Deleting the account removes all of this; ",
-        h("a", { class: "link", href: "/privacy" }, "the privacy page"),
-        " lists what is kept.",
+        ...mixed(t("acc.held.foot"), h("a", { class: "link", href: at("/privacy") }, t("acc.held.privacyPage"))),
       ),
     );
   }
@@ -270,15 +279,15 @@ export function settings(who, lists) {
     "click",
     hold(wipe, async () => {
       const sure = await ask({
-        title: "Delete your statistics?",
-        body: `This deletes your play statistics for every year. It can't be undone.${who.prefs.stats ? " Statistics stay on and start again from zero. To stop them, turn off Play statistics above." : ""}`,
-        yes: "Delete",
+        title: t("acc.set.wipeAsk"),
+        body: who.prefs.stats ? t("acc.set.wipeBodyOn") : t("acc.set.wipeBody"),
+        yes: t("acc.c.delete"),
         danger: true,
       });
       if (!sure) return;
       try {
         await api("/stats", { method: "DELETE" });
-        note($("[data-wipe-note]"), "Your statistics are deleted.");
+        note($("[data-wipe-note]"), t("acc.set.wiped"));
         if ($("[data-held]").open) await whatIsHeld();
       } catch (e) {
         note($("[data-wipe-note]"), e.message, "bad");
@@ -295,29 +304,29 @@ export function settings(who, lists) {
     "click",
     hold(del, () =>
       ask({
-        title: "Delete your Portal account?",
+        title: t("acc.set.deleteAsk"),
         body: [
-          "This removes, on every PC:",
+          t("acc.set.deletes"),
           h(
             "ul",
             { class: "ask__list" },
-            h("li", {}, "Your friends, friend requests and blocks"),
-            h("li", {}, "Your play statistics, for every year"),
-            h("li", {}, "Everything you sync between PCs"),
-            h("li", {}, "Where you're signed in, and the account itself"),
+            h("li", {}, t("acc.set.deletes1")),
+            h("li", {}, t("acc.set.deletes2")),
+            h("li", {}, t("acc.set.deletes3")),
+            h("li", {}, t("acc.set.deletes4")),
           ),
-          h("p", {}, h("strong", {}, "It can't be undone."), " Your Minecraft account, your worlds and your instances stay as they are."),
+          h("p", {}, ...mixed(t("acc.set.deleteStays"), h("strong", {}, t("acc.set.noUndo")))),
         ],
         type: who.name,
-        yes: "Delete my account",
-        busy: "Deleting",
+        yes: t("acc.set.deleteMine"),
+        busy: t("acc.set.deleting"),
         danger: true,
         back: del,
         act: () => api("/me", { method: "DELETE", body: { name: who.name } }),
       }).then((gone) => {
         if (!gone) return;
         hint(false);
-        location.replace("/");
+        location.replace(at("/"));
       }),
     ),
   );

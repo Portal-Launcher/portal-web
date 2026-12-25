@@ -674,8 +674,7 @@ export async function run() {
     if (!L.source) {
       const w = wordsOf(L, mine, english.strings);
       for (const b of w.broken) warnings.push(`i18n/${L.code}: ${b}, so the English is used`);
-      for (const k of w.extra)
-        warnings.push(`i18n/${L.code}: ${k} is not a key the English has, or a form ${L.english} does not use`);
+      for (const k of w.extra) warnings.push(`i18n/${L.code}: ${k} is not a key the English has, or a form ${L.english} does not use`);
     }
   }
   const sayer =

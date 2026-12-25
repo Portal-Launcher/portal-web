@@ -1,6 +1,7 @@
 // Editing your own profile: what you type stands in the picture at the top as others will see it. The service holds every
 // field to its size again; this page only says so earlier.
 import { h, hold, icon } from "./_dom.js";
+import { listed, t } from "./_say.js";
 import { packs as lookUp, pic } from "./_packs.js";
 import { sceneAt } from "./_account-profile.js";
 import { accounts } from "./_account-links.js";
@@ -20,13 +21,29 @@ const draftOf = ({ profile: p, pins }) => ({
   scene: SCENES.includes(pins?.scene) ? pins.scene : "",
 });
 const SAID = {
-  as: "your nickname",
-  pronouns: "your pronouns",
-  words: "your description",
-  place: "your location",
-  links: "your links",
-  pack: "your background",
-  scene: "your background",
+  as: t("acc.edit.itAs"),
+  pronouns: t("acc.edit.itPronouns"),
+  words: t("acc.edit.itWords"),
+  place: t("acc.edit.itPlace"),
+  links: t("acc.edit.itLinks"),
+  pack: t("acc.edit.itBackground"),
+  scene: t("acc.edit.itBackground"),
+};
+const PLACES = {
+  "river-dusk": t("acc.scene.riverDusk"),
+  "meadow-noon": t("acc.scene.meadowNoon"),
+  "amethyst-cave": t("acc.scene.amethystCave"),
+  "red-canyon": t("acc.scene.redCanyon"),
+  "snow-peaks": t("acc.scene.snowPeaks"),
+  "autumn-morning": t("acc.scene.autumnMorning"),
+  "glowing-reef": t("acc.scene.glowingReef"),
+  "village-evening": t("acc.scene.villageEvening"),
+  "ember-hall": t("acc.scene.emberHall"),
+  "cherry-spring": t("acc.scene.cherrySpring"),
+  "desert-night": t("acc.scene.desertNight"),
+  "blue-fungus": t("acc.scene.blueFungus"),
+  "brass-works": t("acc.scene.brassWorks"),
+  "hollow-woods": t("acc.scene.hollowWoods"),
 };
 // Kept while you look at another part of the page, with what it was begun from: only what you changed yourself is yours to send.
 let unsaved = null;
@@ -50,8 +67,8 @@ export function editor({ mine, show, again, save, done }) {
     shut = mine.muted;
   let n = 0;
   const said = h("p", { class: "note-line", role: "status" }),
-    ok = h("button", { class: "btn btn--primary btn--lg", type: "submit" }, "Save"),
-    no = h("button", { class: "btn btn--lg", type: "button" }, "Cancel");
+    ok = h("button", { class: "btn btn--primary btn--lg", type: "submit" }, t("acc.c.save")),
+    no = h("button", { class: "btn btn--lg", type: "button" }, t("acc.c.cancel"));
   const changed = () => {
     const changes = !same(now, before);
     unsaved = changes ? { now: structuredClone(now), before } : null;
@@ -62,7 +79,7 @@ export function editor({ mine, show, again, save, done }) {
 
   const warn = (keys) => {
     said.className = "note-line is-bad";
-    said.textContent = `You also changed ${new Intl.ListFormat("en").format([...new Set(keys.map((k) => SAID[k]))])} somewhere else. Saving here replaces that change.`;
+    said.textContent = t("acc.edit.both", listed([...new Set(keys.map((k) => SAID[k]))]));
   };
   const group = (title, about, ...kids) =>
     h("section", { class: "set__part" }, h("div", {}, h("h2", {}, title), about ? h("p", {}, about) : null), h("div", {}, ...kids));
@@ -84,7 +101,7 @@ export function editor({ mine, show, again, save, done }) {
     const long = [...words.value.trim()].length,
       lines = words.value.split("\n").filter((l) => l.trim()).length,
       over = long > LONGEST || lines > LINES;
-    left.textContent = lines > LINES ? `${lines} of ${LINES} lines` : `${long} of ${LONGEST}`;
+    left.textContent = lines > LINES ? t("acc.edit.lines", lines, LINES) : t("acc.edit.letters", long, LONGEST);
     left.classList.toggle("is-bad", over);
     words.setAttribute("aria-invalid", over);
     return !over;
@@ -112,13 +129,13 @@ export function editor({ mine, show, again, save, done }) {
   const own = (mine.profile.packs ?? []).slice(0, 4),
     behind = h(
       "div",
-      { class: "ed__packs", role: "radiogroup", "aria-label": "Background" },
+      { class: "ed__packs", role: "radiogroup", "aria-label": t("acc.edit.background") },
       SCENES.map((name) => {
         const pick = h("input", {
           type: "radio",
           name: "pack",
           value: name,
-          "aria-label": name[0].toUpperCase() + name.slice(1).replaceAll("-", " "),
+          "aria-label": PLACES[name],
         });
         pick.checked = now.scene === name;
         pick.addEventListener("change", () => ((now.scene = name), changed()));
@@ -144,9 +161,9 @@ export function editor({ mine, show, again, save, done }) {
                 ? pic(one.small)
                 : one?.icon
                   ? pic(one.icon)
-                  : h("b", { "aria-hidden": "true" }, one?.title ?? one?.site ?? "A pack"),
+                  : h("b", { "aria-hidden": "true" }, one?.title ?? one?.site ?? t("acc.edit.aPack")),
             ),
-            h("span", {}, one?.title ?? (one?.site ? `A pack from ${one.site}` : "A pack")),
+            h("span", {}, one?.title ?? (one?.site ? t("acc.c.packFrom", one.site) : t("acc.edit.aPack"))),
           );
         }),
       ),
@@ -155,16 +172,21 @@ export function editor({ mine, show, again, save, done }) {
   const form = h(
     "form",
     { class: "ed", novalidate: true },
-    shut ? h("p", { class: "ed__shut" }, "You can't edit your profile text right now. You can still change your background.") : null,
+    shut ? h("p", { class: "ed__shut" }, t("acc.edit.shut")) : null,
     group(
-      "About you",
-      "Your Minecraft name is always shown above it.",
-      h("div", { class: "ed__two" }, line("as", "Nickname", 24, "Robin"), line("pronouns", "Pronouns", 20, "they/them")),
-      labelled("Description", words, left),
-      line("place", "Location", 40, "A city, a country or a server"),
+      t("acc.pro.aboutYou"),
+      t("acc.edit.aboutBody"),
+      h(
+        "div",
+        { class: "ed__two" },
+        line("as", t("acc.edit.nickname"), 24, t("acc.edit.nicknameEg")),
+        line("pronouns", t("acc.edit.pronouns"), 20, t("acc.edit.pronounsEg")),
+      ),
+      labelled(t("acc.c.part.words"), words, left),
+      line("place", t("acc.c.part.place"), 40, t("acc.edit.placeEg")),
     ),
-    group("Links", "Accounts you signed in to, so people know they're yours.", links.el),
-    group("Background", own.length ? "Artwork from a pack you play, or one of Portal's scenes." : "One of Portal's scenes.", behind),
+    group(t("acc.c.part.links"), t("acc.edit.linksBody"), links.el),
+    group(t("acc.edit.background"), own.length ? t("acc.edit.backgroundBody") : t("acc.edit.sceneBody"), behind),
     h("div", { class: "ed__bar" }, said, no, ok),
   );
   no.addEventListener("click", () => ((unsaved = null), done()));
