@@ -38,8 +38,7 @@ export const lastDay = (ms, { exact = false } = {}) => {
     ago = (t) => Math.round((midnight(Date.now()) - midnight(t)) / DAY),
     end = Math.min(Date.now(), Math.max(ms, Date.parse(iso(ms)) + DAY - 1)),
     [n, least] = [ago(ms), ago(end)];
-  if (least >= 14 && exact)
-    return n === least ? t("adm.ago.on", dayOnly(ms)) : t("adm.ago.onEither", dayOnly(ms), dayOnly(end));
+  if (least >= 14 && exact) return n === least ? t("adm.ago.on", dayOnly(ms)) : t("adm.ago.onEither", dayOnly(ms), dayOnly(end));
   if (least >= 60) return plural("adm.ago.months", Math.round(least / 30));
   if (least >= 14) return plural("adm.ago.weeks", Math.round(least / 7));
   if (n === least) return daysAgo(n);
@@ -57,9 +56,7 @@ export const dayStarts = () => {
 export const eachStarts = () => {
   const time = dayStarts();
   if (!time) return "";
-  return utcDay().getTimezoneOffset() > 0
-    ? t("adm.dayStarts.before", time)
-    : t("adm.dayStarts", time);
+  return utcDay().getTimezoneOffset() > 0 ? t("adm.dayStarts.before", time) : t("adm.dayStarts", time);
 };
 /** Whether the UTC day that is running started yesterday on this clock. */
 export const sinceYesterday = () => utcDay().getDate() !== new Date().getDate();
@@ -153,11 +150,7 @@ export function movedShare(a, of, b, before) {
 export function change(way, before, { better = 1, short = false } = {}) {
   if (before == null) return null;
   if (way !== 1 && way !== -1)
-    return h(
-      "span",
-      { class: "chg" },
-      short ? before : way ? t("adm.chg.unclear", before) : t("adm.chg.same", before),
-    );
+    return h("span", { class: "chg" }, short ? before : way ? t("adm.chg.unclear", before) : t("adm.chg.same", before));
   return h(
     "span",
     { class: "chg" },
@@ -262,11 +255,11 @@ export const put = (text, tag, ...values) =>
     return w.startsWith("<b>") ? tag(w.slice(3, -4)) : w ? [w] : [];
   });
 export const words = (text) => document.createTextNode(text);
-// A sentence with its numbers standing out: say(t("adm.x"), 5) for "%1 people are online". words() keeps one plain, as
+// A sentence with its numbers standing out: say("%1 people are online", 5). words() keeps one plain, as
 // any other node or a list of them is.
 export const say = (text, ...values) =>
   put(text, (w) => h("b", {}, w), ...values.map((v) => (v == null || typeof v === "object" ? v : h("b", {}, v))));
-// plural("adm.x", form(n)) is the form for n with its %1 still in it, for say() to fill
+// form(n) in place of n gives the plural for n with its %1 still in it, for say() to fill
 export const form = (n) => ({ valueOf: () => Math.round(n), toLocaleString: () => "%1" });
 /** Sentences, one after the other; what is empty is left out. Text gives text, and anything else a list for h(). */
 export const flow = (...all) => {
@@ -279,6 +272,8 @@ export const flow = (...all) => {
 export const commas = (list) => list.filter(Boolean).reduce((a, b) => (a ? t("adm.comma", a, b) : b), "");
 /** What stands between two sentences: nothing in Japanese, where they are put beside each other as nodes. */
 export const GAP = t("adm.sentences", "", "");
+/** Of games that may still arrive for a day. */
+export const coming = (text, late) => (late ? t("adm.coming", text) : text);
 /** Of the day that is running. */
 export const soFar = (text) => t("adm.soFar", text);
 /** "a, b and c", as the language writes a list. */
@@ -422,9 +417,7 @@ export function sheet({ label, cols, rows, sort = 1, line = 1, limit = 10, nothi
         : list.map(row)),
     );
     if (!list.length)
-      body.replaceChildren(
-        h("tr", { role: "row" }, h("td", { role: "cell", colspan: cols.length, class: "empty" }, t("adm.sheet.none"))),
-      );
+      body.replaceChildren(h("tr", { role: "row" }, h("td", { role: "cell", colspan: cols.length, class: "empty" }, t("adm.sheet.none"))));
     head.forEach((th, i) => th.setAttribute("aria-sort", i === by ? (down ? "descending" : "ascending") : "none"));
     foot.replaceChildren(
       ...(!group && rows.length > limit && !looked

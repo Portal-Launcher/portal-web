@@ -26,13 +26,7 @@ function hand(name, code) {
   );
 }
 /** Without passkeys there is no code: their sign-in is all it takes. */
-const tell = (name) =>
-  h(
-    "div",
-    { class: "card code" },
-    h("h3", {}, t("adm.team.is", name)),
-    h("p", {}, t("adm.team.tell")),
-  );
+const tell = (name) => h("div", { class: "card code" }, h("h3", {}, t("adm.team.is", name)), h("p", {}, t("adm.team.tell")));
 
 export const team = ({ call, meet, changed }) =>
   async function draw(out, now, given) {
@@ -71,14 +65,7 @@ export const team = ({ call, meet, changed }) =>
       tried(async () => {
         const sure = await ask({
           title: t("adm.team.remove.title", p.name),
-          body: written(
-            flow(
-              t("adm.team.remove.body"),
-              p.curator
-                ? t("adm.team.remove.curator")
-                : t("adm.team.remove.stays"),
-            ),
-          ),
+          body: written(flow(t("adm.team.remove.body"), p.curator ? t("adm.team.remove.curator") : t("adm.team.remove.stays"))),
           yes: t("adm.remove"),
           danger: true,
         });
@@ -100,8 +87,7 @@ export const team = ({ call, meet, changed }) =>
           if (!typed) return void field.focus();
           const near = (await call(`/admin/users?q=${encodeURIComponent(typed)}`)).users ?? [],
             p = near.find((u) => u.name.toLowerCase() === typed.toLowerCase());
-          if (!p)
-            return void (wrong.textContent = t("adm.team.nobody", typed));
+          if (!p) return void (wrong.textContent = t("adm.team.nobody", typed));
           if ([...now.owners, ...now.admins].some((one) => one.id === p.id))
             return void (wrong.textContent = t("adm.team.already", p.name));
           const sure = await ask({
@@ -142,9 +128,7 @@ export const team = ({ call, meet, changed }) =>
         ),
         part(
           t("adm.team.admins"),
-          owner
-            ? t("adm.team.admins.owner")
-            : t("adm.team.admins.about"),
+          owner ? t("adm.team.admins.owner") : t("adm.team.admins.about"),
           now.admins.length
             ? h(
                 "ul",
@@ -152,9 +136,7 @@ export const team = ({ call, meet, changed }) =>
                 now.admins.map((p) =>
                   line(
                     p,
-                    p.key || !now.passkeys
-                      ? t("adm.since", date(p.at))
-                      : t("adm.team.sinceNoKey", date(p.at)),
+                    p.key || !now.passkeys ? t("adm.since", date(p.at)) : t("adm.team.sinceNoKey", date(p.at)),
                     owner && now.passkeys && !p.key
                       ? button(
                           t("adm.team.newCode"),

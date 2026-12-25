@@ -77,12 +77,7 @@ function crowd(list) {
         {
           class: "crowd__one",
           href: `#person/${p.id}`,
-          title:
-            p.state !== "playing"
-              ? t("adm.crowd.launcher", p.name)
-              : g
-                ? t("adm.colon", p.name, g[0])
-                : t("adm.crowd.game", p.name),
+          title: p.state !== "playing" ? t("adm.crowd.launcher", p.name) : g ? t("adm.colon", p.name, g[0]) : t("adm.crowd.game", p.name),
         },
         bust(p),
         h("span", { class: "as-written" }, p.name),
@@ -102,9 +97,7 @@ function opened(n, before) {
   const time = dayStarts(),
     b = count(before);
   if (!time) return t(plural("adm.crowd.today", n), null, null, b);
-  return sinceYesterday()
-    ? t(plural("adm.crowd.sinceYesterday", n), null, time, b)
-    : t(plural("adm.crowd.since", n), null, time, b);
+  return sinceYesterday() ? t(plural("adm.crowd.sinceYesterday", n), null, time, b) : t(plural("adm.crowd.since", n), null, time, b);
 }
 
 const lost = (rate, game, since) => t("adm.todo.lost", rate, game, since);
@@ -184,8 +177,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       n = sum(failed, "n"),
       WHAT = t("adm.todo.failed.go"),
       SWITCHES = t("adm.todo.switches");
-    for (const one of late.filter((one) => one.kind === "nightly"))
-      list.push([t("adm.todo.nightly", failure(one)), "#service", WHAT]);
+    for (const one of late.filter((one) => one.kind === "nightly")) list.push([t("adm.todo.nightly", failure(one)), "#service", WHAT]);
     list.push(...limits(o?.pace).map((words) => [words, "#service", t("adm.todo.limits")]));
     if (n) {
       const most = [...failed].sort((a, b) => b.n - a.n)[0].what,
@@ -193,24 +185,11 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       list.push([t(words, null, about(most)), "#service", WHAT]);
     }
     list.push(...others.filter((w) => w?.n).map((w) => [w.words, w.href, w.go ?? t("adm.todo.look")]));
-    if (relay && !relay.on)
-      list.push([
-        t("adm.todo.relay"),
-        "#service",
-        SWITCHES,
-      ]);
+    if (relay && !relay.on) list.push([t("adm.todo.relay"), "#service", SWITCHES]);
     if (agent && !agent.on) list.push([t("adm.todo.counting"), "#service", SWITCHES]);
-    else if (agent && s)
-      for (const r of losing(s, agent.off))
-        list.push([lost(rated(r), gameName(r.key), reach(s)), "#service", SWITCHES]);
-    if (door?.on && door.keys.length === 1)
-      list.push([
-        t("adm.todo.passkey"),
-        "#service/passkeys",
-        t("adm.todo.passkey.go"),
-      ]);
-    if (!trouble)
-      list.push([t("adm.todo.unread"), "#service", t("adm.todo.unread.go")]);
+    else if (agent && s) for (const r of losing(s, agent.off)) list.push([lost(rated(r), gameName(r.key), reach(s)), "#service", SWITCHES]);
+    if (door?.on && door.keys.length === 1) list.push([t("adm.todo.passkey"), "#service/passkeys", t("adm.todo.passkey.go")]);
+    if (!trouble) list.push([t("adm.todo.unread"), "#service", t("adm.todo.unread.go")]);
     badge("today", list.length);
     swap(
       needs,
@@ -249,10 +228,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       [
         t("adm.release.who"),
         !last || last < r.day ? t("adm.release.tomorrow") : share(its, all),
-        last >= r.day &&
-          (all < 50
-            ? t("adm.release.ofThose", short(last))
-            : t("adm.release.ofAll", count(all), short(last))),
+        last >= r.day && (all < 50 ? t("adm.release.ofThose", short(last)) : t("adm.release.ofAll", count(all), short(last))),
       ],
     ];
     let verdict = [t("adm.release.early"), ""];
@@ -264,11 +240,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     // without a release to compare it with, everybody's games before and after say more
     const capped = !!own?.was;
     if (capped) {
-      const line = (v) => [
-        t("adm.release.wrong", v.key),
-        rated(v),
-        t("adm.release.starts", count(v.starts), people(v.people)),
-      ];
+      const line = (v) => [t("adm.release.wrong", v.key), rated(v), t("adm.release.starts", count(v.starts), people(v.people))];
       rows.push(line(own.now), line(own.was));
       verdict = VERDICT(own.way);
     } else if (n > 0) {
@@ -283,11 +255,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       rows.push([
         start === end ? t("adm.release.crashedOn", short(end)) : t("adm.release.crashed", range(start, end)),
         since.of ? share(since.n, since.of) : t("adm.release.none"),
-        since.of >= 50
-          ? t("adm.release.anyOf", ofAll(since.n, since.of))
-          : since.of
-            ? t("adm.release.any")
-            : null,
+        since.of >= 50 ? t("adm.release.anyOf", ofAll(since.n, since.of)) : since.of ? t("adm.release.any") : null,
       ]);
       if (before.of)
         rows.push([
@@ -326,11 +294,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
         "p",
         { class: "bit__about" },
         flow(
-          say(
-            plural("adm.month.about", form(a / full.length)),
-            count(a / full.length),
-            change(moved(a, b), count(b / 30)),
-          ),
+          say(plural("adm.month.about", form(a / full.length)), count(a / full.length), change(moved(a, b), count(b / 30))),
           eachStarts(),
         ),
       ),

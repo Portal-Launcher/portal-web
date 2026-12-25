@@ -137,9 +137,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
     const act = h("div", { class: "person__act" }),
       copy = h("button", { class: "btn btn--sm", type: "button", hidden: true }, COPY);
     const flag = () => {
-      status.replaceChildren(
-        ...[u.suspended && SUSPENDED, u.muted && MUTED, u.id === mine() && t("adm.you")].filter(Boolean).map(tag),
-      );
+      status.replaceChildren(...[u.suspended && SUSPENDED, u.muted && MUTED, u.id === mine() && t("adm.you")].filter(Boolean).map(tag));
       act.replaceChildren(
         h("a", { class: "btn btn--sm", href: `${page("/account")}#person/${u.id}` }, t("adm.person.profile")),
         copy,
@@ -334,9 +332,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
       on
         ? {
             title: t("adm.suspend.title", u.name),
-            body: written(
-              t("adm.suspend.body"),
-            ),
+            body: written(t("adm.suspend.body")),
             yes: SUSPEND,
             danger: true,
           }
@@ -373,10 +369,7 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
             [t("adm.held.stats"), yes(p.stats)],
             [t("adm.held.helps"), { yes: YES, no: NO, open: NOTYET }[helping(p)]],
             [t("adm.held.friends"), count(hub.friends ?? 0)],
-            [
-              t("adm.held.requests"),
-              t("adm.held.both", count(hub.requestsSent ?? 0), count(hub.requestsWaiting ?? 0)),
-            ],
+            [t("adm.held.requests"), t("adm.held.both", count(hub.requestsSent ?? 0), count(hub.requestsWaiting ?? 0))],
             [t("adm.held.blocked"), plural("adm.held.blockedCount", hub.blocks ?? 0)],
             [
               t("adm.held.world"),
@@ -395,17 +388,9 @@ export function person({ call, box, title, meet, known, mine, changed, logOf, ba
             s.n > 1 ? times(s.n) : t("adm.held.once"),
             s.used && last(s.used),
           ]),
-          [
-            t("adm.lines.name"),
-            count(hub.lines?.length ?? 0),
-            hub.lines?.[0]?.heard && t("adm.held.heard", ago(hub.lines[0].heard)),
-          ],
+          [t("adm.lines.name"), count(hub.lines?.length ?? 0), hub.lines?.[0]?.heard && t("adm.held.heard", ago(hub.lines[0].heard))],
           [t("adm.held.relay"), count(hub.relay?.length ?? 0)],
-          v && [
-            t("adm.held.kept"),
-            bytes(v.stored ?? 0),
-            v.documents?.length ? plural("adm.held.documents", v.documents.length) : null,
-          ],
+          v && [t("adm.held.kept"), bytes(v.stored ?? 0), v.documents?.length ? plural("adm.held.documents", v.documents.length) : null],
           v && [
             t("adm.held.full"),
             full.length ? commas(full.map(([k]) => BUDGET[k] ?? k)) : t("adm.held.full.none"),
@@ -461,13 +446,7 @@ function theirs(y, a, year, helps) {
           : crashes.length
             ? flow(
                 say(told < 50 ? t("adm.crash.few") : t("adm.crash.share"), share(y.crashes, told)),
-                say(
-                  plural("adm.crash.back",
-                    form(crashes.length),
-                  ),
-                  count(crashes.length),
-                  count(back),
-                ),
+                say(plural("adm.crash.back", form(crashes.length)), count(crashes.length), count(back)),
               )
             : say(plural("adm.crash.none", form(told)), count(told))),
       ),
@@ -506,13 +485,7 @@ function theirs(y, a, year, helps) {
       h(
         "p",
         { class: "bit__about" },
-        ...say(
-          t("adm.play.about"),
-          hours(y.seconds),
-          inSessions(y.plays),
-          plural("adm.play.days", y.days.length),
-          span(y.longest ?? 0),
-        ),
+        ...say(t("adm.play.about"), hours(y.seconds), inSessions(y.plays), plural("adm.play.days", y.days.length), span(y.longest ?? 0)),
       ),
       calendar(y),
       instances(a, silent),
@@ -580,11 +553,7 @@ const uses = (a) =>
 const knownOf = (info) => (info?.devices ?? []).filter((d) => d.pc).sort((p, q) => (q.used ?? 0) - (p.used ?? 0));
 // a sign-in's last use is written down once a day, so it is never known to the hour
 const lately = (ms) =>
-  Date.now() - ms < DAY
-    ? t("adm.pc.usedDay")
-    : Date.now() - ms < 2 * DAY
-      ? t("adm.pc.usedTwo")
-      : t("adm.held.used", ago(ms));
+  Date.now() - ms < DAY ? t("adm.pc.usedDay") : Date.now() - ms < 2 * DAY ? t("adm.pc.usedTwo") : t("adm.held.used", ago(ms));
 /* Every PC somebody is signed in on, the one they used last first and large, whether they have played or not. `info` is
    the account as the service holds it; one from before it kept each PC names none, and then there is only what came
    with the games of a year (`setup`). A PC is known only of those who help make Portal better. */
@@ -605,12 +574,7 @@ function machines(info, setup, playing) {
       no: t("adm.pc.why.no"),
       open: t("adm.pc.why.open"),
     }[helping(prefs)],
-    unnamed =
-      prefs.names === true
-        ? t("adm.pc.names.yes")
-        : prefs.names === false
-          ? t("adm.pc.names.no")
-          : t("adm.pc.names.open"),
+    unnamed = prefs.names === true ? t("adm.pc.names.yes") : prefs.names === false ? t("adm.pc.names.no") : t("adm.pc.names.open"),
     another = (d) => d.device || t("adm.pc.another");
   if (!info.devices.length) return part(THEIR_PC, null, empty(t("adm.pc.none")));
   if (!first)
@@ -632,11 +596,7 @@ function machines(info, setup, playing) {
     others.map((d) =>
       d.pc
         ? more(commas([another(d), when(d)]), () => [pc(d.pc, { title: another(d), unnamed, fresh })])
-        : h(
-            "p",
-            { class: "pc__other" },
-            ...put(t("adm.pc.line"), null, h("b", { class: "as-written" }, another(d)), when(d), why),
-          ),
+        : h("p", { class: "pc__other" }, ...put(t("adm.pc.line"), null, h("b", { class: "as-written" }, another(d)), when(d), why)),
     ),
   );
 }
@@ -647,22 +607,12 @@ function stuck({ steps, updated }) {
   const at = updated && ago(updated);
   if (steps.stopped)
     return flow(
-      at
-        ? t("adm.stuck.stoppedAt", at)
-        : t("adm.stuck.stopped"),
+      at ? t("adm.stuck.stoppedAt", at) : t("adm.stuck.stopped"),
       LAST_TRY[steps.stopped] ?? t("adm.stuck.try", STOPPED[steps.stopped] ?? steps.stopped),
     );
-  if (steps.play)
-    return at
-      ? t("adm.stuck.playAt", at)
-      : t("adm.stuck.play");
-  if (steps.instance)
-    return at
-      ? t("adm.stuck.instanceAt", at)
-      : t("adm.stuck.instance");
-  return at
-    ? t("adm.stuck.nothingAt", at)
-    : t("adm.stuck.nothing");
+  if (steps.play) return at ? t("adm.stuck.playAt", at) : t("adm.stuck.play");
+  if (steps.instance) return at ? t("adm.stuck.instanceAt", at) : t("adm.stuck.instance");
+  return at ? t("adm.stuck.nothingAt", at) : t("adm.stuck.nothing");
 }
 const LAST_TRY = {
   download: t("adm.stuck.try.download"),
@@ -689,8 +639,7 @@ function pc(st, { title = THEIR_PC, about, unnamed, fresh } = {}) {
       ["Java", st.java],
       [t("adm.pc.screens"), st.displays && t("adm.pc.screensAt", count(st.displays), percent((st.scale || 1) * 100))],
     ].filter(([, v]) => v);
-  if (!cards.length && !cpu && !st.ramGb && !rest.length)
-    return part(title, about, empty(t("adm.pc.nothing")));
+  if (!cards.length && !cpu && !st.ramGb && !rest.length) return part(title, about, empty(t("adm.pc.nothing")));
   return h(
     "section",
     { class: "card pc" },
@@ -757,11 +706,7 @@ function instances(a, silent) {
             [t("adm.inst.loader"), [loader(i.loader), i.loaderVersion].filter(Boolean).join(" ")],
             [t("adm.kind.mod"), count(i.mods ?? 0)],
             i.resourcepacks != null && [t("adm.kind.resourcepack"), count(i.resourcepacks)],
-            i.shaderpacks != null && [
-              t("adm.inst.shaders"),
-              count(i.shaderpacks),
-              i.shader && t("adm.inst.shaderOn", i.shader),
-            ],
+            i.shaderpacks != null && [t("adm.inst.shaders"), count(i.shaderpacks), i.shader && t("adm.inst.shaderOn", i.shader)],
             i.created && [t("adm.inst.made"), date(i.created)],
             [t("adm.inst.changed"), ago(i.updated)],
           ]),
@@ -922,17 +867,11 @@ function summary(st, a) {
       clock(c.start),
       t("adm.sum.pack", c.pack || t("adm.sum.instance"), version(c.minecraft, c.loader)),
       c.causeTitle ? t("adm.sum.blamed", c.causeTitle) : t("adm.sum.blamed.none"),
-      c.code != null &&
-        (ended(c.code)
-          ? t("adm.sum.codeWhy", c.code, ended(c.code))
-          : t("adm.sum.code", c.code)),
+      c.code != null && (ended(c.code) ? t("adm.sum.codeWhy", c.code, ended(c.code)) : t("adm.sum.code", c.code)),
       c.fixed ? t("adm.sum.fixed") : t("adm.sum.unfixed"),
     ]);
   return [
-    commas([
-      st.launcher ? `Portal ${st.launcher}` : t("adm.sum.noVersion"),
-      st.osBuild && system(String(st.osBuild)),
-    ]),
+    commas([st.launcher ? `Portal ${st.launcher}` : t("adm.sum.noVersion"), st.osBuild && system(String(st.osBuild))]),
     commas([
       st.cpu ?? st.cpuName,
       st.cores && threadsOf(st.cores),
