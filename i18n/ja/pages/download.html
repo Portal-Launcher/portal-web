@@ -1,4 +1,4 @@
-source: 61755e89
+source: 5e4d10cd
 title: ダウンロード
 seo: Portal Launcherをダウンロード：無料のMinecraftランチャー
 ld: app
@@ -29,13 +29,13 @@ css: pages
 <ol class="dl__steps">
 <li class="on-win"><strong>ファイルを開きます。</strong>Portalは自分のユーザーにだけインストールされます。PCにMicrosoftのVisual C++ランタイムがない場合はインストーラーが取得し、その部分だけ管理者の許可を求めることがあります。</li>
 {{^config.signed}}<li class="on-win"><strong>Windowsが警告することがあります。</strong><em>詳細情報</em>を押してから<em>実行</em>を押します。インストーラーにまだコード署名がないためです。<a class="link" href="/help/check-your-download">自分で確認する</a></li>{{/config.signed}}
-{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>記録する内容を選びます。</strong>Portalアカウントがあると、ランチャーはプロフィールのためにプレイ統計を保存します。インストーラーでもそう説明され、「オプション」にオフにするスイッチがあります。<a class="link" href="/privacy#statistics">保存される内容</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>プレイ統計。</strong>Portalアカウントがあると、ランチャーはプロフィールのためにプレイ統計を保存します。インストーラーでもそう説明され、「オプション」にオフにするスイッチがあります。<a class="link" href="/privacy#statistics">保存される内容</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>ディスクイメージを開きます。</strong><em>Portal Launcher</em>を<em>アプリケーション</em>にドラッグします。</li>
 <li class="on-mac"><strong>初回はmacOSが確認してきます。</strong>PortalはまだAppleの公証を受けていないため、macOSは確認できないと表示します。<em>完了</em>を押し、<em>システム設定</em>を開いて<em>プライバシーとセキュリティ</em>に進み、Portal Launcherの横の<em>このまま開く</em>を押します。macOS 13と14では、代わりにアプリをControlキーを押しながらクリックして<em>開く</em>を選びます。<a class="link" href="/help/install#on-a-mac">手順を詳しく見る</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="on-linux"><strong>実行を許可します。</strong>ファイルマネージャーでファイルの<em>プロパティ</em>を開いてプログラムとしての実行を許可するか、<code>chmod +x {{release.appimage.name}}</code>を実行します。</li>
 <li class="on-linux"><strong>開きます。</strong>インストールは不要です。Portalは自分でアプリケーションメニューに追加され、同じファイルのまま最新の状態に保たれます。<a class="link" href="/help/install#on-linux">手順を詳しく見る</a></li>{{/release.appimage}}
 <li><strong>Minecraftにサインインします。</strong>Microsoft自身のページで行います。そのあと、Portalがほかのランチャーから起動構成を移すか聞いてきます。</li>
-<li><strong>あいさつしに来てください。</strong>質問をしたり、一緒に遊ぶ人を見つけたりするなら<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>へ。</li>
+<li><strong>Discordに参加しましょう。</strong>質問をしたり、一緒に遊ぶ人を見つけたりするなら<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>へ。</li>
 </ol>
 </div>
 <div class="wrap dl__shot"><div class="shot dl__close">{{img c-play sizes="92vw" alt="Portalの「Cherry Valley SMP」。すぐにプレイできます。"}}</div><div class="shot dl__wide">{{img home sizes="(max-width: 1300px) 92vw, 1234px" alt="Portal Launcherのホーム。「Cherry Valley SMP」がすぐにプレイでき、その下にほかのパックが並んでいます。"}}</div></div>

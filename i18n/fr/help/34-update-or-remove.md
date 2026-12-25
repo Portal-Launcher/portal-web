@@ -2,7 +2,7 @@ source: ed330f43
 title: Mettre à jour ou désinstaller Portal
 seo: Mettre à jour ou désinstaller Portal Launcher
 section: Aide et sécurité
-description: Mettez Portal Launcher à jour d’une pression, choisissez quand, et désinstallez-le sous Windows, Mac ou Linux sans perdre vos mondes Minecraft.
+description: Mettez Portal Launcher à jour en un clic, choisissez quand, et désinstallez-le sous Windows, Mac ou Linux sans perdre vos mondes Minecraft.
 keywords: mise à jour, mettre à jour, nouvelle version, rechercher des mises à jour, mise à jour automatique, désinstaller, supprimer, supprimer portal, réinstaller, garder mes mondes, fichiers restants, mac, appimage, linux, corbeille
 ---
 ## Mettre à jour
@@ -11,7 +11,7 @@ Portal vérifie une fois par jour s’il existe une nouvelle version, et vous pr
 
 Pour vérifier à la main, appuyez sur **Ctrl K**, tapez **nouvelle version**, et choisissez **Rechercher une nouvelle version de Portal**. Cela ouvre les Paramètres, où vous appuyez sur **Vérifier maintenant**.
 
-La fréquence à laquelle Portal vérifie, et s’il reçoit les versions finales ou les versions en avance, se règlent dans **Paramètres**, sous **Général**. Voir [Recevoir les nouvelles versions en avance](/help/beta-channel).
+La fréquence à laquelle Portal vérifie, et s’il reçoit les versions finales ou les versions anticipées, se règlent dans **Paramètres**, sous **Général**. Voir [Recevoir les nouvelles versions anticipées](/help/beta-channel).
 
 {{#release.dmg}}**Sur Mac,** Portal vous prévient quand une nouvelle version sort, et **Rechercher des mises à jour** dans **Paramètres**, sous **Général**, télécharge son image disque. Ouvrez-la, faites de nouveau glisser Portal Launcher dans **Applications**, et choisissez **Remplacer**. Vos instances restent où elles sont.
 

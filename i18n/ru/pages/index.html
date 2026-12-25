@@ -1,4 +1,4 @@
-source: dc3e4a64
+source: b38518af
 title: Portal Launcher: бесплатный лаунчер Minecraft для сборок
 ld: home
 description: Бесплатный лаунчер Minecraft без рекламы. Ставьте сборки из Modrinth и CurseForge, заходите в миры друзей и держите у всех одни и те же моды.
@@ -9,7 +9,7 @@ body: home
 <section class="step night" data-step data-bed="tale" aria-label="Portal Launcher">
 <div class="step__stage">
 <div class="step__back">
-<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Главная: последняя сборка, в которую вы играли, — во всю ширину сверху."}}</div>
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Главный экран Portal: Cherry Valley SMP можно запустить сразу, ниже — другие сборки, в которые вы играли."}}</div>
 <div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="Деревня Minecraft в вишнёвой роще на закате: розовые вишни у реки и горы позади."}}</div>
 </div>
 <canvas class="step__portal" data-portal aria-hidden="true"></canvas>
@@ -27,8 +27,8 @@ body: home
 <section class="tour" id="tour" data-bed="still">
 <div class="wrap">
 <div class="tour__head">
-<h2 class="display display--m arrive">Пять мест.<br>У всего своё.</h2>
-<p class="lead arrive i1">Всё, что вы делаете между играми, происходит в одном из пяти мест. Нажмите на любое, чтобы заглянуть внутрь.</p>
+<h2 class="display display--m arrive">Загляните<br>внутрь</h2>
+<p class="lead arrive i1">Нажмите на страницу, чтобы её увидеть.</p>
 </div>
 <div class="tour__tabs" role="tablist" aria-label="Разделы лаунчера">
 <button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}Главная</button>
@@ -57,13 +57,13 @@ body: home
 <section class="mods" data-bed="still">
 <div class="wrap mods__in">
 <div class="mods__copy">
-<h2 class="display display--m arrive">Обновляйтесь без замирания сердца</h2>
-<p class="lead arrive i1">Portal показывает, что изменится, ещё до того, как что-либо изменится. Если новая версия оказалась хуже, верните старую.</p>
+<h2 class="display display--m arrive">Обновляйте моды без риска</h2>
+<p class="lead arrive i1">Portal заранее показывает, что изменится. Если новая версия оказалась хуже, верните старую.</p>
 </div>
 <div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Список модов: восемь обновлений ждут, есть кнопки, чтобы просмотреть их или обновить всё сразу."}}</div>
 <dl class="trio">
-<div class="arrive"><dt>Зафиксируйте версию мода</dt><dd>Или пропустите только одну неудачную. Portal больше не будет о ней спрашивать.</dd></div>
-<div class="arrive i1"><dt>Отмена из истории</dt><dd>Каждое добавление, обновление и удаление записывается, и его можно отменить.</dd></div>
+<div class="arrive"><dt>Закрепите версию мода</dt><dd>Или пропустите только одну неудачную. Portal больше не будет о ней спрашивать.</dd></div>
+<div class="arrive i1"><dt>Отмена из истории</dt><dd>Отменить можно любое добавление, обновление или удаление.</dd></div>
 <div class="arrive i2"><dt>Одна копия каждого файла</dt><dd>Сборки, в которых есть один и тот же файл мода, хранят одну его копию на всех.</dd></div>
 </dl>
 </div>
@@ -87,14 +87,14 @@ body: home
 <div class="wrap rest__in">
 <h2 class="display display--s arrive">Что ещё он умеет</h2>
 <dl class="rest__list">
-<div><dt>Держит настройки одинаковыми</dt><dd>Измените клавишу один раз — и она изменится в каждом экземпляре.</dd></div>
-<div><dt>Делает резервные копии миров</dt><dd>Одно нажатие — и копия мира отложена, её всегда можно вернуть.</dd></div>
-<div><dt>Опрашивает ваши серверы</dt><dd>Ещё до запуска игры видно, какие работают и сколько на них народу.</dd></div>
-<div><dt>Помнит ваши привычные моды</dt><dd>Сохраните те, что вы добавляете всегда, и добавляйте их все разом.</dd></div>
-<div><dt>Настраивает запуск игры</dt><dd>Ускорение игры подбирает для экземпляра настройки Java и более быструю видеокарту и замеряет каждый запуск. Выключено, пока вы его не включите.</dd></div>
-<div><dt>Находит что угодно</dt><dd>Один поиск по вашим экземплярам, мирам, серверам, модам, настройкам и всему, что умеет Portal.</dd></div>
-<div><dt>Рассказывает Discord, если хотите</dt><dd>Выключено, пока вы не включите эту функцию и не укажете ID приложения Discord. Тогда друзья там увидят, во что вы играете.</dd></div>
-<div><dt>Всё ещё выбираете?</dt><dd><a class="link" href="/best-minecraft-launcher">Лучший лаунчер Minecraft 2026 года</a>: шесть лаунчеров рядом, чтобы выбрать по тому, как вы играете. Или посмотрите <a class="link" href="/features">всё, что умеет Portal</a>.</dd></div>
+<div><dt>Синхронизация настроек</dt><dd>Назначьте клавишу один раз — и она будет работать в каждом экземпляре.</dd></div>
+<div><dt>Резервные копии миров</dt><dd>Сохраните копию мира одним нажатием и восстановите её, когда понадобится.</dd></div>
+<div><dt>Список серверов</dt><dd>Ещё до запуска игры видно, какие работают и сколько на них народу.</dd></div>
+<div><dt>Списки модов</dt><dd>Сохраните те, что вы добавляете всегда, и добавляйте их все разом.</dd></div>
+<div><dt>Ускорение игры</dt><dd>Подбирает для экземпляра настройки Java и более быструю видеокарту и замеряет каждый запуск. Выключено, пока вы его не включите.</dd></div>
+<div><dt>Поиск</dt><dd>Один поиск по вашим экземплярам, мирам, серверам, модам, настройкам и всему, что умеет Portal.</dd></div>
+<div><dt>Статус в Discord</dt><dd>Покажите друзьям в Discord, во что вы играете. Чтобы это включить, нужен ID приложения Discord.</dd></div>
+<div><dt>Всё ещё выбираете?</dt><dd><a class="link" href="/best-minecraft-launcher">Лучший лаунчер Minecraft 2026 года</a>: сравнение шести лаунчеров, чтобы выбрать тот, что подходит вам. Или посмотрите <a class="link" href="/features">всё, что умеет Portal</a>.</dd></div>
 </dl>
 </div>
 </section>
@@ -106,7 +106,7 @@ body: home
 <div class="arrive"><dt>{{icon code}}Открытый исходный код</dt><dd>GPL-3.0, как у Prism Launcher, на котором он основан. Каждый выпуск собирается публично из кода, который можно прочитать.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Исходный код</a></dd></div>
 <div class="arrive i1"><dt>{{icon eye-off}}Без рекламы и трекеров</dt><dd>Нет платной версии, нечего покупать. Portal связывается только с нужными ему сервисами, и все они перечислены{{#accounts}}, вместе с тем, что хранит ваша игровая статистика, и переключателем, который её отключает{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Что Portal отправляет и кому</a></dd></div>
 <div class="arrive i2"><dt>{{icon folder}}Ваши файлы остаются вашими</dt><dd>Экземпляры — обычные папки на вашем ПК. Миры, моды и снимки экрана лежат там, где вы стали бы их искать.</dd><dd><a class="link" href="/help/move-in">Перенесите свои экземпляры</a></dd></div>
-{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Честно о предупреждении</dt><dd>Установщик пока не подписан, поэтому Windows спрашивает, прежде чем его запустить. К каждому выпуску прилагается контрольная сумма для сверки{{#config.signPath}}, а политика подписи кода описывает, как будет устроена подпись{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Проверьте скачанный файл</a>{{#config.signPath}} · <a class="link" href="/code-signing">Политика подписи кода</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Подписан, и это можно проверить</dt><dd>{{#config.signPath}}Бесплатная подпись кода предоставлена SignPath.io, сертификат — SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Файлы Portal для Windows подписаны.{{/config.signPath}} Кроме того, к каждому выпуску прилагается контрольная сумма для сверки.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Политика подписи кода</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Проверьте скачанный файл</a></dd></div>{{/config.signed}}
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Предупреждение Windows</dt><dd>Установщик пока не подписан, поэтому Windows спрашивает, прежде чем его запустить. К каждому выпуску прилагается контрольная сумма для сверки{{#config.signPath}}, а политика подписи кода описывает, как будет устроена подпись{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Проверьте скачанный файл</a>{{#config.signPath}} · <a class="link" href="/code-signing">Политика подписи кода</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Подписан, и это можно проверить</dt><dd>{{#config.signPath}}Бесплатная подпись кода предоставлена SignPath.io, сертификат — SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Файлы Portal для Windows подписаны.{{/config.signPath}} Кроме того, к каждому выпуску прилагается контрольная сумма для сверки.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Политика подписи кода</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Проверьте скачанный файл</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
 {{#github}}<p class="proof__nums"><span>Скачиваний: <strong data-gh="downloads">{{github.downloadsText}}</strong></span>{{#github.starry}}<span>Звёзд на GitHub: <strong data-gh="stars">{{github.starsText}}</strong></span>{{/github.starry}}</p>{{/github}}

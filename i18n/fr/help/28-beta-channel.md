@@ -1,9 +1,9 @@
 source: b40166cf
-title: Recevoir les nouvelles versions en avance
-seo: Les versions en avance de Portal Launcher
+title: Recevoir les nouvelles versions anticipées
+seo: Les versions anticipées de Portal Launcher
 section: À votre façon
-description: Comment les testeurs choisissent les versions de Portal en avance, ce qu’il faut faire avant d’en essayer une et comment revenir aux versions terminées.
-keywords: bêta, beta, bêta-testeur, testeur, canal de mise à jour, stable, aperçu, préversion, accès anticipé, versions en avance, version de test, mises à jour automatiques, fréquence, désactiver les mises à jour
+description: Comment les testeurs choisissent les versions anticipées de Portal, ce qu’il faut faire avant d’en essayer une et comment revenir aux versions terminées.
+keywords: bêta, beta, bêta-testeur, testeur, canal de mise à jour, stable, aperçu, préversion, accès anticipé, versions anticipées, version de test, mises à jour automatiques, fréquence, désactiver les mises à jour
 ---
 Certaines versions de Portal sont essayées avant que tout le monde les reçoive. Portal les propose aux joueurs qui ont le badge **Testeur**, et seulement celles qu’ils choisissent. Tous les autres reçoivent les versions terminées.
 
@@ -16,7 +16,7 @@ Avec le {{#accounts}}[badge Testeur](/help/badges){{/accounts}}{{^accounts}}badg
 
 | Interrupteur | Ce que vous recevez |
 |---|---|
-| **Toutes les versions en avance** | Chaque nouveau test, quel que soit son sujet. |
+| **Toutes les versions anticipées** | Chaque nouveau test, quel que soit son sujet. |
 | Un test par son nom | Seulement les versions de ce test, jusqu’à ce qu’il soit terminé. |
 
 Si tout est désactivé, vous recevez la même chose que tout le monde. Un test n’apparaît que tant qu’il est en cours.

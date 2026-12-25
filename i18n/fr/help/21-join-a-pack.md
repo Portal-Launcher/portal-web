@@ -1,4 +1,4 @@
-source: 359ec727
+source: b31a382a
 title: Rejoindre un pack
 seo: Rejoindre un modpack partagé dans Portal Launcher
 section: Comptes et amis
@@ -19,7 +19,7 @@ Dans les deux cas, vous devez être connecté à Modrinth. Cela se fait aussi su
 
 ## Ensuite
 
-Rien. Chaque fois que vous appuyez sur Jouer, Portal vérifie le pack. Si le propriétaire a publié une mise à jour, elle est appliquée avant le démarrage du jeu, et un message vous indique que le pack est à jour avec celui du propriétaire.
+Chaque fois que vous appuyez sur Jouer, Portal vérifie le pack. Si le propriétaire a publié une mise à jour, elle est appliquée avant le démarrage du jeu, et un message vous indique que le pack est à jour avec celui du propriétaire.
 
 Pour regarder avant de l’accepter, ouvrez le pack depuis la page Amis, ou appuyez sur **Récupérer la mise à jour** sur l’instance. Vous voyez quels mods sont nouveaux, lesquels ont été mis à jour et lesquels ont été retirés, avec la note du propriétaire s’il en a écrit une.
 

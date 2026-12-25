@@ -1,13 +1,13 @@
-source: 373771a6
+source: 1f3f801f
 title: Welten und Sicherungen
 seo: Minecraft-Welten sichern, wiederherstellen: Portal Launcher
 section: Dein Spiel
 description: Wo deine Welten liegen, wie du eine sicherst und zu einer früheren Kopie zurückkehrst und wie du eine Welt zwischen Instanzen verschiebst.
 keywords: Sicherung, Backup, Spielstände, Speicherstände, wiederherstellen, Welt verloren, Welt beschädigt, Welt gelöscht, Welt importieren, Welt kopieren, Weltordner, saves, Map, Schnellstart, Minecraft Welt sichern
 ---
-Jede Instanz hat ihre eigenen Welten. Sie stehen im Reiter **Welten** der Instanz, mit ihrem Spielmodus, ihrer Größe und wann du sie zuletzt gespielt hast.
+Jede Instanz hat ihre eigenen Welten. Sie stehen im Tab **Welten** der Instanz, mit ihrem Spielmodus, ihrer Größe und wann du sie zuletzt gespielt hast.
 
-![Der Reiter „Welten“ einer Instanz, mit einer Karte für jede Welt. Jede Karte hat die Schaltflächen „Spielen“ und „Sichern“, und darüber steht eine Schaltfläche „Welt importieren“.](worlds)
+![Der Tab „Welten“ einer Instanz, mit einer Karte für jede Welt. Jede Karte hat die Schaltflächen „Spielen“ und „Sichern“, und darüber steht eine Schaltfläche „Welt importieren“.](worlds)
 
 ## Eine Welt sichern
 
@@ -19,7 +19,7 @@ Eine Sicherung ist ein ganz normales Zip der Welt, sie lässt sich also überall
 
 Portal kann das für dich übernehmen. Es ist aus, bis du es einschaltest, für jede Instanz, die es haben soll.
 
-1. Öffne die Instanz und geh zu ihrem Reiter **Einstellungen**.
+1. Öffne die Instanz und geh zu ihrem Tab **Einstellungen**.
 2. Schalte unter **Weltsicherungen** die Option **Welten vor jedem Start sichern** ein.
 3. Stell **Aufzubewahrende Sicherungen** auf 3, 5, 10 oder 20.
 
@@ -37,11 +37,11 @@ Die Welt in ihrem jetzigen Zustand wird vorher als neue Sicherung gespeichert, d
 
 **Spielen** auf der Karte einer Welt startet das Spiel und öffnet diese Welt, ohne Titelbildschirm. Direkt in eine Welt zu springen braucht eine Minecraft-Version, die neu genug ist, um diese Anfrage anzunehmen. Bei einer älteren Version öffnest du die Welt über das Menü des Spiels.
 
-Damit eine Instanz immer dieselbe Welt öffnet, geh zu ihrem Reiter **Einstellungen** und stell **Beim Spielstart** auf **Eine Welt**. Diese Auswahl gibt es nur, wenn das Minecraft der Instanz es unterstützt.
+Damit eine Instanz immer dieselbe Welt öffnet, geh zu ihrem Tab **Einstellungen** und stell **Beim Spielstart** auf **Eine Welt**. Diese Auswahl gibt es nur, wenn das Minecraft der Instanz es unterstützt.
 
 ## Eine Welt hereinholen
 
-Drück **Welt importieren** und wähl eine `.zip`, oder zieh einen Weltordner oder eine `.zip` irgendwo auf den Reiter „Welten“.
+Drück **Welt importieren** und wähl eine `.zip`, oder zieh einen Weltordner oder eine `.zip` irgendwo auf den Tab „Welten“.
 
 ## Eine Welt in eine andere Instanz kopieren
 
@@ -51,7 +51,7 @@ Drück **Welt importieren** und wähl eine `.zip`, oder zieh einen Weltordner od
 
 ## Eine Welt löschen
 
-Wähl **Löschen** im Menü der Welt. Die Welt wird nicht weggeworfen: Sie wandert in die Sicherungen der Instanz, und Portal bietet **Rückgängig** an. Später listet die Schaltfläche **Gelöscht** im Reiter „Welten“ die Welten auf, die du gelöscht hast, mit einem **Wiederherstellen** für jede.
+Wähl **Löschen** im Menü der Welt. Die Welt wird nicht weggeworfen: Sie wandert in die Sicherungen der Instanz, und Portal bietet **Rückgängig** an. Später listet die Schaltfläche **Gelöscht** im Tab „Welten“ die Welten auf, die du gelöscht hast, mit einem **Wiederherstellen** für jede.
 
 Eine Welt kann nicht gelöscht werden, solange das Spiel sie geöffnet hat.
 
@@ -69,5 +69,5 @@ Eine Welt kann nicht gelöscht werden, solange das Spiel sie geöffnet hat.
 
 ## Eine Welt mit Freunden teilen
 
-Freunde können sich mit einer Welt abwechseln, ohne Server. Siehe [Eine Welt gemeinsam weiterführen](/help/shared-worlds).
+Du und deine Freunde könnt eine Welt abwechselnd hosten, ohne Server. Siehe [Eine Welt teilen](/help/shared-worlds).
 {{/config.sharedWorlds}}{{/config.accounts}}

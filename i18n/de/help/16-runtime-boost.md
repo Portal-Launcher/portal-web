@@ -1,4 +1,4 @@
-source: af6e48be
+source: c53a2217
 title: Laufzeit-Boost
 seo: Laufzeit-Boost: schnellere Starts in Portal Launcher
 section: Dein Spiel
@@ -15,7 +15,7 @@ Portal verspricht keine Zahl. Wie viel er bringt, hängt von deinem PC und vom P
 
 ![Die Übersicht einer Instanz. Der Bereich rechts listet Inhalte, Teilen, Arbeitsspeicher und den Laufzeit-Boost, der aus ist.](crash)
 
-In den **Einstellungen** von Portal gibt es unter **Leistung** den Schalter für alle Instanzen auf einmal. Eine Instanz kann auf ihrem Reiter **Einstellungen** unter **Leistung** ihre eigene Einstellung haben.
+In den **Einstellungen** von Portal gibt es unter **Leistung** den Schalter für alle Instanzen auf einmal. Eine Instanz kann auf ihrem Tab **Einstellungen** unter **Leistung** ihre eigene Einstellung haben.
 
 ## Was er tut
 
@@ -36,13 +36,13 @@ Ist der Schalter an, bekommt jeder Start dieser Instanz Folgendes.
 - Eine einfache Instanz ohne Mod-Loader bekommt keine.
 - Für einen Loader oder eine Version, bei denen Portal keinen geprüften Weg hat, Mods von außerhalb des Ordners `mods` zu übergeben, werden keine hinzugefügt, und das Log sagt das.
 
-Der Reiter **Logs** listet alles, was der Boost bei einem Start getan hat, in Zeilen, die mit „Portal Runtime“ beginnen: die Java-Argumente, die er gewählt hat, die Einstellung der Grafikkarte und jeden Mod, den er übergeben hat.
+Der Tab **Logs** listet alles, was der Boost bei einem Start getan hat, in Zeilen, die mit „Portal Runtime“ beginnen: die Java-Argumente, die er gewählt hat, die Einstellung der Grafikkarte und jeden Mod, den er übergeben hat.
 
 ## Nichts davon kann das Spiel aufhalten
 
 Schlägt ein Schritt fehl, etwa weil Modrinth nicht antwortet, überspringt Portal diesen Schritt und startet das Spiel trotzdem.
 
-## Wenn etwas nicht stimmt
+## Wenn etwas schiefgeht
 
 Schalte den Schalter aus und starte das Spiel noch einmal. Ist das Problem weg, war der Boost ein Teil davon, und das Log des Starts mit eingeschaltetem Boost sagt, was er hinzugefügt hat. Das ist auch das Erste, was du versuchen solltest, wenn ein Mod in einer Instanz mit eingeschaltetem Boost Ärger macht.
 
@@ -53,7 +53,7 @@ Unter derselben Überschrift **Leistung** stellt **Gleichmäßigere Bildrate** d
 - **G1**, mit Einstellungen, die auf Minecraft abgestimmt sind. Er funktioniert mit jeder Java-Version.
 - **Shenandoah**, der die Pausen am kürzesten hält. Er braucht Java 11 oder neuer.
 
-Solange der Laufzeit-Boost an ist, wählt er den Collector selbst, und diese beiden Zeilen warten. Du kannst sie auch für alle Instanzen auf einmal einstellen, in den **Einstellungen** unter **Minecraft**.
+Solange der Laufzeit-Boost an ist, wählt er den Collector selbst, und diese beiden Einstellungen werden nicht verwendet. Du kannst sie auch für alle Instanzen auf einmal einstellen, in den **Einstellungen** unter **Minecraft**.
 
 ## Mehr Arbeitsspeicher
 

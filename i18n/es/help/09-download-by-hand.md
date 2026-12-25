@@ -1,4 +1,4 @@
-source: d8add312
+source: a34fee90
 title: Mods que tienes que descargar a mano
 seo: Mods de CurseForge que se descargan a mano - Portal Launcher
 section: Mods y packs
@@ -12,7 +12,7 @@ Algunos autores de CurseForge no permiten que otros launchers descarguen sus mod
 1. Para cada archivo de la lista, pulsa **Abrir la página de descarga**. La página del mod se abre en tu navegador.
 2. Descarga ahí el archivo. Déjalo donde lo guarde tu navegador.
 3. Vuelve a Portal. La etiqueta del archivo pasa de **Esperando la descarga** a **Encontrado en Descargas**.
-4. Cuando se encuentran todos los archivos obligatorios, la instalación sigue sola.
+4. Cuando se encuentran todos los archivos obligatorios, la instalación continúa sola.
 
 Portal vigila tu carpeta Descargas todo el tiempo, así que no tienes que mover ni renombrar nada. Si un archivo no aparece, pulsa **Comprobar ahora**.
 

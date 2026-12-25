@@ -1,4 +1,4 @@
-source: 59d3f99b
+source: 34a5bf88
 title: Demandes d’ami et confidentialité
 seo: Demandes d’ami, confidentialité et blocage - Portal
 section: Comptes et amis
@@ -38,15 +38,13 @@ Quand **Show friends what I'm doing** (Montrer à mes amis ce que je fais) est a
 
 Désactivez l’interrupteur sur la page de votre compte, sous **Privacy** (Confidentialité), et vos amis ne voient plus rien de tout cela.
 
-## Dernièrement, et envie de jouer
+## Ce que vos amis ont fait dernièrement
 
-Dans Portal, **Amis** montre ce que vos amis ont fait dernièrement : un nouveau skin, quelque chose qu’ils recommandent, ou un message dans votre livre d’or. Vous n’y voyez que ce qu’ils montrent à leurs amis.
-
-Quand vous avez envie de jouer, appuyez sur **Envie de jouer ?** et choisissez un pack, ou « Peu importe le jeu ». Vos amis le voient pendant 12 heures au plus, jusqu’à ce que vous commenciez à jouer ou que vous le retiriez. Personne ne reçoit de notification. Un ami qui appuie sur **Je viens** est invité automatiquement dès que vous ouvrez votre monde à vos amis. Si vous retirez votre envie de jouer, personne n’est invité.
+Dans Portal, **Amis** montre ce que vos amis ont fait dernièrement : un nouveau skin, quelque chose qu’ils recommandent, ou un commentaire sur votre profil. Vous n’y voyez que ce qu’ils montrent à leurs amis.
 
 ## Retirer un ami
 
-Ouvrez le menu sur sa ligne et choisissez **Remove friend** (Retirer des amis). Vous ne vous voyez plus en ligne l’un l’autre, et les messages que chacun a laissés dans le livre d’or de l’autre disparaissent définitivement. Vous pourrez l’ajouter à nouveau plus tard.
+Ouvrez le menu sur sa ligne et choisissez **Remove friend** (Retirer des amis). Vous ne vous voyez plus en ligne l’un l’autre, et les commentaires que chacun a laissés sur le profil de l’autre sont supprimés. Vous pourrez l’ajouter à nouveau plus tard.
 
 ## Bloquer quelqu’un
 
@@ -56,7 +54,7 @@ Les personnes que vous avez bloquées sont listées dans la même partie de la p
 
 ## Arrêter les demandes d’inconnus
 
-Désactivez **Friend requests** (Demandes d’ami) sous **Privacy** (Confidentialité). Les demandes envoyées pendant que c’est désactivé sont mises de côté, hors de vue, et l’expéditeur n’en est pas informé. Elles apparaissent si vous le réactivez.
+Désactivez **Friend requests** (Demandes d’ami) sous **Privacy** (Confidentialité). Les demandes envoyées pendant que c’est désactivé sont masquées, et l’expéditeur n’en est pas informé. Vous les verrez si vous réactivez cette option.
 
 ## Rejoindre le monde d’un ami
 
@@ -69,4 +67,4 @@ Un monde est fermé jusqu’à ce que la personne qui l’héberge l’ouvre dan
 
 Certains réseaux n’autorisent pas de connexion directe. Le launcher peut alors utiliser un relais géré par Cloudflare pour la faire passer.{{#config.sharedWorlds}}
 
-Le monde d’un ami n’est ouvert que tant que cet ami joue. Pour continuer à jouer en son absence, voir [Continuer un monde ensemble](/help/shared-worlds).{{/config.sharedWorlds}}
+Le monde d’un ami n’est ouvert que tant que cet ami joue. Pour jouer en son absence, voir [Partager un monde](/help/shared-worlds).{{/config.sharedWorlds}}

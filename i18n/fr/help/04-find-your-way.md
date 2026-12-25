@@ -1,4 +1,4 @@
-source: 62a89a9c
+source: 04ab2a24
 title: Tout trouver
 seo: Recherche et raccourcis dans Portal Launcher
 section: Pour commencer
@@ -9,7 +9,7 @@ Appuyez sur **Ctrl K** n’importe où dans Portal et commencez à taper.{{#rele
 
 ![La fenêtre de recherche, qui liste les instances récentes, puis les pages avec leurs touches de Ctrl 1 à Ctrl 5, puis des actions comme Nouvelle instance.](p-palette)
 
-- **Entrée** fait ce qui va de soi : lance l’instance, ouvre la page, exécute l’action.
+- **Entrée** lance l’instance, ouvre la page ou exécute l’action.
 - **Ctrl Entrée** sur une instance ouvre sa page au lieu de la lancer.
 - **Tab** passe au groupe de résultats suivant.
 - **Échap** la ferme.
@@ -26,7 +26,7 @@ Appuyez sur **Ctrl K** n’importe où dans Portal et commencez à taper.{{#rele
 | Ctrl , | Paramètres |
 | Ctrl N | Nouvelle instance |
 | Ctrl F | Rechercher dans la page où vous êtes. Depuis l’Accueil, renvoie au filtre de la Bibliothèque. |
-| Ctrl B | Replier la barre latérale, ou la faire revenir |
+| Ctrl B | Masquer ou afficher la barre latérale |
 | Alt Flèche gauche | Revenir en arrière |
 | Alt Flèche droite | Aller en avant |
 
@@ -38,7 +38,7 @@ Collez un lien `modrinth.com/share` n’importe où dans Portal et il est pris e
 
 ## La fenêtre classique
 
-Portal contient toujours la fenêtre qu’il avait avant la 2.0. Lancez-la avec `--classic` :
+Portal contient toujours l’ancienne fenêtre d’avant la 2.0. Lancez-la avec `--classic` :
 
 ```
 portallauncher.exe --classic

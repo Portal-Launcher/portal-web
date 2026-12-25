@@ -1,4 +1,4 @@
-source: af6e48be
+source: c53a2217
 title: Turbo de execução
 seo: Turbo de execução: jogo abre mais rápido - Portal Launcher
 section: Seu jogo
@@ -42,7 +42,7 @@ A aba **Logs** lista tudo o que o turbo fez numa abertura, em linhas que começa
 
 Se uma etapa falhar, como o Modrinth não responder, o Portal pula essa etapa e abre o jogo mesmo assim.
 
-## Quando algo não se comporta
+## Se algo der errado
 
 Desligue o botão e abra o jogo de novo. Se o problema sumir, o turbo fazia parte dele, e o registro da abertura com ele ligado diz o que foi adicionado. Essa também é a primeira coisa a tentar quando um mod dá problema numa instância com o turbo ligado.
 
@@ -53,7 +53,7 @@ No mesmo grupo **Performance**, **Quadros mais estáveis** configura o coletor d
 - **G1**, com configurações ajustadas para o Minecraft. Funciona em qualquer versão do Java.
 - **Shenandoah**, que deixa as pausas mais curtas. Precisa do Java 11 ou mais novo.
 
-Enquanto o Turbo de execução estiver ligado, ele mesmo escolhe o coletor, e essas duas linhas ficam esperando. Elas também podem ser definidas para todas as instâncias de uma vez, em **Configurações**, em **Minecraft**.
+Enquanto o Turbo de execução estiver ligado, ele mesmo escolhe o coletor, e essas duas configurações não são usadas. Elas também podem ser definidas para todas as instâncias de uma vez, em **Configurações**, em **Minecraft**.
 
 ## Mais memória
 

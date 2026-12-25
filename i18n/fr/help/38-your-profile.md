@@ -1,15 +1,15 @@
-source: 34ef6043
+source: 526dc773
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
-description: Ce qu’il y a sur votre profil, ses skins et ses capes, le livre d’or, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
-keywords: profil, modifier le profil, trouver un joueur, rechercher un joueur, chercher un pseudo, inscrit sur minecraft, âge du compte, date de création, description, bio, pronoms, lieu, réseaux sociaux, liens, badge, soutien de la première heure, équipe, staff, heures de jeu, temps de jeu total, temps de jeu, playtime, afk, absent, inactif, capes, anciens skins, historique des skins, copier un skin, porter un skin, livre d’or, recommander, lien du profil, anciens noms, historique des noms, namemc, suivre, abonnés, comparer les statistiques, amis en commun, profil privé, masquer les heures, bloquer, signaler, connecter discord, connecter youtube, connecter twitch, compte vérifié
+description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
+keywords: profil, modifier le profil, trouver un joueur, rechercher un joueur, chercher un pseudo, inscrit sur minecraft, âge du compte, date de création, description, bio, pronoms, lieu, réseaux sociaux, liens, badge, soutien de la première heure, équipe, staff, heures de jeu, temps de jeu total, temps de jeu, playtime, afk, absent, inactif, capes, anciens skins, historique des skins, copier un skin, porter un skin, commentaires, recommander, lien du profil, anciens noms, historique des noms, namemc, suivre, abonnés, comparer les statistiques, amis en commun, profil privé, masquer les heures, bloquer, signaler, connecter discord, connecter youtube, connecter twitch, compte vérifié
 needs: accounts
 ---
 Cliquez sur votre visage en bas de la barre latérale, puis sur votre nom, pour voir votre profil. Cliquez sur le visage ou le nom de n’importe qui d’autre dans Portal pour voir le sien.
 
-Pour trouver quelqu’un, ouvrez la recherche et tapez son nom Minecraft. Toute personne qui a un compte Minecraft peut être trouvée, même si elle n’a jamais utilisé Portal : vous voyez son skin et sa cape, et pouvez la demander en ami ou la suivre. Ce qu’elle garde pour elle reste masqué : Portal montre donc la même page pour quelqu’un qui masque tout et pour quelqu’un qui n’est pas ici. Sur ce site, votre profil se trouve sur [la page de votre compte](/account).
+Pour trouver quelqu’un, ouvrez la recherche et tapez son nom Minecraft. Toute personne qui a un compte Minecraft peut être trouvée, même si elle n’a jamais utilisé Portal : vous voyez son skin et sa cape, et pouvez la demander en ami ou la suivre. Vous voyez aussi les noms, les skins et les capes qu’elle avait avant, pour autant que Portal les connaisse. Portal enregistre chaque changement qu’il voit, à partir de la première fois que quelqu’un recherche ce joueur. Les membres de Portal choisissent qui voit les leurs. Sur ce site, votre profil se trouve sur [la page de votre compte](/account).
 
-Un profil a jusqu’à quatre volets. **Aperçu** dit qui est la personne, **Garde-robe** montre ce qu’elle a porté, **Parties** ses packs et ses premières fois, et **Avis** ce qu’elle recommande. Un volet qui n’a rien à montrer n’apparaît pas.
+Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs et les premières fois, et **Avis**. Les onglets vides ne sont pas affichés.
 
 Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses boutons et copiez le lien. Pour l’ouvrir, il faut d’abord se connecter, et on n’y voit que ce que vous montrez.
 
@@ -17,12 +17,12 @@ Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses bouton
 
 Appuyez sur **Modifier le profil** dans Portal, ou sur **Edit profile** (Modifier le profil) sur [la page de votre compte](/account#edit). Vous pouvez ajouter :
 
-- un prénom ou surnom, et vos pronoms. Votre nom Minecraft reste toujours au-dessus
+- un surnom et vos pronoms. Votre nom Minecraft est toujours affiché au-dessus
 - une description, de 300 caractères au plus
 - votre lieu : une ville, un pays ou un serveur
 - jusqu’à quatre choses que vous aimez faire
 - des liens vers vos comptes ailleurs, comme Discord ou YouTube
-- l’image derrière vous : un lieu peint par Portal, ou un pack auquel vous jouez
+- un arrière-plan : l’illustration d’un pack auquel vous jouez, ou l’un des décors de Portal
 
 Rien de tout cela n’est obligatoire, et ce que vous laissez vide n’est pas sur votre page. D’autres personnes la lisent : n’y mettez donc ni votre nom complet, ni votre adresse, ni votre école.
 
@@ -57,13 +57,13 @@ Le grand nombre, c’est tout le Minecraft que Portal peut trouver : chaque ses
 
 Il ne peut pas trouver ce qui a été joué sur un autre PC sans Portal, ni dans des mondes qui n’existent plus.
 
-**Vraiment en jeu** et **Absent** disent combien de temps vous étiez là. L’absence commence cinq minutes après votre dernière touche, votre dernier clic ou mouvement de stick, ou tant qu’une autre fenêtre est au premier plan. Une ferme à pêche que vous surveillez reste du temps de jeu : les deux sont donc comptés, et aucun autre joueur ne voit la différence.
+**Actif** et **Absent** disent combien de temps vous étiez là. L’absence commence cinq minutes après votre dernière touche, votre dernier clic ou mouvement de stick, ou tant qu’une autre fenêtre est au premier plan. Les deux comptent comme temps de jeu, et les autres joueurs ne voient pas la différence.
 
 Avec une manette que Portal ne sait pas lire, un long calme ne compte ni d’un côté ni de l’autre : sous Windows, c’est une manette que le jeu lit lui-même, comme certaines manettes PlayStation, et sur un Mac, n’importe quelle manette. Sous Linux, Portal n’a aucun moyen de le savoir et n’affiche ni l’un ni l’autre.
 
 ## Badges
 
-Un badge dit quelque chose de vrai sur vous : que vous étiez là quand Portal était nouveau, que vous faites des mods, que vous avez trouvé un bug. Seul Portal les donne. Appuyez sur **Badges** sur votre propre page pour choisir les cinq qui s’affichent et voir tous les autres.
+Les badges montrent par exemple que vous êtes arrivé tôt, que vous faites des mods ou que vous avez trouvé un bug. Seul Portal peut les donner. Appuyez sur **Badges** sur votre propre page pour choisir les cinq qui s’affichent et voir tous les autres.
 
 [Tous les badges, et comment les obtenir](/help/badges)
 
@@ -71,25 +71,24 @@ Un badge dit quelque chose de vrai sur vous : que vous étiez là quand Portal 
 
 ## Skins
 
-La **Garde-robe** d’un profil montre les skins avec lesquels la personne a été vue, chacun avec ses dates. Appuyez sur l’un d’eux et le personnage le porte. Sur le profil de quelqu’un d’autre, dans Portal, vous pouvez alors :
+La **Garde-robe** d’un profil montre les skins avec lesquels la personne a été vue, chacun avec ses dates. Appuyez sur l’un d’eux pour le voir sur le personnage. Sur le profil de quelqu’un d’autre, dans Portal, vous pouvez alors :
 
-- **L’essayer**, pour vous voir avec ce skin à côté de cette personne
-- **Le porter**. Il va sur votre compte Minecraft, et un clic remet votre propre skin, même des jours plus tard
-- **Le garder**, ce qui en met une copie dans [votre propre garde-robe](/help/wardrobe)
+- **Le porter**, ce qui change le skin de votre compte Minecraft. Celui que vous aviez reste dans votre garde-robe
+- **Enregistrer** une copie dans [votre propre garde-robe](/help/wardrobe)
 
-Portal commence à noter vos skins le jour où vous les montrez : les plus anciens manquent donc au début. **Ajouter mes anciens skins** affiche ceux que votre PC a retenus, et seuls ceux que vous choisissez vont sur votre profil. Vous pouvez retirer un skin quand vous voulez, et il ne revient pas tout seul. **Skins** (**Skins you wore** sur ce site), sous **Qui voit votre profil** dans les paramètres, décide de qui les voit. Sur **Vous uniquement**, Portal n’en note aucun.
+Portal enregistre chaque nouveau skin que vous portez : ceux d’avant peuvent donc manquer. **Ajouter mes anciens skins** affiche ceux que votre PC a retenus, et vous choisissez lesquels vont sur votre profil. Vous pouvez supprimer n’importe quel skin de votre profil. **Skins** (**Skins you wore** sur ce site), sous **Qui voit votre profil** dans les paramètres, décide de qui les voit. Sur **Vous uniquement**, Portal cesse d’en enregistrer de nouveaux.
 
 ## Capes et noms
 
-Vos capes viennent de Minecraft lui-même. Portez-en une une fois pendant que vous jouez avec Portal, et elle rejoint votre profil : c’est ainsi que Portal sait qu’elle est vraiment à vous. Pour quelqu’un qui n’utilise pas Portal, il ne peut montrer que la cape portée en ce moment.
+Vos capes viennent de Minecraft lui-même. Portez-en une une fois pendant que vous jouez avec Portal, et elle est ajoutée à votre profil. Chaque cape indique son nom et pourquoi elle a été donnée. Pour les joueurs qui n’utilisent pas Portal, on voit les capes avec lesquelles ils ont été vus.
 
-Mojang ne dit plus à personne quels noms un compte a eus. Portal montre ceux qu’il a vus depuis que vous avez commencé à l’utiliser. **Chercher sur NameMC** ouvre une page dans votre navigateur, et NameMC sait alors quel joueur vous avez cherché. Portal lui-même ne demande rien à NameMC.
+Mojang ne partage plus les anciens noms, Portal tient donc sa propre liste : il ajoute un nom quand il voit un joueur en changer. Les plus anciens peuvent manquer. **Chercher sur NameMC** ouvre une page dans votre navigateur, et NameMC sait alors quel joueur vous avez cherché. Portal lui-même ne demande rien à NameMC.
 
-## Le livre d’or
+## Commentaires
 
-Vos amis peuvent laisser un message sur votre profil : 200 caractères au plus, sans lien. Pour en écrire un, ouvrez le profil d’un ami dans Portal et allez en bas de son **Aperçu**. Les cent plus récents restent.
+Vos amis peuvent commenter votre profil : 200 caractères au plus, sans lien. Pour en écrire un, ouvrez le profil d’un ami dans Portal et allez en bas de son **Aperçu**. Les cent plus récents restent.
 
-Vous pouvez supprimer n’importe quel message de votre propre livre, et retirer ce que vous avez écrit dans celui de quelqu’un d’autre. Quand une amitié prend fin, les messages que vous vous étiez laissés disparaissent aussi. Pour fermer votre livre, réglez **Livre d’or** sur **Vous uniquement** dans les paramètres.
+Vous pouvez supprimer n’importe quel commentaire de votre propre profil, et tous ceux que vous avez écrits. Quand une amitié prend fin, les commentaires que vous avez laissés sur vos profils sont supprimés aussi. Pour désactiver les commentaires, réglez **Commentaires** sur **Vous uniquement** dans les paramètres.
 
 ## Votre arrivée
 
@@ -99,9 +98,11 @@ Votre profil peut dire depuis quand vous jouez à Minecraft et depuis quand vous
 
 **Suivre** est pour les personnes qui ne sont pas vos amis. Vous voyez ce qu’elles ont rendu public, comme leurs avis, et rien de plus. Vous pouvez suivre n’importe qui ; si la personne ne montre rien, il n’y a rien à voir tant que cela ne change pas. Chacun peut voir qui le suit et peut retirer n’importe qui.
 
+Chaque profil montre combien d’abonnés a la personne et combien de personnes elle suit, même un profil que vous ne pouvez pas voir. Appuyez sur un nombre pour voir de qui il s’agit, si ce joueur le permet. **Abonnés** et **Suivi**, sous **Qui voit votre profil** dans les paramètres, décident de qui voit vos deux listes. **Amis** décide à la fois de qui voit vos amis et de qui voit combien vous en avez. Une personne qui garde une liste privée n’est pas nommée non plus dans les listes des autres.
+
 ## Comparer
 
-Appuyez sur **Comparer** sur le profil d’un ami. Vous êtes d’un côté et votre ami de l’autre, avec entre vous tous les chiffres que vous montrez tous les deux : heures, blocs, distances, monstres, vos premières fois et plus encore. Pointez-en un pour le voir en grand.
+Appuyez sur **Comparer** sur le profil d’un ami. Vous voyez côte à côte les statistiques que vous montrez tous les deux : heures, blocs, distances, monstres, premières fois et plus encore. Pointez-en une pour la voir en plus grand.
 
 - **Par heure** rend la comparaison juste quand l’un de vous a joué bien plus longtemps. Le calcul se base sur les heures dans vos propres mondes, car les serveurs gardent leurs chiffres pour eux.
 - Si vous jouez tous les deux au même pack, choisissez-le en haut pour ne comparer que ce pack.
@@ -112,4 +113,4 @@ Pour que vos chiffres n’y soient pas, réglez-les sur **Vous uniquement** dans
 ## Si quelqu’un vous embête
 
 - **Bloquer** met fin à l’amitié, au suivi et à la comparaison. Aucun de vous ne voit plus le profil ni les avis de l’autre. La personne n’en est pas informée.
-- **Signaler** sert pour ce que quelqu’un a écrit sur son profil ou dans un livre d’or, et pour un skin. Le propriétaire de Portal lit chaque signalement, et la personne n’est pas informée de qui l’a envoyé. Un texte ou un skin que trois personnes ont signalé est masqué sur ce profil jusque-là, et un message de votre propre livre d’or dès que vous le signalez. Un skin qui va trop loin est retiré de tous les profils.
+- **Signaler** sert pour ce que quelqu’un a écrit sur son profil ou dans un commentaire, et pour un skin. L’équipe de Portal lit chaque signalement, et la personne n’est pas informée de qui l’a envoyé. Un texte ou un skin que trois personnes ont signalé est masqué sur ce profil jusque-là, et un commentaire de votre propre profil dès que vous le signalez. Un skin qui va trop loin est retiré de tous les profils.

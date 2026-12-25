@@ -1,4 +1,4 @@
-source: 90a784be
+source: 5bb529f7
 title: Crea una instancia
 seo: Crear una instancia de Minecraft en Portal Launcher
 section: Primeros pasos

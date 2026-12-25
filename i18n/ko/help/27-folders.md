@@ -1,4 +1,4 @@
-source: 6d304df0
+source: 8b48eaee
 title: 인스턴스와 데이터 옮기기
 seo: Portal Launcher 데이터를 다른 드라이브로 옮기기
 section: 나만의 설정
@@ -43,7 +43,7 @@ Portal에는 이걸 하는 버튼이 없어요. 인스턴스는 Minecraft 사본
 
 ## 연결되지 않은 드라이브
 
-Portal이 인스턴스 폴더에 접근할 수 없으면 **설정**의 **폴더**에 그렇게 나와요. 드라이브를 연결하면 그 인스턴스들이 돌아와요. 그동안 잊히는 건 없어요.
+Portal이 인스턴스 폴더에 접근할 수 없으면 **설정**의 **폴더**에 그렇게 나와요. 드라이브를 연결하면 그 인스턴스들이 돌아와요.
 
 ## 목록에서 폴더 빼기
 
@@ -62,7 +62,7 @@ Portal이 인스턴스 폴더에 접근할 수 없으면 **설정**의 **폴더*
 
 드라이브 문자로 시작하지 않는 경로(Mac이나 Linux에서는 `/`로 시작하지 않는 경로)는 Portal 데이터 폴더 안에 있어요.
 
-## 모두 옮기거나, 드라이브에 Portal 들고 다니기
+## 모두 옮기거나, 드라이브에 Portal 넣기
 
 Portal은 시작할 때마다 데이터가 어디 있는지 정해요. 아래 중 처음으로 해당하는 것을 써요.
 
@@ -74,7 +74,7 @@ Portal은 시작할 때마다 데이터가 어디 있는지 정해요. 아래 �
 
 {{#release.dmg}}Mac에서는 처음 두 가지만 적용돼요. {{/release.dmg}}{{#release.appimage}}Linux에서는 AppImage도 `--dir`과 환경 변수를 똑같이 받아요. `PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`{{/release.appimage}}
 
-드라이브에 Portal을 들고 다니려면 [zip을 다운로드](/download)해서 드라이브에 압축을 풀고, 처음 시작하기 전에 `portallauncher.exe` 옆에 `portable.txt`라는 빈 파일을 만드세요. 그러면 Portal이 쓰는 모든 것이 그 폴더 안에 남아요.
+드라이브에서 Portal을 쓰려면 [zip을 다운로드](/download)해서 드라이브에 압축을 풀고, 처음 시작하기 전에 `portallauncher.exe` 옆에 `portable.txt`라는 빈 파일을 만드세요. 그러면 Portal이 쓰는 모든 것이 그 폴더 안에 남아요.
 
 이미 있는 데이터를 옮기려면 Portal을 닫고, `%APPDATA%\PortalLauncher`의 내용을 새 위치로 복사한 다음, 위의 방법 중 하나로 Portal을 시작하세요. 새 위치에서 인스턴스를 확인할 때까지 예전 폴더는 남겨 두세요.
 

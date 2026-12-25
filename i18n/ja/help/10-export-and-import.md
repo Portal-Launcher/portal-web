@@ -1,4 +1,4 @@
-source: 06ce829f
+source: 2eb1ed0f
 title: パックのエクスポートとインポート
 seo: Modパックやワールドを別のPCに移す - Portal Launcher
 section: Modとパック

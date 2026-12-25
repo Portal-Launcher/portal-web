@@ -1,4 +1,4 @@
-source: 3676dba0
+source: 4c750f4e
 title: フレンドの追加と参加
 seo: Portal Launcherのフレンドリストと招待
 section: アカウントとフレンド

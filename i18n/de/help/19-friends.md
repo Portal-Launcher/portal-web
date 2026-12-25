@@ -1,4 +1,4 @@
-source: 3676dba0
+source: 4c750f4e
 title: Freunde hinzufügen und mitspielen
 seo: Freundesliste und Einladungen in Portal Launcher
 section: Konten und Freunde

@@ -14,7 +14,7 @@ import { face } from "./_face.js";
 import { bust, stand } from "./_figure.js";
 import { thing } from "./_badges.js";
 import { editor } from "./_account-edit.js";
-import { complain, guestbook, hasWardrobe, reviews, wardrobe } from "./_account-looks.js";
+import { complain, guestbook, hasWardrobe, isStaff, reviews, wardrobe } from "./_account-looks.js";
 import { known as learnt, learn, poster } from "./_poster.js";
 import { packs as lookUp, pic } from "./_packs.js";
 import { FIRSTS, LIKES, SCENES, dayOf, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
@@ -626,7 +626,7 @@ export function profiles(box, use) {
       return body.replaceChildren(
         nothing(
           as === "friend" ? "Your friends can't see your profile" : "Other people can't see your profile",
-          "They can't tell that you have a profile. Your name and skin are always public in Minecraft.",
+          "They only see how many people you follow and how many follow you. Your name and skin are always public in Minecraft.",
         ),
       );
     const u = { self: true, as, figure: () => figures[0] },
@@ -908,7 +908,7 @@ export function profiles(box, use) {
           use.note("Link copied. People need to sign in to Portal to open it.");
         }),
         friend ? item("Remove friend", async () => (await use.remove(one, top)) && person(one.id)) : null,
-        p && wrote(p) ? item("Report what they wrote", () => report(one, p, top)) : null,
+        p && wrote(p) && !isStaff(p) ? item("Report what they wrote", () => report(one, p, top)) : null,
         item("Block", async () => (await use.block(one, top)) && (location.hash = "#friends")),
       ),
     );

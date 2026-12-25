@@ -1,4 +1,4 @@
-source: 26c6a3b3
+source: 7780a617
 title: 어디서나 같은 게임 설정 유지하기
 seo: 인스턴스끼리 Minecraft 설정 동기화 - Portal Launcher
 section: 나만의 설정

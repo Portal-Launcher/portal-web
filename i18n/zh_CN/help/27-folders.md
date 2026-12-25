@@ -1,4 +1,4 @@
-source: 6d304df0
+source: 8b48eaee
 title: 移动你的实例和数据
 seo: 把 Portal Launcher 的数据移到另一个硬盘
 section: 个性化
@@ -43,7 +43,7 @@ Portal 没有专门的按钮来做这件事。一个实例就是一个文件夹�
 
 ## 没插上的硬盘
 
-如果 Portal 访问不到某个实例文件夹，它会在 **设置** 的 **公共文件夹** 下告诉你。插上硬盘，它的实例就回来了。这期间什么都不会丢。
+如果 Portal 访问不到某个实例文件夹，它会在 **设置** 的 **公共文件夹** 下告诉你。插上硬盘，它的实例就回来了。
 
 ## 从列表中移除文件夹
 
@@ -62,7 +62,7 @@ Portal 没有专门的按钮来做这件事。一个实例就是一个文件夹�
 
 不以盘符开头（在 Mac 或 Linux 上是不以 `/` 开头）的路径，位于 Portal 的数据文件夹里。
 
-## 移动全部数据，或把 Portal 装在移动硬盘上
+## 移动全部数据，或把 Portal 放在移动硬盘上
 
 Portal 每次启动时都会决定数据放在哪里。它采用下面第一条适用的：
 
@@ -74,7 +74,7 @@ Portal 每次启动时都会决定数据放在哪里。它采用下面第一条�
 
 {{#release.dmg}}在 Mac 上只有前两条适用。{{/release.dmg}}{{#release.appimage}}在 Linux 上，AppImage 以同样的方式接受 `--dir` 和环境变量：`PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`。{{/release.appimage}}
 
-要把 Portal 装在移动硬盘上随身带着，[下载 zip 版](/download)，解压到移动硬盘上，并在第一次启动之前，在 `portallauncher.exe` 旁边新建一个名为 `portable.txt` 的空文件。之后 Portal 写入的所有内容都会留在那个文件夹里。
+要在移动硬盘上使用 Portal，[下载 zip 版](/download)，解压到移动硬盘上，并在第一次启动之前，在 `portallauncher.exe` 旁边新建一个名为 `portable.txt` 的空文件。之后 Portal 写入的所有内容都会留在那个文件夹里。
 
 要移动已有的数据，先关掉 Portal，把 `%APPDATA%\PortalLauncher` 里的内容复制到新位置，然后用上面的某种方式启动 Portal。在新位置看到你的实例之前，先保留旧文件夹。
 

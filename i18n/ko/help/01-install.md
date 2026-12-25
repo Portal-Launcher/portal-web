@@ -1,4 +1,4 @@
-source: 30b78975
+source: 89aee778
 title: Portal 설치하기
 seo: Portal Launcher 설치 방법: Windows, Mac, Linux
 section: 시작하기
@@ -66,7 +66,7 @@ Portal을 처음 열면 몇 가지를 물어봐요.
 {{/release.appimage}}
 Windows에서는 둘 중 하나를 파일 탐색기 주소 표시줄에 붙여 넣으면 열려요. 인스턴스를 다른 드라이브에 두려면 [인스턴스와 데이터 옮기기](/help/folders)를 참고하세요.
 
-## 설치 파일 없이 쓰고 싶다면
+## 설치 파일 없이 쓰기
 
 대신 [zip을 다운로드]({{release.zip.url}})해서 아무 곳에나 압축을 풀고 `portallauncher.exe`를 실행하세요. 시작 메뉴에는 아무것도 추가되지 않아요. 인스턴스와 설정은 설치 파일을 쓸 때와 똑같이 `%APPDATA%\PortalLauncher`에 저장돼요.
 

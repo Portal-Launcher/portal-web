@@ -1,4 +1,4 @@
-source: a853f468
+source: 505311d0
 title: Trae tus instancias de otro launcher
 seo: Pasar instancias de otro launcher a Portal Launcher
 section: Primeros pasos
@@ -24,7 +24,7 @@ Los mods, mundos, paquetes de recursos, paquetes de shaders, capturas de pantall
 
 Puedes volver a importar cuando quieras. Pulsa **Ctrl K**, escribe **importar** y elige **Importar desde otro launcher**. La misma opción está en **Nueva instancia**, en la Biblioteca.
 
-## El launcher está en un sitio poco habitual
+## Si Portal no encuentra tu launcher
 
 Por ejemplo, un MultiMC portátil en otra unidad. En la pantalla de importación, pulsa **Buscar en otra carpeta** y dile a Portal dónde está. Averigua si elegiste la carpeta de datos del launcher, su carpeta de instancias o una sola instancia.
 

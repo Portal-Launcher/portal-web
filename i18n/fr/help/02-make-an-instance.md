@@ -1,4 +1,4 @@
-source: 90a784be
+source: 5bb529f7
 title: Créer une instance
 seo: Créer une instance Minecraft dans Portal Launcher
 section: Pour commencer
@@ -30,7 +30,7 @@ Ouvrez une instance pour voir sa page. Chaque onglet a son rôle :
 
 | Onglet | Ce qu’on y trouve |
 |---|---|
-| Aperçu | Jouer, ce qui s’est passé la dernière fois, et tout ce qui attend une action de votre part. |
+| Aperçu | Jouer, ce qui s’est passé la dernière fois, et tout ce qui demande votre attention. |
 | Contenu | Les mods, packs de ressources, shaders et packs de données. Les mises à jour et leur historique. |
 | Mondes | Vos mondes, avec leurs sauvegardes. |
 | Serveurs | La liste des serveurs, avec ceux qui sont en ligne et le nombre de joueurs connectés. |

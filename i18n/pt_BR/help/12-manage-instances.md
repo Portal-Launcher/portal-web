@@ -1,4 +1,4 @@
-source: cb7c73e6
+source: 3beee478
 title: Gerencie suas instâncias
 seo: Renomear, copiar e mudar instâncias no Portal Launcher
 section: Seu jogo
@@ -31,7 +31,7 @@ Escolha **Duplicar**, dê um nome à cópia e decida duas coisas:
 - **Copiar também os mundos e as capturas de tela**
 - **Manter a contagem de tempo de jogo**
 
-Uma cópia é um bom jeito de testar uma mudança arriscada. Se a cópia quebrar, a original continua como você deixou.
+Uma cópia é um bom jeito de testar uma mudança arriscada. Se a cópia quebrar, a original não é afetada.
 
 ## Mudar a versão do Minecraft ou o carregador de mods
 
@@ -43,15 +43,15 @@ Isso não altera seus mods. Depois de passar para outra versão, a instância li
 
 > Mundos abertos num Minecraft mais novo não podem voltar para um mais antigo. [Faça backup deles](/help/worlds-and-backups) antes de mudar a versão.
 
-**Sempre passar para o Minecraft mais novo**, no mesmo lugar, faz o Portal procurar um Minecraft mais novo antes de cada inicialização e passar a instância para ele. Os mods não são atualizados junto, então isso serve para instâncias sem mods.
+**Sempre atualizar para o Minecraft mais novo**, no mesmo lugar, faz o Portal procurar um Minecraft mais novo antes de cada inicialização e passar a instância para ele. Os mods não são atualizados junto, então isso serve para instâncias sem mods.
 
 ## Excluir
 
 Escolha **Excluir**. A instância vai para a Lixeira do Windows, e o Portal oferece **Desfazer** na hora. Quando você exclui várias, um só Desfazer traz todas de volta.
 
-Se a Lixeira não puder recebê-la, o Portal pergunta antes de excluir de vez. **Manter** cancela.
+Se a Lixeira não puder recebê-la, o Portal pergunta antes de excluí-la permanentemente. **Cancelar** mantém a instância.
 
-## Guardar uma sem excluir
+## Arquivar uma instância
 
 Em **Configurações**, depois **Armazenamento**, dá para **Arquivar** uma instância. Ela é empacotada num único arquivo e sai da sua biblioteca, e **Restaurar** traz de volta do jeito que estava. A mesma página lista as instâncias que você não joga há meses.
 

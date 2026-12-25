@@ -1,4 +1,4 @@
-source: 26c6a3b3
+source: 7780a617
 title: Las mismas opciones en todas partes
 seo: Sincronizar opciones de Minecraft entre instancias
 section: Hazlo tuyo

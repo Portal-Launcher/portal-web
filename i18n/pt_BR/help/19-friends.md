@@ -1,4 +1,4 @@
-source: 3676dba0
+source: 4c750f4e
 title: Adicionar amigos e entrar com eles
 seo: Lista de amigos e convites no Portal Launcher
 section: Contas e amigos

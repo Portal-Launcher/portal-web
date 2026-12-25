@@ -1,4 +1,4 @@
-source: 26c6a3b3
+source: 7780a617
 title: Одинаковые настройки везде
 seo: Одинаковые настройки Minecraft везде - Portal Launcher
 section: Под себя

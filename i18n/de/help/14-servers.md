@@ -5,7 +5,7 @@ section: Dein Spiel
 description: Führe für jede Instanz eine Serverliste, sieh vor dem Spielstart, welche Server erreichbar sind, und tritt einem bei, ohne über den Titelbildschirm zu gehen.
 keywords: Server, Mehrspieler, Multiplayer, Server beitreten, Serveradresse, IP, Ping, Server offline, Serverliste, servers.dat, Direktverbindung, Spieler online
 ---
-Jede Instanz hat einen Reiter **Server**. Es ist dieselbe Liste wie im Mehrspieler-Menü des Spiels: Ein Server, den du in Portal hinzufügst, ist auch im Spiel da, und umgekehrt.
+Jede Instanz hat einen Tab **Server**. Es ist dieselbe Liste wie im Mehrspieler-Menü des Spiels: Ein Server, den du in Portal hinzufügst, ist auch im Spiel da, und umgekehrt.
 
 ## Sehen, welche erreichbar sind
 
@@ -27,7 +27,7 @@ Drück in der Zeile eines Servers auf **Beitreten**. Das Spiel startet und verbi
 
 Für eine Instanz, die es für einen einzigen Server gibt:
 
-1. Öffne die Instanz und geh auf ihren Reiter **Einstellungen**.
+1. Öffne die Instanz und geh auf ihren Tab **Einstellungen**.
 2. Stell unter **Im Spiel** die Option **Beim Spielstart** auf **Ein Server**.
 3. Gib die Adresse des Servers ein.
 

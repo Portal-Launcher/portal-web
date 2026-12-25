@@ -1,4 +1,4 @@
-source: dc3e4a64
+source: b38518af
 title: Portal Launcher: launcher de Minecraft para modpacks
 ld: home
 description: Launcher de Minecraft gratuito e sem anúncios. Instale modpacks do Modrinth e do CurseForge, entre no mundo dos amigos e joguem com os mesmos mods.
@@ -17,7 +17,7 @@ body: home
 <h1 class="display"><span class="sr">Portal Launcher. </span>Atravesse<br>o portal.</h1>
 <p class="lead">O Portal Launcher é um launcher de Minecraft: Java Edition gratuito e de código aberto para {{os.names}}, feito para jogar modpacks com os amigos. Instale packs do Modrinth e do CurseForge, e quem compartilhou um pack o atualiza para todo mundo.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Baixar para Windows</span></a><a class="btn btn--lg" href="/download">Outros downloads</a></div>
-<p class="step__meta">Gratuito e de código aberto, feito a partir do Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 e 11, e o macOS e o Linux vão voltar{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Versão {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Instalador completo</a>, {{release.setupSize}}.</span></p>
+<p class="step__meta">Gratuito e de código aberto, baseado no Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 e 11, e o macOS e o Linux vão voltar{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Versão {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Instalador completo</a>, {{release.setupSize}}.</span></p>
 {{^config.signed}}<p class="step__meta step__warn">O Windows pode avisar sobre o instalador na primeira vez. <a class="link" href="/help/check-your-download">Por quê, e como conferir</a></p>{{/config.signed}}
 </div>
 <p class="step__line display display--m" data-line aria-hidden="true">Seu mundo<br>está logo ali.</p>
@@ -27,8 +27,8 @@ body: home
 <section class="tour" id="tour" data-bed="still">
 <div class="wrap">
 <div class="tour__head">
-<h2 class="display display--m arrive">Cinco lugares.<br>Cada coisa tem o seu.</h2>
-<p class="lead arrive i1">Tudo o que você faz entre uma partida e outra acontece em um destes cinco lugares. Clique num deles para ver por dentro.</p>
+<h2 class="display display--m arrive">Dê uma olhada<br>por dentro</h2>
+<p class="lead arrive i1">Clique em uma página para vê-la.</p>
 </div>
 <div class="tour__tabs" role="tablist" aria-label="Partes do launcher">
 <button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}Início</button>
@@ -57,13 +57,13 @@ body: home
 <section class="mods" data-bed="still">
 <div class="wrap mods__in">
 <div class="mods__copy">
-<h2 class="display display--m arrive">Atualize sem prender a respiração</h2>
+<h2 class="display display--m arrive">Atualize seus mods com segurança</h2>
 <p class="lead arrive i1">O Portal mostra o que vai mudar antes de qualquer coisa mudar. Se uma versão nova for pior, volte para a antiga.</p>
 </div>
 <div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Uma lista de mods com oito atualizações esperando, e botões para revisá-las ou atualizar todas."}}</div>
 <dl class="trio">
-<div class="arrive"><dt>Mantenha um mod onde ele está</dt><dd>Ou pule só aquela versão ruim. O Portal para de perguntar sobre ela.</dd></div>
-<div class="arrive i1"><dt>Desfaça pelo histórico</dt><dd>Cada adição, atualização e remoção fica anotada, e pode ser desfeita.</dd></div>
+<div class="arrive"><dt>Fixe um mod na versão atual</dt><dd>Ou pule só aquela versão ruim. O Portal para de perguntar sobre ela.</dd></div>
+<div class="arrive i1"><dt>Desfaça pelo histórico</dt><dd>Você pode desfazer qualquer adição, atualização ou remoção.</dd></div>
 <div class="arrive i2"><dt>Uma cópia de cada arquivo</dt><dd>Packs que usam o mesmo arquivo de mod guardam uma única cópia dele entre todos.</dd></div>
 </dl>
 </div>
@@ -87,13 +87,13 @@ body: home
 <div class="wrap rest__in">
 <h2 class="display display--s arrive">Mais coisas que ele faz</h2>
 <dl class="rest__list">
-<div><dt>Mantém seus ajustes sincronizados</dt><dd>Mude uma tecla uma vez e tenha a mudança em todas as instâncias.</dd></div>
-<div><dt>Faz backup dos mundos</dt><dd>Um clique guarda uma cópia de um mundo, pronta para trazer de volta.</dd></div>
-<div><dt>Testa seus servidores</dt><dd>Veja quais estão no ar, e quão cheios, antes de abrir o jogo.</dd></div>
-<div><dt>Lembra dos mods de sempre</dt><dd>Salve os que você sempre adiciona, e depois adicione todos de uma vez.</dd></div>
-<div><dt>Ajusta como o jogo abre</dt><dd>O Turbo de execução escolhe as configurações do Java e a placa de vídeo mais rápida para uma instância, e cronometra cada abertura. Desligado até você ligar.</dd></div>
-<div><dt>Encontra qualquer coisa</dt><dd>Uma só pesquisa cobre suas instâncias, mundos, servidores, mods, configurações e tudo o que o Portal sabe fazer.</dd></div>
-<div><dt>Avisa o Discord, se você quiser</dt><dd>Desligado até você ligar e informar um ID de aplicativo do Discord. Aí os amigos de lá veem o que você está jogando.</dd></div>
+<div><dt>Sincronização de configurações</dt><dd>Mude uma tecla uma vez e tenha a mudança em todas as instâncias.</dd></div>
+<div><dt>Backups de mundos</dt><dd>Faça backup de um mundo com um clique e restaure-o depois.</dd></div>
+<div><dt>Lista de servidores</dt><dd>Veja quais estão no ar e quanta gente tem, antes de abrir o jogo.</dd></div>
+<div><dt>Listas de mods</dt><dd>Salve os que você sempre adiciona, e depois adicione todos de uma vez.</dd></div>
+<div><dt>Turbo de execução</dt><dd>Escolhe as configurações do Java e a placa de vídeo mais rápida para uma instância, e cronometra cada abertura. Desligado até você ligar.</dd></div>
+<div><dt>Pesquisa</dt><dd>Uma só pesquisa cobre suas instâncias, mundos, servidores, mods, configurações e tudo o que o Portal sabe fazer.</dd></div>
+<div><dt>Status do Discord</dt><dd>Mostre aos amigos no Discord o que você está jogando. Para ligar, você precisa de um ID de aplicativo do Discord.</dd></div>
 <div><dt>Ainda escolhendo?</dt><dd><a class="link" href="/best-minecraft-launcher">O melhor launcher de Minecraft para 2026</a> coloca seis launchers lado a lado, para você escolher pelo seu jeito de jogar. Ou veja <a class="link" href="/features">tudo o que o Portal faz</a>.</dd></div>
 </dl>
 </div>
@@ -103,10 +103,10 @@ body: home
 <div class="wrap trust__in">
 <h2 class="display display--s arrive">Confira você mesmo</h2>
 <dl class="trust__list">
-<div class="arrive"><dt>{{icon code}}Código aberto</dt><dd>GPL-3.0, como o Prism Launcher, a partir do qual ele foi feito. Cada versão é gerada em público a partir de um código que você pode ler.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Código-fonte</a></dd></div>
+<div class="arrive"><dt>{{icon code}}Código aberto</dt><dd>GPL-3.0, como o Prism Launcher, em que ele se baseia. Cada versão é gerada em público a partir de um código que você pode ler.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Código-fonte</a></dd></div>
 <div class="arrive i1"><dt>{{icon eye-off}}Sem anúncios, sem rastreadores</dt><dd>Sem versão paga, nada para comprar. O Portal só fala com os serviços de que precisa, e todos estão listados{{#accounts}}, com o que as suas estatísticas de jogo guardam e o botão que as desliga{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">O que o Portal envia, e para quem</a></dd></div>
 <div class="arrive i2"><dt>{{icon folder}}Seus arquivos continuam seus</dt><dd>As instâncias são pastas comuns no seu PC. Mundos, mods e capturas de tela ficam onde você procuraria por eles.</dd><dd><a class="link" href="/help/move-in">Traga suas instâncias</a></dd></div>
-{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Sincero sobre o aviso</dt><dd>O instalador ainda não tem assinatura de código, então o Windows pergunta antes de abri-lo. Cada versão vem com um checksum para comparar{{#config.signPath}}, e a política de assinatura de código diz como a assinatura vai funcionar{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Confira seu download</a>{{#config.signPath}} · <a class="link" href="/code-signing">Política de assinatura de código</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Assinado e verificável</dt><dd>{{#config.signPath}}Assinatura de código gratuita fornecida pela SignPath.io, certificado da SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Os arquivos do Portal para Windows são assinados.{{/config.signPath}} Cada versão também vem com um checksum para comparar.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Política de assinatura de código</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Confira seu download</a></dd></div>{{/config.signed}}
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}O aviso do Windows</dt><dd>O instalador ainda não tem assinatura de código, então o Windows pergunta antes de abri-lo. Cada versão vem com um checksum para comparar{{#config.signPath}}, e a política de assinatura de código diz como a assinatura vai funcionar{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Confira seu download</a>{{#config.signPath}} · <a class="link" href="/code-signing">Política de assinatura de código</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Assinado e verificável</dt><dd>{{#config.signPath}}Assinatura de código gratuita fornecida pela SignPath.io, certificado da SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Os arquivos do Portal para Windows são assinados.{{/config.signPath}} Cada versão também vem com um checksum para comparar.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Política de assinatura de código</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Confira seu download</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
 {{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> downloads</span>{{#github.starry}}<span><strong data-gh="stars">{{github.starsText}}</strong> estrelas no GitHub</span>{{/github.starry}}</p>{{/github}}

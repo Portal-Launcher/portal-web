@@ -1,4 +1,4 @@
-source: 3676dba0
+source: 4c750f4e
 title: Добавить друзей и играть вместе
 seo: Список друзей и приглашения в Portal Launcher
 section: Аккаунты и друзья

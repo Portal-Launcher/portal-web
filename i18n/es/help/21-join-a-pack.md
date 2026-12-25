@@ -1,4 +1,4 @@
-source: 359ec727
+source: b31a382a
 title: Unirte a un pack
 seo: Unirte a un modpack compartido en Portal Launcher
 section: Cuentas y amigos
@@ -19,7 +19,7 @@ Para cualquiera de las dos cosas tienes que haber iniciado sesión en Modrinth. 
 
 ## Después
 
-Nada. Cada vez que pulsas Jugar, Portal comprueba el pack. Si el propietario publicó una actualización, se aplica antes de que empiece el juego, y un mensaje te dice que el pack está al día con el del propietario.
+Cada vez que pulsas Jugar, Portal comprueba el pack. Si el propietario publicó una actualización, se aplica antes de que empiece el juego, y un mensaje te dice que el pack está al día con el del propietario.
 
 Para mirarla antes de aceptarla, abre el pack desde la página Amigos, o pulsa **Obtener actualización** en la instancia. Verás qué mods son nuevos, cuáles se actualizaron y cuáles se quitaron, con la nota del propietario si escribió una.
 

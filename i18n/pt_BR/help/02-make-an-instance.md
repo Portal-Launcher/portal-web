@@ -1,4 +1,4 @@
-source: 90a784be
+source: 5bb529f7
 title: Criar uma instância
 seo: Criar uma instância do Minecraft no Portal Launcher
 section: Comece por aqui
@@ -30,7 +30,7 @@ Abra uma instância para ver a página dela. Cada aba é uma coisa:
 
 | Aba | O que tem lá |
 |---|---|
-| Visão geral | Jogar, o que aconteceu da última vez e o que precisa de você. |
+| Visão geral | Jogar, o que aconteceu da última vez e o que precisa da sua atenção. |
 | Conteúdo | Mods, pacotes de recursos, shaders e pacotes de dados. As atualizações e o histórico delas. |
 | Mundos | Os seus mundos, com os backups. |
 | Servidores | A lista de servidores, com quais estão no ar e quantas pessoas estão jogando. |

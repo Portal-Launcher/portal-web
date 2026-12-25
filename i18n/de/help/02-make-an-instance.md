@@ -1,9 +1,9 @@
-source: 90a784be
+source: 5bb529f7
 title: Eine Instanz anlegen
 seo: Eine Minecraft-Instanz in Portal Launcher anlegen
 section: Leg los
 description: Eine Instanz ist eine Kopie von Minecraft mit eigenen Mods, Welten und Einstellungen. So legst du eine an.
-keywords: neue Instanz, Instanz erstellen, anlegen, Profil, Minecraft-Version, Snapshot, alte Versionen, Mod-Loader, Fabric, Forge, NeoForge, Quilt, Vanilla, Modpaket, Reiter, new instance
+keywords: neue Instanz, Instanz erstellen, anlegen, Profil, Minecraft-Version, Snapshot, alte Versionen, Mod-Loader, Fabric, Forge, NeoForge, Quilt, Vanilla, Modpaket, Tab, Reiter, new instance
 ---
 Eine Instanz ist eine eigene Kopie des Spiels: eine Minecraft-Version, ein Mod-Loader, eigene Mods, Welten und Einstellungen. Ein kaputter Mod in einer kann den anderen nichts anhaben, leg also so viele an, wie du willst.
 
@@ -26,11 +26,11 @@ Hast du ein Paket stattdessen als Datei oder Link, siehe [Ein Paket exportieren 
 
 ## In einer Instanz
 
-Öffne eine Instanz, um ihre Seite zu sehen. Jeder Reiter ist für eine Sache da:
+Öffne eine Instanz, um ihre Seite zu sehen. Jeder Tab ist für eine Sache da:
 
-| Reiter | Was dort ist |
+| Tab | Was dort ist |
 |---|---|
-| Übersicht | „Spielen“, was beim letzten Mal passiert ist, und alles, was dich braucht. |
+| Übersicht | „Spielen“, was beim letzten Mal passiert ist, und alles, worum du dich kümmern musst. |
 | Inhalte | Mods, Ressourcenpakete, Shader und Datenpakete. Updates und ihr Verlauf. |
 | Welten | Deine Welten, mit Sicherungen. |
 | Server | Die Serverliste, mit Anzeige, welche online sind und wie viele dort spielen. |

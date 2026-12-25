@@ -1,4 +1,4 @@
-source: 2e41d1cf
+source: 266989f7
 title: Baixar ou excluir os dados da sua conta
 seo: Baixar ou excluir seus dados do Portal Launcher
 section: Ajuda e segurança
@@ -20,7 +20,7 @@ Nada muda quando você faz isso. Você pode baixar quantas vezes quiser.
 
 ## Excluir só as suas estatísticas
 
-Se o que você quer apagar é o registro do que você jogou, não precisa excluir a conta.
+Você pode excluir as suas estatísticas sem excluir a conta.
 
 1. Abra a [página da sua conta](/account) e vá até **Your data** (Seus dados).
 2. Aperte **Delete my statistics** (Excluir minhas estatísticas).
@@ -37,11 +37,11 @@ Isso também remove o que você enviou para ajudar a melhorar o Portal. Enquanto
 
 Isso remove seus amigos, seu perfil, suas avaliações, suas coleções, suas configurações sincronizadas e suas estatísticas, em todos os lugares, de uma vez. Não pode ser desfeito.
 
-## O que a exclusão não toca
+## O que não é excluído
 
 - **Sua conta do Minecraft.** Ela pertence à Microsoft e à Mojang, e o Portal não pode mudá-la.
 - **Suas instâncias e mundos.** São arquivos no seu PC. Veja [Atualizar ou remover o Portal](/help/update-or-remove) se quiser apagar isso também.
-{{#config.sharedWorlds}}- **Cópias dos mundos que você compartilhou.** Os amigos que podiam continuar um mundo ficam com a cópia no PC deles.
+{{#config.sharedWorlds}}- **Cópias dos mundos que você compartilhou.** Os amigos que podiam hospedar um mundo ficam com a cópia no PC deles.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Mundos no seu Google Drive.** Eles ficam lá até você excluí-los. Antes de excluir a conta, desconecte o Google Drive no launcher com **Excluir e desconectar**, em cada PC que você conectou. Ou exclua por conta própria a pasta “Portal shared worlds” no Google Drive, o que também dá para fazer depois.
 {{/config.googleDrive}}- **Sua conta do Modrinth.** Os amigos e os packs compartilhados no Modrinth são guardados pelo Modrinth. Desconectar o Modrinth na página da sua conta faz o Portal esquecer seu ID e seu nome do Modrinth, e não muda nada no próprio Modrinth.
 

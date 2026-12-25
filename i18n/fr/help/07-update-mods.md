@@ -1,9 +1,9 @@
-source: f0c7fc79
+source: 9d91c85b
 title: Mettre à jour les mods sans risque
-seo: Examiner, figer et annuler les mises à jour de mods
+seo: Examiner, épingler et annuler les mises à jour de mods
 section: Mods et packs
-description: Voyez ce que change une mise à jour avant de l’accepter, figez un mod là où il est, et annulez une mise à jour qui a empiré les choses.
-keywords: mises à jour, mettre à jour les mods, changelog, notes de version, examiner, figer, bloquer une version, ignorer, passer, annuler, revenir en arrière, rétrograder, historique, mise à jour modpack, rollback, mise à jour sans risque
+description: Voyez ce que change une mise à jour avant de l’installer, épinglez un mod à sa version, et annulez une mise à jour qui a empiré les choses.
+keywords: mises à jour, mettre à jour les mods, changelog, notes de version, examiner, épingler, figer, bloquer une version, ignorer, passer, annuler, revenir en arrière, rétrograder, historique, mise à jour modpack, rollback, mise à jour sans risque
 ---
 Quand des mises à jour attendent, l’instance indique combien, dans son Aperçu et en haut de l’onglet Contenu.
 
@@ -11,20 +11,20 @@ Quand des mises à jour attendent, l’instance indique combien, dans son Aperç
 
 ## Regarder d’abord
 
-Appuyez sur **Examiner**. Portal liste chaque mise à jour avec la version que vous avez, celle que vous auriez, et ce que son auteur dit avoir changé. Décochez ce que vous ne voulez pas encore, puis mettez à jour le reste. Ou appuyez sur **Tout mettre à jour** si vous faites confiance à l’ensemble.
+Appuyez sur **Examiner**. Portal liste chaque mise à jour avec la version que vous avez, celle que vous auriez, et ce que son auteur dit avoir changé. Décochez ce que vous ne voulez pas encore, puis mettez à jour le reste. Ou appuyez sur **Tout mettre à jour** pour tout installer.
 
-## Figer, et passer
+## Épingler ou ignorer
 
-- **Figer** garde un mod dans sa version actuelle. Portal cesse de proposer des mises à jour pour lui jusqu’à ce que vous le libériez.
-- **Passer** saute une seule version. Si la 2.3 est cassée, passez-la, et la 2.4 vous sera proposée quand elle sortira.
+- **Épingler** garde un mod dans sa version actuelle. Portal cesse de proposer des mises à jour pour lui jusqu’à ce que vous le désépingliez.
+- **Ignorer** saute une seule version. Si la 2.3 est cassée, ignorez-la, et la 2.4 vous sera proposée quand elle sortira.
 
-Les deux se trouvent dans le menu du mod, sur sa ligne de l’onglet Contenu, sous la forme **Figer à** et **Ignorer** avec le numéro de version. Ils sont aussi dans **Examiner**, où **Libérer** et **La proposer à nouveau** les annulent.
+Les deux se trouvent dans le menu du mod, sur sa ligne de l’onglet Contenu, sous la forme **Épingler** et **Ignorer** avec le numéro de version. Ils sont aussi dans **Examiner**, où **Désépingler** et **Ne plus ignorer** les annulent.
 
 ## Annuler
 
 L’onglet Contenu a un **Historique**. Chaque ajout, mise à jour et suppression y est noté. Choisissez-en un et annulez-le : le mod revient au fichier qu’il avait avant.
 
-Après un plantage, l’Aperçu propose aussi les deux annulations dont vous aurez le plus probablement besoin : annuler la dernière mise à jour, et **Revenir au dernier état fonctionnel**.
+Après un plantage, l’Aperçu propose aussi les deux annulations dont vous aurez le plus probablement besoin : annuler la dernière mise à jour, et **Revenir aux derniers mods fonctionnels**.
 
 ## Les packs de mods
 

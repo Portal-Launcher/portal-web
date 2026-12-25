@@ -1,4 +1,4 @@
-source: cb7c73e6
+source: 3beee478
 title: Gérer vos instances
 seo: Renommer, copier, modifier ses instances - Portal Launcher
 section: Votre jeu
@@ -31,7 +31,7 @@ Choisissez **Dupliquer**, donnez un nom à la copie, et décidez de deux choses�
 - **Copier aussi les mondes et les captures d’écran**
 - **Conserver le temps de jeu**
 
-Une copie est un bon moyen d’essayer une modification risquée. Si vous cassez la copie, l’original reste tel que vous l’avez laissé.
+Une copie est un bon moyen d’essayer une modification risquée. Si la copie ne marche plus, l’original n’est pas touché.
 
 ## Changer la version de Minecraft ou le chargeur de mods
 
@@ -49,9 +49,9 @@ Vos mods ne sont pas modifiés par cette opération. Après un passage à une au
 
 Choisissez **Supprimer**. L’instance va dans la corbeille de Windows, et Portal propose aussitôt **Annuler**. Quand vous en supprimez plusieurs, un seul Annuler les ramène toutes.
 
-Si la corbeille ne peut pas la prendre, Portal demande avant de la supprimer définitivement. **Le conserver** fait marche arrière.
+Si la corbeille ne peut pas la prendre, Portal demande avant de la supprimer définitivement. **Annuler** la conserve.
 
-## Mettre une instance de côté sans la supprimer
+## Archiver une instance
 
 **Paramètres**, puis **Stockage**, permet d’**Archiver** une instance. Elle est réunie dans un seul fichier et quitte votre bibliothèque, et **Restaurer** la ramène telle qu’elle était. La même page liste les instances auxquelles vous n’avez pas joué depuis des mois.
 

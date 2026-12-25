@@ -1,4 +1,4 @@
-source: 32184875
+source: cb7b5ed2
 title: Espace disque
 seo: Comment Portal Launcher économise l’espace disque
 section: Mods et packs
@@ -19,9 +19,9 @@ Un fichier n’est remplacé par un fichier partagé qu’après comparaison de 
 
 ## Ce que ça vous a fait gagner
 
-**Paramètres**, puis **Stockage**, montre combien de place utilise Portal, combien les copies partagées en font gagner, et combien prend chaque instance. **Chercher à nouveau** passe tout de suite chaque instance en revue au lieu d’attendre.
+**Paramètres**, puis **Stockage**, montre combien de place utilise Portal, combien les copies partagées en font gagner, et combien prend chaque instance. **Vérifier à nouveau** passe tout de suite chaque instance en revue au lieu d’attendre.
 
-Les fichiers qu’aucune instance n’utilise plus sont libérés d’eux-mêmes. Un fichier est gardé un peu plus longtemps quand une annulation ou la corbeille pourrait encore le ramener.
+Les fichiers qu’aucune instance n’utilise plus sont supprimés automatiquement. Portal les garde un peu plus longtemps si une annulation ou la corbeille peut encore en avoir besoin.
 
 ## Les instances qui gardent leurs propres copies
 
@@ -38,5 +38,5 @@ La page Stockage nomme chaque dossier concerné, et dit pourquoi.
 La même page propose encore :
 
 - **Archiver** réunit une instance à laquelle vous ne jouez pas dans un seul fichier et la retire de votre bibliothèque. **Restaurer** la ramène telle qu’elle était.
-- **Récupérer de l’espace** efface ce que Portal peut retélécharger : les packs et les images téléchargés, les listes de versions, et les journaux de plus de 30 jours.
+- **Libérer de l’espace** efface ce que Portal peut retélécharger : les packs et les images téléchargés, les listes de versions, et les journaux de plus de 30 jours.
 - **Vérifier les fichiers stockés** lit chaque fichier partagé et le compare à ce qui a été téléchargé. Un fichier abîmé est téléchargé de nouveau.

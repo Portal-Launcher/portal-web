@@ -1,4 +1,4 @@
-source: 2e41d1cf
+source: 266989f7
 title: Descargar o eliminar los datos de tu cuenta
 seo: Descargar o eliminar tus datos de Portal Launcher
 section: Ayuda y seguridad
@@ -20,7 +20,7 @@ Hacer esto no cambia nada. Puedes descargarlo tantas veces como quieras.
 
 ## Eliminar solo tus estadísticas
 
-Si lo que quieres borrar es el registro de lo que has jugado, no tienes que eliminar la cuenta.
+Puedes eliminar tus estadísticas sin eliminar tu cuenta.
 
 1. Abre [la página de tu cuenta](/account) y ve a **Your data** (Tus datos).
 2. Pulsa **Delete my statistics** (Eliminar mis estadísticas).
@@ -37,11 +37,11 @@ Esto también borra lo que enviaste para ayudar a mejorar Portal. Mientras eso s
 
 Esto borra tus amigos, tu perfil, tus reseñas, tus colecciones, tus ajustes sincronizados y tus estadísticas, en todas partes y a la vez. No se puede deshacer.
 
-## Lo que no toca la eliminación
+## Lo que no se elimina
 
 - **Tu cuenta de Minecraft.** Pertenece a Microsoft y Mojang, y Portal no puede cambiarla.
 - **Tus instancias y mundos.** Son archivos en tu PC. Consulta [Actualizar o quitar Portal](/help/update-or-remove) si también quieres que desaparezcan.
-{{#config.sharedWorlds}}- **Las copias de los mundos que compartiste.** Los amigos que podían continuar un mundo conservan la copia en su PC.
+{{#config.sharedWorlds}}- **Las copias de los mundos que compartiste.** Los amigos que podían ser anfitriones de un mundo conservan la copia en su PC.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Los mundos de tu Google Drive.** Se quedan ahí hasta que los elimines. Antes de eliminar la cuenta, desconecta Google Drive en el launcher con **Eliminarlos y desconectar**, en cada PC que hayas conectado. O elimina tú la carpeta “Portal shared worlds” en Google Drive, algo que también puedes hacer después.
 {{/config.googleDrive}}- **Tu cuenta de Modrinth.** Los amigos y los packs compartidos de Modrinth los guarda Modrinth. Desconectar Modrinth en la página de tu cuenta hace que Portal olvide tu ID y tu nombre de Modrinth, y no cambia nada en el propio Modrinth.
 

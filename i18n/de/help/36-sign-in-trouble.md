@@ -1,4 +1,4 @@
-source: 1f9b8a64
+source: a1d567b0
 title: Probleme beim Anmelden
 seo: Minecraft-Anmeldung klappt nicht in Portal Launcher: Hilfe
 section: Hilfe und Sicherheit
@@ -51,7 +51,7 @@ Mit einem Konto, das schon auf diesem PC ist, kannst du trotzdem spielen:
 
 Offline spielen braucht ein Konto, dem das Spiel gehört und das schon auf diesem PC ist, und ist zum Alleinspielen gedacht. Server, die Konten prüfen, lassen dich nicht hinein.
 
-## Die Anmeldung ist veraltet
+## Deine Anmeldung ist abgelaufen
 
 In **Einstellungen** unter **Konto** zeigt das Konto **Anmeldung abgelaufen**, und auf **Spielen** steht **Erneut anmelden**. Drück auf **Erneut anmelden** und mach den Schritt mit dem Code noch einmal.
 

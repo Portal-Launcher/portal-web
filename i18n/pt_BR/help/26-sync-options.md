@@ -1,4 +1,4 @@
-source: 26c6a3b3
+source: 7780a617
 title: Mantenha seus ajustes iguais em todo lugar
 seo: Sincronizar ajustes entre instâncias - Portal Launcher
 section: Do seu jeito
@@ -23,7 +23,7 @@ Você escolhe quais. Muita gente sincroniza os controles e o som em todo lugar e
 
 ## Como funciona
 
-Escolha a instância cujos ajustes você gosta e as instâncias que devem recebê-los. O Portal mostra antes o que mudaria em cada uma. Na primeira vez, nada é gravado até você concordar. Depois disso, o Portal copia o que você mudou cada vez que você fecha o jogo. Desligue **Sincronizar sozinho** para sincronizar só quando apertar **Sincronizar agora**.
+Escolha a instância cujos ajustes você gosta e as instâncias que devem recebê-los. O Portal mostra antes o que mudaria em cada uma. Na primeira vez, nada é gravado até você concordar. Depois disso, o Portal copia o que você mudou cada vez que você fecha o jogo. Desligue **Sincronizar automaticamente** para sincronizar só quando apertar **Sincronizar agora**.
 
 Se o resultado não for o que você queria, desfaça. Os ajustes voltam a ser o que eram.
 

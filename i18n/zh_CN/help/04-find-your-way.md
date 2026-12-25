@@ -1,4 +1,4 @@
-source: 62a89a9c
+source: 04ab2a24
 title: 什么都找得到
 seo: Portal Launcher 的搜索和快捷键
 section: 从这里开始
@@ -9,7 +9,7 @@ keywords: 搜索, 命令面板, 键盘快捷键, 快捷键, 热键, 按键, ctrl
 
 ![搜索窗口，先列出最近的实例，然后是各个页面及其快捷键 Ctrl 1 到 Ctrl 5，再然后是“新建实例”等操作。](p-palette)
 
-- **Enter** 做最直接的事：开始玩这个实例、打开这个页面、执行这个操作。
+- **Enter** 会开始玩这个实例、打开这个页面，或执行这个操作。
 - 在实例上按 **Ctrl Enter**，会打开它的页面，而不是开始游戏。
 - **Tab** 跳到下一组结果。
 - **Esc** 关闭窗口。
@@ -26,7 +26,7 @@ keywords: 搜索, 命令面板, 键盘快捷键, 快捷键, 热键, 按键, ctrl
 | Ctrl , | 设置 |
 | Ctrl N | 新建实例 |
 | Ctrl F | 搜索当前页面。在首页按下时，会跳到游戏库的筛选框。 |
-| Ctrl B | 收起侧边栏，或者把它展开 |
+| Ctrl B | 隐藏或显示侧边栏 |
 | Alt Left | 返回 |
 | Alt Right | 前进 |
 
@@ -38,7 +38,7 @@ keywords: 搜索, 命令面板, 键盘快捷键, 快捷键, 热键, 按键, ctrl
 
 ## 经典窗口
 
-Portal 依然保留着 2.0 之前的窗口。用 `--classic` 启动它：
+Portal 仍带有 2.0 之前的旧窗口。用 `--classic` 启动它：
 
 ```
 portallauncher.exe --classic

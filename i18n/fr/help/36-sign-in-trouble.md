@@ -1,4 +1,4 @@
-source: 1f9b8a64
+source: a1d567b0
 title: Problèmes de connexion
 seo: Connexion à Minecraft impossible dans Portal Launcher
 section: Aide et sécurité
@@ -51,7 +51,7 @@ Avec un compte déjà présent sur ce PC, vous pouvez quand même jouer :
 
 Le jeu hors ligne demande qu’un compte qui possède le jeu soit déjà présent sur ce PC, et sert à jouer seul. Les serveurs qui vérifient les comptes ne vous laisseront pas entrer.
 
-## La connexion a expiré
+## Votre connexion a expiré
 
 Dans **Paramètres**, sous **Compte**, le compte affiche **Connexion expirée**, et **Jouer** affiche **Se reconnecter**. Appuyez sur **Se reconnecter** et refaites une fois l’étape du code.
 

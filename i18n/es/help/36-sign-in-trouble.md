@@ -1,4 +1,4 @@
-source: 1f9b8a64
+source: a1d567b0
 title: Problemas para iniciar sesión
 seo: No puedo iniciar sesión en Minecraft con Portal: soluciones
 section: Ayuda y seguridad
@@ -51,7 +51,7 @@ Con una cuenta que ya está en este PC, aún puedes jugar:
 
 Para jugar sin conexión hace falta una cuenta que tenga el juego y que ya esté en este PC, y es para jugar solo. Los servidores que comprueban las cuentas no te dejarán entrar.
 
-## La sesión se quedó vieja
+## Tu inicio de sesión caducó
 
 En **Ajustes**, en **Cuenta**, la cuenta muestra **La sesión caducó**, y **Jugar** dice **Volver a iniciar sesión**. Pulsa **Volver a iniciar sesión** y repite el paso del código.
 

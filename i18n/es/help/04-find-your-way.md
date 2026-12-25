@@ -1,4 +1,4 @@
-source: 62a89a9c
+source: 04ab2a24
 title: Encuentra lo que sea
 seo: Búsqueda y atajos en Portal Launcher
 section: Primeros pasos
@@ -9,7 +9,7 @@ Pulsa **Ctrl K** en cualquier parte de Portal y empieza a escribir.{{#release.dm
 
 ![La ventana de búsqueda, con las instancias recientes, luego las páginas con sus teclas de Ctrl 1 a Ctrl 5, y luego acciones como Nueva instancia.](p-palette)
 
-- **Enter** hace lo evidente: juega la instancia, abre la página, ejecuta la acción.
+- **Enter** juega la instancia, abre la página o ejecuta la acción.
 - **Ctrl Enter** sobre una instancia abre su página en lugar de jugarla.
 - **Tab** salta al siguiente grupo de resultados.
 - **Esc** la cierra.
@@ -26,7 +26,7 @@ Pulsa **Ctrl K** en cualquier parte de Portal y empieza a escribir.{{#release.dm
 | Ctrl , | Ajustes |
 | Ctrl N | Nueva instancia |
 | Ctrl F | Busca en la página en la que estás. Desde Inicio, salta al filtro de la Biblioteca. |
-| Ctrl B | Oculta la barra lateral, o la vuelve a mostrar |
+| Ctrl B | Oculta o muestra la barra lateral |
 | Alt Flecha izquierda | Volver |
 | Alt Flecha derecha | Avanzar |
 
@@ -38,7 +38,7 @@ Pega un enlace `modrinth.com/share` en cualquier parte de Portal y lo reconocer�
 
 ## La ventana clásica
 
-Portal todavía incluye la ventana que tenía antes de la 2.0. Ábrela con `--classic`:
+Portal todavía incluye la ventana antigua, de antes de la 2.0. Ábrela con `--classic`:
 
 ```
 portallauncher.exe --classic

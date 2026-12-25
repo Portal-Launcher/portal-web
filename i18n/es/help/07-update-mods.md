@@ -1,8 +1,8 @@
-source: f0c7fc79
+source: 9d91c85b
 title: Actualizar mods sin riesgos
-seo: Revisar y deshacer actualizaciones de mods - Portal Launcher
+seo: Revisar, fijar y deshacer actualizaciones de mods en Portal
 section: Mods y packs
-description: Mira qué cambia una actualización antes de aceptarla, deja un mod en la versión que tiene y deshaz una actualización que empeoró las cosas.
+description: Mira qué cambia una actualización antes de instalarla, fija un mod en su versión y deshaz una actualización que empeoró las cosas.
 keywords: actualizaciones, actualizar mods, registro de cambios, changelog, revisar, mantener, fijar una versión, omitir, deshacer, volver atrás, volver a una versión anterior, downgrade, historial, actualización de modpack, rollback, actualizar sin riesgos
 ---
 Cuando hay actualizaciones esperando, la instancia dice cuántas, en su Resumen y arriba de la pestaña Contenido.
@@ -11,20 +11,20 @@ Cuando hay actualizaciones esperando, la instancia dice cuántas, en su Resumen 
 
 ## Mira primero
 
-Pulsa **Revisar**. Portal enumera cada actualización con la versión que tienes, la versión que tendrías y lo que su autor dice que cambió. Desmarca lo que todavía no quieras y actualiza el resto. O pulsa **Actualizar todo** si te fías de todas.
+Pulsa **Revisar**. Portal enumera cada actualización con la versión que tienes, la versión que tendrías y lo que su autor dice que cambió. Desmarca lo que todavía no quieras y actualiza el resto. O pulsa **Actualizar todo** para instalarlo todo.
 
-## Mantener y omitir
+## Fijar u omitir
 
-- **Mantener** deja un mod en la versión que tiene. Portal deja de ofrecerte actualizaciones para él hasta que lo liberes.
+- **Fijar** deja un mod en la versión que tiene. Portal deja de ofrecerte actualizaciones para él hasta que dejes de fijarlo.
 - **Omitir** se salta solo una versión. Si la 2.3 viene rota, omítela, y se te ofrecerá la 2.4 cuando salga.
 
-Las dos están en el menú del mod, en su fila de la pestaña Contenido, como **Mantener en** y **Omitir** con el número de versión. También están en **Revisar**, donde **Liberar** y **Volver a ofrecerla** las deshacen.
+Las dos están en el menú del mod, en su fila de la pestaña Contenido, como **Fijar en** y **Omitir** con el número de versión. También están en **Revisar**, donde **Dejar de fijar** y **Dejar de omitirla** las deshacen.
 
 ## Deshacer
 
 La pestaña Contenido tiene un **Historial**. Cada mod que se añade, se actualiza o se quita queda escrito ahí. Elige uno y deshazlo: el mod vuelve al archivo que tenía antes.
 
-Después de un cierre inesperado, el Resumen también te ofrece las dos formas de deshacer que más probablemente quieras: deshacer la última actualización, y **Volver a la última configuración que funcionaba**.
+Después de un cierre inesperado, el Resumen también te ofrece las dos formas de deshacer que más probablemente quieras: deshacer la última actualización, y **Volver a los últimos mods que funcionaban**.
 
 ## Modpacks
 

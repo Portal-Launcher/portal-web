@@ -1,4 +1,4 @@
-source: dc3e4a64
+source: b38518af
 title: Portal Launcher: kostenloser Minecraft-Launcher für Modpacks
 ld: home
 description: Ein kostenloser Minecraft-Launcher ohne Werbung. Installier Modpacks von Modrinth und CurseForge, spiel in den Welten deiner Freunde, alle mit denselben Mods.
@@ -27,8 +27,8 @@ body: home
 <section class="tour" id="tour" data-bed="still">
 <div class="wrap">
 <div class="tour__head">
-<h2 class="display display--m arrive">Fünf Orte.<br>Alles hat seinen Platz.</h2>
-<p class="lead arrive i1">Alles, was du zwischen zwei Runden tust, passiert an einem von fünf Orten. Drück auf einen, um hineinzuschauen.</p>
+<h2 class="display display--m arrive">Sieh dich<br>in Portal um</h2>
+<p class="lead arrive i1">Klick auf eine Seite, um sie zu sehen.</p>
 </div>
 <div class="tour__tabs" role="tablist" aria-label="Bereiche des Launchers">
 <button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}Start</button>
@@ -40,8 +40,8 @@ body: home
 <div class="tour__say" aria-live="polite">
 <p data-say="home" hidden><strong>Was du zuletzt gespielt hast, steht vorn.</strong> Drück „Spielen“ oder spring direkt in die Welt oder auf den Server, wo du aufgehört hast.</p>
 <p data-say="library"><strong>Jede Instanz, in Gruppen, die du anlegst.</strong> Jede hat ihre eigenen Mods, Welten und Einstellungen, damit keine eine andere kaputtmachen kann.</p>
-<p data-say="discover" hidden><strong>Modrinth und CurseForge nebeneinander.</strong> Mods, Modpakete, Ressourcenpakete und Shader, gefiltert auf das, was zur Instanz passt, die du gerade bestückst.</p>
-<p data-say="wardrobe" hidden><strong>Deine Skins, Umhänge und Outfits.</strong> Probier einen Skin an, dreh ihn herum, mal darauf und trag ihn dann.</p>
+<p data-say="discover" hidden><strong>Modrinth und CurseForge nebeneinander.</strong> Mods, Modpakete, Ressourcenpakete und Shader, gefiltert auf das, was zur Instanz passt, die du gerade füllst.</p>
+<p data-say="wardrobe" hidden><strong>Deine Skins, Umhänge und Outfits.</strong> Probier einen Skin an, dreh ihn herum, bemal ihn und trag ihn dann.</p>
 <p data-say="friends" hidden><strong>Wer gerade was spielt.</strong> Ist es ein Paket, das ihr teilt, trittst du mit einem Klick bei.</p>
 </div>
 <div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
@@ -57,13 +57,13 @@ body: home
 <section class="mods" data-bed="still">
 <div class="wrap mods__in">
 <div class="mods__copy">
-<h2 class="display display--m arrive">Aktualisieren, ohne die Luft anzuhalten</h2>
+<h2 class="display display--m arrive">Deine Mods sicher aktualisieren</h2>
 <p class="lead arrive i1">Portal zeigt dir, was sich ändern würde, bevor sich irgendetwas ändert. Ist eine neue Version schlechter, holst du die alte zurück.</p>
 </div>
 <div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Eine Modliste mit acht wartenden Updates und Schaltflächen, um sie zu prüfen oder alle zu aktualisieren."}}</div>
 <dl class="trio">
-<div class="arrive"><dt>Einen Mod festhalten</dt><dd>Oder nur die eine schlechte Version überspringen. Portal fragt dann nicht mehr danach.</dd></div>
-<div class="arrive i1"><dt>Im Verlauf rückgängig machen</dt><dd>Jedes Hinzufügen, Aktualisieren und Entfernen wird festgehalten und lässt sich zurücknehmen.</dd></div>
+<div class="arrive"><dt>Einen Mod an seine Version anheften</dt><dd>Oder nur die eine schlechte Version überspringen. Portal fragt dann nicht mehr danach.</dd></div>
+<div class="arrive i1"><dt>Im Verlauf rückgängig machen</dt><dd>Du kannst jedes Hinzufügen, Aktualisieren und Entfernen rückgängig machen.</dd></div>
 <div class="arrive i2"><dt>Jede Datei nur einmal</dt><dd>Pakete, die dieselbe Mod-Datei nutzen, teilen sich eine einzige Kopie davon.</dd></div>
 </dl>
 </div>
@@ -87,13 +87,13 @@ body: home
 <div class="wrap rest__in">
 <h2 class="display display--s arrive">Was Portal noch kann</h2>
 <dl class="rest__list">
-<div><dt>Hält deine Optionen gleich</dt><dd>Ändere eine Tastenbelegung einmal und hab sie in jeder Instanz.</dd></div>
-<div><dt>Sichert Welten</dt><dd>Ein Klick legt eine Kopie einer Welt beiseite, bereit zum Wiederherstellen.</dd></div>
-<div><dt>Pingt deine Server an</dt><dd>Sieh, welche online sind und wie voll, bevor du das Spiel startest.</dd></div>
-<div><dt>Merkt sich deine üblichen Mods</dt><dd>Speichere die, die du immer hinzufügst, und füg sie dann alle auf einmal hinzu.</dd></div>
-<div><dt>Stimmt ab, wie das Spiel startet</dt><dd>Der Laufzeit-Boost wählt Java-Einstellungen und die schnellere Grafikkarte für eine Instanz und misst jeden Start. Aus, bis du ihn einschaltest.</dd></div>
-<div><dt>Findet alles</dt><dd>Eine Suche umfasst deine Instanzen, Welten, Server, Mods, Einstellungen und alles, was Portal kann.</dd></div>
-<div><dt>Sagt Discord Bescheid, wenn du willst</dt><dd>Aus, bis du es einschaltest und eine Discord-Anwendungs-ID angibst. Dann sehen Freunde dort, was du spielst.</dd></div>
+<div><dt>Einstellungssynchronisierung</dt><dd>Ändere eine Tastenbelegung einmal und hab sie in jeder Instanz.</dd></div>
+<div><dt>Weltsicherungen</dt><dd>Sichere eine Welt mit einem Klick und stell sie später wieder her.</dd></div>
+<div><dt>Serverliste</dt><dd>Sieh, welche online sind und wie voll, bevor du das Spiel startest.</dd></div>
+<div><dt>Modlisten</dt><dd>Speichere die, die du immer hinzufügst, und füg sie dann alle auf einmal hinzu.</dd></div>
+<div><dt>Laufzeit-Boost</dt><dd>Wählt Java-Einstellungen und die schnellere Grafikkarte für eine Instanz und misst jeden Start. Aus, bis du ihn einschaltest.</dd></div>
+<div><dt>Suche</dt><dd>Eine Suche umfasst deine Instanzen, Welten, Server, Mods, Einstellungen und alles, was Portal kann.</dd></div>
+<div><dt>Discord-Status</dt><dd>Zeig Freunden auf Discord, was du spielst. Zum Einschalten brauchst du eine Discord-Anwendungs-ID.</dd></div>
 <div><dt>Noch unentschlossen?</dt><dd><a class="link" href="/best-minecraft-launcher">Der beste Minecraft-Launcher für 2026</a> stellt sechs Launcher nebeneinander, damit du danach wählen kannst, wie du spielst. Oder sieh dir <a class="link" href="/features">alles an, was Portal kann</a>.</dd></div>
 </dl>
 </div>
@@ -106,7 +106,7 @@ body: home
 <div class="arrive"><dt>{{icon code}}Open Source</dt><dd>GPL-3.0, wie Prism Launcher, auf dem Portal aufbaut. Jede Version wird öffentlich aus Code gebaut, den du lesen kannst.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Quellcode</a></dd></div>
 <div class="arrive i1"><dt>{{icon eye-off}}Keine Werbung, keine Tracker</dt><dd>Keine Bezahlversion, nichts zu kaufen. Portal spricht nur mit den Diensten, die es braucht, und alle sind aufgelistet{{#accounts}}, samt dem, was deine Spielstatistiken speichern, und dem Schalter, der sie ausschaltet{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Was Portal sendet, und an wen</a></dd></div>
 <div class="arrive i2"><dt>{{icon folder}}Deine Dateien bleiben deine</dt><dd>Instanzen sind ganz normale Ordner auf deinem PC. Welten, Mods und Screenshots liegen da, wo du sie suchen würdest.</dd><dd><a class="link" href="/help/move-in">Deine Instanzen mitnehmen</a></dd></div>
-{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Ehrlich zur Warnung</dt><dd>Der Installer ist noch nicht codesigniert, deshalb fragt Windows nach, bevor er läuft. Zu jeder Version gibt es eine Prüfsumme zum Vergleichen{{#config.signPath}}, und die Richtlinie zur Codesignierung erklärt, wie das Signieren ablaufen wird{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Deinen Download prüfen</a>{{#config.signPath}} · <a class="link" href="/code-signing">Richtlinie zur Codesignierung</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Signiert und überprüfbar</dt><dd>{{#config.signPath}}Kostenlose Codesignierung bereitgestellt von SignPath.io, Zertifikat von der SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Die Windows-Dateien von Portal sind signiert.{{/config.signPath}} Zu jeder Version gibt es außerdem eine Prüfsumme zum Vergleichen.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Richtlinie zur Codesignierung</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Deinen Download prüfen</a></dd></div>{{/config.signed}}
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Die Warnung von Windows</dt><dd>Der Installer ist noch nicht codesigniert, deshalb fragt Windows nach, bevor er läuft. Zu jeder Version gibt es eine Prüfsumme zum Vergleichen{{#config.signPath}}, und die Richtlinie zur Codesignierung erklärt, wie das Signieren ablaufen wird{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Deinen Download prüfen</a>{{#config.signPath}} · <a class="link" href="/code-signing">Richtlinie zur Codesignierung</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Signiert und überprüfbar</dt><dd>{{#config.signPath}}Kostenlose Codesignierung bereitgestellt von SignPath.io, Zertifikat von der SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Die Windows-Dateien von Portal sind signiert.{{/config.signPath}} Zu jeder Version gibt es außerdem eine Prüfsumme zum Vergleichen.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Richtlinie zur Codesignierung</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Deinen Download prüfen</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
 {{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> Downloads</span>{{#github.starry}}<span><strong data-gh="stars">{{github.starsText}}</strong> Sterne auf GitHub</span>{{/github.starry}}</p>{{/github}}

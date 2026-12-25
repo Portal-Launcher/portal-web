@@ -1,4 +1,4 @@
-source: d8add312
+source: a34fee90
 title: Моды, которые нужно скачать вручную
 seo: Моды CurseForge, которые качают вручную - Portal Launcher
 section: Моды и сборки

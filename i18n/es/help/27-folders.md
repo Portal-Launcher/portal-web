@@ -1,4 +1,4 @@
-source: 6d304df0
+source: 8b48eaee
 title: Mover tus instancias y tus datos
 seo: Mover los datos de Portal Launcher a otra unidad
 section: Hazlo tuyo
@@ -43,7 +43,7 @@ Las dos carpetas tienen que estar en la lista de **Carpetas de instancias**. Si 
 
 ## Una unidad que no está conectada
 
-Si Portal no puede llegar a una carpeta de instancias, lo dice en **Ajustes**, en **Carpetas**. Conecta la unidad y sus instancias vuelven. Mientras tanto no se olvida nada.
+Si Portal no puede llegar a una carpeta de instancias, lo dice en **Ajustes**, en **Carpetas**. Conecta la unidad y sus instancias vuelven.
 
 ## Quitar una carpeta de la lista
 
@@ -62,7 +62,7 @@ La misma página decide dónde van algunas cosas más:
 
 Una ruta que no empieza por una letra de unidad (o por `/` en un Mac o en Linux) está dentro de la carpeta de datos de Portal.
 
-## Moverlo todo, o llevar Portal en una unidad
+## Moverlo todo, o poner Portal en una unidad
 
 Portal decide dónde están sus datos cada vez que se inicia. Usa lo primero de esta lista que se cumpla:
 
@@ -74,7 +74,7 @@ Portal decide dónde están sus datos cada vez que se inicia. Usa lo primero de 
 
 {{#release.dmg}}En un Mac solo valen las dos primeras. {{/release.dmg}}{{#release.appimage}}En Linux, el AppImage acepta `--dir` y la variable de entorno de la misma forma: `PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`.{{/release.appimage}}
 
-Para llevar Portal contigo en una unidad, [descarga el zip](/download), descomprímelo en la unidad y crea un archivo vacío llamado `portable.txt` junto a `portallauncher.exe` antes de iniciarlo por primera vez. Así, todo lo que escribe Portal se queda en esa carpeta.
+Para usar Portal desde una unidad, [descarga el zip](/download), descomprímelo en la unidad y crea un archivo vacío llamado `portable.txt` junto a `portallauncher.exe` antes de iniciarlo por primera vez. Así, todo lo que escribe Portal se queda en esa carpeta.
 
 Para mover datos que ya tienes, cierra Portal, copia el contenido de `%APPDATA%\PortalLauncher` al lugar nuevo e inicia Portal de una de las formas de arriba. Conserva la carpeta antigua hasta que hayas visto tus instancias en la nueva.
 

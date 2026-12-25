@@ -1,4 +1,4 @@
-source: d8add312
+source: a34fee90
 title: 手動でダウンロードが必要なMod
 seo: 手動でダウンロードするCurseForgeのMod - Portal Launcher
 section: Modとパック

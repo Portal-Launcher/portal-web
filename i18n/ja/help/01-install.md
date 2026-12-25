@@ -1,4 +1,4 @@
-source: 30b78975
+source: 89aee778
 title: Portalをインストール
 seo: Portal LauncherをWindows、Mac、Linuxに入れる方法
 section: はじめに

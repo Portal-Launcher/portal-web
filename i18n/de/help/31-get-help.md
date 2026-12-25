@@ -9,7 +9,7 @@ keywords: Support, Hilfe, Kontakt, Fehlerbericht, Bug melden, Fehler melden, Iss
 
 [Eröffne ein Issue auf GitHub](https://github.com/{{config.repo}}/issues). Schreib, was du getan hast, was du erwartet hast und was stattdessen passiert ist. Zwei Dinge machen ein Problem lösbar:
 
-- **Das Log des Spiels**, vom Reiter **Logs** der Instanz, wenn das Spiel abgestürzt ist oder sich seltsam verhalten hat.
+- **Das Log des Spiels**, vom Tab **Logs** der Instanz, wenn das Spiel abgestürzt ist oder sich seltsam verhalten hat.
 - **Die Version von Portal**, die in den **Einstellungen** unter **Über** steht. **Details kopieren** kopiert sie für dich.
 
 Wenn Portal selbst abgestürzt ist oder sich falsch verhalten hat, packt **Bericht speichern** unter **Problembericht** an derselben Stelle die Logs und Absturzberichte von Portal in eine ZIP-Datei, ohne Namen und Anmeldedaten. Zieh sie in das Issue.

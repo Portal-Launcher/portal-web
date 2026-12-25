@@ -1,4 +1,4 @@
-source: d8add312
+source: a34fee90
 title: Mods que você baixa à mão
 seo: Mods do CurseForge que você baixa à mão - Portal Launcher
 section: Mods e packs

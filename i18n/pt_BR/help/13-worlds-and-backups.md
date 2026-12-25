@@ -1,4 +1,4 @@
-source: 373771a6
+source: 1f3f801f
 title: Mundos e backups
 seo: Backup e restauração de mundos no Portal Launcher
 section: Seu jogo
@@ -69,5 +69,5 @@ Um mundo não pode ser excluído enquanto o jogo está com ele aberto.
 
 ## Compartilhar um mundo com amigos
 
-Os amigos podem se revezar num mesmo mundo, sem servidor. Veja [Manter um mundo com amigos](/help/shared-worlds).
+Você e seus amigos podem se revezar para hospedar um mesmo mundo, sem servidor. Veja [Compartilhar um mundo](/help/shared-worlds).
 {{/config.sharedWorlds}}{{/config.accounts}}

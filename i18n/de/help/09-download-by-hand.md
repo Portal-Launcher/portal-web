@@ -1,4 +1,4 @@
-source: d8add312
+source: a34fee90
 title: Mods, die du von Hand herunterladen musst
 seo: CurseForge-Mods von Hand herunterladen - Portal Launcher
 section: Mods und Pakete
@@ -12,7 +12,7 @@ Manche Autoren auf CurseForge erlauben anderen Launchern nicht, ihre Mods herunt
 1. Drück für jede Datei in der Liste auf **Downloadseite öffnen**. Die Seite des Mods öffnet sich in deinem Browser.
 2. Lade die Datei dort herunter. Lass sie da, wo dein Browser sie ablegt.
 3. Komm zu Portal zurück. Die Beschriftung der Datei wechselt von **Wartet auf den Download** zu **In Downloads gefunden**.
-4. Sobald jede erforderliche Datei gefunden ist, läuft die Installation von selbst weiter.
+4. Sobald jede erforderliche Datei gefunden ist, geht die Installation automatisch weiter.
 
 Portal beobachtet die ganze Zeit deinen Downloads-Ordner, du musst also nichts verschieben oder umbenennen. Taucht eine Datei nicht auf, drück auf **Jetzt prüfen**.
 

@@ -305,7 +305,7 @@ export function collections(box, { api, me, note, title }) {
           : "",
       h("h1", { class: "sr", tabindex: "-1" }, got.title),
       place,
-      got.by && got.by.id !== me.id ? h("p", { class: "cols__end" }, wrong) : "",
+      got.by && got.by.id !== me.id && !got.by.staff ? h("p", { class: "cols__end" }, wrong) : "",
     );
     await known(got.items);
     if (t === turn) place.replaceChildren(opened(got, { link }));

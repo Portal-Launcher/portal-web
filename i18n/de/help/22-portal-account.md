@@ -1,4 +1,4 @@
-source: 5e0e7eb8
+source: 5cd95b95
 title: Dein Portal-Konto
 seo: Dein Portal-Launcher-Konto: Datenschutz und Geräte
 section: Konten und Freunde
@@ -41,7 +41,7 @@ Wenn ein Link abgelaufen ist, bietet die Seite stattdessen **Get a code** an, um
 
 | Schalter | An | Aus |
 |---|---|---|
-| **Friend requests** (Freundschaftsanfragen) | Jeder, der deinen Namen kennt, kann dich als Freund anfragen. | Anfragen werden unsichtbar zurückgehalten, und der Absender erfährt es nicht. Sie erscheinen, wenn du das wieder einschaltest. |
+| **Friend requests** (Freundschaftsanfragen) | Jeder, der deinen Namen kennt, kann dich als Freund anfragen. | Anfragen werden ausgeblendet, und der Absender erfährt es nicht. Du siehst sie, wenn du das wieder einschaltest. |
 | **Show friends what I'm doing** (Freunden zeigen, was ich mache) | Freunde sehen, wann du online bist und was du spielst. | Freunde sehen das nicht. |
 | **Play statistics** (Spielstatistiken) | Portal hält fest, wann und was du spielst. Die Stunden und Zahlen in deinem Profil kommen daher. So beginnt ein neues Konto. | Es wird nichts festgehalten. |
 {{#release.asksHelp}}| **Help make Portal better** (Portal besser machen) | Portal sendet, welche Funktionen du nutzt, was für einen PC du hast und wie Spiele starten und abstürzen. | Nichts davon wird gesendet, und was vorher gesendet wurde, wird gelöscht. So bleibt es, bis du Ja sagst. |

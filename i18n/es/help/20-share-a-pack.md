@@ -1,4 +1,4 @@
-source: 1e99d84c
+source: da5cf9ee
 title: Compartir un pack
 seo: Compartir un modpack con amigos en Portal Launcher
 section: Cuentas y amigos
@@ -35,7 +35,7 @@ Los mods que has desactivado se quedan fuera.
 
 ## Mods opcionales
 
-Algunos mods son cuestión de gustos: un minimapa, los shaders. Márcalos como **Opcional** en la lista que ves la primera vez que compartes el pack. Un miembro puede desactivarlos y seguir recibiendo todas las demás actualizaciones. Si se actualiza un mod opcional que desactivó, sigue desactivado.
+No todo el mundo quiere todos los mods, como un minimapa o los shaders. Márcalos como **Opcional** en la lista que ves la primera vez que compartes el pack. Un miembro puede desactivarlos y seguir recibiendo todas las demás actualizaciones. Si se actualiza un mod opcional que desactivó, sigue desactivado.
 
 ## Miembros
 

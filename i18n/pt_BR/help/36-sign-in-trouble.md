@@ -1,4 +1,4 @@
-source: 1f9b8a64
+source: a1d567b0
 title: Problemas para fazer login
 seo: Não consegue fazer login no Portal Launcher? Soluções
 section: Ajuda e segurança
@@ -51,7 +51,7 @@ Com uma conta que já está neste PC, você ainda pode jogar:
 
 Jogar offline precisa de uma conta que tenha o jogo e que já esteja neste PC, e é para jogar sozinho. Servidores que verificam contas não deixam você entrar.
 
-## O login ficou velho
+## Seu login expirou
 
 Em **Configurações**, em **Conta**, a conta mostra **Login expirado**, e **Jogar** diz **Fazer login de novo**. Aperte **Fazer login de novo** e faça a etapa do código mais uma vez.
 

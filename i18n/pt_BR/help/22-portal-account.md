@@ -1,4 +1,4 @@
-source: 5e0e7eb8
+source: 5cd95b95
 title: Sua conta do Portal
 seo: Sua conta do Portal Launcher: privacidade e dispositivos
 section: Contas e amigos
@@ -41,7 +41,7 @@ A [sua conta](/account) tem tudo num só lugar.
 
 | Opção | Ligada | Desligada |
 |---|---|---|
-| **Friend requests** (Solicitações de amizade) | Qualquer pessoa que saiba o seu nome pode enviar uma solicitação de amizade para você. | As solicitações ficam guardadas fora de vista, e quem enviou não é avisado. Elas aparecem se você ligar isto de novo. |
+| **Friend requests** (Solicitações de amizade) | Qualquer pessoa que saiba o seu nome pode enviar uma solicitação de amizade para você. | As solicitações ficam escondidas, e quem enviou não é avisado. Você as vê se ligar isto de novo. |
 | **Show friends what I'm doing** (Mostrar aos amigos o que estou fazendo) | Os amigos veem quando você está online e o que está jogando. | Os amigos não veem isso. |
 | **Play statistics** (Estatísticas de jogo) | O Portal guarda um registro de quando e do que você joga. As horas e os números do seu perfil vêm daí. É assim que uma conta nova começa. | Nada é registrado. |
 {{#release.asksHelp}}| **Help make Portal better** (Ajudar a melhorar o Portal) | O Portal envia quais recursos você usa, que tipo de PC você tem e como os jogos iniciam e falham. | Nada disso é enviado, e o que já foi enviado é excluído. Fica assim até você dizer sim. |

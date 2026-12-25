@@ -1,4 +1,4 @@
-source: dc3e4a64
+source: b38518af
 title: Portal Launcher: 모드 팩을 위한 무료 Minecraft 런처
 ld: home
 description: 광고 없는 무료 Minecraft 런처. Modrinth와 CurseForge에서 모드 팩을 설치하고, 친구 세계에 참가하고, 모두 같은 모드로 플레이하세요.
@@ -18,7 +18,7 @@ body: home
 <p class="lead">Portal Launcher는 {{os.names}}용 무료 오픈 소스 Minecraft: Java Edition 런처로, 친구와 모드 팩을 플레이하려고 만들었어요. Modrinth와 CurseForge에서 팩을 설치하세요. 팩을 공유한 사람이 업데이트하면 모두의 팩이 업데이트돼요.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows용 다운로드</span></a><a class="btn btn--lg" href="/download">다른 다운로드</a></div>
 <p class="step__meta">무료 오픈 소스이고, Prism Launcher를 바탕으로 만들었어요.<span class="wide"> {{#os.windowsOnly}}Windows 10과 11, macOS와 Linux는 다시 나올 예정{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. 버전 {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>전체 설치 파일</a>, {{release.setupSize}}.</span></p>
-{{^config.signed}}<p class="step__meta step__warn">처음에는 Windows가 설치 파일을 경고할 수 있어요. <a class="link" href="/help/check-your-download">이유와 확인하는 방법</a></p>{{/config.signed}}
+{{^config.signed}}<p class="step__meta step__warn">처음에는 Windows가 설치 파일에 대해 경고할 수 있어요. <a class="link" href="/help/check-your-download">이유와 확인하는 방법</a></p>{{/config.signed}}
 </div>
 <p class="step__line display display--m" data-line aria-hidden="true">내 세계가<br>바로 저기 있어요.</p>
 </div>
@@ -27,8 +27,8 @@ body: home
 <section class="tour" id="tour" data-bed="still">
 <div class="wrap">
 <div class="tour__head">
-<h2 class="display display--m arrive">다섯 곳.<br>모든 게 그 안에 있어요.</h2>
-<p class="lead arrive i1">게임 사이에 하는 모든 일은 다섯 곳 중 한 곳에서 이루어져요. 하나를 눌러 안을 살펴보세요.</p>
+<h2 class="display display--m arrive">Portal을<br>살펴보세요</h2>
+<p class="lead arrive i1">페이지를 누르면 볼 수 있어요.</p>
 </div>
 <div class="tour__tabs" role="tablist" aria-label="런처의 구성">
 <button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}홈</button>
@@ -57,13 +57,13 @@ body: home
 <section class="mods" data-bed="still">
 <div class="wrap mods__in">
 <div class="mods__copy">
-<h2 class="display display--m arrive">마음 졸이지 않는 업데이트</h2>
+<h2 class="display display--m arrive">모드를 안전하게 업데이트하세요</h2>
 <p class="lead arrive i1">Portal은 바꾸기 전에 무엇이 바뀔지 먼저 보여 줘요. 새 버전이 더 나쁘면 예전 버전으로 되돌리세요.</p>
 </div>
 <div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="업데이트 여덟 개가 기다리는 모드 목록. 검토하거나 모두 업데이트하는 버튼이 있어요."}}</div>
 <dl class="trio">
-<div class="arrive"><dt>모드를 지금 버전에 유지</dt><dd>문제 있는 버전 하나만 건너뛸 수도 있어요. 그러면 Portal이 그 버전은 더 권하지 않아요.</dd></div>
-<div class="arrive i1"><dt>기록에서 되돌리기</dt><dd>추가, 업데이트, 제거가 모두 기록되고, 되돌릴 수 있어요.</dd></div>
+<div class="arrive"><dt>모드를 지금 버전에 고정</dt><dd>문제 있는 버전 하나만 건너뛸 수도 있어요. 그러면 Portal이 그 버전은 더 권하지 않아요.</dd></div>
+<div class="arrive i1"><dt>기록에서 되돌리기</dt><dd>추가, 업데이트, 제거를 모두 되돌릴 수 있어요.</dd></div>
 <div class="arrive i2"><dt>파일은 하나씩만</dt><dd>같은 모드 파일을 쓰는 팩들은 그 파일을 하나만 두고 함께 써요.</dd></div>
 </dl>
 </div>
@@ -87,13 +87,13 @@ body: home
 <div class="wrap rest__in">
 <h2 class="display display--s arrive">그 밖에 할 수 있는 일</h2>
 <dl class="rest__list">
-<div><dt>게임 설정을 맞춰 줘요</dt><dd>키 설정을 한 번 바꾸면 모든 인스턴스에 적용돼요.</dd></div>
-<div><dt>세계를 백업해요</dt><dd>한 번 누르면 세계의 사본을 따로 보관해 두고, 언제든 되살릴 수 있어요.</dd></div>
-<div><dt>서버 상태를 확인해요</dt><dd>게임을 시작하기 전에 어느 서버가 열려 있고 얼마나 붐비는지 보세요.</dd></div>
-<div><dt>늘 쓰는 모드를 기억해요</dt><dd>항상 넣는 모드를 저장해 두고, 한 번에 모두 추가하세요.</dd></div>
-<div><dt>게임 시작을 다듬어요</dt><dd>런타임 부스트가 인스턴스에 맞는 Java 설정과 더 빠른 그래픽 카드를 고르고, 시작할 때마다 시간을 재요. 직접 켜기 전까지는 꺼져 있어요.</dd></div>
-<div><dt>무엇이든 찾아요</dt><dd>검색 한 번으로 인스턴스, 세계, 서버, 모드, 설정, 그리고 Portal로 할 수 있는 모든 일을 찾아요.</dd></div>
-<div><dt>원하면 Discord에 알려요</dt><dd>직접 켜고 Discord 애플리케이션 ID를 넣기 전까지는 꺼져 있어요. 켜면 Discord 친구들이 내가 무엇을 플레이 중인지 볼 수 있어요.</dd></div>
+<div><dt>설정 동기화</dt><dd>키 설정을 한 번 바꾸면 모든 인스턴스에 적용돼요.</dd></div>
+<div><dt>세계 백업</dt><dd>한 번 눌러 세계를 백업하고 나중에 복원하세요.</dd></div>
+<div><dt>서버 목록</dt><dd>게임을 시작하기 전에 어느 서버가 열려 있고 얼마나 붐비는지 보세요.</dd></div>
+<div><dt>모드 목록</dt><dd>항상 넣는 모드를 저장해 두고, 한 번에 모두 추가하세요.</dd></div>
+<div><dt>런타임 부스트</dt><dd>인스턴스에 맞는 Java 설정과 더 빠른 그래픽 카드를 고르고, 시작할 때마다 시간을 재요. 직접 켜기 전까지는 꺼져 있어요.</dd></div>
+<div><dt>검색</dt><dd>검색 한 번으로 인스턴스, 세계, 서버, 모드, 설정, 그리고 Portal로 할 수 있는 모든 일을 찾아요.</dd></div>
+<div><dt>Discord 상태</dt><dd>Discord 친구에게 무엇을 플레이 중인지 보여 주세요. 켜려면 Discord 애플리케이션 ID가 필요해요.</dd></div>
 <div><dt>아직 고민 중인가요?</dt><dd><a class="link" href="/best-minecraft-launcher">2026년 최고의 Minecraft 런처</a>에서 런처 여섯 개를 나란히 비교하고, 플레이 방식에 맞는 것을 고르세요. <a class="link" href="/features">Portal이 하는 모든 일</a>도 볼 수 있어요.</dd></div>
 </dl>
 </div>
@@ -105,8 +105,8 @@ body: home
 <dl class="trust__list">
 <div class="arrive"><dt>{{icon code}}오픈 소스</dt><dd>바탕이 된 Prism Launcher와 같은 GPL-3.0이에요. 모든 릴리스는 누구나 읽을 수 있는 코드로 공개적으로 빌드해요.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">소스 코드</a></dd></div>
 <div class="arrive i1"><dt>{{icon eye-off}}광고도, 추적기도 없어요</dt><dd>유료 요금제도, 살 것도 없어요. Portal은 꼭 필요한 서비스하고만 통신하고, 그 목록을 모두 공개해요{{#accounts}}. 플레이 통계에 무엇이 보관되는지, 그리고 그걸 끄는 스위치도 함께요{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Portal이 무엇을 누구에게 보내는지</a></dd></div>
-<div class="arrive i2"><dt>{{icon folder}}내 파일은 내 것</dt><dd>인스턴스는 PC에 있는 평범한 폴더예요. 세계, 모드, 스크린샷도 찾아볼 법한 자리에 그대로 있어요.</dd><dd><a class="link" href="/help/move-in">인스턴스 옮겨 오기</a></dd></div>
-{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}경고에 대해 솔직하게</dt><dd>설치 파일은 아직 코드 서명이 되어 있지 않아서, Windows가 실행하기 전에 물어봐요. 모든 릴리스에는 비교해 볼 수 있는 체크섬이 함께 있어요{{#config.signPath}}. 서명을 어떻게 할지는 코드 서명 정책에 나와 있어요{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">다운로드 확인하기</a>{{#config.signPath}} · <a class="link" href="/code-signing">코드 서명 정책</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}서명되어 있고, 확인할 수 있어요</dt><dd>{{#config.signPath}}무료 코드 서명은 SignPath.io가, 인증서는 SignPath Foundation이 제공해요.{{/config.signPath}}{{^config.signPath}}Portal의 Windows 파일은 서명되어 있어요.{{/config.signPath}} 모든 릴리스에는 비교해 볼 수 있는 체크섬도 함께 있어요.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">코드 서명 정책</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">다운로드 확인하기</a></dd></div>{{/config.signed}}
+<div class="arrive i2"><dt>{{icon folder}}내 파일은 내 것</dt><dd>인스턴스는 PC에 있는 평범한 폴더예요. 세계, 모드, 스크린샷도 찾기 쉬운 곳에 그대로 있어요.</dd><dd><a class="link" href="/help/move-in">인스턴스 옮겨 오기</a></dd></div>
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Windows 경고</dt><dd>설치 파일은 아직 코드 서명이 되어 있지 않아서, Windows가 실행하기 전에 물어봐요. 모든 릴리스에는 비교해 볼 수 있는 체크섬이 함께 있어요{{#config.signPath}}. 서명을 어떻게 할지는 코드 서명 정책에 나와 있어요{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">다운로드 확인하기</a>{{#config.signPath}} · <a class="link" href="/code-signing">코드 서명 정책</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}서명되어 있고, 확인할 수 있어요</dt><dd>{{#config.signPath}}무료 코드 서명은 SignPath.io가, 인증서는 SignPath Foundation이 제공해요.{{/config.signPath}}{{^config.signPath}}Portal의 Windows 파일은 서명되어 있어요.{{/config.signPath}} 모든 릴리스에는 비교해 볼 수 있는 체크섬도 함께 있어요.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">코드 서명 정책</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">다운로드 확인하기</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
 {{#github}}<p class="proof__nums"><span>다운로드 <strong data-gh="downloads">{{github.downloadsText}}</strong>회</span>{{#github.starry}}<span>GitHub 스타 <strong data-gh="stars">{{github.starsText}}</strong>개</span>{{/github.starry}}</p>{{/github}}

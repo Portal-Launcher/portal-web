@@ -1,4 +1,4 @@
-source: 2e41d1cf
+source: 266989f7
 title: 下载或删除你的账户数据
 seo: 下载或删除你的 Portal Launcher 数据
 section: 帮助与安全
@@ -20,7 +20,7 @@ needs: accounts
 
 ## 只删除你的统计
 
-如果你想去掉的是你的游戏记录，就不必删除账户。
+你可以只删除统计，不删除账户。
 
 1. 打开[你的账户页面](/account)，找到 **Your data**（你的数据）。
 2. 点 **Delete my statistics**（删除我的统计）。
@@ -37,11 +37,11 @@ needs: accounts
 
 这会一次性删除你的好友、你的个人资料、你的评价、合集、你同步的设置和你的统计，所有地方的都会删除。无法撤销。
 
-## 删除不会碰到的东西
+## 不会删除的内容
 
 - **你的 Minecraft 账户。** 它属于 Microsoft 和 Mojang，Portal 无法更改它。
 - **你的实例和世界。** 它们是你电脑上的文件。如果你也想删掉它们，参见[更新或卸载 Portal](/help/update-or-remove)。
-{{#config.sharedWorlds}}- **你共享过的世界的副本。** 可以接着玩某个世界的好友，会在自己的电脑上保留那份副本。
+{{#config.sharedWorlds}}- **你共享过的世界的副本。** 可当房主的好友，会在自己的电脑上保留那份副本。
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **你 Google Drive 中的世界。** 它们会一直留在那里，直到你删除它们。在删除账户之前，在你连接过的每台电脑上，用启动器里的 **删除并断开连接** 断开 Google Drive。或者自己在 Google Drive 中删除“Portal shared worlds”文件夹，这在删除账户之后也可以做。
 {{/config.googleDrive}}- **你的 Modrinth 账户。** Modrinth 上的好友和共享整合包由 Modrinth 保存。在你的账户页面断开 Modrinth，会让 Portal 忘掉你的 Modrinth ID 和名称，而不会改动 Modrinth 本身的任何东西。
 

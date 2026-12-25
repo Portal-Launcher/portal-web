@@ -1,4 +1,4 @@
-source: 359ec727
+source: b31a382a
 title: Entrar num pack
 seo: Entrar num modpack compartilhado no Portal Launcher
 section: Contas e amigos
@@ -19,7 +19,7 @@ Nos dois casos, você precisa estar logado no Modrinth. Isso também fica na pá
 
 ## Depois disso
 
-Nada. Cada vez que você aperta Jogar, o Portal confere o pack. Se o dono publicou uma atualização, ela é aplicada antes de o jogo abrir, e uma mensagem avisa que o pack está igual ao do dono.
+Cada vez que você aperta Jogar, o Portal confere o pack. Se o dono publicou uma atualização, ela é aplicada antes de o jogo abrir, e uma mensagem avisa que o pack está igual ao do dono.
 
 Para dar uma olhada antes de aceitar, abra o pack pela página Amigos, ou aperte **Baixar atualização** na instância. Você vê quais mods são novos, quais foram atualizados e quais foram retirados, com a nota do dono, se ele escreveu uma.
 

@@ -1,4 +1,4 @@
-source: 359ec727
+source: b31a382a
 title: Einem Paket beitreten
 seo: Einem geteilten Modpack beitreten in Portal Launcher
 section: Konten und Freunde
@@ -19,7 +19,7 @@ Für beides musst du bei Modrinth angemeldet sein. Auch das geht auf der Seite �
 
 ## Danach
 
-Nichts. Jedes Mal, wenn du „Spielen“ drückst, prüft Portal das Paket. Wenn der Besitzer ein Update veröffentlicht hat, wird es vor dem Spielstart übernommen, und eine Meldung sagt dir, dass das Paket auf dem Stand des Besitzers ist.
+Jedes Mal, wenn du „Spielen“ drückst, prüft Portal das Paket. Wenn der Besitzer ein Update veröffentlicht hat, wird es vor dem Spielstart übernommen, und eine Meldung sagt dir, dass das Paket auf dem Stand des Besitzers ist.
 
 Um es dir anzusehen, bevor du es übernimmst, öffne das Paket auf der Seite „Freunde“ oder drück bei der Instanz auf **Update holen**. Du siehst, welche Mods neu sind, welche aktualisiert und welche herausgenommen wurden, mit der Notiz des Besitzers, falls er eine geschrieben hat.
 
@@ -32,7 +32,7 @@ Wenn ein Update Dateien mitbringt, die nicht von Modrinth kommen, fragt Portal, 
 
 ## Optionale Mods
 
-Wenn der Besitzer manche Mods als optional markiert hat, kannst du sie im Reiter „Inhalte“ der Instanz ausschalten. Sie bleiben über Updates hinweg aus.
+Wenn der Besitzer manche Mods als optional markiert hat, kannst du sie im Tab „Inhalte“ der Instanz ausschalten. Sie bleiben über Updates hinweg aus.
 
 ## Verlassen
 

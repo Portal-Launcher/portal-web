@@ -1,4 +1,4 @@
-source: cb7c73e6
+source: 3beee478
 title: Deine Instanzen verwalten
 seo: Instanzen umbenennen, kopieren, ändern in Portal Launcher
 section: Dein Spiel
@@ -31,11 +31,11 @@ Wähl **Duplizieren**, gib der Kopie einen Namen und entscheide zwei Dinge:
 - **Auch Welten und Screenshots kopieren**
 - **Spielzeit übernehmen**
 
-Eine Kopie ist ein guter Weg, eine riskante Änderung auszuprobieren. Geht die Kopie kaputt, ist das Original noch so, wie du es gelassen hast.
+Eine Kopie ist ein guter Weg, eine riskante Änderung auszuprobieren. Geht die Kopie kaputt, ist das Original nicht betroffen.
 
 ## Die Minecraft-Version oder den Mod-Loader ändern
 
-1. Öffne die Instanz und geh zu ihrem Reiter **Einstellungen**.
+1. Öffne die Instanz und geh zu ihrem Tab **Einstellungen**.
 2. Drück neben **Minecraft und Loader** auf **Ändern**.
 3. Wähl die Minecraft-Version, den Mod-Loader und die Version des Loaders und bestätige.
 
@@ -43,15 +43,15 @@ Deine Mods werden dadurch nicht verändert. Nach dem Wechsel auf eine andere Ver
 
 > Welten, die in einem neueren Minecraft geöffnet wurden, können nicht zu einem älteren zurück. [Sichere sie](/help/worlds-and-backups), bevor du die Version änderst.
 
-**Immer auf das neueste Minecraft wechseln**, an derselben Stelle, lässt Portal vor jedem Start nach einem neueren Minecraft suchen und die Instanz darauf umstellen. Mods werden dabei nicht mit aktualisiert, es passt also zu Instanzen ohne Mods.
+**Immer auf das neueste Minecraft aktualisieren**, an derselben Stelle, lässt Portal vor jedem Start nach einem neueren Minecraft suchen und die Instanz darauf umstellen. Mods werden dabei nicht mit aktualisiert, es passt also zu Instanzen ohne Mods.
 
 ## Löschen
 
 Wähl **Löschen**. Die Instanz wandert in den Papierkorb von Windows, und Portal bietet sofort **Rückgängig** an. Wenn du mehrere löschst, holt ein einziges „Rückgängig“ sie alle zurück.
 
-Kann der Papierkorb sie nicht aufnehmen, fragt Portal nach, bevor sie endgültig gelöscht wird. **Beibehalten** bricht ab.
+Kann der Papierkorb sie nicht aufnehmen, fragt Portal nach, bevor sie endgültig gelöscht wird. Mit **Abbrechen** behältst du sie.
 
-## Eine Instanz wegräumen, ohne sie zu löschen
+## Eine Instanz archivieren
 
 Unter **Einstellungen**, dann **Speicherplatz**, kannst du eine Instanz **archivieren**. Sie wird in eine Datei gepackt und verschwindet aus deiner Bibliothek, und **Wiederherstellen** holt sie so zurück, wie sie war. Dieselbe Seite listet Instanzen, die du seit Monaten nicht gespielt hast.
 

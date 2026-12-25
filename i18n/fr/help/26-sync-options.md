@@ -1,4 +1,4 @@
-source: 26c6a3b3
+source: 7780a617
 title: Garder les mêmes options partout
 seo: Synchroniser les options Minecraft entre instances
 section: À votre façon

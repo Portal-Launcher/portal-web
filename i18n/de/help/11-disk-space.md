@@ -1,4 +1,4 @@
-source: 32184875
+source: cb7b5ed2
 title: Speicherplatz
 seo: So spart Portal Launcher Speicherplatz
 section: Mods und Pakete
@@ -19,9 +19,9 @@ Eine Datei wird erst durch eine geteilte ersetzt, nachdem ihre Bytes verglichen 
 
 ## Was es gespart hat
 
-**Einstellungen**, dann **Speicherplatz**, zeigt, wie viel Platz Portal belegt, wie viel die geteilten Kopien sparen und wie viel jede Instanz braucht. **Erneut suchen** geht jetzt gleich alle Instanzen durch, statt zu warten.
+**Einstellungen**, dann **Speicherplatz**, zeigt, wie viel Platz Portal belegt, wie viel die geteilten Kopien sparen und wie viel jede Instanz braucht. **Erneut prüfen** geht jetzt gleich alle Instanzen durch, statt zu warten.
 
-Dateien, die keine Instanz mehr nutzt, werden von selbst freigegeben. Eine Datei bleibt noch eine Weile, wenn ein Rückgängigmachen oder der Papierkorb sie noch zurückholen könnte.
+Dateien, die keine Instanz mehr nutzt, werden automatisch gelöscht. Portal behält sie noch eine Weile, wenn „Rückgängig“ oder der Papierkorb sie vielleicht noch braucht.
 
 ## Instanzen, die ihre eigenen Kopien behalten
 
@@ -38,5 +38,5 @@ Die Seite „Speicherplatz“ nennt jeden Ordner, für den das gilt, und sagt, w
 Dieselbe Seite kann noch mehr:
 
 - **Archivieren** packt eine Instanz, die du gerade nicht spielst, in eine Datei und nimmt sie aus deiner Bibliothek. **Wiederherstellen** holt sie so zurück, wie sie war.
-- **Platz zurückholen** räumt Dinge weg, die Portal erneut herunterladen kann: heruntergeladene Pakete und Bilder, Versionslisten und Logs, die älter als 30 Tage sind.
+- **Speicherplatz freigeben** löscht Dinge, die Portal erneut herunterladen kann: heruntergeladene Pakete und Bilder, Versionslisten und Logs, die älter als 30 Tage sind.
 - **Gespeicherte Dateien prüfen** liest jede geteilte Datei und vergleicht sie mit dem, was heruntergeladen wurde. Eine beschädigte Datei wird neu geholt.

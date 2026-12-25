@@ -1,4 +1,4 @@
-source: 90a784be
+source: 5bb529f7
 title: 新建实例
 seo: 在 Portal Launcher 里新建 Minecraft 实例
 section: 从这里开始

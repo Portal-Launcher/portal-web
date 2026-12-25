@@ -1,15 +1,15 @@
-source: 34ef6043
+source: 526dc773
 title: Tu perfil, tus skins y tus horas totales
 section: Cuentas y amigos
-description: Qué hay en tu perfil, las skins y las capas que muestra, el libro de visitas, quién puede ver cada parte, cómo se cuentan tus horas totales y cómo comparar, bloquear o denunciar.
-keywords: perfil, editar perfil, buscar un jugador, encontrar a un jugador, buscar nombre de usuario, desde cuándo juego a minecraft, antigüedad de la cuenta, fecha de creación, descripción, biografía, bio, pronombres, ubicación, redes sociales, enlaces, insignia, early supporter, staff, equipo de portal, horas totales, horas jugadas, tiempo jugado, afk, ausente, inactivo, capas, skins antiguas, historial de skins, copiar una skin, usar una skin, libro de visitas, recomendar, enlace al perfil, historial de nombres, nombres anteriores, namemc, seguir, seguidores, comparar estadísticas, amigos en común, perfil privado, ocultar horas, bloquear, denunciar, reportar, conectar discord, conectar youtube, conectar twitch, cuenta verificada
+description: Qué hay en tu perfil, las skins y las capas que muestra, los comentarios, quién puede ver cada parte, cómo se cuentan tus horas totales y cómo comparar, bloquear o denunciar.
+keywords: perfil, editar perfil, buscar un jugador, encontrar a un jugador, buscar nombre de usuario, desde cuándo juego a minecraft, antigüedad de la cuenta, fecha de creación, descripción, biografía, bio, pronombres, ubicación, redes sociales, enlaces, insignia, early supporter, staff, equipo de portal, horas totales, horas jugadas, tiempo jugado, afk, ausente, inactivo, capas, skins antiguas, historial de skins, copiar una skin, usar una skin, comentarios, recomendar, enlace al perfil, historial de nombres, nombres anteriores, namemc, seguir, seguidores, comparar estadísticas, amigos en común, perfil privado, ocultar horas, bloquear, denunciar, reportar, conectar discord, conectar youtube, conectar twitch, cuenta verificada
 needs: accounts
 ---
 Haz clic en tu cara, abajo en la barra lateral, y luego en tu nombre para ver tu perfil. Haz clic en la cara o el nombre de cualquier otra persona en Portal para ver el suyo.
 
-Para buscar a alguien, abre la búsqueda y escribe su nombre de Minecraft. Se puede encontrar a cualquiera que tenga una cuenta de Minecraft, aunque nunca haya usado Portal: ves su skin y su capa, y puedes pedirle amistad o seguirle. Lo que alguien se reserva sigue oculto, así que Portal muestra la misma página para quien lo oculta todo y para quien no está aquí. En este sitio web, tu propio perfil está en [la página de tu cuenta](/account).
+Para buscar a alguien, abre la búsqueda y escribe su nombre de Minecraft. Se puede encontrar a cualquiera que tenga una cuenta de Minecraft, aunque nunca haya usado Portal: ves su skin y su capa, y puedes pedirle amistad o seguirle. También ves los nombres, las skins y las capas que tuvo antes, hasta donde Portal los conoce. Portal guarda cada cambio que ve, a partir de la primera vez que alguien busca a ese jugador. Quienes usan Portal eligen quién ve los suyos. En este sitio web, tu propio perfil está en [la página de tu cuenta](/account).
 
-Un perfil tiene hasta cuatro apartados. **Resumen** dice quién es la persona, **Armario** tiene lo que ha llevado puesto, **Jugado**, los packs y las primeras veces, y **Reseñas**, lo que recomienda. Un apartado vacío no se muestra.
+Un perfil tiene hasta cuatro pestañas: **Resumen**, **Armario**, con sus skins y capas, **Jugado**, con sus packs y sus primeras veces, y **Reseñas**. Las pestañas vacías no se muestran.
 
 Para enviarle tu perfil a alguien, abre el menú que hay junto a sus botones y copia el enlace. Quien lo abra inicia sesión primero y ve solo lo que tú le muestras.
 
@@ -17,12 +17,12 @@ Para enviarle tu perfil a alguien, abre el menú que hay junto a sus botones y c
 
 Pulsa **Editar perfil** en Portal, o **Edit profile** en [la página de tu cuenta](/account#edit). Puedes añadir:
 
-- el nombre que usas y tus pronombres. Tu nombre de Minecraft siempre aparece encima
+- un apodo y tus pronombres. Tu nombre de Minecraft siempre aparece encima
 - una descripción, de hasta 300 caracteres
 - tu ubicación: una ciudad, un país o un servidor
 - hasta cuatro cosas que te gusta hacer
 - enlaces a tus cuentas en otros sitios, como Discord o YouTube
-- tu imagen de fondo: un lugar pintado por Portal o un pack al que juegas
+- un fondo: ilustraciones de un pack al que juegas o una de las escenas de Portal
 
 Todo es opcional, y lo que dejas vacío no aparece en tu página. Lo leen otras personas, así que no pongas tu nombre completo, tu dirección ni tu escuela.
 
@@ -57,13 +57,13 @@ El número grande es todo el Minecraft que Portal puede encontrar: cada sesión 
 
 No puede encontrar lo que se jugó en otro PC sin Portal, ni en mundos que ya no existen.
 
-**Jugando de forma activa** y **Ausente** dicen cuánto de ese tiempo estuviste ahí. La ausencia empieza cinco minutos después de tu última tecla, clic o movimiento del mando, o mientras hay otra ventana delante. Una granja de pesca que vigilas sigue siendo tiempo que jugaste, así que las dos cosas cuentan, y ningún otro jugador ve la diferencia.
+**Tiempo activo** y **Ausente** dicen cuánto de ese tiempo estuviste ahí. La ausencia empieza cinco minutos después de tu última tecla, clic o movimiento del mando, o mientras hay otra ventana delante. Las dos cosas cuentan como tiempo jugado, y los demás jugadores no pueden ver la diferencia.
 
 Con un mando que Portal no puede leer, un silencio largo no cuenta como ninguna de las dos: en Windows es uno que el juego lee por su cuenta, como algunos mandos de PlayStation, y en un Mac, cualquier mando. En Linux, Portal no puede saberlo y no muestra ninguna de las dos.
 
 ## Insignias
 
-Una insignia dice algo cierto sobre ti: que estabas aquí cuando Portal era nuevo, que haces mods, que encontraste un error. Solo Portal las da. Pulsa **Insignias** en tu propia página para elegir las cinco que se muestran y ver todas las demás.
+Las insignias muestran cosas como haber llegado pronto, hacer mods o encontrar un error. Solo Portal puede darlas. Pulsa **Insignias** en tu propia página para elegir las cinco que se muestran y ver todas las demás.
 
 [Todas las insignias y cómo conseguirlas](/help/badges)
 
@@ -71,25 +71,24 @@ Una insignia dice algo cierto sobre ti: que estabas aquí cuando Portal era nuev
 
 ## Skins
 
-El **Armario** de un perfil muestra las skins que se le han visto a esa persona, cada una con sus fechas. Pulsa una y la figura se la pone. En el perfil de otra persona, en Portal, puedes además:
+El **Armario** de un perfil muestra las skins que se le han visto a esa persona, cada una con sus fechas. Pulsa una para verla en la figura. En el perfil de otra persona, en Portal, puedes además:
 
-- **Probármela**, para verte a su lado con ella puesta
-- **Usarla**. Se pone en tu cuenta de Minecraft, y con un solo clic vuelves a tu propia skin, también días después
-- **Guardarla**, que pone una copia en [tu propio armario](/help/wardrobe)
+- **Usarla**, que cambia la skin de tu cuenta de Minecraft. La skin que llevabas se queda en tu armario
+- **Guardar** una copia en [tu propio armario](/help/wardrobe)
 
-Portal empieza a anotar tus skins el día en que las muestras, así que al principio faltan las más antiguas. **Añadir mis skins antiguas** enseña las que tu PC recuerda, y solo las que elijas pasan a tu perfil. Puedes quitar cualquier skin cuando quieras, y no vuelve por sí sola. Quién las ve se decide en Ajustes, en **Quién ve tu perfil**, con **Skins** (en el sitio web, **Skins you wore**). Con **Solo tú**, Portal no anota ninguna.
+Portal guarda cada skin nueva que te pones, así que pueden faltar las de antes de que lo usaras. **Añadir mis skins antiguas** enseña las que tu PC recuerda, y tú eliges cuáles pasan a tu perfil. Puedes eliminar de él cualquier skin. Quién las ve se decide en Ajustes, en **Quién ve tu perfil**, con **Skins** (en el sitio web, **Skins you wore**). Con **Solo tú**, Portal deja de guardar las nuevas.
 
 ## Capas y nombres
 
-Tus capas vienen del propio Minecraft. Ponte una alguna vez mientras juegas con Portal y se suma a tu perfil: así sabe Portal que de verdad es tuya. De alguien que no usa Portal, solo puede mostrar la capa que lleva puesta.
+Tus capas vienen del propio Minecraft. Ponte una alguna vez mientras juegas con Portal y se añade a tu perfil. Cada capa dice cómo se llama y por qué se dio. De los jugadores que no usan Portal, muestra las capas que se les han visto.
 
-Mojang ya no le dice a nadie qué nombres tuvo una cuenta. Portal muestra los que ha visto desde que empezaste a usarlo. **Buscar en NameMC** abre una página en tu navegador, y NameMC sabe entonces a qué jugador buscaste. Portal, por su parte, no le pregunta nada a NameMC.
+Mojang ya no comparte los nombres anteriores, así que Portal lleva su propia lista: añade un nombre cuando ve que un jugador lo cambia. Pueden faltar los más antiguos. **Buscar en NameMC** abre una página en tu navegador, y NameMC sabe entonces a qué jugador buscaste. Portal, por su parte, no le pregunta nada a NameMC.
 
-## El libro de visitas
+## Comentarios
 
-Tus amigos pueden dejarte un mensaje en tu perfil: hasta 200 caracteres, sin enlaces. Para escribir uno, ve en Portal al final del **Resumen** de un amigo. Se conservan los cien más recientes.
+Tus amigos pueden comentar en tu perfil: hasta 200 caracteres, sin enlaces. Para escribir un comentario, ve en Portal al final del **Resumen** de un amigo. Se conservan los cien más recientes.
 
-Puedes quitar cualquier mensaje de tu propio libro y retirar lo que escribiste en el de otra persona. Cuando una amistad termina, los mensajes que se dejaron también desaparecen. Para cerrar tu libro, pon **Libro de visitas** en **Solo tú** en los ajustes.
+Puedes eliminar cualquier comentario de tu propio perfil y cualquiera que hayas escrito tú. Cuando una amistad termina, también se eliminan los comentarios que dejaron en el perfil del otro. Para desactivar los comentarios, pon **Comentarios** en **Solo tú** en Ajustes.
 
 ## Cuándo llegaste
 
@@ -99,9 +98,11 @@ Tu perfil puede decir desde cuándo juegas a Minecraft y desde cuándo estás en
 
 **Seguir** es para personas que no son tus amigos. Ves lo que han hecho público, como sus reseñas, y nada más. Puedes seguir a cualquiera; si no muestra nada, no hay nada que ver hasta que lo haga. Esa persona puede ver quién la sigue y puede quitar a cualquiera.
 
+Todos los perfiles muestran cuántos seguidores tiene alguien y a cuántas personas sigue, incluso los que no puedes ver. Pulsa un número para ver quiénes son, si ese jugador te deja. **Seguidores** y **Siguiendo**, en **Quién ve tu perfil**, en Ajustes, deciden quién ve tus dos listas. **Amigos** decide tanto quiénes son tus amigos como cuántos tienes. A quien mantiene una lista en privado tampoco se le nombra en las listas de otras personas.
+
 ## Comparar
 
-Pulsa **Comparar** en el perfil de un amigo. Tú estás a un lado y tu amigo al otro, y en medio, cada número que los dos muestran: horas, bloques, distancias, monstruos, sus primeras veces y más. Señala uno para verlo en grande.
+Pulsa **Comparar** en el perfil de un amigo. Ves lado a lado las estadísticas que los dos muestran: horas, bloques, distancias, monstruos, primeras veces y más. Señala una para verla más grande.
 
 - **Por cada hora** lo hace justo cuando uno de los dos ha jugado mucho más tiempo. Se basa en las horas en sus propios mundos, porque los servidores se guardan sus números.
 - Si los dos juegan al mismo pack, elígelo arriba para comparar solo ese pack.
@@ -112,4 +113,4 @@ Si no quieres que aparezcan tus números, ponlos en **Solo tú** en los ajustes.
 ## Si alguien te molesta
 
 - **Bloquear** termina la amistad, el seguimiento y la comparación. Ninguno de los dos ve el perfil ni las reseñas del otro. A esa persona no se le dice.
-- **Denunciar** es para lo que alguien escribió en su perfil o en un libro de visitas, y para una skin. El dueño de Portal lee todas las denuncias, y a esa persona no se le dice quién la envió. Un texto o una skin que han denunciado tres personas queda oculto en ese perfil hasta que el dueño lo revise, y un mensaje de tu propio libro de visitas, en cuanto lo denuncias. Una skin que se pasa de la raya se quita de todos los perfiles.
+- **Denunciar** es para lo que alguien escribió en su perfil o en un comentario, y para una skin. El equipo de Portal lee todas las denuncias, y a esa persona no se le dice quién la envió. Un texto o una skin que han denunciado tres personas queda oculto en ese perfil hasta que el equipo lo revise, y un comentario en tu propio perfil, en cuanto lo denuncias. Una skin que se pasa de la raya se quita de todos los perfiles.

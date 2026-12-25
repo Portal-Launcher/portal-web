@@ -1,4 +1,4 @@
-source: 373771a6
+source: 1f3f801f
 title: Mondes et sauvegardes
 seo: Sauvegarder et restaurer ses mondes Minecraft - Portal
 section: Votre jeu
@@ -69,5 +69,5 @@ Un monde ne peut pas être supprimé tant que le jeu l’a ouvert.
 
 ## Partager un monde avec des amis
 
-Des amis peuvent jouer à tour de rôle dans un même monde, sans serveur. Voir [Continuer un monde ensemble](/help/shared-worlds).
+Vos amis et vous pouvez héberger un même monde à tour de rôle, sans serveur. Voir [Partager un monde](/help/shared-worlds).
 {{/config.sharedWorlds}}{{/config.accounts}}

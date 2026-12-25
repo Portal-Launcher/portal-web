@@ -1,4 +1,4 @@
-source: f8f5b750
+source: 5dc5b1f9
 title: Shaders et packs de ressources
 seo: Ajouter des shaders et des textures dans Portal Launcher
 section: Mods et packs
@@ -30,7 +30,7 @@ Ensuite, lancez le jeu et choisissez le pack de shaders dans les paramètres du 
 
 ## Packs de ressources
 
-Un pack de ressources doit être sélectionné dans le jeu avant de changer quoi que ce soit. Vous pouvez le faire depuis Portal : ouvrez le menu du pack sur sa ligne et choisissez **Sélectionner dans le jeu**. **Retirer de la sélection du jeu** annule ce choix. Le choix est écrit dans les options du jeu lui-même : il apparaît donc une fois que l’instance a été jouée au moins une fois.
+Un pack de ressources doit être sélectionné dans le jeu avant de changer quoi que ce soit. Vous pouvez le faire depuis Portal : ouvrez le menu du pack sur sa ligne et choisissez **Sélectionner dans le jeu**. **Désélectionner dans le jeu** annule ce choix. Le choix est écrit dans les options du jeu lui-même : il apparaît donc une fois que l’instance a été jouée au moins une fois.
 
 Chaque ligne a aussi un interrupteur, comme pour les mods. Un pack désactivé reste dans l’instance, mais le jeu ne le voit pas.
 
