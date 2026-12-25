@@ -51,7 +51,6 @@ function about(p, self) {
       [
         one("friends", "friend", "friends", "#friends"),
         one("followers", "follower", "followers", "#friends"),
-        one("following", "following", "following", "#friends"),
       ],
       [
         p.place
@@ -744,9 +743,9 @@ export function profiles(box, use) {
     if (p.shown === false) {
       top.show(null, h("div", { class: "front__acts" }, menu(one, friend, null)));
       const n = p.counts ?? {},
-        numbers = [n.followers ? `${count(n.followers)} ${n.followers === 1 ? "follower" : "followers"}` : "", n.following ? `${count(n.following)} following` : ""].filter(Boolean);
+        numbers = n.followers ? `${count(n.followers)} ${n.followers === 1 ? "follower" : "followers"}.` : "";
       return void body.replaceChildren(
-        ...[nothing("No profile to show", "This player has a private profile or doesn't use Portal."), numbers.length ? h("p", { class: "front__note" }, `${numbers.join(", ")}.`) : null].filter(Boolean),
+        ...[nothing("No profile to show", "This player has a private profile or doesn't use Portal."), numbers ? h("p", { class: "front__note" }, numbers) : null].filter(Boolean),
       );
     }
     const doing = friend && near?.state && near.state !== "offline" ? use.say(near) : null;

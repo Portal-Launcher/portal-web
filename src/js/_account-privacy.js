@@ -9,7 +9,7 @@ const ABOUT = {
   skins: "Your current and previous skins.",
   friends: "Who your friends are, and how many you have.",
   followers: "Who follows you. How many you have always shows.",
-  following: "Who you follow. How many you follow always shows.",
+  following: "Whether people you follow show you in their list of followers. Your profile never says who you follow.",
   guests: "Friends can comment on your profile. Choose Only you to turn comments off.",
 };
 const WHO = { everyone: "Everyone", friends: "Friends only", nobody: "Only you" };

@@ -1,4 +1,4 @@
-source: e249ae5b
+source: 9aa20627
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -97,7 +97,7 @@ Dein Profil kann sagen, seit wann du Minecraft spielst und seit wann du auf Port
 
 **Folgen** ist für Leute, die nicht deine Freunde sind. Du siehst, was sie öffentlich gemacht haben, etwa ihre Bewertungen, und nicht mehr. Du kannst jedem folgen; zeigt jemand nichts, gibt es nichts zu sehen, bis sich das ändert. Jeder kann sehen, wer ihm folgt, und kann jeden davon entfernen.
 
-Jedes Profil zeigt, wie viele Follower jemand hat und wie vielen die Person folgt, auch eines, das du nicht sehen kannst. Drück auf eine Zahl, um zu sehen, wer es ist, wenn der Spieler das erlaubt. **Follower** und **Gefolgt** unter **Wer dein Profil sieht** in den Einstellungen legen fest, wer deine beiden Listen sieht. **Freunde** legt fest, wer sieht, wer deine Freunde sind und wie viele du hast. Wer eine Liste privat hält, wird auch in den Listen anderer nicht genannt.
+Jedes Profil zeigt, wie viele Follower jemand hat, auch eines, das du nicht sehen kannst. Wem jemand folgt, steht dort nicht. Drück auf eine Zahl, um zu sehen, wer es ist, wenn der Spieler das erlaubt. **Follower** unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer deine sieht. **Gefolgt** legt fest, ob du bei den Leuten, denen du folgst, in der Follower-Liste stehst. **Freunde** legt fest, wer sieht, wer deine Freunde sind und wie viele du hast. Wer eine Liste privat hält, wird auch in den Listen anderer nicht genannt.
 
 ## Vergleichen
 
