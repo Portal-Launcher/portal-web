@@ -35,6 +35,9 @@ export function privacy(box, { me, mine, heard }) {
   };
   let open = false;
   async function change(who, about) {
+    // The three lists open together: whoever chooses for one has the others said as they stand, which is shut.
+    if (["friends", "followers", "following"].some((key) => key in who))
+      for (const key of mine().askLists ?? []) who = { [key]: "nobody", ...who };
     // the one choice that opens it to people you don't know is asked for once more
     const sure =
       !Object.values(who).includes("everyone") ||
