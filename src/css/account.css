@@ -135,7 +135,7 @@ a.pack:hover img { scale: 1.03; }
 .set__part .opt:first-child { padding-top: 0; } .set__part .rows { margin-top: -10px; } .set__part .empty { padding-top: 0; } .set__part .held { margin-top: 18px; }
 .set .card__go { margin-top: 20px; } .set .card__go:first-child { margin-top: 0; }
 
-[data-visibility] .opt .field { width: 176px; flex: none; } [data-visibility] > .opt:first-child .field { width: 220px; }
+[data-visibility] .opt .field { width: auto; min-width: 176px; max-width: 280px; flex: none; } [data-visibility] > .opt:first-child .field { min-width: 220px; }
 [data-visibility] .held { margin-top: 8px; } .sees { margin-top: 16px; color: var(--muted); font-size: 15px; }
 
 /* ---- editing your profile ---- */
@@ -176,7 +176,7 @@ a.pack:hover img { scale: 1.03; }
   .pro { padding-top: 16px; }
   .part, .nothing { margin-top: 44px; } .nows { align-items: flex-start; flex-wrap: wrap; gap: 8px 14px; } .nows p { flex: 1 1 60%; } .nows .link { margin-left: 0; }
   .ed__two { grid-template-columns: minmax(0, 1fr); } .ed__packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ed__bar .btn { flex: 1; } .ed__bar { flex-wrap: wrap; } .ed__bar .note-line:not(:empty) { flex: 1 0 100%; }
-  [data-visibility] .opt .field, [data-visibility] > .opt:first-child .field { width: 142px; }
+  [data-visibility] .opt .field, [data-visibility] > .opt:first-child .field { min-width: 142px; max-width: 48%; }
   .life b { font-size: 72px; } .years { gap: 3px; } .is-many .years__y b { display: none; } .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .packs--1 { grid-template-columns: minmax(0, 1fr); } .packs--2 .pack__pic { aspect-ratio: 16 / 9; } .pack__pic.is-bare img { width: 56px; height: 56px; }
   .places { gap: 4px 22px; } .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; } .look { font-size: 13px; } .looks__say p { flex: 1 0 100%; } .book li { grid-template-columns: 40px minmax(0, 1fr); } .book__go { grid-column: 2; margin-left: -10px; }
   .known { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; } .known b { font-size: 34px; } .firsts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .firsts img { width: 44px; height: 44px; } .firsts li { gap: 10px; }
@@ -188,4 +188,6 @@ a.pack:hover img { scale: 1.03; }
   .duo__say { font-size: 19px; } .duo__pick { width: 100%; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .vs { padding: 14px; } .vs b { font-size: 21px; } .vs--first > img { top: 10px; right: 10px; width: 36px; height: 36px; } .vs--first h3 { min-height: 42px; padding-right: 40px; } .vs--first p { gap: 8px; } .vs--first .face { width: 22px; height: 22px; font-size: 12px; } .vs.vs--first b { font-size: 14.5px; white-space: nowrap; } .vs--lead b { font-size: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { .front__back img, .fig::before, .fig__me, .bust__me, .pack__pic img { transition: none; } .thing:hover { translate: none; } a.pack:hover img { scale: none; } }
+/* longer words than the English ones: a line that is cut or kept whole in English may wrap */
+:root:not(:lang(en)) :is(.acc__who span, .vs.vs--first b) { white-space: normal; }
 @media (forced-colors: active) { .years i { background: ButtonText; } .years .is-best i { background: Highlight; } .me__bar [aria-current="page"] { outline: 2px solid Highlight; } .vs i { forced-color-adjust: none; } }
