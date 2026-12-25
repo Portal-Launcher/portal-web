@@ -1,4 +1,4 @@
-source: 88af88f2
+source: 04d954f5
 title: Alle Abzeichen, und wie du sie bekommst
 section: Konten und Freunde
 description: Alle Abzeichen auf Portal, wofür jedes ist, welche du dir selbst holen kannst, welche nur das Portal-Team vergibt und wie du die auswählst, die in deinem Profil stehen.
@@ -13,6 +13,7 @@ Abzeichen zeigen, was jemand gemacht hat. Man kann sie nicht kaufen und bekommt 
 | --- | --- | --- | --- |
 | ![Das Abzeichen „Früher Unterstützer“ umdrehen](badge:early) | Früher Unterstützer | Gehört zu den ersten Spielern auf Portal. | Komm dazu, solange Portal neu ist. Ist diese Zeit vorbei, kann es niemand Neues mehr bekommen, und diese Seite sagt es dann. |
 | ![Das Abzeichen „Ersteller“ umdrehen](badge:creator) | Ersteller | Macht Mods oder Pakete, die andere spielen. | Hab einen Mod oder ein Paket mit mehr als 10.000 Downloads auf Modrinth und verbinde dieses Modrinth-Konto mit Portal. Öffne dann deine Abzeichen und drück auf die Schaltfläche neben „Ersteller“. |
+| ![Das Abzeichen „Weihnachten 2026“ umdrehen](badge:christmas) | Weihnachten 2026 | Hat Portal am 25. Dezember 2026 geöffnet. | Alle, die Portal am 25. Dezember 2026 nach New Yorker Zeit geöffnet haben, haben es bekommen. Niemand Neues kann es mehr bekommen. |
 
 ## Vom Portal-Team vergeben
 

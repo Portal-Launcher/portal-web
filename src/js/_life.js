@@ -122,6 +122,7 @@ export const BADGES = {
   early: { name: "Early supporter", says: "One of the first players on Portal.", since: here },
   years: { name: "Years on Portal", says: "A candle for being here this long.", since: (when) => `Reached on ${when}` },
   creator: { name: "Creator", says: "Makes mods or packs that other people play.", since: (when) => `Creator since ${when}` },
+  christmas: { name: "Christmas 2026", says: "Opened Portal on Christmas Day 2026.", since },
   maker: { name: "Contributor", says: "Contributed code, art or text to Portal.", since },
   guide: { name: "Curator", says: "Makes collections for Discover.", since },
   bugs: { name: "Bug hunter", says: "Found a bug and helped get it fixed.", since },
