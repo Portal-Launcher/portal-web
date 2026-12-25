@@ -29,7 +29,7 @@ import {
   tally,
   words,
 } from "./_admin-kit.js";
-import { plural, t } from "./_say.js";
+import { plural, region, t } from "./_say.js";
 
 // why somebody's game never opened, as their launcher says it
 export const STOPPED = {
@@ -136,7 +136,7 @@ export function standing(s) {
 }
 // the first day these lists count from; a service that does not say keeps them by month, six at most
 export function since(s) {
-  const say = (day, how) => new Date(`${day}T00:00Z`).toLocaleDateString(LANG, { month: "long", timeZone: "UTC", ...how });
+  const say = (day, how) => new Date(`${day}T00:00Z`).toLocaleDateString(region(), { month: "long", timeZone: "UTC", ...how });
   if (s.hardwareSince) return t("adm.hw.since", say(s.hardwareSince, { day: "numeric" }));
   const to = new Date(`${s.to.slice(0, 7)}-01T00:00Z`),
     most = new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth() - 5, 1)).toISOString().slice(0, 10),

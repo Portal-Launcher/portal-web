@@ -44,7 +44,7 @@ import {
   projectOf,
   put,
   range,
-  region,
+  country,
   say,
   seconds,
   secs,
@@ -261,7 +261,11 @@ export function statistics({ call, box, title, figures }) {
               : empty(UNREAD),
           ),
         ),
-        part(t("adm.players.countries"), flow(HELP, t("adm.players.countries.about")), counted(t("adm.col.country"), f, "country", region)),
+        part(
+          t("adm.players.countries"),
+          flow(HELP, t("adm.players.countries.about")),
+          counted(t("adm.col.country"), f, "country", country),
+        ),
       ];
     },
 
