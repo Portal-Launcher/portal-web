@@ -23,6 +23,8 @@ import {
   slug,
   words,
 } from "../tools/_i18n.mjs";
+import { inPage, inScript } from "../tools/_english.mjs";
+import "../tools/_spoken.mjs";
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const { english, langs } = catalog();
@@ -51,6 +53,7 @@ test("every web language has its own address, a tag the browser knows, and a sty
 
 test("the English words are sound, and each one is used", () => {
   const code = [
+    ...readdirSync(here("../src/pages")).map((f) => here(`../src/pages/${f}`)),
     ...readdirSync(here("../src/partials")).map((f) => here(`../src/partials/${f}`)),
     ...readdirSync(here("../src/js")).map((f) => here(`../src/js/${f}`)),
     here("../build.mjs"),
@@ -63,8 +66,97 @@ test("the English words are sound, and each one is used", () => {
     const base = k.replace(/\.(zero|one|two|few|many|other)$/, "").replace(/\.\d+$/, ".");
     assert.ok(
       code.includes(`"${base}`) || code.includes(`t.${base}`),
-      `${k} is used nowhere: take it out of i18n/${ENGLISH.code}/site.json`,
+      `${k} is used nowhere: take it out of its word file in i18n/${ENGLISH.code}`,
     );
+  }
+});
+
+// ---- English left behind in a script or a page ----
+// The scripts whose English is not in the word files. Every other one is looked through, a new one too.
+const STILL_ENGLISH = [
+  [/^(stats|join|status|crash|_crash)\.js$/, "their pages are English only (ENGLISH_ONLY in tools/_i18n.mjs)"],
+  [/^(_admin-.*|admin|_profiles|_shelf|_plot)\.js$/, "the admin pages: take this line out once their words are in admin.json"],
+];
+const SPOKEN_PAGES = ["pages/account.html", "pages/signin.html", "pages/connect.html", "partials/me-bar.html"];
+// what looks like English to the check and is not something to translate
+const FINE = [
+  [/^(Portal|Portal Launcher|Minecraft|Modrinth|CurseForge|Fabric|Forge|NeoForge|Quilt|Vanilla)$/, "a name"],
+  [/^(Twitch|Instagram|Bluesky|Discord|YouTube|TikTok|Reddit|GitHub|Steam)$/, "a name"],
+  [/^(Tab|Shift|Control|Alt|Meta|Escape|Enter)$/, "a key, compared with what was pressed"],
+  [/^(attribute|precision) /, "a shader"],
+  [/^<div class="pal__head">/, "markup with its words put in"],
+  [/^a, button, /, "a selector"],
+];
+const FINE_IN = {
+  "_account-reviews.js": [/^[a-z-]+( [a-z-]+)+$/, "tags by the ids the service knows them by"],
+  "_find.js": [/^(data pack|sign in)$/, "words of an English search"],
+  "_night.js": [/^\w+$/, "names in a drawn scene"],
+};
+test("no English is left in a script or on a page instead of in its word file", () => {
+  const fine = (file, text) => FINE.some(([re]) => re.test(text)) || FINE_IN[file]?.[0].test(text);
+  const left = readdirSync(here("../src/js"))
+    .filter((f) => f.endsWith(".js") && !STILL_ENGLISH.some(([re]) => re.test(f)))
+    .flatMap((f) =>
+      inScript(readFileSync(here(`../src/js/${f}`), "utf8"))
+        .filter((x) => !fine(f, x.text))
+        .map((x) => `src/js/${f}:${x.line}: ${x.text}`),
+    );
+  for (const f of SPOKEN_PAGES)
+    for (const text of inPage(readFileSync(here(`../src/${f}`), "utf8"))) if (!fine(f, text)) left.push(`src/${f}: ${text}`);
+  assert.deepEqual(left, [], "put these into i18n/en_US and ask for them with t() or plural(), or say in FINE why not");
+});
+test("the check for English left behind sees it where it stands, and leaves codes alone", () => {
+  const texts = (code) => inScript(code).map((x) => x.text);
+  assert.deepEqual(texts('h("p", { class: "btn btn--sm", title: "Gone" }, "one", n === "two" ? "three" : t("a.b"))'), [
+    "Gone",
+    "one",
+    "three",
+  ]);
+  assert.deepEqual(texts('x.textContent = `${n} left`; go("It did not work.")'), ["%1 left", "It did not work."]);
+  assert.deepEqual(texts('import a from "./Some file.js"; $("[data-x] a"); box.dataset.on = "yes"; api("/me/data")'), []);
+  assert.deepEqual(inPage('title: {{t.a}}\n---\n<p title="Hi there">{{t.b}} and</p>'), ["Hi there", "%1 and"]);
+});
+
+// ---- what the account service says ----
+test("a sentence of the service is looked up as it is, and in English comes out as it went in", async () => {
+  const { SAYS, inWords } = await import("../src/js/_answers.js");
+  for (const [k, v] of Object.entries(SAYS)) assert.equal(v, k);
+  for (const same of [
+    "A collection holds up to 40 projects.",
+    "Put at least 3 projects in it first.",
+    "50 collections are the most. Delete one first.",
+    "20 people are the most.",
+    "20 admins are the most.",
+    "5 passkeys are the most. Remove one first.",
+    "15 are the most for one week.",
+    "Choose this week or one of the next 26.",
+    "That is larger than the 256 KB allowed.",
+    "No Minecraft account is called Robin_2.",
+    "CurseForge can't be reached right now. Try again in a moment.",
+  ])
+    assert.equal(inWords("any", same), same);
+  assert.equal(inWords("muted", "Something new."), SAYS["Portal staff turned off posting for this account."]);
+  assert.equal(inWords("brand_new", "Something new."), "Something new.");
+  assert.equal(inWords("constructor", "toString"), "toString");
+});
+const api = process.env.PORTAL_API_SRC ?? here("../../portal-api/src");
+test("the service still says what is looked up", { skip: existsSync(api) ? false : "no portal-api beside this repository" }, async () => {
+  const { SAYS } = await import("../src/js/_answers.js"),
+    { capeSays } = await import("../src/js/_capes.js");
+  const said =
+    readdirSync(api, { recursive: true })
+      .filter((f) => f.endsWith(".ts"))
+      .map((f) => readFileSync(join(api, f), "utf8"))
+      .join("\n") +
+    readFileSync(here("../api/_minecraft.mjs"), "utf8") +
+    ["start", "finish"].map((f) => readFileSync(here(`../api/microsoft/${f}.mjs`), "utf8"));
+  assert.deepEqual(
+    Object.keys(SAYS).filter((s) => !said.includes(s) && s !== "Something went wrong. Try again."),
+    [],
+  );
+  for (const [, about] of Object.values(JSON.parse(readFileSync(join(api, "capes.json"), "utf8")))) {
+    assert.equal(capeSays(about), about);
+    if (!/MINECON/.test(about)) assert.ok(readFileSync(here("../src/js/_capes.js"), "utf8").includes(JSON.stringify(about)), about);
   }
 });
 

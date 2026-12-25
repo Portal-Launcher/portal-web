@@ -2,7 +2,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { PARTS, SITES, linksOf } from "../src/js/_life.js";
+import "../tools/_spoken.mjs";
+
+const { PARTS, SITES, linksOf } = await import("../src/js/_life.js");
 
 test("a link on a profile only ever leads to the site it names", () => {
   const refs = { youtube: "UC" + "a".repeat(22), discord: "80351110224678912", bluesky: "did:plc:ab12", modrinth: "AbC123" };

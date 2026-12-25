@@ -1,13 +1,7 @@
 // What the admin page may say about crashes: only what the numbers carry, and "not known" where they don't.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
-
-// the build puts an icon in as its text; here it is only not in the way
-registerHooks({
-  load: (url, context, next) =>
-    url.endsWith(".svg") ? { format: "module", source: 'export default "<svg></svg>"', shortCircuit: true } : next(url, context),
-});
+import "../tools/_spoken.mjs";
 
 // the charts it also draws with watch their size, which only a browser knows
 globalThis.ResizeObserver ??= class {

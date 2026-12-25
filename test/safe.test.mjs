@@ -3,10 +3,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, createVerify, generateKeyPairSync } from "node:crypto";
-import { api, Problem } from "../src/js/_api.js";
-import { microsoftSignIn, titleOf } from "../src/js/_microsoft.js";
+import "../tools/_spoken.mjs";
 import { installerSound } from "../tools/installer.mjs";
 import { safe } from "../tools/notes.mjs";
+
+const { api, Problem } = await import("../src/js/_api.js");
+const { microsoftSignIn, titleOf } = await import("../src/js/_microsoft.js");
 
 test("release notes cannot put a tag on a page, beside raw HTML or anywhere else", () => {
   const m = safe();
