@@ -1,6 +1,6 @@
 ---
-title: Connect an account
-description: Connect another account to your Portal profile.
+title: {{t.acc.con.title}}
+description: {{t.acc.con.about}}
 css: app
 js: connect
 index: no
@@ -8,25 +8,25 @@ needs: accounts
 ---
 <div class="wrap gate">
 <section class="gate__card panel" data-gate>
-<div data-state="wait"><p class="gate__busy"><span class="spin" aria-hidden="true"></span>One moment</p></div>
+<div data-state="wait"><p class="gate__busy"><span class="spin" aria-hidden="true"></span>{{t.acc.c.moment}}</p></div>
 
 <div data-state="pick" hidden>
-<h1 class="display display--s">Is this you?</h1>
+<h1 class="display display--s">{{t.acc.con.you}}</h1>
 <p class="owner" data-owner></p>
-<p class="muted">The accounts you choose are added to this player's Portal profile. If that isn't you, someone sent you their link. Choose Not me.</p>
+<p class="muted">{{t.acc.con.youBody}}</p>
 <form data-form>
 <ul class="found" data-found></ul>
 <p class="note-line is-bad" data-wrong role="alert"></p>
-<div class="gate__go"><button class="btn btn--primary btn--lg" data-yes>Connect</button><button class="btn btn--lg" type="button" data-not>Not me</button></div>
+<div class="gate__go"><button class="btn btn--primary btn--lg" data-yes>{{t.acc.links.connect}}</button><button class="btn btn--lg" type="button" data-not>{{t.acc.con.not}}</button></div>
 </form>
 </div>
 
 <div data-state="end" hidden>
 <h1 class="display display--s" data-end-title></h1>
 <p class="muted" data-end-body></p>
-<div class="gate__go" data-end-go hidden><a class="btn btn--primary btn--lg" href="/account#profile">See your profile</a></div>
+<div class="gate__go" data-end-go hidden><a class="btn btn--primary btn--lg" href="/account#profile">{{t.acc.con.see}}</a></div>
 </div>
 </section>
-<p class="gate__foot">Portal only gets the account's name and ID. <a class="link" href="/privacy">What an account stores</a></p>
+<p class="gate__foot">{{t.acc.con.foot}}</p>
 </div>
-<noscript><div class="wrap"><p class="muted">Connecting an account needs JavaScript turned on.</p></div></noscript>
+<noscript><div class="wrap"><p class="muted">{{t.acc.con.noScript}}</p></div></noscript>

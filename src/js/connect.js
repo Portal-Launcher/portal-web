@@ -2,6 +2,7 @@
 // on, and waits for a yes: the link to here could have been made by somebody else, for their own profile.
 import { api, hinted, shaped } from "./_api.js";
 import { $, $$, h, hold } from "./_dom.js";
+import { listed, plural, t } from "./_say.js";
 import { face } from "./_face.js";
 import { siteName } from "./_life.js";
 import { siteMark } from "./_site-marks.js";
@@ -12,7 +13,7 @@ const said = location.hash.slice(1),
 if (location.hash) history.replaceState(null, "", location.pathname);
 addEventListener("hashchange", () => location.reload());
 
-const list = (sites) => new Intl.ListFormat("en").format(sites.map(siteName));
+
 const show = (name) => {
   for (const s of $$("[data-state]")) s.hidden = s.dataset.state !== name;
   const head = $(`[data-state="${name}"] h1`);
@@ -24,20 +25,24 @@ const end = (title, body, profile = false) => {
   $("[data-end-body]").textContent = body;
   // only a browser that is signed in has a profile to show here
   $("[data-end-go]").hidden = !profile || !hinted();
-  document.title = `${title} - Portal Launcher`;
+  document.title = t("title.short", title);
   show("end");
 };
 const ENDS = {
   gone: [
-    "That took too long",
-    "The sign-in has to be finished within ten minutes, and works once. Go back to your profile and connect the account again.",
+    t("acc.con.gone"),
+    t("acc.con.goneBody",
+    ),
   ],
-  no: ["Nothing was connected", "You cancelled on the other site. You can close this page."],
+  no: [t("acc.con.nothing"), t("acc.con.cancelled")],
   nothing: [
-    "No account found",
-    "There's no account that can go on your profile. On Discord, only accounts that Discord has verified work.",
+    t("acc.con.none"),
+    t("acc.con.noneBody"),
   ],
-  down: ["The other site didn't answer", "Portal couldn't reach it just now. Go back to your profile and try again in a moment."],
+  down: [
+    t("acc.con.down"),
+    t("acc.con.downBody"),
+  ],
 };
 
 async function pick() {
@@ -46,11 +51,11 @@ async function pick() {
     got = shaped(await api("/connect/callback/look", { method: "POST", body: { ticket } }), "found:list");
   } catch (e) {
     if (e.status === 410) return end(...ENDS.gone);
-    return end("Couldn't reach Portal", e.message);
+    return end(t("acc.c.away"), e.message);
   }
   $("[data-owner]").append(
     face(got.player, "s", { eager: true }),
-    h("span", {}, h("strong", { class: "as-written" }, got.player.name), h("small", {}, "Portal profile")),
+    h("span", {}, h("strong", { class: "as-written" }, got.player.name), h("small", {}, t("acc.con.profile"))),
   );
   const boxes = got.found.map((one) => {
     // hidden on their profile there: it is found, and only goes on the page here if they want it
@@ -71,7 +76,7 @@ async function pick() {
             {},
             h("strong", {}, siteName(one.site)),
             h("span", { dir: "auto" }, one.name),
-            one.quiet ? h("small", {}, `You hide this one on ${siteName(got.at)}`) : null,
+            one.quiet ? h("small", {}, t("acc.con.quiet", siteName(got.at))) : null,
           ),
         ),
       ),
@@ -95,8 +100,13 @@ async function pick() {
       try {
         const { connected } = await finish(chosen());
         end(
-          connected.length === 1 ? "Your account is connected" : "Your accounts are connected",
-          `${list(connected)} ${connected.length === 1 ? "is" : "are"} on your profile now. You can close this page.`,
+          connected.length === 1
+            ? t("acc.con.done")
+            : t("acc.con.doneMany"),
+          plural("acc.con.doneBody",
+            connected.length,
+            listed(connected.map(siteName)),
+          ),
           true,
         );
       } catch (e) {
@@ -110,11 +120,19 @@ async function pick() {
     hold(no, async () => {
       // the ticket ends either way: by itself in a few minutes, if this does not arrive
       await finish([]).catch(() => {});
-      end("Nothing was connected", "If someone sent you that link, don't open other links from them. You can close this page.");
+      end(
+        t("acc.con.nothing"),
+        t("acc.con.notMe"),
+      );
     }),
   );
   show("pick");
 }
 if (ticket) pick();
 else if (Object.hasOwn(ENDS, said)) end(...ENDS[said]);
-else end("Nothing to connect here", "Open your profile in Portal, press Edit profile, and connect an account under Links.", true);
+else
+  end(
+    t("acc.con.empty"),
+    t("acc.con.emptyBody"),
+    true,
+  );

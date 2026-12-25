@@ -1,6 +1,7 @@
-import { Problem, api, hint, hinted, me, shaped, signOut } from "./_api.js";
+import { api, hint, hinted, me, refused, shaped, signOut, unreached } from "./_api.js";
 import { $, $$ } from "./_dom.js";
 import { microsoftSignIn, titleOf } from "./_microsoft.js";
+import { at, plural, t } from "./_say.js";
 
 // A link from the launcher carries a one-use ticket after the #. Take it out of the address bar
 // before anything else, so it is not left in the address bar or copied by accident. The browser's history may still
@@ -9,6 +10,7 @@ const ticket = new URLSearchParams(location.hash.slice(1)).get("ticket");
 // Where to go once signed in. Only this site's own signed-in pages, so the address cannot send anybody elsewhere.
 const PLACES = ["/account", "/admin", ...(YEAR ? ["/stats"] : [])];
 const asked = new URLSearchParams(location.search).get("next");
+// always the English address of one of them, and at() makes it the page in this language
 const next = PLACES.includes(asked) ? asked : "/account";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 
@@ -24,14 +26,14 @@ const done = () => {
     after = sessionStorage.getItem("portal-after") ?? "";
     sessionStorage.removeItem("portal-after");
   } catch {}
-  location.replace(next === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(after) ? next + after : next);
+  location.replace(next === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(after) ? at(next) + after : at(next));
 };
 const down = (e) => {
   $("[data-down-title]").textContent = titleOf(e);
   $("[data-down-body]").textContent = e.message;
   // a page from before the site changed cannot do it, however often it tries
   const old = e.code === "old_page";
-  $("[data-down-again]").textContent = old ? "Reload the page" : "Try again";
+  $("[data-down-again]").textContent = old ? t("acc.in.reload") : t("acc.c.again");
   if (old) again = () => location.reload();
   show("down");
 };
@@ -62,7 +64,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // A code that somebody types somewhere else, while this page asks every few seconds whether they have.
-async function waitFor({ from, state, code, left, who, ranOut }) {
+async function waitFor({ from, state, code, left, waits, ranOut }) {
   stop();
   // each code has its own round: an answer that arrives for an earlier code, after a switch, is dropped
   const mine = ++round;
@@ -82,10 +84,7 @@ async function waitFor({ from, state, code, left, who, ranOut }) {
   const line = $(left);
   const say = () => {
     const s = Math.max(0, Math.round((expires - Date.now()) / 1000));
-    line.textContent =
-      s > 60
-        ? `Waiting for ${who}. The code works for ${Math.ceil(s / 60)} more minutes.`
-        : `Waiting for ${who}. The code works for ${s} more seconds.`;
+    line.textContent = waits(s);
   };
   say();
   tick = setInterval(say, 1000);
@@ -110,7 +109,7 @@ async function waitFor({ from, state, code, left, who, ranOut }) {
       const passing = (e.status === 0 || e.status === 429 || e.status >= 500) && Date.now() < expires;
       if (!passing) {
         stop();
-        if (e.status === 410 || Date.now() >= expires) return late("This code has expired", ranOut);
+        if (e.status === 410 || Date.now() >= expires) return late(t("acc.in.codeLate"), ranOut);
         return down(e);
       }
     } finally {
@@ -129,8 +128,15 @@ function withCode() {
     state: "code",
     code: "[data-code]",
     left: "[data-left]",
-    who: "the launcher",
-    ranOut: "A code works for five minutes. Get a new one and try again.",
+    waits: (s) =>
+      s > 60
+        ? plural("acc.in.launcherMinutes",
+            Math.ceil(s / 60),
+          )
+        : plural("acc.in.launcherSeconds",
+            s,
+          ),
+    ranOut: t("acc.in.codeLateBody"),
   });
 }
 // This site's own server, for the Microsoft sign-in (api/ in this repository). Answers as Portal's service does.
@@ -144,10 +150,10 @@ async function here(path, body) {
       body: JSON.stringify(body ?? {}),
     });
   } catch {
-    throw new Problem(0, "offline", "Portal can't be reached right now. Check your connection and try again.");
+    throw unreached();
   }
   const data = await r.json().catch(() => null);
-  if (!r.ok) throw new Problem(r.status, data?.error ?? "error", data?.message ?? "Something went wrong. Try again.");
+  if (!r.ok) throw await refused(r.status, data);
   return Object.assign(data ?? {}, { waiting: r.status === 202 });
 }
 
@@ -178,11 +184,17 @@ async function withMicrosoft() {
     const s = Math.max(0, Math.round((ms.expires - Date.now()) / 1000));
     line.textContent = signing
       ? on === "portal"
-        ? "Microsoft signed you in. Portal isn't answering yet, so this page keeps trying."
-        : "Signing you in"
+        ? t("acc.in.msPortalLate")
+        : t("acc.in.signing")
       : on === "portal"
-        ? "Portal isn't answering right now. This page keeps trying, and your code still works."
-        : `Waiting for Microsoft. The code works for ${s > 60 ? `${Math.ceil(s / 60)} more minutes` : `${s} more seconds`}.`;
+        ? t("acc.in.portalLate")
+        : s > 60
+          ? plural("acc.in.msMinutes",
+              Math.ceil(s / 60),
+            )
+          : plural("acc.in.msSeconds",
+              s,
+            );
   };
   say();
   tick = setInterval(say, 1000);
@@ -204,9 +216,13 @@ async function withMicrosoft() {
       if (mine !== round) return;
       stop();
       if (e.code === "code_gone")
-        return late("This code has expired", "A Microsoft code works for fifteen minutes. Get a new one and try again.");
-      if (e.code === "code_used") return late("That code was already used", "Get a new one and try again.");
-      if (e.code === "proof_late") return late("Portal didn't answer in time", e.message);
+        return late(
+          t("acc.in.codeLate"),
+          t("acc.in.msLateBody"),
+        );
+      if (e.code === "code_used")
+        return late(t("acc.in.codeUsed"), t("acc.in.codeUsedBody"));
+      if (e.code === "proof_late") return late(t("acc.in.portalLateTitle"), e.message);
       return down(e);
     } finally {
       asking = false;
@@ -226,8 +242,8 @@ if (MICROSOFT) {
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText($("[data-ms-code]").textContent);
-      copy.textContent = "Copied";
-      setTimeout(() => (copy.textContent = "Copy the code"), 2000);
+      copy.textContent = t("help.copied");
+      setTimeout(() => (copy.textContent = t("acc.in.copy")), 2000);
     } catch {
       // no clipboard here: the code is selected, ready to copy by hand
       getSelection()?.selectAllChildren($("[data-ms-code]"));
@@ -262,19 +278,20 @@ if (ticket) {
     await Promise.race([known, new Promise((go) => setTimeout(go, 2000))]);
   }
   if (name) {
-    $("[data-ticket-title]").textContent = `Sign in as ${name}?`;
-    $("[data-ticket-who]").textContent =
-      `This signs this browser in to ${name}'s Portal account. Continue only if that's you and you just pressed the button in Portal. If someone sent you this link, choose Not now. They could see what you do here.`;
-    $("[data-yes]").textContent = `Sign in as ${name}`;
+    $("[data-ticket-title]").textContent = t("acc.in.asWho", name);
+    $("[data-ticket-who]").textContent = t("acc.in.asWhoBody",
+      name,
+    );
+    $("[data-yes]").textContent = t("acc.in.as", name);
   }
   if (before && before.id === ticket.split(".")[0]) {
-    $("[data-ticket-title]").textContent = `You're already signed in as ${before.name}`;
-    $("[data-ticket-who]").textContent = "This link is for the same account.";
-    $("[data-yes]").textContent = "Continue";
+    $("[data-ticket-title]").textContent = t("acc.in.already", before.name);
+    $("[data-ticket-who]").textContent = t("acc.in.sameAccount");
+    $("[data-yes]").textContent = t("acc.in.continue");
     $("[data-no]").hidden = true;
   } else if (before) {
     const p = $("[data-now]");
-    p.textContent = `This browser is signed in as ${before.name} now. If you continue, that account is signed out.`;
+    p.textContent = t("acc.in.other", before.name);
     p.hidden = false;
   }
   show("ticket");
@@ -290,7 +307,10 @@ if (ticket) {
         done();
       } catch (err) {
         if (err.status === 410)
-          late("This link has expired", "A sign-in link works once, for one minute. You can sign in with a code instead.");
+          late(
+            t("acc.in.linkLate"),
+            t("acc.in.linkLateBody"),
+          );
         else down(err);
       }
     },

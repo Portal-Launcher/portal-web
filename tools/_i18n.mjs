@@ -254,6 +254,29 @@ export function wordsFor(L, strings, english) {
 // A string with what the page fills in for %1, %2 and so on.
 export const fill = (s, ...a) => s.replace(/%(\d)/g, (m, i) => String(a[i - 1] ?? m));
 
+// A script with its words in it: t("key") and plural("key", n) with the words themselves in place of the keys. The
+// words are HTML, for the pages; a script sets them as text, so &amp; and the like are read back into what they stand
+// for. The build and the tests of the scripts both use this.
+const unentity = (s) =>
+  s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&(quot|lt|gt|nbsp|amp);/g, (_, e) => ({ quot: '"', lt: "<", gt: ">", nbsp: "\u00a0", amp: "&" })[e]);
+export function speak(code, said, L, file) {
+  const say = (k) => {
+    if (!(k in said)) throw new Error(`${file} asks for words called ${k}, which i18n/${ENGLISH.code} does not have`);
+    return JSON.stringify(unentity(said[k]));
+  };
+  return code
+    .replace(/(?<![\w.$])t\(\s*"([\w.]+)"\s*(\)|,)/g, (_, k, end) => (end === ")" ? say(k) : `t(${say(k)},`))
+    .replace(/(?<![\w.$])plural\(\s*"([\w.]+)"\s*,/g, (_, k) => {
+      const other = say(`${k}.other`);
+      return `plural({${forms(L)
+        .map((f) => `${f}:${`${k}.${f}` in said ? say(`${k}.${f}`) : other}`)
+        .join(",")}},`;
+    });
+}
+
 // ---- what a translation is made of ----
 // The {{…}} tags of a page or article, each with its sign ({{#flag}}, {{/flag}} and {{flag}} are three different
 // tags), and where its links go, so a translation that lost or added one can be told so.

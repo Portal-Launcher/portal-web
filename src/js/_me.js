@@ -1,14 +1,14 @@
 // On every page: if this browser has signed in before, show whose account it is in the bar.
 import { hinted, me } from "./_api.js";
 import { face } from "./_face.js";
-import { t } from "./_say.js";
+import { at, t } from "./_say.js";
 export default function () {
   const link = document.querySelector("[data-me]");
   if (!link) return;
   // the name beside the picture, not the picture (which is a span too)
   const text = () => link.querySelector(":scope > span:not(.face)");
   const paint = (who) => {
-    link.href = "/account";
+    link.href = at("/account");
     // their own head where the sign-in arrow was; a new one if the account changed
     const old = link.querySelector("svg, .face");
     if (old && old.dataset.me !== who.id) {

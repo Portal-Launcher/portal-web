@@ -1,4 +1,5 @@
 import { Problem, shaped } from "./_api.js";
+import { t } from "./_say.js";
 
 // One sign-in with Microsoft, step by step, without anything that shows on the page. `api` speaks to Portal's service,
 // `here` to this site's own server. Three things can keep a person waiting, and each is told apart: Microsoft, who
@@ -32,7 +33,7 @@ export function microsoftSignIn({ api, here, now = Date.now }) {
     // `current` says the person has gone on to something else. Throws the Problem that ends this sign-in.
     async step({ current = () => true, signing = () => {} } = {}) {
       if (!proof) {
-        if (now() >= ms.expires) throw new Problem(410, "code_gone", "The Microsoft code ran out. Get a new one and try again.");
+        if (now() >= ms.expires) throw new Problem(410, "code_gone", t("acc.err.msRanOut"));
         if (now() - since > FRESH) {
           try {
             await ask();
@@ -61,7 +62,11 @@ export function microsoftSignIn({ api, here, now = Date.now }) {
       } catch (e) {
         if (passing(e) && now() - since < GOOD) return "portal";
         if (passing(e) || e.code === "old_challenge")
-          throw new Problem(410, "proof_late", "Microsoft signed you in, but Portal didn't answer in time. Get a new code and try again.");
+          throw new Problem(
+            410,
+            "proof_late",
+            t("acc.in.proofLate"),
+          );
         throw e;
       }
     },
@@ -70,11 +75,11 @@ export function microsoftSignIn({ api, here, now = Date.now }) {
 
 // The heading over a refusal: what happened, not always that Portal is away.
 export function titleOf(e) {
-  if (e.status === 429) return "Too many tries";
-  if (e.code === "no_account") return "No Portal account yet";
-  if (e.code === "old_page") return "This page is out of date";
-  if (e.code === "declined") return "Sign-in cancelled";
-  if (["microsoft", "xbox", "minecraft", "no_minecraft"].includes(e.code)) return "Microsoft sign-in didn't finish";
-  if (e.status === 0 || e.status >= 500) return "Couldn't reach Portal";
-  return "That didn't work";
+  if (e.status === 429) return t("acc.in.tooMany");
+  if (e.code === "no_account") return t("acc.in.noAccount");
+  if (e.code === "old_page") return t("acc.in.oldPage");
+  if (e.code === "declined") return t("acc.in.cancelled");
+  if (["microsoft", "xbox", "minecraft", "no_minecraft"].includes(e.code)) return t("acc.in.msUnfinished");
+  if (e.status === 0 || e.status >= 500) return t("acc.c.away");
+  return t("acc.in.notWorked");
 }

@@ -1,6 +1,7 @@
 // A list whose lines can be put in another order: by the handle at their side with a pointer or a finger, or with the up
 // and down arrow keys on it. `list` is an <ul> or <ol>, `all` the things it shows, one line each, in the same order.
 import { h, icon } from "./_dom.js";
+import { t } from "./_say.js";
 import grip from "../icons/grip-vertical.svg";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,11 +26,11 @@ export function sorting({ list, all, name, done }) {
     if (to < 0 || to >= all.length || to === from) return false;
     all.splice(to, 0, ...all.splice(from, 1));
     slide(held ? li : null, () => list.insertBefore(li, list.children[to + (to > from ? 1 : 0)] ?? null));
-    said.textContent = `${name(one)}, ${to + 1} of ${all.length}`;
+    said.textContent = t("acc.sort.place", name(one), to + 1, all.length);
     return true;
   };
   return (one, li) => {
-    const b = h("button", { class: "grip", type: "button", "aria-label": `Move ${name(one)}. Press the up or down arrow.` }, icon(grip));
+    const b = h("button", { class: "grip", type: "button", "aria-label": t("acc.sort.move", name(one)) }, icon(grip));
     b.addEventListener("keydown", (e) => {
       const by = { ArrowUp: -1, ArrowDown: 1 }[e.key];
       if (!by) return;

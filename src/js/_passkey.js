@@ -1,6 +1,7 @@
 // The browser's side of a passkey: turns what the service asks into the browser's own question, and the answer
 // into what the service checks (src/keys.ts in portal-api). Nothing here decides anything.
 import { api } from "./_api.js";
+import { t } from "./_say.js";
 
 const text = (buffer) =>
   btoa(String.fromCharCode(...new Uint8Array(buffer)))
@@ -14,10 +15,10 @@ export const canPasskey = () => typeof PublicKeyCredential === "function" && !!n
 // What the browser says when it did not work out, in words that lead somewhere.
 const reason = (e) => {
   if (e?.name === "NotAllowedError" || e?.name === "AbortError")
-    return new Error("The passkey was not confirmed. Try again when you are ready.");
-  if (e?.name === "InvalidStateError") return new Error("This device has a passkey for the admin page already.");
-  if (e?.name === "SecurityError") return new Error("Passkeys only work on portallauncher.com.");
-  if (e?.name === "NotSupportedError") return new Error("This device cannot make a passkey Portal can use. Try your phone or another PC.");
+    return new Error(t("acc.key.notConfirmed"));
+  if (e?.name === "InvalidStateError") return new Error(t("acc.key.hasOne"));
+  if (e?.name === "SecurityError") return new Error(t("acc.key.onlyHere"));
+  if (e?.name === "NotSupportedError") return new Error(t("acc.key.cannotMake"));
   return e;
 };
 const asked = async (run) => {
@@ -61,7 +62,7 @@ export async function addPasskey({ person, name, code, alone = false }) {
       publicKey: {
         challenge: bytes(q.challenge),
         rp: { id: q.site, name: "Portal Launcher" },
-        user: { id: bytes(q.person), name: person, displayName: `${person} (admin)` },
+        user: { id: bytes(q.person), name: person, displayName: t("acc.key.name", person) },
         pubKeyCredParams: q.algorithms.map((alg) => ({ type: "public-key", alg })),
         authenticatorSelection: { residentKey: "preferred", userVerification: "required" },
         attestation: "none",
@@ -71,7 +72,7 @@ export async function addPasskey({ person, name, code, alone = false }) {
     }),
   );
   const key = made.response.getPublicKey?.();
-  if (!key) throw new Error("This browser cannot hand over that kind of passkey. Try your phone or another browser.");
+  if (!key) throw new Error(t("acc.key.cannotHand"));
   return api("/admin/door/keys", {
     method: "POST",
     body: {

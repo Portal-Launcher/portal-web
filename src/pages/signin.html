@@ -1,5 +1,5 @@
-title: Sign in
-description: Sign in to your Portal account with Microsoft or the launcher.
+title: {{t.bar.signin}}
+description: {{t.acc.in.about}}
 css: app
 js: signin
 index: no
@@ -7,63 +7,63 @@ needs: accounts
 ---
 <div class="wrap gate">
 <section class="gate__card panel" data-gate>
-<div data-state="wait"><p class="gate__busy"><span class="spin" aria-hidden="true"></span>One moment</p></div>
+<div data-state="wait"><p class="gate__busy"><span class="spin" aria-hidden="true"></span>{{t.acc.c.moment}}</p></div>
 
 {{#config.microsoft}}
 <div data-state="choose" hidden>
-<h1 class="display display--s">Sign in to Portal</h1>
-<p class="muted">Your Portal account is your Minecraft account, so there is no password to make. Sign in with the Microsoft account you play Minecraft with, on any phone or computer.</p>
-<div class="gate__go gate__go--stack"><button class="btn btn--primary btn--lg" type="button" data-microsoft>Sign in with Microsoft</button><button class="btn btn--lg" type="button" data-launcher>Use a code from the launcher</button></div>
+<h1 class="display display--s">{{t.acc.in.title}}</h1>
+<p class="muted">{{t.acc.in.titleBody}}</p>
+<div class="gate__go gate__go--stack"><button class="btn btn--primary btn--lg" type="button" data-microsoft>{{t.acc.in.ms}}</button><button class="btn btn--lg" type="button" data-launcher>{{t.acc.in.launcher}}</button></div>
 </div>
 
 <div data-state="microsoft" hidden>
-<h1 class="display display--s">Sign in with Microsoft</h1>
+<h1 class="display display--s">{{t.acc.in.ms}}</h1>
 <ol class="gate__steps">
-<li>Open <a class="link" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer" data-ms-link>microsoft.com/link</a>.</li>
-<li>Type this code when it asks:</li>
+<li>{{t.acc.in.msOpen}}</li>
+<li>{{t.acc.in.type}}</li>
 </ol>
-<p class="gate__code"><span class="sr">Your code: </span><span data-ms-code></span></p>
-<div class="gate__go gate__go--tight"><a class="btn btn--primary" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">Open microsoft.com/link</a><button class="btn" type="button" data-ms-copy>Copy the code</button></div>
+<p class="gate__code"><span class="sr">{{t.acc.in.code}} </span><span data-ms-code></span></p>
+<div class="gate__go gate__go--tight"><a class="btn btn--primary" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">{{t.acc.in.msGo}}</a><button class="btn" type="button" data-ms-copy>{{t.acc.in.copy}}</button></div>
 <ol class="gate__steps" start="3">
-<li>Sign in with the Microsoft account you play Minecraft with, then come back to this page.</li>
+<li>{{t.acc.in.msThen}}</li>
 </ol>
-<p class="gate__busy"><span class="spin" aria-hidden="true"></span><span data-ms-left aria-live="off">Waiting for Microsoft</span></p>
-<p class="gate__alt"><button class="link" type="button" data-launcher>Use a code from the launcher instead</button></p>
+<p class="gate__busy"><span class="spin" aria-hidden="true"></span><span data-ms-left aria-live="off">{{t.acc.in.msWait}}</span></p>
+<p class="gate__alt"><button class="link" type="button" data-launcher>{{t.acc.in.launcherInstead}}</button></p>
 </div>
 {{/config.microsoft}}
 
 <div data-state="ticket" hidden>
-<h1 class="display display--s" data-ticket-title>Sign in to Portal in this browser?</h1>
-<p class="muted" data-ticket-who>The launcher on your PC sent you here. Continue only if you just pressed the button in Portal.</p>
+<h1 class="display display--s" data-ticket-title>{{t.acc.in.here}}</h1>
+<p class="muted" data-ticket-who>{{t.acc.in.hereBody}}</p>
 <p class="muted" data-now hidden></p>
-<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-yes>Sign in</button><a class="btn btn--lg" href="/" data-no>Not now</a></div>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-yes>{{t.bar.signin}}</button><a class="btn btn--lg" href="/" data-no>{{t.acc.in.notNow}}</a></div>
 </div>
 
 <div data-state="code" hidden>
-<h1 class="display display--s">Sign in with the launcher</h1>
-<p class="muted">Your Portal account is your Minecraft account, so there's no password to type.</p>
+<h1 class="display display--s">{{t.acc.in.withLauncher}}</h1>
+<p class="muted">{{t.acc.in.withLauncherBody}}</p>
 <ol class="gate__steps">
-<li>Open Portal Launcher on your PC.</li>
-<li>Choose <strong>Sign in to the website</strong> in your account menu.</li>
-<li>Type this code when it asks:</li>
+<li>{{t.acc.in.step1}}</li>
+<li>{{t.acc.in.step2}}</li>
+<li>{{t.acc.in.type}}</li>
 </ol>
-<p class="gate__code"><span class="sr">Your code: </span><span data-code></span></p>
-<p class="gate__busy"><span class="spin" aria-hidden="true"></span><span data-left aria-live="off">Waiting for the launcher</span></p>
-{{#config.microsoft}}<p class="gate__alt"><button class="link" type="button" data-microsoft>Not at your PC? Sign in with Microsoft</button></p>{{/config.microsoft}}
+<p class="gate__code"><span class="sr">{{t.acc.in.code}} </span><span data-code></span></p>
+<p class="gate__busy"><span class="spin" aria-hidden="true"></span><span data-left aria-live="off">{{t.acc.in.launcherWait}}</span></p>
+{{#config.microsoft}}<p class="gate__alt"><button class="link" type="button" data-microsoft>{{t.acc.in.notAtPc}}</button></p>{{/config.microsoft}}
 </div>
 
 <div data-state="late" hidden>
-<h1 class="display display--s" data-late-title>This link has expired</h1>
-<p class="muted" data-late-body>A sign-in link works once, for one minute. You can sign in with a code instead.</p>
-<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again>Get a new code</button></div>
+<h1 class="display display--s" data-late-title>{{t.acc.in.linkLate}}</h1>
+<p class="muted" data-late-body>{{t.acc.in.linkLateBody}}</p>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again>{{t.acc.in.newCode}}</button></div>
 </div>
 
 <div data-state="down" hidden>
-<h1 class="display display--s" data-down-title>Couldn't reach Portal</h1>
+<h1 class="display display--s" data-down-title>{{t.acc.c.away}}</h1>
 <p class="muted" data-down-body></p>
-<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again data-down-again>Try again</button></div>
+<div class="gate__go"><button class="btn btn--primary btn--lg" type="button" data-again data-down-again>{{t.acc.c.again}}</button></div>
 </div>
 </section>
-<p class="gate__foot">Don't have Portal yet? <a class="link" href="/download">Download it</a> · <a class="link" href="/privacy">What an account stores</a></p>
+<p class="gate__foot">{{t.acc.in.foot}}</p>
 </div>
-<noscript><div class="wrap"><p class="muted">Signing in needs JavaScript turned on.</p></div></noscript>
+<noscript><div class="wrap"><p class="muted">{{t.acc.in.noScript}}</p></div></noscript>
