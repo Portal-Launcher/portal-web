@@ -11,11 +11,12 @@ import { collections } from "./_account-collections.js";
 import { mine } from "./_account-reviews.js";
 import { meAt, meBar } from "./_me-bar.js";
 import { told } from "./_account-kit.js";
+import { t } from "./_say.js";
 
 const app = $("[data-app]");
 const who = await me(true).catch(stuck);
 meBar(who);
-const title = (text) => (document.title = `${text} - Portal Launcher`);
+const title = (text) => (document.title = t("title.short", text));
 
 const listeners = [];
 // whether the service has profiles is known once yours was asked for; until then nobody's name is a link
@@ -70,15 +71,15 @@ async function go(first = false) {
   if (moved && !part) scrollTo(0, 0);
   let doing;
   if (now === "friends") {
-    title("Friends");
+    title(t("acc.c.part.friends"));
     doing = social.follows();
   } else if (now === "reviews") {
-    title("Your reviews");
+    title(t("acc.rev.yours"));
     doing = revs.open();
   } else if (now === "collections") {
     doing = name === "collection" ? cols.one(id) : cols.open();
   } else if (now === "settings") {
-    title("Settings");
+    title(t("acc.nav.settings"));
     signedIn ??= set.open().catch(() => (signedIn = null));
     doing = signedIn;
     // a service from before profiles has nothing to choose
@@ -91,10 +92,10 @@ async function go(first = false) {
     if (part) $(`#${name}`).scrollIntoView({ block: "start" });
   } else if (else_) doing = page[else_](id, place || undefined);
   else if (name === "edit") {
-    title("Edit profile");
+    title(t("acc.pro.edit"));
     doing = page.edit();
   } else if (name === "as" && (id === "friend" || id === "everyone")) {
-    title("Your profile, seen by others");
+    title(t("acc.pro.seenTitle"));
     doing = page.self(id, place || undefined);
   } else {
     title(who.name);
