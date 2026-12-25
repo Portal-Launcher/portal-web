@@ -170,12 +170,14 @@ export function collections({ call, me, reload, counted }) {
           "p",
           { class: "cur__warn" },
           "It was taken down, and its maker cannot publish it. ",
-          act(
-            "Let it be published again",
-            null,
-            async () => (await call(`/admin/collections/${id}`, { method: "PATCH", body: { what: "allow" } }), reload()),
-            "link",
-          ),
+          has.mayAllow === false
+            ? "Only the owner can let it be published again."
+            : act(
+                "Let it be published again",
+                null,
+                async () => (await call(`/admin/collections/${id}`, { method: "PATCH", body: { what: "allow" } }), reload()),
+                "link",
+              ),
         )
       : has?.hidden
         ? h(
