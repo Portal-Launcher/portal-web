@@ -50,7 +50,7 @@ With an account already on this PC, you can still play:
 
 Offline play needs an account that owns the game already on this PC, and is for playing alone. Servers that check accounts will not let you in.
 
-## The sign-in went stale
+## Your sign-in expired
 
 In **Settings**, under **Account**, the account shows **Sign-in expired**, and **Play** says **Sign in again**. Press **Sign in again** and do the code step once more.
 

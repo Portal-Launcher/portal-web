@@ -8,7 +8,7 @@ needs: year
 <div class="me" data-app aria-busy="true">
 {{> me-bar}}
 <div class="wrap">
-<p class="app__wait gate__busy"><span class="spin" aria-hidden="true"></span>Counting</p>
+<p class="app__wait gate__busy"><span class="spin" aria-hidden="true"></span>Loading</p>
 
 <section class="off" data-view="off" hidden>
 <h1 class="display display--m">Your year in Minecraft</h1>
@@ -19,14 +19,14 @@ needs: year
 <li>Whether a session ended in a crash.</li>
 <li>The counters Minecraft keeps for each world: blocks mined, distance walked, and the rest.</li>
 </ul>
-<p class="muted gap">You and Portal's admin can see them, and the admin's looks are written to a log. Turn them off again at any time, and delete what was gathered.</p>
+<p class="muted gap">You and Portal's admin can see them. When the admin opens them, it's logged. Turn them off again at any time, and delete what was gathered.</p>
 <div class="card__go"><button class="btn btn--primary btn--lg" type="button" data-on>Turn statistics on</button><a class="btn btn--lg" href="/account">Back to your account</a></div>
 <p class="note-line" data-off-note role="status"></p>
 </section>
 
 <section class="off" data-view="none" hidden>
 <h1 class="display display--m">Nothing to show yet</h1>
-<p class="lead gap">Statistics are on. Play something from Portal, and your year starts filling in here.</p>
+<p class="lead gap">Statistics are on. Play Minecraft from Portal to see your year here.</p>
 <div class="card__go"><a class="btn btn--lg" href="/account">Back to your account</a><button class="btn btn--lg" type="button" data-stop>Turn statistics off</button></div>
 </section>
 
@@ -40,7 +40,7 @@ needs: year
 <dl class="heroes">
 <div class="hero-n"><dt>{{icon clock}}Time played</dt><dd data-n="hours"></dd><dd class="note" data-n="hours-note"></dd></div>
 <div class="hero-n"><dt>{{icon play}}Sessions</dt><dd data-n="plays"></dd><dd class="note" data-n="plays-note"></dd></div>
-<div class="hero-n"><dt>{{icon timer}}Longest sitting</dt><dd data-n="longest"></dd><dd class="note" data-n="longest-note"></dd></div>
+<div class="hero-n"><dt>{{icon timer}}Longest session</dt><dd data-n="longest"></dd><dd class="note" data-n="longest-note"></dd></div>
 <div class="hero-n"><dt>{{icon flame}}Longest streak</dt><dd data-n="streak"></dd><dd class="note" data-n="streak-note"></dd></div>
 </dl>
 
@@ -55,7 +55,7 @@ needs: year
 
 <section class="card gap" aria-labelledby="h-keep">
 <h2 id="h-keep">Statistics are on</h2>
-<p>You and Portal's admin can see this page, and the admin's looks are written to a log. Turning them off stops the counting. Deleting removes everything gathered so far, for every year.</p>
+<p>You and Portal's admin can see this page. When the admin opens it, it's logged. Turning statistics off stops the recording. Deleting removes them for every year.</p>
 <div class="card__go"><button class="btn" type="button" data-stop>Turn statistics off</button><button class="btn btn--danger" type="button" data-wipe>{{icon trash-2}}Delete my statistics</button></div>
 <p class="note-line" data-keep-note role="status"></p>
 </section>

@@ -32,7 +32,7 @@ The helper asks the server for your statistics the same way the game's Statistic
 
 Realms are not counted yet.
 
-To leave the helper out of one instance, turn on **No Portal agent** in that instance's settings. With statistics off, it is left out of every instance.
+To leave the helper out of one instance, turn on **Start without the Portal agent** in that instance's settings. With statistics off, it is left out of every instance.
 
 ## Turn it off or on
 

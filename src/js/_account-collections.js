@@ -66,7 +66,7 @@ export function gallery(all, { href, hint = "Search by name or curator" }) {
               note: !one.out || one.hidden || one.off ? standing(one) : null,
             }),
           )
-        : [h("p", { class: "empty" }, q || kind || now ? "Nothing like that here." : "Nothing here yet.")]),
+        : [h("p", { class: "empty" }, q || kind || now ? "No results." : "Nothing here yet.")]),
     );
     foot.replaceChildren(...(list.length > most ? [act("Show more", null, () => ((most += step), show()))] : []));
   };
@@ -284,11 +284,11 @@ export function collections(box, { api, me, note, title }) {
         const sent = await complain({
           title: "Report this collection?",
           shown: h("blockquote", { class: "reported", dir: "auto" }, [got.title, got.text].filter(Boolean).join("\n")),
-          after: h("p", {}, "Portal's team looks at its name, its words and its cover. Its maker is not told who reported it."),
+          after: h("p", {}, "Portal staff check its name, text and cover. The person who made it isn't told who reported it."),
           send: (why) => api(`/collections/${got.id}/report`, { method: "POST", body: { why } }),
           back: wrong,
         });
-        if (sent) note("Thank you. Portal's team will look at it.");
+        if (sent) note("Report sent. Thank you.");
       },
       "btn btn--sm btn--ghost",
     );

@@ -4,7 +4,7 @@ section: Mods and packs
 description: Save a Minecraft instance with its worlds as one file, move it to another PC, and open a .mrpack, CurseForge zip, link or share code in Portal.
 keywords: export, import, mrpack, modrinth pack, curseforge zip, share code, pack file, backup an instance, move to another pc, new computer, send a modpack, link
 ---
-An instance can be saved as a single file, and a pack file can be turned back into an instance. Use this to move to a new PC, to keep a copy, or to hand a pack to somebody who is not in your [shared pack](/help/share-a-pack).
+An instance can be saved as a single file, and a pack file can be turned back into an instance. Use this to move to a new PC, to keep a copy, or to give a pack to someone who isn't in your [shared pack](/help/share-a-pack).
 
 ## Export an instance
 
@@ -31,7 +31,7 @@ From the instance's own page, **Also include** has three boxes:
 
 Logs, crash reports and caches are always left out.
 
-> A pack file with your worlds in it can be large, and whoever gets it gets your worlds too. Leave **Worlds and their backups** cleared when you only want to pass on the mods.
+> A pack file with your worlds in it can be large, and anyone you send it to gets your worlds too. Leave **Worlds and their backups** cleared when you only want to pass on the mods.
 
 ## Import a pack file
 

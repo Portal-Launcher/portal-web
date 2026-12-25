@@ -30,7 +30,7 @@ Choose **Duplicate**, give the copy a name, and decide two things:
 - **Copy the worlds and screenshots too**
 - **Keep the playtime count**
 
-A copy is a good way to try a risky change. Break the copy, and the original is as you left it.
+A copy is a good way to try a risky change. If the copy breaks, the original isn't affected.
 
 ## Change the Minecraft version or the mod loader
 
@@ -42,15 +42,15 @@ Your mods are not changed by this. After a move to another version, the instance
 
 > Worlds opened in a newer Minecraft cannot go back to an older one. [Back them up](/help/worlds-and-backups) before you change the version.
 
-**Always move to the newest Minecraft**, in the same place, makes Portal look for a newer Minecraft before each launch and move the instance to it. Mods are not updated along with it, so it suits instances without mods.
+**Always update to the newest Minecraft**, in the same place, makes Portal look for a newer Minecraft before each launch and move the instance to it. Mods are not updated along with it, so it suits instances without mods.
 
 ## Delete
 
 Choose **Delete**. The instance goes to the Windows recycle bin, and Portal offers **Undo** right away. When you delete several, one Undo brings them all back.
 
-If the recycle bin cannot take it, Portal asks before deleting it for good. **Keep it** backs out.
+If the recycle bin cannot take it, Portal asks before deleting it permanently. **Cancel** keeps it.
 
-## Put one away without deleting it
+## Archive an instance
 
 **Settings**, then **Storage**, can **Archive** an instance. It is packed into one file and leaves your library, and **Restore** brings it back as it was. The same page lists instances you have not played in months.
 

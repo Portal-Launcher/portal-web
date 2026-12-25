@@ -22,7 +22,7 @@ Press **Push update** on the instance's Overview, or open **Shared**, which is w
 
 ![The window for a shared pack on its Update tab, listing three changes since version 14, with a box for a note and a Push update to 4 members button.](p-share)
 
-## What goes across
+## What is shared
 
 - Mods, at the exact versions you have.
 - Your config files, if you turn on **Share config files**.
@@ -34,7 +34,7 @@ Mods you have switched off are left out.
 
 ## Optional mods
 
-Some mods are a matter of taste: a minimap, shaders. Mark them **Optional** in the list you see when you first share the pack. A member can turn those off and still get every other update. If an optional mod they turned off is updated, it stays off.
+Not everyone wants every mod, such as a minimap or shaders. Mark them **Optional** in the list you see when you first share the pack. A member can turn those off and still get every other update. If an optional mod they turned off is updated, it stays off.
 
 ## Members
 

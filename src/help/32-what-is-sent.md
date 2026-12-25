@@ -15,7 +15,6 @@ The tables below are everything the launcher contacts.
 | Who | Address | What for |
 |---|---|---|
 | Prism Launcher's servers | `meta.prismlauncher.org` | The lists of Minecraft, mod loader and Java versions. |
-| Prism Launcher's servers | `i18n.prismlauncher.org` | The list of translations, each time Portal starts. |
 | GitHub | `api.github.com`, `github.com` | Checking for a new version of Portal, and downloading it. |
 | Modrinth | `api.modrinth.com`, `cdn.modrinth.com` | Searching and downloading mods and packs, and asking which of your mods have updates. |
 | CurseForge | `api.curseforge.com`, `edge.forgecdn.net`, `mediafilez.forgecdn.net` | The same, for CurseForge. |
@@ -93,7 +92,7 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | Friends | Your friends, requests and blocks. Invites are kept for 30 minutes, and invites to a pack for 7 days. |
 | What friends see | Whether you are online and what you are playing, unless you turn off **Show friends what I'm doing**. |
 | An open world | That a world is open and who is joining it, only while it is open. Portal holds no address for it, and the game itself does not pass through Portal. |
-{{#config.sharedWorlds}}| Worlds you keep going together | Its name and Minecraft version, who may play or carry it on, who has it open, and who made the last 200 saves and when. Which PCs have a copy, as random words. Never the world. See [Keep a world going together](/help/shared-worlds). |
+{{#config.sharedWorlds}}| Shared worlds | Its name and Minecraft version, who can join or host it, who has it open, and who made the last 200 saves and when. Which PCs have a copy, as random words. Never the world. See [Share a world](/help/shared-worlds). |
 {{/config.sharedWorlds}}| What you sync | The settings and lists you choose to keep in step between PCs. |
 | Modrinth | If you connect it: your Modrinth ID and name. The sign-in is used once to ask Modrinth whose it is, and is not kept. If you ask for the Creator badge, Portal looks at what you have published there that everybody can see, and how often it was downloaded. |
 | Reviews | What you answered, your words, who may read them, how long you had played and on which version. An answer nobody may read is kept too, because it counts in the rating. Who you marked as helpful or reported is kept, and not shown to others. |
@@ -102,9 +101,9 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 | Accounts you connected | For your profile, only if you connect them: the site, your name there and the number the site knows you by. If you connect Discord, also the checked accounts you linked there. The sign-in is used once, to ask whose account it is, and is not kept. For Twitch and Bluesky, Portal also asks the site whether the account is verified: when you connect it, and about once a week after that. |
 | Your lifetime record | While play statistics are on, also when you sync nothing: your hours for each month and each instance, the hours and counters of each world, your firsts, and two totals for each PC: how long you were at the keyboard and how long away. It keeps your lifetime hours right between PCs. No other player sees it, and it goes when you delete your statistics. |
 | Skins on your profile | Which skin you wore from which day, noted only while you show your skins to somebody, and older ones you added. Portal keeps the name Mojang gave the picture, never the picture itself. |
-| Guest books | The lines you wrote and the lines on your page, with the day and who wrote them. |
-| Up for a game | That you are, with which pack, and who is in. For up to 12 hours. |
+| Comments | The comments you wrote and the ones on your profile, with the day and who wrote them. |
 | People | Who you follow and who follows you. |
+| Players you look up | When you open the profile of any Minecraft player while signed in, Portal gets that player's name, skin and cape as Mojang signed them, to keep a history of what changed. It is not kept who looked. Your own history is part of your profile, and you choose who sees it. |
 | Reports | If you report what somebody wrote or a skin: what it was, why, and that it was you. The person is not told. |
 {{^release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, how it ended, the public servers you joined and the friends you played with, Minecraft's own counts from your worlds and servers, which Portal features you use and what kind of PC you have. Also how long the game took to start, how much memory and which Java it was given, how many screenshots you took and how many other people were in a session. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. For a crash: its exit code, the mod the crash report blamed and whether Fix it worked. Never world names, seeds, coordinates or chat. See [Play statistics](/help/play-statistics). |
 {{/release.asksHelp}}{{#release.asksHelp}}| Play statistics | On for a new account until you turn them off: each session, when and for how long, the pack and its mods, the public servers you joined and the friends you played with, and Minecraft's own counts from your worlds and servers. Also how long the game took to start and how many screenshots you took. For each instance: its Minecraft version, loader, mods, how many resource and shader packs it has, and the shader that is on. Never world names, seeds, coordinates or chat. See [Play statistics](/help/play-statistics). |

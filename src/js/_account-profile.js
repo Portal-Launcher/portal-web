@@ -39,8 +39,8 @@ const wrote = (p) =>
 function about(p, self) {
   const n = p.counts ?? {},
     one = (key, word, many, href) =>
-      // nobody yet says nothing about anybody
-      !n[key]
+      // friends are not in it while this player keeps them private
+      n[key] === undefined
         ? null
         : h(
             self ? "a" : "span",
@@ -61,12 +61,12 @@ function about(p, self) {
               "span",
               { class: "about__fact" },
               icon(pin),
-              h("span", { class: "sr" }, "Where they are: "),
+              h("span", { class: "sr" }, "Location: "),
               h("span", { dir: "auto" }, p.place),
             )
           : null,
         p.joined ? h("span", { class: "about__fact" }, icon(since), `On Portal since ${monthOf(p.joined)}`) : null,
-        likes.length ? h("span", { class: "about__fact" }, icon(boxed), `Into ${list(likes)}`) : null,
+        likes.length ? h("span", { class: "about__fact" }, icon(boxed), `Likes ${list(likes)}`) : null,
       ],
       linksOf(p.links).map((l) =>
         h(
@@ -130,7 +130,7 @@ function life(p, { self, go }) {
   const parts = hours && split(hours, !self && p.relation === "none"),
     dated = Object.keys(hours?.years ?? {});
   return part(
-    "A life in Minecraft",
+    "Statistics",
     h(
       "div",
       { class: "lives" },
@@ -216,7 +216,7 @@ function known(p, { self }) {
     all = (p.best ?? []).map((b) => trait(b.key, b.n, used)).filter(Boolean);
   if (!all.length) return null;
   return part(
-    self ? "What you are known for" : "What they are known for",
+    self ? "Your top statistics" : "Top statistics",
     h(
       "ul",
       { class: "known" },
@@ -240,13 +240,13 @@ function ahead(a, b, key, them) {
     [most, least] = [Math.max(a, b), Math.min(a, b)];
   if (!least) return `Only ${a > b ? "you" : them}`;
   const r = most / least;
-  if (even(a, b)) return "Neck and neck";
+  if (even(a, b)) return "Almost the same";
   if (r < 1.95) return `${who}, by ${Math.round((r - 1) * 100)}%`;
   return `${who}, ${r < 10 ? (Math.round(r * 10) / 10).toLocaleString() : count(r)} times as ${FAR.has(key) ? "far" : key === "hours" ? "long" : "many"}`;
 }
 /** Who was there first, and by how long. `ms` is above nothing where it was you. */
 function sooner(ms, same, them) {
-  if (same) return "On the very same day";
+  if (same) return "On the same day";
   const days = Math.max(1, Math.round(Math.abs(ms) / 864e5)),
     [n, what] = days < 60 ? [days, "day"] : days < 730 ? [Math.round(days / 30.4), "month"] : [Math.round(days / 365.25), "year"];
   return `${ms > 0 ? "You" : them}, ${n} ${what}${n === 1 ? "" : "s"} earlier`;
@@ -433,13 +433,13 @@ export function profiles(box, use) {
       },
     ));
   /** Your page as others see it, one press from the settings that decide it. */
-  const views = { friend: "A friend", everyone: "Anybody else" };
+  const views = { friend: "A friend", everyone: "Everyone else" };
   const seenAs = (as) =>
     h(
       "div",
       { class: "seeas" },
       h("a", { class: "pro__back", href: "#visibility" }, icon(back), "Settings"),
-      h("span", {}, "Your profile, seen by"),
+      h("span", {}, "View your profile as"),
       h(
         "nav",
         { class: "yeartabs", "aria-label": "Seen by" },
@@ -608,14 +608,14 @@ export function profiles(box, use) {
       goesBy(p),
       wordsIn(p),
       you && !wrote(p) && !mine.muted
-        ? h("p", { class: "front__sub" }, "Say who you are: a name, a few lines, where people find you.")
+        ? h("p", { class: "front__sub" }, "Add a description, a location and links to your accounts.")
         : null,
       you ? h("div", { class: "front__acts" }, h("a", { class: "btn btn--lg", href: "#edit" }, icon(pencil), "Edit profile")) : null,
       you && mine.wordsHidden
         ? h(
             "p",
             { class: "front__note" },
-            "What you wrote about yourself is hidden from everybody else: several people reported it, and Portal has not looked at it yet.",
+            "Your profile text is hidden from others because several people reported it. Portal staff will check it.",
           )
         : null,
       you && mine.muted ? h("p", { class: "front__note" }, "You can't write on your profile at the moment.") : null,
@@ -625,8 +625,8 @@ export function profiles(box, use) {
     if (shut)
       return body.replaceChildren(
         nothing(
-          as === "friend" ? "Your friends see nothing here" : "Anybody else sees nothing here",
-          "Not even that you have a profile. Your name and your skin are public in Minecraft itself.",
+          as === "friend" ? "Your friends can't see your profile" : "Other people can't see your profile",
+          "They can't tell that you have a profile. Your name and skin are always public in Minecraft.",
         ),
       );
     const u = { self: true, as, figure: () => figures[0] },
@@ -646,7 +646,7 @@ export function profiles(box, use) {
         you || got.length || hasWardrobe(p)
           ? null
           : nothing(
-              `${as === "friend" ? "A friend" : "Anybody else"} sees your name${p.badges?.length ? " and your badges" : ""}, and nothing more`,
+              `${as === "friend" ? "Friends" : "Other people"} only see your name${p.badges?.length ? " and your badges" : ""}`,
             );
       return { first, last: [], bare };
     };
@@ -679,7 +679,7 @@ export function profiles(box, use) {
           top.show(
             { ...mine.profile, pins: { ...mine.profile.pins, pack: d.pack || undefined, scene: d.scene } },
             goesBy(d),
-            wordsIn(d) ?? h("p", { class: "front__sub" }, "Your description stands here."),
+            wordsIn(d) ?? h("p", { class: "front__sub" }, "Your description"),
           ),
         save: async (change) => (mine = await api("/people/me", { method: "PATCH", body: change })),
         done: () => (location.hash = "profile"),
@@ -703,12 +703,12 @@ export function profiles(box, use) {
       );
     return me.prefs.stats
       ? nothing(
-          "Your life in Minecraft starts here",
-          "Play something from Portal. Your hours, your packs and your first times show up on this page.",
+          "No statistics yet",
+          "Play Minecraft from Portal to see your hours, packs and first times here.",
         )
       : nothing(
           "Play statistics are off",
-          "Your hours, your first times and what you are known for come from them. ",
+          "Your hours, first times and top statistics come from them. ",
           h("a", { class: "link", href: "#settings" }, "Turn them on in Settings"),
         );
   }
@@ -746,7 +746,7 @@ export function profiles(box, use) {
     box.replaceChildren(up, top.el, body);
     if (p.shown === false) {
       top.show(null, h("div", { class: "front__acts" }, menu(one, friend, null)));
-      return void body.replaceChildren(nothing("There is nothing to see here", "They keep their profile to themselves, or have none."));
+      return void body.replaceChildren(nothing("No profile to show", "This player has a private profile or doesn't use Portal."));
     }
     const doing = friend && near?.state && near.state !== "offline" ? use.say(near) : null;
     const act = (label, run, cls = "btn btn--lg") => {
@@ -797,7 +797,7 @@ export function profiles(box, use) {
     const front = () => {
       const got = [life(p, u), played(p, { ...u, few: 3 })].filter(Boolean);
       const first = [about(whole, false), ...got],
-        bare = got.length || hasWardrobe(p) ? null : nothing(`${one.name} shows nothing more`);
+        bare = got.length || hasWardrobe(p) ? null : nothing("Nothing else to show");
       const last = [
         p.friends?.length
           ? part(
@@ -820,7 +820,7 @@ export function profiles(box, use) {
     const t = ++turn,
       up = home(`#person/${id}`, nearOf(id)?.name ?? "Back");
     clear();
-    box.replaceChildren(up, h("p", { class: "empty" }, "Putting you side by side"));
+    box.replaceChildren(up, h("p", { class: "empty" }, "Loading the comparison"));
     let two;
     try {
       two = await api(`/compares/${id}`);
@@ -858,7 +858,7 @@ export function profiles(box, use) {
         said.replaceChildren(
           ...(got.rows.length
             ? [h("b", {}, `You are ahead in ${count(got.mine)}, ${b.name} in ${count(got.theirs)}.`)]
-            : ["There is nothing both of you show each other yet."]),
+            : ["There's nothing to compare yet."]),
         );
         out.replaceChildren(...got.rows.map(tile(two)));
       };
@@ -883,7 +883,7 @@ export function profiles(box, use) {
       ),
       h("div", { class: "duo__bar" }, said, both.length ? pick : null),
       out,
-      h("p", { class: "duo__end" }, "What either of you hides from friends is not here."),
+      h("p", { class: "duo__end" }, "Statistics that either of you hides from friends aren't shown."),
     );
     show("");
   }
@@ -905,7 +905,7 @@ export function profiles(box, use) {
         item("Copy link to this profile", async () => {
           await navigator.clipboard.writeText(`${location.origin}/player/${one.id}`);
           top.closest("details").open = false;
-          use.note("Copied. Whoever opens it signs in to Portal first.");
+          use.note("Link copied. People need to sign in to Portal to open it.");
         }),
         friend ? item("Remove friend", async () => (await use.remove(one, top)) && person(one.id)) : null,
         p && wrote(p) ? item("Report what they wrote", () => report(one, p, top)) : null,
@@ -917,11 +917,11 @@ export function profiles(box, use) {
     const sent = await complain({
       title: `Report what ${one.name} wrote?`,
       shown: h("blockquote", { class: "reported", dir: "auto" }, wrote(p)),
-      after: `The owner of Portal reads every report. ${p.name} is not told about it.`,
+      after: `Portal staff check every report. ${p.name} isn't told.`,
       back: top,
       send: (why) => api(`/people/${one.id}/report`, { method: "POST", body: { why, version: p.version, words: p.words ?? "" } }),
     });
-    if (sent) use.note("Thank you. The report is with Portal.");
+    if (sent) use.note("Report sent. Thank you.");
   }
   return {
     self,

@@ -60,7 +60,7 @@ export function badges({ call, changed }) {
               u.suspended ? h("small", { class: "is-bad" }, "Suspended") : null,
             ),
           ),
-          written("Everybody who looks at their profile will see the badge and trust them for it."),
+          written("Everyone who opens their profile will see the badge and trust them because of it."),
         ],
         yes: "Yes, give it",
       }))
@@ -75,9 +75,9 @@ export function badges({ call, changed }) {
         title: `Remove ${nameOf(badge.id)} from ${u.name || "somebody who left"}?`,
         body: written(
           {
-            rule: "They stay without it, also if their account is old enough for it.",
+            rule: "They won't get it again, even if their account is old enough.",
             checked: "They can't get it back by asking again.",
-          }[badge.how] ?? "It goes from their profile at once.",
+          }[badge.how] ?? "It's removed from their profile right away.",
         ),
         yes: "Remove it",
         danger: true,

@@ -13,7 +13,7 @@ const WHYS = {
   pretending: "Pretends to be somebody else",
   other: "Something else",
 };
-const DONE = { kept: "Kept", cleared: "Text removed", muted: "Writer stopped", closed: "Closed, the text was gone" };
+const DONE = { kept: "Kept", cleared: "Text removed", muted: "Posting turned off", closed: "Closed, the text was gone" };
 const BEFORE = {
   kept: "kept",
   cleared: "removed",
@@ -37,8 +37,8 @@ const ABOUT = {
     "Somebody who tried new versions first and said what broke. Whoever has it can choose early versions of Portal in the launcher's settings.",
   lock: "Somebody who found a weak spot and told only you, so it could be fixed.",
 };
-// what was decided about a skin or a line in a guest book
-const SOCIAL_DONE = { kept: "Kept", removed: "Removed", muted: "Writer stopped", barred: "Taken off every profile" };
+// what was decided about a skin or a comment
+const SOCIAL_DONE = { kept: "Kept", removed: "Removed", muted: "Posting turned off", barred: "Removed from every profile" };
 const VIEWS = ["decided", "social", "badges"];
 const written = (text) => `${text} This is written to the log.`;
 const wrongLine = () => h("p", { class: "note-line is-bad", role: "alert" });
@@ -63,7 +63,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         "Profiles",
         [
           ["#profiles", "Waiting", waiting || null],
-          ["#profiles/social", "Skins and guest books", others || null],
+          ["#profiles/social", "Skins and comments", others || null],
           ["#profiles/decided", "Decided"],
           ["#profiles/badges", "Badges"],
         ],
@@ -82,7 +82,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     ((others = n), mark_());
     return {
       n,
-      words: `${count(n)} ${n === 1 ? "skin or guest book line was" : "skins or guest book lines were"} reported.`,
+      words: `${count(n)} ${n === 1 ? "skin or comment was" : "skins or comments were"} reported.`,
       href: "#profiles/social",
       go: "Look at them",
     };
@@ -98,7 +98,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         ? h(
             "p",
             { class: "bit__about" },
-            "A line is hidden once three people report it, or at once when it is in the reporter's own book. A skin is taken from every profile at once, also from players who wear it later.",
+            "A comment is hidden once three people report it, or right away if it's on the reporter's own profile. Removing a skin removes it from every profile, including players who wear it later.",
           )
         : null,
       open.length
@@ -111,7 +111,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             "div",
             { class: "notyet" },
             h("h2", {}, "Nothing is waiting"),
-            h("p", {}, "When somebody reports a skin or a line in a guest book, you decide about it here."),
+            h("p", {}, "Reported skins and comments show up here."),
           ),
       done.length ? h("h2", { class: "bg__off" }, "Decided") : null,
       done.length
@@ -163,7 +163,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             {},
             skin
               ? "A skin on their profile."
-              : `In the guest book of ${one.page.name || "somebody who left"}.${one.gone ? " It is gone now." : ""}`,
+              : `A comment on the profile of ${one.page.name || "a deleted account"}.${one.gone ? " It has been deleted." : ""}`,
           ),
           skin ? null : h("blockquote", { class: "as-written" }, one.words),
           h(
@@ -191,33 +191,33 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
                   ? one.state === "barred"
                     ? null
                     : press(
-                        "Take it off every profile",
+                        "Remove from every profile",
                         decide("bar", {
-                          title: "Take this skin off every profile?",
+                          title: "Remove this skin from every profile?",
                           body: written("It shows on nobody's profile any more. In Minecraft itself nothing changes."),
-                          yes: "Take it off",
+                          yes: "Remove",
                         }),
                       )
                   : one.gone
                     ? null
                     : press(
-                        "Remove the line",
+                        "Delete the comment",
                         decide("remove", {
-                          title: "Remove this line?",
-                          body: written("It goes from the guest book for good."),
-                          yes: "Remove the line",
+                          title: "Delete this comment?",
+                          body: written("This can't be undone."),
+                          yes: "Delete the comment",
                         }),
                       ),
                 skin
                   ? null
                   : press(
-                      "Stop them from writing",
+                      "Turn off posting",
                       decide("mute", {
-                        title: `Stop ${by} from writing?`,
+                        title: `Turn off posting for ${by}?`,
                         body: written(
-                          "Every line they left in any guest book goes, and they can't write on their profile, in guest books or reviews until you let them.",
+                          "All their comments are deleted, and they can't comment, write reviews or change the text on their profile until you allow it.",
                         ),
-                        yes: "Stop them",
+                        yes: "Turn off posting",
                       }),
                       "btn btn--sm btn--quiet",
                     ),

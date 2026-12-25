@@ -22,14 +22,14 @@ const draftOf = ({ profile: p, pins }) => ({
   scene: SCENES.includes(pins?.scene) ? pins.scene : "",
 });
 const SAID = {
-  as: "the name you go by",
+  as: "your nickname",
   pronouns: "your pronouns",
   words: "your description",
   place: "your location",
   likes: "what you like to do",
   links: "your links",
-  pack: "the picture behind you",
-  scene: "the picture behind you",
+  pack: "your background",
+  scene: "your background",
 };
 // Kept while you look at another part of the page, with what it was begun from: only what you changed yourself is yours to send.
 let unsaved = null;
@@ -65,7 +65,7 @@ export function editor({ mine, show, again, save, done }) {
 
   const warn = (keys) => {
     said.className = "note-line is-bad";
-    said.textContent = `You also changed ${new Intl.ListFormat("en").format([...new Set(keys.map((k) => SAID[k]))])} somewhere else since. Save puts what is here in its place.`;
+    said.textContent = `You also changed ${new Intl.ListFormat("en").format([...new Set(keys.map((k) => SAID[k]))])} somewhere else. Saving here replaces that change.`;
   };
   const group = (title, about, ...kids) =>
     h("section", { class: "set__part" }, h("div", {}, h("h2", {}, title), about ? h("p", {}, about) : null), h("div", {}, ...kids));
@@ -180,11 +180,11 @@ export function editor({ mine, show, again, save, done }) {
     "form",
     { class: "ed", novalidate: true },
     shut
-      ? h("p", { class: "ed__shut" }, "You can't write on your profile at the moment. What you like and the picture can still be changed.")
+      ? h("p", { class: "ed__shut" }, "You can't edit your profile text right now. You can still change what you like to do and your background.")
       : null,
     group(
       "About you",
-      "Your Minecraft name always stands above it.",
+      "Your Minecraft name is always shown above it.",
       h("div", { class: "ed__two" }, line("as", "Name you go by", 24, "Robin"), line("pronouns", "Pronouns", 20, "they/them")),
       labelled("Description", words, left),
       line("place", "Location", 40, "A city, a country or a server"),
@@ -198,10 +198,10 @@ export function editor({ mine, show, again, save, done }) {
         likes.map(([, b]) => b),
       ),
     ),
-    group("Links", "Accounts you signed in to, so everybody knows they are really yours.", links.el),
+    group("Links", "Accounts you signed in to, so people know they're yours.", links.el),
     group(
-      "The picture behind you",
-      own.length ? "From the packs you play most, or a place Portal painted." : "A place Portal painted.",
+      "Background",
+      own.length ? "Artwork from a pack you play, or one of Portal's scenes." : "One of Portal's scenes.",
       behind,
     ),
     h("div", { class: "ed__bar" }, said, no, ok),

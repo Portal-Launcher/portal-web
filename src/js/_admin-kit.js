@@ -56,7 +56,7 @@ const ENDED = {
   "-1073741819": "Java, a driver or a mod's own code broke",
   "-1073740791": "Java or the graphics driver stopped itself",
   "-1073740940": "Something damaged the game's memory",
-  "-1073741571": "Something in the game went round in circles",
+  "-1073741571": "The game crashed with a stack overflow",
   "-1073741801": "Windows had no memory left",
   "-1073741502": "A part of Windows or a driver did not start",
   "-1073741510": "It was closed from outside the game",

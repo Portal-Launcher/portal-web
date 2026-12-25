@@ -65,7 +65,7 @@ Portal asks a few things the first time it opens:
 {{/release.appimage}}
 On Windows, paste either into the address bar of File Explorer to open it. To keep instances on another drive, see [Move your instances and data](/help/folders).
 
-## No installer, please
+## Without the installer
 
 [Download the zip]({{release.zip.url}}) instead, unzip it anywhere, and run `portallauncher.exe`. Nothing is added to the Start menu. Your instances and settings still go to `%APPDATA%\PortalLauncher`, the same as with the installer.
 

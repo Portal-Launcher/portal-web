@@ -8,7 +8,7 @@ export class Problem extends Error {
     this.code = code;
   }
 }
-const unread = () => new Problem(502, "bad_answer", "Portal gave an answer this page can't read. Try again in a moment.");
+const unread = () => new Problem(502, "bad_answer", "Something went wrong. Try again in a minute.");
 // Checks that an answer has what the page is about to use: "name" (anything), "name:list", "name:text", "name:number".
 export function shaped(o, ...keys) {
   for (const k of keys) {
