@@ -926,11 +926,7 @@ export function profiles(box, use) {
         b.addEventListener("click", hold(b, run));
         return b;
       };
-    return h(
-      "details",
-      { class: "more more--up" },
-      top,
-      h(
+    const list = h(
         "div",
         { class: "more__menu" },
         item(t("acc.pro.copy"), async () => {
@@ -942,7 +938,14 @@ export function profiles(box, use) {
         p && wrote(p) && !isStaff(p) ? item(t("acc.pro.report"), () => report(one, p, top)) : null,
         item(t("acc.friends.block"), async () => (await use.block(one, top)) && (location.hash = "#friends")),
       ),
-    );
+      box = h("details", { class: "more more--up" }, top, list);
+    // it opens to the right; where the window ends before it does, it moves back in
+    box.addEventListener("toggle", () => {
+      list.style.translate = "";
+      const over = list.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
+      if (box.open && over > 0) list.style.translate = `${-Math.ceil(over)}px 0`;
+    });
+    return box;
   }
   async function report(one, p, top) {
     const sent = await complain({
