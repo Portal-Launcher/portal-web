@@ -4,10 +4,10 @@
 // "checked", when they ask and Modrinth says they made something; "day", for opening Portal on one day.
 import { ago, ask, h } from "./_dom.js";
 import { face } from "./_face.js";
-import { date } from "./_admin-kit.js";
+import { LEFT, SUSPENDED, date, written } from "./_admin-kit.js";
 import { badgeOf } from "./_life.js";
+import { t } from "./_say.js";
 
-const written = (text) => `${text} This is written to the log.`;
 // "early" is called what players see; a badge this page has no words for yet goes by the name the service gives it
 export const nameOf = (id) => (badgeOf(id).known ? badgeOf(id).name : id);
 
@@ -45,7 +45,7 @@ export function badges({ call, changed }) {
     if (
       badge.id === "staff" &&
       !(await ask({
-        title: `Is ${u.name} Portal staff?`,
+        title: t("adm.staff.title", u.name),
         body: [
           h(
             "div",
@@ -55,14 +55,14 @@ export function badges({ call, changed }) {
               "div",
               {},
               h("strong", { class: "as-written" }, u.name),
-              h("small", {}, `Joined ${date(u.created)}, last here ${ago(u.seen)}`),
+              h("small", {}, t("adm.staff.about", date(u.created), ago(u.seen))),
               h("small", { class: "mono" }, u.id),
-              u.suspended ? h("small", { class: "is-bad" }, "Suspended") : null,
+              u.suspended ? h("small", { class: "is-bad" }, SUSPENDED[0]) : null,
             ),
           ),
-          written("Everyone who opens their profile will see the badge and trust them because of it."),
+          written(t("adm.staff.trust")),
         ],
-        yes: "Yes, give it",
+        yes: t("adm.staff.yes"),
       }))
     )
       return false;
@@ -72,14 +72,14 @@ export function badges({ call, changed }) {
   async function take(badge, u) {
     if (
       !(await ask({
-        title: `Remove ${nameOf(badge.id)} from ${u.name || "somebody who left"}?`,
+        title: t("adm.badge.take.title", nameOf(badge.id), u.name || LEFT),
         body: written(
           {
-            rule: "They won't get it again, even if their account is old enough.",
-            checked: "They can't get it back by asking again.",
-          }[badge.how] ?? "It's removed from their profile right away.",
+            rule: t("adm.badge.take.rule"),
+            checked: t("adm.badge.take.checked"),
+          }[badge.how] ?? t("adm.badge.take.body"),
         ),
-        yes: "Remove it",
+        yes: t("adm.badge.take"),
         danger: true,
       }))
     )

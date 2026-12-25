@@ -4,45 +4,54 @@ import { shaped } from "./_api.js";
 import { ask, clock, count, h, hold } from "./_dom.js";
 import { team } from "./_admin-team.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
-import { DAY, ago, words, bytes, empty, facts, many, part, parts, say, sheet } from "./_admin-kit.js";
+import { DAY, TOO_FEW, ago, bytes, empty, facts, flow, ofAll, part, parts, percent, say, sheet, times, written } from "./_admin-kit.js";
 import { gameName, losesCount, since } from "./_admin-hardware.js";
+import { plural, t } from "./_say.js";
 
 const SLOW = 60,
   HOLD = 85;
 const USED = {
-  workerRequests: "Requests to the service",
-  doRequests: "Requests between its parts",
-  doRowsRead: "Rows read, live service",
-  doRowsWritten: "Rows written, live service",
-  doDuration: "Working time, live service",
-  d1RowsRead: "Rows read, database",
-  d1RowsWritten: "Rows written, database",
+  workerRequests: t("adm.used.requests"),
+  doRequests: t("adm.used.between"),
+  doRowsRead: t("adm.used.liveRead"),
+  doRowsWritten: t("adm.used.liveWritten"),
+  doDuration: t("adm.used.liveTime"),
+  d1RowsRead: t("adm.used.read"),
+  d1RowsWritten: t("adm.used.written"),
 };
+// the steps of the nightly run: as the start of a sentence, and in the list of what failed
 const STEP = {
-  expired: "Clearing out old sign-ins",
-  tidy: "Tidying the live service",
-  roll: "Adding up yesterday's statistics",
-  stuck: "Finishing deleted accounts",
-  members: "Checking accounts",
-  index: "Making the database's indexes",
-  trouble: "Clearing out old problems",
+  expired: [t("adm.step.expired"), t("adm.step.expired.failed")],
+  tidy: [t("adm.step.tidy"), t("adm.step.tidy.failed")],
+  roll: [t("adm.step.roll"), t("adm.step.roll.failed")],
+  stuck: [t("adm.step.stuck"), t("adm.step.stuck.failed")],
+  members: [t("adm.step.members"), t("adm.step.members.failed")],
+  index: [t("adm.step.index"), t("adm.step.index.failed")],
+  trouble: [t("adm.step.trouble"), t("adm.step.trouble.failed")],
 };
-export const failure = (t) => STEP[t.what] ?? t.what;
+export const failure = (one) => STEP[one.what]?.[0] ?? one.what;
+const nightly = (one) => STEP[one.what]?.[1] ?? t("adm.step.else", one.what);
+const RELAY = t("adm.switch.relay"),
+  COUNTING = t("adm.switch.counting"),
+  ON = t("adm.on"),
+  OFF = t("adm.off"),
+  TURN_OFF = t("adm.turnOff"),
+  PASSKEYS = t("adm.service.passkeys");
 // what a request was about, for somebody who does not know its address
 const ABOUT = [
-  [/ \/me\/later/, "statistics sent by launchers"],
-  [/ \/stats/, "somebody's statistics"],
-  [/ \/(friends|blocks)/, "friends"],
-  [/ \/auth|\/me\/sessions/, "signing in"],
-  [/ \/(sync|files)/, "synced files"],
+  [/ \/me\/later/, t("adm.about.later")],
+  [/ \/stats/, t("adm.about.stats")],
+  [/ \/(friends|blocks)/, t("adm.about.friends")],
+  [/ \/auth|\/me\/sessions/, t("adm.about.signIn")],
+  [/ \/(sync|files)/, t("adm.about.files")],
   [/ \/links\/modrinth/, "Modrinth"],
-  [/ \/admin/, "this page"],
-  [/ \/live/, "live connections"],
-  [/ \/relay/, "the relay"],
-  [/ \/status/, "whether the service is up"],
-  [/ \/go\b/, "the short links"],
-  [/ \/community/, "what everybody plays"],
-  [/ \/me\b/, "accounts"],
+  [/ \/admin/, t("adm.about.admin")],
+  [/ \/live/, t("adm.about.live")],
+  [/ \/relay/, t("adm.about.relay")],
+  [/ \/status/, t("adm.about.status")],
+  [/ \/go\b/, t("adm.about.go")],
+  [/ \/community/, t("adm.about.community")],
+  [/ \/me\b/, t("adm.about.me")],
 ];
 export const about = (what) => ABOUT.find(([is]) => is.test(what))?.[1] ?? what;
 const fullest = (pace) =>
@@ -55,13 +64,9 @@ export function limits(pace) {
   if (!pace) return [];
   const [top] = fullest(pace),
     out = [];
-  if (pace.level === "slow")
-    out.push(`${Math.round(top?.percent ?? SLOW)}% of a daily Cloudflare limit is used. Launchers are sending what can wait less often.`);
-  if (pace.level === "hold")
-    out.push(
-      `${Math.round(top?.percent ?? HOLD)}% of a daily Cloudflare limit is used. Launchers hold back what can wait until ${clock(pace.until ?? Date.now())}.`,
-    );
-  if (pace.trouble) out.push("Cloudflare's usage could not be read, so the limits are not being watched.");
+  if (pace.level === "slow") out.push(t("adm.limit.slow", percent(top?.percent ?? SLOW)));
+  if (pace.level === "hold") out.push(t("adm.limit.hold", percent(top?.percent ?? HOLD), clock(pace.until ?? Date.now())));
+  if (pace.trouble) out.push(t("adm.limit.trouble"));
   return out;
 }
 
@@ -72,7 +77,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
   let turn = 0;
   const crew = team({ call, meet, changed });
 
-  async function health(t) {
+  async function health(mine) {
     // each part on its own: the switches are needed most when something else can't be read
     const quiet = (p) => p.catch(() => null),
       [o, trouble, relay, agent, s] = await Promise.all([
@@ -82,43 +87,42 @@ export function service({ call, box, title, changed, person, log, waiting, figur
         quiet(call("/admin/stats-agent")),
         quiet(figures.stats(7)),
       ]);
-    if (t !== turn) return;
-    const lost = (name) => part(name, null, empty("This could not be read just now."));
+    if (mine !== turn) return;
+    const lost = (name) => part(name, null, empty(t("adm.unread")));
     main.replaceChildren(
-      o ? allowance(o.pace) : lost("Today's allowance"),
-      trouble ? failed(trouble) : lost("What failed"),
+      o ? allowance(o.pace) : lost(t("adm.limits.title")),
+      trouble ? failed(trouble) : lost(t("adm.fails.title")),
       switches(relay, agent, o),
       inGame(agent, s),
-      o ? kept(o.storage) : lost("Storage"),
+      o ? kept(o.storage) : lost(t("adm.storage")),
     );
   }
   function allowance(pace) {
     const rows = fullest(pace),
       top = rows[0];
-    if (!top)
-      return part(
-        "Today's allowance",
-        null,
-        empty(pace?.trouble ? "Cloudflare's usage could not be read just now." : "Nothing measured yet today."),
-      );
+    if (!top) return part(t("adm.limits.title"), null, empty(pace?.trouble ? t("adm.limits.unread") : t("adm.limits.none")));
     const at = pace.measured ?? Date.now(),
       gone = (at % DAY) / DAY,
       // a guess from the day so far, once there is enough of it
       end = gone >= 0.25 ? Math.round(top.percent / gone) : null,
       state = {
-        normal: `Launchers slow down at ${SLOW}% and hold back what can wait at ${HOLD}%.`,
-        slow: "Launchers are sending what can wait less often.",
-        hold: "Launchers are holding back what can wait until the day ends.",
+        normal: t("adm.limits.normal", percent(SLOW), percent(HOLD)),
+        slow: t("adm.limits.slow"),
+        hold: t("adm.limits.hold"),
       };
     const word = (p) => (p > HOLD ? "is-bad" : p > SLOW ? "is-warm" : "");
     return part(
-      "Today's allowance",
-      `Cloudflare's free plan, counted from midnight UTC. Read ${ago(at)}.${pace.trouble ? " The latest reading failed." : ""}`,
+      t("adm.limits.title"),
+      flow(t("adm.limits.about", ago(at)), pace.trouble && t("adm.limits.stale")),
       h(
         "p",
         { class: "bit__say" },
-        ...say`${top.name} is the fullest at ${`${Math.round(top.percent)}%`}${words(end ? ", heading for about " : "")}${end ? `${end}%` : words("")}${words(end ? " by the end of the day" : "")}. `,
-        state[pace.level] ?? state.normal,
+        flow(
+          end
+            ? say(t("adm.limits.heading"), top.name, percent(top.percent), percent(end))
+            : say(t("adm.limits.fullest"), top.name, percent(top.percent)),
+          state[pace.level] ?? state.normal,
+        ),
       ),
       h(
         "ul",
@@ -135,8 +139,8 @@ export function service({ call, box, title, changed, person, log, waiting, figur
               h("s", { style: `left:${SLOW}%` }),
               h("s", { style: `left:${HOLD}%` }),
             ),
-            h("strong", {}, `${u.percent && u.percent < 10 ? u.percent.toFixed(1) : Math.round(u.percent)}%`),
-            h("small", {}, `${count(u.used)} of ${count(u.limit)}`),
+            h("strong", {}, percent(u.percent, u.percent && u.percent < 10 ? 1 : 0)),
+            h("small", {}, ofAll(u.used, u.limit)),
           ),
         ),
       ),
@@ -146,30 +150,30 @@ export function service({ call, box, title, changed, person, log, waiting, figur
     let list = got.trouble,
       next = got.next;
     const out = h("div", {}),
-      more = h("button", { class: "btn btn--sm", type: "button" }, "Show older");
+      more = h("button", { class: "btn btn--sm", type: "button" }, t("adm.older"));
     const draw = () => {
       out.replaceChildren(
         list.length
           ? h(
               "ul",
               { class: "fails" },
-              list.map((t) =>
+              list.map((one) =>
                 h(
                   "li",
                   {},
-                  h("time", { datetime: new Date(t.hour).toISOString() }, clock(t.last ?? t.hour)),
+                  h("time", { datetime: new Date(one.hour).toISOString() }, clock(one.last ?? one.hour)),
                   h(
                     "div",
                     {},
-                    h("strong", {}, t.kind === "nightly" ? `Nightly run: ${failure(t).toLowerCase()}` : t.what),
-                    h("p", {}, t.code),
-                    h("p", { class: "mono" }, `Request ${t.request}`),
+                    h("strong", {}, one.kind === "nightly" ? nightly(one) : one.what),
+                    h("p", {}, one.code),
+                    h("p", { class: "mono" }, t("adm.fails.request", one.request)),
                   ),
-                  h("span", {}, many(t.n, "time")),
+                  h("span", {}, times(one.n)),
                 ),
               ),
             )
-          : empty("Nothing failed in the last 7 days."),
+          : empty(t("adm.fails.none")),
       );
       more.hidden = !next;
     };
@@ -184,97 +188,75 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       }),
     );
     draw();
-    return part(
-      "What failed",
-      "On Portal's side, an hour of the same failure as one line. The request's ID finds it in Cloudflare's log. Kept for 90 days.",
-      out,
-      more,
-    );
+    return part(t("adm.fails.title"), t("adm.fails.about"), out, more);
   }
   function switches(relay, agent, o) {
-    const line = (name, about, on, state, path, off) => {
+    const line = (name, about, on, state, path, title, off) => {
       const b = h("button", { class: "switch", type: "button", role: "switch", "aria-checked": String(on), "aria-label": name }),
         said = h("small", {}, state);
       b.addEventListener(
         "click",
         hold(b, async () => {
           const want = b.getAttribute("aria-checked") !== "true";
-          if (
-            !want &&
-            !(await ask({
-              title: `Turn ${name.toLowerCase()} off?`,
-              body: [off, "This is written to the log."],
-              yes: "Turn off",
-              danger: true,
-            }))
-          )
-            return;
+          if (!want && !(await ask({ title, body: [off, t("adm.logged")], yes: TURN_OFF, danger: true }))) return;
           try {
             await call(path, { method: "PUT", body: { on: want } });
             b.setAttribute("aria-checked", String(want));
-            said.textContent = want ? "On" : "Off";
+            said.textContent = want ? ON : OFF;
             changed("log");
           } catch {}
         }),
       );
       return h("div", { class: "opt" }, h("div", {}, h("strong", {}, name), h("span", {}, about), said), b);
     };
-    const all = h("button", { class: "btn btn--sm btn--quiet", type: "button" }, "Close them all");
+    const all = h("button", { class: "btn btn--sm btn--quiet", type: "button" }, t("adm.lines.close"));
     all.addEventListener(
       "click",
       hold(all, async () => {
         const sure = await ask({
-          title: "Close every live connection?",
-          body: [
-            "Everybody drops offline for a moment and their launcher connects again by itself. It is meant for after signing everybody out. This is written to the log.",
-          ],
-          yes: "Close them all",
+          title: t("adm.lines.title"),
+          body: [written(t("adm.lines.body"))],
+          yes: t("adm.lines.close"),
           danger: true,
           type: "close",
         });
         if (!sure) return;
         const r = await call("/admin/lines", { method: "DELETE" }).catch(() => null);
-        if (r) all.replaceWith(h("span", { class: "muted" }, `Closed ${count(r.closed ?? 0)}`));
+        if (r) all.replaceWith(h("span", { class: "muted" }, t("adm.lines.closed", count(r.closed ?? 0))));
         changed("log");
       }),
     );
-    const unread = (name) =>
-      h("div", { class: "opt" }, h("div", {}, h("strong", {}, name), h("span", {}, "Whether it is on could not be read just now.")));
+    const unread = (name) => h("div", { class: "opt" }, h("div", {}, h("strong", {}, name), h("span", {}, t("adm.switch.unread"))));
     return part(
-      "Switches",
+      t("adm.todo.switches"),
       null,
       !relay
-        ? unread("The relay")
+        ? unread(RELAY)
         : line(
-            "The relay",
-            "Carries a friend's game when their networks won't connect directly.",
+            RELAY,
+            t("adm.switch.relay.about"),
             relay.on,
             relay.on
-              ? `On. ${count(relay.live)} in use now, ${count(relay.today)} handed out today.`
-              : `Off.${relay.cancelling ? ` ${count(relay.cancelling)} still being cancelled.` : ""}`,
+              ? t("adm.switch.relay.on", count(relay.live), count(relay.today))
+              : relay.cancelling
+                ? plural("adm.switch.relay.ending", relay.cancelling)
+                : t("adm.switch.relay.off"),
             "/admin/relay",
-            "Friends who are playing through it are cut off, and nobody new gets it.",
+            t("adm.switch.relay.ask"),
+            t("adm.switch.relay.warn"),
           ),
       !agent
-        ? unread("Counting inside the game")
+        ? unread(COUNTING)
         : agent.env === false || agent.env === "off"
-          ? h(
-              "div",
-              { class: "opt" },
-              h(
-                "div",
-                {},
-                h("strong", {}, "Counting inside the game"),
-                h("span", {}, "Kept off in the service's settings (STATS_AGENT), so no switch here can turn it on."),
-              ),
-            )
+          ? h("div", { class: "opt" }, h("div", {}, h("strong", {}, COUNTING), h("span", {}, t("adm.switch.counting.fixed"))))
           : line(
-              "Counting inside the game",
-              "Blocks mined, mobs defeated and the like, also on servers. Only for people who keep statistics.",
+              COUNTING,
+              t("adm.switch.counting.about"),
               agent.switch ?? agent.on,
-              agent.on ? "On" : "Off",
+              agent.on ? ON : OFF,
               "/admin/stats-agent",
-              "Launchers start games without the helper that counts, from the next game on.",
+              t("adm.switch.counting.ask"),
+              t("adm.switch.counting.warn"),
             ),
       h(
         "div",
@@ -282,9 +264,9 @@ export function service({ call, box, title, changed, person, log, waiting, figur
         h(
           "div",
           {},
-          h("strong", {}, "Live connections"),
-          h("span", {}, "One for each launcher or page that is open."),
-          h("small", {}, o ? `${count(o.lines ?? 0)} open` : "How many are open is not known just now."),
+          h("strong", {}, t("adm.lines.name")),
+          h("span", {}, t("adm.lines.about")),
+          h("small", {}, o ? plural("adm.lines.open", o.lines ?? 0) : t("adm.lines.unread")),
         ),
         all,
       ),
@@ -309,7 +291,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
     const toggle = (r) => {
       const name = gameName(r.key),
         b = h("button", {
-          ...{ class: "switch", type: "button", role: "switch", "aria-label": `Counting in ${name}` },
+          ...{ class: "switch", type: "button", role: "switch", "aria-label": t("adm.byVersion.switch", name) },
           ...{ "aria-checked": String(!off.has(flip(r.key))), disabled: stopped || null },
         });
       b.addEventListener(
@@ -319,9 +301,9 @@ export function service({ call, box, title, changed, person, log, waiting, figur
           if (
             !want &&
             !(await ask({
-              title: `Stop counting in ${name}?`,
-              body: "Launchers start this version without the helper that counts, from the next game on. This is written to the log.",
-              yes: "Turn off",
+              title: t("adm.byVersion.ask", name),
+              body: written(t("adm.byVersion.warn")),
+              yes: TURN_OFF,
               danger: true,
             }))
           )
@@ -341,24 +323,23 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       );
       return b;
     };
+    const title = t("adm.byVersion.title"),
+      rate = (r) => percent(r.rate, 0, 1);
     return part(
-      "Counting on servers, by version",
-      stopped
-        ? "Counting inside the game is off, so these switches do nothing until it is on again."
-        : `Of the games on a server${rows.length ? ` ${since(s)}` : ""}, how many kept their count of blocks, mobs and the like. Turn a version off when it does badly.`,
+      title,
+      stopped ? t("adm.byVersion.stopped") : rows.length ? t("adm.byVersion.since", since(s)) : t("adm.byVersion.about"),
       sheet({
-        ...{ label: "Counting on servers, by version", nothing: "Nobody has played on a server with it yet.", rows: list, limit: 12 },
+        ...{ label: title, nothing: t("adm.byVersion.none"), rows: list, limit: 12 },
         cols: [
-          { head: "Version", value: (r) => gameName(r.key) },
+          { head: t("adm.col.version"), value: (r) => gameName(r.key) },
           {
-            head: "Counted",
+            head: t("adm.col.counted"),
             value: (r) => r.rate ?? null,
-            show: (r) =>
-              r.rate == null ? "Too few to say" : losesCount(r) ? h("b", { class: "is-bad" }, `Only ${r.rate}%`) : `${r.rate}%`,
+            show: (r) => (r.rate == null ? TOO_FEW : losesCount(r) ? h("b", { class: "is-bad" }, t("adm.only", rate(r))) : rate(r)),
           },
-          { head: "Games", value: (r) => r.starts ?? null, show: (r) => (r.starts == null ? "" : count(r.starts)) },
-          { head: "People", value: (r) => r.people ?? null, show: (r) => (r.people == null ? "" : count(r.people)) },
-          { head: "Switch", value: (r) => (off.has(flip(r.key)) ? 0 : 1), show: toggle },
+          { head: t("adm.col.games"), value: (r) => r.starts ?? null, show: (r) => (r.starts == null ? "" : count(r.starts)) },
+          { head: t("adm.col.people"), value: (r) => r.people ?? null, show: (r) => (r.people == null ? "" : count(r.people)) },
+          { head: t("adm.col.switch"), value: (r) => (off.has(flip(r.key)) ? 0 : 1), show: toggle },
         ],
       }),
     );
@@ -366,37 +347,34 @@ export function service({ call, box, title, changed, person, log, waiting, figur
   const kept = (s) =>
     s &&
     part(
-      "Storage",
+      t("adm.storage"),
       null,
       facts([
-        ["Players' own storage", bytes(s.vaults ?? 0)],
-        ["Live service", bytes(s.hub ?? 0)],
-        ["Database", s.d1 ? bytes(s.d1) : "Measured once an hour"],
+        [t("adm.storage.players"), bytes(s.vaults ?? 0)],
+        [t("adm.storage.live"), bytes(s.hub ?? 0)],
+        [t("adm.storage.database"), s.d1 ? bytes(s.d1) : t("adm.storage.hourly")],
       ]),
     );
 
   // ---- the passkeys that open this page ----
-  async function passkeys(t) {
+  async function passkeys(mine) {
     const state = await call("/admin/door");
-    if (t !== turn) return;
+    if (mine !== turn) return;
     const card = h("div", {});
     main.replaceChildren(card);
     draw(state);
     function draw(state) {
-      if (!state.on)
-        return card.replaceChildren(
-          part("Passkeys", null, empty("Passkeys are switched off for this page (ADMIN_KEYS). Signing in is all it asks for.")),
-        );
+      if (!state.on) return card.replaceChildren(part(PASSKEYS, null, empty(t("adm.key.unused"))));
       const said = h("p", { class: "note-line is-bad", role: "alert" }),
         name = h("input", {
           class: "field",
           name: "name",
           maxlength: 40,
-          placeholder: "Name, such as Phone",
-          "aria-label": "Name for the new passkey",
+          placeholder: t("adm.key.hint"),
+          "aria-label": t("adm.key.field"),
           autocomplete: "off",
         }),
-        b = h("button", { class: "btn" }, "Add a passkey"),
+        b = h("button", { class: "btn" }, t("adm.key.add")),
         form = h("form", { class: "find", autocomplete: "off" }, name, b);
       form.addEventListener("submit", (e) => e.preventDefault());
       form.addEventListener(
@@ -419,9 +397,9 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       );
       const drop = async (key) => {
         const sure = await ask({
-          title: `Remove ${key.name}?`,
-          body: "It no longer opens the admin page, and every other browser has to show a passkey again. This is written to the log.",
-          yes: "Remove",
+          title: t("adm.key.ask", key.name),
+          body: written(t("adm.key.warn")),
+          yes: t("adm.remove"),
           danger: true,
         });
         if (!sure) return;
@@ -433,8 +411,8 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       };
       card.replaceChildren(
         part(
-          "Passkeys",
-          "What opens this page, on top of signing in.",
+          PASSKEYS,
+          t("adm.key.about"),
           h(
             "ul",
             { class: "keys" },
@@ -443,20 +421,25 @@ export function service({ call, box, title, changed, person, log, waiting, figur
                 "li",
                 {},
                 h("strong", { class: "as-written" }, key.name),
-                h("span", { class: "muted" }, `Added ${ago(key.created)}${key.used ? `, last used ${ago(key.used)}` : ""}`),
+                h(
+                  "span",
+                  { class: "muted" },
+                  key.used ? t("adm.key.used", ago(key.created), ago(key.used)) : t("adm.key.added", ago(key.created)),
+                ),
                 state.keys.length > 1
                   ? h(
                       "button",
-                      { class: "btn btn--sm btn--quiet", type: "button", "aria-label": `Remove ${key.name}`, onclick: () => drop(key) },
-                      "Remove",
+                      {
+                        ...{ class: "btn btn--sm btn--quiet", type: "button", "aria-label": t("adm.removeOne", key.name) },
+                        onclick: () => drop(key),
+                      },
+                      t("adm.remove"),
                     )
                   : null,
               ),
             ),
           ),
-          state.keys.length === 1
-            ? h("p", { class: "bit__about" }, "Add a second one on another device, so a lost phone or PC does not lock you out.")
-            : null,
+          state.keys.length === 1 ? h("p", { class: "bit__about" }, t("adm.key.second")) : null,
           canPasskey() && state.keys.length < state.most ? form : null,
           said,
         ),
@@ -466,27 +449,27 @@ export function service({ call, box, title, changed, person, log, waiting, figur
 
   return {
     async open([view, target]) {
-      const t = ++turn;
-      title("Service");
+      const mine = ++turn;
+      title(t("adm.tab.service"));
       view = ["team", "passkeys", "log"].includes(view) ? view : "";
       nav.replaceChildren(
         parts(
-          "Service",
+          t("adm.tab.service"),
           [
-            ["#service", "Health"],
-            ["#service/team", "Team"],
-            ["#service/passkeys", "Passkeys"],
-            ["#service/log", "Log"],
+            ["#service", t("adm.service.health")],
+            ["#service/team", t("adm.service.team")],
+            ["#service/passkeys", PASSKEYS],
+            ["#service/log", t("adm.service.log")],
           ],
           view ? `#service/${view}` : "#service",
         ),
       );
-      if (!view) return health(t);
-      if (view === "passkeys") return passkeys(t);
+      if (!view) return health(mine);
+      if (view === "passkeys") return passkeys(mine);
       const out = h("div", {});
       if (view === "team") {
         await crew(out);
-        return void (t === turn && main.replaceChildren(out));
+        return void (mine === turn && main.replaceChildren(out));
       }
       main.replaceChildren(out);
       await log(out, target);

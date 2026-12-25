@@ -1,15 +1,21 @@
 // People: everybody with an account, who is online now, and the worlds that are open. A line opens that person.
 import { shaped } from "./_api.js";
 import { h, hold } from "./_dom.js";
-import { card, choose, count, dayOnly, empty, lastDay, lasting, parts, playing, row } from "./_admin-kit.js";
-import { here, hereCard } from "./_admin-today.js";
+import { MUTED, SUSPENDED, card, choose, count, dayOnly, empty, lastDay, lasting, parts, playing, row } from "./_admin-kit.js";
+import { HIDDEN, here, hereCard } from "./_admin-today.js";
+import { t } from "./_say.js";
 
-const OPEN = { friends: "Open to friends", ask: "Open to friends, asks first", list: "Open to chosen friends" };
+const OPEN = {
+  friends: t("adm.worlds.friends"),
+  ask: t("adm.worlds.ask"),
+  list: t("adm.worlds.list"),
+};
+const ONLINE = t("adm.menu.online");
 
 export function people({ call, box, swap, title, meet, badge, badges }) {
   const nav = h("div", {}),
     list = h("div", {}),
-    more = h("button", { class: "btn btn--sm", type: "button", hidden: true }, "Show more");
+    more = h("button", { class: "btn btn--sm", type: "button", hidden: true }, t("adm.more"));
   box.append(nav, list, more);
 
   let all = [],
@@ -27,11 +33,11 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
     swap(
       nav,
       parts(
-        "People",
+        t("adm.tab.people"),
         [
-          ["#people", "Everybody", totals.accounts],
-          ["#people/online", "Online", totals.online],
-          ["#people/worlds", "Open worlds", totals.worlds],
+          ["#people", t("adm.people.all"), totals.accounts],
+          ["#people/online", t("adm.people.online"), totals.online],
+          ["#people/worlds", t("adm.people.worlds"), totals.worlds],
         ],
         at,
       ),
@@ -47,10 +53,10 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
           "div",
           { class: "sorted" },
           choose(
-            "In which order",
+            t("adm.people.order"),
             [
-              ["seen", "Last opened"],
-              ["new", "Newest"],
+              ["seen", t("adm.people.seen")],
+              ["new", t("adm.people.new")],
             ],
             order,
             (o) => {
@@ -58,16 +64,14 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
             },
           ),
         ),
-      !query &&
-        totals.accounts > ALL &&
-        h("p", { class: "bit__about" }, `Last opened first. Past ${count(ALL)} accounts, the newest can't be put first.`),
+      !query && totals.accounts > ALL && h("p", { class: "bit__about" }, t("adm.people.tooMany", count(ALL))),
       query &&
         h(
           "p",
           { class: "bit__about", role: "status" },
-          all.length ? `Names that start with “${query}”.` : `Nobody called “${query}” has a Portal account.`,
+          all.length ? t("adm.people.start", query) : t("adm.people.nobody", query),
           " ",
-          h("a", { class: "link", href: "#people", onclick: clear }, "Show everybody"),
+          h("a", { class: "link", href: "#people", onclick: clear }, t("adm.people.showAll")),
         ),
       all.length
         ? h(
@@ -76,14 +80,14 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
             shown.map((u) =>
               row(u, {
                 size: "s",
-                tags: [u.suspended && "Suspended", u.muted && "May not write"],
+                tags: [u.suspended && SUSPENDED, u.muted && MUTED],
                 has: badges.of(book, u),
-                words: `Joined ${dayOnly(u.created)}`,
-                side: online.has(u.id) ? "Online now" : `Opened ${lastDay(u.seen)}`,
+                words: t("adm.joined", dayOnly(u.created)),
+                side: online.has(u.id) ? t("adm.crowd.label") : t("adm.people.opened", lastDay(u.seen)),
               }),
             ),
           )
-        : !query && empty("No accounts yet."),
+        : !query && empty(t("adm.people.none")),
     );
   }
   function clear() {
@@ -92,10 +96,10 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
   }
   // gives false when something else was opened meanwhile, which then has the list to itself
   async function fetchAll(fresh, quiet = false) {
-    const t = ++turn,
+    const mine = ++turn,
       before = fresh ? 0 : all.at(-1)?.seen,
       { users } = shaped(await call(`/admin/users?q=${encodeURIComponent(query)}${before ? `&before=${before}` : ""}`), "users:list");
-    if (t !== turn) return false;
+    if (mine !== turn) return false;
     meet(users);
     all = fresh ? users : [...all, ...users];
     more.hidden = users.length < 50;
@@ -110,12 +114,12 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
   function tell(got) {
     totals = { ...totals, online: got.total, worlds: got.open };
     online = new Set(got.online.map((p) => p.id));
-    badge("people", got.total, "online");
+    badge("people", got.total, ONLINE);
   }
   async function now(view) {
-    const t = ++turn,
+    const mine = ++turn,
       got = await here(call);
-    if (t !== turn) return;
+    if (mine !== turn) return;
     meet(got.online);
     meet(got.worlds, "host");
     tell(got);
@@ -130,8 +134,8 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
               { class: "hereabouts" },
               got.online.map((p) => hereCard(p, badges.of(book, p))),
             )
-          : empty("Nobody is online right now."),
-        got.total > got.online.length && h("p", { class: "bit__about" }, `The first ${count(got.online.length)} of ${count(got.total)}.`),
+          : empty(t("adm.people.offline")),
+        got.total > got.online.length && h("p", { class: "bit__about" }, t("adm.people.first", count(got.online.length), count(got.total))),
       );
     else
       swap(
@@ -141,26 +145,27 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
               "ul",
               { class: "hereabouts" },
               got.worlds.map((w) => {
-                const g = playing(w.game);
+                const g = playing(w.game),
+                  time = lasting(w.opened);
                 return card(
                   { id: w.host, name: w.name },
                   {
                     words: g ? g[0] : "Minecraft",
                     more: g?.[1],
-                    tags: [OPEN[w.audience] ?? w.audience, w.hidden && "Appears offline to friends"],
-                    side: `Open ${lasting(w.opened)}`,
+                    tags: [OPEN[w.audience] ?? w.audience, w.hidden && HIDDEN],
+                    side: time ? t("adm.worlds.for", time) : t("adm.worlds.now"),
                   },
                 );
               }),
             )
-          : empty("No world is open right now."),
-        h("p", { class: "bit__about" }, "Portal holds no address of anybody's world, so there is none to see here."),
+          : empty(t("adm.worlds.none")),
+        h("p", { class: "bit__about" }, t("adm.worlds.about")),
       );
   }
   return {
     live: (rest) => rest[0] === "online" || rest[0] === "worlds",
     async open([view], { again } = {}) {
-      title("People");
+      title(t("adm.tab.people"));
       // who has which badge is only a mark beside a name: the lists do not wait for it
       badges.book().then(
         (all) => (book = all),
@@ -170,10 +175,10 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
         if (!again) menu(`#people/${view}`);
         return now(view);
       }
-      const t = ++turn;
+      const mine = ++turn;
       menu("#people");
       const [got, o] = await Promise.all([here(call).catch(() => null), call("/admin/overview").catch(() => null)]);
-      if (t !== turn) return;
+      if (mine !== turn) return;
       if (got) tell(got);
       if (o) totals.accounts = o.accounts;
       menu("#people");

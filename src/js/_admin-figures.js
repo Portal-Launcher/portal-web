@@ -5,7 +5,7 @@
 // compared with the same number of days before it. Even those days still grow, by the games of people who have not opened
 // Portal since: LATE in _admin-kit.js says so wherever it matters.
 import { shaped } from "./_api.js";
-import { DAY, iso } from "./_admin-kit.js";
+import { DAY, commas, iso } from "./_admin-kit.js";
 
 const FRESH = 10 * 60_000,
   FULL = 50;
@@ -94,10 +94,7 @@ export const marks = (releases, days) =>
   releases
     .map((r) => ({
       ...{ at: days.findIndex((d) => d.day === r.day), label: r.version },
-      all: releases
-        .filter((o) => o.day === r.day)
-        .map((o) => o.version)
-        .join(", "),
+      all: commas(releases.filter((o) => o.day === r.day).map((o) => o.version)),
     }))
     // several on one day are the newest of them
     .filter((m, i, all) => m.at >= 0 && all.findIndex((o) => o.at === m.at) === i)
