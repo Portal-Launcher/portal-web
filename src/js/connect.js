@@ -13,7 +13,6 @@ const said = location.hash.slice(1),
 if (location.hash) history.replaceState(null, "", location.pathname);
 addEventListener("hashchange", () => location.reload());
 
-
 const show = (name) => {
   for (const s of $$("[data-state]")) s.hidden = s.dataset.state !== name;
   const head = $(`[data-state="${name}"] h1`);
@@ -29,20 +28,10 @@ const end = (title, body, profile = false) => {
   show("end");
 };
 const ENDS = {
-  gone: [
-    t("acc.con.gone"),
-    t("acc.con.goneBody",
-    ),
-  ],
+  gone: [t("acc.con.gone"), t("acc.con.goneBody")],
   no: [t("acc.con.nothing"), t("acc.con.cancelled")],
-  nothing: [
-    t("acc.con.none"),
-    t("acc.con.noneBody"),
-  ],
-  down: [
-    t("acc.con.down"),
-    t("acc.con.downBody"),
-  ],
+  nothing: [t("acc.con.none"), t("acc.con.noneBody")],
+  down: [t("acc.con.down"), t("acc.con.downBody")],
 };
 
 async function pick() {
@@ -100,13 +89,8 @@ async function pick() {
       try {
         const { connected } = await finish(chosen());
         end(
-          connected.length === 1
-            ? t("acc.con.done")
-            : t("acc.con.doneMany"),
-          plural("acc.con.doneBody",
-            connected.length,
-            listed(connected.map(siteName)),
-          ),
+          connected.length === 1 ? t("acc.con.done") : t("acc.con.doneMany"),
+          plural("acc.con.doneBody", connected.length, listed(connected.map(siteName))),
           true,
         );
       } catch (e) {
@@ -120,19 +104,11 @@ async function pick() {
     hold(no, async () => {
       // the ticket ends either way: by itself in a few minutes, if this does not arrive
       await finish([]).catch(() => {});
-      end(
-        t("acc.con.nothing"),
-        t("acc.con.notMe"),
-      );
+      end(t("acc.con.nothing"), t("acc.con.notMe"));
     }),
   );
   show("pick");
 }
 if (ticket) pick();
 else if (Object.hasOwn(ENDS, said)) end(...ENDS[said]);
-else
-  end(
-    t("acc.con.empty"),
-    t("acc.con.emptyBody"),
-    true,
-  );
+else end(t("acc.con.empty"), t("acc.con.emptyBody"), true);

@@ -240,10 +240,64 @@ export const hasWardrobe = (p) => !!(p.skins?.length || p.capes?.length || p.nam
 /** Comments friends left. Fills itself; stays away while they are turned off. `fresh`: how many you have not read yet, `few`: how many to show at first. */
 export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4 }) {
   const box = h("section", { class: "part", hidden: true, "aria-label": t("acc.c.part.guests") });
+  // One comment with its answers under it, the oldest first. The service leaves out an answer whose comment is gone.
+  const said = (book, line) => {
+    const under = line.to ? [] : book.lines.filter((one) => one.to === line.id).reverse();
+    return h(
+      "li",
+      {},
+      h("a", { class: "book__who", href: `#person/${line.by.id}`, tabindex: -1, "aria-hidden": "true" }, face(line.by, "s")),
+      h(
+        "div",
+        {},
+        h("p", { class: "book__words", dir: "auto" }, line.words),
+        h(
+          "small",
+          {},
+          ...mixed(t("acc.c.facts"), h("a", { class: "as-written", href: `#person/${line.by.id}` }, line.by.name), dayAgo(line.at)),
+        ),
+      ),
+      as
+        ? null
+        : h(
+            "div",
+            { class: "book__go" },
+            line.mayRemove
+              ? press(t("acc.c.delete"), async () => show(await api(`/people/${id}/guests/${line.id}`, { method: "DELETE" })), "book__act")
+              : null,
+            // your own comment is yours to delete, not to report. Nobody reports Portal's own staff
+            (self || !line.mayRemove) && !isStaff(line.by)
+              ? press(
+                  t("acc.c.report"),
+                  async () => {
+                    const sent = await complain({
+                      title: t("acc.book.report", line.by.name),
+                      shown: quoted(line.words),
+                      after: self ? t("acc.book.reportMine", line.by.name) : t("acc.book.reportAfter", line.by.name),
+                      send: (why) => api(`/people/${id}/guests/${line.id}/report`, { method: "POST", body: { why } }),
+                    });
+                    if (!sent) return;
+                    note(t("acc.c.reported"));
+                    show(await api(`/people/${id}/guests`));
+                  },
+                  "book__act",
+                )
+              : null,
+          ),
+      under.length
+        ? h(
+            "ul",
+            { class: "book book--under" },
+            under.map((one) => said(book, one)),
+          )
+        : null,
+    );
+  };
   const show = (book) => {
     // yours is there for you whoever may see it; to others it only is once you let them in
     box.hidden = !book.open || (as && !p.guests);
     if (box.hidden) return;
+    const all = book.lines.filter((line) => !line.to);
     box.replaceChildren(
       ...[
         h("h2", {}, t("acc.c.part.guests"), fresh ? h("small", {}, t("acc.c.nNew", count(fresh))) : null),
@@ -251,74 +305,23 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4 
           ? h(
               "ul",
               { class: "book" },
-              book.lines.slice(0, few).map((line) =>
-                h(
-                  "li",
-                  {},
-                  h("a", { class: "book__who", href: `#person/${line.by.id}`, tabindex: -1, "aria-hidden": "true" }, face(line.by, "s")),
-                  h(
-                    "div",
-                    {},
-                    h("p", { class: "book__words", dir: "auto" }, line.words),
-                    h(
-                      "small",
-                      {},
-                      ...mixed(
-                        t("acc.c.facts"),
-                        h("a", { class: "as-written", href: `#person/${line.by.id}` }, line.by.name),
-                        dayAgo(line.at),
-                      ),
-                    ),
-                  ),
-                  as
-                    ? null
-                    : h(
-                        "div",
-                        { class: "book__go" },
-                        line.mayRemove
-                          ? press(
-                              t("acc.c.delete"),
-                              async () => show(await api(`/people/${id}/guests/${line.id}`, { method: "DELETE" })),
-                              "book__act",
-                            )
-                          : null,
-                        // your own comment is yours to delete, not to report. Nobody reports Portal's own staff
-                        (self || !line.mayRemove) && !isStaff(line.by)
-                          ? press(
-                              t("acc.c.report"),
-                              async () => {
-                                const sent = await complain({
-                                  title: t("acc.book.report", line.by.name),
-                                  shown: quoted(line.words),
-                                  after: self ? t("acc.book.reportMine", line.by.name) : t("acc.book.reportAfter", line.by.name),
-                                  send: (why) => api(`/people/${id}/guests/${line.id}/report`, { method: "POST", body: { why } }),
-                                });
-                                if (!sent) return;
-                                note(t("acc.c.reported"));
-                                show(await api(`/people/${id}/guests`));
-                              },
-                              "book__act",
-                            )
-                          : null,
-                      ),
-                ),
-              ),
+              all.slice(0, few).map((line) => said(book, line)),
             )
           : null,
-        book.lines.length > few
-          ? press(t("acc.c.showAll", count(book.lines.length)), () => ((few = Infinity), show(book)), "link part__go")
+        all.length > few
+          ? press(t("acc.c.showAll", count(all.length)), () => ((few = Infinity), show(book)), "link part__go")
           : null,
         h(
           "p",
           { class: "book__how" },
           book.lines.length ? "" : `${t("acc.book.none")} `,
-          self ? t("acc.book.friendsCan") : book.mayWrite ? t("acc.book.youCan") : "",
+          self ? (book.mayWrite ? t("acc.book.bothCan") : t("acc.book.friendsCan")) : book.mayWrite ? t("acc.book.youCan") : "",
         ),
       ].filter(Boolean),
     );
   };
   // a service from before comments, or one that is away: the page is whole without it
-  api(`/people/${id}/guests${self && !as ? "?seen=1" : ""}`).then(show, () => {});
+  api(`/people/${id}/guests${as ? "" : "?seen=1"}`).then(show, () => {});
   return box;
 }
 

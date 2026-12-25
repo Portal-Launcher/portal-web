@@ -600,6 +600,7 @@
   "acc.book.reportAfter": "Portal staff read every report. %1 isn't told.",
   "acc.book.none": "No comments yet.",
   "acc.book.friendsCan": "Friends can comment from the launcher.",
+  "acc.book.bothCan": "You and your friends can comment from the launcher.",
   "acc.book.youCan": "You can comment from the launcher.",
   "acc.rev.like": "Like",
   "acc.rev.dislike": "Dislike",
