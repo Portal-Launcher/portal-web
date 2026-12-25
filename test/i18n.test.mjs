@@ -73,21 +73,20 @@ test("the English words are sound, and each one is used", () => {
 
 // ---- English left behind in a script or a page ----
 // The scripts whose English is not in the word files. Every other one is looked through, a new one too.
-const STILL_ENGLISH = [
-  [/^(stats|join|status|crash|_crash)\.js$/, "their pages are English only (ENGLISH_ONLY in tools/_i18n.mjs)"],
-  [/^(_admin-.*|admin|_profiles|_shelf|_plot)\.js$/, "the admin pages: take this line out once their words are in admin.json"],
-];
-const SPOKEN_PAGES = ["pages/account.html", "pages/signin.html", "pages/connect.html", "partials/me-bar.html"];
+const STILL_ENGLISH = [[/^(stats|join|status|crash|_crash)\.js$/, "their pages are English only (ENGLISH_ONLY in tools/_i18n.mjs)"]];
+const SPOKEN_PAGES = ["pages/account.html", "pages/admin.html", "pages/signin.html", "pages/connect.html", "partials/me-bar.html"];
 // what looks like English to the check and is not something to translate
 const FINE = [
   [/^(Portal|Portal Launcher|Minecraft|Modrinth|CurseForge|Fabric|Forge|NeoForge|Quilt|Vanilla)$/, "a name"],
   [/^(Twitch|Instagram|Bluesky|Discord|YouTube|TikTok|Reddit|GitHub|Steam)$/, "a name"],
+  [/^(Product Hunt|Hacker News|Peerlist|AlternativeTo|Windows|Linux|Intel|Java|Realms)$/, "a name"],
   [/^(Tab|Shift|Control|Alt|Meta|Escape|Enter)$/, "a key, compared with what was pressed"],
   [/^(attribute|precision) /, "a shader"],
   [/^<div class="pal__head">/, "markup with its words put in"],
   [/^a, button, /, "a selector"],
 ];
 const FINE_IN = {
+  "_admin-log.js": [/^, (in place of the others|with the one-time code)$/, "what the service writes, looked for in the log"],
   "_account-reviews.js": [/^[a-z-]+( [a-z-]+)+$/, "tags by the ids the service knows them by"],
   "_find.js": [/^(data pack|sign in)$/, "words of an English search"],
   "_night.js": [/^\w+$/, "names in a drawn scene"],

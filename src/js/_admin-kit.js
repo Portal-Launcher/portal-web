@@ -2,7 +2,7 @@
 // is made of. One rule for small counts holds for the whole page: a share of fewer than 50 is written as "3 of 16",
 // and a change is only called one when it is bigger than chance alone makes.
 import { ago, count, h, loader, span } from "./_dom.js";
-import { plural, t } from "./_say.js";
+import { plural, region, t } from "./_say.js";
 import { marks } from "./_badges.js";
 import { bust } from "./_figure.js";
 import { face } from "./_face.js";
@@ -11,28 +11,28 @@ export const DAY = 864e5;
 export const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 const at = (day) => new Date(day + "T12:00:00Z");
 const DAYS = { day: "numeric", month: "short", timeZone: "UTC" };
-export const short = (day) => at(day).toLocaleDateString(LANG, DAYS);
+export const short = (day) => at(day).toLocaleDateString(region(), DAYS);
 /** "Dec 21 – 27", from one day to another, as the language writes it. */
-export const range = (from, to, how = DAYS) => new Intl.DateTimeFormat(LANG, how).formatRange(at(from), at(to));
-export const long = (day) => at(day).toLocaleDateString(LANG, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-export const date = (ms) => new Date(ms).toLocaleDateString(LANG, { day: "numeric", month: "short", year: "numeric" });
+export const range = (from, to, how = DAYS) => new Intl.DateTimeFormat(region(), how).formatRange(at(from), at(to));
+export const long = (day) => at(day).toLocaleDateString(region(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+export const date = (ms) => new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric" });
 // the same without the year while it is this one, where there is little room
 export const dayOnly = (ms) =>
   new Date(ms).getFullYear() === new Date().getFullYear()
-    ? new Date(ms).toLocaleDateString(LANG, { day: "numeric", month: "short" })
+    ? new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short" })
     : date(ms);
 // how long something has gone on: "5 minutes", or null while it has only just begun
 export const lasting = (ms) => {
   const s = Math.max(0, (Date.now() - ms) / 1000);
   if (s < 90) return null;
   const [n, unit] = s < 3600 ? [s / 60, "minute"] : s < 86400 * 1.5 ? [s / 3600, "hour"] : [s / 86400, "day"];
-  return new Intl.NumberFormat(LANG, { style: "unit", unit, unitDisplay: "long" }).format(Math.round(n));
+  return new Intl.NumberFormat(region(), { style: "unit", unit, unitDisplay: "long" }).format(Math.round(n));
 };
 // The service keeps the moment somebody opened Portal first on their latest day, and its days start at midnight UTC. They
 // may have opened it again until that day was over, so where it spans two days on this clock, both are said.
 export const LATE = t("adm.late");
 // "today", "yesterday", "5 days ago"
-const daysAgo = (n) => new Intl.RelativeTimeFormat(LANG, { numeric: "auto" }).format(-Math.max(0, n), "day");
+const daysAgo = (n) => new Intl.RelativeTimeFormat(region(), { numeric: "auto" }).format(-Math.max(0, n), "day");
 export const lastDay = (ms, { exact = false } = {}) => {
   const midnight = (t) => new Date(t).setHours(0, 0, 0, 0),
     ago = (t) => Math.round((midnight(Date.now()) - midnight(t)) / DAY),
@@ -50,7 +50,7 @@ export const lastDay = (ms, { exact = false } = {}) => {
 const utcDay = () => new Date(new Date().setUTCHours(0, 0, 0, 0));
 export const dayStarts = () => {
   const at = utcDay();
-  return at.getHours() || at.getMinutes() ? at.toLocaleTimeString(LANG, { hour: "numeric", minute: "2-digit" }) : null;
+  return at.getHours() || at.getMinutes() ? at.toLocaleTimeString(region(), { hour: "numeric", minute: "2-digit" }) : null;
 };
 // the same for a day of a chart, which has the date it has in UTC
 export const eachStarts = () => {
@@ -87,13 +87,13 @@ export const times = (n) => plural("adm.n.times", Math.round(n));
 export const games = (n) => plural("adm.n.games", Math.round(n));
 export const sessions = (n) => plural("adm.n.sessions", Math.round(n));
 // a number with exactly so many digits behind the point
-export const digits = (n, d = 1) => n.toLocaleString(LANG, { minimumFractionDigits: d, maximumFractionDigits: d });
+export const digits = (n, d = 1) => n.toLocaleString(region(), { minimumFractionDigits: d, maximumFractionDigits: d });
 export const hours = (s) => t("adm.unit.h", s && s < 36_000 ? digits(s / 3600) : count(s / 3600));
 export const secs = (text) => t("adm.unit.s", text);
 export const seconds = (ms) => secs(digits(ms / 1000));
 export const minutes = (n) => t("adm.unit.min", count(n));
 const inUnit = (n, unit, d = 0) =>
-  n.toLocaleString(LANG, { style: "unit", unit, unitDisplay: "short", minimumFractionDigits: d, maximumFractionDigits: d });
+  n.toLocaleString(region(), { style: "unit", unit, unitDisplay: "short", minimumFractionDigits: d, maximumFractionDigits: d });
 export const gb = (n, d = 0) => inUnit(Number(n), "gigabyte", d);
 export const km = (n) => inUnit(n, "kilometer");
 export const bytes = (n) => {
@@ -104,7 +104,7 @@ export const cap = (text) => text && text[0].toUpperCase() + text.slice(1);
 
 const ENOUGH = 50;
 export const percent = (p, d = 0, most = d) =>
-  (p / 100).toLocaleString(LANG, { style: "percent", minimumFractionDigits: d, maximumFractionDigits: most });
+  (p / 100).toLocaleString(region(), { style: "percent", minimumFractionDigits: d, maximumFractionDigits: most });
 export const pct = (part, all) => {
   const p = all ? (part / all) * 100 : 0;
   return percent(p, p && p < 9.95 ? 1 : 0);
@@ -187,7 +187,7 @@ export const system = (k) =>
     .replace(/^windows/, "Windows")
     .replace(/^macos/, "macOS")
     .replace(/^linux/, "Linux");
-export const region = (code) => {
+export const country = (code) => {
   try {
     return new Intl.DisplayNames(LANG, { type: "region" }).of(code) ?? code;
   } catch {
@@ -277,7 +277,7 @@ export const coming = (text, late) => (late ? t("adm.coming", text) : text);
 /** Of the day that is running. */
 export const soFar = (text) => t("adm.soFar", text);
 /** "a, b and c", as the language writes a list. */
-export const and = (list) => new Intl.ListFormat(LANG).format(list);
+export const and = (list) => new Intl.ListFormat(region()).format(list);
 export const colon = (a, b) => t("adm.colon", a, b);
 
 /** For a question whose answer goes into the log. */
@@ -395,7 +395,7 @@ export function sheet({ label, cols, rows, sort = 1, line = 1, limit = 10, nothi
         const [x, y] = [v(a), v(b)];
         // what is not known goes last, whichever way the list runs
         if (x == null || y == null) return (x == null) - (y == null);
-        return (typeof x === "string" ? x.localeCompare(y, LANG, { numeric: true }) : x - y) * (down ? -1 : 1);
+        return (typeof x === "string" ? x.localeCompare(y, region(), { numeric: true }) : x - y) * (down ? -1 : 1);
       });
     const all = list.length;
     if (!whole && !looked && !group) list = list.slice(0, limit);

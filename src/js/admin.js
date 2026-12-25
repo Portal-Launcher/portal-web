@@ -19,7 +19,7 @@ import { person } from "./_admin-person.js";
 import { service } from "./_admin-service.js";
 import { statistics } from "./_admin-stats.js";
 import { today } from "./_admin-today.js";
-import { at as page, t } from "./_say.js";
+import { at as page, region, t } from "./_say.js";
 import { shelf } from "./_shelf.js";
 
 const note = (text = "") => {
@@ -266,7 +266,7 @@ async function go({ again = false, fresh = false } = {}) {
 function stamp(words) {
   const s = $("[data-stamp]");
   s.classList.toggle("is-word", !!words);
-  const now = new Date().toLocaleTimeString(LANG, { hour: "numeric", minute: "2-digit" });
+  const now = new Date().toLocaleTimeString(region(), { hour: "numeric", minute: "2-digit" });
   s.textContent = words ?? t("adm.stamp.at", now);
 }
 // Who is here changes by the minute: those lists read themselves again every 30 seconds, while they are in front,
