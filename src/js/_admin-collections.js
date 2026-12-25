@@ -191,7 +191,15 @@ export function collections({ call, me, reload, counted }) {
     if (has && !has.edit) {
       learn(has.items.filter((it) => it.title).map(({ kind, line, ...it }) => it));
       const place = h("div", {}, opened(has));
-      box.replaceChildren(back, h("p", { class: "cur__warn" }, `${has.off ? "It was taken down. " : ""}An admin made this one. Only they and the owner can change it.`), place);
+      box.replaceChildren(
+        back,
+        h(
+          "p",
+          { class: "cur__warn" },
+          `${has.off ? "It was taken down. " : ""}An admin made this one. Only they and the owner can change it.`,
+        ),
+        place,
+      );
       await known(has.items);
       return void place.replaceChildren(opened(has));
     }

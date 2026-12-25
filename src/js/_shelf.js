@@ -401,9 +401,7 @@ function risingCard() {
             h(
               "p",
               { class: "empty" },
-              days < (state.needs ?? 0)
-                ? `It needs ${state.needs} days of numbers and has ${days}.`
-                : "Nothing is rising this week.",
+              days < (state.needs ?? 0) ? `It needs ${state.needs} days of numbers and has ${days}.` : "Nothing is rising this week.",
             ),
           ]),
     ),

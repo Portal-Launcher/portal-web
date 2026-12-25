@@ -340,7 +340,9 @@ export function friends({ open, heard }) {
       await load().catch(() => {});
       note(
         said,
-        r.status === "friends" ? `You and ${who} are friends now.` : `Request sent. If ${who} isn't on Portal yet, they'll see it when they join.`,
+        r.status === "friends"
+          ? `You and ${who} are friends now.`
+          : `Request sent. If ${who} isn't on Portal yet, they'll see it when they join.`,
         "good",
       );
     } catch (err) {

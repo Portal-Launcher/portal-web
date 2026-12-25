@@ -155,9 +155,7 @@ export function editor({ mine, show, again, save, done }) {
   const form = h(
     "form",
     { class: "ed", novalidate: true },
-    shut
-      ? h("p", { class: "ed__shut" }, "You can't edit your profile text right now. You can still change your background.")
-      : null,
+    shut ? h("p", { class: "ed__shut" }, "You can't edit your profile text right now. You can still change your background.") : null,
     group(
       "About you",
       "Your Minecraft name is always shown above it.",
@@ -166,11 +164,7 @@ export function editor({ mine, show, again, save, done }) {
       line("place", "Location", 40, "A city, a country or a server"),
     ),
     group("Links", "Accounts you signed in to, so people know they're yours.", links.el),
-    group(
-      "Background",
-      own.length ? "Artwork from a pack you play, or one of Portal's scenes." : "One of Portal's scenes.",
-      behind,
-    ),
+    group("Background", own.length ? "Artwork from a pack you play, or one of Portal's scenes." : "One of Portal's scenes.", behind),
     h("div", { class: "ed__bar" }, said, no, ok),
   );
   no.addEventListener("click", () => ((unsaved = null), done()));
