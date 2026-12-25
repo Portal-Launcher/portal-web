@@ -1,346 +1,34 @@
-// A profile: who somebody is, standing beside their life in Minecraft. Yours, as you or as others see it, and other
-// people's. What may be seen is decided by the service alone (src/people.ts in portal-api): what does not come is not
-// there.
-import { count, facts, failed, h, hold, icon } from "./_dom.js";
-import { listed, mixed, plural, region, t } from "./_say.js";
+// A profile: who somebody is, standing in front of what they play, and their life in Minecraft below. Yours, as you or as
+// others see it, and other people's. What may be seen is decided by the service alone (src/people.ts in portal-api): what
+// does not come is not there.
+import { count, failed, h, hold, icon } from "./_dom.js";
+import { listed, mixed, plural, t } from "./_say.js";
 import back from "../icons/arrow-right.svg";
 import more from "../icons/ellipsis.svg";
 import pencil from "../icons/pencil.svg";
-import pin from "../icons/map-pin.svg";
-import since from "../icons/calendar.svg";
-import checked from "../icons/badge-check.svg";
-import { siteMark } from "./_site-marks.js";
+import eye from "../icons/eye.svg";
+import check from "../icons/check.svg";
+import send from "../icons/external-link.svg";
+import scale from "../icons/scale.svg";
 import { face } from "./_face.js";
-import { bust, stand } from "./_figure.js";
+import { stand } from "./_figure.js";
 import { thing } from "./_badges.js";
+import { act } from "./_account-kit.js";
 import { editor } from "./_account-edit.js";
 import { complain, guestbook, hasWardrobe, isStaff, namesOf, reviews, wardrobe } from "./_account-looks.js";
+import { about, away, badges, faces, firsts, goesBy, known, numbers, part, played, plays, total, wrote, years } from "./_account-parts.js";
+import { mine as ownReviews } from "./_account-reviews.js";
+import { side } from "./_account-compare.js";
+import { copyLink, share } from "./_account-share.js";
 import { known as learnt, learn, poster } from "./_poster.js";
-import { packs as lookUp, pic } from "./_packs.js";
-import { FIRSTS, SCENES, dayOf, hoursIn, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
+import { SCENES, hoursIn, hoursLong, hoursOf, monthOf } from "./_life.js";
+import { behind, keyOf } from "./_scenes.js";
 
-const part = (title, ...kids) => h("section", { class: "part" }, h("h2", {}, title), ...kids);
-/** What stands before a value for whoever only hears the page: "Location: ". */
-const before = (label) => h("span", { class: "sr" }, t("acc.c.before", label), " ");
-
-// ---- about them ----
-/** Under the Minecraft name, never instead of it: the name they go by, and their pronouns. */
-const goesBy = (p) =>
-  p.as || p.pronouns
-    ? h(
-        "p",
-        { class: "front__as" },
-        p.as ? h("strong", { dir: "auto" }, p.as) : null,
-        p.pronouns ? h("span", { dir: "auto" }, p.pronouns) : null,
-      )
-    : null;
-/** Everything they typed themselves, for a report about it. */
-const wrote = (p) =>
-  [p.as, p.pronouns, p.words, p.place, ...linksOf(p.links).map((l) => `${l.site}: ${l.name}`)].filter(Boolean).join("\n");
-function about(p, self) {
-  const n = p.counts ?? {},
-    one = (key, words, href) =>
-      // friends are not in it while this player keeps them private
-      n[key] === undefined
-        ? null
-        : h(self ? "a" : "span", { class: "about__n", href: self ? href : null }, ...mixed(words(n[key]), h("b", {}, count(n[key])))),
-    rows = [
-      [
-        one("friends", (n) => plural("acc.pro.nFriends", n, "%1"), "#friends"),
-        one("followers", (n) => plural("acc.pro.nFollowers", n, "%1"), "#friends"),
-      ],
-      [
-        p.place ? h("span", { class: "about__fact" }, icon(pin), before(t("acc.c.part.place")), h("span", { dir: "auto" }, p.place)) : null,
-        p.joined ? h("span", { class: "about__fact" }, icon(since), t("acc.pro.joined", monthOf(p.joined))) : null,
-      ],
-      linksOf(p.links).map((l) =>
-        h(
-          l.href ? "a" : "span",
-          {
-            class: "about__link",
-            // the mark is the site's own: a Partner on Twitch, a verified account on Bluesky
-            title: l.title ? t("acc.pro.channel") : l.verified ? t("acc.pro.verified", l.site) : l.site,
-            ...(l.href ? { href: l.href, ...away, rel: "noopener noreferrer nofollow ugc" } : {}),
-          },
-          siteMark(l.id),
-          before(l.site),
-          h("span", { dir: "auto" }, l.name),
-          l.verified
-            ? h("span", { class: "about__checked" }, icon(checked), h("span", { class: "sr" }, " ", t("acc.pro.verified", l.site)))
-            : null,
-        ),
-      ),
-    ]
-      .map((r) => r.filter(Boolean))
-      .filter((r) => r.length);
-  return rows.length
-    ? h(
-        "section",
-        { class: "about", "aria-label": self ? t("acc.pro.aboutYou") : t("acc.pro.about", p.name) },
-        rows.map((r) => h("div", {}, r)),
-      )
-    : null;
-}
-
-// ---- hours ----
-function years(byYear) {
-  const all = Object.keys(byYear).map(Number);
-  if (all.length < 2) return null;
-  const from = Math.min(...all),
-    to = Math.max(...all),
-    most = Math.max(...Object.values(byYear)),
-    best = all.find((y) => byYear[y] === most),
-    span = Array.from({ length: to - from + 1 }, (_, i) => from + i);
-  return h(
-    "ol",
-    { class: `years${span.length > 9 ? " is-many" : ""}`, "aria-label": t("acc.pro.hoursByYear") },
-    span.map((y) => {
-      const s = byYear[y] ?? 0;
-      return h(
-        "li",
-        {
-          class: y === best ? "is-best" : null,
-          style: `--k:${s ? Math.max(0.02, s / most) : 0}`,
-          tabindex: 0,
-          "aria-label": s ? t("acc.c.labelled", y, hoursLong(s)) : t("acc.pro.yearNothing", y),
-        },
-        h("span", { class: "years__n", "aria-hidden": "true" }, s ? hoursLong(s) : t("acc.c.nothing")),
-        h("i", { "aria-hidden": "true" }),
-        h("span", { class: "years__y", "aria-hidden": "true" }, h("b", {}, String(y).slice(0, 2)), String(y).slice(2)),
-      );
-    }),
-  );
-}
-function life(p, { self, go }) {
-  const hours = p.hours;
-  if (!hours && !p.firsts?.length) return null;
-  const parts = hours && split(hours, !self && p.relation === "none"),
-    dated = Object.keys(hours?.years ?? {}),
-    all = hoursIn(hours?.total);
-  return part(
-    t("acc.pro.statistics"),
-    h(
-      "div",
-      { class: "lives" },
-      h(
-        "div",
-        {},
-        hours &&
-          h(
-            "p",
-            { class: "life" },
-            ...mixed(
-              hours.since
-                ? plural("acc.pro.hoursSince", all, "%1", monthOf(hours.since))
-                : dated.length === 1
-                  ? plural("acc.pro.hoursYear", all, "%1", dated[0])
-                  : plural("acc.c.hours", all, "%1"),
-              h("b", {}, hoursOf(hours.total)),
-            ),
-          ),
-        parts && h("p", { class: "life__of" }, t("acc.pro.timed", count(parts.dated), count(parts.before))),
-        hours && years(hours.years ?? {}),
-        go,
-      ),
-      p.firsts?.length
-        ? h(
-            "ul",
-            { class: "firsts" },
-            p.firsts
-              .filter((f) => Object.hasOwn(FIRSTS, f.key))
-              .map((f) =>
-                h(
-                  "li",
-                  {},
-                  h("span", {}, h("strong", {}, FIRSTS[f.key]), h("small", {}, p.relation === "none" ? monthOf(f.at) : dayOf(f.at))),
-                ),
-              ),
-          )
-        : null,
-    ),
-  );
-}
-
-// ---- packs ----
-const away = { target: "_blank", rel: "noopener noreferrer", referrerpolicy: "no-referrer" };
-const nameOf = (one) => one.title ?? t("acc.c.packFrom", one.site);
-function played(p, { self, few = 0 }) {
-  const packs = few ? p.packs?.slice(0, few) : p.packs;
-  if (!packs?.length) return null;
-  const box = h(
-    "ul",
-    { class: `packs packs--${Math.min(4, packs.length)}`, "aria-busy": "true" },
-    packs.map(() => h("li", {}, h("span", { class: "pack" }, h("span", { class: "pack__pic" })))),
-  );
-  lookUp(packs.map((k) => k.key)).then((found) => {
-    box.removeAttribute("aria-busy");
-    box.replaceChildren(
-      ...packs.map((k) => {
-        const one = found.get(k.key);
-        return h(
-          "li",
-          {},
-          h(
-            "a",
-            { class: "pack", href: one.href, ...away },
-            h(
-              "span",
-              { class: `pack__pic${one.small ? "" : " is-bare"}` },
-              one.small ? pic(one.small) : one.icon ? pic(one.icon) : h("b", { "aria-hidden": "true" }, one.title ?? one.site),
-            ),
-            h("strong", {}, nameOf(one)),
-            h(
-              "small",
-              {},
-              facts(
-                k.seconds ? hoursLong(k.seconds) : "",
-                k.key === p.pins?.pack ? (self ? t("acc.pro.yourPick") : t("acc.pro.theirPick")) : "",
-              ) || one.site,
-            ),
-          ),
-        );
-      }),
-    );
-  });
-  return part(self ? t("acc.c.part.packs") : t("acc.pro.theyPlay"), box);
-}
-
-// ---- known for ----
-function known(p, { self }) {
-  const used = {},
-    all = (p.best ?? []).map((b) => trait(b.key, b.n, used)).filter(Boolean);
-  if (!all.length) return null;
-  return part(
-    self ? t("acc.pro.yourTop") : t("acc.pro.top"),
-    h(
-      "ul",
-      { class: "known" },
-      all.map((one) =>
-        h("li", {}, h("p", {}, h("b", {}, one.number), " ", h("span", {}, one.label)), one.like ? h("small", {}, one.like) : null),
-      ),
-    ),
-  );
-}
-
-// ---- side by side ----
-const FAR = new Set(["walked", "flown", "sailed", "ridden", "swum"]);
-// how many times as much: you or them, and whether it is hours, a distance or a number of things
-const TIMES = {
-  you: {
-    far: (n, s) => plural("acc.vs.youFar", n, s),
-    long: (n, s) => plural("acc.vs.youLong", n, s),
-    many: (n, s) => plural("acc.vs.youMany", n, s),
-  },
-  them: {
-    far: (n, s, who) => plural("acc.vs.theyFar", n, s, who),
-    long: (n, s, who) => plural("acc.vs.theyLong", n, s, who),
-    many: (n, s, who) => plural("acc.vs.theyMany", n, s, who),
-  },
-};
-const EARLIER = {
-  you: {
-    day: (n) => plural("acc.vs.youDays", n),
-    month: (n) => plural("acc.vs.youMonths", n),
-    year: (n) => plural("acc.vs.youYears", n),
-  },
-  them: {
-    day: (n, who) => plural("acc.vs.theyDays", n, count(n), who),
-    month: (n, who) => plural("acc.vs.theyMonths", n, count(n), who),
-    year: (n, who) => plural("acc.vs.theyYears", n, count(n), who),
-  },
-};
-const even = (a, b) => Math.max(a, b) < Math.min(a, b) * 1.05;
-function ahead(a, b, key, them) {
-  const you = a > b,
-    [most, least] = [Math.max(a, b), Math.min(a, b)];
-  if (!least) return you ? t("acc.vs.onlyYou") : t("acc.vs.onlyThem", them);
-  const r = most / least;
-  if (even(a, b)) return t("acc.vs.same");
-  if (r < 1.95) {
-    const by = (Math.round((r - 1) * 100) / 100).toLocaleString(region(), { style: "percent" });
-    return you ? t("acc.vs.youBy", by) : t("acc.vs.theyBy", them, by);
-  }
-  const n = r < 10 ? Math.round(r * 10) / 10 : Math.round(r);
-  return TIMES[you ? "you" : "them"][FAR.has(key) ? "far" : key === "hours" ? "long" : "many"](n, n.toLocaleString(region()), them);
-}
-/** Who was there first, and by how long. `ms` is above nothing where it was you. */
-function sooner(ms, same, them) {
-  if (same) return t("acc.vs.sameDay");
-  const days = Math.max(1, Math.round(Math.abs(ms) / 864e5)),
-    [n, what] = days < 60 ? [days, "day"] : days < 730 ? [Math.round(days / 30.4), "month"] : [Math.round(days / 365.25), "year"];
-  return EARLIER[ms > 0 ? "you" : "them"][what](n, them);
-}
-function tiles({ me, them }, pack) {
-  const of = (side) => (pack ? { ...side.packs?.find((k) => k.key === pack) } : { seconds: side.hours?.total, stats: side.stats }),
-    [a, b] = [of(me), of(them)],
-    rows = [];
-  if (a.seconds && b.seconds)
-    rows.push(["hours", pack ? t("acc.vs.hoursPack") : t("acc.vs.hours"), a.seconds, b.seconds, hoursOf(a.seconds), hoursOf(b.seconds)]);
-  for (const key of new Set([...Object.keys(a.stats ?? {}), ...Object.keys(b.stats ?? {})])) {
-    const [x, y] = [a.stats?.[key] ?? 0, b.stats?.[key] ?? 0],
-      say = (n) => trait(key, n)?.number ?? "0",
-      label = trait(key, 1)?.label;
-    if (label && a.stats && b.stats && (x || y)) rows.push([key, label[0].toLocaleUpperCase(LANG) + label.slice(1), x, y, say(x), say(y)]);
-  }
-  // the first times are only known for all of Minecraft, not for a pack
-  if (!pack)
-    for (const { key, at } of me.firsts ?? []) {
-      const other = them.firsts?.find((f) => f.key === key)?.at;
-      if (other && Object.hasOwn(FIRSTS, key)) rows.push([key, FIRSTS[key], other, at, dayOf(at), dayOf(other), true]);
-    }
-  // nobody is ahead in how often they died, and a hair's breadth is nobody's either
-  const open = rows.filter((r) => r[0] !== "deaths" && (r[6] ? r[4] !== r[5] : !even(r[2], r[3])));
-  return { rows, mine: open.filter((r) => r[2] > r[3]).length, theirs: open.filter((r) => r[3] > r[2]).length };
-}
-const tile =
-  ({ me, them }) =>
-  ([key, label, a, b, sayA, sayB, first]) =>
-    h(
-      "li",
-      { class: `vs${key === "hours" ? " vs--lead" : first ? " vs--first" : ""}` },
-      h("h3", {}, label),
-      h(
-        "p",
-        { class: a >= b || key === "deaths" || (!first && even(a, b)) ? "is-more" : null },
-        face(me, "s"),
-        before(t("acc.c.you")),
-        h("b", {}, sayA),
-      ),
-      h(
-        "p",
-        { class: b >= a || key === "deaths" || (!first && even(a, b)) ? "is-more" : null },
-        face(them, "s"),
-        before(them.name),
-        h("b", {}, sayB),
-      ),
-      first ? null : h("i", { style: `--a:${a / (a + b)}`, "aria-hidden": "true" }),
-      h("small", {}, first ? sooner(a - b, sayA === sayB, them.name) : ahead(a, b, key, them.name)),
-    );
-
-const pairOf = (...two) => {
-  const there = two.filter(Boolean);
-  return there.length > 1 ? h("div", { class: "two" }, ...there) : there[0];
-};
-/** One of the launcher's painted places, by its name. */
-export const sceneAt = (name, small) => {
-  const file = `${name}${small ? "-s" : ""}.avif`;
-  return `/scenes/${file}?v=${FILES.scenes?.[file] ?? ""}`;
-};
-// What stands behind somebody: a place they chose, a real picture from the pack they play most, and Portal's own valley for whoever shows none.
-async function behind(box, key, caption) {
-  const scene = SCENES.includes(key),
-    one = key && !scene ? (await lookUp([key])).get(key) : null,
-    paint = () =>
-      scene ? pic(sceneAt(key), "", { eager: true }) : pic(`/valley/dusk.avif?v=${FILES.valley?.["dusk.avif"] ?? ""}`, "", { eager: true });
-  // the small one is there at once, and the real one comes in over it
-  if (one?.picture)
-    box.replaceChildren(
-      ...(one.small && one.small !== one.picture ? [pic(one.small, "is-small", { eager: true })] : []),
-      pic(one.picture, "", { eager: true, gone: (i) => i.replaceWith(one.small ? "" : paint()) }),
-    );
-  else box.replaceChildren(paint());
-  caption?.(one?.title ? one : null);
-}
+const wrap = (...kids) => h("div", { class: "wrap" }, ...kids);
+const some = (...kids) => kids.flat().filter(Boolean);
+const wordsIn = (p) => (p.words ? h("p", { class: "front__words", dir: "auto" }, p.words) : null);
+const nothing = (title, ...about) => h("div", { class: "nothing" }, h("h2", {}, title), about.length ? h("p", {}, ...about) : null);
+const home = (href, words) => h("a", { class: "front__up", href }, icon(back), words);
 
 /**
  * The profile pages in `box`. `use`: {api, me, social(): the friends lists, on(run): called when they change, say(friend), remove(p),
@@ -349,6 +37,7 @@ async function behind(box, key, caption) {
 export function profiles(box, use) {
   const { api, me } = use;
   let figures = [],
+    watching = null,
     turn = 0,
     mine = null,
     supported = null,
@@ -356,39 +45,51 @@ export function profiles(box, use) {
   const clear = () => {
     for (const f of figures) f.stop();
     figures = [];
+    watching?.disconnect();
   };
-  const figure = (person, side = -1) => {
+  const figure = (person, side = -1, how) => {
     const out = h("div", { class: "fig" });
-    figures.push(stand(out, person, side));
+    figures.push(stand(out, person, side, how));
     return out;
   };
 
   /** The picture at the top: them, in what they play. What is said over it can change while they stand there. */
-  function banner(person) {
-    const back = h("div", { class: "front__back" }),
+  function banner(person, up = null) {
+    const picture = h("div", { class: "front__back" }),
       above = h("p", { class: "front__in" }),
       say = h("div", { class: "front__more" }),
       things = h("div", { class: "things" }),
-      name = h("h1", { class: "as-written", tabindex: -1, style: `--n:${Math.max(7, [...person.name].length)}` }, person.name);
-    let at;
-    return {
-      el: h(
+      name = h("h1", { class: "as-written", tabindex: -1, style: `--n:${Math.max(7, [...person.name].length)}` }, person.name),
+      el = h(
         "header",
         { class: "front night" },
-        back,
-        figure(person),
-        h("div", { class: "front__say" }, above, h("div", { class: "front__name" }, name, things), say),
-      ),
+        picture,
+        h(
+          "div",
+          { class: "wrap front__wrap" },
+          up,
+          figure(person),
+          h("div", { class: "front__say" }, above, h("div", { class: "front__name" }, name, things), say),
+        ),
+      );
+    let at;
+    return {
+      el,
+      say,
+      things,
       show(p, ...more) {
-        const pack = p?.packs?.find((k) => k.key === p.pins?.pack) ?? p?.packs?.[0],
-          key = SCENES.includes(p?.pins?.scene) ? p.pins.scene : (pack?.key ?? "");
-        things.replaceChildren(...(p?.badges ?? []).map(thing));
-        say.replaceChildren(...more.flat().filter(Boolean));
+        const key = keyOf(p),
+          pack = p?.packs?.find((k) => k.key === key);
+        // some are not theirs to choose: beside a name there is room for five
+        things.replaceChildren(...(p?.badges ?? []).slice(0, 5).map(thing));
+        // while it is edited, what is typed stands there and stays
+        if (more.length) say.replaceChildren(...some(...more));
+        el.classList.toggle("is-clear", p?.pins?.shadow === false);
         if (at === key) return;
         at = key;
         above.replaceChildren();
-        behind(back, key, (one) => {
-          if (one && at === key)
+        behind(picture, key, (one) => {
+          if (one && pack && at === key)
             above.replaceChildren(
               ...mixed(
                 pack.seconds ? t("acc.pro.inPackHours") : t("acc.pro.inPack"),
@@ -401,33 +102,33 @@ export function profiles(box, use) {
     };
   }
 
-  // what friends are doing: who plays first, and nothing at all when nobody is there
-  const nowLine = h("div", { class: "nows" });
+  // ---- what friends are doing: who plays, and nothing at all when nobody does ----
+  const near = h("div", { class: "near" });
   function now() {
-    const on = (use.social()?.friends ?? []).filter((f) => f.state && f.state !== "offline"),
-      playing = on.filter((f) => f.state === "playing"),
-      shown = (playing.length ? playing : on).slice(0, 4),
-      others = on.length - shown.length;
-    nowLine.hidden = !shown.length;
-    if (!shown.length || nowLine.contains(document.activeElement)) return;
-    const names = listed(shown.map((f) => f.name)),
-      doing = h(
-        "strong",
-        {},
-        playing.length === 1
+    const all = use.social()?.friends ?? [],
+      order = { playing: 0, idle: 1, open: 1 },
+      by = [...all].sort((a, b) => (order[a.state] ?? 2) - (order[b.state] ?? 2)),
+      on = by.filter((f) => (order[f.state] ?? 2) < 2),
+      playing = on.filter((f) => f.state === "playing");
+    near.hidden = !all.length;
+    if (!all.length || near.contains(document.activeElement)) return;
+    const shown = (playing.length ? playing : on).slice(0, 2),
+      others = on.length - shown.length,
+      names = listed(shown.map((f) => f.name)),
+      doing = !shown.length
+        ? ""
+        : playing.length === 1
           ? t("acc.now.playingIt", playing[0].name, playing[0].game?.name || "Minecraft")
           : playing.length
             ? plural("acc.now.playing", shown.length, names)
-            : plural("acc.now.here", shown.length, names),
-      );
-    nowLine.replaceChildren(
-      h(
-        "span",
-        { class: "nows__faces" },
-        shown.map((f) => face(f, "s")),
+            : plural("acc.now.here", shown.length, names);
+    near.replaceChildren(
+      part(
+        t("acc.c.part.friends"),
+        doing ? h("p", { class: "near__say" }, others ? plural("acc.now.more", others, count(others), doing) : doing) : "",
+        faces(by.slice(0, 8)),
+        by.length > 8 ? h("a", { class: "link part__go", href: "#friends" }, t("acc.now.see")) : "",
       ),
-      h("p", {}, others ? mixed(plural("acc.now.more", others, count(others), "%2"), null, doing) : doing),
-      h("a", { class: "link", href: "#friends" }, t("acc.now.see")),
     );
   }
   use.on(() => here === "self" && now());
@@ -449,23 +150,6 @@ export function profiles(box, use) {
         told();
       },
     ));
-  /** Your page as others see it, one press from the settings that decide it. */
-  const views = { friend: t("acc.as.friend"), everyone: t("acc.as.everyone") };
-  const seenAs = (as) =>
-    h(
-      "div",
-      { class: "seeas" },
-      h("a", { class: "pro__back", href: "#visibility" }, icon(back), t("acc.nav.settings")),
-      h("span", {}, t("acc.as.view")),
-      h(
-        "nav",
-        { class: "yeartabs", "aria-label": t("acc.as.label") },
-        Object.entries(views).map(([k, label]) => h("a", { href: `#as/${k}`, "aria-current": k === as ? "page" : null }, label)),
-      ),
-    );
-  const nothing = (title, ...about) => h("div", { class: "nothing" }, h("h2", {}, title), about.length ? h("p", {}, ...about) : null);
-  const plain = t("acc.pro.plain");
-  const wordsIn = (p) => (p.words ? h("p", { class: "front__words", dir: "auto" }, p.words) : null);
   /** The collections somebody made for Discover, each a way into it. */
   function shelf(made) {
     const grid = h("div", { class: "posters" });
@@ -481,93 +165,166 @@ export function profiles(box, use) {
     learnt(made.flatMap((one) => one.first)).then(draw);
     return h("section", { class: "part" }, h("h2", {}, t("acc.nav.collections")), grid);
   }
+
+  // ---- one thing worth doing next on your own profile ----
+  const LATER = "portal-finish";
+  function finish(p) {
+    if (localStorage.getItem(LATER) || mine.muted) return null;
+    const next = [
+      [!p.words, t("acc.next.words"), "#edit"],
+      [!(mine.connections ?? []).length && mine.connect?.length, t("acc.next.links"), "#accounts"],
+      [!p.pins?.scene && !p.pins?.pack, t("acc.next.background"), "#edit"],
+      [!mine.pins?.badges && (mine.badges ?? []).length > 1, t("acc.next.badges"), "#edit"],
+    ].find(([open]) => open);
+    if (!next) return null;
+    const line = h(
+      "p",
+      { class: "finish" },
+      h("span", {}, t("acc.next.title")),
+      h("a", { class: "link", href: next[2] }, next[1]),
+      act(
+        t("acc.next.no"),
+        null,
+        () => {
+          localStorage.setItem(LATER, "1");
+          line.remove();
+        },
+        "finish__no",
+      ),
+    );
+    return line;
+  }
+
   // ---- the places of a profile ----
   /**
-   * One thing at a time: who they are first, and what they wore, played and recommend each a press away. The address
-   * says which is open, so it can be sent to somebody. `base`: the address of the page itself, `open`: the place.
+   * One thing at a time: who they are first, and what they wore, played and wrote each a press away. The address says which
+   * is open, so it can be sent to somebody. `person`: whose it is, `u`: who looks, `base`: the address of the page itself,
+   * `open`: the place, `front()`: what the first one shows, `strip`: what stands under the picture, `line`: a word about it all.
    */
-  function places(p, u, { base, open, front, note }) {
+  function places(top, p, u, { base, open, front, strip, line = null }) {
     const id = u.self ? me.id : u.id,
+      note = use.note,
+      yours = u.self && !u.as,
       // seen as somebody else: only what they may read
       mayRead = (r) => !u.as || r.audience === "everyone" || (u.as === "friend" && r.audience !== "nobody"),
       room = h("div", { class: "place" }),
-      nav = h("nav", { class: "places", "aria-label": u.self ? t("acc.c.yourProfile") : t("acc.pro.of", p.name) }),
+      list = h("nav", { class: "places", "aria-label": u.self ? t("acc.c.yourProfile") : t("acc.pro.of", p.name) }),
+      // once the picture is gone, this line says whose page it is
+      bar = h(
+        "div",
+        { class: "places__bar" },
+        wrap(
+          list,
+          h(
+            "a",
+            { class: "places__who", href: base, tabindex: -1, "aria-hidden": "true" },
+            face({ id, name: p.name }, "s"),
+            h("span", { class: "as-written" }, p.name),
+          ),
+        ),
+      ),
       kept = {},
       all = [],
       made = [],
-      use = u.self ? null : { api, note };
+      reads = u.self ? null : { api, note };
+    const recommends = h("div", { hidden: true }),
+      empty = h("div", { hidden: true });
     const make = {
       overview: () => {
-        const { first, last, bare } = front();
+        const { main = [], aside = [], bare, before: ahead } = front((to) => show(to, true));
         // said only once it is sure that they recommend nothing either
-        empty.append(...[bare].filter(Boolean));
-        return [
-          ...first,
-          empty,
-          said,
-          u.shut || u.as === "everyone" ? null : guestbook(p, { ...u, api, note, id, fresh: u.self && !u.as ? (mine?.newLines ?? 0) : 0 }),
-          names,
-          ...last,
-        ];
+        empty.replaceChildren(...some(bare));
+        const book =
+          u.shut || u.as === "everyone" ? null : guestbook(p, { ...u, api, note, id, few: 4, fresh: yours ? (mine?.newLines ?? 0) : 0 });
+        const names = namesOf(p, { few: 3, onAll: () => show("wardrobe", true) }),
+          right = some(...aside, names && h("div", { class: "is-names" }, names));
+        return some(
+          ahead,
+          h(
+            "div",
+            { class: `over${right.length ? "" : " is-one"}` },
+            h("div", { class: "over__main" }, some(...main, empty, recommends, book && h("div", { class: "is-book" }, book))),
+            right.length ? h("div", { class: "over__side" }, right) : null,
+          ),
+        );
       },
-      wardrobe: () => wardrobe(p, { ...u, api, note, id }),
-      played: () => [played(p, u), known(p, u)],
-      reviews: () => [
-        u.self ? h("p", { class: "place__go" }, h("a", { class: "link", href: "#reviews" }, t("acc.pro.editReviews"))) : null,
-        reviews(all, { use }),
-      ],
+      stats: () => {
+        const go = YEAR && yours && me.prefs.stats && p.hours ? h("a", { class: "link", href: "/stats" }, t("acc.pro.seeYear")) : null;
+        return some(
+          h("div", { class: "place__top" }, total(p, u.self), h("div", { class: "place__go" }, some(go, u.compare?.()))),
+          years(p, { tall: true }),
+          h("div", { class: "two" }, some(firsts(p), known(p))),
+        );
+      },
+      wardrobe: () => some(wardrobe(p, { ...u, api, note, id, person: { id, name: p.name }, keep: (f) => figures.push(f) })),
+      played: () => some(played(p, u)),
+      reviews: () => {
+        if (!yours) return some(reviews(all, { use: reads }));
+        const out = h("div", { class: "revs" });
+        ownReviews(out, { api, note }).open();
+        return [out];
+      },
       collections: () => [shelf(made)],
     };
-    // comes in once it was asked for, without moving what is above it
-    const said = h("div", {}),
-      names = h("div", {}),
-      empty = h("div", { hidden: true });
     const there = () =>
       [
         ["overview", t("acc.pro.overview")],
+        (p.hours || p.firsts?.length || p.best?.length) && ["stats", t("acc.pro.statistics")],
         hasWardrobe(p) && ["wardrobe", t("acc.pro.wardrobe")],
-        (p.packs?.length || p.best?.length) && ["played", t("acc.pro.played")],
-        all.length && ["reviews", t("acc.nav.reviews")],
+        p.packs?.length && ["played", t("acc.pro.played")],
+        (all.length || (yours && !u.shut)) && ["reviews", t("acc.nav.reviews")],
         made.length && ["collections", t("acc.nav.collections")],
       ].filter(Boolean);
     const show = (to, pressed) => {
       if (!there().some(([k]) => k === to)) to = "overview";
       open = to;
-      kept[to] ??= make[to]().filter(Boolean);
-      // one of them may have been hidden in the wardrobe since
-      if (to === "overview") names.replaceChildren(...[namesOf(p)].filter(Boolean));
+      // names may have been hidden in the wardrobe since
+      if (to === "overview" && pressed) delete kept.overview;
+      kept[to] ??= make[to]();
       room.replaceChildren(...kept[to]);
       menu();
-      if (pressed) history.replaceState(null, "", to === "overview" ? base : `${base}/${to}`);
+      if (!pressed) return;
+      history.replaceState(null, "", to === "overview" ? base : `${base}/${to}`);
+      // far down one place, the next is read from its start
+      if (bar.classList.contains("is-stuck")) bar.nextElementSibling.scrollIntoView({ block: "start" });
     };
     const menu = () => {
-      const list = there(),
-        had = nav.contains(document.activeElement);
-      nav.hidden = list.length < 2;
-      nav.replaceChildren(
-        ...list.map(([key, label]) => {
-          const b = h("a", { href: key === "overview" ? base : `${base}/${key}`, "aria-current": key === open ? "page" : null }, label);
-          b.addEventListener("click", (e) => {
+      const all = there(),
+        had = list.contains(document.activeElement);
+      bar.hidden = all.length < 2;
+      list.replaceChildren(
+        ...all.map(([key, label]) => {
+          const a = h("a", { href: key === "overview" ? base : `${base}/${key}`, "aria-current": key === open ? "page" : null }, label);
+          a.addEventListener("click", (e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
             e.preventDefault();
             show(key, true);
           });
-          return b;
+          return a;
         }),
       );
-      if (had) nav.querySelector("[aria-current]")?.focus({ preventScroll: true });
+      const at = list.querySelector("[aria-current]");
+      if (had) at?.focus({ preventScroll: true });
+      if (at && list.scrollWidth > list.clientWidth) list.scrollLeft = at.offsetLeft - 24;
     };
-    const wanted = open;
+    const wanted = open,
+      mark = h("div", { class: "places__mark" });
+    box.replaceChildren(...some(top.el, strip, line && wrap(line), mark, bar, h("div", { class: "wrap pro__body" }, room)));
     show(open);
+    watching?.disconnect();
+    watching = new IntersectionObserver(([it]) => bar.classList.toggle("is-stuck", !it.isIntersecting && it.boundingClientRect.top < 0));
+    watching.observe(mark);
     // names, skins and capes are for everybody, also of a profile that is private otherwise. There is no more than that
-    if (u.shut) return [nav, room];
+    if (u.shut) return;
     // a service from before reviews has none to give
     api(`/people/${id}/reviews`).then(
       (got) => {
         all.push(...(got.reviews ?? []).filter(mayRead));
         if (!all.length) return void (empty.hidden = false);
-        said.replaceChildren(...[reviews(all, { few: true, use, onAll: () => show("reviews", true) })].filter(Boolean));
-        wanted === "reviews" ? show("reviews") : menu();
+        recommends.replaceChildren(...some(reviews(all, { few: 2, use: reads, onAll: () => show("reviews", true) })));
+        recommends.hidden = !recommends.childElementCount;
+        if (wanted === "reviews" && !yours) show("reviews");
+        else menu();
       },
       () => void (empty.hidden = false),
     );
@@ -579,105 +336,204 @@ export function profiles(box, use) {
       },
       () => {},
     );
-    return [nav, room];
+  }
+  const strip = (nums, ...go) =>
+    h("div", { class: "strip" }, wrap(nums ?? h("span", {}), go.length ? h("div", { class: "strip__go" }, some(...go)) : null));
+
+  /** Your page as others see it, one press from it. */
+  const placeNow = () => {
+    const [name, a, b] = location.hash.slice(1).split("/"),
+      at = name === "as" ? b : a;
+    return at ? `/${at}` : "";
+  };
+  function views(as) {
+    const all = [
+      ["", t("acc.c.you"), "#profile"],
+      ["friend", t("acc.as.friend"), "#as/friend"],
+      ["everyone", t("acc.as.everyone"), "#as/everyone"],
+    ];
+    const box = h(
+      "details",
+      { class: "more" },
+      h("summary", { class: "btn" }, icon(eye), h("span", {}, as ? t("acc.as.now", all.find(([k]) => k === as)[1]) : t("acc.as.short"))),
+      h(
+        "nav",
+        { class: "more__menu", "aria-label": t("acc.as.view") },
+        all.map(([k, label, href]) =>
+          h("a", { href, "aria-current": k === as ? "page" : null }, h("span", {}, label), k === as ? icon(check) : ""),
+        ),
+      ),
+    );
+    // the same part of the page stays open, whichever that is by now
+    box.addEventListener("toggle", () =>
+      box.querySelectorAll("a").forEach((a, i) => {
+        a.href = all[i][2] + placeNow();
+      }),
+    );
+    return box;
   }
   /** Your own page. `as`: what a friend, or anybody else, sees of it. `place`: which part of it is open. */
   async function self(as = "", place = "overview") {
     here = as ? "as" : "self";
-    const again = () => self(as, place);
-    const my = ++turn;
+    const again = () => self(as, place),
+      my = ++turn,
+      wait = (...kids) => box.replaceChildren(top.el, strip(null), h("div", { class: "wrap pro__body" }, ...kids));
     clear();
-    const top = banner(me),
-      body = h("div", { class: "pro__body" });
+    const top = banner(me);
     if (!mine) {
-      box.replaceChildren(top.el, body);
+      wait();
       try {
         await ready();
       } catch (e) {
         if (my !== turn) return;
-        top.show(null, h("p", { class: "front__sub" }, plain));
-        return body.replaceChildren(failed(e, again));
+        top.show(null, h("p", { class: "front__sub" }, t("acc.pro.plain")));
+        return wait(failed(e, again));
       }
       if (my !== turn) return;
     }
     if (!supported) {
       now();
-      top.show(null, h("p", { class: "front__sub" }, plain));
-      box.replaceChildren(top.el, body);
+      top.show(null, h("p", { class: "front__sub" }, t("acc.pro.plain")));
+      wait();
       const y = await year();
-      if (my === turn) body.replaceChildren(nowLine, y);
+      if (my === turn) wait(near, y);
       return;
     }
     let p = mine.profile;
     if (as) {
-      box.replaceChildren(seenAs(as), top.el, body);
       try {
         p = (await api(`/people/me?as=${as}`)).profile;
       } catch (e) {
-        return void (my === turn && body.replaceChildren(failed(e, again)));
+        return void (my === turn && wait(failed(e, again)));
       }
       if (my !== turn) return;
     }
-    const you = !as,
-      shut = p.shown === false;
+    const yours = !as,
+      shut = p.shown === false,
+      whole = { ...p, name: me.name },
+      line = as
+        ? h(
+            "p",
+            { class: "seen", role: "status" },
+            icon(eye),
+            h("span", {}, as === "friend" ? t("acc.as.friendLine") : t("acc.as.everyoneLine")),
+            h("a", { class: "link", href: "#profile" }, t("acc.as.back")),
+          )
+        : null;
     top.show(
       shut ? null : p,
       goesBy(p),
       wordsIn(p),
-      you && !wrote(p) && !mine.muted ? h("p", { class: "front__sub" }, t("acc.pro.addSome")) : null,
-      you ? h("div", { class: "front__acts" }, h("a", { class: "btn btn--lg", href: "#edit" }, icon(pencil), t("acc.pro.edit"))) : null,
-      you && mine.wordsHidden ? h("p", { class: "front__note" }, t("acc.pro.hidden")) : null,
-      you && mine.muted ? h("p", { class: "front__note" }, t("acc.pro.muted")) : null,
+      yours && !wrote(p) && !mine.muted ? h("p", { class: "front__sub" }, t("acc.pro.addSome")) : null,
+      yours && mine.wordsHidden ? h("p", { class: "front__note" }, t("acc.pro.hidden")) : null,
+      yours && mine.muted ? h("p", { class: "front__note" }, t("acc.pro.muted")) : null,
     );
-    // whoever stood here before goes at once, not once everything about you is in
-    if (you) box.replaceChildren(top.el, body);
-    if (shut) {
-      const some = nothing(as === "friend" ? t("acc.pro.shutFriends") : t("acc.pro.shutOthers"), t("acc.pro.shutBody"));
-      return body.replaceChildren(
-        ...places(
-          { ...p, name: me.name },
-          { self: true, as, shut, figure: () => figures[0] },
-          { base: `#as/${as}`, open: place, front: () => ({ first: [some], last: [] }), note: use.note },
-        ),
+    const go = [
+      views(as),
+      yours ? share({ person: me, svg: send, note: use.note, open: async () => (await api("/people/me?as=everyone")).profile }) : null,
+      yours ? h("a", { class: "btn btn--primary", href: "#edit" }, icon(pencil), h("span", {}, t("acc.pro.edit"))) : null,
+    ];
+    if (shut)
+      return places(
+        top,
+        whole,
+        { self: true, as, shut },
+        {
+          base: `#as/${as}`,
+          open: place,
+          line,
+          strip: strip(numbers(p), ...go),
+          front: () => ({
+            main: [nothing(as === "friend" ? t("acc.pro.shutFriends") : t("acc.pro.shutOthers"), t("acc.pro.shutBody"))],
+          }),
+        },
       );
-    }
-    const u = { self: true, as, figure: () => figures[0] },
-      start = you && !p.hours ? await year() : null;
+    // whoever stood here before goes at once, not once everything about you is in
+    if (yours && !p.hours) wait();
+    const start = yours && !p.hours ? await year() : null;
     if (my !== turn) return;
-    if (you) now();
-    const front = () => {
-      const got = [
-        life(p, {
-          ...u,
-          go: YEAR && you && me.prefs.stats && p.hours ? h("a", { class: "link part__go", href: "/stats" }, t("acc.pro.seeYear")) : null,
-        }),
-        played(p, { ...u, few: 3 }),
-      ].filter(Boolean);
-      const first = [about(p, true), you ? nowLine : null, ...got, start];
-      const bare =
-        you || got.length || hasWardrobe(p)
-          ? null
-          : nothing(
-              as === "friend"
-                ? p.badges?.length
-                  ? t("acc.pro.friendsSeeBadges")
-                  : t("acc.pro.friendsSee")
-                : p.badges?.length
-                  ? t("acc.pro.othersSeeBadges")
-                  : t("acc.pro.othersSee"),
-            );
-      return { first, last: [], bare };
-    };
-    body.replaceChildren(
-      ...places({ ...p, name: me.name }, u, { base: as ? `#as/${as}` : "#profile", open: place, front, note: use.note }),
-    );
+    if (yours) now();
+    const u = { self: true, as, compare: yours ? () => versus() : null };
+    places(top, whole, u, {
+      base: as ? `#as/${as}` : "#profile",
+      open: place,
+      line,
+      strip: strip(numbers(p, yours ? { hours: "#profile/stats", friends: "#friends", followers: "#friends/followers" } : {}), ...go),
+      front: (show) => {
+        const got = some(years(p) ?? total(p, true), plays(p, { ...u, more: act(t("acc.c.seeAll"), null, () => show("played"), "link") }));
+        return {
+          before: yours ? finish(p) : null,
+          main: [...got, start],
+          aside: some(badges(p), about(p), yours ? near : null),
+          bare:
+            yours || got.length || hasWardrobe(p)
+              ? null
+              : nothing(
+                  as === "friend"
+                    ? p.badges?.length
+                      ? t("acc.pro.friendsSeeBadges")
+                      : t("acc.pro.friendsSee")
+                    : p.badges?.length
+                      ? t("acc.pro.othersSeeBadges")
+                      : t("acc.pro.othersSee"),
+                ),
+        };
+      },
+    });
   }
+  /** Whom to put yourself beside: one press, one friend. */
+  function versus() {
+    const all = (use.social()?.friends ?? []).filter((f) => f.confirmed !== false);
+    if (!all.length) return null;
+    const b = act(
+      t("acc.vs.pick"),
+      scale,
+      () => {
+        const box = h(
+          "dialog",
+          { class: "ask pickwho", "aria-labelledby": "versus-h" },
+          h(
+            "form",
+            { method: "dialog" },
+            h("h2", { id: "versus-h" }, t("acc.vs.pick")),
+            h(
+              "ul",
+              { class: "pickwho__all" },
+              [...all]
+                .sort((x, y) => x.name.localeCompare(y.name))
+                .map((f) =>
+                  h(
+                    "li",
+                    {},
+                    h(
+                      "a",
+                      { href: `#compare/${f.id}`, onclick: () => box.close() },
+                      face(f, "s"),
+                      h("span", { class: "as-written" }, f.name),
+                    ),
+                  ),
+                ),
+            ),
+            h("div", { class: "ask__go" }, h("button", { class: "btn" }, t("acc.c.cancel"))),
+          ),
+        );
+        box.addEventListener("click", (e) => e.target === box && box.close());
+        box.addEventListener("close", () => (box.remove(), b.isConnected && b.focus({ preventScroll: true })));
+        document.body.append(box);
+        box.showModal();
+      },
+      "btn",
+    );
+    return b;
+  }
+
+  /** Editing it: every part becomes a field where it stands, in the picture others will see. */
   async function edit() {
     here = "edit";
     const my = ++turn;
     clear();
     const top = banner(me),
-      body = h("div", { class: "pro__body" }, h("p", { class: "empty" }, t("acc.pro.getting")));
+      body = h("div", { class: "wrap pro__body" }, h("p", { class: "empty" }, t("acc.pro.getting")));
     top.el.classList.add("front--edit");
     box.replaceChildren(top.el, body);
     // asked anew: the launcher, or this page on another PC, may have saved something since
@@ -689,20 +545,24 @@ export function profiles(box, use) {
     }
     if (my !== turn) return;
     if (!supported) return void (location.hash = "profile");
-    body.replaceChildren(
-      editor({
-        mine,
-        again,
-        show: (d) =>
-          top.show(
-            { ...mine.profile, pins: { ...mine.profile.pins, pack: d.pack || undefined, scene: d.scene } },
-            goesBy(d),
-            wordsIn(d) ?? h("p", { class: "front__sub" }, t("acc.pro.yourWords")),
-          ),
-        save: async (change) => (mine = await api("/people/me", { method: "PATCH", body: change })),
-        done: () => (location.hash = "profile"),
-      }),
-    );
+    const { over, el } = editor({
+      mine,
+      again,
+      show: (d) =>
+        top.show({
+          ...mine.profile,
+          badges: d.shown,
+          pins: {
+            pack: d.pack || undefined,
+            scene: SCENES.includes(d.scene) ? d.scene : undefined,
+            ...(d.shadow ? {} : { shadow: false }),
+          },
+        }),
+      save: async (change) => (mine = await api("/people/me", { method: "PATCH", body: change })),
+      done: () => (location.hash = "profile"),
+    });
+    top.say.replaceChildren(over);
+    body.replaceWith(el);
   }
   // Somebody whose launcher has not sent anything yet: this year from their statistics, if they keep any
   async function year() {
@@ -722,11 +582,11 @@ export function profiles(box, use) {
       ? nothing(t("acc.pro.noStats"), t("acc.pro.noStatsBody"))
       : nothing(
           t("acc.pro.statsOff"),
-          ...mixed(t("acc.pro.statsOffBody"), h("a", { class: "link", href: "#settings" }, t("acc.pro.turnOn"))),
+          ...mixed(t("acc.pro.statsOffBody"), h("a", { class: "link", href: "#privacy" }, t("acc.pro.turnOn"))),
         );
   }
+
   // ---- somebody else's ----
-  const home = (href, words) => h("a", { class: "pro__back", href }, icon(back), words);
   const nearOf = (id) => {
     const s = use.social() ?? {};
     return [...(s.friends ?? []), ...(s.incoming ?? []), ...(s.outgoing ?? [])].find((f) => f.id === id);
@@ -734,51 +594,45 @@ export function profiles(box, use) {
   async function person(id, place = "overview") {
     here = id;
     const my = ++turn,
-      near = nearOf(id),
-      up = home("#friends", t("acc.c.part.friends"));
+      close = nearOf(id),
+      up = () => home("#friends", t("acc.c.part.friends"));
     clear();
-    box.replaceChildren(up, h("p", { class: "empty" }, t("acc.pro.gettingTheirs")));
+    const waiting = banner({ id, name: close?.name ?? "" }, up());
+    box.replaceChildren(waiting.el, strip(null), wrap(h("p", { class: "empty" }, t("acc.pro.gettingTheirs"))));
     let p;
     try {
       p = (await api(`/people/${id}`)).profile;
     } catch (e) {
-      if (my === turn)
-        box.replaceChildren(
-          up,
-          failed(e, () => person(id, place)),
-        );
+      if (my === turn) box.replaceChildren(waiting.el, strip(null), wrap(failed(e, () => person(id, place))));
       return;
     }
     if (my !== turn) return;
-    const one = { id, name: p.name ?? near?.name ?? t("acc.c.aPlayer") },
-      top = banner(one),
-      body = h("div", { class: "pro__body" }),
-      friend = p.relation === "friend" || (p.shown === false && near?.friendsSince != null),
+    clear();
+    const one = { id, name: p.name ?? close?.name ?? t("acc.c.aPlayer") },
+      top = banner(one, up()),
+      friend = p.relation === "friend" || (p.shown === false && close?.friendsSince != null),
       wrong = h("p", { class: "front__note", role: "alert" });
     use.title(one.name);
-    box.replaceChildren(up, top.el, body);
     if (p.shown === false) {
-      top.show(null, h("div", { class: "front__acts" }, menu(one, friend, null)));
-      const n = p.counts ?? {},
-        numbers = n.followers ? plural("acc.pro.followersOnly", n.followers) : "";
-      const some = [
-        nothing(hasWardrobe(p) ? t("acc.pro.bare") : t("acc.pro.none"), t("acc.pro.noneBody")),
-        numbers ? h("p", { class: "front__note" }, numbers) : null,
-      ].filter(Boolean);
-      return void body.replaceChildren(
-        ...places(
-          { ...p, name: one.name, relation: "none" },
-          { self: false, id, shut: true, figure: () => figures[0] },
-          { base: `#person/${id}`, open: place, front: () => ({ first: some, last: [] }), note: use.note },
-        ),
+      top.show(null, null);
+      return places(
+        top,
+        { ...p, name: one.name, relation: "none" },
+        { self: false, id, shut: true },
+        {
+          base: `#person/${id}`,
+          open: place,
+          strip: strip(numbers(p), menu(one, friend, null)),
+          front: () => ({ main: [nothing(hasWardrobe(p) ? t("acc.pro.bare") : t("acc.pro.none"), t("acc.pro.noneBody"))] }),
+        },
       );
     }
-    const doing = friend && near?.state && near.state !== "offline" ? use.say(near) : null;
-    const act = (label, run, cls = "btn btn--lg") => {
-      const b = h("button", { class: cls, type: "button" }, label);
-      b.addEventListener(
-        "click",
-        hold(b, async () => {
+    const doing = friend && close?.state && close.state !== "offline" ? use.say(close) : null;
+    const press = (label, run, cls = "btn") =>
+      act(
+        label,
+        null,
+        async () => {
           wrong.textContent = "";
           try {
             await run();
@@ -786,141 +640,103 @@ export function profiles(box, use) {
           } catch (e) {
             wrong.textContent = e.message;
           }
-        }),
+        },
+        cls,
       );
-      return b;
-    };
-    const since_ = p.friendsSince ? t("acc.pro.friendsSince", monthOf(p.friendsSince)) : "";
     top.show(
       p,
       goesBy(p),
-      p.words ? h("p", { class: "front__words", dir: "auto" }, p.words) : null,
-      doing || since_
+      wordsIn(p),
+      doing
         ? h(
             "p",
             { class: "front__sub" },
-            doing ? [...mixed(doing[1] ? t("acc.pro.doingMore") : t("acc.pro.doing"), h("strong", {}, doing[0]), doing[1]), " "] : null,
-            since_,
+            ...mixed(doing[1] ? t("acc.pro.doingMore") : t("acc.pro.doing"), h("strong", {}, doing[0]), doing[1]),
           )
         : null,
-      h(
-        "div",
-        { class: "front__acts" },
-        p.comparing === "on" ? h("a", { class: "btn btn--primary btn--lg", href: `#compare/${id}` }, t("acc.pro.compare")) : null,
+      wrong,
+    );
+    const u = {
+        self: false,
+        id,
+        compare: p.comparing === "on" ? () => h("a", { class: "btn", href: `#compare/${id}` }, icon(scale), t("acc.pro.compare")) : null,
+      },
+      whole = { ...p, name: one.name };
+    // who their friends are, where they show it: those you both know first
+    const theirs = h("div", { class: "near" }),
+      both = p.friends ?? [];
+    const drawTheirs = (others = []) => {
+      const all = [...both, ...others.filter((f) => !both.some((b) => b.id === f.id))].slice(0, 8);
+      theirs.hidden = !all.length;
+      if (all.length)
+        theirs.replaceChildren(
+          part(
+            t("acc.c.part.friends"),
+            both.length ? h("p", { class: "near__say" }, plural("acc.pro.inCommon", both.length)) : "",
+            faces(all),
+          ),
+        );
+    };
+    drawTheirs();
+    if (p.lists?.includes("friends"))
+      api(`/people/${id}/people/friends`).then(
+        (got) => my === turn && got.open !== false && drawTheirs((got.people ?? []).filter((f) => f.name && f.id !== me.id)),
+        () => {},
+      );
+    places(top, whole, u, {
+      base: `#person/${id}`,
+      open: place,
+      strip: strip(
+        numbers(p),
+        p.comparing === "on"
+          ? h("a", { class: "btn btn--primary", href: `#compare/${id}` }, icon(scale), h("span", {}, t("acc.pro.compare")))
+          : null,
         !friend && (p.follows || p.mayFollow)
           ? p.follows
-            ? act(t("acc.friends.unfollow"), () => api(`/follows/${id}`, { method: "DELETE" }))
-            : act(t("acc.pro.follow"), () => api(`/follows/${id}`, { method: "PUT" }), "btn btn--primary btn--lg")
+            ? press(t("acc.friends.unfollow"), () => api(`/follows/${id}`, { method: "DELETE" }))
+            : press(t("acc.pro.follow"), () => api(`/follows/${id}`, { method: "PUT" }), "btn btn--primary")
           : null,
         !friend && !use.social()?.outgoing?.some((o) => o.id === id)
-          ? act(t("acc.pro.askFriends"), async () => {
+          ? press(t("acc.pro.askFriends"), async () => {
               await api("/friends/requests", { method: "POST", body: { name: one.name } });
               await use.changed();
             })
           : null,
         menu(one, friend, p),
       ),
-      wrong,
-    );
-    const u = { self: false, id, figure: () => figures[0] },
-      whole = { ...p, name: one.name };
-    const front = () => {
-      const got = [life(p, u), played(p, { ...u, few: 3 })].filter(Boolean);
-      const first = [about(whole, false), ...got],
-        bare = got.length || hasWardrobe(p) ? null : nothing(t("acc.pro.bare"));
-      const last = [
-        p.friends?.length
-          ? part(
-              t("acc.pro.common"),
-              h(
-                "ul",
-                { class: "commons" },
-                p.friends.map((f) => h("li", {}, h("a", { href: `#person/${f.id}` }, bust(f), h("span", { class: "as-written" }, f.name)))),
-              ),
-            )
-          : null,
-      ];
-      return { first, last, bare };
-    };
-    body.replaceChildren(...places(whole, u, { base: `#person/${id}`, open: place, front, note: use.note }));
+      front: (show) => {
+        const got = some(years(p) ?? total(p, false), plays(p, { ...u, more: act(t("acc.c.seeAll"), null, () => show("played"), "link") }));
+        return {
+          main: got,
+          aside: some(badges(p), about(whole, p.friendsSince ? [t("acc.friends.since", monthOf(p.friendsSince))] : []), theirs),
+          bare: got.length || hasWardrobe(p) ? null : nothing(t("acc.pro.bare")),
+        };
+      },
+    });
   }
 
   async function compare(id) {
     here = "compare";
     const my = ++turn,
-      up = home(`#person/${id}`, nearOf(id)?.name ?? t("acc.c.back"));
+      up = home(`#person/${id}`, nearOf(id)?.name ?? t("acc.c.back")),
+      plain = (...kids) => box.replaceChildren(h("div", { class: "wrap pro__plain" }, up, ...kids));
     clear();
-    box.replaceChildren(up, h("p", { class: "empty" }, t("acc.vs.getting")));
+    plain(h("p", { class: "empty" }, t("acc.vs.getting")));
     let two;
     try {
       two = await api(`/compares/${id}`);
     } catch (e) {
-      if (my === turn)
-        box.replaceChildren(up, e.status === 404 ? nothing(t("acc.vs.not"), t("acc.err.comparing")) : failed(e, () => compare(id)));
+      if (my === turn) plain(e.status === 404 ? nothing(t("acc.vs.not"), t("acc.err.comparing")) : failed(e, () => compare(id)));
       return;
     }
     if (my !== turn) return;
-    const { me: a, them: b } = two;
-    up.lastChild.textContent = b.name;
-    use.title(t("acc.vs.title", b.name));
-    const left = h("div", { class: "front__back" }),
-      right = h("div", { class: "front__back front__back--b" }),
-      own = a.packs?.[0]?.key,
-      other = b.packs?.[0]?.key;
-    behind(left, own ?? other);
-    if (own !== other) behind(right, other ?? own);
-    const side = (p, cls) =>
-      h(
-        "div",
-        { class: `duo__one ${cls}` },
-        h("h2", { class: "as-written", style: `--n:${Math.max(7, [...p.name].length)}` }, p.name),
-        p.hours
-          ? h(
-              "p",
-              {},
-              p.hours.since && !split(p.hours)
-                ? t("acc.vs.hoursSince", hoursLong(p.hours.total), monthOf(p.hours.since))
-                : hoursLong(p.hours.total),
-            )
-          : null,
-      );
-    const said = h("p", { class: "duo__say" }),
-      out = h("ul", { class: "tiles" }),
-      show = (pack) => {
-        const got = tiles(two, pack);
-        said.replaceChildren(
-          ...(got.rows.length ? [h("b", {}, t("acc.vs.score", count(got.mine), b.name, count(got.theirs)))] : [t("acc.vs.nothing")]),
-        );
-        out.replaceChildren(...got.rows.map(tile(two)));
-      };
-    const both = (a.packs ?? []).filter((k) => b.packs?.some((o) => o.key === k.key)),
-      pick = h("select", { class: "field duo__pick", "aria-label": t("acc.vs.what") }, h("option", { value: "" }, t("acc.vs.everything")));
-    pick.addEventListener("change", () => show(pick.value));
-    if (both.length)
-      lookUp(both.map((k) => k.key)).then((found) =>
-        pick.append(...both.map((k) => h("option", { value: k.key }, nameOf(found.get(k.key))))),
-      );
-    box.replaceChildren(
-      up,
-      h(
-        "header",
-        { class: "front duo night" },
-        left,
-        own !== other ? right : "",
-        h("h1", { class: "sr", tabindex: -1 }, t("acc.vs.title", b.name)),
-        h("div", { class: "duo__figs" }, figure(a, 1), figure(b, -1)),
-        side(a, ""),
-        side(b, "duo__one--b"),
-      ),
-      h("div", { class: "duo__bar" }, said, both.length ? pick : null),
-      out,
-      h("p", { class: "duo__end" }, t("acc.vs.hidden")),
-    );
-    show("");
+    up.lastChild.textContent = two.them.name;
+    use.title(t("acc.vs.title", two.them.name));
+    box.replaceChildren(...side(two, { figure, up }));
   }
 
   function menu(one, friend, p) {
-    const top = h("summary", { class: "btn btn--lg btn--icon", "aria-label": t("acc.c.moreFor", one.name) }, icon(more)),
+    const top = h("summary", { class: "btn btn--icon", "aria-label": t("acc.c.moreFor", one.name) }, icon(more)),
       item = (label, run) => {
         const b = h("button", { type: "button" }, label);
         b.addEventListener("click", hold(b, run));
@@ -928,15 +744,14 @@ export function profiles(box, use) {
       };
     return h(
       "details",
-      { class: "more more--up" },
+      { class: "more" },
       top,
       h(
         "div",
         { class: "more__menu" },
         item(t("acc.pro.copy"), async () => {
-          await navigator.clipboard.writeText(`${location.origin}/player/${one.id}`);
           top.closest("details").open = false;
-          use.note(t("acc.pro.copied"));
+          await copyLink(one.id, use.note);
         }),
         friend ? item(t("acc.friends.remove"), async () => (await use.remove(one, top)) && person(one.id)) : null,
         p && wrote(p) && !isStaff(p) ? item(t("acc.pro.report"), () => report(one, p, top)) : null,
@@ -960,6 +775,12 @@ export function profiles(box, use) {
     mine: () => mine,
     /** the service said something newer of you, on another part of the page */
     heard: (it) => (mine = it),
+    /** asks the service for yours once more */
+    async again() {
+      asking = null;
+      await ready();
+      return mine;
+    },
     person,
     compare,
     /** nothing is shown any more: whoever stood there goes */

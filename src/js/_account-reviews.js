@@ -58,7 +58,7 @@ export function mine(box, { api, note }) {
   let all = [],
     found = new Map(),
     turn = 0;
-  const top = (...more) => h("header", { class: "me__top" }, h("h1", { id: "h-reviews", tabindex: "-1" }, t("acc.rev.yours")), ...more);
+  const top = (...more) => h("header", { class: "part__top" }, h("h2", { id: "h-reviews", tabindex: "-1" }, t("acc.rev.yours")), ...more);
   const nameOf = (r) => found.get(r.project)?.title ?? t("acc.c.somethingFrom", found.get(r.project)?.site ?? "Modrinth");
 
   /** What others made of it. What nobody could have seen has no numbers. */
@@ -174,7 +174,7 @@ export function mine(box, { api, note }) {
       h(
         "div",
         {},
-        h("h2", {}, one.href ? h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, nameOf(r)) : nameOf(r)),
+        h("h3", {}, one.href ? h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, nameOf(r)) : nameOf(r)),
         h("small", {}, facts(played(r.minutes), r.version && t("acc.rev.version", r.version), ago(r.changed || r.at))),
       ),
       // while it is changed, the buttons below say it
@@ -222,7 +222,7 @@ export function mine(box, { api, note }) {
               if (!sure) return;
               note(t("acc.rev.deleted"));
               await open();
-              box.querySelector("h1")?.focus({ preventScroll: true });
+              box.querySelector("h2")?.focus({ preventScroll: true });
             },
             "btn btn--sm btn--ghost",
             t("acc.c.deleteIt", nameOf(r)),
@@ -245,7 +245,7 @@ export function mine(box, { api, note }) {
     found = await packs(all.map((r) => r.project));
     if (my !== turn) return;
     if (!all.length)
-      return box.replaceChildren(top(), h("div", { class: "nothing" }, h("h2", {}, t("acc.rev.none")), h("p", {}, t("acc.rev.noneBody"))));
+      return box.replaceChildren(top(), h("div", { class: "nothing" }, h("h3", {}, t("acc.rev.none")), h("p", {}, t("acc.rev.noneBody"))));
     const sum = (key) => all.reduce((n, r) => n + (r[key] ?? 0), 0),
       seen = sum("seen"),
       liked = sum("helpful");
@@ -253,7 +253,7 @@ export function mine(box, { api, note }) {
       top(
         h(
           "p",
-          { class: "fr__say" },
+          { class: "part__by" },
           facts(plural("acc.rev.n", all.length), seen && plural("acc.rev.views", seen), liked && plural("acc.rev.likes", liked)),
         ),
       ),

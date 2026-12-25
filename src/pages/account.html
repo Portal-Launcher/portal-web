@@ -7,26 +7,35 @@ needs: accounts
 ---
 <div class="me" data-app aria-busy="true">
 {{> me-bar}}
+<section class="pro" data-panel="profile" aria-label="{{t.acc.nav.profile}}"></section>
 <div class="wrap">
 <p class="app__wait gate__busy"><span class="spin" aria-hidden="true"></span>{{t.acc.getting}}</p>
-
-<section class="pro" data-panel="profile" aria-label="{{t.acc.nav.profile}}"></section>
 
 <section class="fr" data-panel="friends" aria-labelledby="h-friends" hidden>
 <header class="me__top"><h1 id="h-friends" tabindex="-1">{{t.acc.c.part.friends}}</h1><p class="fr__say" data-say></p>
 <form class="add" data-add><input class="field" name="name" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="{{t.acc.friends.field}}" aria-label="{{t.acc.friends.fieldSay}}" required><button class="btn btn--primary">{{icon user-plus}}{{t.acc.friends.add}}</button></form></header>
 <p class="note-line" data-add-note role="status"></p>
+<nav class="places" aria-label="{{t.acc.c.part.friends}}" data-fr-nav>
+<a href="#friends" data-view="">{{t.acc.c.part.friends}}<small></small></a><a href="#friends" data-view="following">{{t.acc.friends.youFollow}}<small></small></a><a href="#friends" data-view="followers">{{t.acc.friends.followYou}}<small></small></a><a href="#friends" data-view="waiting">{{t.acc.friends.waitingTab}}<small></small></a><a href="#friends" data-view="blocked">{{t.acc.friends.blocked}}<small></small></a>
+</nav>
+<div data-fr="">
 <div data-requests></div>
+<div class="fr__tools" data-tools hidden><label class="look-for">{{icon search}}<input class="field" type="search" maxlength="24" autocomplete="off" spellcheck="false" placeholder="{{t.acc.friends.search}}" aria-label="{{t.acc.friends.search}}" data-search></label><select class="field" aria-label="{{t.acc.friends.sort}}" data-sort><option value="here">{{t.acc.friends.sortHere}}</option><option value="name">{{t.acc.friends.sortName}}</option><option value="since">{{t.acc.friends.sortSince}}</option></select></div>
 <div data-friends></div>
-<div data-follows></div>
-<div class="fr__rest"><div data-outgoing></div><div data-imported></div><div data-blocked></div></div>
+</div>
+<div data-fr="following" data-following hidden></div>
+<div data-fr="followers" data-followers hidden></div>
+<div data-fr="waiting" hidden><div data-outgoing></div><div data-imported></div></div>
+<div data-fr="blocked" data-blocked hidden></div>
 </section>
 
-<section class="revs" data-panel="reviews" aria-labelledby="h-reviews" hidden></section>
 <section class="cols" data-panel="collections" aria-label="{{t.acc.nav.collections}}" hidden></section>
 
 <section class="set" data-panel="settings" aria-labelledby="h-settings" hidden>
 <header class="me__top"><h1 id="h-settings" tabindex="-1">{{t.acc.nav.settings}}</h1></header>
+<div class="set__cols">
+<nav class="set__nav" aria-label="{{t.acc.nav.settings}}" data-set-nav><a href="#visibility" hidden>{{t.acc.set.visibility}}</a><a href="#privacy">{{t.foot.privacy}}</a><a href="#accounts">{{t.acc.set.accounts}}</a><a href="#devices">{{t.acc.set.devices}}</a><a href="#data">{{t.acc.set.data}}</a><a href="#delete">{{t.acc.set.delete}}</a></nav>
+<div class="set__all">
 <section class="set__part" aria-labelledby="h-visibility" id="visibility" hidden>
 <div><h2 id="h-visibility">{{t.acc.set.visibility}}</h2><p>{{t.acc.set.visibilityBody}}</p></div>
 <div data-visibility></div>
@@ -44,9 +53,11 @@ needs: accounts
 </div>
 </section>
 
-<section class="set__part" aria-labelledby="h-links" id="modrinth">
-<div><h2 id="h-links">Modrinth</h2><p>{{t.acc.set.modrinthBody}}</p></div>
-<div data-links></div>
+<section class="set__part" aria-labelledby="h-links" id="accounts">
+<div><h2 id="h-links">{{t.acc.set.accounts}}</h2><p>{{t.acc.set.accountsBody}}</p></div>
+<div><div data-accounts></div>
+<h3 class="set__sub">Modrinth</h3><p class="set__about">{{t.acc.set.modrinthBody}}</p>
+<div data-links></div></div>
 </section>
 
 <section class="set__part" aria-labelledby="h-devices" id="devices">
@@ -67,6 +78,7 @@ needs: accounts
 <div><h2 id="h-delete">{{t.acc.set.delete}}</h2><p>{{t.acc.set.deleteBody}}</p></div>
 <div><button class="btn btn--danger" type="button" data-delete>{{t.acc.set.deleteMine}}</button></div>
 </section>
+</div></div>
 </section>
 </div>
 </div>

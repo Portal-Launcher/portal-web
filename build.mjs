@@ -15,6 +15,7 @@ import {
   COOKIE,
   ENGLISH,
   LANGS,
+  ONLY,
   catalog,
   compare,
   extraHeaders,
@@ -1478,7 +1479,7 @@ export async function run() {
       redirects: [...(vercel.redirects ?? []).filter((r) => !ours(r)), ...made.redirects],
       headers: [...(vercel.headers ?? []).filter((h) => !ours(h)), ...made.headers],
     };
-  if (JSON.stringify(next) !== JSON.stringify(vercel)) {
+  if (!ONLY && JSON.stringify(next) !== JSON.stringify(vercel)) {
     // a check on GitHub builds what was pushed, so there a vercel.json that is behind is a mistake to fix
     if (process.env.CI && !process.env.VERCEL)
       throw new Error("vercel.json's language redirects are not the ones the translations make: run node build.mjs and commit vercel.json");

@@ -214,7 +214,16 @@ export async function savePicture(hash, name) {
 }
 
 // ---- one picture ----
-const rest = (side) => ({ yaw: 0.46 * side, pitch: 0.06, hy: 0.08 * side, hp: 0, turn: 0 });
+// how the arms and legs hang: forward and back, and for the arms out to the side
+const POSES = {
+  stand: { ra: 0.1, la: -0.12, rl: -0.09, ll: 0.11, ro: -0.07, lo: 0.07 },
+  walk: { ra: 0.72, la: -0.72, rl: -0.6, ll: 0.6, ro: -0.07, lo: 0.07 },
+  wave: { ra: 0.1, la: -0.12, rl: -0.09, ll: 0.11, ro: -2.66, lo: 0.1 },
+};
+const rest = (side) => ({ yaw: 0.46 * side, pitch: 0.06, hy: 0.08 * side, hp: 0, turn: 0, ...POSES.stand });
+// what of them is in the picture: from the knees up beside a name, all of them on a stage
+const KNEES = { tall: 27.5, wide: 22, cy: 20.2 },
+  WHOLE = { tall: 39, wide: 27, cy: 16.8 };
 /** Draws `skin` into a canvas. `tall`, `wide`: how many of their pixels fit; `cy`: which one is in the middle; `side`: 1 when they look to the right. */
 function paint(skin, me, { tall, wide, cy, side = 1, cape = null }, s) {
   if (!card()) return false;
@@ -243,10 +252,10 @@ function paint(skin, me, { tall, wide, cy, side = 1, cape = null }, s) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, skin.sheet);
     put("b", move(0, 12, 0));
     put("h", mul(move(0, 24, 0), mul(rot("y", s.hy), rot("x", s.hp))));
-    put(`ra${arm}`, mul(move(-5, 22, 0), mul(rot("z", -0.07), rot("x", 0.1))));
-    put(`la${arm}`, mul(move(5, 22, 0), mul(rot("z", 0.07), rot("x", -0.12))));
-    put("rl", mul(move(-1.95, 12, 0), rot("x", -0.09)));
-    put("ll", mul(move(1.95, 12, 0), rot("x", 0.11)));
+    put(`ra${arm}`, mul(move(-5, 22, 0), mul(rot("z", s.ro), rot("x", s.ra))));
+    put(`la${arm}`, mul(move(5, 22, 0), mul(rot("z", s.lo), rot("x", s.la))));
+    put("rl", mul(move(-1.95, 12, 0), rot("x", s.rl)));
+    put("ll", mul(move(1.95, 12, 0), rot("x", s.ll)));
     if (!cape) return;
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cape);
     put("cape", mul(move(0, 24, -2.1), mul(rot("x", 0.14), rot("y", Math.PI))));
@@ -271,6 +280,12 @@ const fit = (canvas, to = canvas) => {
   if (canvas.width !== w || canvas.height !== t) ((canvas.width = w), (canvas.height = t));
 };
 
+/** Somebody from the knees up as a picture of its own, `W` by `H`, to be drawn into another. Null without a graphics card. */
+export async function still(id, W, H, side = -1) {
+  const canvas = document.createElement("canvas");
+  ((canvas.width = W), (canvas.height = H));
+  return paint(await skinOf(id), canvas, { ...KNEES, side }, rest(side)) ? canvas : null;
+}
 /** Head and shoulders of somebody, once: a picture in a list. Colours what it stands in after their skin. `{skin, slim}` in place of an `id` is a skin by itself. */
 export function bust(person, cls = "") {
   const canvas = h("canvas", { class: "bust__me" }),
@@ -290,9 +305,10 @@ export function bust(person, cls = "") {
 /**
  * Somebody standing in `out`, looking to the right (`side` 1) or the left (-1). They look at the pointer, turn when they are dragged or with Left and Right, and stand
  * still otherwise. `cape(hash)` puts a cape on them and turns them round to show it; `cape("")` turns them back.
- * `skin(hash, slim)` puts another skin on them; `skin("")` is their own again.
+ * `skin(hash, slim)` puts another skin on them; `skin("")` is their own again. With `whole` all of them is in the picture, down
+ * to the feet, and a cape stays on while they are turned: `pose("stand" | "walk" | "wave")`, and `back(true)` shows their back.
  */
-export function stand(out, person, side = -1) {
+export function stand(out, person, side = -1, { whole = false } = {}) {
   const me = h("canvas", {
       class: "fig__me",
       tabindex: 0,
@@ -327,7 +343,7 @@ export function stand(out, person, side = -1) {
       }
     }
     fit(me);
-    if (!paint(skin, me, { tall: 27.5, wide: 22, cy: 20.2, side, cape }, now)) {
+    if (!paint(skin, me, { ...(whole ? WHOLE : KNEES), side, cape }, now)) {
       // no graphics card to draw with: mc-heads has a picture of them standing
       out.replaceChildren(
         h("img", {
@@ -356,7 +372,7 @@ export function stand(out, person, side = -1) {
   size.observe(me);
   // where they look
   const look = (e) => {
-    if (held !== null || e.pointerType !== "mouse" || cape) return;
+    if (held !== null || e.pointerType !== "mouse" || (whole ? to.turn : cape)) return;
     const r = me.getBoundingClientRect();
     if (r.bottom < 0 || !r.width) return;
     const x = (e.clientX - r.left - r.width / 2) / innerWidth,
@@ -414,6 +430,16 @@ export function stand(out, person, side = -1) {
       to.yaw = home.yaw;
       to.turn = (Math.PI - 0.95) * side;
       ((to.hy = -0.6 * side), (to.hp = 0));
+      wake();
+    },
+    pose(name) {
+      Object.assign(to, POSES[name] ?? POSES.stand);
+      wake();
+    },
+    back(on) {
+      to.yaw = home.yaw;
+      to.turn = on ? (Math.PI - 0.95) * side : 0;
+      [to.hy, to.hp] = on ? [-0.6 * side, 0] : [home.hy, home.hp];
       wake();
     },
     stop() {

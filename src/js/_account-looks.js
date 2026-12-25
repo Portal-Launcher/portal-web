@@ -3,11 +3,13 @@
 import { ask, count, facts, h, hold, icon } from "./_dom.js";
 import { mixed, plural, region, t } from "./_say.js";
 import { capeSays } from "./_capes.js";
-import { CAPES, bust, savePicture } from "./_figure.js";
+import { choose } from "./_choose.js";
+import { CAPES, bust, savePicture, stand } from "./_figure.js";
 import { face } from "./_face.js";
 import { packs as lookUp, pic } from "./_packs.js";
 import up from "../icons/thumbs-up.svg";
 import down from "../icons/thumbs-down.svg";
+import turn from "../icons/refresh-cw.svg";
 import { dayAgo, dayOf, hoursLong, monthOf } from "./_life.js";
 
 const WHY = [
@@ -55,71 +57,115 @@ export function worn(skin, rough) {
   if (!until) return t("acc.c.since", from);
   return from === until ? (rough ? t("acc.skin.in", from) : from) : t("acc.skin.fromTo", from, until);
 }
+const POSES = [
+  ["stand", t("acc.stage.stand")],
+  ["walk", t("acc.stage.walk")],
+  ["wave", t("acc.stage.wave")],
+];
 /**
- * Everything they wore. A press puts it on the figure at the top. `figure()`: who stands there, `api`, `note(text)`,
- * `id`: whose it is, `as`: seen as somebody else.
+ * Everything they wore, beside a stage. A press puts a skin or a cape on whoever stands there, and both stay on together.
+ * `keep(figure)`: stops it when the page is left, `api`, `note(text)`, `id`: whose it is, `as`: seen as somebody else.
  */
-export function wardrobe(p, { self, as = "", figure, api, note, id }) {
+export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
   // strangers get the month of a skin, not the day
   const rough = as === "everyone" || (!self && p.relation === "none"),
+    fig = h("div", { class: "stage__fig fig" }),
+    said = h("div", { class: "stage__on", role: "status" }),
+    figure = stand(fig, person, 1, { whole: true }),
     all = [],
-    said = h("div", { class: "looks__say", role: "status" });
-  const toggle = (b, on) => {
-    const now = b.getAttribute("aria-pressed") !== "true";
-    for (const o of all) if (o.dataset.kind === b.dataset.kind) o.setAttribute("aria-pressed", String(o === b && now));
-    on(now);
-    // whoever pressed far down the page would not see what it did
-    const top = document.querySelector(".fig");
-    if (now && top && top.getBoundingClientRect().bottom < 160)
-      top.closest(".front").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
-  const button = (kind, label, ...kids) => {
-    const b = h("button", { class: kind, type: "button", "aria-pressed": "false", "aria-label": label, "data-kind": kind }, ...kids);
-    all.push(b);
+    on = { look: null, cape: null };
+  keep(figure);
+
+  // ---- the stage ----
+  const poses = POSES.map(([, label]) => h("button", { type: "button", role: "radio" }, label)),
+    around = h("button", { class: "btn btn--sm", type: "button", "aria-pressed": "false" }, icon(turn), t("acc.stage.turn"));
+  choose(poses, (i) => figure.pose(POSES[i][0]))(0, true);
+  const back = (now) => around.setAttribute("aria-pressed", String(now));
+  around.addEventListener("click", () => {
+    const now = around.getAttribute("aria-pressed") !== "true";
+    back(now);
+    figure.back(now);
+  });
+  /** What is on them now, and what can be done with it. */
+  function wears() {
+    const { look, cape } = on;
+    said.replaceChildren(
+      ...[
+        look && h("p", {}, h("strong", {}, look.now ? t("acc.stage.now") : look.when)),
+        cape && h("p", {}, h("strong", {}, cape.title), cape.about ? h("span", {}, capeSays(cape.about)) : null),
+        look &&
+          h(
+            "div",
+            { class: "stage__go" },
+            press(t("acc.skin.save"), () => savePicture(look.skin.hash, `${p.name}-skin`)),
+            self || isStaff(p)
+              ? null
+              : press(
+                  t("acc.c.report"),
+                  async () => {
+                    const sent = await complain({
+                      title: t("acc.skin.report", p.name),
+                      shown: h("div", { class: "looks__one" }, bust({ skin: look.skin.hash, slim: look.skin.slim })),
+                      after: t("acc.c.reportAfter", p.name),
+                      send: (why) => api(`/people/${id}/skins/${look.skin.hash}/report`, { method: "POST", body: { why } }),
+                      back: look.b,
+                    });
+                    if (sent) note(t("acc.c.reported"));
+                  },
+                  "btn btn--sm btn--quiet",
+                ),
+          ),
+      ].filter(Boolean),
+    );
+  }
+  const stage = h(
+    "div",
+    { class: "stage" },
+    h("div", { class: "stage__in night" }, fig),
+    h("div", { class: "stage__how" }, h("div", { class: "seg", role: "radiogroup", "aria-label": t("acc.stage.pose") }, poses), around),
+    said,
+    self && !as ? h("p", { class: "book__how" }, t("acc.stage.only")) : null,
+  );
+  /** A press puts it on them, and a second one takes it off. */
+  const button = (kind, one, label, ...kids) => {
+    const b = h("button", { class: kind, type: "button", "aria-pressed": "false", "aria-label": label }, ...kids);
+    one.b = b;
+    all.push([kind, b]);
+    b.addEventListener("click", () => {
+      const now = b.getAttribute("aria-pressed") !== "true";
+      for (const [k, o] of all) if (k === kind) o.setAttribute("aria-pressed", String(o === b && now));
+      on[kind] = now ? one : null;
+      if (kind === "look") figure.skin(now ? one.skin.hash : "", one.skin.slim);
+      else (figure.cape(now ? one.hash : ""), back(now));
+      wears();
+      // whoever pressed far down the page would not see what it did
+      if (stage.getBoundingClientRect().bottom < 200)
+        stage.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
     return b;
   };
 
-  const skins = (p.skins ?? []).map((skin, i) => {
+  // ---- skins, a year at a time ----
+  const by = new Map();
+  (p.skins ?? []).forEach((skin, i) => {
     const when = worn(skin, rough),
-      now = i === 0 && skin.from && !skin.until,
-      b = button(
+      now = i === 0 && !!skin.from && !skin.until,
+      y = skin.from ? new Date(skin.from).getUTCFullYear() : 0;
+    by.set(y, [
+      ...(by.get(y) ?? []),
+      button(
         "look",
+        { skin, when, now },
         now ? t("acc.skin.putNow") : t("acc.skin.put", when),
         bust({ skin: skin.hash, slim: skin.slim }),
         h("span", {}, now ? t("acc.skin.now") : when, skin.hidden || skin.off ? h("small", {}, t("acc.skin.onlyYou")) : null),
-      );
-    b.addEventListener("click", () =>
-      toggle(b, (on) => {
-        figure()?.skin(on ? skin.hash : "", skin.slim);
-        said.replaceChildren(
-          ...(on
-            ? [
-                h("p", {}, now ? t("acc.skin.current") : t("acc.skin.worn", when)),
-                press(t("acc.skin.save"), () => savePicture(skin.hash, `${p.name}-skin`)),
-                self || isStaff(p)
-                  ? ""
-                  : press(
-                      t("acc.c.report"),
-                      async () => {
-                        const sent = await complain({
-                          title: t("acc.skin.report", p.name),
-                          shown: h("div", { class: "looks__one" }, bust({ skin: skin.hash, slim: skin.slim })),
-                          after: t("acc.c.reportAfter", p.name),
-                          send: (why) => api(`/people/${id}/skins/${skin.hash}/report`, { method: "POST", body: { why } }),
-                          back: b,
-                        });
-                        if (sent) note(t("acc.c.reported"));
-                      },
-                      "btn btn--sm btn--quiet",
-                    ),
-              ]
-            : []),
-        );
-      }),
-    );
-    return b;
+      ),
+    ]);
   });
-  // each with the day they changed to it, and yours with a way to hide it from everybody else
+  const looks = [...by].map(([y, kids]) =>
+    h("div", { class: "looks__year" }, by.size > 1 ? h("h3", {}, y || t("acc.skin.earlier")) : null, h("div", { class: "looks" }, kids)),
+  );
+  // ---- names: each with the day they changed to it, and yours with a way to hide it from everybody else ----
   const names = h("ul", { class: "names" });
   const line = (n) => {
     const li = named(n);
@@ -145,32 +191,29 @@ export function wardrobe(p, { self, as = "", figure, api, note, id }) {
     return li;
   };
   names.append(...(p.names ?? []).map(line));
-  const capeSaid = h("p", { class: "capes__say", role: "status" }),
-    capes = (p.capes ?? []).map((c) => {
-      const name = c.name || t("acc.cape.unknown");
-      const b = button(
-        "cape",
-        t("acc.cape.put", name),
-        h("span", { class: "cape__cloth", style: `background-image:url("${CAPES}${encodeURIComponent(c.hash)}")` }),
-        h("span", {}, name),
-      );
-      b.addEventListener("click", () =>
-        toggle(b, (on) => {
-          figure()?.cape(on ? c.hash : "");
-          capeSaid.textContent = !on ? "" : c.about ? t("acc.cape.about", name, capeSays(c.about)) : name;
-        }),
-      );
-      return b;
-    });
-  return [
-    skins.length ? part(self ? t("acc.skin.yours") : t("acc.skin.theirs"), h("div", { class: "looks" }, skins), said) : null,
+  // ---- capes ----
+  const capes = (p.capes ?? []).map((c) => {
+    const title = c.name || t("acc.cape.unknown");
+    return button(
+      "cape",
+      { hash: c.hash, title, about: c.about },
+      t("acc.cape.put", title),
+      h("span", { class: "cape__cloth", style: `background-image:url("${CAPES}${encodeURIComponent(c.hash)}")` }),
+      h("span", {}, title),
+    );
+  });
+  return h(
+    "div",
+    { class: "dress" },
+    stage,
     h(
       "div",
-      { class: "two" },
-      capes.length ? part(self ? t("acc.cape.yours") : t("acc.cape.theirs"), h("div", { class: "capes" }, capes), capeSaid) : null,
+      { class: "dress__all" },
+      looks.length ? part(self ? t("acc.skin.yours") : t("acc.skin.theirs"), ...looks) : null,
+      capes.length ? part(self ? t("acc.cape.yours") : t("acc.cape.theirs"), h("div", { class: "capes" }, capes)) : null,
       p.names?.length ? part(t("acc.names.title"), names, self && !as ? h("p", { class: "book__how" }, t("acc.names.how")) : null) : null,
     ),
-  ].filter((one) => one?.childElementCount);
+  );
 }
 /** A previous name and the day they changed to it. */
 const named = (n) =>
@@ -180,15 +223,22 @@ const named = (n) =>
     h("strong", { class: "as-written" }, n.name),
     n.off ? h("small", {}, t("acc.names.hidden")) : n.since ? h("small", {}, dayOf(n.since)) : null,
   );
-/** Their previous names, to read, on the first page of a profile. They are hidden and shown in the wardrobe. */
-export const namesOf = (p) => (p.names?.length ? part(t("acc.names.title"), h("ul", { class: "names" }, p.names.map(named))) : null);
+/** Their latest previous names, to read, on the first page of a profile. They are hidden and shown in the wardrobe. */
+export const namesOf = (p, { few, onAll }) =>
+  p.names?.length
+    ? part(
+        t("acc.names.title"),
+        h("ul", { class: "names" }, p.names.slice(0, few).map(named)),
+        p.names.length > few ? press(t("acc.c.showAll", count(p.names.length)), onAll, "link part__go") : null,
+      )
+    : null;
 /** Portal's own staff, whom nobody reports. */
 export const isStaff = (who) => (who.badges ?? []).some((one) => (one.id ?? one) === "staff");
 export const hasWardrobe = (p) => !!(p.skins?.length || p.capes?.length || p.names?.length);
 
 // ---- comments ----
-/** Comments friends left. Fills itself; stays away while they are turned off. `fresh`: how many you have not read yet. */
-export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
+/** Comments friends left. Fills itself; stays away while they are turned off. `fresh`: how many you have not read yet, `few`: how many to show at first. */
+export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4 }) {
   const box = h("section", { class: "part", hidden: true, "aria-label": t("acc.c.part.guests") });
   const show = (book) => {
     // yours is there for you whoever may see it; to others it only is once you let them in
@@ -201,7 +251,7 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
           ? h(
               "ul",
               { class: "book" },
-              book.lines.map((line) =>
+              book.lines.slice(0, few).map((line) =>
                 h(
                   "li",
                   {},
@@ -254,6 +304,9 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
                 ),
               ),
             )
+          : null,
+        book.lines.length > few
+          ? press(t("acc.c.showAll", count(book.lines.length)), () => ((few = Infinity), show(book)), "link part__go")
           : null,
         h(
           "p",
@@ -331,10 +384,10 @@ function votes(r, { api, note }) {
   draw();
   return box;
 }
-/** `few`: only what they recommend, three at most, their own words first. `use`: { api, note } where the reader is not the writer. */
-export function reviews(all, { few = false, onAll = null, use = null } = {}) {
+/** `few`: only what they recommend, that many at most, their own words first. `use`: { api, note } where the reader is not the writer. */
+export function reviews(all, { few = 0, onAll = null, use = null } = {}) {
   const yes = all.filter((r) => r.answer > 1),
-    shown = few ? [...yes.filter((r) => r.words), ...yes.filter((r) => !r.words)].slice(0, 3) : all;
+    shown = few ? [...yes.filter((r) => r.words), ...yes.filter((r) => !r.words)].slice(0, few) : all;
   if (!shown.length) return null;
   const box = h("ul", { class: few ? "recs recs--few" : "recs", "aria-busy": "true" });
   lookUp(shown.map((r) => r.project)).then((found) => {
