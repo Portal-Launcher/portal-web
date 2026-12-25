@@ -3,6 +3,7 @@ import { shaped } from "./_api.js";
 import { ago, ask, clock, count, day, h, hold } from "./_dom.js";
 import { art } from "./_badges.js";
 import { bust } from "./_figure.js";
+import { desk } from "./_admin-desk.js";
 import { nameOf } from "./_admin-badges.js";
 import { GONE, LEFT, MUTED, SUSPENDED, commas, date, empty, flow, parts, people, tag, who, written } from "./_admin-kit.js";
 import { plural, t } from "./_say.js";
@@ -60,6 +61,7 @@ const KEEP = t("adm.rep.keep"),
   POSTING = t("adm.social.mute"),
   DELETE = t("adm.social.delete"),
   WAITS = t("adm.rep.nothing"),
+  WAITING = t("adm.rep.waiting"),
   DECIDED = t("adm.rep.decided");
 const wrongLine = () => h("p", { class: "note-line is-bad", role: "alert" });
 const press = (text, run, cls = "btn btn--sm", more = {}) => {
@@ -75,7 +77,19 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
   let view = "waiting",
     waiting = null,
     others = null,
+    // which of those that wait is open, and what was decided about the one before it
+    at = 0,
+    done = "",
     turn = 0;
+  // what was pressed is said over the next one, so nobody has to look back whether it went through
+  const decided_ = (what) => (done = t("adm.desk.done", what));
+  const why = (reports) => commas([...new Set(reports.filter((r) => !r.done).map((r) => WHYS[r.why] ?? r.why))]);
+  const newest = (reports) => Math.max(...reports.map((r) => r.at));
+  const table = (all, line, view, under) => {
+    const said = done;
+    done = "";
+    return desk(all, { line, view, under, at, done: said, open: !!said, pick: (i) => (at = i), label: WAITING });
+  };
   const menu = () =>
     swap(
       nav,
@@ -108,26 +122,30 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     };
   });
   async function social(mine) {
-    const [open, done] = await Promise.all([items(false), items(true)]);
+    const [open, over] = await Promise.all([items(false), items(true)]);
     if (mine !== turn) return;
     ((others = open.length), mark_());
-    meet([...open, ...done].flatMap((one) => [one.about, one.page, ...one.reports.map((r) => r.by)]).filter((p) => p?.id && p.name));
+    meet([...open, ...over].flatMap((one) => [one.about, one.page, ...one.reports.map((r) => r.by)]).filter((p) => p?.id && p.name));
     swap(
       list,
       open.length ? h("p", { class: "bit__about" }, t("adm.social.about")) : null,
       open.length
-        ? h(
-            "div",
-            { class: "reps" },
-            open.map((one) => item(one, false)),
+        ? table(
+            open,
+            (one) => ({
+              who: one.about,
+              ...{ name: one.about.name, none: GONE, at: newest(one.reports) },
+              words: commas([one.kind === "skin" ? t("adm.social.aSkin") : t("adm.social.aComment"), why(one.reports)]),
+            }),
+            (one) => item(one, false),
           )
         : h("div", { class: "notyet" }, h("h2", {}, WAITS), h("p", {}, t("adm.social.nothing"))),
-      done.length ? h("h2", { class: "bg__off" }, DECIDED) : null,
-      done.length
+      over.length ? h("h2", { class: "bg__off" }, DECIDED) : null,
+      over.length
         ? h(
             "div",
             { class: "reps" },
-            done.map((one) => item(one, true)),
+            over.map((one) => item(one, true)),
           )
         : null,
     );
@@ -136,11 +154,13 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     const skin = one.kind === "skin",
       by = one.about.name || GONE,
       wrong = wrongLine();
-    const decide = (what, sure) => async () => {
+    const decide = (what, sure) => async (e) => {
+      const pressed = e.currentTarget?.textContent ?? "";
       if (sure && !(await ask({ danger: true, ...sure }))) return;
       wrong.textContent = "";
       try {
         await call(`/admin/social/${one.kind}/${one.item}`, { method: "PATCH", body: { what } });
+        if (!decided) decided_(pressed);
         changed("log");
         await social(++turn);
       } catch (e) {
@@ -149,7 +169,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     };
     return h(
       "article",
-      { class: `rep${one.hidden ? " is-hidden" : ""}` },
+      { class: `rep${skin ? " rep--skin" : ""}${one.hidden ? " is-hidden" : ""}` },
       h(
         "a",
         { class: "rep__who", href: `#person/${one.about.id}`, tabindex: -1, "aria-hidden": "true" },
@@ -260,11 +280,8 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     if (mine !== turn) return;
     meet(all);
     if (!decided) counted(total);
-    const cards = h(
-        "div",
-        { class: "reps" },
-        all.map((one) => reported(one, decided, told)),
-      ),
+    const cards = h("div", { class: "reps" }),
+      waits_ = h("div", {}),
       more = h("p", { class: "reps__more" });
     const rest = () => {
       more.hidden = all.length >= total;
@@ -277,24 +294,38 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
           const fresh = next.people.filter((one) => !all.some((old) => old.id === one.id));
           all = [...all, ...fresh];
           total = fresh.length ? next.total : all.length;
-          cards.append(...fresh.map((one) => reported(one, decided)));
+          if (decided) cards.append(...fresh.map((one) => reported(one, decided)));
+          else open();
           rest();
         }),
       );
     };
+    const open = () =>
+      waits_.replaceChildren(
+        table(
+          all,
+          (one) => ({ who: one, name: one.name, none: GONE, at: newest(one.reports), words: why(one.reports) }),
+          (one) => reported(one, false, told),
+          more,
+        ),
+      );
+    if (decided) cards.append(...all.map((one) => reported(one, true, told)));
+    else if (all.length) open();
     rest();
     swap(
       list,
       all.length && h("p", { class: "bit__about" }, decided ? t("adm.rep.decided.about") : t("adm.rep.about")),
       all.length
-        ? cards
+        ? decided
+          ? cards
+          : waits_
         : h(
             "div",
             { class: "notyet" },
             h("h2", {}, decided ? t("adm.rep.decided.none") : WAITS),
             h("p", {}, decided ? t("adm.rep.decided.empty") : t("adm.rep.empty")),
           ),
-      more,
+      decided ? more : null,
     );
   }
   // What was decided about somebody before: whoever is here for the third time is looked at differently.
@@ -310,7 +341,8 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
       wrong = wrongLine();
     if (told?.id === one.id) wrong.textContent = told.message;
     // the service is told which words and which reports were on this page, so nothing that came later is decided with them
-    const decide = (choice, sure) => async () => {
+    const decide = (choice, sure) => async (e) => {
+      const pressed = e.currentTarget?.textContent ?? "";
       if (sure && !(await ask({ danger: true, ...sure }))) return;
       wrong.textContent = "";
       const mine = ++turn;
@@ -320,6 +352,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
           body: { what: choice, wordsAt: one.nowAt, last: one.last },
           quiet: [409],
         });
+        if (!decided) decided_(pressed);
         changed("log");
         await reports(mine);
       } catch (e) {
@@ -605,6 +638,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         next = VIEWS.includes(part) ? part : "waiting",
         same = view === next;
       view = next;
+      if (!same) at = 0;
       menu();
       if (!same || !list.children.length) swap(list, empty(t("adm.reading")));
       try {

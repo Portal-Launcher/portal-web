@@ -4,7 +4,24 @@ import { shaped } from "./_api.js";
 import { ask, clock, count, h, hold } from "./_dom.js";
 import { team } from "./_admin-team.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
-import { DAY, TOO_FEW, ago, bytes, empty, facts, flow, ofAll, part, parts, percent, say, sheet, times, written } from "./_admin-kit.js";
+import {
+  DAY,
+  TOO_FEW,
+  ago,
+  bytes,
+  empty,
+  facts,
+  flow,
+  fold,
+  ofAll,
+  part,
+  parts,
+  percent,
+  say,
+  sheet,
+  times,
+  written,
+} from "./_admin-kit.js";
 import { gameName, losesCount, since } from "./_admin-hardware.js";
 import { plural, t } from "./_say.js";
 
@@ -90,9 +107,9 @@ export function service({ call, box, title, changed, person, log, waiting, figur
     if (mine !== turn) return;
     const lost = (name) => part(name, null, empty(t("adm.unread")));
     main.replaceChildren(
-      o ? allowance(o.pace) : lost(t("adm.limits.title")),
       trouble ? failed(trouble) : lost(t("adm.fails.title")),
       switches(relay, agent, o),
+      o ? allowance(o.pace) : lost(t("adm.limits.title")),
       inGame(agent, s),
       o ? kept(o.storage) : lost(t("adm.storage")),
     );
@@ -124,23 +141,25 @@ export function service({ call, box, title, changed, person, log, waiting, figur
           state[pace.level] ?? state.normal,
         ),
       ),
-      h(
-        "ul",
-        { class: "limits" },
-        rows.map((u) =>
-          h(
-            "li",
-            {},
-            h("span", {}, u.name),
+      (top.percent < SLOW ? (list) => fold(t("adm.limits.each"), list) : (list) => list)(
+        h(
+          "ul",
+          { class: "limits" },
+          rows.map((u) =>
             h(
-              "span",
-              { class: `limits__bar ${word(u.percent)}`, "aria-hidden": "true" },
-              h("i", { style: `width:${Math.min(100, Math.max(0.4, u.percent))}%` }),
-              h("s", { style: `left:${SLOW}%` }),
-              h("s", { style: `left:${HOLD}%` }),
+              "li",
+              {},
+              h("span", {}, u.name),
+              h(
+                "span",
+                { class: `limits__bar ${word(u.percent)}`, "aria-hidden": "true" },
+                h("i", { style: `width:${Math.min(100, Math.max(0.4, u.percent))}%` }),
+                h("s", { style: `left:${SLOW}%` }),
+                h("s", { style: `left:${HOLD}%` }),
+              ),
+              h("strong", {}, percent(u.percent, u.percent && u.percent < 10 ? 1 : 0)),
+              h("small", {}, ofAll(u.used, u.limit)),
             ),
-            h("strong", {}, percent(u.percent, u.percent && u.percent < 10 ? 1 : 0)),
-            h("small", {}, ofAll(u.used, u.limit)),
           ),
         ),
       ),

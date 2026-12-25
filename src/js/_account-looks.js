@@ -209,7 +209,7 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
     h(
       "div",
       { class: "dress__all" },
-      looks.length ? part(self ? t("acc.skin.yours") : t("acc.skin.theirs"), ...looks) : null,
+      looks.length ? part(self ? t("acc.skin.yours") : t("acc.skin.theirs"), h("div", { class: "looks__all" }, looks)) : null,
       capes.length ? part(self ? t("acc.cape.yours") : t("acc.cape.theirs"), h("div", { class: "capes" }, capes)) : null,
       p.names?.length ? part(t("acc.names.title"), names, self && !as ? h("p", { class: "book__how" }, t("acc.names.how")) : null) : null,
     ),

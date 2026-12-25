@@ -424,7 +424,6 @@ export function profiles(box, use) {
       shut ? null : p,
       goesBy(p),
       wordsIn(p),
-      yours && !wrote(p) && !mine.muted ? h("p", { class: "front__sub" }, t("acc.pro.addSome")) : null,
       yours && mine.wordsHidden ? h("p", { class: "front__note" }, t("acc.pro.hidden")) : null,
       yours && mine.muted ? h("p", { class: "front__note" }, t("acc.pro.muted")) : null,
     );
