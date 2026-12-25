@@ -1,4 +1,4 @@
-source: 526dc773
+source: d02cc46e
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -76,7 +76,7 @@ La **Garde-robe** d’un profil montre les skins avec lesquels la personne a ét
 - **Le porter**, ce qui change le skin de votre compte Minecraft. Celui que vous aviez reste dans votre garde-robe
 - **Enregistrer** une copie dans [votre propre garde-robe](/help/wardrobe)
 
-Portal enregistre chaque nouveau skin que vous portez : ceux d’avant peuvent donc manquer. **Ajouter mes anciens skins** affiche ceux que votre PC a retenus, et vous choisissez lesquels vont sur votre profil. Vous pouvez supprimer n’importe quel skin de votre profil. **Skins** (**Skins you wore** sur ce site), sous **Qui voit votre profil** dans les paramètres, décide de qui les voit. Sur **Vous uniquement**, Portal cesse d’en enregistrer de nouveaux.
+Portal enregistre chaque nouveau skin que vous portez : ceux d’avant peuvent donc manquer. **Ajouter d’anciens skins** affiche ceux que votre PC a retenus, et vous choisissez lesquels vont sur votre profil. Vous pouvez supprimer n’importe quel skin de votre profil. **Skins** (**Skins you wore** sur ce site), sous **Qui voit votre profil** dans les paramètres, décide de qui les voit. Sur **Vous uniquement**, Portal cesse d’en enregistrer de nouveaux.
 
 ## Capes et noms
 

@@ -75,7 +75,7 @@ The **Wardrobe** on a profile shows the skins somebody was seen in, each with it
 - **Wear it**, which changes the skin on your Minecraft account. The skin you had stays in your wardrobe
 - **Save** a copy to [your own wardrobe](/help/wardrobe)
 
-Portal saves each new skin you wear, so skins from before you used it can be missing. **Add my older skins** lists those your PC remembers, and you pick which go on your profile. You can delete any skin from it. **Skins**, under **Who sees your profile** in Settings, decides who sees them (on this website it is called **Skins you wore**). At **Only you**, Portal stops saving new ones.
+Portal saves each new skin you wear, so skins from before you used it can be missing. **Add older skins** lists those your PC remembers, and you pick which go on your profile. You can delete any skin from it. **Skins**, under **Who sees your profile** in Settings, decides who sees them (on this website it is called **Skins you wore**). At **Only you**, Portal stops saving new ones.
 
 ## Capes and names
 
