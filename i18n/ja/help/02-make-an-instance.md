@@ -1,4 +1,4 @@
-source: 90a784be
+source: 5bb529f7
 title: 起動構成を作る
 seo: Portal LauncherでMinecraftの起動構成を作る
 section: はじめに

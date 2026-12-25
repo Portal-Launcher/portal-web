@@ -1,4 +1,4 @@
-source: 26c6a3b3
+source: 7780a617
 title: どこでも同じ設定にする
 seo: 起動構成の間でMinecraftの設定を同期 - Portal Launcher
 section: カスタマイズ

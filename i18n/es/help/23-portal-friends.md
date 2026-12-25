@@ -1,4 +1,4 @@
-source: 59d3f99b
+source: 34a5bf88
 title: Solicitudes de amistad y privacidad
 seo: Solicitudes de amistad, privacidad y bloqueos en Portal
 section: Cuentas y amigos
@@ -38,15 +38,13 @@ Cuando **Show friends what I'm doing** (Mostrar a mis amigos lo que hago) está 
 
 Desactiva el interruptor en la página de tu cuenta, en **Privacy** (Privacidad), y tus amigos no verán nada de esto.
 
-## Últimamente, y con ganas de jugar
+## Qué hicieron tus amigos últimamente
 
-En Portal, **Amigos** muestra lo que hicieron tus amigos últimamente: una skin nueva, algo que recomiendan o un mensaje en tu libro de visitas. Solo aparece lo que ellos dejan ver a sus amigos.
-
-Cuando te apetezca jugar, pulsa **¿Con ganas de jugar?** y elige un pack, o cualquier juego. Tus amigos lo ven durante 12 horas como máximo, hasta que empieces a jugar o hasta que lo retires. Nadie recibe una notificación. Si un amigo pulsa **Me apunto**, la invitación le llega sola en cuanto abras tu mundo a tus amigos. Si lo retiras, no se invita a nadie.
+En Portal, **Amigos** muestra lo que hicieron tus amigos últimamente: una skin nueva, algo que recomiendan o un comentario en tu perfil. Solo aparece lo que ellos dejan ver a sus amigos.
 
 ## Quitar a un amigo
 
-Abre el menú de su fila y elige **Remove friend** (Quitar amigo). Dejan de verse en línea el uno al otro, y los mensajes que se dejaron en el libro de visitas del otro desaparecen para siempre. Puedes volver a añadirlo más adelante.
+Abre el menú de su fila y elige **Remove friend** (Quitar amigo). Dejan de verse en línea el uno al otro, y se eliminan los comentarios que dejaron en el perfil del otro. Puedes volver a añadirlo más adelante.
 
 ## Bloquear a alguien
 
@@ -56,7 +54,7 @@ Las personas que has bloqueado aparecen en la misma parte de la página, cada un
 
 ## Parar las solicitudes de desconocidos
 
-Desactiva **Friend requests** (Solicitudes de amistad) en **Privacy** (Privacidad). Las solicitudes enviadas mientras está desactivado se guardan sin que las veas, y a quien las envió no se le avisa. Aparecen si lo vuelves a activar.
+Desactiva **Friend requests** (Solicitudes de amistad) en **Privacy** (Privacidad). Las solicitudes enviadas mientras está desactivado se ocultan, y no se avisa a quien las envió. Las verás si vuelves a activarlo.
 
 ## Unirse al mundo de un amigo
 
@@ -69,4 +67,4 @@ Un mundo está cerrado hasta que quien lo aloja lo abre en su launcher y dice pa
 
 Algunas redes no permiten una conexión directa. En ese caso, el launcher puede usar un relé gestionado por Cloudflare para llevarla.{{#config.sharedWorlds}}
 
-El mundo de un amigo solo está abierto mientras ese amigo juega. Para seguir jugando cuando no está, consulta [Continuar un mundo juntos](/help/shared-worlds).{{/config.sharedWorlds}}
+El mundo de un amigo solo está abierto mientras ese amigo juega. Para jugar cuando no está, consulta [Compartir un mundo](/help/shared-worlds).{{/config.sharedWorlds}}

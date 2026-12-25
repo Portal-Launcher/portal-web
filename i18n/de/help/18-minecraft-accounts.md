@@ -36,7 +36,7 @@ Füg jedes auf dieselbe Weise hinzu. Dann, in **Einstellungen** unter **Konto**:
 - **Bei jedem Start fragen, wer spielt** lässt Portal stattdessen jedes Mal fragen.
 - **Abmelden** vergisst ein Konto auf diesem PC. Am Konto selbst ändert es nichts.
 
-Eine Instanz kann immer ein bestimmtes Konto verwenden. Öffne ihren Reiter **Einstellungen** und wähl es unter **Im Spiel** neben **Konto**. Für einen einzelnen Start öffne den Pfeil neben der Schaltfläche **Spielen** und wähl **Mit einem anderen Konto spielen**.
+Eine Instanz kann immer ein bestimmtes Konto verwenden. Öffne ihren Tab **Einstellungen** und wähl es unter **Im Spiel** neben **Konto**. Für einen einzelnen Start öffne den Pfeil neben der Schaltfläche **Spielen** und wähl **Mit einem anderen Konto spielen**.
 
 ## Offline spielen
 

@@ -1,4 +1,4 @@
-source: 3676dba0
+source: 4c750f4e
 title: 친구 추가하고 참가하기
 seo: 친구 목록과 초대 - Portal Launcher
 section: 계정과 친구

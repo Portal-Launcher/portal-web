@@ -1,4 +1,4 @@
-source: 666262d4
+source: 8948f9a7
 title: Résoudre un plantage
 seo: Plantages dans Portal Launcher : à quoi sert chaque bouton
 section: Aide et sécurité
@@ -18,7 +18,7 @@ Quand Minecraft plante, ouvrez l’instance. L’Aperçu affiche **A planté la 
 | Le mauvais Java pour ce Minecraft | Passer au bon. |
 | Un mod n’est pas à jour | Le mettre à jour. |
 | Ça marchait avant la dernière mise à jour | Annuler cette mise à jour. |
-| Ça marchait avant que vous changiez plusieurs choses | Revenir au dernier état fonctionnel. |
+| Ça marchait avant que vous changiez plusieurs choses | Revenir aux derniers mods fonctionnels. |
 | Un mod est nommé dans le plantage | Désactiver ce mod. |
 
 **Autres moyens**, à côté du bouton principal, liste tout ce qui pourrait aussi s’appliquer.

@@ -1,4 +1,4 @@
-source: 1e99d84c
+source: da5cf9ee
 title: Partager un pack
 seo: Partager un modpack avec ses amis dans Portal Launcher
 section: Comptes et amis
@@ -23,7 +23,7 @@ Appuyez sur **Publier la mise à jour** dans l’Aperçu de l’instance, ou ouv
 
 ![La fenêtre d’un pack partagé sur son onglet Mettre à jour, qui liste trois modifications depuis la version 14, avec une zone pour une note et un bouton Publier la mise à jour pour 4 membres.](p-share)
 
-## Ce qui est transmis
+## Ce qui est partagé
 
 - Les mods, dans les versions exactes que vous avez.
 - Vos fichiers de configuration, si vous activez **Partager les fichiers de configuration**.
@@ -35,7 +35,7 @@ Les mods que vous avez désactivés sont laissés de côté.
 
 ## Les mods optionnels
 
-Certains mods sont une question de goût : une minicarte, des shaders. Marquez-les **Optionnel** dans la liste que vous voyez quand vous partagez le pack pour la première fois. Un membre peut les désactiver et recevoir quand même toutes les autres mises à jour. Si un mod optionnel qu’il a désactivé est mis à jour, il reste désactivé.
+Tout le monde ne veut pas de tous les mods, comme une minicarte ou des shaders. Marquez-les **Optionnel** dans la liste que vous voyez quand vous partagez le pack pour la première fois. Un membre peut les désactiver et recevoir quand même toutes les autres mises à jour. Si un mod optionnel qu’il a désactivé est mis à jour, il reste désactivé.
 
 ## Les membres
 

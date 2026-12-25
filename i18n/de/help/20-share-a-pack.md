@@ -1,4 +1,4 @@
-source: 1e99d84c
+source: da5cf9ee
 title: Ein Paket teilen
 seo: Ein Modpack mit Freunden teilen in Portal Launcher
 section: Konten und Freunde
@@ -19,11 +19,11 @@ Das Teilen nutzt den Dienst Shared Instances von Modrinth, deshalb brauchst du e
 
 Füg wie gewohnt Mods hinzu, entferne oder aktualisiere sie. Portal sagt dir, wenn das Paket Änderungen hat, die deine Freunde noch nicht haben.
 
-Drück in der Übersicht der Instanz auf **Update veröffentlichen**, oder öffne **Geteilt**, wie die Schaltfläche „Teilen“ jetzt heißt, und veröffentliche auf dem Reiter **Aktualisieren**. Du kannst eine Zeile dazu schreiben, was sich geändert hat. Mitglieder können sie lesen, zusammen mit der Liste der Änderungen.
+Drück in der Übersicht der Instanz auf **Update veröffentlichen**, oder öffne **Geteilt**, wie die Schaltfläche „Teilen“ jetzt heißt, und veröffentliche auf dem Tab **Aktualisieren**. Du kannst eine Zeile dazu schreiben, was sich geändert hat. Mitglieder können sie lesen, zusammen mit der Liste der Änderungen.
 
-![Das Fenster für ein geteiltes Paket auf dem Reiter „Aktualisieren“, mit drei Änderungen seit Version 14, einem Feld für eine Notiz und der Schaltfläche „Update für 4 Mitglieder veröffentlichen“.](p-share)
+![Das Fenster für ein geteiltes Paket auf dem Tab „Aktualisieren“, mit drei Änderungen seit Version 14, einem Feld für eine Notiz und der Schaltfläche „Update für 4 Mitglieder veröffentlichen“.](p-share)
 
-## Was mitgeht
+## Was geteilt wird
 
 - Mods, in genau den Versionen, die du hast.
 - Deine Konfigurationsdateien, wenn du **Konfigurationsdateien teilen** einschaltest.
@@ -35,11 +35,11 @@ Mods, die du ausgeschaltet hast, bleiben draußen.
 
 ## Optionale Mods
 
-Manche Mods sind Geschmackssache: eine Minikarte, Shader. Markiere sie als **Optional** in der Liste, die du beim ersten Teilen des Pakets siehst. Ein Mitglied kann sie ausschalten und bekommt trotzdem jedes andere Update. Wird ein optionaler Mod aktualisiert, den es ausgeschaltet hat, bleibt er aus.
+Nicht alle wollen jeden Mod, zum Beispiel eine Minikarte oder Shader. Markiere solche Mods als **Optional** in der Liste, die du beim ersten Teilen des Pakets siehst. Ein Mitglied kann sie ausschalten und bekommt trotzdem jedes andere Update. Wird ein optionaler Mod aktualisiert, den es ausgeschaltet hat, bleibt er aus.
 
 ## Mitglieder
 
-Der Reiter **Mitglieder** zeigt, wer das Paket hat. Öffne dort das Menü eines Mitglieds und wähle **Aus dem Paket entfernen**, oder drück auf **Teilen beenden**, um es für alle zu beenden. Ihre Kopie bleibt auf ihrem PC, wird aber nicht mehr aktualisiert.
+Der Tab **Mitglieder** zeigt, wer das Paket hat. Öffne dort das Menü eines Mitglieds und wähle **Aus dem Paket entfernen**, oder drück auf **Teilen beenden**, um es für alle zu beenden. Ihre Kopie bleibt auf ihrem PC, wird aber nicht mehr aktualisiert.
 
 ## Freunde mit der Modrinth App
 

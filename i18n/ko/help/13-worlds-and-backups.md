@@ -1,4 +1,4 @@
-source: 373771a6
+source: 1f3f801f
 title: 세계와 백업
 seo: Minecraft 세계 백업과 복원 - Portal Launcher
 section: 내 게임
@@ -69,5 +69,5 @@ Portal이 대신 해 줄 수 있어요. 직접 켜기 전까지는 꺼져 있고
 
 ## 친구와 세계 공유하기
 
-서버 없이도 친구끼리 번갈아 가며 한 세계를 플레이할 수 있어요. [세계를 함께 이어 가기](/help/shared-worlds)를 보세요.
+서버 없이도 친구와 번갈아 가며 한 세계를 호스트할 수 있어요. [세계 공유하기](/help/shared-worlds)를 보세요.
 {{/config.sharedWorlds}}{{/config.accounts}}

@@ -1,4 +1,4 @@
-source: 666262d4
+source: 8948f9a7
 title: Solucionar un cierre inesperado
 seo: Cierres inesperados en Portal Launcher: qué hace cada botón
 section: Ayuda y seguridad
@@ -18,7 +18,7 @@ Cuando Minecraft se cierre inesperadamente, abre la instancia. El Resumen dice *
 | El Java no es el adecuado para este Minecraft | Cambiar al correcto. |
 | Un mod está desactualizado | Actualizarlo. |
 | Funcionaba antes de la última actualización | Deshacer esa actualización. |
-| Funcionaba antes de que cambiaras varias cosas | Volver al último conjunto que funcionaba. |
+| Funcionaba antes de que cambiaras varias cosas | Volver a los últimos mods que funcionaban. |
 | El cierre nombra a un mod | Desactivar ese mod. |
 
 **Otras formas**, junto al botón principal, muestra todo lo demás que podría aplicarse.

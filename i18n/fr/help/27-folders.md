@@ -1,4 +1,4 @@
-source: 6d304df0
+source: 8b48eaee
 title: Déplacer vos instances et vos données
 seo: Déplacer les données de Portal Launcher sur un autre disque
 section: À votre façon
@@ -43,7 +43,7 @@ Les deux dossiers doivent figurer dans la liste **Dossiers des instances**. Si v
 
 ## Un disque qui n’est pas branché
 
-Si Portal ne peut pas atteindre un dossier d’instances, il le signale dans **Paramètres**, sous **Dossiers**. Branchez le disque et ses instances reviennent. Rien n’est oublié entre-temps.
+Si Portal ne peut pas atteindre un dossier d’instances, il le signale dans **Paramètres**, sous **Dossiers**. Branchez le disque et ses instances reviennent.
 
 ## Retirer un dossier de la liste
 
@@ -62,7 +62,7 @@ La même page règle où vont quelques autres choses :
 
 Un chemin qui ne commence pas par une lettre de lecteur (ou par `/` sur Mac ou Linux) se trouve dans le dossier de données de Portal.
 
-## Tout déplacer, ou emporter Portal sur un disque
+## Tout déplacer, ou mettre Portal sur un disque
 
 Portal décide où se trouvent ses données à chaque démarrage. Il utilise le premier de ces cas qui s’applique :
 
@@ -74,7 +74,7 @@ Portal décide où se trouvent ses données à chaque démarrage. Il utilise le 
 
 {{#release.dmg}}Sur Mac, seuls les deux premiers s’appliquent. {{/release.dmg}}{{#release.appimage}}Sous Linux, l’AppImage accepte `--dir` et la variable d’environnement de la même façon : `PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`.{{/release.appimage}}
 
-Pour emporter Portal sur un disque, [téléchargez le zip](/download), décompressez-le sur le disque, et créez un fichier vide appelé `portable.txt` à côté de `portallauncher.exe` avant le premier démarrage. Tout ce que Portal écrit reste alors dans ce dossier.
+Pour utiliser Portal depuis un disque, [téléchargez le zip](/download), décompressez-le sur le disque, et créez un fichier vide appelé `portable.txt` à côté de `portallauncher.exe` avant le premier démarrage. Tout ce que Portal écrit reste alors dans ce dossier.
 
 Pour déplacer des données que vous avez déjà, fermez Portal, copiez le contenu de `%APPDATA%\PortalLauncher` vers le nouvel emplacement, et lancez Portal de l’une des façons ci-dessus. Gardez l’ancien dossier jusqu’à ce que vous ayez vu vos instances dans le nouveau.
 

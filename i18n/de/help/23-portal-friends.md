@@ -1,4 +1,4 @@
-source: 59d3f99b
+source: 34a5bf88
 title: Freundschaftsanfragen und Datenschutz
 seo: Freundschaftsanfragen und Blockieren - Portal Launcher
 section: Konten und Freunde
@@ -38,15 +38,13 @@ Wenn **Show friends what I'm doing** (Freunden zeigen, was ich mache) eingeschal
 
 Schalte den Schalter auf deiner Kontoseite unter **Privacy** (Datenschutz) aus, dann sehen Freunde das nicht.
 
-## In letzter Zeit, und Lust auf eine Runde
+## Was Freunde zuletzt gemacht haben
 
-**Freunde** in Portal zeigt, was deine Freunde in letzter Zeit gemacht haben: ein neuer Skin, etwas, das sie empfehlen, oder ein Eintrag in deinem Gästebuch. Dort steht nur, was sie Freunden zeigen.
-
-Wenn du Lust hast zu spielen, drück auf **Lust auf eine Runde?** und wähl ein Paket oder „Egal, welches Spiel“. Deine Freunde sehen es bis zu 12 Stunden lang, bis du anfängst zu spielen oder es zurücknimmst. Niemand bekommt eine Benachrichtigung. Ein Freund, der auf **Bin dabei** drückt, wird von selbst eingeladen, sobald du deine Welt für Freunde öffnest. Nimmst du es zurück, wird niemand eingeladen.
+**Freunde** in Portal zeigt, was deine Freunde zuletzt gemacht haben: ein neuer Skin, etwas, das sie empfehlen, oder ein Kommentar in deinem Profil. Dort steht nur, was sie Freunden zeigen.
 
 ## Einen Freund entfernen
 
-Öffne das Menü in seiner Zeile und wähle **Remove friend** (Freund entfernen). Ihr seht einander nicht mehr online, und was ihr euch gegenseitig ins Gästebuch geschrieben habt, ist endgültig weg. Du kannst ihn später wieder hinzufügen.
+Öffne das Menü in seiner Zeile und wähle **Remove friend** (Freund entfernen). Ihr seht einander nicht mehr online, und die Kommentare, die ihr euch gegenseitig ins Profil geschrieben habt, werden gelöscht. Du kannst ihn später wieder hinzufügen.
 
 ## Jemanden blockieren
 
@@ -56,7 +54,7 @@ Leute, die du blockiert hast, stehen im selben Teil der Seite, jeweils mit einer
 
 ## Anfragen von Fremden stoppen
 
-Schalte **Friend requests** (Freundschaftsanfragen) unter **Privacy** (Datenschutz) aus. Anfragen, die geschickt werden, während das aus ist, werden unsichtbar zurückgehalten, und der Absender erfährt es nicht. Sie erscheinen, wenn du es wieder einschaltest.
+Schalte **Friend requests** (Freundschaftsanfragen) unter **Privacy** (Datenschutz) aus. Anfragen, die geschickt werden, während das aus ist, werden ausgeblendet, und der Absender erfährt es nicht. Du siehst sie, wenn du es wieder einschaltest.
 
 ## Der Welt eines Freundes beitreten
 
@@ -69,4 +67,4 @@ Eine Welt ist geschlossen, bis die Person, die sie hostet, sie in ihrem Launcher
 
 Manche Netzwerke erlauben keine direkte Verbindung. Der Launcher kann sie dann über ein Relay laufen lassen, das Cloudflare betreibt.{{#config.sharedWorlds}}
 
-Die Welt eines Freundes ist nur offen, solange dieser Freund spielt. Wie ihr weiterspielt, wenn er nicht da ist, steht unter [Eine Welt gemeinsam weiterführen](/help/shared-worlds).{{/config.sharedWorlds}}
+Die Welt eines Freundes ist nur offen, solange dieser Freund spielt. Wie ihr spielen könnt, wenn er nicht da ist, steht unter [Eine Welt teilen](/help/shared-worlds).{{/config.sharedWorlds}}

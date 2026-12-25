@@ -1,4 +1,4 @@
-source: 30b78975
+source: 89aee778
 title: Установить Portal
 seo: Как установить Portal Launcher на Windows, Mac и Linux
 section: С чего начать

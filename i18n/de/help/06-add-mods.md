@@ -9,13 +9,13 @@ keywords: Mods installieren, Mods hinzufügen, Modrinth, CurseForge, Entdecken, 
 
 Öffne die Instanz, geh zu **Inhalte** und drück **Inhalte hinzufügen**. Die Suche zeigt nur, was passt: die richtige Minecraft-Version und den richtigen Mod-Loader. Alles, was ein Mod zum Funktionieren braucht, wird mit hinzugefügt.
 
-Eine Instanz ohne Mod-Loader kann keine Mods aufnehmen. Ihr Reiter „Inhalte“ bietet dir zuerst **Mod-Loader installieren** an.
+Eine Instanz ohne Mod-Loader kann keine Mods aufnehmen. Ihr Tab „Inhalte“ bietet dir zuerst **Mod-Loader installieren** an.
 
 ## Über Entdecken
 
 **Entdecken** zeigt Modrinth und CurseForge nebeneinander, für Modpakete, Mods, Ressourcenpakete, Shader und Datenpakete. Jedes Projekt hat eine eigene Seite: Beschreibung, Bilder, Versionen, Änderungsprotokoll und bei einem Modpaket, was darin steckt.
 
-![Die Seite „Entdecken“ auf dem Reiter „Modpakete“, mit Reitern für Mods, Ressourcenpakete, Shader, Datenpakete und Favoriten, Filtern an der Seite und einer Schaltfläche „Installieren“ bei jedem Paket.](discover)
+![Die Seite „Entdecken“ auf dem Tab „Modpakete“, mit Tabs für Mods, Ressourcenpakete, Shader, Datenpakete und Favoriten, Filtern an der Seite und einer Schaltfläche „Installieren“ bei jedem Paket.](discover)
 
 Drück **Zur Instanz hinzufügen** und wähl die Instanz. Bei einem Modpaket heißt die Schaltfläche **Installieren** und legt eine neue Instanz an. Downloads kommen in eine Warteschlange, du kannst also weiterstöbern, während sie laufen.
 
@@ -29,7 +29,7 @@ Eine Liste lässt sich als Datei speichern und auf einem anderen PC öffnen oder
 
 ## Eine Datei, die du schon hast
 
-Zieh eine `.jar` auf die Modliste im Reiter „Inhalte“ der Instanz. Ressourcenpakete, Shader und Datenpakete nehmen auf dieselbe Weise eine `.zip`.
+Zieh eine `.jar` auf die Modliste im Tab „Inhalte“ der Instanz. Ressourcenpakete, Shader und Datenpakete nehmen auf dieselbe Weise eine `.zip`.
 
 ## Einen ausschalten
 

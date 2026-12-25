@@ -1,4 +1,4 @@
-source: 264dc9a8
+source: 4d96bd1a
 title: 内存和 Java
 seo: Portal Launcher 的内存和 Java 设置
 section: 你的游戏

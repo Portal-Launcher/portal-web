@@ -1,4 +1,4 @@
-source: 264dc9a8
+source: 4d96bd1a
 title: 메모리와 Java
 seo: Portal Launcher의 메모리와 Java 설정
 section: 내 게임

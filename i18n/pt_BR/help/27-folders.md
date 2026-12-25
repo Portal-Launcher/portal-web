@@ -1,4 +1,4 @@
-source: 6d304df0
+source: 8b48eaee
 title: Mover suas instâncias e dados
 seo: Mover os dados do Portal Launcher para outro disco
 section: Do seu jeito
@@ -43,7 +43,7 @@ As duas pastas precisam estar na lista **Pastas de instâncias**. Se você prefe
 
 ## Um disco que não está conectado
 
-Se o Portal não conseguir acessar uma pasta de instâncias, ele avisa em **Configurações**, em **Pastas**. Conecte o disco e as instâncias dele voltam. Nada é esquecido nesse meio-tempo.
+Se o Portal não conseguir acessar uma pasta de instâncias, ele avisa em **Configurações**, em **Pastas**. Conecte o disco e as instâncias dele voltam.
 
 ## Tirar uma pasta da lista
 
@@ -62,7 +62,7 @@ A mesma página define onde ficam mais algumas coisas:
 
 Um caminho que não começa com uma letra de unidade (ou com `/` no Mac ou no Linux) fica dentro da pasta de dados do Portal.
 
-## Mover tudo, ou levar o Portal num disco
+## Mover tudo, ou colocar o Portal num disco
 
 O Portal decide onde ficam os dados dele toda vez que abre. Ele usa a primeira destas opções que se aplica:
 
@@ -74,7 +74,7 @@ O Portal decide onde ficam os dados dele toda vez que abre. Ele usa a primeira d
 
 {{#release.dmg}}No Mac, só as duas primeiras valem. {{/release.dmg}}{{#release.appimage}}No Linux, o AppImage aceita `--dir` e a variável de ambiente do mesmo jeito: `PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`.{{/release.appimage}}
 
-Para levar o Portal num disco, [baixe o zip](/download), descompacte no disco e crie um arquivo vazio chamado `portable.txt` ao lado de `portallauncher.exe` antes da primeira abertura. Tudo o que o Portal gravar fica então nessa pasta.
+Para usar o Portal a partir de um disco, [baixe o zip](/download), descompacte no disco e crie um arquivo vazio chamado `portable.txt` ao lado de `portallauncher.exe` antes da primeira abertura. Tudo o que o Portal gravar fica então nessa pasta.
 
 Para mover dados que você já tem, feche o Portal, copie o conteúdo de `%APPDATA%\PortalLauncher` para o lugar novo e abra o Portal de um dos jeitos acima. Guarde a pasta antiga até ver suas instâncias na nova.
 

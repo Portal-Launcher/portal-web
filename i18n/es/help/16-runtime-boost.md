@@ -1,4 +1,4 @@
-source: af6e48be
+source: c53a2217
 title: Mejora de rendimiento
 seo: Mejora de rendimiento: inicios más rápidos en Portal
 section: Tu juego
@@ -42,7 +42,7 @@ La pestaña **Registros** muestra todo lo que hizo la mejora en un inicio, en l�
 
 Si un paso falla, por ejemplo porque Modrinth no responde, Portal se salta ese paso e inicia el juego igualmente.
 
-## Cuando algo se comporta mal
+## Si algo sale mal
 
 Desactiva el interruptor e inicia el juego otra vez. Si el problema ha desaparecido, la mejora tenía que ver, y el registro del inicio con ella activada dice qué añadió. Esto también es lo primero que hay que probar cuando un mod da problemas en una instancia que tiene la mejora activada.
 
@@ -53,7 +53,7 @@ Bajo el mismo encabezado **Rendimiento**, **Fotogramas más estables** configura
 - **G1**, con ajustes pensados para Minecraft. Funciona con todas las versiones de Java.
 - **Shenandoah**, que hace las pausas más cortas. Necesita Java 11 o más reciente.
 
-Mientras la mejora de rendimiento está activada, elige ella misma el recolector, y estas dos filas quedan en espera. También se pueden configurar para todas las instancias a la vez, en **Ajustes**, en **Minecraft**.
+Mientras la mejora de rendimiento está activada, elige ella misma el recolector, y estos dos ajustes no se usan. También se pueden configurar para todas las instancias a la vez, en **Ajustes**, en **Minecraft**.
 
 ## Más memoria
 

@@ -1,4 +1,4 @@
-source: a853f468
+source: 505311d0
 title: Aus einem anderen Launcher umziehen
 seo: Instanzen aus anderen Launchern zu Portal Launcher umziehen
 section: Leg los
@@ -24,7 +24,7 @@ Mods, Welten, Ressourcenpakete, Shaderpakete, Screenshots und Spieloptionen komm
 
 Du kannst jederzeit noch einmal importieren. Drück **Strg K**, tipp **import** und wähl **Aus anderem Launcher importieren**. Dieselbe Auswahl findest du unter **Neue Instanz** in der Bibliothek.
 
-## Der Launcher liegt an einer ungewöhnlichen Stelle
+## Wenn Portal deinen Launcher nicht findet
 
 Ein portables MultiMC auf einem anderen Laufwerk zum Beispiel. Drück auf dem Importbildschirm **In einem anderen Ordner suchen** und zeig Portal, wo er liegt. Portal erkennt selbst, ob du den Datenordner des Launchers, seinen Instanzenordner oder eine einzelne Instanz gewählt hast.
 

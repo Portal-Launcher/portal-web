@@ -1,4 +1,4 @@
-source: f8f5b750
+source: 5dc5b1f9
 title: Shaders y paquetes de recursos
 seo: Añadir shaders y paquetes de recursos en Portal Launcher
 section: Mods y packs
@@ -30,7 +30,7 @@ Después, inicia el juego y elige el paquete de shaders en los ajustes del propi
 
 ## Paquetes de recursos
 
-Un paquete de recursos tiene que estar seleccionado en el juego para cambiar algo. Puedes hacerlo desde Portal: abre el menú del paquete en su fila y elige **Seleccionar en el juego**. **Quitar de la selección del juego** lo deshace. La elección se escribe en las opciones del propio juego, así que aparece cuando la instancia se ha jugado al menos una vez.
+Un paquete de recursos tiene que estar seleccionado en el juego para cambiar algo. Puedes hacerlo desde Portal: abre el menú del paquete en su fila y elige **Seleccionar en el juego**. **Quitar la selección en el juego** lo deshace. La elección se escribe en las opciones del propio juego, así que aparece cuando la instancia se ha jugado al menos una vez.
 
 Cada fila tiene además un interruptor, igual que los mods. Un paquete desactivado se queda en la instancia, pero el juego no lo ve.
 

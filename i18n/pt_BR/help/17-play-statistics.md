@@ -1,4 +1,4 @@
-source: 6a4b9b12
+source: 54c77e40
 title: Estatísticas de jogo
 seo: Suas estatísticas do Minecraft no Portal Launcher
 section: Seu jogo
@@ -33,7 +33,7 @@ O ajudante pede ao servidor as suas estatísticas do mesmo jeito que a tela Esta
 
 Os Realms ainda não são contados.
 
-Para deixar o ajudante fora de uma instância, ligue **Sem agente do Portal** nas configurações dela. Com as estatísticas desligadas, ele fica fora de todas as instâncias.
+Para deixar o ajudante fora de uma instância, ligue **Iniciar sem o agente do Portal** nas configurações dela. Com as estatísticas desligadas, ele fica fora de todas as instâncias.
 
 ## Desligar ou ligar
 

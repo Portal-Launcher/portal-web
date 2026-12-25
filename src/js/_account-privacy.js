@@ -20,7 +20,7 @@ export function privacy(box, { me, mine, heard }) {
   // a service from before a part has nothing to choose for it, and comments are never open to people you don't know
   const parts = () => Object.entries(PARTS).filter(([key]) => mine().who[key]),
     // nobody asked them about these yet, so what they chose for the rest still says it
-    told = ([key]) => !mine().ask?.includes(key),
+    told = ([key]) => !mine().ask?.includes(key) && !mine().askLists?.includes(key),
     fits = (key, to) => (key === "guests" && to === "everyone" ? "friends" : to);
   const chooser = (label, value, own, run, all = Object.entries(WHO)) => {
     const pick = h(

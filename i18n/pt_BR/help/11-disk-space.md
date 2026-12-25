@@ -1,4 +1,4 @@
-source: 32184875
+source: cb7b5ed2
 title: Espaço em disco
 seo: Como o Portal Launcher economiza espaço em disco
 section: Mods e packs
@@ -21,7 +21,7 @@ Um arquivo só é trocado por um compartilhado depois que os bytes dele foram co
 
 **Configurações**, depois **Armazenamento**, mostra quanto espaço o Portal usa, quanto as cópias compartilhadas economizam e quanto cada instância ocupa. **Verificar de novo** confere todas as instâncias agora, em vez de esperar.
 
-Os arquivos que nenhuma instância usa mais são liberados sozinhos. Um arquivo fica guardado um pouco mais quando um desfazer ou a Lixeira ainda podem trazê-lo de volta.
+Os arquivos que nenhuma instância usa mais são excluídos automaticamente. O Portal os guarda um pouco mais se um desfazer ou a Lixeira ainda puder precisar deles.
 
 ## Instâncias que guardam as próprias cópias
 
@@ -38,5 +38,5 @@ A página Armazenamento cita qualquer pasta em que isso acontece, e diz por quê
 A mesma página tem mais:
 
 - **Arquivar** empacota uma instância que você não está jogando num único arquivo e a tira da sua biblioteca. **Restaurar** traz de volta do jeito que estava.
-- **Recuperar espaço** limpa o que o Portal pode baixar de novo: packs e imagens baixados, listas de versões e registros com mais de 30 dias.
+- **Liberar espaço** limpa o que o Portal pode baixar de novo: packs e imagens baixados, listas de versões e registros com mais de 30 dias.
 - **Verificar arquivos guardados** lê cada arquivo compartilhado e o compara com o que foi baixado. Um arquivo danificado é baixado de novo.

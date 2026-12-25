@@ -1,4 +1,4 @@
-source: 2e41d1cf
+source: 266989f7
 title: Télécharger ou supprimer les données de votre compte
 seo: Télécharger ou supprimer vos données Portal Launcher
 section: Aide et sécurité
@@ -20,7 +20,7 @@ Cela ne change rien. Vous pouvez le télécharger aussi souvent que vous voulez.
 
 ## Supprimer uniquement vos statistiques
 
-Si c’est l’historique de vos parties que vous voulez voir disparaître, vous n’avez pas besoin de supprimer le compte.
+Vous pouvez supprimer vos statistiques sans supprimer votre compte.
 
 1. Ouvrez [la page de votre compte](/account) et allez à **Your data** (Vos données).
 2. Appuyez sur **Delete my statistics** (Supprimer mes statistiques).
@@ -37,11 +37,11 @@ La suppression efface aussi ce que vous avez envoyé pour aider à améliorer Po
 
 Cela supprime vos amis, votre profil, vos avis, vos collections, vos paramètres synchronisés et vos statistiques, partout, immédiatement. C’est définitif.
 
-## Ce que la suppression ne touche pas
+## Ce qui n’est pas supprimé
 
 - **Votre compte Minecraft.** Il appartient à Microsoft et à Mojang, et Portal ne peut pas le modifier.
 - **Vos instances et vos mondes.** Ce sont des fichiers sur votre PC. Voir [Mettre à jour ou désinstaller Portal](/help/update-or-remove) si vous voulez les faire disparaître aussi.
-{{#config.sharedWorlds}}- **Les copies des mondes que vous avez partagés.** Les amis qui pouvaient continuer un monde gardent la copie sur leur PC.
+{{#config.sharedWorlds}}- **Les copies des mondes que vous avez partagés.** Les amis qui pouvaient héberger un monde gardent la copie sur leur PC.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Les mondes dans votre Google Drive.** Ils y restent jusqu’à ce que vous les supprimiez. Avant de supprimer le compte, déconnectez Google Drive dans le launcher avec **Les supprimer et déconnecter**, sur chaque PC que vous avez connecté. Ou supprimez vous-même le dossier « Portal shared worlds » dans Google Drive, ce qui reste possible après.
 {{/config.googleDrive}}- **Votre compte Modrinth.** Les amis et les packs partagés sur Modrinth sont gardés par Modrinth. Dissocier Modrinth sur la page de votre compte fait oublier à Portal votre ID et votre nom Modrinth, et ne change rien sur Modrinth lui-même.
 

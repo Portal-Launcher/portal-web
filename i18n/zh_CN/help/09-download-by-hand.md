@@ -1,4 +1,4 @@
-source: d8add312
+source: a34fee90
 title: 需要手动下载的 Mod
 seo: 需要手动下载的 CurseForge Mod - Portal
 section: Mod 和整合包

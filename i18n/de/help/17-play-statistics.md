@@ -1,4 +1,4 @@
-source: 6a4b9b12
+source: 54c77e40
 title: Spielstatistiken
 seo: Deine Minecraft-Statistiken in Portal Launcher
 section: Dein Spiel
@@ -33,7 +33,7 @@ Der Helfer fragt den Server auf dieselbe Weise nach deinen Statistiken wie der S
 
 Realms werden noch nicht gezählt.
 
-Um den Helfer aus einer Instanz herauszulassen, schalte in den Einstellungen dieser Instanz **Kein Portal-Agent** ein. Sind die Statistiken aus, bleibt er aus jeder Instanz heraus.
+Um den Helfer aus einer Instanz herauszulassen, schalte in den Einstellungen dieser Instanz **Ohne den Portal-Agent starten** ein. Sind die Statistiken aus, bleibt er aus jeder Instanz heraus.
 
 ## Aus- oder einschalten
 

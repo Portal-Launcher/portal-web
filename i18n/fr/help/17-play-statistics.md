@@ -1,4 +1,4 @@
-source: 6a4b9b12
+source: 54c77e40
 title: Statistiques de jeu
 seo: Vos statistiques Minecraft dans Portal Launcher
 section: Votre jeu
@@ -33,7 +33,7 @@ L’assistant demande vos statistiques au serveur de la même façon que l’éc
 
 Les Realms ne sont pas encore comptés.
 
-Pour laisser l’assistant de côté dans une instance, activez **Sans agent Portal** dans les paramètres de cette instance. Quand les statistiques sont désactivées, il est laissé de côté dans toutes les instances.
+Pour laisser l’assistant de côté dans une instance, activez **Démarrer sans l’agent Portal** dans les paramètres de cette instance. Quand les statistiques sont désactivées, il est laissé de côté dans toutes les instances.
 
 ## Désactiver ou activer
 

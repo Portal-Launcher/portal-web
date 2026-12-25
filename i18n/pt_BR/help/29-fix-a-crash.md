@@ -1,4 +1,4 @@
-source: 666262d4
+source: 8948f9a7
 title: Resolver uma falha
 seo: Falhas no Portal Launcher: o que cada botão faz
 section: Ajuda e segurança
@@ -18,7 +18,7 @@ Quando o Minecraft fechar inesperadamente, abra a instância. A **Visão geral**
 | O Java errado para este Minecraft | Trocar pelo certo. |
 | Um mod está desatualizado | Atualizar o mod. |
 | Funcionava antes da última atualização | Desfazer essa atualização. |
-| Funcionava antes de você mudar várias coisas | Voltar ao último conjunto que funcionava. |
+| Funcionava antes de você mudar várias coisas | Voltar para os últimos mods que funcionaram. |
 | Um mod é citado na falha | Desabilitar esse mod. |
 
 **Outras formas**, ao lado do botão principal, lista tudo o mais que pode se aplicar.

@@ -1,4 +1,4 @@
-source: 06ce829f
+source: 2eb1ed0f
 title: Exportar e importar un pack
 seo: Pasar un modpack o un mundo a otro PC - Portal Launcher
 section: Mods y packs
@@ -32,7 +32,7 @@ Desde la propia página de la instancia, **Incluir también** tiene tres casilla
 
 Los registros, los informes de error y las cachés siempre se dejan fuera.
 
-> Un archivo de pack con tus mundos dentro puede ser grande, y quien lo reciba recibe también tus mundos. Deja sin marcar **Mundos y sus copias de seguridad** cuando solo quieras pasar los mods.
+> Un archivo de pack con tus mundos dentro puede ser grande, y cualquiera a quien se lo envíes recibe también tus mundos. Deja sin marcar **Mundos y sus copias de seguridad** cuando solo quieras pasar los mods.
 
 ## Importar un archivo de pack
 
