@@ -1,15 +1,15 @@
-// A player in their own skin, from the knees up, lit from the side they look to. The skin comes from mc-heads.net, like the
-// heads (_face.js): it is told the player's Minecraft ID and nothing else.
+// A player in their own skin, from the knees up, lit from the side they look to. The skin is the one
+// the service knows (_skins.js), or else comes from mc-heads.net, like the heads (_face.js).
 //
 // One canvas on the graphics card draws everybody and hands each picture over, however many there are. Nothing is drawn
 // while nothing moves: a figure that is not looked at costs nothing.
 import { h } from "./_dom.js";
 import { box, move, mul, rot } from "./_model.js";
 import { t } from "./_say.js";
+import { HASH, idOf, TEXTURES as CAPES, wornBy } from "./_skins.js";
 
 export const SKINS = "https://mc-heads.net/skin/";
-export const CAPES = "https://textures.minecraft.net/texture/";
-const ID = /^[0-9a-f]{32}$/;
+export { CAPES };
 const VS =
   "attribute vec3 p;attribute vec2 t;attribute vec3 n;uniform mat4 m;uniform mat4 w;varying vec2 u;varying vec3 N;varying vec3 q;void main(){vec4 a=w*vec4(p,1.);gl_Position=m*a;u=t;N=(w*vec4(n,0.)).xyz;q=a.xyz;}";
 const FS = `precision mediump float;uniform sampler2D k;uniform vec3 fill;uniform float side;varying vec2 u;varying vec3 N;varying vec3 q;
@@ -174,18 +174,18 @@ function lights(px) {
 }
 const skins = new Map();
 export function skinOf(id) {
-  const clean = String(id ?? "")
-    .replaceAll("-", "")
-    .toLowerCase();
+  const clean = idOf(id);
   if (!skins.has(clean))
     skins.set(
       clean,
-      (ID.test(clean) ? load(SKINS + clean) : Promise.reject()).then(sheetOf, () => (skins.delete(clean), sheetOf(null))),
+      wornBy({ id: clean })
+        .then(async (worn) => ({ ...sheetOf(await load(CAPES + worn.hash)), slim: worn.slim }))
+        .catch(() => (clean ? load(SKINS + clean).then(sheetOf) : Promise.reject()))
+        .catch(() => (skins.delete(clean), sheetOf(null))),
     );
   return skins.get(clean);
 }
 /** A skin by the name Mojang's picture host has for it. `slim`: what the service knows of its arms. */
-const HASH = /^[0-9a-f]{16,64}$/;
 export function skinAt(hash, slim) {
   const key = `at ${hash}`;
   if (!skins.has(key))

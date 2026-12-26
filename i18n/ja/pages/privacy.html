@@ -1,6 +1,6 @@
-source: 9588aeed
+source: 4b30f2de
 title: プライバシー
-changed: 2026-12-25
+changed: 2026-12-26
 keywords: プライバシー, プライバシーポリシー, Cookie, クッキー, トラッキング, テレメトリ, アナリティクス, データ, 個人情報, 個人データ, GDPR, データ削除, エクスポート, IPアドレス, 誰に見えるか
 description: Portal LauncherとこのWebサイトが保存するもの、必要な理由、見られる人、そしてすべてをダウンロードまたは削除する方法。
 css: pages
@@ -9,7 +9,7 @@ css: pages
 <div class="wrap page-head">
 <h1 class="display display--m">プライバシー</h1>
 <p class="lead">自分について何が保存されるか、なぜ保存されるか、どうすれば消せるか。わかりやすい言葉で、すべてを書いています。</p>
-<p class="legal__date">最終更新：2026年12月25日。<a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">このページのすべての変更履歴</a></p>
+<p class="legal__date">最終更新：2026年12月26日。<a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">このページのすべての変更履歴</a></p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>要約</h2>
@@ -29,7 +29,7 @@ css: pages
 
 <h2>このWebサイト</h2>
 <p>このサイトはシンプルなページだけでできています。フォント、画像、音声はサイト自身から配信しているので、ホスト以外に、このサイトを訪れたことを知る人はいません。アナリティクスは使っていません。</p>
-{{#accounts}}<p>1つだけ例外があり、サインインしている人向けのページでは、プレイヤーがMinecraftの頭と一緒に表示されます。この画像は<a class="link" href="https://mc-heads.net">mc-heads.net</a>から読み込まれ、mc-heads.netはMojangのスキンからそれを描いています。トップページでは自分自身が絵の中に立っていて、そのスキンも同じところから読み込まれます。この画像については、どのサイトが要求しているかもブラウザーから伝わります。ブラウザーはプレイヤーのMinecraft IDを使って頭を1つずつ要求するので、mc-heads.netにはIPアドレスと、どの頭が表示されたかが伝わります。それ以外のことは伝わりません。プロフィールでは、プレイヤーのスキンもmc-heads.netから、マントはMojang自身の<a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>から読み込まれます。また、ブラウザーは、そこに載っているパックの名前と画像を<a class="link" href="https://modrinth.com">Modrinth</a>に問い合わせます。それぞれの相手に、IPアドレスと、何が要求されたかが伝わります。</p>{{/accounts}}
+{{#accounts}}<p>1つだけ例外があり、サインインしている人向けのページでは、プレイヤーがMinecraftの頭やスキンの姿で表示されます。どのスキンかはPortalが知っていて、その画像は、マントの画像と同じく、Mojang自身の<a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>からブラウザーが読み込みます。Portalがプレイヤーのスキンを知らないときや、画像が届かないときは、ブラウザーがプレイヤーのMinecraft IDを使って<a class="link" href="https://mc-heads.net">mc-heads.net</a>に要求します。トップページでは自分自身が絵の中に立っていて、そのスキンも同じ方法で読み込まれます。プロフィールでは、ブラウザーは、そこに載っているパックの名前と画像も<a class="link" href="https://modrinth.com">Modrinth</a>に問い合わせます。それぞれの相手に、IPアドレスと何が要求されたかが伝わり、スキンの場合はどのサイトが要求しているかも伝わります。</p>{{/accounts}}
 <p>ブラウザーは、このサイトのための小さなメモをいくつか、自分のデバイスに保存することがあります。</p>
 <ul>
 <li><code>portal-look</code>：選んだ色とテーマ。</li>

@@ -1,4 +1,4 @@
-source: dcb46948
+source: 7a0ea980
 title: Ce que Portal envoie, et à qui
 seo: Ce que Portal Launcher envoie, et à qui
 section: Aide et sécurité
@@ -112,7 +112,7 @@ Votre [compte Portal](/help/portal-account) est hébergé sur un service propre 
 {{/release.asksHelp}}
 Les amis qui rejoignent le monde l’un de l’autre se connectent directement : ils peuvent donc voir l’adresse IP l’un de l’autre. Si une connexion directe n’est pas possible, le launcher peut utiliser un relais géré par Cloudflare.
 
-Portal a un seul administrateur, la personne qui le fait. L’administrateur peut voir les noms, qui est en ligne, ce qui est joué, quels mondes sont ouverts et les statistiques de chaque joueur. Rechercher une personne, ouvrir son compte et regarder ses statistiques sont chacun notés dans un journal.
+Portal a un seul administrateur, la personne qui le fait. L’administrateur peut voir les noms, qui est en ligne, ce qui est joué, quels mondes sont ouverts, les statistiques de chaque joueur et ce qu’il envoie pour aider à améliorer Portal. Rechercher une personne, ouvrir son compte et regarder ses statistiques sont chacun notés dans un journal.
 
 Vous pouvez tout voir, tout télécharger et tout supprimer. Voir [Télécharger ou supprimer les données de votre compte](/help/account-data).
 {{/accounts}}
