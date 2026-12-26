@@ -1,7 +1,7 @@
 // What makes a profile somebody's own place: the skins they wore, their capes and earlier names, the comments, and what
 // they recommend. Wearing one of those skins and commenting happen in Portal itself; this page shows both.
 import { ask, count, facts, h, hold, icon } from "./_dom.js";
-import { mixed, plural, region, t } from "./_say.js";
+import { dated, mixed, plural, region, t } from "./_say.js";
 import { capeSays } from "./_capes.js";
 import { CAPES, bust, savePicture } from "./_figure.js";
 import { face } from "./_face.js";
@@ -50,7 +50,7 @@ export function worn(skin, rough) {
         ? monthOf(ms)
         : year(skin.from)
           ? dayOf(ms)
-          : new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", timeZone: "UTC" }),
+          : dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", timeZone: "UTC" })),
     [from, until] = [say(skin.from), skin.until ? say(skin.until) : ""];
   if (!until) return t("acc.c.since", from);
   return from === until ? (rough ? t("acc.skin.in", from) : from) : t("acc.skin.fromTo", from, until);

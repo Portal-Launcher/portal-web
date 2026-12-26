@@ -181,7 +181,7 @@ a.pack:hover img { scale: 1.03; }
   .life b { font-size: 72px; } .years { gap: 3px; } .is-many .years__y b { display: none; } .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .packs--1 { grid-template-columns: minmax(0, 1fr); } .packs--2 .pack__pic { aspect-ratio: 16 / 9; } .pack__pic.is-bare img { width: 56px; height: 56px; }
   .places { gap: 4px 22px; } .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; } .look { font-size: 13px; } .looks__say p { flex: 1 0 100%; } .book li { grid-template-columns: 40px minmax(0, 1fr); } .book__go { grid-column: 2; margin-left: -10px; }
   .known { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; } .known b { font-size: 34px; } .firsts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .firsts img { width: 44px; height: 44px; } .firsts li { gap: 10px; }
-  .me__top { margin: 28px 0 20px; } .me .add { width: 100%; } .add .field { flex: 1; width: auto; }
+  .me__top { margin: 28px 0 20px; } .me .add { width: 100%; flex-wrap: wrap; } .add .field { flex: 99 1 190px; width: auto; } .add .btn { flex: 1 0 auto; }
   .heres { grid-template-columns: minmax(0, 1fr); } .wants { flex-wrap: wrap; padding: 14px; gap: 14px; } .wants .bust { width: 60px; height: 60px; } .wants .row__go { width: 100%; } .wants .btn { flex: 1; }
   .front:not(.duo) .fig { mask-image: linear-gradient(#000 52%, transparent 88%); } .front--edit { padding-top: 168px; } .front--edit .fig { width: 220px; height: 240px; }
   .duo { padding-top: 0; min-height: 470px; } .duo .fig { inset: auto; left: 50%; top: 20px; width: 220px; height: 350px; margin: 0; translate: -88% 0; } .duo .fig + .fig { translate: -12% 0; }
