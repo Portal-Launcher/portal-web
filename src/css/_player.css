@@ -64,3 +64,4 @@
   .front__say { padding-bottom: 6px; } .front__more:not(:empty) { padding-block: 12px 12px; } .front__more > :first-child { margin-top: 0; }
 }
 @media (max-width: 640px) { .front__top { position: relative; } .front__top::before { content: ""; position: absolute; z-index: -1; inset: 50% calc(var(--gutter) * -1) 0; background: linear-gradient(rgb(8 6 14 / 0), rgb(8 6 14 / .78) 45%, rgb(8 6 14 / .92)); } .front__say { isolation: isolate; } }
+@media (max-width: 640px) { .front__back, .front__top { height: 372px; } .fig { height: 356px; top: 16px; } }

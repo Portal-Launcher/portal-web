@@ -82,7 +82,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     done = "",
     turn = 0;
   // what was pressed is said over the next one, so nobody has to look back whether it went through
-  const decided_ = (what) => (done = t("adm.desk.done", what));
+  const decided_ = (name) => (done = name ? t("adm.desk.done", name) : t("adm.desk.doneOne"));
   const why = (reports) => commas([...new Set(reports.filter((r) => !r.done).map((r) => WHYS[r.why] ?? r.why))]);
   const newest = (reports) => Math.max(...reports.map((r) => r.at));
   const table = (all, line, view, under) => {
@@ -154,13 +154,12 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     const skin = one.kind === "skin",
       by = one.about.name || GONE,
       wrong = wrongLine();
-    const decide = (what, sure) => async (e) => {
-      const pressed = e.currentTarget?.textContent ?? "";
+    const decide = (what, sure) => async () => {
       if (sure && !(await ask({ danger: true, ...sure }))) return;
       wrong.textContent = "";
       try {
         await call(`/admin/social/${one.kind}/${one.item}`, { method: "PATCH", body: { what } });
-        if (!decided) decided_(pressed);
+        if (!decided) decided_(one.about.name);
         changed("log");
         await social(++turn);
       } catch (e) {
@@ -341,8 +340,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
       wrong = wrongLine();
     if (told?.id === one.id) wrong.textContent = told.message;
     // the service is told which words and which reports were on this page, so nothing that came later is decided with them
-    const decide = (choice, sure) => async (e) => {
-      const pressed = e.currentTarget?.textContent ?? "";
+    const decide = (choice, sure) => async () => {
       if (sure && !(await ask({ danger: true, ...sure }))) return;
       wrong.textContent = "";
       const mine = ++turn;
@@ -352,7 +350,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
           body: { what: choice, wordsAt: one.nowAt, last: one.last },
           quiet: [409],
         });
-        if (!decided) decided_(pressed);
+        if (!decided) decided_(one.name);
         changed("log");
         await reports(mine);
       } catch (e) {

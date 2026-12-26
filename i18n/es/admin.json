@@ -1454,7 +1454,7 @@
   "adm.limits.each": "Cada límite",
   "adm.desk.next": "Siguiente",
   "adm.desk.all": "Todos los reportes",
-  "adm.desk.done": "Hecho: %1.",
+  "adm.desk.done": "Reporte sobre %1 cerrado.",
   "adm.social.aSkin": "Skin",
   "adm.social.aComment": "Comentario",
   "adm.shop.title": "La parte de arriba de la página, como la ven los jugadores",
@@ -1469,5 +1469,6 @@
   "adm.shop.coming.many": "%1 más empiezan después.",
   "adm.shop.coming.other": "%1 más empiezan después.",
   "adm.badge.none": "Aún ninguna.",
-  "adm.badge.giveOne": "Dar una insignia"
+  "adm.badge.giveOne": "Dar una insignia",
+  "adm.desk.doneOne": "Reporte cerrado."
 }

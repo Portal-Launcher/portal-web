@@ -1375,7 +1375,7 @@
   "adm.limits.each": "Jedes Limit",
   "adm.desk.next": "Weiter",
   "adm.desk.all": "Alle Meldungen",
-  "adm.desk.done": "Erledigt: %1.",
+  "adm.desk.done": "Meldung zu %1 abgeschlossen.",
   "adm.social.aSkin": "Skin",
   "adm.social.aComment": "Kommentar",
   "adm.shop.title": "Der Anfang der Seite, wie Spieler ihn sehen",
@@ -1389,5 +1389,6 @@
   "adm.shop.coming.one": "%1 weiterer beginnt später.",
   "adm.shop.coming.other": "%1 weitere beginnen später.",
   "adm.badge.none": "Noch keine.",
-  "adm.badge.giveOne": "Abzeichen geben"
+  "adm.badge.giveOne": "Abzeichen geben",
+  "adm.desk.doneOne": "Meldung abgeschlossen."
 }

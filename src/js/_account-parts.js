@@ -176,6 +176,11 @@ export function years(p, { tall = false } = {}) {
   );
 }
 const firstsOf = (p) => (p.firsts ?? []).filter((f) => Object.hasOwn(FIRSTS, f.key));
+/** How much of it has a day of its own. How long it is in all stands at the top of the page. */
+export function timed(p, self) {
+  const parts = p.hours && split(p.hours, !self && p.relation === "none");
+  return parts ? h("p", { class: "life__of" }, t("acc.pro.timed", count(parts.dated), count(parts.before))) : null;
+}
 /** How long in all, and since when. */
 export function total(p, self) {
   const hours = p.hours;

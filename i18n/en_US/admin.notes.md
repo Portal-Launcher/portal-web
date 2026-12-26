@@ -96,6 +96,6 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.today.opened` | %1 is a time of day: "Opened Portal since 6:00 PM". A number of people stands under it. |
 | `adm.today.usual` | How many people have opened Portal by the end of an ordinary day. |
 | `adm.health.*` | In the menu beside Service, very short. `adm.health.unread`: this page could not ask. `adm.health.used`: %1 is a percentage of the day's limit. |
-| `adm.desk.done` | %1 is the button that was just pressed: "Done: Remove the text." |
+| `adm.desk.done` | Said after a decision, over the next report. %1 is the player it was about; `adm.desk.doneOne` when there is no name. |
 | `adm.fresh.since` | How many joined. %2 is how long ago the last visit was: "3 hours ago". |
 | `adm.shop.*` | The five places at the top of Discover. `adm.shop.fills`: nobody chose one for this place, so Portal does. |

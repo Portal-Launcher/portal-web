@@ -16,7 +16,23 @@ import { thing } from "./_badges.js";
 import { act } from "./_account-kit.js";
 import { editor } from "./_account-edit.js";
 import { complain, guestbook, hasWardrobe, isStaff, namesOf, reviews, wardrobe } from "./_account-looks.js";
-import { about, away, badges, faces, firsts, goesBy, known, numbers, part, played, plays, total, wrote, years } from "./_account-parts.js";
+import {
+  about,
+  away,
+  badges,
+  faces,
+  firsts,
+  goesBy,
+  known,
+  numbers,
+  part,
+  played,
+  plays,
+  timed,
+  total,
+  wrote,
+  years,
+} from "./_account-parts.js";
 import { mine as ownReviews } from "./_account-reviews.js";
 import { side } from "./_account-compare.js";
 import { copyLink, share } from "./_account-share.js";
@@ -256,7 +272,7 @@ export function profiles(box, use) {
       stats: () => {
         const go = YEAR && yours && me.prefs.stats && p.hours ? h("a", { class: "link", href: "/stats" }, t("acc.pro.seeYear")) : null;
         return some(
-          h("div", { class: "place__top" }, total(p, u.self), h("div", { class: "place__go" }, some(go, u.compare?.()))),
+          h("div", { class: "place__top" }, timed(p, u.self), h("div", { class: "place__go" }, some(go, u.compare?.()))),
           years(p, { tall: true }),
           h("div", { class: "two" }, some(firsts(p), known(p))),
         );
@@ -487,8 +503,7 @@ export function profiles(box, use) {
   }
   /** Whom to put yourself beside: one press, one friend. */
   function versus() {
-    const all = (use.social()?.friends ?? []).filter((f) => f.confirmed !== false);
-    if (!all.length) return null;
+    const friends = () => (use.social()?.friends ?? []).filter((f) => f.confirmed !== false);
     const b = act(
       t("acc.vs.pick"),
       scale,
@@ -503,7 +518,7 @@ export function profiles(box, use) {
             h(
               "ul",
               { class: "pickwho__all" },
-              [...all]
+              friends()
                 .sort((x, y) => x.name.localeCompare(y.name))
                 .map((f) =>
                   h(
@@ -528,6 +543,10 @@ export function profiles(box, use) {
       },
       "btn",
     );
+    // the list of friends may come after the page does
+    const there = () => (b.hidden = !friends().length);
+    there();
+    use.on(there);
     return b;
   }
 

@@ -282,7 +282,10 @@ function frontCard() {
         "li",
         { class: "shop__none" },
         h("span", {}, t("adm.shop.fills")),
-        i === out.length ? button(t("adm.shop.choose"), () => $(".pick__find .field", body)?.focus()) : null,
+        button(t("adm.shop.choose"), () => {
+          $(".is-lead", body).classList.add("is-open");
+          $(".is-lead .pick__find .field", body)?.focus();
+        }),
       );
     return h(
       "li",
@@ -355,7 +358,8 @@ function leadCard() {
   list.replaceChildren(...(all.length ? all.map(ordered) : [h("p", { class: "empty" }, t("adm.lead.none"))]));
   return h(
     "section",
-    { class: "card" },
+    // what is on the page now is changed from the picture of it above; what comes later, or is over, stands here
+    { class: `card is-lead${all.length > above.size ? " is-open" : ""}` },
     h("h2", {}, t("adm.lead.title")),
     h("p", {}, t("adm.lead.about")),
     list,

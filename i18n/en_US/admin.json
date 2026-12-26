@@ -1373,7 +1373,7 @@
   "adm.limits.each": "Each limit",
   "adm.desk.next": "Next",
   "adm.desk.all": "All reports",
-  "adm.desk.done": "Done: %1.",
+  "adm.desk.done": "Report about %1 closed.",
   "adm.social.aSkin": "Skin",
   "adm.social.aComment": "Comment",
   "adm.shop.title": "The top of the page, as players see it",
@@ -1389,5 +1389,6 @@
   "adm.today.look": "The service needs a look.",
   "adm.person.history": "History",
   "adm.badge.none": "None yet.",
-  "adm.badge.giveOne": "Give a badge"
+  "adm.badge.giveOne": "Give a badge",
+  "adm.desk.doneOne": "Report closed."
 }

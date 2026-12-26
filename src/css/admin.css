@@ -403,7 +403,7 @@
 /* marks are words here, not labels in capitals */
 .adm .tag { height: auto; min-height: 24px; font: 500 13.5px/1.3 var(--sans); letter-spacing: 0; text-transform: none; }
 [data-stats-spans], .adm__spans { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.pban__tags > :empty { display: none; } .bar-l > :last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pban__tags > :empty { display: none; } .bar-l > :last-child:not(:first-child) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .desk__bar .btn { min-height: 40px; }
 @media (max-width: 860px) {
   .prows--all .prow__side { align-self: center; padding: 0; }
@@ -418,3 +418,5 @@
 @media (max-width: 860px) { .desk:not(.is-open) .desk__row[aria-current] { background: none; } .adm .btn--sm { min-height: 44px; } }
 @media (max-width: 640px) { .pban { flex-direction: column; } .pban__about { max-width: 56%; } }
 .pick__icon--letter { display: grid; place-items: center; font: 400 20px/1 var(--display); color: var(--muted); }
+.is-lead:not(.is-open, :has(details[open])) { display: none; }
+@media (max-width: 640px) { .pban { height: auto; min-height: 220px; padding-top: 22px; justify-content: flex-end; } .pban__tags { margin: 6px 0; } .pban__tags:not(:has(.mark, em:not(:empty))) { display: none; } }

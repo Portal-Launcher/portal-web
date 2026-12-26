@@ -1296,7 +1296,7 @@
   "adm.limits.each": "한도별로 보기",
   "adm.desk.next": "다음",
   "adm.desk.all": "모든 신고",
-  "adm.desk.done": "완료: %1",
+  "adm.desk.done": "%1 신고를 처리했어요.",
   "adm.social.aSkin": "스킨",
   "adm.social.aComment": "댓글",
   "adm.shop.title": "플레이어에게 보이는 페이지 맨 위",
@@ -1309,5 +1309,6 @@
   "adm.shop.ends": "%1: %2에 끝나요.",
   "adm.shop.coming.other": "%1개가 나중에 더 시작돼요.",
   "adm.badge.none": "아직 없어요.",
-  "adm.badge.giveOne": "배지 주기"
+  "adm.badge.giveOne": "배지 주기",
+  "adm.desk.doneOne": "신고를 처리했어요."
 }
