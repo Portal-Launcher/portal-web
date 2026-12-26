@@ -196,6 +196,14 @@ export function editor({ mine, show, again, save, done }) {
       ),
     );
 
+  // six are enough to begin with
+  const rest = h("button", { class: "link ed__rest", type: "button" }, t("acc.c.showAll", SCENES.length + own.length));
+  rest.addEventListener("click", () => {
+    behind.classList.add("is-all");
+    rest.remove();
+    behind.children[6]?.querySelector("input")?.focus();
+  });
+
   const shade = h("button", {
     class: "switch",
     type: "button",
@@ -266,6 +274,7 @@ export function editor({ mine, show, again, save, done }) {
           t("acc.edit.background"),
           own.length ? t("acc.edit.backgroundBody") : t("acc.edit.sceneBody"),
           behind,
+          rest,
           h(
             "div",
             { class: "opt" },

@@ -108,6 +108,8 @@ export function settings(who, lists) {
     );
   }
   links();
+  // it stands with the other accounts when it is on your profile's list, and is disconnected there
+  document.addEventListener("modrinth-off", () => ((who.links = who.links.filter((l) => l.provider !== "modrinth")), links()));
 
   // ---- devices ----
   async function sessions() {

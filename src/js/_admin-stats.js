@@ -263,6 +263,7 @@ export function statistics({ call, box, title, figures }) {
               ? tally(
                   clicked.map((r) => [PLACES[r.link] ?? r.link, r.n]),
                   count,
+                  5,
                 )
               : empty(UNREAD),
           ),

@@ -115,7 +115,7 @@ export function accounts({ mine, again, shown, change, settle = () => {}, few = 
   // ---- one account ----
   function row(one) {
     const site = siteName(one.site),
-      li = h("li", { class: "acc__one" }),
+      li = h("li", { class: `acc__one${one.site === "modrinth" ? " is-modrinth" : ""}` }),
       on = h("button", {
         class: "switch",
         type: "button",
@@ -144,13 +144,14 @@ export function accounts({ mine, again, shown, change, settle = () => {}, few = 
       hold(off, async () => {
         const sure = await ask({
           title: t("acc.links.disconnectAsk", site),
-          body: t("acc.links.disconnectBody", one.name),
+          body: one.site === "modrinth" ? t("acc.set.modrinthOff") : t("acc.links.disconnectBody", one.name),
           yes: t("acc.links.disconnect"),
           danger: true,
         });
         if (!sure) return;
         try {
-          await api(`/connect/${one.site}`, { method: "DELETE" });
+          await api(one.site === "modrinth" ? "/links/modrinth" : `/connect/${one.site}`, { method: "DELETE" });
+          if (one.site === "modrinth") document.dispatchEvent(new Event("modrinth-off"));
           await fresh();
           (rows.querySelector("button") ?? ways.querySelector("button"))?.focus();
         } catch (e) {
@@ -176,13 +177,15 @@ export function accounts({ mine, again, shown, change, settle = () => {}, few = 
           icon(out),
         );
     if (again) go(again, one.site);
-    // Modrinth is connected for the whole launcher, and taken off there
+    // Modrinth is connected for the whole launcher: friends and shared packs come from there
+    const modrinth = one.site === "modrinth",
+      about = modrinth && !few ? h("small", { class: "acc__about" }, t("acc.set.modrinthBody")) : null;
     li.append(
       handle(one, li),
       h("span", { class: "acc__site" }, siteMark(one.site)),
-      h("div", { class: "acc__who" }, h("strong", {}, site), h("span", { dir: "auto" }, one.name), again),
+      h("div", { class: "acc__who" }, h("strong", {}, site), h("span", { dir: "auto" }, one.name), about, again),
       on,
-      one.site === "modrinth" || few ? h("span", { class: "acc__gap" }) : off,
+      few ? h("span", { class: "acc__gap" }) : off,
     );
     return li;
   }

@@ -271,9 +271,11 @@ export function profiles(box, use) {
       },
       stats: () => {
         const go = YEAR && yours && me.prefs.stats && p.hours ? h("a", { class: "link", href: "/stats" }, t("acc.pro.seeYear")) : null;
+        const ways = h("div", { class: "place__go" }, some(go, u.compare?.())),
+          chart = years(p, { tall: true, go: ways });
         return some(
-          h("div", { class: "place__top" }, timed(p, u.self), h("div", { class: "place__go" }, some(go, u.compare?.()))),
-          years(p, { tall: true }),
+          chart ?? h("div", { class: "place__top" }, ways),
+          timed(p, u.self),
           h("div", { class: "two" }, some(firsts(p), known(p))),
         );
       },
