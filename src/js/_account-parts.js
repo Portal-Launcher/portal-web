@@ -106,7 +106,7 @@ export const faces = (people) =>
 
 // ---- hours ----
 /** The years as bars. Each first time stands on its year; the line below says what happened in the one you look at. */
-export function years(p, { tall = false } = {}) {
+export function years(p, { tall = false, go } = {}) {
   const byYear = p.hours?.years ?? {},
     all = Object.keys(byYear).map(Number);
   if (all.length < 2) return null;
@@ -170,6 +170,7 @@ export function years(p, { tall = false } = {}) {
       { class: "part__top" },
       h("h2", {}, t("acc.pro.hoursByYear")),
       p.hours?.since ? h("p", { class: "part__by" }, t("acc.c.since", monthOf(p.hours.since))) : null,
+      go ?? null,
     ),
     list,
     line,

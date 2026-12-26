@@ -451,13 +451,21 @@ export function sheet({ label, cols, rows, sort = 1, line = 1, limit = 10, nothi
   return box;
 }
 // names with a count each, for the lists where a line under every name would say nothing more
-export const tally = (rows, show) =>
-  rows.length
-    ? facts(
-        rows.map(([k, n]) => [k, show(n)]),
-        "facts-l--tight",
-      )
-    : empty(NOTHING);
+export function tally(rows, show, limit = Infinity) {
+  if (!rows.length) return empty(NOTHING);
+  const list = facts(
+    rows.map(([k, n]) => [k, show(n)]),
+    "facts-l--tight",
+  );
+  if (rows.length <= limit) return list;
+  const more = [...list.children].slice(limit);
+  more.forEach((one) => (one.hidden = true));
+  const all = button(t("adm.showAll", count(rows.length)), () => {
+    more.forEach((one) => (one.hidden = false));
+    all.remove();
+  });
+  return h("div", {}, list, all);
+}
 
 // Short words about somebody: text, or [text, true] for one that is bad news.
 export const SUSPENDED = [t("adm.tag.suspended"), true];
