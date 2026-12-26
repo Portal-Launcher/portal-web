@@ -239,3 +239,4 @@ a.pack:hover img.is-there { scale: 1.03; } .is-bare img { scale: none !important
 .ed__packs:not(.is-all) > :nth-child(n + 7):not(:has(:checked)) { display: none; } .ed__rest { margin-top: 14px; min-height: 32px; }
 .acc__about { display: block; color: var(--dim); font-size: 14px; } #accounts:has(.is-modrinth) .set__modrinth { display: none; }
 .part__top > .place__go { flex-basis: auto; margin-left: auto; } .part__top:has(> .place__go) { justify-content: flex-start; align-items: center; } .part__top + .life__of { margin-top: 0; }
+.strip:has(details[open]) { position: relative; z-index: 8; }
