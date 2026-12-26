@@ -1145,7 +1145,7 @@
   "acc.err.ownerOnly": "Só o dono do Portal pode fazer isso.",
   "acc.err.ownerAlready": "Esta pessoa já é dona.",
   "acc.err.adminNoAccount": "Esta pessoa ainda não tem uma conta do Portal. Ela precisa fazer login no Portal uma vez pelo launcher, e aí você pode adicioná-la.",
-  "acc.err.shelfFull": "Isso é mais do que cabe na página inicial de Descobrir.",
+  "acc.err.shelfFull": "Isso é mais do que cabe na vitrine de Descobrir.",
   "acc.err.notCreator": "Isso não é o ID de um criador.",
   "acc.err.threeProjects": "Escolha pelo menos três projetos desse criador.",
   "acc.err.creatorGone": "Esse criador não está mais no Modrinth.",
