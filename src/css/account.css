@@ -218,7 +218,7 @@ a.pack:hover img.is-there { scale: 1.03; } .is-bare img { scale: none !important
   .ed__two { grid-template-columns: minmax(0, 1fr); } .ed__packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ed__bar .btn { flex: 1; } .ed__bar > .wrap { flex-wrap: wrap; } .ed__bar .note-line:not(:empty) { flex: 1 0 100%; } .front--edit .front__wrap { padding-top: 120px; } .front--edit .fig { height: 190px; }
   .card-box .ask__go .btn { width: 100%; }
   [data-visibility] .opt .field, [data-visibility] > .opt:first-child .field { min-width: 142px; max-width: 48%; }
-  .me__top { margin: 28px 0 20px; } .me .add { width: 100%; } .add .field { flex: 1; width: auto; } .fr__tools .look-for { flex: 1 1 100%; } .fr__tools select { width: 100%; }
+  .me__top { margin: 28px 0 20px; } .me .add { width: 100%; flex-wrap: wrap; } .add .field { flex: 99 1 190px; width: auto; } .add .btn { flex: 1 0 auto; } .fr__tools .look-for { flex: 1 1 100%; } .fr__tools select { width: 100%; }
   .heres { grid-template-columns: minmax(0, 1fr); } .wants { flex-wrap: wrap; padding: 14px; gap: 14px; } .wants .bust { width: 60px; height: 60px; } .wants .row__go { width: 100%; } .wants .btn { flex: 1; }
   .duo { min-height: 0; height: 440px; } .duo .front__wrap { padding-top: 0; min-height: 0; } .duo .fig { inset: auto; left: 50%; top: 20px; width: 210px; height: 330px; margin: 0; mask-image: none; translate: -88% 0; } .duo .fig + .fig { translate: -12% 0; }
   .duo__one { bottom: 24px; max-width: 43cqw; } .duo__one h2 { font-size: clamp(22px, calc(84cqw / var(--n)), 40px); } .duo__one p { font-size: 14px; }

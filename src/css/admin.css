@@ -251,7 +251,7 @@
   .adm__top h1 { font-size: 34px; } .saying { font-size: 19px; } .lead-n .saying { font-size: 18px; padding: 0; border: 0; }
   .lead-n { grid-template-columns: minmax(0, 1fr); margin-top: 20px; } .lead-n__n { font-size: 56px; }
   .bit { margin-top: 40px; }
-  .bit .yeartabs { max-width: 100%; } .bit .yeartabs button { padding-inline: 10px; white-space: nowrap; }
+  .adm .yeartabs { max-width: 100%; } .adm .yeartabs button { padding-inline: 10px; white-space: nowrap; }
   .parts { gap: 20px; width: 100%; } .bar-l > div { max-width: 100%; }
   .find { width: 100%; } .find .field { flex: 1; width: auto; min-width: 0; }
   .todo__one { flex-direction: column; } .box { padding: 18px 18px 16px; } .stats4 li { padding: 15px 16px; } .stats4 strong { font-size: 30px; } .now { font-size: 18px; }
@@ -259,14 +259,14 @@
   .pban { height: 220px; padding: 0 18px; gap: 12px; } .pban .bust { position: absolute; z-index: -1; right: 6px; bottom: 0; width: 150px; } .pban__back::after { background: linear-gradient(0deg, rgb(8 6 14 / .92), rgb(8 6 14 / .3) 80%); } .pban__say { padding-bottom: 18px; } .pban__act .btn { flex: 1 1 40%; min-height: 44px; } .pban__act .btn--quiet { margin: 0; }
   .pc__big small { display: block; margin: 2px 0 0; }
   .stands li { grid-template-columns: minmax(0, 1fr); } .stands__n { display: flex; align-items: baseline; gap: 10px; font-size: 32px; } .stands__n small { margin: 0; }
-  .bit .yeartabs { flex-wrap: wrap; }
+  .adm .yeartabs { flex-wrap: wrap; }
   .inst > summary { grid-template-columns: minmax(0, 1fr) auto; } .inst__time { grid-column: 1; grid-row: 2; text-align: left; } .inst__what { grid-column: 1 / -1; grid-row: 3; } .inst > summary::after { grid-column: 2; grid-row: 1; }
   .fails li { grid-template-columns: minmax(0, 1fr) auto; } .fails time { grid-column: 1; } .fails li > div { grid-column: 1 / -1; grid-row: 2; }
   .log li { grid-template-columns: minmax(0, 1fr) auto; } .log time { grid-column: 2; grid-row: 1; } .log .said { grid-column: 1 / -1; }
   .weeks li { grid-template-columns: minmax(0, 1fr) auto; } .weeks__who { grid-column: 1 / -1; grid-row: 2; }
   /* a line of a list is two: the name and what counts, then the rest */
   .sheet table, .sheet tbody { display: block; }
-  .sheet thead { display: block; } .sheet thead tr { display: flex; flex-wrap: wrap; gap: 2px 18px; } .sheet thead th { padding: 6px 0; }
+  .sheet thead { display: block; } .sheet thead tr { display: flex; flex-wrap: wrap; gap: 2px 18px; } .sheet thead th { padding: 6px 0; } .sheet thead th.is-quiet { display: none; }
   .sheet tbody tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 11px 0; border-top: 1px solid var(--line); }
   .sheet td, .sheet td:first-child { position: static; width: auto; padding: 0; border: 0; text-align: left; }
   .sheet td:first-child { flex: 1 1 55%; } .sheet td.is-lead { order: 1; margin-left: auto; }

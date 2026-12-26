@@ -2,7 +2,7 @@
 // is made of. One rule for small counts holds for the whole page: a share of fewer than 50 is written as "3 of 16",
 // and a change is only called one when it is bigger than chance alone makes.
 import { ago, count, h, loader, span } from "./_dom.js";
-import { plural, region, t } from "./_say.js";
+import { dated, plural, region, t } from "./_say.js";
 import { marks } from "./_badges.js";
 import { bust } from "./_figure.js";
 import { face } from "./_face.js";
@@ -11,15 +11,15 @@ export const DAY = 864e5;
 export const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 const at = (day) => new Date(day + "T12:00:00Z");
 const DAYS = { day: "numeric", month: "short", timeZone: "UTC" };
-export const short = (day) => at(day).toLocaleDateString(region(), DAYS);
+export const short = (day) => dated(at(day).toLocaleDateString(region(), DAYS));
 /** "Dec 21 – 27", from one day to another, as the language writes it. */
-export const range = (from, to, how = DAYS) => new Intl.DateTimeFormat(region(), how).formatRange(at(from), at(to));
-export const long = (day) => at(day).toLocaleDateString(region(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-export const date = (ms) => new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric" });
+export const range = (from, to, how = DAYS) => dated(new Intl.DateTimeFormat(region(), how).formatRange(at(from), at(to)));
+export const long = (day) => dated(at(day).toLocaleDateString(region(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }));
+export const date = (ms) => dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric" }));
 // the same without the year while it is this one, where there is little room
 export const dayOnly = (ms) =>
   new Date(ms).getFullYear() === new Date().getFullYear()
-    ? new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short" })
+    ? dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short" }))
     : date(ms);
 // how long something has gone on: "5 minutes", or null while it has only just begun
 export const lasting = (ms) => {
@@ -383,7 +383,7 @@ export function sheet({ label, cols, rows, sort = 1, line = 1, limit = 10, nothi
       by = i;
       draw();
     });
-    return h("th", { role: "columnheader", scope: "col" }, rows.length > 2 ? b : c.head);
+    return h("th", { role: "columnheader", scope: "col", class: c.quiet ? "is-quiet" : null }, rows.length > 2 ? b : c.head);
   });
   const body = h("tbody", { role: "rowgroup" }),
     foot = h("div", { class: "sheet__foot" });

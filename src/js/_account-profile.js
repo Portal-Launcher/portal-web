@@ -256,7 +256,17 @@ export function profiles(box, use) {
         // said only once it is sure that they recommend nothing either
         empty.replaceChildren(...some(bare));
         const book =
-          u.shut || u.as === "everyone" ? null : guestbook(p, { ...u, api, note, id, few: 4, fresh: yours ? (mine?.newLines ?? 0) : 0 });
+          u.shut || u.as === "everyone"
+            ? null
+            : guestbook(p, {
+                ...u,
+                api,
+                note,
+                id,
+                few: 4,
+                fresh: yours ? (mine?.newLines ?? 0) : 0,
+                off: yours && mine?.who?.guests === "nobody",
+              });
         const names = namesOf(p, { few: 3, onAll: () => show("wardrobe", true) }),
           right = some(...aside, names && h("div", { class: "is-names" }, names));
         return some(

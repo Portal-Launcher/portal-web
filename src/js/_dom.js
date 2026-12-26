@@ -1,6 +1,6 @@
 // Small helpers for the pages that are built in the browser. Text from other people is always
 // set as text (textContent), never as HTML.
-import { at, mixed, plural, region, t } from "./_say.js";
+import { at, dated, mixed, plural, region, t } from "./_say.js";
 export const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export function h(tag, props = {}, ...kids) {
@@ -34,7 +34,7 @@ export function ago(ms, now = Date.now()) {
   if (s < 86400 * 30) return say(s / 86400, "day");
   return day(ms);
 }
-export const day = (ms) => new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "long", year: "numeric" });
+export const day = (ms) => dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "long", year: "numeric" }));
 export const clock = (ms) => new Date(ms).toLocaleString(region(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 export const count = (n) => Math.round(n).toLocaleString(region());
 /** Short facts beside each other, "Fabric, 12 hours, changed today", without the ones that are not there. */

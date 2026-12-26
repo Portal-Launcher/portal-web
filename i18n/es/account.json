@@ -506,7 +506,7 @@
   "acc.friends.waiting": "Esperando respuesta",
   "acc.friends.cancelWho": "Cancelar la solicitud a %1",
   "acc.friends.modrinth": "De Modrinth, aún no en Portal",
-  "acc.friends.modrinthBody": "Serán amigos aquí cuando conecten Modrinth o acepten tu solicitud",
+  "acc.friends.modrinthBody": "Serán amigos aquí cuando esta persona conecte Modrinth o acepte tu solicitud",
   "acc.friends.forget": "Olvidar",
   "acc.friends.forgetWho": "Olvidar a %1",
   "acc.friends.blocked": "Bloqueados",
