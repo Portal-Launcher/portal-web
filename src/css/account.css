@@ -235,3 +235,4 @@ a.pack:hover img.is-there { scale: 1.03; } .is-bare img { scale: none !important
 @media (max-width: 640px) { .strip__go .btn:not(.btn--icon) .icon { display: none; } }
 @media (max-width: 640px) { .strip__go .btn, .strip__go .btn--icon { width: auto; } .strip__go > details > .btn { width: 100%; } }
 .place__top:has(> .place__go:only-child) { justify-content: flex-end; } .place__top:not(:has(.place__go > :not([hidden]), .life__of)) { display: none; }
+@media (max-width: 640px) { .front--edit, .front--edit .front__wrap { min-height: 0; } .front--edit .front__wrap { padding-top: 0; } .front--edit .fig { top: 16px; height: 356px; } }
