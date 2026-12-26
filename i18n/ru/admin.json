@@ -1533,7 +1533,7 @@
   "adm.limits.each": "Каждый лимит",
   "adm.desk.next": "Далее",
   "adm.desk.all": "Все жалобы",
-  "adm.desk.done": "Готово: %1.",
+  "adm.desk.done": "Жалоба на %1 закрыта.",
   "adm.social.aSkin": "Скин",
   "adm.social.aComment": "Комментарий",
   "adm.shop.title": "Верх страницы, каким его видят игроки",
@@ -1549,5 +1549,6 @@
   "adm.shop.coming.many": "Ещё %1 начнутся позже.",
   "adm.shop.coming.other": "Ещё %1 начнутся позже.",
   "adm.badge.none": "Пока нет.",
-  "adm.badge.giveOne": "Выдать значок"
+  "adm.badge.giveOne": "Выдать значок",
+  "adm.desk.doneOne": "Жалоба закрыта."
 }

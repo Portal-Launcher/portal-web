@@ -12,8 +12,6 @@ import { packs as lookUp } from "./_packs.js";
 import { SCENES, hoursLong } from "./_life.js";
 import { VALLEY, keyOf, sceneAt } from "./_scenes.js";
 
-const BIG = "Anton",
-  SMALL = "Inter";
 const W = 1200,
   H = 630;
 const load = (src, from) =>
@@ -41,11 +39,14 @@ function lines(g, text, wide, most) {
     }
     out.push(now);
   }
-  if (out.length > most) out[most - 1] += "…";
+  if (out.length > most) out[most - 1] = `${out[most - 1].replace(/[\s.,;:!?]+$/, "")}…`;
   return out.slice(0, most);
 }
 /** `p`: the profile as everybody sees it. */
 async function draw(p, person) {
+  const style = getComputedStyle(document.documentElement),
+    display = style.getPropertyValue("--display"),
+    sans = style.getPropertyValue("--sans");
   const canvas = h("canvas", { class: "card__me", width: W, height: H, role: "img", "aria-label": t("acc.share.alt", person.name) }),
     g = canvas.getContext("2d"),
     key = keyOf(p),
@@ -55,8 +56,8 @@ async function draw(p, person) {
       asked.length ? lookUp(asked) : new Map(),
       still(person.id, 620, 640),
       load("/static/logo-72.webp").catch(() => null),
-      document.fonts.load(`400 120px ${BIG}`),
-      document.fonts.load(`600 30px ${SMALL}`),
+      document.fonts.load(`400 120px ${display}`),
+      document.fonts.load(`600 30px ${sans}`),
     ]);
   const pack = found.get(key),
     // a picture its site does not let pages draw with is left out, and Portal's own valley stands there
@@ -75,9 +76,6 @@ async function draw(p, person) {
   g.fillStyle = dark;
   g.fillRect(0, 0, W, H);
   if (figure) g.drawImage(figure, W - 610, 10);
-  const style = getComputedStyle(document.documentElement),
-    display = style.getPropertyValue("--display"),
-    sans = style.getPropertyValue("--sans");
   const write = (text, font, y, color, left = 64) => {
     g.font = font;
     g.fillStyle = color;

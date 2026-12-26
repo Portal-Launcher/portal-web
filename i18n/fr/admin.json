@@ -1454,7 +1454,7 @@
   "adm.limits.each": "Chaque limite",
   "adm.desk.next": "Suivant",
   "adm.desk.all": "Tous les signalements",
-  "adm.desk.done": "Fait : %1.",
+  "adm.desk.done": "Signalement concernant %1 clos.",
   "adm.social.aSkin": "Skin",
   "adm.social.aComment": "Commentaire",
   "adm.shop.title": "Le haut de la page, comme les joueurs le voient",
@@ -1469,5 +1469,6 @@
   "adm.shop.coming.many": "%1 autres commencent plus tard.",
   "adm.shop.coming.other": "%1 autres commencent plus tard.",
   "adm.badge.none": "Aucun pour l’instant.",
-  "adm.badge.giveOne": "Donner un badge"
+  "adm.badge.giveOne": "Donner un badge",
+  "adm.desk.doneOne": "Signalement clos."
 }

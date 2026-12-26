@@ -1296,7 +1296,7 @@
   "adm.limits.each": "上限ごとの内訳",
   "adm.desk.next": "次へ",
   "adm.desk.all": "すべての報告",
-  "adm.desk.done": "完了：%1",
+  "adm.desk.done": "%1についての報告を終了しました。",
   "adm.social.aSkin": "スキン",
   "adm.social.aComment": "コメント",
   "adm.shop.title": "プレイヤーに見えるページの一番上",
@@ -1309,5 +1309,6 @@
   "adm.shop.ends": "%1は%2に終わります。",
   "adm.shop.coming.other": "ほかに%1件が後から始まります。",
   "adm.badge.none": "まだありません。",
-  "adm.badge.giveOne": "バッジを渡す"
+  "adm.badge.giveOne": "バッジを渡す",
+  "adm.desk.doneOne": "報告を終了しました。"
 }

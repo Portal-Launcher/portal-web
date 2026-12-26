@@ -1454,7 +1454,7 @@
   "adm.limits.each": "Cada limite",
   "adm.desk.next": "Próximo",
   "adm.desk.all": "Todas as denúncias",
-  "adm.desk.done": "Feito: %1.",
+  "adm.desk.done": "Denúncia sobre %1 encerrada.",
   "adm.social.aSkin": "Skin",
   "adm.social.aComment": "Comentário",
   "adm.shop.title": "O topo da página, como os jogadores veem",
@@ -1469,5 +1469,6 @@
   "adm.shop.coming.many": "Mais %1 começam depois.",
   "adm.shop.coming.other": "Mais %1 começam depois.",
   "adm.badge.none": "Nenhuma ainda.",
-  "adm.badge.giveOne": "Dar uma insígnia"
+  "adm.badge.giveOne": "Dar uma insígnia",
+  "adm.desk.doneOne": "Denúncia encerrada."
 }

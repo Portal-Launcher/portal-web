@@ -1296,7 +1296,7 @@
   "adm.limits.each": "各项限额",
   "adm.desk.next": "下一个",
   "adm.desk.all": "所有举报",
-  "adm.desk.done": "已完成：%1。",
+  "adm.desk.done": "关于 %1 的举报已处理。",
   "adm.social.aSkin": "皮肤",
   "adm.social.aComment": "留言",
   "adm.shop.title": "玩家看到的页面顶部",
@@ -1309,5 +1309,6 @@
   "adm.shop.ends": "%1 将于 %2 结束。",
   "adm.shop.coming.other": "还有 %1 个稍后开始。",
   "adm.badge.none": "还没有。",
-  "adm.badge.giveOne": "授予徽章"
+  "adm.badge.giveOne": "授予徽章",
+  "adm.desk.doneOne": "举报已处理。"
 }
