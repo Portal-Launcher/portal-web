@@ -92,7 +92,14 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
     said.replaceChildren(
       ...[
         look && h("p", {}, h("strong", {}, look.now ? t("acc.stage.now") : look.when)),
-        cape && h("p", {}, h("strong", {}, cape.title), cape.about ? h("span", {}, capeSays(cape.about)) : null),
+        cape &&
+          h(
+            "p",
+            {},
+            h("strong", {}, cape.title),
+            cape.about ? h("span", {}, capeSays(cape.about)) : null,
+            cape.players ? h("span", {}, plural("acc.cape.seen", cape.players, count(cape.players))) : null,
+          ),
         look &&
           h(
             "div",
@@ -201,7 +208,7 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
     const title = c.name || t("acc.cape.unknown");
     return button(
       "cape",
-      { hash: c.hash, title, about: c.about },
+      { hash: c.hash, title, about: c.about, players: c.players },
       t("acc.cape.put", title),
       h("span", { class: "cape__cloth", style: `background-image:url("${CAPES}${encodeURIComponent(c.hash)}")` }),
       h("span", {}, title),

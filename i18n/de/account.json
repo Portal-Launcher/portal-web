@@ -577,6 +577,8 @@
   "acc.skin.theirs": "Skins",
   "acc.cape.yours": "Deine Umhänge",
   "acc.cape.theirs": "Umhänge",
+  "acc.cape.seen.one": "Portal hat diesen Umhang bei %1 Spieler gesehen.",
+  "acc.cape.seen.other": "Portal hat diesen Umhang bei %1 Spielern gesehen.",
   "acc.names.title": "Frühere Namen",
   "acc.names.how": "Alle können deine früheren Namen sehen, außer denen, die du ausblendest.",
   "acc.names.hidden": "Ausgeblendet",

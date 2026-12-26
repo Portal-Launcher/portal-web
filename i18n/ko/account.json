@@ -531,6 +531,7 @@
   "acc.skin.theirs": "스킨",
   "acc.cape.yours": "내 망토",
   "acc.cape.theirs": "망토",
+  "acc.cape.seen.other": "Portal이 이 망토를 플레이어 %1명에게서 봤어요.",
   "acc.names.title": "이전 이름",
   "acc.names.how": "숨긴 이름을 빼고 누구나 내 이전 이름을 볼 수 있어요.",
   "acc.names.hidden": "숨김",

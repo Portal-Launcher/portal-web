@@ -531,6 +531,7 @@
   "acc.skin.theirs": "对方的皮肤",
   "acc.cape.yours": "你的披风",
   "acc.cape.theirs": "对方的披风",
+  "acc.cape.seen.other": "Portal 见过 %1 位玩家穿这件披风。",
   "acc.names.title": "曾用名",
   "acc.names.how": "除了你隐藏的，所有人都能看到你的曾用名。",
   "acc.names.hidden": "已隐藏",
