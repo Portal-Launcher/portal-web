@@ -308,9 +308,7 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4 
               all.slice(0, few).map((line) => said(book, line)),
             )
           : null,
-        all.length > few
-          ? press(t("acc.c.showAll", count(all.length)), () => ((few = Infinity), show(book)), "link part__go")
-          : null,
+        all.length > few ? press(t("acc.c.showAll", count(all.length)), () => ((few = Infinity), show(book)), "link part__go") : null,
         h(
           "p",
           { class: "book__how" },

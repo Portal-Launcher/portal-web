@@ -240,7 +240,14 @@ const wide = (one) => {
   const p = told.get(keyOf(one)),
     src = p?.pictures?.[0]?.full ?? p?.icon;
   return typeof src === "string" && /^https:\/\/[\w.-]*\.?modrinth\.com\//.test(src)
-    ? h("img", { src, alt: "", loading: "lazy", referrerpolicy: "no-referrer", class: src === p?.icon ? "is-icon" : null, onerror: (e) => e.target.remove() })
+    ? h("img", {
+        src,
+        alt: "",
+        loading: "lazy",
+        referrerpolicy: "no-referrer",
+        class: src === p?.icon ? "is-icon" : null,
+        onerror: (e) => e.target.remove(),
+      })
     : null;
 };
 function frontCard() {
