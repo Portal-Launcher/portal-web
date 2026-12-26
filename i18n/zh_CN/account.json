@@ -553,7 +553,7 @@
   "acc.book.reportMine": "这条留言会从你的个人资料中隐藏，Portal 工作人员会查看举报。%1 不会收到通知。",
   "acc.book.reportAfter": "Portal 工作人员会查看每一条举报。%1 不会收到通知。",
   "acc.book.none": "还没有留言。",
-  "acc.book.friendsCan": "好友可以在启动器中留言。",
+  "acc.book.off": "留言已关闭。你可以在设置中开启。",
   "acc.book.bothCan": "你和你的好友可以在启动器中留言。",
   "acc.book.youCan": "你可以在启动器中留言。",
   "acc.rev.like": "赞",

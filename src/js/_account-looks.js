@@ -260,8 +260,12 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0 }) {
         h(
           "p",
           { class: "book__how" },
-          book.lines.length ? "" : `${t("acc.book.none")} `,
-          self ? (book.mayWrite ? t("acc.book.bothCan") : t("acc.book.friendsCan")) : book.mayWrite ? t("acc.book.youCan") : "",
+          // your own page always takes your comment, unless you keep comments to yourself
+          self && !book.mayWrite
+            ? t("acc.book.off")
+            : [book.lines.length ? "" : t("acc.book.none"), book.mayWrite ? t(self ? "acc.book.bothCan" : "acc.book.youCan") : ""]
+                .filter(Boolean)
+                .join(" "),
         ),
       ].filter(Boolean),
     );

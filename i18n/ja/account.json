@@ -553,7 +553,7 @@
   "acc.book.reportMine": "コメントはプロフィールに表示されなくなり、Portalのスタッフが報告を確認します。%1には通知されません。",
   "acc.book.reportAfter": "すべての報告をPortalのスタッフが確認します。%1には通知されません。",
   "acc.book.none": "コメントはまだありません。",
-  "acc.book.friendsCan": "フレンドはランチャーからコメントできます。",
+  "acc.book.off": "コメントはオフになっています。設定でオンにできます。",
   "acc.book.bothCan": "自分とフレンドは、ランチャーからコメントできます。",
   "acc.book.youCan": "ランチャーからコメントできます。",
   "acc.rev.like": "高評価",

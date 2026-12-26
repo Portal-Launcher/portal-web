@@ -645,7 +645,7 @@
   "acc.book.reportMine": "El comentario se oculta de tu perfil y el equipo de Portal lee la denuncia. No se avisa a %1.",
   "acc.book.reportAfter": "El equipo de Portal lee todas las denuncias. No se avisa a %1.",
   "acc.book.none": "Aún no hay comentarios.",
-  "acc.book.friendsCan": "Tus amigos pueden comentar desde el launcher.",
+  "acc.book.off": "Los comentarios están desactivados. Puedes activarlos en Ajustes.",
   "acc.book.bothCan": "Tú y tus amigos pueden comentar desde el launcher.",
   "acc.book.youCan": "Puedes comentar desde el launcher.",
   "acc.rev.like": "Me gusta",

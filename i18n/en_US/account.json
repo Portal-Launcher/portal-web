@@ -599,7 +599,7 @@
   "acc.book.reportMine": "The comment is hidden from your profile, and Portal staff read the report. %1 isn't told.",
   "acc.book.reportAfter": "Portal staff read every report. %1 isn't told.",
   "acc.book.none": "No comments yet.",
-  "acc.book.friendsCan": "Friends can comment from the launcher.",
+  "acc.book.off": "Comments are off. You can turn them on in Settings.",
   "acc.book.bothCan": "You and your friends can comment from the launcher.",
   "acc.book.youCan": "You can comment from the launcher.",
   "acc.rev.like": "Like",
