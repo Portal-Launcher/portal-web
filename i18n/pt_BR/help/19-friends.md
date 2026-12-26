@@ -1,4 +1,4 @@
-source: 4c750f4e
+source: 4390571a
 title: Adicionar amigos e entrar com eles
 seo: Lista de amigos e convites no Portal Launcher
 section: Contas e amigos
@@ -7,7 +7,7 @@ keywords: lista de amigos, adicionar amigo, solicitação de amizade, online, pr
 ---
 {{#accounts}}A página **Amigos** mostra quem está jogando e o quê. Nela você pode entrar no mundo de um amigo, convidar alguém para um pack ou ver com quem jogou nos últimos tempos.
 
-![A página Amigos. Dois packs estão sendo jogados agora, cada um com um botão Entrar, com os amigos que estão neles.](c-rows)
+![A página Amigos. Dois packs estão sendo jogados agora, com os amigos que estão neles. Ao lado de cada um aparece “Dá para entrar”.](c-rows)
 
 ## Ligar
 

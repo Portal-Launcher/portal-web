@@ -1,4 +1,4 @@
-source: 6331c582
+source: 29020da5
 title: Mods hinzufügen
 seo: Mods und Modpacks in Portal Launcher hinzufügen
 section: Mods und Pakete
@@ -15,7 +15,7 @@ Eine Instanz ohne Mod-Loader kann keine Mods aufnehmen. Ihr Tab „Inhalte“ bi
 
 **Entdecken** zeigt Modrinth und CurseForge nebeneinander, für Modpakete, Mods, Ressourcenpakete, Shader und Datenpakete. Jedes Projekt hat eine eigene Seite: Beschreibung, Bilder, Versionen, Änderungsprotokoll und bei einem Modpaket, was darin steckt.
 
-![Die Seite „Entdecken“ auf dem Tab „Modpakete“, mit Tabs für Mods, Ressourcenpakete, Shader, Datenpakete und Favoriten, Filtern an der Seite und einer Schaltfläche „Installieren“ bei jedem Paket.](discover)
+![Die Seite „Entdecken“ auf dem Tab „Modpakete“, mit Tabs für Mods, Ressourcenpakete, Shader, Datenpakete und Favoriten, der Schaltfläche „Filter“ und einem groß gezeigten Paket mit der Schaltfläche „Installieren“.](discover)
 
 Drück **Zur Instanz hinzufügen** und wähl die Instanz. Bei einem Modpaket heißt die Schaltfläche **Installieren** und legt eine neue Instanz an. Downloads kommen in eine Warteschlange, du kannst also weiterstöbern, während sie laufen.
 

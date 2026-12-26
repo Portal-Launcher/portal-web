@@ -6,7 +6,7 @@ keywords: friends list, add a friend, friend request, online, presence, status, 
 ---
 {{#accounts}}The **Friends** page shows who is playing and what. From there you can join a friend's world, invite somebody to a pack, or see who you have played with lately.
 
-![The Friends page. Two packs are being played right now, each with a Join button, with the friends who are in them.](c-rows)
+![The Friends page. Two packs are being played right now, with the friends who are in them. They are marked “Can join”.](c-rows)
 
 ## Turn it on
 

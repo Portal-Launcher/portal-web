@@ -1,4 +1,4 @@
-source: 04ab2a24
+source: e78daf7f
 title: Encuentra lo que sea
 seo: Búsqueda y atajos en Portal Launcher
 section: Primeros pasos
@@ -7,7 +7,7 @@ keywords: buscar, búsqueda, paleta de comandos, atajos de teclado, teclas rápi
 ---
 Pulsa **Ctrl K** en cualquier parte de Portal y empieza a escribir.{{#release.dmg}} En un Mac, todos los atajos de esta página usan **Comando** donde dice **Ctrl**.{{/release.dmg}} **Ctrl P** abre lo mismo. Busca en tus instancias, mundos, servidores, mods instalados, ajustes, amigos y en todo lo que Portal puede hacer.
 
-![La ventana de búsqueda, con las instancias recientes, luego las páginas con sus teclas de Ctrl 1 a Ctrl 5, y luego acciones como Nueva instancia.](p-palette)
+![La ventana de búsqueda, con las instancias recientes, luego las páginas, y luego acciones como Nueva instancia.](p-palette)
 
 - **Enter** juega la instancia, abre la página o ejecuta la acción.
 - **Ctrl Enter** sobre una instancia abre su página en lugar de jugarla.
@@ -23,6 +23,7 @@ Pulsa **Ctrl K** en cualquier parte de Portal y empieza a escribir.{{#release.dm
 | Ctrl 3 | Descubrir |
 | Ctrl 4 | Armario |
 | Ctrl 5 | Amigos |
+| Ctrl 6 | Estadísticas |
 | Ctrl , | Ajustes |
 | Ctrl N | Nueva instancia |
 | Ctrl F | Busca en la página en la que estás. Desde Inicio, salta al filtro de la Biblioteca. |

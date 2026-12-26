@@ -1,4 +1,4 @@
-source: 4c750f4e
+source: 4390571a
 title: Añade amigos y únete a ellos
 seo: Lista de amigos e invitaciones en Portal Launcher
 section: Cuentas y amigos
@@ -7,7 +7,7 @@ keywords: lista de amigos, añadir amigo, agregar amigo, solicitud de amistad, e
 ---
 {{#accounts}}La página **Amigos** muestra quién está jugando y a qué. Desde ahí puedes unirte al mundo de un amigo, invitar a alguien a un pack o ver con quién has jugado últimamente.
 
-![La página Amigos. Hay dos packs que se están jugando ahora mismo, cada uno con un botón Unirse y con los amigos que están en él.](c-rows)
+![La página Amigos. Hay dos packs que se están jugando ahora mismo, con los amigos que están en ellos. Junto a cada uno pone «Puedes unirte».](c-rows)
 
 ## Actívala
 

@@ -1,4 +1,4 @@
-source: 4c750f4e
+source: 4390571a
 title: Ajouter et rejoindre des amis
 seo: Liste d’amis et invitations dans Portal Launcher
 section: Comptes et amis
@@ -7,7 +7,7 @@ keywords: liste d’amis, ajouter un ami, demande d’ami, en ligne, présence, 
 ---
 {{#accounts}}La page **Amis** montre qui joue, et à quoi. De là, vous pouvez rejoindre le monde d’un ami, inviter quelqu’un dans un pack, ou voir avec qui vous avez joué dernièrement.
 
-![La page Amis. Deux packs sont en cours de jeu, chacun avec un bouton Rejoindre et les amis qui y sont.](c-rows)
+![La page Amis. Deux packs sont en cours de jeu, avec les amis qui y sont. Ils portent la mention « Ouvert ».](c-rows)
 
 ## L’activer
 

@@ -6,7 +6,7 @@ keywords: search, command palette, keyboard shortcuts, hotkeys, keys, ctrl p, na
 ---
 Press **Ctrl K** anywhere in Portal and start typing.{{#release.dmg}} On a Mac, every shortcut on this page uses **Command** where it says **Ctrl**.{{/release.dmg}} **Ctrl P** opens the same thing. It searches your instances, worlds, servers, installed mods, settings, friends and everything Portal can do.
 
-![The search window, listing recent instances, then the pages with their keys from Ctrl 1 to Ctrl 5, then actions such as New instance.](p-palette)
+![The search window, listing recent instances, then the pages, then actions such as New instance.](p-palette)
 
 - **Enter** plays the instance, opens the page or runs the action.
 - **Ctrl Enter** on an instance opens its page instead of playing it.
@@ -22,6 +22,7 @@ Press **Ctrl K** anywhere in Portal and start typing.{{#release.dmg}} On a Mac, 
 | Ctrl 3 | Discover |
 | Ctrl 4 | Wardrobe |
 | Ctrl 5 | Friends |
+| Ctrl 6 | Statistics |
 | Ctrl , | Settings |
 | Ctrl N | New instance |
 | Ctrl F | Search the page you are on. From Home it jumps to the Library filter. |

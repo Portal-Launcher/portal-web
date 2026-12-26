@@ -1,159 +1,93 @@
-// Takes the site's pictures from the installed launcher.
-//   node tools/capture/run.mjs <launcher repo> <fixture> <steps.json> <out> [git ref of the QML, default the newest tag]
-import { execFileSync, spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join, relative, resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-const here = dirname(fileURLToPath(import.meta.url));
+// Takes the site's pictures: the launcher players have, drawing a made-up library.
+//   PORTAL_LAB_EXE=<lab build>/portallauncher.exe node tools/capture/run.mjs <launcher repo> <fixture> <steps.json> <out> [git ref]
+// The window comes from the launcher's own files at that ref (RELEASE in window.mjs unless said), with only the few
+// changes window.mjs lists. The program under it is a lab build made from the same release or a little later: the real launcher with the driver that takes
+// pictures and never shows a window (tools/dev/LAB.md in the launcher's repository says how to get one and what the
+// steps are). Two things on top of the driver's own steps: "{fixture}" in a step becomes the fixture's folder, and
+// { "do": "look", "dark": true, "accent": "#b46cff" } is short for the theme command.
+//   PORTAL_ACCOUNT  the lab-account.txt friends.mjs wrote: signed in to that service on this PC, friends and all
+//   LIVE_DISCOVER   1: Discover's front page from Portal's public list, signed in nowhere
+//   LIVE_SITES      1: asks Modrinth for mod updates, as the launcher does by itself
+//   OTHERS          a folder of launchers.mjs: the made-up other launchers setup finds
+//   SCALE           picture pixels per launcher pixel (2.5)
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { constants, setPriority } from "node:os";
+import { join, resolve } from "node:path";
+import { RELEASE, exported } from "./window.mjs";
 const [repo, fixture, stepsFile, out] = process.argv.slice(2, 6).map((p) => resolve(p));
-const ref = process.argv[6] ?? "2.0.2";
-const qml = join(fixture, "..", "qml");
-rmSync(qml, { recursive: true, force: true });
-mkdirSync(qml, { recursive: true });
+const ref = process.argv[6] ?? RELEASE,
+  exe = process.env.PORTAL_LAB_EXE,
+  slash = (p) => p.replaceAll("\\", "/");
+if (!exe || !existsSync(exe)) throw new Error("PORTAL_LAB_EXE has to name the portallauncher.exe of a lab build");
+// A lab run never gets near anybody's real launcher.
+if (!existsSync(join(fixture, ".portal-fixture"))) throw new Error(`${fixture} was not made by fixture.mjs`);
+
+const qml = exported(repo, join(fixture, ".."), ref);
+
 mkdirSync(out, { recursive: true });
-const tar = execFileSync("git", ["-C", repo, "archive", "--format=tar", ref, "launcher/qml/Portal"], { maxBuffer: 1 << 28 });
-writeFileSync(join(qml, "p.tar"), tar);
-execFileSync("tar", ["-xf", "p.tar", "--strip-components=2"], { cwd: qml });
-const root = join(qml, "Portal");
-cpSync(join(here, "stage"), join(root, "stage"), { recursive: true });
-// Each other launcher's own icon. The launcher reads it from that launcher's program, which the
-// made-up PC beside the fixture does not have, so the picture would show the stand-in folder tile.
-// These are the same icons (marks/README.md says where each came from).
-cpSync(join(here, "marks"), join(root, "stage", "marks"), { recursive: true });
-const walk = (d) =>
-  readdirSync(d).flatMap((f) => {
-    const p = join(d, f);
-    return statSync(p).isDirectory() ? walk(p) : [p];
-  });
-// [file or "" for every file, what to find, what to put]: see the loop below.
-const hidden = new Set();
-const keyHints = [
-  // tooltips and menu items name their key through a "shortcut" string: none, so they show the words alone
-  ["", /\bshortcut: "[^"]+"/g, 'shortcut: ""'],
-  ["wardrobe/SkinStage.qml", 'shortcut: stage.wide ? "Esc" : "F"', 'shortcut: ""'],
-  ["settings/SettingsUndoBar.qml", 'tip: "Ctrl Z"', 'tip: ""'],
-  // "Ctrl K" chip in the top bar's search button
-  ["shell/TopBar.qml", /visible: command\.width > 150(\s+anchors\.right: parent\.right)/, "visible: false$1"],
-  // "Ctrl F" in every filter field (library, instance content and logs, settings), "/" in Discover's search
-  ["controls/SearchField.qml", "visible: field.hint.length > 0 && field.text.length === 0", "visible: false"],
-  ["discover/DiscoverSearchField.qml", 'property string hint: "/"', 'property string hint: ""'],
-  // the "Enter" keycap beside setup's buttons and the big "Ctrl K" caps on its last step
-  ["onboarding/SetupKeyHint.qml", "property bool large: false", "property bool large: false\n    visible: false"],
-  ["onboarding/SetupKeyHint.qml", "model: hint.keys", "model: []"],
-  ["onboarding/SetupFlow.qml", "visible: primaryButton.visible && primaryButton.enabled", "visible: false"],
-  // "Ctrl V" beside a way to add a skin, the "F2" cap over an empty screenshots tab, the key list in the skin editor
-  ["controls/WayList.qml", 'readonly property string hint: modelData.hint || ""', 'readonly property string hint: ""'],
-  ["instance/InstanceScreenshotsTab.qml", 'keyCap: "F2"', 'keyCap: ""'],
-  ["wardrobe/SkinEditor.qml", "visible: side.height - sideColumn.y - sideColumn.height > height + 34", "visible: false"],
-  // the palette: the key at the end of each row, and the strip of keys under the list, whose room the list takes
-  ["shell/CommandPalette.qml", 'text: row.current ? qsTr("Enter  %1").arg(row.modelData.verb) : row.modelData.keys', 'text: ""'],
-  ["shell/CommandPalette.qml", "anchors.bottomMargin: 40", "anchors.bottomMargin: 40\n            visible: false"],
-  ["shell/CommandPalette.qml", "anchors.bottomMargin: 13", "anchors.bottomMargin: 13\n            visible: false"],
-  ["shell/CommandPalette.qml", "63 + listHeight + 41", "63 + listHeight + 1"],
-  ["shell/CommandPalette.qml", /height: parent\.height - 63 - 40/g, "height: parent.height - 63 - 1"],
-];
-let dir = "module Portal\n";
-for (const file of walk(root).sort()) {
-  if (!file.endsWith(".qml")) continue;
-  const rel = relative(root, file).replaceAll("\\", "/");
-  let text = readFileSync(file, "utf8");
-  if (!rel.startsWith("stage/")) {
-    const was = text;
-    text = text
-      .replace(/(?<![\w."'/-])Friends\./g, "StageFriends.")
-      .replace(/(?<![\w."'/-])Sharing\./g, "StageSharing.")
-      .replace(/target: Friends\b/g, "target: StageFriends")
-      .replace(/target: Sharing\b/g, "target: StageSharing")
-      .replace(/\bFriendsView \{/g, "StageFriendsView {");
-    text = text.replace(/\bLibrary\.playBlock\b/g, "StageFriends.playBlock");
-    if (rel === "friends/FriendsPage.qml")
-      text = text
-        .replace(/\bslot\.members\b/g, "StageFriends.membersOf(slot.name)")
-        .replace(/\br\.members\b/g, "StageFriends.membersOf(r.name)")
-        .replace(/\bmodelData\.members\b/g, "StageFriends.membersOf(modelData.name)");
-    if (rel === "shell/AppWindow.qml") {
-      // out of the way of whoever is using this PC
-      text = text.replace(
-        "visible: false",
-        "visible: false\n    opacity: 0.02\n    flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput",
-      );
-      text = text.replace(
-        /\}\s*$/,
-        "\n    Capture { win: window; main: window.stageMain }\n    readonly property var stageMain: main\n}\n",
-      );
-    }
-    // No keyboard-shortcut hints in the pictures (the launcher is dropping them). Each rule hides one
-    // kind of hint so the layout closes up; a rule that no longer matches the QML is reported below.
-    for (const [only, find, put] of keyHints) {
-      if (only && only !== rel) continue;
-      const next = text.replace(find, put);
-      if (next !== text) hidden.add(String(find));
-      else if (only) console.log("key hint rule did not apply:", rel, String(find));
-      text = next;
-    }
-    // a finished launcher starts games and nothing else, so a running one is staged here
-    if (rel === "controls/LaunchState.qml")
-      text = text.replace("instance.running === true", "(instance.running === true || instance.name === StageFriends.running)");
-    if (rel === "home/HomeHero.qml")
-      text = text.replace("hero.instance !== null && hero.instance.running", 'hero.launch.phase === "running"');
-    if (rel === "onboarding/ImportPanel.qml") {
-      const next = text.replace(
-        "source: row.launcher.mark",
-        'source: row.launcher.mark.toString() !== "" ? row.launcher.mark : "../stage/marks/" + row.launcher.launcherId + ".png"',
-      );
-      if (next === text) console.log("launcher icon rule did not apply:", rel);
-      text = next;
-    }
-    if (text !== was) writeFileSync(file, text);
-  }
-  const single = /pragma Singleton/.test(text.split("\n").slice(0, 3).join("\n")) ? "singleton " : "";
-  dir += `${single}${rel.split("/").pop().slice(0, -4)} 1.0 ${rel}\n`;
-}
-writeFileSync(join(root, "qmldir"), dir);
-console.log("key hint rules applied:", hidden.size, "of", keyHints.length);
-const slash = (p) => p.replaceAll("\\", "/");
-writeFileSync(
-  join(root, "stage", "capture.json"),
-  JSON.stringify({ out: slash(out), faces: slash(join(fixture, "faces")), steps: JSON.parse(readFileSync(stepsFile, "utf8")) }),
+rmSync(join(out, "results.json"), { force: true });
+const steps = JSON.parse(readFileSync(stepsFile, "utf8").replaceAll("{fixture}", slash(fixture))).map((s) =>
+  s.do === "look" ? { do: "call", cmd: "theme", dark: s.dark, accent: s.accent ?? "#b46cff" } : s,
 );
-const exe = process.env.PORTAL_EXE ?? join(process.env.LOCALAPPDATA, "Programs", "PortalLauncher", "portallauncher.exe");
-// Made-up other launchers beside the fixture (launchers.mjs), for setup's Import step: the launcher
-// then looks for other launchers in there, and never in the real %APPDATA% of this PC.
-const others = join(fixture, "..", "other-launchers", "AppData");
-const places = existsSync(join(others, "Roaming")) ? { APPDATA: join(others, "Roaming"), LOCALAPPDATA: join(others, "Local") } : {};
+const script = join(out, "steps.json");
+writeFileSync(script, JSON.stringify(steps));
+const local = join(out, "localappdata");
+rmSync(local, { recursive: true, force: true });
+mkdirSync(local, { recursive: true });
+const others = process.env.OTHERS && join(resolve(process.env.OTHERS), "AppData"),
+  roaming = others ? join(others, "Roaming") : join(out, "appdata");
+mkdirSync(roaming, { recursive: true });
+const account = process.env.PORTAL_ACCOUNT ? readFileSync(process.env.PORTAL_ACCOUNT, "utf8").trim().split(/\r?\n/) : null;
+if (account && !/^http:\/\/127\.0\.0\.1:\d+\/v1$/.test(account[1])) throw new Error("the account has to be on a service on this PC");
+const limit = Number(process.env.CAPTURE_LIMIT ?? 240);
 const p = spawn(exe, ["-d", fixture], {
   env: {
     ...process.env,
-    ...places,
+    APPDATA: roaming,
+    // A scripted run looks for other launchers only where it is told to.
+    ...(others
+      ? {
+          PORTAL_IMPORT_ROOTS: ["Roaming/PrismLauncher", "Local/Programs/MultiMC", "Roaming/ModrinthApp", "Roaming/.minecraft"]
+            .map((f) => join(others, f))
+            .join(";"),
+        }
+      : {}),
+    LOCALAPPDATA: others ? join(others, "Local") : local,
     PORTAL_QML_DIR: qml,
-    QML_XHR_ALLOW_FILE_READ: "1",
-    QT_LOGGING_RULES: "qml.debug=true;js.debug=true",
-    QT_FORCE_STDERR_LOGGING: "1",
+    QML_DISK_CACHE: "aot",
+    PORTAL_UI_SCRIPT: script,
+    PORTAL_UI_OUT: out,
+    PORTAL_UI_TIMEOUT: String(limit),
+    PORTAL_LAB_PICTURES: "1",
+    QT_SCALE_FACTOR: String(Number(process.env.SCALE ?? 2.5) / Number(process.env.SCREEN_SCALE ?? 1.25)),
+    // With no account it is told of a service that is not there, so nothing goes out.
+    ...(process.env.LIVE_DISCOVER ? {} : { PORTAL_API_URL: account ? account[1] : "http://127.0.0.1:9/v1" }),
+    ...(account && !process.env.LIVE_DISCOVER ? { PORTAL_LAB_ACCOUNT: account[0] } : {}),
+    ...(process.env.LIVE_SITES ? { PORTAL_LIVE_SITES: "1" } : {}),
   },
   stdio: ["ignore", "pipe", "pipe"],
+  windowsHide: true,
 });
+// Pictures are decoded on the window's lowest thread, which gets nothing on a PC where something else is busy: a step
+// up, and that thread stands beside everybody else's ordinary ones.
+try {
+  setPriority(p.pid, constants.priority.PRIORITY_ABOVE_NORMAL);
+} catch {}
 let log = "";
-const take = (d) => {
-  log += d;
-};
-p.stdout.on("data", take);
-p.stderr.on("data", take);
-const limit = setTimeout(
-  () => {
-    console.log("timed out, closing the launcher this script started");
-    p.kill();
-  },
-  Number(process.env.CAPTURE_LIMIT ?? 180) * 1000,
-);
+p.stdout.on("data", (d) => (log += d));
+p.stderr.on("data", (d) => (log += d));
+const timer = setTimeout(() => (console.log("timed out, closing the launcher this script started"), p.kill()), (limit + 30) * 1000);
 p.on("close", (code) => {
-  clearTimeout(limit);
+  clearTimeout(timer);
   writeFileSync(join(out, "log.txt"), log);
   console.log("exit", code);
-  console.log(
-    log
-      .split("\n")
-      .filter((l) => /capture|saved|rror|no such|Cannot|not a /.test(l))
-      .slice(0, 60)
-      .join("\n"),
-  );
+  if (!existsSync(join(out, "results.json"))) return console.log("no results; see log.txt");
+  const r = JSON.parse(readFileSync(join(out, "results.json"), "utf8"));
+  if (r.shell !== "launcher") console.log("not the new window:", r.shell, r.fellBack ?? "");
+  for (const s of r.steps ?? []) {
+    if (s.error) console.log("failed:", s.do, s.object ?? s.cmd ?? "", s.error);
+    if (s.do === "shot") console.log(s.name, `${s.w}x${s.h}`, s.unsettled ? "UNSETTLED " + s.unsettled : "");
+  }
+  for (const w of (r.qmlWarnings ?? []).slice(0, 8)) console.log("warning:", w);
 });

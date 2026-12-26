@@ -83,6 +83,7 @@ Russian pages load the Cyrillic of Inter and JetBrains Mono, and Oswald for head
 1. Add it to `i18n/languages.json` in the launcher's repository, with `"web": true`, its `bcp47` tag, its `path`, its `script` and, if other locale tags should reach it, `also`. Copy that file here.
 2. If its script is not Latin, Cyrillic or CJK, add a stylesheet for it (`src/css/site-<script>.css`, importing `site.css` and its own rules), name it in `SHEETS` in `tools/_i18n.mjs`, and add its fonts to `tools/fonts.mjs` if the site's fonts lack its letters. A script written right to left gets `dir="rtl"` by itself.
 3. Translate `site.json` and at least one page. Until a language has a page, the picker does not offer it.
-4. `node build.mjs`, `npm test`, and commit the translations with `vercel.json`.
+4. Take the launcher's pictures in it: `npm run pictures -- <code>` (README.md, Pictures), after adding its words to `tools/capture/words.mjs`. `npm test` fails until they are there.
+5. `node build.mjs`, `npm test`, and commit the translations with `vercel.json`.
 
 The share pictures for a translated page are made by `node tools/og.mjs` too, with the title in its language (`src/static/og/de-download.jpg`). Until it has one, a translated page shares the site's own picture.

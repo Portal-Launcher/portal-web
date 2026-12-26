@@ -1,4 +1,4 @@
-source: 04ab2a24
+source: e78daf7f
 title: Tout trouver
 seo: Recherche et raccourcis dans Portal Launcher
 section: Pour commencer
@@ -7,7 +7,7 @@ keywords: recherche, rechercher, palette de commandes, raccourcis clavier, racco
 ---
 Appuyez sur **Ctrl K** n’importe où dans Portal et commencez à taper.{{#release.dmg}} Sur Mac, chaque raccourci de cette page utilise **Commande** là où il est écrit **Ctrl**.{{/release.dmg}} **Ctrl P** ouvre la même chose. La recherche couvre vos instances, mondes, serveurs, mods installés, paramètres, amis, et tout ce que Portal sait faire.
 
-![La fenêtre de recherche, qui liste les instances récentes, puis les pages avec leurs touches de Ctrl 1 à Ctrl 5, puis des actions comme Nouvelle instance.](p-palette)
+![La fenêtre de recherche, qui liste les instances récentes, puis les pages, puis des actions comme Nouvelle instance.](p-palette)
 
 - **Entrée** lance l’instance, ouvre la page ou exécute l’action.
 - **Ctrl Entrée** sur une instance ouvre sa page au lieu de la lancer.
@@ -23,6 +23,7 @@ Appuyez sur **Ctrl K** n’importe où dans Portal et commencez à taper.{{#rele
 | Ctrl 3 | Découvrir |
 | Ctrl 4 | Garde-robe |
 | Ctrl 5 | Amis |
+| Ctrl 6 | Statistiques |
 | Ctrl , | Paramètres |
 | Ctrl N | Nouvelle instance |
 | Ctrl F | Rechercher dans la page où vous êtes. Depuis l’Accueil, renvoie au filtre de la Bibliothèque. |

@@ -1,116 +1,163 @@
-// Turns launcher captures and world pictures into what the site serves.
-//   node tools/images.mjs <captures> <worlds>
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+// Turns finished captures (tools/capture) into what the site serves: src/img for the English, src/img/<code> for
+// every other language, and src/images.json, which says how large each one is ("home", and "de/home" in German).
+//   node tools/images.mjs <captures> [code…]     every language that has a folder in <captures>, or only these
+//   node tools/images.mjs --worlds <folder>      the paintings (w-*), from cherry.png, copper.png and so on
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-const [cap, worlds] = process.argv.slice(2),
-  here = dirname(fileURLToPath(import.meta.url)),
-  out = join(here, "../src/img");
-// ADD=1 keeps what is there and only makes the pictures that are missing (a new capture, say).
-const add = !!process.env.ADD;
-if (!add) rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
-const K = (await sharp(join(cap, "home.png")).metadata()).width / 1440; // capture pixels per launcher pixel
-const sizes = add ? JSON.parse(readFileSync(join(here, "../src/images.json"), "utf8")) : {};
-let total = 0;
-async function emit(name, img, widths, { q = 52, effort = 5, webp = true } = {}) {
-  img = await img;
-  if (!img || (add && sizes[name])) return;
-  const { data, info } = await img.png().toBuffer({ resolveWithObject: true });
-  sizes[name] = { w: info.width, h: info.height, widths: widths.filter((w) => w <= info.width) };
-  if (!sizes[name].widths.length) sizes[name].widths = [info.width];
-  for (const w of sizes[name].widths) {
-    const r = sharp(data).resize(w);
-    const a = join(out, `${name}-${w}.avif`);
-    await r.clone().avif({ quality: q, effort, chromaSubsampling: "4:4:4" }).toFile(a);
-    total += statSync(a).size;
-    if (webp && w === (sizes[name].widths.find((x) => x >= 1200) ?? sizes[name].widths.at(-1)))
-      await r
-        .clone()
-        .webp({ quality: 80 })
-        .toFile(join(out, `${name}.webp`));
-  }
-  console.log(
-    name,
-    info.width + "x" + info.height,
-    sizes[name].widths.map((w) => w + ":" + (statSync(join(out, `${name}-${w}.avif`)).size >> 10) + "K").join(" "),
-  );
-}
-// Nudges each side of a rough rectangle (1x pixels) onto the panel edge it is nearest to.
-async function panel(shot, [x, y, w, h], slack = 9) {
-  if (!existsSync(join(cap, shot + ".png"))) return null;
-  const src = join(cap, shot + ".png"),
-    { data, info } = await sharp(src).greyscale().raw().toBuffer({ resolveWithObject: true });
-  const W = info.width,
-    H = info.height,
-    at = (px, py) => data[py * W + px];
-  const side = (guess, from, to, vertical, inward) => {
-    let best = -1,
-      where = guess;
-    for (let p = guess - slack * 2; p <= guess + slack * 2; p++) {
-      if (p < 2 || p >= (vertical ? W : H) - 2) continue;
-      let d = 0;
-      for (let k = from; k < to; k += 5) d += Math.abs(vertical ? at(p, k) - at(p - 1, k) : at(k, p) - at(k, p - 1));
-      if (d > best) {
-        best = d;
-        where = p;
-      }
-    }
-    return where;
-  };
-  const x2 = Math.round((x + w) * K),
-    y2 = Math.round((y + h) * K),
-    my = [(y + h * 0.25) * K, (y + h * 0.75) * K],
-    mx = [(x + w * 0.25) * K, (x + w * 0.75) * K];
-  const l = side(Math.round(x * K), my[0] | 0, my[1] | 0, true),
-    r = side(x2, my[0] | 0, my[1] | 0, true),
-    t = side(Math.round(y * K), mx[0] | 0, mx[1] | 0, false),
-    b = side(y2, mx[0] | 0, mx[1] | 0, false);
-  return sharp(src).extract({ left: l, top: t, width: r - l, height: b - t });
-}
-const shot = (name, box) => {
-  if (!existsSync(join(cap, name + ".png"))) return null;
-  const s = sharp(join(cap, name + ".png"));
-  return box
-    ? s.extract({
-        left: Math.round(box[0] * K),
-        top: Math.round(box[1] * K),
-        width: Math.round(box[2] * K),
-        height: Math.round(box[3] * K),
-      })
-    : s;
+const here = dirname(fileURLToPath(import.meta.url)),
+  img = join(here, "../src/img"),
+  list = join(here, "../src/images.json"),
+  sizes = {},
+  K = 2.5; // picture pixels per launcher pixel
+
+// Close-ups, in launcher pixels: the capture they are cut from, and where, from the boxes the launcher gave for things
+// in it. So a cut sits right in every language, however long its words are.
+const grow = (b, n) => ({ x: b.x - n, y: b.y - n, w: b.w + 2 * n, h: b.h + 2 * n });
+export const cuts = {
+  "p-crash": ["crash", (b) => b.overviewAttention],
+  "p-mods": ["content", ({ updatesStrip: s }) => ({ x: s.x - 14, y: s.y - 14, w: s.w + 28, h: 900 - s.y + 14 })],
+  "p-update": ["update", (b) => b.packUpdateNow],
+  "p-share": ["share", (b) => b.sharePush],
+  "p-palette": ["palette", (b) => b.paletteInput],
+  "c-play": ["home", ({ homeHero: h }) => ({ x: h.x + 10, y: h.y + h.h - 10 - 310, w: 620, h: 310 })],
+  "c-library": ["library", ({ cardRow: r }) => ({ x: r.x - 1, y: r.y - 6, w: 898, h: 449 })],
+  "c-skins": ["wardrobe", ({ skinList: s }) => ({ x: s.x + 10, y: s.y + 3, w: 492, h: 246 })],
+  "c-install": ["browse", ({ discoverList: l }) => ({ x: l.x - 12, y: l.y - 176, w: l.w + 24, h: (l.w + 24) / 2 })],
+  "c-rows": ["playing", ({ friendLead: l }) => ({ x: 86, y: l.y - 12, w: 860, h: 430 })],
+  "c-join": ["playing", ({ friendLead: l }) => ({ x: 86, y: l.y + 86, w: 664, h: 332 })],
+  "c-shared": ["shared", ({ sharedWithFriends: s }) => ({ x: s.x - 8, y: s.y + 78, w: s.w + 16, h: (s.w + 16) / 2 })],
+  "c-crash": ["crash", ({ overviewAttention: a }) => ({ x: a.x - 14, y: a.y + a.h + 14 - 364, w: 728, h: 364 })],
+  "c-version": ["update", (b) => grow(b.packUpdateNow, -9)],
+  "c-push": ["push", (b) => b.sharePush],
+  "c-create": ["create", (b) => ({ ...b.createName, h: b.createName.w / 2 })],
+  "c-memory": ["slider", ({ memoryRow: m }) => ({ x: m.x - 12, y: m.y - 40, w: m.w + 24, h: (m.w + 24) / 2 })],
+  "c-update": ["strip", ({ updatesStrip: s }) => ({ x: s.x - 12, y: s.y - 14, w: s.w + 24, h: 760 - s.y + 14 })],
+  "c-move": ["import", ({ importList: l }) => grow(l, 6)],
 };
-const W = [2400, 1600, 960];
-// each launcher picture twice: as it is in the dark theme, and (name-light) in the light one
-for (const L of ["", "-light"]) {
-  await emit("home" + L, shot("home" + L), W);
-  await emit("library" + L, shot("library" + L), W);
-  await emit("discover" + L, shot("discover" + L), W);
-  await emit("wardrobe" + L, shot("wardrobe" + L), W);
-  await emit("content" + L, shot("inst-content" + L), W);
-  await emit("worlds" + L, shot("inst-worlds" + L), [1600, 960]);
-  await emit("friends" + L, shot("friends" + L), W);
-  await emit("settings" + L, shot("settings-appearance" + L), [1600, 960]);
-  await emit("setup" + L, shot("setup-1" + L), [1600, 960]);
-  await emit("create" + L, shot("create" + L), [1600, 960]);
-  await emit("crash" + L, shot("crash" + L), [1600, 960]);
+const FULL = ["home", "library", "discover", "wardrobe", "content", "worlds", "friends", "settings", "setup", "create", "crash"],
+  LARGE = ["home", "library", "discover", "wardrobe", "content", "friends"],
+  LOOKS = ["dark", "light"].flatMap((t) =>
+    ["portal", "cherry", "copper", "glowstone", "prismarine", "diamond", "lapis"].map((a) => `look-${t}-${a}`),
+  );
+// Every picture of the launcher, by name. test/pictures.test.mjs holds every language to it.
+export const NAMES = [...FULL, ...Object.keys(cuts)].flatMap((n) => [n, n + "-light"]).concat(LOOKS);
+// Widths and quality. The English also goes to large screens at twice the size; the others keep to what a page shows
+// on an ordinary and a sharp screen, or eight more languages would be eight times as much to keep. The webp is for a
+// browser without avif, and in English also what a link to the whole picture opens.
+const plan = (name, english) => {
+  const base = name.replace(/-light$/, ""),
+    large = LARGE.includes(base);
+  if (name.startsWith("look-")) return { widths: english ? [1600, 960] : [1280], q: english ? 48 : 46, webp: 0 };
+  if (FULL.includes(base))
+    return english
+      ? { widths: large ? [2400, 1600, 960] : [1600, 960], q: 52, webp: 1600 }
+      : { widths: large ? [1920, 960] : [1440, 800], q: 48, webp: 800 };
+  if (base === "p-mods") return english ? { widths: [2300, 1500, 900], q: 52, webp: 1500 } : { widths: [1920, 960], q: 48, webp: 960 };
+  return english ? { widths: [1600, 1000, 600], q: 52, webp: 1200 } : { widths: [1200, 640], q: 48, webp: 640 };
+};
+async function emit(at, name, picture, { widths, q, webp }) {
+  const { data, info } = await picture.png().toBuffer({ resolveWithObject: true }),
+    key = at + name;
+  const fits = widths.filter((w) => w < info.width);
+  // one that is smaller than the largest size is kept whole
+  const use = fits.length === widths.length ? fits : [info.width, ...fits];
+  sizes[key] = { w: info.width, h: info.height, widths: use };
+  for (const w of use)
+    await sharp(data)
+      .resize(w)
+      .avif({ quality: q, effort: at ? 7 : 5, chromaSubsampling: "4:4:4" })
+      .toFile(join(img, `${key}-${w}.avif`));
+  if (webp)
+    await sharp(data)
+      .resize(Math.min(webp, info.width))
+      .webp({ quality: at ? 70 : 80, effort: 6 })
+      .toFile(join(img, `${key}.webp`));
 }
-for (const tone of ["dark", "light"])
-  for (const key of ["portal", "cherry", "copper", "glowstone", "prismarine", "diamond", "lapis"])
-    await emit(`look-${tone}-${key}`, shot(`home-${tone}-${key}`), [1600, 960], { q: 48, webp: false });
-for (const L of ["", "-light"]) {
-  await emit("p-crash" + L, await panel("crash" + L, [265, 349, 700, 262]), [1400, 800]);
-  await emit("p-mods" + L, shot("inst-content" + L, [251, 432, 1175, 450]), [2300, 1500, 900]);
-  await emit("p-update" + L, await panel("pack-update" + L, [400, 255, 638, 388]), [1276, 800]);
-  await emit("p-share" + L, await panel("share" + L, [341, 86, 759, 726]), [1400, 800]);
-  await emit("p-palette" + L, await panel("palette" + L, [411, 126, 618, 748]), [1236, 800]);
-  await emit("p-friends" + L, shot("friends" + L, [250, 186, 750, 396]), [1500, 900]);
-  // the import step without the empty window round it
-  await emit("p-import" + L, shot("import" + L, [196, 168, 1048, 720]), [1600, 1048, 700]);
+// What one language's captures hold: name-theme → file, and the boxes by the capture they belong to.
+function captured(folder) {
+  const shots = {},
+    boxes = {};
+  for (const set of readdirSync(folder)) {
+    const results = join(folder, set, "results.json");
+    if (!existsSync(results)) continue;
+    for (const f of readdirSync(join(folder, set))) if (f.endsWith(".png")) shots[f.slice(0, -4)] = join(folder, set, f);
+    for (const s of JSON.parse(readFileSync(results, "utf8")).steps ?? []) {
+      if (s.cmd !== "box") continue;
+      const [shot, what] = s.name.split("/");
+      (boxes[shot] ??= {})[what] = JSON.parse(s.value);
+    }
+  }
+  return { shots, boxes };
 }
-const W2 = [1672, 1120, 720];
-for (const key of ["cherry", "copper", "nether", "winter", "end", "castle", "portal"])
-  await emit("w-" + key, sharp(join(worlds, key + ".png")), W2, { q: 50 });
-writeFileSync(join(here, "../src/images.json"), JSON.stringify(sizes, null, 1) + "\n");
-console.log("avif total", (total >> 20) + " MB");
+async function language(folder, code) {
+  const at = code === "en_US" ? "" : code + "/",
+    { shots, boxes } = captured(join(folder, code)),
+    missing = [];
+  mkdirSync(join(img, at), { recursive: true });
+  // out with what was there: a picture that is gone, or at another width
+  const mine = NAMES.map((n) => at + n);
+  for (const f of readdirSync(join(img, at))) {
+    const name = f.replace(/(-\d+)?\.(avif|webp)$/, "");
+    if (at ? f.includes(".") : mine.includes(name)) rmSync(join(img, at, f));
+  }
+  for (const k of Object.keys(sizes)) if (at ? k.startsWith(at) : mine.includes(k)) delete sizes[k];
+  let bytes = 0;
+  const one = async (name) => {
+    const light = name.endsWith("-light"),
+      base = light ? name.slice(0, -6) : name,
+      [shot, where] = name.startsWith("look-") ? [name] : [...(cuts[base] ?? [base])],
+      file = shots[name.startsWith("look-") ? name : `${shot}-${light ? "light" : "dark"}`];
+    if (!file) return missing.push(name);
+    let picture = sharp(file);
+    if (where) {
+      const { width, height } = await picture.metadata(),
+        b = where(boxes[shot] ?? {});
+      if (!(b?.w > 0)) return missing.push(name + " (the launcher did not say where it is)");
+      const left = Math.max(0, Math.round(b.x * K)),
+        top = Math.max(0, Math.round(b.y * K));
+      picture = picture.extract({
+        left,
+        top,
+        width: Math.min(width - left, Math.round(b.w * K)),
+        height: Math.min(height - top, Math.round(b.h * K)),
+      });
+    }
+    await emit(at, name, picture, plan(name, !at));
+  };
+  for (let i = 0; i < NAMES.length; i += 4) await Promise.all(NAMES.slice(i, i + 4).map(one));
+  for (const f of readdirSync(join(img, at))) {
+    const p = join(img, at, f);
+    if (statSync(p).isFile()) bytes += statSync(p).size;
+  }
+  console.log(code, NAMES.length - missing.length, "pictures,", (bytes / 1048576).toFixed(1), "MB in its folder");
+  for (const m of missing) console.log("  missing:", m);
+  return missing.length;
+}
+export async function images(folder, codes) {
+  read();
+  let gone = 0;
+  for (const code of codes?.length ? codes : readdirSync(folder).filter((f) => statSync(join(folder, f)).isDirectory()))
+    gone += await language(resolve(folder), code);
+  save();
+  return gone;
+}
+// The paintings and the English first, then each language, in one steady order.
+function read() {
+  for (const k of Object.keys(sizes)) delete sizes[k];
+  Object.assign(sizes, JSON.parse(readFileSync(list, "utf8")));
+}
+function save() {
+  const keys = Object.keys(sizes).sort((a, b) => a.includes("/") - b.includes("/") || (a < b ? -1 : 1));
+  writeFileSync(list, JSON.stringify(Object.fromEntries(keys.map((k) => [k, sizes[k]])), null, 1) + "\n");
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [first, ...rest] = process.argv.slice(2);
+  if (first === "--worlds") {
+    read();
+    for (const key of ["cherry", "copper", "nether", "winter", "end", "castle", "portal"])
+      await emit("", "w-" + key, sharp(join(rest[0], key + ".png")), { widths: [1672, 1120, 720], q: 50, webp: 1672 });
+    save();
+  } else if (await images(first, rest)) process.exitCode = 1;
+}
