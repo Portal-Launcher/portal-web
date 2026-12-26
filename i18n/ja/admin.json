@@ -1274,9 +1274,8 @@
   "adm.today.here.other": "%1人がオンラインです。",
   "adm.today.fine": "サービスは正常に動いています。",
   "adm.today.look": "サービスの確認が必要です。",
-  "adm.today.opened": "今日Portalを開いた人",
-  "adm.today.soFar": "今のところ%1",
-  "adm.today.usual": "%1はふだん%2人で終わります",
+  "adm.today.opened": "%1からPortalを開いた人",
+  "adm.today.usual": "1日の終わりにはふだん%1人",
   "adm.today.new": "新しいアカウント、過去7日間",
   "adm.today.games": "プレイ回数、%1",
   "adm.today.crashed": "クラッシュ、%1",
@@ -1308,5 +1307,7 @@
   "adm.shop.chosen": "%2枠のうち%1枠を選んでいます。",
   "adm.shop.none": "何も選んでいないので、5枠すべてが自動で入ります。",
   "adm.shop.ends": "%1は%2に終わります。",
-  "adm.shop.coming.other": "ほかに%1件が後から始まります。"
+  "adm.shop.coming.other": "ほかに%1件が後から始まります。",
+  "adm.badge.none": "まだありません。",
+  "adm.badge.giveOne": "バッジを渡す"
 }

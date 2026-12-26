@@ -169,7 +169,7 @@ export function years(p, { tall = false } = {}) {
       "div",
       { class: "part__top" },
       h("h2", {}, t("acc.pro.hoursByYear")),
-      h("p", { class: "part__by" }, t("acc.pro.mostIn", best, hoursLong(most))),
+      p.hours?.since ? h("p", { class: "part__by" }, t("acc.c.since", monthOf(p.hours.since))) : null,
     ),
     list,
     line,
@@ -266,7 +266,7 @@ export function plays(p, { self, more }) {
           {},
           h(
             "a",
-            { class: "pack night", href: one.href, ...away },
+            { class: "pack", href: one.href, ...away },
             picture(one, !i),
             h(
               "span",

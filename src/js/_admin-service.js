@@ -106,10 +106,13 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       ]);
     if (mine !== turn) return;
     const lost = (name) => part(name, null, empty(t("adm.unread")));
+    const full = !!o && (fullest(o.pace)[0]?.percent ?? 0) >= SLOW;
     main.replaceChildren(
+      // what is running out comes before everything else
+      full ? allowance(o.pace) : "",
       trouble ? failed(trouble) : lost(t("adm.fails.title")),
       switches(relay, agent, o),
-      o ? allowance(o.pace) : lost(t("adm.limits.title")),
+      full ? "" : o ? allowance(o.pace) : lost(t("adm.limits.title")),
       inGame(agent, s),
       o ? kept(o.storage) : lost(t("adm.storage")),
     );
@@ -127,7 +130,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
         slow: t("adm.limits.slow"),
         hold: t("adm.limits.hold"),
       };
-    const word = (p) => (p > HOLD ? "is-bad" : p > SLOW ? "is-warm" : "");
+    const word = (p) => (p > HOLD ? "is-bad" : p >= SLOW ? "is-bad is-warm" : "");
     return part(
       t("adm.limits.title"),
       flow(t("adm.limits.about", ago(at)), pace.trouble && t("adm.limits.stale")),
@@ -148,7 +151,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
           rows.map((u) =>
             h(
               "li",
-              {},
+              { class: u.percent >= SLOW ? "is-over" : null },
               h("span", {}, u.name),
               h(
                 "span",

@@ -1274,9 +1274,8 @@
   "adm.today.here.other": "%1 人在线。",
   "adm.today.fine": "服务运行正常。",
   "adm.today.look": "服务需要查看。",
-  "adm.today.opened": "今天打开过 Portal",
-  "adm.today.soFar": "目前 %1",
-  "adm.today.usual": "%1全天通常为 %2",
+  "adm.today.opened": "%1 起打开过 Portal",
+  "adm.today.usual": "一天结束时通常为 %1",
   "adm.today.new": "新账户，过去 7 天",
   "adm.today.games": "游戏次数，%1",
   "adm.today.crashed": "崩溃，%1",
@@ -1308,5 +1307,7 @@
   "adm.shop.chosen": "%2 个位置中已选 %1 个。",
   "adm.shop.none": "尚未选择，五个位置都会自动填充。",
   "adm.shop.ends": "%1 将于 %2 结束。",
-  "adm.shop.coming.other": "还有 %1 个稍后开始。"
+  "adm.shop.coming.other": "还有 %1 个稍后开始。",
+  "adm.badge.none": "还没有。",
+  "adm.badge.giveOne": "授予徽章"
 }

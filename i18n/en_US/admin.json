@@ -1351,9 +1351,8 @@
   "adm.today.here.one": "%1 person is here.",
   "adm.today.here.other": "%1 people are here.",
   "adm.today.fine": "The service runs fine.",
-  "adm.today.opened": "Opened Portal today",
-  "adm.today.soFar": "%1 so far",
-  "adm.today.usual": "A usual %1 ends at %2",
+  "adm.today.opened": "Opened Portal since %1",
+  "adm.today.usual": "Usually %1 by the end of the day",
   "adm.today.new": "New accounts, last 7 days",
   "adm.today.games": "Games played, %1",
   "adm.today.crashed": "Crashed, %1",
@@ -1388,5 +1387,7 @@
   "adm.shop.coming.one": "%1 more starts later.",
   "adm.shop.coming.other": "%1 more start later.",
   "adm.today.look": "The service needs a look.",
-  "adm.person.history": "History"
+  "adm.person.history": "History",
+  "adm.badge.none": "None yet.",
+  "adm.badge.giveOne": "Give a badge"
 }

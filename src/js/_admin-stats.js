@@ -722,6 +722,7 @@ function counted(what, f, list, name, unit, nothing) {
     label: what,
     rows,
     nothing,
+    limit: 5,
     cols: [
       { head: what, value: (r) => name(r.key) },
       ...(unit ? [{ head: unit, value: (r) => r.n }] : []),

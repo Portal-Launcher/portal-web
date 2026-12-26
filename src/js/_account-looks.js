@@ -147,15 +147,18 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
 
   // ---- skins, a year at a time ----
   const by = new Map();
+  let now0 = null;
   (p.skins ?? []).forEach((skin, i) => {
     const when = worn(skin, rough),
       now = i === 0 && !!skin.from && !skin.until,
       y = skin.from ? new Date(skin.from).getUTCFullYear() : 0;
+    const one = { skin, when, now };
+    if (now) now0 = one;
     by.set(y, [
       ...(by.get(y) ?? []),
       button(
         "look",
-        { skin, when, now },
+        one,
         now ? t("acc.skin.putNow") : t("acc.skin.put", when),
         bust({ skin: skin.hash, slim: skin.slim }),
         h("span", {}, now ? t("acc.skin.now") : when, skin.hidden || skin.off ? h("small", {}, t("acc.skin.onlyYou")) : null),
@@ -165,6 +168,8 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
   const looks = [...by].map(([y, kids]) =>
     h("div", { class: "looks__year" }, by.size > 1 ? h("h3", {}, y || t("acc.skin.earlier")) : null, h("div", { class: "looks" }, kids)),
   );
+  // who stands there wears this one already
+  if (now0) (now0.b.setAttribute("aria-pressed", "true"), (on.look = now0), wears());
   // ---- names: each with the day they changed to it, and yours with a way to hide it from everybody else ----
   const names = h("ul", { class: "names" });
   const line = (n) => {

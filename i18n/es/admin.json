@@ -1430,9 +1430,8 @@
   "adm.today.here.other": "Hay %1 personas aquí.",
   "adm.today.fine": "El servicio funciona bien.",
   "adm.today.look": "Conviene revisar el servicio.",
-  "adm.today.opened": "Abrieron Portal hoy",
-  "adm.today.soFar": "%1 hasta ahora",
-  "adm.today.usual": "Lo habitual al acabar el día (%1): %2",
+  "adm.today.opened": "Abrieron Portal desde las %1",
+  "adm.today.usual": "Normalmente %1 al acabar el día",
   "adm.today.new": "Cuentas nuevas, últimos 7 días",
   "adm.today.games": "Partidas jugadas, %1",
   "adm.today.crashed": "Cierres inesperados, %1",
@@ -1468,5 +1467,7 @@
   "adm.shop.ends": "%1 termina el %2.",
   "adm.shop.coming.one": "%1 más empieza después.",
   "adm.shop.coming.many": "%1 más empiezan después.",
-  "adm.shop.coming.other": "%1 más empiezan después."
+  "adm.shop.coming.other": "%1 más empiezan después.",
+  "adm.badge.none": "Aún ninguna.",
+  "adm.badge.giveOne": "Dar una insignia"
 }

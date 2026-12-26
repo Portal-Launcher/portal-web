@@ -1352,9 +1352,8 @@
   "adm.today.here.other": "%1 Personen sind hier.",
   "adm.today.fine": "Der Dienst läuft gut.",
   "adm.today.look": "Sieh dir den Dienst an.",
-  "adm.today.opened": "Heute Portal geöffnet",
-  "adm.today.soFar": "%1 bisher",
-  "adm.today.usual": "Üblich am Tagesende (%1): %2",
+  "adm.today.opened": "Portal geöffnet seit %1",
+  "adm.today.usual": "Meist %1 am Ende des Tages",
   "adm.today.new": "Neue Konten, letzte 7 Tage",
   "adm.today.games": "Gespielte Spiele, %1",
   "adm.today.crashed": "Abgestürzt, %1",
@@ -1388,5 +1387,7 @@
   "adm.shop.none": "Nichts ist ausgewählt, also füllen sich alle fünf Plätze von selbst.",
   "adm.shop.ends": "%1 endet am %2.",
   "adm.shop.coming.one": "%1 weiterer beginnt später.",
-  "adm.shop.coming.other": "%1 weitere beginnen später."
+  "adm.shop.coming.other": "%1 weitere beginnen später.",
+  "adm.badge.none": "Noch keine.",
+  "adm.badge.giveOne": "Abzeichen geben"
 }

@@ -69,7 +69,12 @@ export function profiles(box, use) {
           { class: "wrap front__wrap" },
           up,
           figure(person),
-          h("div", { class: "front__say" }, above, h("div", { class: "front__name" }, name, things), say),
+          h(
+            "div",
+            { class: "front__say" },
+            h("div", { class: "front__top" }, above, h("div", { class: "front__name" }, name, things)),
+            say,
+          ),
         ),
       );
     let at;

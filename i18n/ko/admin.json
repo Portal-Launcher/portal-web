@@ -1274,9 +1274,8 @@
   "adm.today.here.other": "%1명이 있어요.",
   "adm.today.fine": "서비스가 잘 돌아가고 있어요.",
   "adm.today.look": "서비스를 확인해 봐야 해요.",
-  "adm.today.opened": "오늘 Portal을 연 사람",
-  "adm.today.soFar": "지금까지 %1",
-  "adm.today.usual": "%1에는 보통 %2명으로 끝나요",
+  "adm.today.opened": "%1부터 Portal을 연 사람",
+  "adm.today.usual": "하루가 끝날 때 보통 %1명",
   "adm.today.new": "새 계정, 최근 7일",
   "adm.today.games": "플레이한 게임, %1",
   "adm.today.crashed": "충돌, %1",
@@ -1308,5 +1307,7 @@
   "adm.shop.chosen": "자리 %2개 중 %1개를 골랐어요.",
   "adm.shop.none": "고른 것이 없어서 자리 다섯 개가 모두 자동으로 채워져요.",
   "adm.shop.ends": "%1: %2에 끝나요.",
-  "adm.shop.coming.other": "%1개가 나중에 더 시작돼요."
+  "adm.shop.coming.other": "%1개가 나중에 더 시작돼요.",
+  "adm.badge.none": "아직 없어요.",
+  "adm.badge.giveOne": "배지 주기"
 }
