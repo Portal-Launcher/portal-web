@@ -460,10 +460,14 @@ export function tally(rows, show, limit = Infinity) {
   if (rows.length <= limit) return list;
   const more = [...list.children].slice(limit);
   more.forEach((one) => (one.hidden = true));
-  const all = button(t("adm.showAll", count(rows.length)), () => {
-    more.forEach((one) => (one.hidden = false));
-    all.remove();
-  });
+  const all = button(
+    t("adm.showAll", count(rows.length)),
+    () => {
+      more.forEach((one) => (one.hidden = false));
+      all.remove();
+    },
+    "link",
+  );
   return h("div", {}, list, all);
 }
 
