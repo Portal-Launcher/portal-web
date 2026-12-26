@@ -1,4 +1,4 @@
-source: 62d849a4
+source: 176f42d2
 title: Tu cuenta de Portal
 seo: Tu cuenta de Portal Launcher: privacidad y dispositivos
 section: Cuentas y amigos
@@ -33,7 +33,7 @@ Si un enlace caducó, la página te ofrece **Obtener un código nuevo** en su lu
 |---|---|
 | **Amigos** | Tus amigos, las solicitudes que te esperan y las que enviaste. Consulta [Solicitudes de amistad y privacidad](/help/portal-friends). |
 | **Privacidad** | Los interruptores que se describen abajo. |
-| **Modrinth** | Si hay una cuenta de Modrinth conectada. |
+| **Cuentas conectadas** | Las cuentas de tu perfil, como Discord o YouTube, y tu cuenta de Modrinth. |
 | **Dónde tienes la sesión iniciada** | Cada launcher y navegador con la sesión de tu cuenta iniciada. |
 | **Tus datos** | Descarga todo lo que Portal guarda sobre ti. Para eliminar la cuenta, ve más abajo, a **Eliminar cuenta**. Consulta [Descargar o eliminar los datos de tu cuenta](/help/account-data). |
 

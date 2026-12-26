@@ -1,4 +1,4 @@
-source: 62d849a4
+source: 176f42d2
 title: 你的 Portal 账户
 seo: 你的 Portal Launcher 账户：隐私和设备
 section: 账户与好友
@@ -33,7 +33,7 @@ needs: accounts
 |---|---|
 | **好友** | 你的好友、等你处理的好友请求，以及你发出的请求。见 [好友请求与隐私](/help/portal-friends)。 |
 | **隐私** | 下面介绍的各个开关。 |
-| **Modrinth** | 是否连接了 Modrinth 账户。 |
+| **已连接的账户** | 个人资料上的账户，例如 Discord 或 YouTube，以及你的 Modrinth 账户。 |
 | **你登录的位置** | 每一个登录了你账户的启动器和浏览器。 |
 | **你的数据** | 下载 Portal 存储的关于你的一切。要删除账户，请用下方的 **删除账户**。见[下载或删除你的账户数据](/help/account-data)。 |
 

@@ -8,9 +8,9 @@ Click your face at the bottom of the sidebar, then your name, to see your profil
 
 To look somebody up, open the search and type their Minecraft name. Everybody with a Minecraft account can be found, also when they never used Portal: you see their skin and cape, and can ask to be friends or follow them. You also see the names, skins and capes they had before, as far as Portal knows them. Portal saves each change it sees, starting the first time somebody looks that player up. Everyone can see them, but people on Portal can hide any name or skin of their own. On this website, your own profile is on [your account page](/account).
 
-A profile has up to four tabs: **Overview**, **Wardrobe** with their skins and capes, **Played** with their packs and first times, and **Reviews**. Empty tabs aren't shown.
+A profile has up to four tabs: **Overview**, **Wardrobe** with their skins and capes, **Played** with their packs and first times, and **Reviews**. Empty tabs aren't shown. On this website, the hours and first times have a tab of their own, **Statistics**.
 
-To send somebody your profile, open the menu beside its buttons and copy the link. Whoever opens it signs in first, and sees only what you show them.
+To send somebody your profile, open the menu beside its buttons and copy the link. Whoever opens it signs in first, and sees only what you show them. On this website, press **Share**.
 
 ## Say who you are
 
@@ -28,7 +28,7 @@ All of it is up to you, and what you leave empty is not on your page. Other peop
 
 A link on a profile is always an account its owner signed in to, so nobody can pass off somebody else's channel as their own. There is nothing to type.
 
-Under **Edit profile**, press **Connect** beside a site. It opens in your browser. Sign in there, check that it is the right account, and it is on your profile. Discord can bring more along: the YouTube, Twitch, TikTok, X and other accounts you connected to it and that Discord checked.
+Under **Edit profile**, press **Connect** beside a site. It opens in your browser. Sign in there, check that it is the right account, and it is on your profile. Discord can bring more along: the YouTube, Twitch, TikTok, X and other accounts you connected to it and that Discord checked. On this website, you connect them in **Settings**, under **Connected accounts**.
 
 - Drag the accounts to put them in order, or use the arrow keys.
 - Turn one off to keep it connected without showing it.

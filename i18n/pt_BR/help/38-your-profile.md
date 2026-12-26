@@ -1,4 +1,4 @@
-source: 046a014f
+source: ce60bfca
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, os comentários, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -9,9 +9,9 @@ Clique no rosto do seu personagem, na parte de baixo da barra lateral, e depois 
 
 Para encontrar alguém, abra a pesquisa e digite o nome da pessoa no Minecraft. Dá para encontrar qualquer pessoa com uma conta do Minecraft, mesmo que ela nunca tenha usado o Portal: você vê a skin e a capa dela, e pode pedir amizade ou segui-la. Você também vê os nomes, as skins e as capas que ela já teve, até onde o Portal sabe. O Portal salva cada mudança que vê, a partir da primeira vez que alguém procura aquele jogador. Todos podem ver isso, mas quem usa o Portal pode ocultar qualquer nome ou skin seu. Neste site, o seu próprio perfil fica na [página da sua conta](/account).
 
-Um perfil tem até quatro abas: **Visão geral**, **Guarda-roupa**, com as skins e capas da pessoa, **Jogado**, com os packs e os primeiros feitos dela, e **Avaliações**. Abas vazias não aparecem.
+Um perfil tem até quatro abas: **Visão geral**, **Guarda-roupa**, com as skins e capas da pessoa, **Jogado**, com os packs e os primeiros feitos dela, e **Avaliações**. Abas vazias não aparecem. Neste site, as horas e os primeiros feitos têm uma aba própria: **Estatísticas**.
 
-Para mandar o seu perfil a alguém, abra o menu ao lado dos botões dele e copie o link. Quem abrir o link faz login primeiro e vê só o que você mostra a essa pessoa.
+Para mandar o seu perfil a alguém, abra o menu ao lado dos botões dele e copie o link. Quem abrir o link faz login primeiro e vê só o que você mostra a essa pessoa. Neste site, aperte **Compartilhar**.
 
 ## Diga quem você é
 
@@ -29,7 +29,7 @@ Tudo isso é opcional, e o que você deixa vazio não aparece na sua página. Ou
 
 Um link em um perfil é sempre uma conta em que o dono entrou, então ninguém pode fingir que o canal de outra pessoa é seu. Não há nada para digitar.
 
-Em **Editar perfil**, aperte **Conectar** ao lado de um site. Ele abre no seu navegador. Entre lá, confira se é a conta certa, e ela já está no seu perfil. O Discord pode trazer mais: as contas do YouTube, Twitch, TikTok, X e outras que você conectou a ele e que o Discord verificou.
+Em **Editar perfil**, aperte **Conectar** ao lado de um site. Ele abre no seu navegador. Entre lá, confira se é a conta certa, e ela já está no seu perfil. O Discord pode trazer mais: as contas do YouTube, Twitch, TikTok, X e outras que você conectou a ele e que o Discord verificou. Neste site, você as conecta em **Configurações**, em **Contas conectadas**.
 
 - Arraste as contas para colocá-las em ordem, ou use as setas do teclado.
 - Desligue uma para deixá-la conectada sem mostrar.

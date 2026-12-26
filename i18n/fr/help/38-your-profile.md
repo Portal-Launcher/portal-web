@@ -1,4 +1,4 @@
-source: 046a014f
+source: ce60bfca
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -9,9 +9,9 @@ Cliquez sur votre visage en bas de la barre latérale, puis sur votre nom, pour 
 
 Pour trouver quelqu’un, ouvrez la recherche et tapez son nom Minecraft. Toute personne qui a un compte Minecraft peut être trouvée, même si elle n’a jamais utilisé Portal : vous voyez son skin et sa cape, et pouvez la demander en ami ou la suivre. Vous voyez aussi les noms, les skins et les capes qu’elle avait avant, pour autant que Portal les connaisse. Portal enregistre chaque changement qu’il voit, à partir de la première fois que quelqu’un recherche ce joueur. Tout le monde peut les voir, mais les membres de Portal peuvent masquer n’importe lequel de leurs noms ou skins. Sur ce site, votre profil se trouve sur [la page de votre compte](/account).
 
-Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs et les premières fois, et **Avis**. Les onglets vides ne sont pas affichés.
+Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs et les premières fois, et **Avis**. Les onglets vides ne sont pas affichés. Sur ce site, les heures et les premières fois ont leur propre onglet : **Statistiques**.
 
-Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses boutons et copiez le lien. Pour l’ouvrir, il faut d’abord se connecter, et on n’y voit que ce que vous montrez.
+Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses boutons et copiez le lien. Pour l’ouvrir, il faut d’abord se connecter, et on n’y voit que ce que vous montrez. Sur ce site, appuyez sur **Partager**.
 
 ## Dire qui vous êtes
 
@@ -29,7 +29,7 @@ Rien de tout cela n’est obligatoire, et ce que vous laissez vide n’est pas s
 
 Un lien sur un profil est toujours un compte où son propriétaire s’est connecté : personne ne peut donc faire passer la chaîne d’un autre pour la sienne. Il n’y a rien à taper.
 
-Sous **Modifier le profil**, appuyez sur **Connecter** à côté d’un site. Il s’ouvre dans votre navigateur. Connectez-vous là-bas, vérifiez que c’est le bon compte, et il est sur votre profil. Discord peut en apporter d’autres : les comptes YouTube, Twitch, TikTok, X et autres que vous y avez reliés et que Discord a vérifiés.
+Sous **Modifier le profil**, appuyez sur **Connecter** à côté d’un site. Il s’ouvre dans votre navigateur. Connectez-vous là-bas, vérifiez que c’est le bon compte, et il est sur votre profil. Discord peut en apporter d’autres : les comptes YouTube, Twitch, TikTok, X et autres que vous y avez reliés et que Discord a vérifiés. Sur ce site, vous les associez dans **Paramètres**, sous **Comptes connectés**.
 
 - Faites glisser les comptes pour les mettre dans l’ordre, ou utilisez les flèches du clavier.
 - Désactivez-en un pour le garder connecté sans l’afficher.

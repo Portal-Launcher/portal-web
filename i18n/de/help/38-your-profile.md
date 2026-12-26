@@ -1,4 +1,4 @@
-source: 046a014f
+source: ce60bfca
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -9,9 +9,9 @@ Klick unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um d
 
 Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Du siehst auch die Namen, Skins und Umhänge von früher, soweit Portal sie kennt. Portal speichert jede Änderung, die es sieht, ab dem ersten Mal, dass jemand diesen Spieler ansieht. Alle können sie sehen, aber wer Portal benutzt, kann einzelne eigene Namen und Skins ausblenden. Auf dieser Website findest du dein eigenes Profil auf [deiner Kontoseite](/account).
 
-Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Paketen und Premieren und **Bewertungen**. Leere Tabs werden nicht angezeigt.
+Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Paketen und Premieren und **Bewertungen**. Leere Tabs werden nicht angezeigt. Auf dieser Website haben Stunden und Premieren einen eigenen Tab: **Statistiken**.
 
-Um jemandem dein Profil zu schicken, öffne das Menü neben den Schaltflächen und kopier den Link. Wer ihn öffnet, meldet sich zuerst an und sieht nur, was du ihm zeigst.
+Um jemandem dein Profil zu schicken, öffne das Menü neben den Schaltflächen und kopier den Link. Wer ihn öffnet, meldet sich zuerst an und sieht nur, was du ihm zeigst. Auf dieser Website drückst du auf **Teilen**.
 
 ## Sag, wer du bist
 
@@ -29,7 +29,7 @@ All das ist dir überlassen, und was du leer lässt, steht nicht auf deiner Seit
 
 Ein Link in einem Profil ist immer ein Konto, bei dem sich sein Besitzer angemeldet hat. So kann niemand den Kanal eines anderen als seinen ausgeben. Zu tippen gibt es nichts.
 
-Drück unter **Profil bearbeiten** neben einer Seite auf **Verbinden**. Sie öffnet sich in deinem Browser. Melde dich dort an, sieh nach, ob es das richtige Konto ist, und schon steht es in deinem Profil. Discord kann mehr mitbringen: die Konten bei YouTube, Twitch, TikTok, X und anderen, die du damit verbunden hast und die Discord geprüft hat.
+Drück unter **Profil bearbeiten** neben einer Seite auf **Verbinden**. Sie öffnet sich in deinem Browser. Melde dich dort an, sieh nach, ob es das richtige Konto ist, und schon steht es in deinem Profil. Discord kann mehr mitbringen: die Konten bei YouTube, Twitch, TikTok, X und anderen, die du damit verbunden hast und die Discord geprüft hat. Auf dieser Website verbindest du sie in den **Einstellungen** unter **Verbundene Konten**.
 
 - Zieh die Konten in die Reihenfolge, die du willst, oder nimm die Pfeiltasten.
 - Schalte eines aus, um es verbunden zu lassen, ohne es zu zeigen.
