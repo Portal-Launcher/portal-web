@@ -1,4 +1,4 @@
-source: 5cd95b95
+source: 1db4f63b
 title: Tu cuenta de Portal
 seo: Tu cuenta de Portal Launcher: privacidad y dispositivos
 section: Cuentas y amigos
@@ -44,7 +44,7 @@ Si un enlace caducó, la página te ofrece **Get a code** (conseguir un código)
 | **Friend requests** (Solicitudes de amistad) | Cualquiera que sepa tu nombre puede pedirte ser tu amigo. | Las solicitudes se ocultan, y no se avisa a quien las envía. Las verás si vuelves a activarlo. |
 | **Show friends what I'm doing** (Mostrar a mis amigos lo que hago) | Tus amigos ven cuándo estás en línea y a qué juegas. | Tus amigos no ven eso. |
 | **Play statistics** (Estadísticas de juego) | Portal lleva un registro de cuándo y a qué juegas. Las horas y los números de tu perfil salen de ahí. Así empieza una cuenta nueva. | No se registra nada. |
-{{#release.asksHelp}}| **Help make Portal better** (Ayudar a mejorar Portal) | Portal envía qué funciones usas, qué tipo de PC tienes y cómo se inician y se cierran inesperadamente los juegos. | No se envía nada de eso, y lo que se envió antes se elimina. Se queda así hasta que digas que sí. |
+{{#release.asksHelp}}| **Help make Portal better** (Ayudar a mejorar Portal) | Portal envía qué funciones usas, qué tipo de PC tienes y cómo se inician y se cierran inesperadamente los juegos.{{#release.helpsFromStart}} Está activado hasta que lo desactives, durante la configuración inicial o más tarde.{{/release.helpsFromStart}} | No se envía nada de eso, y lo que se envió antes se elimina.{{^release.helpsFromStart}} Se queda así hasta que digas que sí.{{/release.helpsFromStart}} |
 | **Name my processor and graphics card** (Indicar mi procesador y mi tarjeta gráfica) | Los datos de tu PC incluyen esos nombres, como AMD Ryzen 7 5800X. | Los nombres no se envían, y los que se enviaron antes se eliminan. |
 {{/release.asksHelp}}
 Desactivar **Play statistics** (Estadísticas de juego) detiene el registro. Lo que se haya reunido hasta entonces se conserva hasta que lo elimines. Consulta [Estadísticas de juego](/help/play-statistics).

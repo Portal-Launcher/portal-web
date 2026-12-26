@@ -31,7 +31,10 @@ export function figures(call) {
     said.catch(() => kept.delete(path));
     return said;
   };
-  const stats = (days) => once(`/admin/stats?days=${Math.min(366, Math.max(7, days))}`, "days:list");
+  // The people who make Portal, and its testers, are left out of the numbers unless this is on. A service from before that
+  // counts everybody and says nothing of a team.
+  let everyone = false;
+  const stats = (days, all = false) => once(`/admin/stats?days=${Math.min(366, Math.max(7, days))}${all ? "&team=1" : ""}`, "days:list");
 
   /* `span` is 7, 30, 90 or "year". Gives {from, to, n, days, open, before, now, top, was, s}: `days` are full days,
      `open` the ones after them, whose games are still coming in, `before` the full days before them or null. The lists
@@ -44,7 +47,7 @@ export function figures(call) {
       from = back(to, n - 1),
       gap = between(to, today),
       wide = n * 2 + gap;
-    const [s, w] = await Promise.all([stats(n + gap), wide <= 366 ? stats(wide).catch(() => null) : null]);
+    const [s, w] = await Promise.all([stats(n + gap, everyone), wide <= 366 ? stats(wide, everyone).catch(() => null) : null]);
     const days = s.days.filter((d) => d.day >= from && d.day <= to),
       before = w?.days.filter((d) => d.day < from && d.day >= back(from, n)) ?? null;
     return {
@@ -58,8 +61,8 @@ export function figures(call) {
       was(list, key, field = "n") {
         const both = w?.top[list]?.find((r) => r.key === key),
           now = s.top[list]?.find((r) => r.key === key);
-        // the service names the first 50 of a list, so what is missing from a full one is not known to be nothing
-        if (!both || !before?.length || (!now && s.top[list]?.length >= FULL)) return null;
+        // the service names every feature, and the first 50 of any other list, so what is missing from a full one is not known to be nothing
+        if (!both || !before?.length || (!now && list !== "use" && s.top[list]?.length >= FULL)) return null;
         return Math.max(0, (both[field] ?? 0) - (now?.[field] ?? 0));
       },
     };
@@ -69,9 +72,10 @@ export function figures(call) {
   return {
     span,
     stats,
+    everyone: (on) => (on == null ? everyone : (everyone = on)),
     retention: () => once("/admin/stats/retention", "cohorts:list"),
     clicks: (days) => once(`/admin/clicks?days=${days}`, "clicks:list"),
-    daily: (days) => once(`/admin/days?days=${days}`, "days:list"),
+    daily: (days, all = false) => once(`/admin/days?days=${days}${all ? "&team=1" : ""}`, "days:list"),
     forget: () => kept.clear(),
     // Portal's releases and the day each came out, newest first: this site's own list
     releases: () =>

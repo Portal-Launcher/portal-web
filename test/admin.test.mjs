@@ -14,7 +14,7 @@ globalThis.ResizeObserver ??= class {
   observe() {}
 };
 const { losing, newcomers, release, standing } = await import("../src/js/_admin-hardware.js");
-const { movedShare } = await import("../src/js/_admin-kit.js");
+const { aside, crowdIs, movedShare, share } = await import("../src/js/_admin-kit.js");
 const { helping } = await import("../src/js/_admin-person.js");
 
 const row = (key, people, starts, rate, seconds = 20) => ({
@@ -37,6 +37,23 @@ test("a question nobody answered is not a yes, whatever they said to the statist
   assert.equal(helping({ stats: false }), "no");
 });
 
+test("fifty games of three people are no percentage", () => {
+  crowdIs(3);
+  assert.equal(share(30, 60), "30\u00a0of\u00a060");
+  crowdIs(25);
+  assert.equal(share(30, 60), "50%");
+  assert.equal(share(3, 16), "3\u00a0of\u00a016");
+  // a service that does not say how many people there are is taken at its word
+  crowdIs(undefined);
+  assert.equal(share(30, 60), "50%");
+});
+test("failures, install sources and searches without results are kept out of the features", () => {
+  assert.deepEqual(["fail.install.network", "from.search", "search.none.discover", "search.discover", "friends.join"].filter(aside), [
+    "fail.install.network",
+    "from.search",
+    "search.none.discover",
+  ]);
+});
 test("a release is worse or better only when chance would not make it so", () => {
   assert.equal(way([600, 8000, 6], [900, 12000, 3]), 1);
   assert.equal(way([600, 8000, 3], [900, 12000, 6]), -1);

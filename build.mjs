@@ -752,6 +752,8 @@ export async function run() {
       // The release after 2.2.0 asks before it sends what helps make Portal better, and keeps it apart from play
       // statistics. Until it is out, both go under the one switch, and the pages say that.
       asksHelp: newer(rel.version, "2.2.0") > 0,
+      // The release after 2.3.2 has "Help make Portal better" ticked in setup, and sends more with it.
+      helpsFromStart: newer(rel.version, "2.3.2") > 0,
     },
     os: systems(rel),
     lang: ENGLISH,

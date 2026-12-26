@@ -4,6 +4,9 @@
 import { bars } from "./_admin-charts.js";
 import { h, loader } from "./_dom.js";
 import {
+  CROWD,
+  FAILED,
+  REASONS,
   byVersion,
   choose,
   count,
@@ -47,6 +50,7 @@ const KINDS = [
   ["os", "System", system],
   ["game", "Minecraft", gameName],
   ["launcher", "Portal", (k) => `Portal ${k}`],
+  ["pack", "Pack", String],
 ];
 // a kind: its key, what heads its list, a name in it, what the list is called, and a name that stands on its own
 const kind = (key) => KINDS.find(([k]) => k === key);
@@ -110,11 +114,11 @@ export function standing(s) {
     for (const r of rows) {
       const others = r.rate != null && rest(rows, r, "rate"),
         quicker = r.seconds != null && rest(rows, r, "seconds"),
-        worse = others && others.rate > 0 && r.hit >= 5 && r.rate >= others.rate * TIMES && apart(r, others) >= 3,
+        worse = others && others.rate > 0 && r.people >= CROWD && r.hit >= 5 && r.rate >= others.rate * TIMES && apart(r, others) >= 3,
         slow = quicker && r.people >= 20 && r.seconds >= quicker.seconds * TIMES;
       if (worse || slow)
         out.push({
-          ...{ key, name: whole(r.key), row: r, rate: worse ? others.rate : null, seconds: slow ? quicker.seconds : null },
+          ...{ key, name: r.title || whole(r.key), row: r, rate: worse ? others.rate : null, seconds: slow ? quicker.seconds : null },
           // the furthest from the usual first; what is only slow comes after what crashes
           times: worse ? 100 + r.rate / others.rate : r.seconds / quicker.seconds,
         });
@@ -168,11 +172,12 @@ export function compare(s) {
         sheet({
           ...{ label: label ?? head, rows, limit: 8 },
           cols: [
-            { head, value: (r) => name(r.key) },
+            { head, value: (r) => r.title || name(r.key) },
             {
               head: "Went wrong",
-              value: (r) => r.rate,
-              show: (r) => (r.rate == null ? "Too few to say" : rated(r)),
+              // one person of six is no share of anything
+              value: (r) => (r.people < CROWD ? null : r.rate),
+              show: (r) => (r.rate == null || r.people < CROWD ? "Too few to say" : rated(r)),
             },
             {
               head: "People it happened to",
@@ -185,6 +190,18 @@ export function compare(s) {
               ? [{ head: "The PC went off", value: (r) => r.down ?? 0 }]
               : []),
             { head: "Takes to start", value: (r) => r.seconds, show: (r) => (r.seconds == null ? "Too few to say" : secs(r.seconds)) },
+            // from launchers new enough to measure it
+            ...(rows.some((r) => r.fps != null)
+              ? [
+                  {
+                    head: "Frames a second",
+                    value: (r) => r.fps,
+                    // one column for both: two more do not fit beside a card's name
+                    show: (r) =>
+                      r.fps == null ? "Too few to say" : r.low == null ? count(r.fps) : `${count(r.fps)}, slowest ${count(r.low)}`,
+                  },
+                ]
+              : []),
           ],
         }),
         few ? h("p", { class: "bit__about" }, `${many(few, "more name")} ${few === 1 ? "has" : "have"} fewer than five people each.`) : "",
@@ -295,6 +312,68 @@ export function newcomers(s) {
           : empty("Nothing stopped anybody."),
       ),
     ),
+  );
+}
+
+// what kind of crash, as the launcher reads it from the log
+const CRASHES = {
+  memory: "The game ran out of memory",
+  nativeMemory: "The PC ran out of memory",
+  java: "Java",
+  driver: "The graphics driver",
+  dependency: "A mod that another one needs is missing",
+  mismatch: "Mods that don't fit the version",
+  duplicate: "The same mod twice",
+  mixin: "Two mods changing the same thing",
+  inside: "Inside a mod",
+  exception: "Another error in the game",
+  unknown: "Portal couldn't tell",
+};
+// Crashes: how many people they happened to, so one broken PC is not taken for a bad release
+export function crashedPeople(s) {
+  const w = s.wrong;
+  if (!w?.people) return null;
+  const rest = w.hit > 1 && w.most >= 5 && w.most * 2 >= w.times;
+  return h(
+    "p",
+    { class: "bit__say" },
+    ...say`${`${count(w.hit)} of ${people(w.people)}`} had a game crash or not open ${since(s)}, ${many(w.times, "time")} in all.`,
+    ...(rest ? say` One of them had ${count(w.most)} of those, so the share above says more about their PC than about Portal.` : []),
+  );
+}
+export function crashKinds(s) {
+  const rows = s.behind?.crash ?? [];
+  if (!rows.length) return null;
+  return part(
+    "What kind of crash",
+    `As Portal reads it from the log. From people who help make Portal better, ${since(s)}.`,
+    sheet({
+      ...{ label: "What kind of crash", rows, sort: 2, line: 2 },
+      cols: [
+        { head: "Kind", value: (r) => CRASHES[r.key] ?? r.key },
+        { head: "Times", value: (r) => r.n },
+        { head: "People", value: (r) => r.people },
+      ],
+    }),
+  );
+}
+// Crashes: what else didn't work, by what it was and why
+export function failures(s) {
+  const rows = (s.behind?.use ?? []).filter((r) => r.key.startsWith("fail.")).map((r) => ({ ...r, of: r.key.split(".") }));
+  if (!s.behind) return null;
+  return part(
+    "What else didn't work",
+    `Installs, updates, sign-ins and joining friends that failed. From people who help make Portal better, ${since(s)}.`,
+    sheet({
+      ...{ label: "What else didn't work", rows, sort: 2, line: 2, nothing: "Nothing failed, or no launcher is new enough to say." },
+      group: (r) => FAILED[r.of[1]] ?? r.of[1],
+      groups: Object.values(FAILED),
+      cols: [
+        { head: "Why", value: (r) => REASONS[r.of[2]] ?? r.of[2] },
+        { head: "Times", value: (r) => r.n },
+        { head: "People", value: (r) => r.people },
+      ],
+    }),
   );
 }
 

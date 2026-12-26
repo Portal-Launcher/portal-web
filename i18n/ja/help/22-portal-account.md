@@ -1,4 +1,4 @@
-source: 5cd95b95
+source: 1db4f63b
 title: Portalアカウント
 seo: Portalアカウント：プライバシーとデバイス
 section: アカウントとフレンド
@@ -44,7 +44,7 @@ MicrosoftとMinecraftのサインイン情報がPortalに送られることは�
 | **Friend requests**（フレンド申請） | 自分の名前を知っている人なら誰でも、フレンド申請を送れます。 | 申請は非表示になり、送った人には知らされません。この設定をオンに戻すと表示されます。 |
 | **Show friends what I'm doing**（フレンドに自分の状況を表示） | オンラインかどうかと、何をプレイしているかがフレンドに見えます。 | フレンドには見えません。 |
 | **Play statistics**（プレイ統計） | いつ何をプレイしたかをPortalが記録します。プロフィールのプレイ時間や数字は、ここから来ています。新しいアカウントは最初これになっています。 | 何も記録されません。 |
-{{#release.asksHelp}}| **Help make Portal better**（Portalの改善に協力する） | 使っている機能、PCの種類、ゲームがどう起動し、どうクラッシュしたかをPortalが送ります。 | これらは何も送られず、それまでに送ったものは削除されます。「はい」と答えるまではこの状態です。 |
+{{#release.asksHelp}}| **Help make Portal better**（Portalの改善に協力する） | 使っている機能、PCの種類、ゲームがどう起動し、どうクラッシュしたかをPortalが送ります。{{#release.helpsFromStart}}初期設定か後からオフにするまではオンです。{{/release.helpsFromStart}} | これらは何も送られず、それまでに送ったものは削除されます。{{^release.helpsFromStart}}「はい」と答えるまではこの状態です。{{/release.helpsFromStart}} |
 | **Name my processor and graphics card**（プロセッサーとグラフィックカードの名前を送る） | PCの情報に、AMD Ryzen 7 5800Xのような名前が含まれます。 | 名前は送られず、それまでに送った名前は削除されます。 |
 {{/release.asksHelp}}
 **Play statistics**（プレイ統計）をオフにすると、記録が止まります。それまでに集めたものは、削除するまで残ります。[プレイ統計](/help/play-statistics)をご覧ください。

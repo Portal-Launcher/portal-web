@@ -79,12 +79,18 @@ export const bytes = (n) => {
 };
 
 const ENOUGH = 50;
+// Fifty games can be three people's, and then a percentage says nothing about Portal. So with fewer than this many people
+// behind the numbers every share on the page is written as "3 of 16". crowdIs() is told by whoever reads the figures.
+export const CROWD = 20;
+let crowd = Infinity;
+export const crowdIs = (people) => (crowd = people ?? Infinity);
+export const enough = (all) => all >= ENOUGH && crowd >= CROWD;
 export const pct = (part, all) => {
   const p = all ? (part / all) * 100 : 0;
   return `${p && p < 9.95 ? p.toFixed(1) : Math.round(p)}%`;
 };
 // "6 of 7" stays on one line
-export const share = (part, all) => (!all ? "Not known" : all < ENOUGH ? `${count(part)}\u00a0of\u00a0${count(all)}` : pct(part, all));
+export const share = (part, all) => (!all ? "Not known" : !enough(all) ? `${count(part)}\u00a0of\u00a0${count(all)}` : pct(part, all));
 
 // How a count or a share moved: 1 or -1 when it went up or down by a tenth or more and by more than such numbers swing
 // on their own, 0 when it moved by less than a tenth, and "?" when it moved but there is too little to tell by.
@@ -172,16 +178,74 @@ export const projectOf = (r) => siteOf(...r.key.split(":"));
 export const USES = {
   "Finding and installing": {
     "discover.open": "Opened Discover",
-    "search.used": "Searched",
+    "search.used": "Searched anywhere",
+    "search.discover": "Searched in Discover",
+    "search.library": "Searched the library",
+    "search.palette": "Searched from the command palette",
+    "search.settings": "Searched the settings",
+    "collection.open": "Opened a collection",
+    "review.write": "Wrote a review",
     "discover.install": "Installed from Discover",
     "pack.install": "Installed a modpack",
     "pack.update": "Updated a modpack",
     "mod.update": "Updated a mod",
     "import.done": "Brought over from another launcher",
   },
-  "Friends and sharing": { "friends.join": "Joined a friend", "friends.add": "Added a friend", "share.pack": "Shared a pack" },
-  "Fixing and keeping": { "fix.run": "Used Fix it", "sync.on": "Turned on sync" },
-  Looks: { "wardrobe.skin": "Changed skin", "wardrobe.cape": "Changed cape", "theme.light": "Light theme" },
+  "Friends and sharing": {
+    "friends.join": "Joined a friend",
+    "friends.add": "Added a friend",
+    "share.pack": "Shared a pack",
+    "world.share": "Shared a world",
+    "friends.open": "Opened Friends",
+    "profile.open": "Opened somebody's profile",
+    "profile.edit": "Changed their profile",
+    "comment.write": "Wrote a comment",
+  },
+  "Fixing and keeping": {
+    "fix.run": "Used Fix it",
+    "boost.on": "Turned on Runtime boost",
+    "sync.on": "Turned on sync",
+    "stats.open": "Opened their statistics",
+  },
+  Looks: {
+    "wardrobe.open": "Opened the Wardrobe",
+    "wardrobe.skin": "Changed skin",
+    "wardrobe.cape": "Changed cape",
+    "theme.light": "Light theme",
+  },
+};
+// counted like a use, and shown in lists of their own: what failed and why, where in Discover an install came from, and
+// searches that found nothing
+export const aside = (k) => /^(fail|from|search\.none)\./.test(k);
+export const FAILED = {
+  install: "Installing",
+  update: "Updating",
+  import: "Bringing over from another launcher",
+  signin: "Signing in to Minecraft",
+  join: "Joining a friend's world",
+};
+export const REASONS = {
+  network: "No connection",
+  server: "The other side had a problem",
+  missing: "The file is gone",
+  blocked: "The author doesn't let other launchers download it",
+  disk: "The PC wouldn't write the file",
+  full: "The drive is full",
+  damaged: "The file came damaged",
+  refused: "It was refused",
+  expired: "It took too long, or the sign-in ran out",
+  version: "Nothing fits that version",
+  other: "Something else",
+};
+export const SOURCES = {
+  search: "A search",
+  browse: "Browsing the results",
+  front: "Discover's front page",
+  home: "Home",
+  collection: "A collection",
+  related: "Another project's page",
+  favorites: "Favorites",
+  link: "A link or another page",
 };
 const USE = Object.assign({}, ...Object.values(USES));
 export const used = (k) => USE[k] ?? (k.startsWith("accent.") ? `Accent: ${k.slice(7)}` : k);
