@@ -41,7 +41,7 @@ Open your profile and press **Badges**. You can show five, in the order you like
 
 The same window lists every badge there is, with how to get it. When you are given a new one, Portal tells you and nobody else. It shows on your profile once you put it there.
 
-Who sees your badges is a choice of its own: open Settings, in Portal or [on this website](/account#visibility), and choose **Everyone**, **Friends only** or **Only you** under **Who sees your profile**.
+Everybody can see the badges you choose to show, also when the rest of your profile is private. If you don't want one to be seen, take it off your profile.
 
 ## Losing a badge
 

@@ -1,4 +1,4 @@
-source: ce60bfca
+source: 4d48fbbc
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, os comentários, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -39,7 +39,7 @@ O Portal guarda o nome e o número da conta, e nada que permita entrar nela. Se 
 
 ## Quem pode ver
 
-Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil**: todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha. Você pode ocultar qualquer nome ou skin, mas não uma capa.
+Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil**: todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha, e também as [insígnias](/help/badges) que você mostra. Você pode ocultar qualquer nome ou skin, mas não uma capa.
 
 O que você esconde fica escondido em todo lugar: um amigo não consegue descobrir por uma comparação, por uma contagem nem por uma lista de amigos em comum. Se você excluir a sua conta do Portal e voltar mais tarde, o Portal pergunta de novo.
 

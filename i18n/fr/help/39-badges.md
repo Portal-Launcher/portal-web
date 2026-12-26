@@ -1,4 +1,4 @@
-source: e92d6092
+source: 0a178625
 title: Tous les badges, et comment les obtenir
 section: Comptes et amis
 description: Tous les badges de Portal, à quoi sert chacun, ceux que vous pouvez gagner, ceux que seule l’équipe de Portal donne, et comment choisir ceux de votre profil.
@@ -42,7 +42,7 @@ Ouvrez votre profil et appuyez sur **Badges**. Vous pouvez en afficher cinq, dan
 
 La même fenêtre liste tous les badges qui existent, avec la façon de les obtenir. Quand vous en recevez un nouveau, Portal vous le dit à vous et à personne d’autre. Il apparaît sur votre profil une fois que vous l’y avez mis.
 
-Qui voit vos badges est un choix à part : ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et choisissez **Tout le monde**, **Amis uniquement** ou **Vous uniquement** sous **Qui voit votre profil**.
+Tout le monde peut voir les badges que vous choisissez d’afficher, même si le reste de votre profil est privé. Si vous ne voulez pas qu’un badge soit vu, retirez-le de votre profil.
 
 ## Perdre un badge
 

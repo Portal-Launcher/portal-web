@@ -21,8 +21,9 @@ const WHO = {
 /** `me`: the account. `mine()`: what the service last said of the profile, `heard(it)`: something newer. */
 export function privacy(box, { me, mine, heard }) {
   const said = h("p", { class: "note-line", role: "status" });
-  // a service from before a part has nothing to choose for it, and comments are never open to people you don't know
-  const parts = () => Object.entries(PARTS).filter(([key]) => mine().who[key]),
+  // a service from before a part has nothing to choose for it, and comments are never open to people you don't know.
+  // Badges are for everybody: whoever wants one unseen takes it off
+  const parts = () => Object.entries(PARTS).filter(([key]) => key !== "badges" && mine().who[key]),
     // nobody asked them about these yet, so what they chose for the rest still says it
     told = ([key]) => !mine().ask?.includes(key) && !mine().askLists?.includes(key),
     fits = (key, to) => (key === "guests" && to === "everyone" ? "friends" : to);
