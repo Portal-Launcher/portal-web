@@ -1043,5 +1043,6 @@
   "acc.c.aPlayer": "Minecraftプレイヤー",
   "acc.pro.followersOnly.other": "フォロワー%1人。",
   "acc.pro.none": "表示するプロフィールがありません",
-  "acc.pro.noneBody": "プロフィールを非公開にしているか、Portalを使っていないプレイヤーです。"
+  "acc.pro.noneBody": "プロフィールを非公開にしているか、Portalを使っていないプレイヤーです。",
+  "acc.set.helpOn": "使っている機能、PCの種類、ゲームの起動とクラッシュの様子を送信します。オフにすると、送信済みのものは削除されます。ここかランチャーでオフにするまで、オンのままです。"
 }

@@ -1043,5 +1043,6 @@
   "acc.c.aPlayer": "Minecraft 玩家",
   "acc.pro.followersOnly.other": "%1 位关注者。",
   "acc.pro.none": "没有可显示的个人资料",
-  "acc.pro.noneBody": "这位玩家没有公开个人资料，或没有使用 Portal。"
+  "acc.pro.noneBody": "这位玩家没有公开个人资料，或没有使用 Portal。",
+  "acc.set.helpOn": "发送你使用哪些功能、你的电脑类型，以及游戏如何启动和崩溃。关闭后，已发送的内容会被删除。此项默认开启，你可以在这里或启动器中关闭。"
 }

@@ -1119,5 +1119,6 @@
   "acc.pro.followersOnly.one": "%1 follower.",
   "acc.pro.followersOnly.other": "%1 followers.",
   "acc.pro.none": "No profile to show",
-  "acc.pro.noneBody": "This player has a private profile or doesn't use Portal."
+  "acc.pro.noneBody": "This player has a private profile or doesn't use Portal.",
+  "acc.set.helpOn": "Sends which features you use, what kind of PC you have, and how games start and crash. Turning it off deletes what was sent. It is on unless you turn it off, here or in the launcher."
 }

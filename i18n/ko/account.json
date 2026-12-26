@@ -1043,5 +1043,6 @@
   "acc.c.aPlayer": "Minecraft 플레이어",
   "acc.pro.followersOnly.other": "팔로워 %1명.",
   "acc.pro.none": "표시할 프로필이 없어요",
-  "acc.pro.noneBody": "프로필을 비공개로 했거나 Portal을 쓰지 않는 플레이어예요."
+  "acc.pro.noneBody": "프로필을 비공개로 했거나 Portal을 쓰지 않는 플레이어예요.",
+  "acc.set.helpOn": "어떤 기능을 쓰는지, 어떤 PC를 쓰는지, 게임이 어떻게 시작되고 튕기는지 보내요. 끄면 이미 보낸 것은 삭제돼요. 여기나 런처에서 끄기 전까지는 켜져 있어요."
 }

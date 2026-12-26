@@ -105,6 +105,12 @@ export const cap = (text) => text && text[0].toUpperCase() + text.slice(1);
 const ENOUGH = 50;
 export const percent = (p, d = 0, most = d) =>
   (p / 100).toLocaleString(region(), { style: "percent", minimumFractionDigits: d, maximumFractionDigits: most });
+// Fifty games can be three people's, and then a percentage says nothing about Portal. So with fewer than this many people
+// behind the numbers every share on the page is written as "3 of 16". crowdIs() is told by whoever reads the figures.
+export const CROWD = 20;
+let crowd = Infinity;
+export const crowdIs = (people) => (crowd = people ?? Infinity);
+export const enough = (all) => all >= ENOUGH && crowd >= CROWD;
 export const pct = (part, all) => {
   const p = all ? (part / all) * 100 : 0;
   return percent(p, p && p < 9.95 ? 1 : 0);
@@ -113,7 +119,7 @@ export const UNKNOWN = t("adm.unknown");
 export const TOO_FEW = t("adm.tooFew");
 // "6 of 7" stays on one line
 export const ofAll = (part, all) => t("adm.of", count(part), count(all));
-export const share = (part, all) => (!all ? UNKNOWN : all < ENOUGH ? ofAll(part, all) : pct(part, all));
+export const share = (part, all) => (!all ? UNKNOWN : !enough(all) ? ofAll(part, all) : pct(part, all));
 
 // How a count or a share moved: 1 or -1 when it went up or down by a tenth or more and by more than such numbers swing
 // on their own, 0 when it moved by less than a tenth, and "?" when it moved but there is too little to tell by.
@@ -205,6 +211,12 @@ export const USES = {
   find: {
     "discover.open": t("adm.use.discover"),
     "search.used": t("adm.use.search"),
+    "search.discover": t("adm.use.searchDiscover"),
+    "search.library": t("adm.use.searchLibrary"),
+    "search.palette": t("adm.use.searchPalette"),
+    "search.settings": t("adm.use.searchSettings"),
+    "collection.open": t("adm.use.collection"),
+    "review.write": t("adm.use.review"),
     "discover.install": t("adm.use.install"),
     "pack.install": t("adm.use.packInstall"),
     "pack.update": t("adm.use.packUpdate"),
@@ -215,13 +227,57 @@ export const USES = {
     "friends.join": t("adm.use.join"),
     "friends.add": t("adm.use.friend"),
     "share.pack": t("adm.use.share"),
+    "world.share": t("adm.use.world"),
+    "friends.open": t("adm.use.friends"),
+    "profile.open": t("adm.use.profile"),
+    "profile.edit": t("adm.use.profileEdit"),
+    "comment.write": t("adm.use.comment"),
   },
-  keep: { "fix.run": t("adm.use.fix"), "sync.on": t("adm.use.sync") },
+  keep: {
+    "fix.run": t("adm.use.fix"),
+    "boost.on": t("adm.use.boost"),
+    "sync.on": t("adm.use.sync"),
+    "stats.open": t("adm.use.stats"),
+  },
   looks: {
+    "wardrobe.open": t("adm.use.wardrobe"),
     "wardrobe.skin": t("adm.use.skin"),
     "wardrobe.cape": t("adm.use.cape"),
     "theme.light": t("adm.use.light"),
   },
+};
+// counted like a use, and shown in lists of their own: what failed and why, where in Discover an install came from, and
+// searches that found nothing
+export const aside = (k) => /^(fail|from|search\.none)\./.test(k);
+export const FAILED = {
+  install: t("adm.failed.install"),
+  update: t("adm.failed.update"),
+  import: t("adm.failed.import"),
+  signin: t("adm.failed.signin"),
+  join: t("adm.failed.join"),
+};
+export const REASONS = {
+  network: t("adm.reason.network"),
+  server: t("adm.reason.server"),
+  missing: t("adm.reason.missing"),
+  blocked: t("adm.reason.blocked"),
+  disk: t("adm.reason.disk"),
+  full: t("adm.reason.full"),
+  damaged: t("adm.reason.damaged"),
+  refused: t("adm.reason.refused"),
+  expired: t("adm.reason.expired"),
+  version: t("adm.reason.version"),
+  other: t("adm.reason.else"),
+};
+export const SOURCES = {
+  search: t("adm.from.search"),
+  browse: t("adm.from.browse"),
+  front: t("adm.from.front"),
+  home: t("adm.from.home"),
+  collection: t("adm.from.collection"),
+  related: t("adm.from.related"),
+  favorites: t("adm.from.favorites"),
+  link: t("adm.from.link"),
 };
 /** The headings they stand under, in order: [[id, name]]. */
 export const USE_GROUPS = [
