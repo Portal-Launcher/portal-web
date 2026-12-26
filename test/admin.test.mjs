@@ -9,6 +9,7 @@ globalThis.ResizeObserver ??= class {
 };
 const { losing, newcomers, release, standing } = await import("../src/js/_admin-hardware.js");
 const { aside, crowdIs, movedShare, share } = await import("../src/js/_admin-kit.js");
+const { figures } = await import("../src/js/_admin-figures.js");
 const { helping } = await import("../src/js/_admin-person.js");
 
 const row = (key, people, starts, rate, seconds = 20) => ({
@@ -147,4 +148,19 @@ test("a version that loses its numbers is named while it is still on", () => {
   assert.deepEqual(losing(by("server", row("1.20.1 forge", 5, 52, 88.5))), []);
   assert.deepEqual(losing(by("server", row("1.20.1 forge", 5, 60, 66.7))), []);
   assert.deepEqual(losing(by("server", row("1.20.1 forge", 10, 60, 66.7))), []);
+});
+
+test("the team is counted only where somebody asks for it, whatever Statistics was last set to", async () => {
+  const asked = [],
+    f = figures((path) => {
+      asked.push(path);
+      return Promise.resolve({ days: [], now: {}, top: {}, sum: {} });
+    });
+  f.everyone(true);
+  await f.span(7);
+  await f.daily(62);
+  assert.ok(asked.length && !asked.some((path) => path.includes("team")));
+  asked.length = 0;
+  await f.span(7, f.everyone());
+  assert.ok(asked.length && asked.every((path) => path.includes("team=1")));
 });

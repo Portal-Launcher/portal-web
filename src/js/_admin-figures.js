@@ -31,8 +31,8 @@ export function figures(call) {
     said.catch(() => kept.delete(path));
     return said;
   };
-  // The people who make Portal, and its testers, are left out of the numbers unless this is on. A service from before that
-  // counts everybody and says nothing of a team.
+  // The people who make Portal, and its testers, are left out of the numbers. Only Statistics can have them, when this is
+  // on, and asks for them itself. A service from before that counts everybody and says nothing of a team.
   let everyone = false;
   const stats = (days, all = false) => once(`/admin/stats?days=${Math.min(366, Math.max(7, days))}${all ? "&team=1" : ""}`, "days:list");
 
@@ -40,14 +40,14 @@ export function figures(call) {
      `open` the ones after them, whose games are still coming in, `before` the full days before them or null. The lists
      in `top` reach from the first of `days` until now, so they hold a little more than a span: `slack` is how much a
      count of theirs has to move beyond the usual for it to mean something. */
-  async function span(span) {
+  async function span(span, team = false) {
     const today = iso(Date.now()),
       to = settled(),
       n = span === "year" ? Math.max(1, between(`${to.slice(0, 4)}-01-01`, to) + 1) : span,
       from = back(to, n - 1),
       gap = between(to, today),
       wide = n * 2 + gap;
-    const [s, w] = await Promise.all([stats(n + gap, everyone), wide <= 366 ? stats(wide, everyone).catch(() => null) : null]);
+    const [s, w] = await Promise.all([stats(n + gap, team), wide <= 366 ? stats(wide, team).catch(() => null) : null]);
     const days = s.days.filter((d) => d.day >= from && d.day <= to),
       before = w?.days.filter((d) => d.day < from && d.day >= back(from, n)) ?? null;
     return {

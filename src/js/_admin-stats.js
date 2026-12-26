@@ -150,7 +150,7 @@ export function statistics({ call, box, title, figures }) {
     main.setAttribute("aria-busy", "true");
     let f;
     try {
-      f = await figures.span(span);
+      f = await figures.span(span, figures.everyone());
       crowdIs(f.now.activeMonth);
       const made = await PAGE[page](f);
       if (mine !== turn) return;
