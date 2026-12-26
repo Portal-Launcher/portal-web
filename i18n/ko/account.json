@@ -539,7 +539,7 @@
   "acc.book.reportMine": "댓글을 내 프로필에서 숨기고, Portal 스태프가 신고를 확인해요. %1 님에게는 알리지 않아요.",
   "acc.book.reportAfter": "Portal 스태프가 모든 신고를 확인해요. %1 님에게는 알리지 않아요.",
   "acc.book.none": "아직 댓글이 없어요.",
-  "acc.book.friendsCan": "친구는 런처에서 댓글을 쓸 수 있어요.",
+  "acc.book.off": "댓글이 꺼져 있어요. 설정에서 켤 수 있어요.",
   "acc.book.bothCan": "나와 친구는 런처에서 댓글을 쓸 수 있어요.",
   "acc.book.youCan": "런처에서 댓글을 쓸 수 있어요.",
   "acc.rev.like": "좋아요",

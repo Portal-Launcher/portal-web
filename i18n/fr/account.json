@@ -631,7 +631,7 @@
   "acc.book.reportMine": "Le commentaire sera masqué sur votre profil, et l’équipe de Portal lira le signalement. %1 n’en saura rien.",
   "acc.book.reportAfter": "L’équipe de Portal lit chaque signalement. %1 n’en saura rien.",
   "acc.book.none": "Pas encore de commentaires.",
-  "acc.book.friendsCan": "Vos amis peuvent commenter depuis le launcher.",
+  "acc.book.off": "Les commentaires sont désactivés. Vous pouvez les activer dans les paramètres.",
   "acc.book.bothCan": "Vous et vos amis pouvez commenter depuis le launcher.",
   "acc.book.youCan": "Vous pouvez commenter depuis le launcher.",
   "acc.rev.like": "J’aime",

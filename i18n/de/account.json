@@ -585,7 +585,7 @@
   "acc.book.reportMine": "Der Kommentar wird in deinem Profil ausgeblendet, und das Portal-Team liest die Meldung. %1 erfährt nichts davon.",
   "acc.book.reportAfter": "Das Portal-Team liest jede Meldung. %1 erfährt nichts davon.",
   "acc.book.none": "Noch keine Kommentare.",
-  "acc.book.friendsCan": "Freunde können im Launcher kommentieren.",
+  "acc.book.off": "Kommentare sind ausgeschaltet. Du kannst sie in den Einstellungen einschalten.",
   "acc.book.bothCan": "Du und deine Freunde könnt im Launcher kommentieren.",
   "acc.book.youCan": "Du kannst im Launcher kommentieren.",
   "acc.rev.like": "Gefällt mir",
