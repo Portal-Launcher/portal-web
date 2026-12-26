@@ -1,4 +1,4 @@
-source: 62d849a4
+source: 8286f334
 title: Sua conta do Portal
 seo: Sua conta do Portal Launcher: privacidade e dispositivos
 section: Contas e amigos
@@ -44,7 +44,7 @@ A [sua conta](/account) tem tudo num só lugar.
 | **Solicitações de amizade** | Qualquer pessoa que saiba o seu nome pode enviar uma solicitação de amizade para você. | As solicitações ficam escondidas, e quem enviou não é avisado. Você as vê se ligar isto de novo. |
 | **Mostrar aos amigos o que estou fazendo** | Os amigos veem quando você está online e o que está jogando. | Os amigos não veem isso. |
 | **Estatísticas de jogo** | O Portal guarda um registro de quando e do que você joga. As horas e os números do seu perfil vêm daí. É assim que uma conta nova começa. | Nada é registrado. |
-{{#release.asksHelp}}| **Ajudar a melhorar o Portal** | O Portal envia quais recursos você usa, que tipo de PC você tem e como os jogos iniciam e falham. | Nada disso é enviado, e o que já foi enviado é excluído. Fica assim até você dizer sim. |
+{{#release.asksHelp}}| **Ajudar a melhorar o Portal** | O Portal envia quais recursos você usa, que tipo de PC você tem e como os jogos iniciam e falham.{{#release.helpsFromStart}} Fica ligado até você desligar, na configuração inicial ou depois.{{/release.helpsFromStart}} | Nada disso é enviado, e o que já foi enviado é excluído.{{^release.helpsFromStart}} Fica assim até você dizer sim.{{/release.helpsFromStart}} |
 | **Informar meu processador e minha placa de vídeo** | Os dados do seu PC incluem esses nomes, como AMD Ryzen 7 5800X. | Os nomes não são enviados, e os que já foram enviados são excluídos. |
 {{/release.asksHelp}}
 Desligar **Estatísticas de jogo** para o registro. O que foi coletado até ali fica guardado até você excluir. Veja [Estatísticas de jogo](/help/play-statistics).

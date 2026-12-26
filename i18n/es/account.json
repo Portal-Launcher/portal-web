@@ -1195,5 +1195,6 @@
   "acc.pro.followersOnly.many": "%1 seguidores.",
   "acc.pro.followersOnly.other": "%1 seguidores.",
   "acc.pro.none": "No hay perfil que mostrar",
-  "acc.pro.noneBody": "Este jugador tiene un perfil privado o no usa Portal."
+  "acc.pro.noneBody": "Este jugador tiene un perfil privado o no usa Portal.",
+  "acc.set.helpOn": "Envía qué funciones usas, qué tipo de PC tienes y cómo se inician y se cierran inesperadamente las partidas. Si lo desactivas, se elimina lo que se envió. Está activado hasta que lo desactives, aquí o en el launcher."
 }

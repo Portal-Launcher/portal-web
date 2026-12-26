@@ -86,7 +86,16 @@ const USES = [
   ["share.pack", 6],
   ["fix.run", 8],
   ["sync.on", 5],
-  ["search.used", 60],
+  ["search.used", 84],
+  ["search.discover", 60],
+  ["search.none.discover", 7],
+  ["search.library", 24],
+  ["search.none.library", 5],
+  ["friends.open", 31],
+  ["profile.open", 17],
+  ["stats.open", 12],
+  ["collection.open", 11],
+  ["review.write", 2],
   ["theme.light", 4],
   ["accent.cherry", 3],
 ];
@@ -173,21 +182,113 @@ const hard = (list, few = 0) => ({
 });
 // starts during which the whole PC went off
 const off = (list, down) => ({ ...list, rows: list.rows.map((r) => ({ ...r, down: down[r.key] ?? 0 })) });
+// frames a second, and in the slow moments; launchers measure it since the version that asks the service for downloads
+const ran = (list, frames) => ({
+  ...list,
+  rows: list.rows.map((r) => ({ ...r, fps: frames[r.key]?.[0] ?? null, low: frames[r.key]?.[1] ?? null })),
+});
+const BEHIND = {
+  use: [
+    ...[
+      ["fail.install.network", 61, 38],
+      ["fail.install.missing", 24, 19],
+      ["fail.install.blocked", 18, 16],
+      ["fail.install.full", 6, 4],
+    ],
+    ...[
+      ["fail.update.network", 22, 17],
+      ["fail.update.version", 9, 8],
+      ["fail.import.damaged", 4, 4],
+      ["fail.signin.expired", 41, 29],
+    ],
+    ...[
+      ["fail.join.network", 13, 9],
+      ["fail.join.version", 5, 5],
+    ],
+    ...[
+      ["from.search", 910, 402],
+      ["from.front", 688, 371],
+      ["from.browse", 505, 260],
+      ["from.home", 212, 140],
+      ["from.collection", 164, 97],
+    ],
+    ...[
+      ["from.related", 71, 40],
+      ["from.favorites", 22, 13],
+      ["from.link", 19, 15],
+    ],
+    ...[
+      ["discover.open", 4120, 1210],
+      ["discover.install", 1890, 804],
+      ["search.used", 3840, 1022],
+      ["search.discover", 2740, 911],
+      ["friends.open", 1400, 498],
+    ],
+    ...[
+      ["stats.open", 540, 301],
+      ["wardrobe.skin", 990, 377],
+      ["pack.install", 1380, 690],
+      ["mod.update", 2510, 702],
+    ],
+  ].map(([key, n, people]) => ({ key, n, people })),
+  crash: [
+    ["mixin", 88, 61],
+    ["dependency", 74, 52],
+    ["memory", 51, 33],
+    ["driver", 29, 21],
+    ["mismatch", 24, 19],
+    ["unknown", 90, 57],
+  ].map(([key, n, people]) => ({ key, n, people })),
+};
+const DOWNLOADS = [
+  ["2.3.2", 1210, 3322],
+  ["2.3.1", 840, 2904],
+  ["2.2.0", 2210, 5100],
+].map(([tag, setup, update]) => ({
+  ...{ tag, total: setup + update + Math.round(setup / 5) },
+  files: [
+    { file: `PortalLauncher-Setup-${tag}.exe`, total: setup, span: Math.round(setup / 3) },
+    { file: `PortalLauncher-Linux-x86_64-${tag}.AppImage`, total: Math.round(setup / 5), span: Math.round(setup / 15) },
+    { file: `PortalLauncher-Windows-MSVC-${tag}.zip`, total: update, span: Math.round(update / 3) },
+  ],
+}));
 const HARDWARE = {
-  gpu: off(
-    hard(
-      [
-        ["NVIDIA GeForce RTX 3060", 141, 2.8, 13],
-        ["NVIDIA GeForce RTX 4060", 122, 2.5, 11],
-        ["NVIDIA GeForce GTX 1650", 87, 3.4, 19],
-        ["AMD Radeon RX 6600", 71, 3.1, 14],
-        ["Intel UHD Graphics 620", 58, 9.6, 41],
-        ["Apple M2", 33, 2.1, 12],
-        ["AMD Radeon RX 580", 6, null, null, 44],
-      ],
-      61,
+  pack: ran(
+    {
+      few: 212,
+      rows: hard([
+        ["modrinth:1KVo5zza", 164, 2.4, 14],
+        ["modrinth:5FFgwNNP", 131, 2.9, 17],
+        ["curseforge:925200", 77, 6.1, 96],
+      ]).rows.map((r, i) => ({
+        ...r,
+        title: ["Fabulously Optimized", "Cobblemon Official", "All the Mods 10"][i],
+      })),
+    },
+    { "modrinth:1KVo5zza": [212, 118], "modrinth:5FFgwNNP": [121, 64], "curseforge:925200": [61, 22] },
+  ),
+  gpu: ran(
+    off(
+      hard(
+        [
+          ["NVIDIA GeForce RTX 3060", 141, 2.8, 13],
+          ["NVIDIA GeForce RTX 4060", 122, 2.5, 11],
+          ["NVIDIA GeForce GTX 1650", 87, 3.4, 19],
+          ["AMD Radeon RX 6600", 71, 3.1, 14],
+          ["Intel UHD Graphics 620", 58, 9.6, 41],
+          ["Apple M2", 33, 2.1, 12],
+          ["AMD Radeon RX 580", 6, null, null, 44],
+        ],
+        61,
+      ),
+      { "Intel UHD Graphics 620": 3, "NVIDIA GeForce RTX 4060": 1 },
     ),
-    { "Intel UHD Graphics 620": 3, "NVIDIA GeForce RTX 4060": 1 },
+    {
+      "NVIDIA GeForce RTX 3060": [164, 88],
+      "NVIDIA GeForce RTX 4060": [181, 97],
+      "NVIDIA GeForce GTX 1650": [92, 41],
+      "Intel UHD Graphics 620": [38, 14],
+    },
   ),
   cpu: hard(
     [
@@ -284,7 +385,7 @@ function account(id) {
   };
 }
 
-function admin(days) {
+function admin(days, everyone) {
   const to = Date.now() - (Date.now() % DAY),
     r = rng(7 + days),
     rows = [];
@@ -359,6 +460,10 @@ function admin(days) {
       ...Object.fromEntries(Object.entries(SETUP).map(([k, list]) => [k, share(list, playerDays)])),
     },
     hardware: HARDWARE,
+    team: { counted: everyone, people: everyone ? null : 6 },
+    wrong: { people: 1804, hit: 311, times: 742, most: 48 },
+    behind: BEHIND,
+    downloads: { since: iso(Date.now() - 6 * DAY), releases: DOWNLOADS },
     hardwareSince: `${rows[0].day.slice(0, 7)}-01`,
     pcs: {
       people: 1912,
@@ -529,7 +634,8 @@ function player(id, year) {
 export function ahead(method, path) {
   if (method !== "GET") return null;
   const u = new URL(path, "http://x");
-  if (u.pathname === "/admin/stats") return [200, admin(Math.min(366, Math.max(7, Number(u.searchParams.get("days")) || 30)))];
+  if (u.pathname === "/admin/stats")
+    return [200, admin(Math.min(366, Math.max(7, Number(u.searchParams.get("days")) || 30)), u.searchParams.has("team"))];
   if (u.pathname === "/admin/stats/retention") return [200, retention()];
   const m = u.pathname.match(/^\/admin\/users\/([\w-]+)\/stats\/(\d{4})$/);
   if (m)
