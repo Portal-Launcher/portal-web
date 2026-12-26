@@ -8,17 +8,20 @@
 import { api, guard, hinted, me, signOut } from "./_api.js";
 import { $, $$, h, hold, leave } from "./_dom.js";
 import { badges as makeBadges } from "./_admin-badges.js";
-import { count } from "./_admin-kit.js";
+import { count, put } from "./_admin-kit.js";
 import { face } from "./_face.js";
 import { profiles } from "./_profiles.js";
 import { figures as makeFigures } from "./_admin-figures.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
+import { finder } from "./_admin-find.js";
+import { health as makeHealth, inShort } from "./_admin-health.js";
 import { log as makeLog } from "./_admin-log.js";
 import { people } from "./_admin-people.js";
 import { person } from "./_admin-person.js";
 import { service } from "./_admin-service.js";
 import { statistics } from "./_admin-stats.js";
 import { today } from "./_admin-today.js";
+import { at as page, region, t } from "./_say.js";
 import { shelf } from "./_shelf.js";
 
 const note = (text = "") => {
@@ -48,28 +51,31 @@ async function begin() {
     if ([401, 403, 404].includes(e.status) && e.code !== "sign_in_again" && !DOOR.includes(e.code)) return;
     wrong = e;
   }
-  document.title = "Admin - Portal Launcher";
+  document.title = t("title.short", t("adm.name"));
   $("[data-lost]").remove();
   document.body.classList.remove("bar-clear");
   document.body.classList.add("is-admin");
   $("[data-app]").hidden = false;
   $("[data-mine]").replaceChildren(
     face(who, "s"),
-    h("span", {}, h("strong", { class: "as-written" }, who.name), h("small", {}, "Your account")),
+    h("span", {}, h("strong", { class: "as-written" }, who.name), h("small", {}, t("foot.account"))),
   );
   open = true;
-  if (!wrong) return go();
+  if (!wrong) {
+    go();
+    return void tell();
+  }
   if (DOOR.includes(wrong.code)) return atDoor();
   if (wrong.code === "sign_in_again") return again();
   note(wrong.message);
 }
 // signs this sign-in out, then in again, and comes back here
-$("[data-out]").addEventListener("click", () => leave(signOut, "/signin?next=/admin"));
+$("[data-out]").addEventListener("click", () => leave(signOut, `${page("/signin")}?next=/admin`));
 // signed out here or in another tab: stop showing what was on screen, and be a missing page again
 guard(() => location.reload());
 const lock = () => {
-  for (const e of $$("[data-body], [data-menu], [data-tools]")) e.hidden = true;
-  title("Admin");
+  for (const e of $$("[data-body], [data-menu], [data-tools], [data-menu-open]")) e.hidden = true;
+  title(t("adm.name"));
 };
 function again() {
   lock();
@@ -115,14 +121,14 @@ async function atDoor(state) {
   const able = canPasskey(),
     has = state.keys.length > 0;
   $("[data-door-again]").hidden = true;
-  $("h2", door).textContent = has ? "Show your passkey" : "Add your passkey";
+  $("h2", door).textContent = has ? t("adm.door.show") : t("adm.door.add");
   $("[data-door-about]").textContent = !able
-    ? "This page asks for a passkey, and this browser cannot use one. Open it in another browser or on another device."
+    ? t("adm.door.unable")
     : has
-      ? "Confirm it's you with the passkey you added for this page."
+      ? t("adm.door.confirm")
       : state.code
-        ? "This page asks for a passkey, and there is none yet. Add one on this device with your one-time code."
-        : "This page asks for a passkey, and there is none yet. To add one, first set a one-time code for the service (ADMIN_ENROL, in its README), then open this page again.";
+        ? t("adm.door.none")
+        : t("adm.door.noCode");
   $("[data-door-show]").hidden = !able || !has;
   const lost = $("[data-door-lost]");
   lost.hidden = !able || !state.code;
@@ -153,7 +159,7 @@ adding.addEventListener(
   hold($("button", adding), () =>
     passed(async () => {
       const { code, name, alone } = adding.elements;
-      if (!code.value.trim()) throw new Error("Type the one-time code first.");
+      if (!code.value.trim()) throw new Error(t("adm.door.codeFirst"));
       await addPasskey({
         person: myName,
         name: name.value,
@@ -171,7 +177,7 @@ function title(text, written = false, before = null) {
   heading.textContent = text;
   heading.classList.toggle("as-written", written);
   $("[data-face]").replaceChildren(...(before ? [before] : []));
-  document.title = `${text} - Admin - Portal Launcher`;
+  document.title = t("title.short", t("adm.title", text));
 }
 // Puts new content in a box without taking the keyboard's place away: a list that reads itself again keeps it.
 function swap(box, ...kids) {
@@ -179,10 +185,18 @@ function swap(box, ...kids) {
   box.replaceChildren(...kids.flat().filter((k) => k != null && k !== false));
   if (at) box.querySelector(`a[href="${CSS.escape(at)}"]`)?.focus({ preventScroll: true });
 }
-// a number beside a section's name in the menu, and what it counts where there is room to say
-function badge(name, n, what) {
+// a number beside a section's name in the menu, and what it counts where there is room to say: `what` has the number as
+// %1, and the rest between <b> and </b>
+function badge(name, n, what = "%1") {
   const b = $(`[data-tab="${name}"] small`);
-  if (b) b.replaceChildren(...(n ? [count(n), ...(what ? [h("span", {}, ` ${what}`)] : [])] : []));
+  if (b) b.replaceChildren(...(n ? put(what, (rest) => h("span", {}, rest), document.createTextNode(count(n))) : []));
+}
+// how the service does, in a word or two under its name in the menu, wherever somebody is
+async function tell() {
+  const [words, bad] = inShort(await health.read()),
+    b = $('[data-tab="service"] small');
+  b.textContent = words;
+  b.classList.toggle("is-bad", bad);
 }
 // The people this page has been told of, by Minecraft ID, so a line of the log can say whom it is about without
 // asking the service (asking would be a search, and a search is written down).
@@ -193,12 +207,13 @@ const meet = (list, key = "id") => {
       known.set(p[key], key === "id" ? Object.assign(known.get(p.id) ?? {}, p) : { id: p[key], ...known.get(p[key]), name: p.name });
 };
 const figures = makeFigures(call),
+  health = makeHealth(call),
   log = makeLog({ call, meet, known, note });
 // What waits for somebody in other sections, for "Needs you" on Today: functions that resolve to
 // {n, words, href, go}, such as {n: 2, words: "2 reviews were reported.", href: "#discover", go: "Read them"}.
 const waits = [];
 const ctx = {
-  ...{ call, swap, title, badge, figures, meet, known, waits, note },
+  ...{ call, swap, title, badge, figures, meet, known, waits, note, health, log },
   // something was changed or looked at: what was read before is out of date
   changed: () => {},
   mine: () => mine,
@@ -209,7 +224,7 @@ const panel = (name) => $(`[data-panel="${name}"]`);
 const sections = {
   today: today({ ...ctx, box: panel("today") }),
   people: people({ ...ctx, box: panel("people") }),
-  person: person({ ...ctx, box: panel("person"), logOf: log.about }),
+  person: person({ ...ctx, box: panel("person") }),
   profiles: profiles({ ...ctx, box: panel("profiles") }),
   statistics: statistics({ ...ctx, box: panel("statistics") }),
   discover: shelf({ ...ctx, box: panel("discover") }),
@@ -217,6 +232,20 @@ const sections = {
 };
 // one person's page belongs to People in the menu
 const UNDER = { person: "people" };
+
+// on a phone the menu is a button with the name of where you are
+const menu = $("[data-menu]"),
+  menuButton = $("[data-menu-open]");
+function openMenu(on) {
+  menu.classList.toggle("is-open", on);
+  menuButton.setAttribute("aria-expanded", String(on));
+}
+menuButton.addEventListener("click", () => openMenu(!menu.classList.contains("is-open")));
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !menu.classList.contains("is-open")) return;
+  openMenu(false);
+  menuButton.focus();
+});
 
 // ---- addresses: every section and every part of one has its own, so a reload, Back and a bookmark all work ----
 const EVERY = 30_000;
@@ -232,7 +261,7 @@ async function go({ again = false, fresh = false } = {}) {
   if (!open) return;
   const [name, ...rest] = where(),
     moved = at[0] !== name || (name === "person" && at[1] !== rest[0]),
-    t = ++turn;
+    round = ++turn;
   if (!again) note();
   at = [name, ...rest];
   for (const a of $$("[data-tab]")) {
@@ -241,30 +270,37 @@ async function go({ again = false, fresh = false } = {}) {
     else a.removeAttribute("aria-current");
     if (on && moved && !again) a.scrollIntoView({ block: "nearest", inline: "center" });
   }
+  $("[data-menu-now]").textContent = $('[data-tab][aria-current="page"] span').textContent;
+  openMenu(false);
   for (const p of $$("[data-panel]")) p.hidden = p.dataset.panel !== name;
   if (moved && !again) scrollTo(0, 0);
-  if (fresh) figures.forget();
-  const doing = sections[name].open(rest, { again }),
-    slow = again ? 0 : setTimeout(() => t === turn && stamp("Reading the latest"), 300);
+  if (fresh) {
+    figures.forget();
+    health.forget();
+  }
+  if (at[0] && (fresh || again)) tell();
+  const doing = sections[name].open(rest, { again, fresh }),
+    slow = again ? 0 : setTimeout(() => round === turn && stamp(t("adm.stamp.reading")), 300);
   // after a press in the menu, a screen reader starts at the new heading
   if (moved && !again && read) heading.focus({ preventScroll: true });
   try {
     await doing;
-    if (t === turn) stamp();
+    if (round === turn) stamp();
   } catch (e) {
     // what went wrong with the service is said at the top already; a slip in this page is for the console
     if (!e?.status) console.error(e);
-    if (t === turn) stamp("Could not be read");
+    if (round === turn) stamp(t("adm.stamp.failed"));
   }
   clearTimeout(slow);
   read = Date.now();
-  if (t === turn) later();
+  if (round === turn) later();
 }
 // when what is shown was read, or that it is being read or could not be; those two show where the time has no room
 function stamp(words) {
   const s = $("[data-stamp]");
   s.classList.toggle("is-word", !!words);
-  s.textContent = words ?? `As of ${new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
+  const now = new Date().toLocaleTimeString(region(), { hour: "numeric", minute: "2-digit" });
+  s.textContent = words ?? t("adm.stamp.at", now);
 }
 // Who is here changes by the minute: those lists read themselves again every 30 seconds, while they are in front,
 // the page can be seen and no question is open.
@@ -284,13 +320,14 @@ addEventListener("hashchange", () => {
   go();
 });
 // a name is looked for from wherever you are; the exact one opens that person
-$("[data-find]").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const typed = e.target.elements.q.value.trim();
-  if (!typed) return;
-  sections.people.find(typed);
-  if (location.hash === "#people") go();
-  else location.hash = "#people";
+finder({
+  form: $("[data-find]"),
+  known,
+  search(typed) {
+    sections.people.find(typed);
+    if (location.hash === "#people") go();
+    else location.hash = "#people";
+  },
 });
 $("[data-refresh]").addEventListener(
   "click",

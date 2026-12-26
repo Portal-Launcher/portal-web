@@ -1,4 +1,4 @@
-source: 4b413c3b
+source: ce60bfca
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -9,13 +9,13 @@ Cliquez sur votre visage en bas de la barre latérale, puis sur votre nom, pour 
 
 Pour trouver quelqu’un, ouvrez la recherche et tapez son nom Minecraft. Toute personne qui a un compte Minecraft peut être trouvée, même si elle n’a jamais utilisé Portal : vous voyez son skin et sa cape, et pouvez la demander en ami ou la suivre. Vous voyez aussi les noms, les skins et les capes qu’elle avait avant, pour autant que Portal les connaisse. Portal enregistre chaque changement qu’il voit, à partir de la première fois que quelqu’un recherche ce joueur. Tout le monde peut les voir, mais les membres de Portal peuvent masquer n’importe lequel de leurs noms ou skins. Sur ce site, votre profil se trouve sur [la page de votre compte](/account).
 
-Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs et les premières fois, et **Avis**. Les onglets vides ne sont pas affichés.
+Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs et les premières fois, et **Avis**. Les onglets vides ne sont pas affichés. Sur ce site, les heures et les premières fois ont leur propre onglet : **Statistiques**.
 
-Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses boutons et copiez le lien. Pour l’ouvrir, il faut d’abord se connecter, et on n’y voit que ce que vous montrez.
+Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses boutons et copiez le lien. Pour l’ouvrir, il faut d’abord se connecter, et on n’y voit que ce que vous montrez. Sur ce site, appuyez sur **Partager**.
 
 ## Dire qui vous êtes
 
-Appuyez sur **Modifier le profil** dans Portal, ou sur **Edit profile** (Modifier le profil) sur [la page de votre compte](/account#edit). Vous pouvez ajouter :
+Appuyez sur **Modifier le profil**, dans Portal ou sur [la page de votre compte](/account#edit). Vous pouvez ajouter :
 
 - un surnom et vos pronoms. Votre nom Minecraft est toujours affiché au-dessus
 - une description, de 300 caractères au plus
@@ -29,7 +29,7 @@ Rien de tout cela n’est obligatoire, et ce que vous laissez vide n’est pas s
 
 Un lien sur un profil est toujours un compte où son propriétaire s’est connecté : personne ne peut donc faire passer la chaîne d’un autre pour la sienne. Il n’y a rien à taper.
 
-Sous **Modifier le profil**, appuyez sur **Connecter** à côté d’un site. Il s’ouvre dans votre navigateur. Connectez-vous là-bas, vérifiez que c’est le bon compte, et il est sur votre profil. Discord peut en apporter d’autres : les comptes YouTube, Twitch, TikTok, X et autres que vous y avez reliés et que Discord a vérifiés.
+Sous **Modifier le profil**, appuyez sur **Connecter** à côté d’un site. Il s’ouvre dans votre navigateur. Connectez-vous là-bas, vérifiez que c’est le bon compte, et il est sur votre profil. Discord peut en apporter d’autres : les comptes YouTube, Twitch, TikTok, X et autres que vous y avez reliés et que Discord a vérifiés. Sur ce site, vous les associez dans **Paramètres**, sous **Comptes connectés**.
 
 - Faites glisser les comptes pour les mettre dans l’ordre, ou utilisez les flèches du clavier.
 - Désactivez-en un pour le garder connecté sans l’afficher.
@@ -39,7 +39,7 @@ Portal garde le nom et le numéro du compte, et rien qui permette de s’y conne
 
 ## Qui peut le voir
 
-Vos amis voient votre profil dès le début : tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** (**Who sees your profile** sur ce site) : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas. Vos anciens noms, vos skins et vos capes sont toujours publics, quel que soit votre choix. Vous pouvez masquer n’importe quel nom ou skin, mais pas une cape.
+Vos amis voient votre profil dès le début : tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas. Vos anciens noms, vos skins et vos capes sont toujours publics, quel que soit votre choix. Vous pouvez masquer n’importe quel nom ou skin, mais pas une cape.
 
 Ce que vous masquez est masqué partout : un ami ne peut le déduire ni d’une comparaison, ni d’un nombre, ni d’une liste d’amis en commun. Si vous supprimez votre compte Portal et revenez plus tard, Portal vous repose la question.
 
@@ -81,7 +81,7 @@ Portal enregistre chaque nouveau skin que vous portez : ceux d’avant peuvent d
 
 Vos capes viennent de Minecraft lui-même. Portez-en une une fois pendant que vous jouez avec Portal, et elle est ajoutée à votre profil. Chaque cape indique son nom et pourquoi elle a été donnée. Pour les joueurs qui n’utilisent pas Portal, on voit les capes avec lesquelles ils ont été vus.
 
-Mojang ne partage plus les anciens noms, Portal tient donc sa propre liste : il ajoute un nom quand il voit un joueur en changer. Les plus anciens peuvent manquer. Chaque nom indique le jour où le joueur l’a pris, quand Portal le connaît. Une date peut aussi être postérieure au changement. Pour masquer l’un des vôtres, cliquez sur **Masquer** à côté, dans votre **Garde-robe**. **Chercher sur NameMC** ouvre une page dans votre navigateur, et NameMC sait alors quel joueur vous avez cherché. Portal lui-même ne demande rien à NameMC.
+Mojang ne partage plus les anciens noms, Portal tient donc sa propre liste : il ajoute un nom quand il voit un joueur en changer. Les plus anciens peuvent manquer. Chaque nom indique le jour où le joueur l’a pris, quand Portal le connaît. Une date peut aussi être postérieure au changement. Les noms d’avant viennent de [Crafty](https://crafty.gg). Pour masquer l’un des vôtres, cliquez sur **Masquer** à côté, dans votre **Garde-robe**. **Chercher sur NameMC** ouvre une page dans votre navigateur, et NameMC sait alors quel joueur vous avez cherché. Portal lui-même ne demande rien à NameMC.
 
 ## Commentaires
 

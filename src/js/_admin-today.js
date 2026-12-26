@@ -2,34 +2,53 @@
 import { bars } from "./_admin-charts.js";
 import { crashes, marks, settled, sum } from "./_admin-figures.js";
 import {
-  LATE,
-  daySince,
-  eachStarts,
+  crowdIs,
+  enough,
   DAY,
+  LATE,
+  NO_NAME,
+  UNKNOWN,
+  ago,
+  card,
   change,
   count,
+  dayOnly,
+  eachStarts,
+  flow,
+  form,
   iso,
   lasting,
   long,
-  many,
   moved,
   movedShare,
+  ofAll,
   people,
   playing,
-  card,
+  range,
   say,
   share,
   short,
-  words,
+  soFar,
+  row,
 } from "./_admin-kit.js";
 import { about, failure, limits } from "./_admin-service.js";
 import { shaped } from "./_api.js";
 import { gameName, losing, rated, release as byRelease, since as reach } from "./_admin-hardware.js";
-import { h } from "./_dom.js";
+import { facts, h } from "./_dom.js";
+import { face } from "./_face.js";
+import { inShort } from "./_admin-health.js";
 import { bust } from "./_figure.js";
 import { pic } from "./_packs.js";
+import { plural, region, t } from "./_say.js";
 
-const TO = { friends: "World open to friends", ask: "World open, asks first", list: "World open to chosen friends" };
+const TO = {
+  friends: t("adm.here.world.friends"),
+  ask: t("adm.here.world.ask"),
+  list: t("adm.here.world.list"),
+};
+const IN_GAME = t("adm.here.inGame"),
+  IN_LAUNCHER = t("adm.here.inLauncher");
+export const HIDDEN = t("adm.here.hidden");
 // everybody here now, with the world they have open: those in a game first, then those who opened a world
 export async function here(call) {
   const [{ online, total }, { worlds, total: open }] = await Promise.all([
@@ -38,22 +57,38 @@ export async function here(call) {
   ]);
   const by = new Map(worlds.map((w) => [w.host, w]));
   const list = online.map((p) => ({ ...p, world: by.get(p.id) }));
-  list.sort((a, b) => (b.state === "playing") - (a.state === "playing") || !!b.world - !!a.world || a.name.localeCompare(b.name));
+  list.sort((a, b) => (b.state === "playing") - (a.state === "playing") || !!b.world - !!a.world || a.name.localeCompare(b.name, region()));
   return { online: list, worlds, total: total ?? online.length, open: open ?? worlds.length };
 }
+// the same in a list, a line for each
+export const hereRow = (p, has) => {
+  const g = p.state === "playing" ? (playing(p.game) ?? [IN_GAME]) : [IN_LAUNCHER],
+    time = lasting(p.since);
+  return row(p, {
+    words: facts(g[0], g[1] ?? ""),
+    tags: [p.hidden && HIDDEN],
+    more: (p.world && TO[p.world.audience]) || "\u00a0",
+    side: time ? t("adm.here.for", time) : t("adm.here.now"),
+    has,
+  });
+};
 export const hereCard = (p, has) => {
-  const g = p.state === "playing" ? (playing(p.game) ?? ["In a game"]) : ["In the launcher"];
+  const g = p.state === "playing" ? (playing(p.game) ?? [IN_GAME]) : [IN_LAUNCHER],
+    time = lasting(p.since);
   return card(p, {
     words: g[0],
     more: g[1],
-    tags: [p.world && TO[p.world.audience], p.hidden && "Appears offline to friends"],
-    side: `Here ${lasting(p.since)}`,
+    tags: [p.world && TO[p.world.audience], p.hidden && HIDDEN],
+    side: time ? t("adm.here.for", time) : t("adm.here.now"),
     has,
   });
 };
 // everybody who is here, side by side in Portal's own valley: those in a game first, as many as there is room for
-const CROWD = 7;
-function crowd(list) {
+const clockOnly = (ms) => new Date(ms).toLocaleTimeString(region(), { hour: "numeric", minute: "2-digit" });
+const FULL = 500,
+  CROWD = 7,
+  HERE = 7;
+export function crowd(list) {
   return h(
     "div",
     { class: "crowd__all" },
@@ -64,7 +99,7 @@ function crowd(list) {
         {
           class: "crowd__one",
           href: `#person/${p.id}`,
-          title: p.state === "playing" ? `${p.name}: ${g ? g[0] : "in a game"}` : `${p.name}: in the launcher`,
+          title: p.state !== "playing" ? t("adm.crowd.launcher", p.name) : g ? t("adm.colon", p.name, g[0]) : t("adm.crowd.game", p.name),
         },
         bust(p),
         h("span", { class: "as-written" }, p.name),
@@ -75,130 +110,225 @@ function crowd(list) {
 
 const VERDICT = (way) =>
   way > 0
-    ? ["Crashing more than before", "is-bad"]
+    ? [t("adm.release.worse"), "is-bad"]
     : way < 0
-      ? ["Crashing less so far", ""]
-      : [way ? "No clear difference yet" : "About the same as before", ""];
+      ? [t("adm.release.better"), ""]
+      : [way ? t("adm.release.unclear") : t("adm.release.same"), ""];
+const VISIT = "portal-admin-visit";
+const lost = (rate, game, since) => t("adm.todo.lost", rate, game, since);
 
-export function today({ call, box, swap, title, figures, waits, badge }) {
-  const saying = h("p", { class: "crowd__say" }),
-    lot = h("div", { class: "crowd__lot" }),
-    front = h(
-      "section",
-      { class: "crowd", "aria-label": "Online now" },
-      h(
-        "div",
-        { class: "crowd__back", "aria-hidden": "true" },
-        pic(`/valley/dusk.avif?v=${FILES.valley?.["dusk.avif"] ?? ""}`, "", { eager: true }),
-      ),
-      h("div", { class: "crowd__words" }, saying),
-      lot,
-    ),
-    needs = h("div", { class: "needs" }),
-    release = h("section", { class: "card release", hidden: true }),
-    month = h("section", { class: "bit" });
-  let o = null,
-    asked = 0;
-  let stood = "";
-  box.append(front, h("div", { class: "today" }, h("div", {}, needs), release), month);
+// What Today opens with: one sentence, four numbers, what waits for somebody, and who is here.
+export function today({ call, box, swap, title, figures, waits, badge, health, log, meet }) {
+  const saying = h("p", { class: "now" }),
+    strip = h("ul", { class: "stats4", "aria-label": t("adm.today.numbers") }),
+    needs = h("section", { class: "box", "aria-label": t("adm.todo.title") }),
+    around = h("section", { class: "box", "aria-label": t("adm.crowd.label") }),
+    month = h("section", { class: "bit" }),
+    release = h("section", { class: "bit release", hidden: true }),
+    fresh = h("section", { class: "bit", hidden: true }),
+    done = h("section", { class: "bit", hidden: true });
+  box.append(saying, h("div", { class: "today" }, strip, needs, around), month, h("div", { class: "thirds" }, release, fresh, done));
+  let asked = 0,
+    stood = "";
 
   async function live() {
-    const [over, now, days] = await Promise.all([
-      call("/admin/overview"),
-      here(call),
-      figures.daily(62).then(
-        (d) => new Map(d.days.filter((r) => r.metric === "active").map((r) => [r.day, r.n])),
-        () => null,
-      ),
-    ]);
-    o = over;
-    const inGame = now.total <= now.online.length ? now.online.filter((p) => p.state === "playing").length : o.playing;
-    const n = now.total,
-      words = !n
-        ? "Nobody is online right now"
+    const [now, state] = await Promise.all([here(call), health.read()]);
+    meet(now.online);
+    const inGame = now.total <= now.online.length ? now.online.filter((p) => p.state === "playing").length : (state.over?.playing ?? 0),
+      n = now.total,
+      who = !n
+        ? t("adm.today.nobody")
         : inGame === n
-          ? n === 1
-            ? "is playing"
-            : "are playing"
-          : `${n === 1 ? "is" : "are"} here${inGame ? `, ${count(inGame)} playing` : ""}`;
-    swap(
-      saying,
-      h("strong", {}, n ? h("b", {}, count(n)) : null, n ? ` ${n === 1 ? "person" : "people"} ${words}` : words),
-      days &&
-        h(
-          "span",
-          {},
-          `${people(days.get(iso(Date.now())) ?? 0)} opened Portal ${daySince() ? `since ${daySince()}` : "so far today"}, ${count(days.get(iso(Date.now() - DAY)) ?? 0)} in the day before that.`,
-        ),
-      n ? h("a", { class: "btn btn--sm", href: "#people/online" }, "See who is online") : null,
-    );
-    badge("people", now.total, "online");
+          ? plural("adm.today.playing", n)
+          : inGame
+            ? t(plural("adm.today.some", n), null, count(inGame))
+            : plural("adm.today.here", n),
+      [, bad] = inShort(state);
+    const service = !bad ? t("adm.today.fine") : h("a", { class: "link is-bad", href: "#service" }, t("adm.today.look"));
+    swap(saying, ...flow(document.createTextNode(who), service));
+    badge("people", n, t("adm.menu.online"));
     // the same people as half a minute ago stay as they are, instead of being drawn again
     const all = now.online
-      .slice(0, CROWD)
-      .map((p) => p.id + p.state)
+      .slice(0, HERE)
+      .map((p) => p.id + p.state + (lasting(p.since) ?? ""))
       .join();
-    if (all !== stood) lot.replaceChildren(crowd(now.online));
+    if (all === stood && around.children.length) return;
     stood = all;
+    swap(
+      around,
+      h("h2", {}, t("adm.crowd.label")),
+      n
+        ? h(
+            "ul",
+            { class: "nows" },
+            now.online.slice(0, HERE).map((p) => {
+              const g = p.state === "playing" ? (playing(p.game) ?? [IN_GAME]) : null;
+              return h(
+                "li",
+                {},
+                h(
+                  "a",
+                  { class: "nows__one", href: `#person/${p.id}` },
+                  bust(p),
+                  h(
+                    "span",
+                    { class: "nows__say" },
+                    h("strong", { class: "as-written" }, p.name || NO_NAME),
+                    h("span", { class: "as-written" }, g ? g[0] : IN_LAUNCHER),
+                  ),
+                  h("small", {}, lasting(p.since) ?? t("adm.here.just")),
+                ),
+              );
+            }),
+          )
+        : h("p", { class: "box__none" }, t("adm.crowd.none")),
+      n > HERE ? h("a", { class: "link", href: "#people/online" }, t("adm.showAll", count(n))) : null,
+      n && n <= HERE ? h("a", { class: "link", href: "#people/online" }, t("adm.crowd.who")) : null,
+    );
   }
+
+  /* Four numbers, each with the days it is about. A day that is not over is never held against a whole one: beside it
+     stands what the same weekday came to, from the last four of them, and nothing while there are fewer. */
+  async function numbers() {
+    const quiet = (p) => p.catch(() => null),
+      [d, f] = await Promise.all([quiet(figures.daily(62)), quiet(figures.span(7))]);
+    if (f) crowdIs(f.now.activeMonth);
+    const cell = (name, value, more) =>
+      h(
+        "li",
+        {},
+        h("span", { class: "stats4__name" }, name),
+        h("strong", {}, value ?? UNKNOWN),
+        more ? h("span", { class: "stats4__more" }, more) : null,
+      );
+    const of = (metric) => new Map((d?.days ?? []).filter((r) => r.metric === metric).map((r) => [r.day, r.n])),
+      day = (back) => iso(Date.now() - back * DAY),
+      active = of("active"),
+      joined = of("new"),
+      same = [7, 14, 21, 28].map((back) => active.get(day(back))),
+      usual = same.every((n) => n != null)
+        ? sum(
+            same.map((n) => ({ n })),
+            "n",
+          ) / 4
+        : null,
+      week = (from) =>
+        sum(
+          Array.from({ length: 7 }, (_, i) => ({ n: joined.get(day(from + i)) ?? 0 })),
+          "n",
+        ),
+      [news, before] = [week(0), week(7)],
+      against = (way, was) => (way != null ? was : null);
+    const span = f && range(f.from, f.to),
+      games = f && sum(f.days, "plays"),
+      gamesWere = f?.before && sum(f.before, "plays"),
+      c = f && crashes(f.days),
+      cWas = f?.before && crashes(f.before);
+    swap(
+      strip,
+      cell(
+        // the day the numbers go by begins at midnight UTC, which is another time on most clocks
+        t("adm.today.opened", clockOnly(new Date().setUTCHours(0, 0, 0, 0))),
+        d && count(active.get(day(0)) ?? 0),
+        usual != null && t("adm.today.usual", count(usual)),
+      ),
+      cell(t("adm.today.new"), d && count(news), d && against(moved(news, before), change(moved(news, before), count(before)))),
+      cell(
+        f ? t("adm.today.games", span) : t("adm.col.games"),
+        f && count(games),
+        gamesWere != null && against(moved(games, gamesWere), change(moved(games, gamesWere), count(gamesWere))),
+      ),
+      cell(
+        f ? t("adm.today.crashed", span) : t("adm.release.crashedShort"),
+        f && (c.of ? share(c.n, c.of) : t("adm.release.none")),
+        c?.of >= 50 && cWas?.of >= 50
+          ? against(
+              movedShare(c.n, c.of, cWas.n, cWas.of),
+              change(movedShare(c.n, c.of, cWas.n, cWas.of), share(cWas.n, cWas.of), { better: -1 }),
+            )
+          : null,
+      ),
+    );
+  }
+
   // What somebody has to look at, the most pressing first. Each line says what it means and goes where it is dealt with.
   async function wants() {
     const quiet = (p) => p.catch(() => null);
-    const [trouble, relay, agent, door, s, ...others] = await Promise.all([
-      quiet(call("/admin/trouble")),
-      quiet(call("/admin/relay")),
-      quiet(call("/admin/stats-agent")),
-      quiet(call("/admin/door")),
+    const [{ over, trouble, relay, agent, door, failed, nightly }, s, ...others] = await Promise.all([
+      health.read(),
       // as few days as it gives, which is this month mostly: a version that was put right leaves the list by itself
       quiet(figures.stats(7)),
       ...waits.map((w) => quiet(w())),
     ]);
     const list = [],
-      since = Date.now() - DAY,
-      late = (trouble?.trouble ?? []).filter((t) => (t.last ?? t.hour) >= since),
-      failed = late.filter((t) => t.kind !== "nightly"),
-      n = sum(failed, "n");
-    for (const t of late.filter((t) => t.kind === "nightly"))
-      list.push([`${failure(t)} failed in the nightly run.`, "#service", "See what failed"]);
-    list.push(...limits(o?.pace).map((words) => [words, "#service", "See the limits"]));
-    if (n)
-      list.push([
-        `${many(n, "request")} failed in the last 24 hours, most often about ${about([...failed].sort((a, b) => b.n - a.n)[0].what)}.`,
-        "#service",
-        "See what failed",
-      ]);
-    list.push(...others.filter((w) => w?.n).map((w) => [w.words, w.href, w.go ?? "Look"]));
-    if (relay && !relay.on)
-      list.push(["The relay is off. Friends whose networks block a direct connection can't join each other.", "#service", "Switches"]);
-    if (agent && !agent.on) list.push(["Counting inside the game is off.", "#service", "Switches"]);
-    else if (agent && s)
-      for (const r of losing(s, agent.off))
-        list.push([
-          `Only ${rated(r)} of games on servers in ${gameName(r.key)} kept their count of blocks and mobs, ${reach(s)}.`,
-          "#service",
-          "Switches",
-        ]);
-    if (door?.on && door.keys.length === 1)
-      list.push(["This page has one passkey. Add a second, so a lost device doesn't lock you out.", "#service/passkeys", "Add one"]);
-    if (!trouble) list.push(["The list of failures could not be read just now.", "#service", "Try there"]);
-    badge("today", list.length);
+      n = sum(failed, "n"),
+      WHAT = t("adm.todo.failed.go"),
+      SWITCHES = t("adm.todo.switches");
+    for (const one of nightly) list.push([t("adm.todo.nightly", failure(one)), "#service", WHAT]);
+    list.push(...limits(over?.pace).map((words) => [words, "#service", t("adm.todo.limits")]));
+    if (n) {
+      const most = [...failed].sort((a, b) => b.n - a.n)[0].what,
+        words = plural("adm.todo.failed", n);
+      list.push([t(words, null, about(most)), "#service", WHAT]);
+    }
+    list.push(...others.filter((w) => w?.n).map((w) => [w.words, w.href, w.go ?? t("adm.todo.look")]));
+    if (relay && !relay.on) list.push([t("adm.todo.relay"), "#service", SWITCHES]);
+    if (agent && !agent.on) list.push([t("adm.todo.counting"), "#service", SWITCHES]);
+    else if (agent && s) for (const r of losing(s, agent.off)) list.push([lost(rated(r), gameName(r.key), reach(s)), "#service", SWITCHES]);
+    if (door?.on && door.keys.length === 1) list.push([t("adm.todo.passkey"), "#service/passkeys", t("adm.todo.passkey.go")]);
+    if (!trouble) list.push([t("adm.todo.unread"), "#service", t("adm.todo.unread.go")]);
     swap(
       needs,
-      ...(list.length
-        ? [
+      h("h2", {}, t("adm.todo.title")),
+      list.length
+        ? h(
+            "ul",
+            { class: "todo" },
+            list.map(([words, href, go]) => h("li", {}, h("a", { class: "todo__one", href }, h("span", {}, words), h("b", {}, go)))),
+          )
+        : h("p", { class: "box__none" }, t("adm.todo.none")),
+    );
+  }
+
+  // Who joined lately, and how many since this browser was here before.
+  async function joinedLately() {
+    const { users } = await call("/admin/users?q=");
+    meet(users);
+    const list = users.filter((u) => u.created > Date.now() - 30 * DAY).sort((a, b) => b.created - a.created),
+      since = list.filter((u) => u.created > before).length;
+    // the service gives those who were here last: once there are more than it sends, somebody new may be missing
+    fresh.hidden = !list.length || users.length >= FULL;
+    swap(
+      fresh,
+      h("h2", {}, t("adm.fresh.title")),
+      before && since ? h("p", { class: "bit__about" }, t(plural("adm.fresh.since", since), null, ago(before))) : null,
+      h(
+        "ul",
+        { class: "fresh" },
+        list
+          .slice(0, 6)
+          .map((u) =>
             h(
-              "section",
-              { class: "card" },
-              h("h2", {}, "To do"),
+              "li",
+              {},
               h(
-                "ul",
-                {},
-                list.map(([words, href, go]) => h("li", {}, h("span", {}, words), h("a", { class: "link", href }, go))),
+                "a",
+                { class: "fresh__one", href: `#person/${u.id}` },
+                face(u, "s"),
+                h("strong", { class: "as-written" }, u.name),
+                h("small", {}, dayOnly(u.created)),
               ),
             ),
-          ]
-        : [h("p", { class: "needs__none" }, "Nothing to do right now.")]),
+          ),
+      ),
+      h("a", { class: "link", href: "#people/new" }, t("adm.people.new")),
     );
+  }
+  async function doneLately() {
+    const out = h("div", {}),
+      any = await log.latest(out, 5);
+    done.hidden = !any;
+    swap(done, h("h2", {}, t("adm.done.title")), out, h("a", { class: "link", href: "#service/log" }, t("adm.done.all")));
   }
   // The newest release: who is on it, and whether games crash more since it came out than in as many days before. The
   // service does not say which launcher a crashed game was started from, so these are everybody's games, and say so.
@@ -217,13 +347,12 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       out = Math.floor((Date.now() - r.at) / DAY);
     const rows = [
       [
-        "Who has it",
-        !last || last < r.day ? "Counted tomorrow" : `${share(its, all)}`,
-        last >= r.day &&
-          (all < 50 ? `of those who opened Portal on ${short(last)}` : `of ${count(all)} who opened Portal on ${short(last)}`),
+        t("adm.release.who"),
+        !last || last < r.day ? t("adm.release.tomorrow") : share(its, all),
+        last >= r.day && (!enough(all) ? t("adm.release.ofThose", short(last)) : t("adm.release.ofAll", count(all), short(last))),
       ],
     ];
-    let verdict = ["Too early to tell", ""];
+    let verdict = [t("adm.release.early"), ""];
     // from the starts of each release, once the service counts them; until then from everybody's games
     const own = await figures.stats(Math.max(31, Math.min(62, n * 2 + 3))).then(
       (s) => byRelease(s, r.version),
@@ -232,7 +361,7 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
     // without a release to compare it with, everybody's games before and after say more
     const capped = !!own?.was;
     if (capped) {
-      const line = (v) => [`Went wrong with ${v.key}`, rated(v), `of ${count(v.starts)} starts by ${people(v.people)}`];
+      const line = (v) => [t("adm.release.wrong", v.key), rated(v), t("adm.release.starts", count(v.starts), people(v.people))];
       rows.push(line(own.now), line(own.was));
       verdict = VERDICT(own.way);
     } else if (n > 0) {
@@ -245,28 +374,28 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
         before = crashes(s.days.filter((d) => d.day >= from && d.day < start)),
         way = movedShare(since.n, since.of, before.n, before.of);
       rows.push([
-        `Games crashed ${start === end ? `on ${short(end)}` : `${short(start)} to ${short(end)}`}`,
-        since.of ? share(since.n, since.of) : "None counted yet",
-        since.of >= 50 ? `${count(since.n)} of ${count(since.of)}, any version` : since.of ? "on any version" : null,
+        start === end ? t("adm.release.crashedOn", short(end)) : t("adm.release.crashed", range(start, end)),
+        since.of ? share(since.n, since.of) : t("adm.release.none"),
+        enough(since.of) ? t("adm.release.anyOf", ofAll(since.n, since.of)) : since.of ? t("adm.release.any") : null,
       ]);
       if (before.of)
         rows.push([
-          k === 1 ? "The day before" : `The ${k} days before`,
+          k === 1 ? t("adm.release.dayBefore") : plural("adm.release.before", k),
           share(before.n, before.of),
-          before.of >= 50 && `${count(before.n)} of ${count(before.of)}`,
+          enough(before.of) && ofAll(before.n, before.of),
         ]);
       if (since.of >= 50 && before.of >= 50) verdict = VERDICT(way);
     }
     release.hidden = false;
     swap(
       release,
-      h("p", { class: "release__out" }, out < 1 ? "Out today" : `Out ${many(out, "day")}`),
-      h("h2", { class: "release__v" }, r.version),
+      h("h2", {}, t("adm.release.title")),
+      h("p", { class: "release__v" }, r.version, h("small", {}, out < 1 ? t("adm.release.today") : plural("adm.release.out", out))),
       all && last >= r.day ? h("div", { class: "meter", "aria-hidden": "true" }, h("i", { style: `width:${(its / all) * 100}%` })) : null,
       h("dl", {}, ...rows.map(([k, v, more]) => h("div", {}, h("dt", {}, k), h("dd", {}, v, more && h("small", {}, more))))),
       h("p", { class: `release__say ${verdict[1]}` }, verdict[0]),
-      h("p", { class: "release__late" }, `${capped ? "Up to 20 starts count for each person. " : ""}${LATE}`),
-      h("a", { class: "link", href: "#statistics/crashes" }, "All crashes"),
+      h("p", { class: "release__late" }, flow(capped && t("adm.hw.capped"), LATE)),
+      h("a", { class: "link", href: "#statistics/crashes" }, t("adm.release.all")),
     );
   }
   async function thirty() {
@@ -281,13 +410,14 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
       a = sum(full, "n"),
       b = sum(before, "n");
     month.replaceChildren(
-      h("h2", {}, "The last 30 days"),
+      h("h2", {}, t("adm.month.title")),
       h(
         "p",
         { class: "bit__about" },
-        ...say`About ${people(a / full.length)} opened Portal each day, `,
-        change(moved(a, b), count(b / 30)),
-        `. ${eachStarts()}`,
+        flow(
+          say(plural("adm.month.about", form(a / full.length)), count(a / full.length), change(moved(a, b), count(b / 30))),
+          eachStarts(),
+        ),
       ),
       bars(
         shown.map((d) => ({
@@ -295,23 +425,32 @@ export function today({ call, box, swap, title, figures, waits, badge }) {
           long: long(d.day),
           value: d.n,
           open: d.day === now,
-          text: d.day === now ? `${people(d.n)} so far` : people(d.n),
+          text: d.day === now ? soFar(people(d.n)) : people(d.n),
         })),
-        { caption: "People who opened Portal", marks: marks(releases, shown) },
+        { caption: t("adm.stats.openedBy"), marks: marks(releases, shown) },
       ),
-      h("a", { class: "link", href: "#statistics/players" }, "More about players"),
+      h("a", { class: "link", href: "#statistics/players" }, t("adm.month.more")),
     );
   }
+  // when this browser had this page open before; a reload within the hour is the same visit
+  let before = 0;
+  try {
+    const seen = Number(localStorage.getItem(VISIT)) || 0,
+      mine = Number(sessionStorage.getItem(VISIT));
+    before = mine || (Date.now() - seen > 36e5 ? seen : 0);
+    if (before) sessionStorage.setItem(VISIT, String(before));
+    localStorage.setItem(VISIT, String(Date.now()));
+  } catch {}
   return {
     live: true,
     async open(_, { again } = {}) {
-      title("Today");
+      title(t("adm.tab.today"));
       await live();
       // what needs somebody and how the release does are read again every five minutes, the rest when asked for; each
       // on its own, so one that can't be read leaves the others standing
       if (again && Date.now() - asked < 5 * 60_000) return;
       asked = Date.now();
-      await Promise.allSettled([wants(), newest(), ...(again ? [] : [thirty()])]);
+      await Promise.allSettled([wants(), numbers(), newest(), ...(again ? [] : [thirty(), joinedLately(), doneLately()])]);
     },
   };
 }

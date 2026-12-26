@@ -3,6 +3,7 @@ import award from "../icons/award.svg";
 import x from "../icons/x.svg";
 import { h, icon } from "./_dom.js";
 import { badgeOf, dayOf } from "./_life.js";
+import { at, t } from "./_say.js";
 import { turner } from "./_turn.js";
 
 /** The picture of a badge, or a plain mark for one this page does not know yet. */
@@ -52,10 +53,25 @@ export const thing = (badge) => {
   const about = badgeOf(badge.id, badge.n),
     b = h(
       "button",
-      { class: "thing", type: "button", title: about.name, "aria-label": `${about.name}: look closer` },
+      { class: "thing", type: "button", title: about.name, "aria-label": t("acc.badge.look", about.name) },
       art(badge.id, 64, "", badge.n),
     );
   b.addEventListener("click", () => close(badge, b));
+  return b;
+};
+
+// a badge of one day says its year, the others the day they came
+const since = (one, about) => (one.id === "christmas" ? String(new Date(one.at).getFullYear()) : about.since(dayOf(one.at)));
+/** In a list: what it is for and since when, beside it. */
+export const badge = (one) => {
+  const about = badgeOf(one.id, one.n),
+    b = h(
+      "button",
+      { class: "bdg", type: "button" },
+      art(one.id, 52, "", one.n),
+      h("span", {}, h("strong", {}, about.name), h("small", {}, about.says), one.at ? h("small", {}, since(one, about)) : null),
+    );
+  b.addEventListener("click", () => close(one, b));
   return b;
 };
 
@@ -69,7 +85,7 @@ function close(badge, back) {
         shown.replaceChildren();
         shown.tabIndex = 0;
         shown.setAttribute("role", "img");
-        shown.setAttribute("aria-label", `${about.name}. Left and Right turn it.`);
+        shown.setAttribute("aria-label", t("acc.badge.turn", about.name));
         turning.spin();
       },
       () => {},
@@ -80,14 +96,14 @@ function close(badge, back) {
     { class: "ask closer", "aria-labelledby": "closer-h" },
     h(
       "button",
-      { class: "btn btn--ghost btn--icon closer__x", type: "button", "aria-label": "Close", onclick: () => box.close() },
+      { class: "btn btn--ghost btn--icon closer__x", type: "button", "aria-label": t("acc.c.close"), onclick: () => box.close() },
       icon(x),
     ),
     shown,
     h("h2", { id: "closer-h" }, about.name),
     h("p", {}, about.says),
-    badge.at ? h("p", { class: "closer__since" }, about.since(dayOf(badge.at))) : null,
-    h("p", {}, h("a", { class: "link", href: `/help/badges${about.known ? "#" + badge.id : ""}` }, "See every badge")),
+    badge.at ? h("p", { class: "closer__since" }, since(badge, about)) : null,
+    h("p", {}, h("a", { class: "link", href: `${at("/help/badges")}${about.known ? "#" + badge.id : ""}` }, t("acc.badge.all"))),
   );
   box.addEventListener("click", (e) => e.target === box && box.close());
   box.addEventListener("close", () => {

@@ -6,7 +6,7 @@ description: Receba num arquivo só tudo o que o Portal guarda sobre a sua conta
 keywords: excluir conta, apagar conta, encerrar conta, remover meus dados, apagar meus dados, baixar meus dados, exportar meus dados, solicitação de dados, lgpd, gdpr, direito ao esquecimento, excluir estatísticas, o que fica guardado
 needs: accounts
 ---
-Tudo aqui fica na [página da sua conta](/account#data), em **Your data** (Seus dados) e **Delete account** (Excluir a conta). Você precisa estar com login no site: veja [Sua conta do Portal](/help/portal-account#sign-in-to-the-website).
+Tudo aqui fica na [página da sua conta](/account#data), em **Seus dados** e **Excluir conta**. Você precisa estar com login no site: veja [Sua conta do Portal](/help/portal-account#sign-in-to-the-website).
 
 ## Ver o que fica guardado
 
@@ -14,7 +14,7 @@ A [página de privacidade](/privacy) lista o que o serviço de contas guarda, e 
 
 ## Baixar seus dados
 
-Aperte **Download my data** (Baixar meus dados). Seu navegador salva um arquivo com tudo o que o Portal guarda sobre você.
+Aperte **Baixar meus dados**. Seu navegador salva um arquivo com tudo o que o Portal guarda sobre você.
 
 Nada muda quando você faz isso. Você pode baixar quantas vezes quiser.
 
@@ -22,18 +22,18 @@ Nada muda quando você faz isso. Você pode baixar quantas vezes quiser.
 
 Você pode excluir as suas estatísticas sem excluir a conta.
 
-1. Abra a [página da sua conta](/account) e vá até **Your data** (Seus dados).
-2. Aperte **Delete my statistics** (Excluir minhas estatísticas).
+1. Abra a [página da sua conta](/account) e vá até **Seus dados**.
+2. Aperte **Excluir minhas estatísticas**.
 
-Todos os anos registrados até agora são removidos, junto com os dias em que você jogou e as somas de onde saíram os totais, e isso não pode ser desfeito. Para também parar de registrar novos, desligue **Play statistics** (Estatísticas de jogo) em **Privacy** (Privacidade). Veja [Estatísticas de jogo](/help/play-statistics).{{#release.asksHelp}}
+Todos os anos registrados até agora são removidos, junto com os dias em que você jogou e as somas de onde saíram os totais, e isso não pode ser desfeito. Para também parar de registrar novos, desligue **Estatísticas de jogo** em **Privacidade**. Veja [Estatísticas de jogo](/help/play-statistics).{{#release.asksHelp}}
 
-Isso também remove o que você enviou para ajudar a melhorar o Portal. Enquanto essa opção continuar ligada, o seu launcher envia de novo, pouco depois, que tipo de PC você tem. Para remover só isso, desligue **Help make Portal better** (Ajudar a melhorar o Portal) na página da sua conta: o que foi enviado é excluído na hora.{{/release.asksHelp}}
+Isso também remove o que você enviou para ajudar a melhorar o Portal. Enquanto essa opção continuar ligada, o seu launcher envia de novo, pouco depois, que tipo de PC você tem. Para remover só isso, desligue **Ajudar a melhorar o Portal** na página da sua conta: o que foi enviado é excluído na hora.{{/release.asksHelp}}
 
 ## Excluir sua conta
 
-1. Na página da sua conta, em **Delete account** (Excluir conta), aperte **Delete my account** (Excluir minha conta).
+1. Na página da sua conta, em **Excluir conta**, aperte **Excluir minha conta**.
 2. Leia o que aparece. Digite seu nome do Minecraft para confirmar.
-3. Aperte **Delete my account** mais uma vez.
+3. Aperte **Excluir minha conta** mais uma vez.
 
 Isso remove seus amigos, seu perfil, suas avaliações, suas coleções, suas configurações sincronizadas e suas estatísticas, em todos os lugares, de uma vez. Não pode ser desfeito.
 
@@ -49,8 +49,8 @@ Isso remove seus amigos, seu perfil, suas avaliações, suas coleções, suas co
 
 Talvez você não precise excluir nada:
 
-- Para não ser mais visto pelos amigos, desligue **Show friends what I'm doing** (Mostrar aos amigos o que estou fazendo).
-- Para parar as solicitações, desligue **Friend requests** (Solicitações de amizade).
-- Para encerrar um login num PC que você não usa mais, use **Where you're signed in** (Onde você está com login).
+- Para não ser mais visto pelos amigos, desligue **Mostrar aos amigos o que estou fazendo**.
+- Para parar as solicitações, desligue **Solicitações de amizade**.
+- Para encerrar um login num PC que você não usa mais, use **Onde você está conectado**.
 
 As três coisas ficam na página da sua conta. [Sua conta do Portal](/help/portal-account) explica cada uma.

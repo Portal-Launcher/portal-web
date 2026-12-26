@@ -1,4 +1,4 @@
-source: 4b413c3b
+source: ce60bfca
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, os comentários, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -9,13 +9,13 @@ Clique no rosto do seu personagem, na parte de baixo da barra lateral, e depois 
 
 Para encontrar alguém, abra a pesquisa e digite o nome da pessoa no Minecraft. Dá para encontrar qualquer pessoa com uma conta do Minecraft, mesmo que ela nunca tenha usado o Portal: você vê a skin e a capa dela, e pode pedir amizade ou segui-la. Você também vê os nomes, as skins e as capas que ela já teve, até onde o Portal sabe. O Portal salva cada mudança que vê, a partir da primeira vez que alguém procura aquele jogador. Todos podem ver isso, mas quem usa o Portal pode ocultar qualquer nome ou skin seu. Neste site, o seu próprio perfil fica na [página da sua conta](/account).
 
-Um perfil tem até quatro abas: **Visão geral**, **Guarda-roupa**, com as skins e capas da pessoa, **Jogado**, com os packs e os primeiros feitos dela, e **Avaliações**. Abas vazias não aparecem.
+Um perfil tem até quatro abas: **Visão geral**, **Guarda-roupa**, com as skins e capas da pessoa, **Jogado**, com os packs e os primeiros feitos dela, e **Avaliações**. Abas vazias não aparecem. Neste site, as horas e os primeiros feitos têm uma aba própria: **Estatísticas**.
 
-Para mandar o seu perfil a alguém, abra o menu ao lado dos botões dele e copie o link. Quem abrir o link faz login primeiro e vê só o que você mostra a essa pessoa.
+Para mandar o seu perfil a alguém, abra o menu ao lado dos botões dele e copie o link. Quem abrir o link faz login primeiro e vê só o que você mostra a essa pessoa. Neste site, aperte **Compartilhar**.
 
 ## Diga quem você é
 
-Aperte **Editar perfil** no Portal, ou **Edit profile** na [página da sua conta](/account#edit). Você pode acrescentar:
+Aperte **Editar perfil** no Portal ou na [página da sua conta](/account#edit). Você pode acrescentar:
 
 - um apelido e os seus pronomes. O seu nome do Minecraft sempre aparece acima dele
 - uma descrição, com até 300 caracteres
@@ -29,7 +29,7 @@ Tudo isso é opcional, e o que você deixa vazio não aparece na sua página. Ou
 
 Um link em um perfil é sempre uma conta em que o dono entrou, então ninguém pode fingir que o canal de outra pessoa é seu. Não há nada para digitar.
 
-Em **Editar perfil**, aperte **Conectar** ao lado de um site. Ele abre no seu navegador. Entre lá, confira se é a conta certa, e ela já está no seu perfil. O Discord pode trazer mais: as contas do YouTube, Twitch, TikTok, X e outras que você conectou a ele e que o Discord verificou.
+Em **Editar perfil**, aperte **Conectar** ao lado de um site. Ele abre no seu navegador. Entre lá, confira se é a conta certa, e ela já está no seu perfil. O Discord pode trazer mais: as contas do YouTube, Twitch, TikTok, X e outras que você conectou a ele e que o Discord verificou. Neste site, você as conecta em **Configurações**, em **Contas conectadas**.
 
 - Arraste as contas para colocá-las em ordem, ou use as setas do teclado.
 - Desligue uma para deixá-la conectada sem mostrar.
@@ -39,7 +39,7 @@ O Portal guarda o nome e o número da conta, e nada que permita entrar nela. Se 
 
 ## Quem pode ver
 
-Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil** (no site, **Who sees your profile**): todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha. Você pode ocultar qualquer nome ou skin, mas não uma capa.
+Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil**: todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha. Você pode ocultar qualquer nome ou skin, mas não uma capa.
 
 O que você esconde fica escondido em todo lugar: um amigo não consegue descobrir por uma comparação, por uma contagem nem por uma lista de amigos em comum. Se você excluir a sua conta do Portal e voltar mais tarde, o Portal pergunta de novo.
 
@@ -81,7 +81,7 @@ O Portal salva cada skin nova que você usa, então as de antes podem faltar. **
 
 As suas capas vêm do próprio Minecraft. Use uma delas uma vez enquanto joga com o Portal, e ela é adicionada ao seu perfil. Cada capa diz como se chama e por que foi dada. De quem não usa o Portal, aparecem as capas com que a pessoa já foi vista.
 
-A Mojang não divulga mais os nomes antigos, então o Portal mantém a própria lista: ele adiciona um nome quando vê um jogador mudá-lo. Os mais antigos podem faltar. Cada nome traz o dia em que o jogador passou a usá-lo, quando o Portal sabe. Uma data também pode ser posterior à mudança. Para ocultar um dos seus, clique em **Ocultar** ao lado dele, no seu **Guarda-roupa**. **Procurar no NameMC** abre uma página no seu navegador, e aí o NameMC fica sabendo qual jogador você procurou. O Portal em si não pergunta nada ao NameMC.
+A Mojang não divulga mais os nomes antigos, então o Portal mantém a própria lista: ele adiciona um nome quando vê um jogador mudá-lo. Os mais antigos podem faltar. Cada nome traz o dia em que o jogador passou a usá-lo, quando o Portal sabe. Uma data também pode ser posterior à mudança. Os nomes de antes vêm do [Crafty](https://crafty.gg). Para ocultar um dos seus, clique em **Ocultar** ao lado dele, no seu **Guarda-roupa**. **Procurar no NameMC** abre uma página no seu navegador, e aí o NameMC fica sabendo qual jogador você procurou. O Portal em si não pergunta nada ao NameMC.
 
 ## Comentários
 
