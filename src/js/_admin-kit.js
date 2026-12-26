@@ -14,7 +14,8 @@ const DAYS = { day: "numeric", month: "short", timeZone: "UTC" };
 export const short = (day) => dated(at(day).toLocaleDateString(region(), DAYS));
 /** "Dec 21 – 27", from one day to another, as the language writes it. */
 export const range = (from, to, how = DAYS) => dated(new Intl.DateTimeFormat(region(), how).formatRange(at(from), at(to)));
-export const long = (day) => dated(at(day).toLocaleDateString(region(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }));
+export const long = (day) =>
+  dated(at(day).toLocaleDateString(region(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }));
 export const date = (ms) => dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric" }));
 // the same without the year while it is this one, where there is little room
 export const dayOnly = (ms) =>

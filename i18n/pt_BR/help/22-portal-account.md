@@ -1,4 +1,4 @@
-source: 62d849a4
+source: 176f42d2
 title: Sua conta do Portal
 seo: Sua conta do Portal Launcher: privacidade e dispositivos
 section: Contas e amigos
@@ -33,7 +33,7 @@ A [sua conta](/account) tem tudo num só lugar.
 |---|---|
 | **Amigos** | Seus amigos, as solicitações esperando por você e as solicitações que você enviou. Veja [Solicitações de amizade e privacidade](/help/portal-friends). |
 | **Privacidade** | As opções descritas abaixo. |
-| **Modrinth** | Se uma conta do Modrinth está conectada. |
+| **Contas conectadas** | As contas do seu perfil, como Discord ou YouTube, e a sua conta do Modrinth. |
 | **Onde você está conectado** | Todos os launchers e navegadores logados na sua conta. |
 | **Seus dados** | Baixar tudo o que o Portal guarda sobre você. Para excluir a conta, use **Excluir conta**, logo abaixo. Veja [Baixar ou excluir os dados da sua conta](/help/account-data). |
 

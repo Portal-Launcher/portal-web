@@ -1,4 +1,4 @@
-source: 62d849a4
+source: 176f42d2
 title: Votre compte Portal
 seo: Compte Portal Launcher : confidentialité et appareils
 section: Comptes et amis
@@ -33,7 +33,7 @@ Si un lien a expiré, la page propose **Obtenir un nouveau code** à la place.
 |---|---|
 | **Amis** | Vos amis, les demandes qui vous attendent, et celles que vous avez envoyées. Voir [Demandes d’ami et confidentialité](/help/portal-friends). |
 | **Confidentialité** | Les interrupteurs décrits ci-dessous. |
-| **Modrinth** | Si un compte Modrinth est associé. |
+| **Comptes connectés** | Les comptes de votre profil, comme Discord ou YouTube, et votre compte Modrinth. |
 | **Où vous êtes connecté** | Chaque launcher et chaque navigateur connecté à votre compte. |
 | **Vos données** | Téléchargez tout ce que Portal conserve sur vous. Pour supprimer le compte, allez juste en dessous, à **Supprimer le compte**. Voir [Télécharger ou supprimer les données de votre compte](/help/account-data). |
 
