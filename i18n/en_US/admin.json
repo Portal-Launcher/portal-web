@@ -325,6 +325,8 @@
   "adm.log.agent_off_for": "Turned counting inside the game off for %1",
   "adm.log.shelf_put": "Changed Discover: %1",
   "adm.log.shelf_drop": "Took off Discover: %1",
+  "adm.log.shelf.strike": "Left out of Rising",
+  "adm.log.shelf.order": "The order",
   "adm.log.collection_put": "Saved the collection %1",
   "adm.log.collection_drop": "Deleted the collection %1",
   "adm.log.collection_out": "Published or unpublished the collection %1",
