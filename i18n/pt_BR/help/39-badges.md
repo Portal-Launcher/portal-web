@@ -1,4 +1,4 @@
-source: e92d6092
+source: 0a178625
 title: Todas as insígnias, e como ganhar cada uma
 section: Contas e amigos
 description: Todas as insígnias do Portal, o que cada uma significa, quais você pode ganhar, quais só a equipe do Portal dá e como escolher as do seu perfil.
@@ -42,7 +42,7 @@ Abra o seu perfil e aperte **Insígnias**. Você pode mostrar cinco, na ordem qu
 
 A mesma janela lista todas as insígnias que existem, e como ganhar cada uma. Quando você ganha uma nova, o Portal avisa você e mais ninguém. Ela aparece no seu perfil quando você a coloca lá.
 
-Quem vê as suas insígnias é uma escolha à parte: abra as Configurações, no Portal ou [neste site](/account#visibility), e escolha **Todos**, **Só amigos** ou **Só você** em **Quem vê seu perfil**.
+Todos podem ver as insígnias que você escolhe mostrar, mesmo que o resto do seu perfil seja privado. Se não quiser que uma apareça, tire-a do seu perfil.
 
 ## Perder uma insígnia
 
