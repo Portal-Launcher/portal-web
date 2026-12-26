@@ -4,6 +4,7 @@
 import { box, mul, move, rot, SKINS } from "./_model.js";
 import { choose } from "./_choose.js";
 import { hinted, me } from "./_api.js";
+import { idOf, TEXTURES, wornBy } from "./_skins.js";
 const VS =
     "attribute vec3 p;attribute vec2 t;attribute float l;uniform mat4 m;varying vec2 u;varying float s;void main(){gl_Position=m*vec4(p,1.);u=t/64.;s=l;}",
   // sides that face the light are lit in its colour, the others by the sky
@@ -74,13 +75,19 @@ function sheet(img) {
 }
 // Whoever is signed in here is the one in the middle, in their own skin. From where their head in the bar comes from.
 async function own(who) {
-  const id = who?.id.replaceAll("-", "").toLowerCase();
-  if (!/^[0-9a-f]{32}$/.test(id ?? "")) return null;
-  const img = new Image();
-  img.crossOrigin = "anonymous";
-  img.referrerPolicy = "no-referrer";
-  img.src = `https://mc-heads.net/skin/${id}`;
-  await img.decode();
+  const id = idOf(who?.id);
+  if (!id) return null;
+  const from = async (src) => {
+    const i = new Image();
+    i.crossOrigin = "anonymous";
+    i.referrerPolicy = "no-referrer";
+    i.src = src;
+    await i.decode();
+    return i;
+  };
+  const img = await wornBy(who)
+    .then((worn) => from(TEXTURES + worn.hash))
+    .catch(() => from(`https://mc-heads.net/skin/${id}`));
   if (img.naturalWidth !== 64 || ![32, 64].includes(img.naturalHeight)) return null;
   return { ...sheet(img), name: who.name };
 }

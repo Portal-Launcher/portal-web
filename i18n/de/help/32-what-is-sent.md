@@ -1,4 +1,4 @@
-source: dcb46948
+source: 7a0ea980
 title: Was Portal sendet, und an wen
 seo: Was Portal Launcher sendet, und an wen
 section: Hilfe und Sicherheit
@@ -113,7 +113,7 @@ Dein [Portal-Konto](/help/portal-account) liegt auf einem eigenen Dienst von Por
 
 Freunde, die der Welt des anderen beitreten, verbinden sich direkt, deshalb können sie gegenseitig ihre IP-Adresse sehen. Wenn keine direkte Verbindung möglich ist, nutzt der Launcher vielleicht ein Relay, das von Cloudflare betrieben wird.
 
-Portal hat einen Admin, die Person, die es macht. Der Admin kann Namen sehen, wer online ist, was gespielt wird, welche Welten geöffnet sind und die Statistiken jedes Spielers. Nach einer Person suchen, ihr Konto öffnen und ihre Statistiken ansehen wird jeweils in einem Log festgehalten.
+Portal hat einen Admin, die Person, die es macht. Der Admin kann Namen sehen, wer online ist, was gespielt wird, welche Welten geöffnet sind, die Statistiken jedes Spielers und was er sendet, um Portal besser zu machen. Nach einer Person suchen, ihr Konto öffnen und ihre Statistiken ansehen wird jeweils in einem Log festgehalten.
 
 Du kannst alles davon sehen, herunterladen und löschen. Siehe [Deine Kontodaten herunterladen oder löschen](/help/account-data).
 {{/accounts}}
