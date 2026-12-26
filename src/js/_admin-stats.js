@@ -2,7 +2,7 @@
 // of. Players and Games come from people who keep statistics; Features, Crashes and PCs from people who help make
 // Portal better; how many opened Portal or are new counts every account.
 import { bars, spread, stack } from "./_admin-charts.js";
-import { compare, newcomers, owned, trouble } from "./_admin-hardware.js";
+import { compare, crashedPeople, crashKinds, failures, newcomers, owned, since, trouble } from "./_admin-hardware.js";
 import { crashes, marks, sum, told, yearDays } from "./_admin-figures.js";
 import {
   byVersion,
@@ -10,6 +10,10 @@ import {
   choose,
   count,
   LATE,
+  SOURCES,
+  aside,
+  crowdIs,
+  enough,
   eachStarts,
   empty,
   facts,
@@ -72,9 +76,10 @@ export function statistics({ call, box, title, figures }) {
   const to = (page, s = span) => `#statistics/${page}${s === 30 ? "" : `/${s}`}`;
   const nav = h("div", {}),
     spans = h("div", {}),
+    whose = h("div", { hidden: true }),
     note = h("p", { class: "bit__about bit__span" }),
     main = h("div", { class: "figures" });
-  box.append(h("div", { class: "bar-l" }, nav, spans), note, main);
+  box.append(h("div", { class: "bar-l" }, nav, spans, whose), note, main);
 
   async function open([page, asked]) {
     const t = ++turn;
@@ -95,11 +100,34 @@ export function statistics({ call, box, title, figures }) {
     let f;
     try {
       f = await figures.span(span);
+      crowdIs(f.now.activeMonth);
       const made = await PAGE[page](f);
       if (t !== turn) return;
+      whose.hidden = !f.s.team;
+      if (f.s.team)
+        whose.replaceChildren(
+          choose(
+            "Whose numbers",
+            [
+              [false, "Players"],
+              [true, "Everyone"],
+            ],
+            figures.everyone(),
+            (on) => {
+              figures.everyone(on);
+              open([page, String(span)]);
+            },
+          ),
+        );
       // whose days these are: see _admin-figures.js
       const theirs = page in { features: 1, crashes: 1, games: 1 };
-      note.textContent = `${short(f.from)} to ${short(f.to)}${theirs ? ", by each player's own day" : ""}.${theirs || !eachStarts() ? "" : ` ${eachStarts()}`}${f.before ? ` Compared with the ${many(f.n, "day")} before.` : ""} Lists also have what came in since.`;
+      note.textContent = `${short(f.from)} to ${short(f.to)}${theirs ? ", by each player's own day" : ""}.${theirs || !eachStarts() ? "" : ` ${eachStarts()}`}${f.before ? ` Compared with the ${many(f.n, "day")} before.` : ""} Lists also have what came in since.${
+        f.s.team
+          ? f.s.team.counted
+            ? " With Portal's own people and testers."
+            : ` Without Portal's own people and testers, ${count(f.s.team.people)} in all; days before they were told apart still have them.`
+          : ""
+      }`;
       main.replaceChildren(...made.flat().filter(Boolean));
     } catch (e) {
       if (t === turn && !main.children.length) main.replaceChildren(empty("The statistics could not be read just now."));
@@ -112,7 +140,7 @@ export function statistics({ call, box, title, figures }) {
     async players(f) {
       const [releases, daily, clicks, back] = await Promise.all([
         figures.releases(),
-        figures.daily(f.n + f.open.length + 1).catch(() => null),
+        figures.daily(f.n + f.open.length + 1, figures.everyone()).catch(() => null),
         figures.clicks(f.n + 1).catch(() => null),
         figures.retention().catch(() => null),
       ]);
@@ -152,7 +180,7 @@ export function statistics({ call, box, title, figures }) {
         pair(
           part(
             "New each day",
-            "First sign-ins.",
+            "First sign-ins, everybody's.",
             bars(all.map(day("new", (n) => many(n, "new person", "new people"))), { caption: "New people", height: 170 }),
           ),
           part(
@@ -179,6 +207,7 @@ export function statistics({ call, box, title, figures }) {
           ),
         ),
         newcomers(f.s),
+        downloaded(f.s.downloads),
         comingBack(back?.cohorts ?? []),
         pair(
           part(
@@ -209,7 +238,10 @@ export function statistics({ call, box, title, figures }) {
 
     async features(f) {
       const o = await call("/admin/overview").catch(() => null),
-        rows = (f.top.use ?? []).map((r) => ({ ...r, was: f.was("use", r.key) })),
+        behind = new Map((f.s.behind?.use ?? []).map((r) => [r.key, r.people])),
+        rows = (f.top.use ?? []).filter((r) => !aside(r.key)).map((r) => ({ ...r, was: f.was("use", r.key) })),
+        found = (f.s.behind?.use ?? []).filter((r) => r.key.startsWith("from.")),
+        blank = (key) => (f.top.use ?? []).find((r) => r.key === key)?.n ?? 0,
         groups = [...Object.keys(USES), "Everything else"],
         // every feature Portal counts has a line: one nobody used is worth knowing about too
         missing = Object.values(USES)
@@ -241,7 +273,7 @@ export function statistics({ call, box, title, figures }) {
         ),
         part(
           "What people use",
-          `Times used. ${HELP}`,
+          `Times used. ${HELP}${behind.size ? ` People are counted ${since(f.s)}, each once.` : ""}`,
           sheet({
             label: "What people use",
             rows: all,
@@ -250,6 +282,17 @@ export function statistics({ call, box, title, figures }) {
             cols: [
               { head: "Feature", value: (r) => used(r.key) },
               { head: "Times", value: (r) => r.n },
+              // by whole months, unlike the times beside it: PEOPLE below says so
+              ...(behind.size
+                ? [
+                    {
+                      head: "People",
+                      value: (r) => behind.get(r.key) ?? 0,
+                      // used, and nobody known for it: that was before people were counted
+                      show: (r) => (behind.has(r.key) || !r.n ? count(behind.get(r.key) ?? 0) : "Not known"),
+                    },
+                  ]
+                : []),
               ...(f.before
                 ? [
                     {
@@ -267,6 +310,31 @@ export function statistics({ call, box, title, figures }) {
             ],
           }),
         ),
+        f.s.behind &&
+          pair(
+            part(
+              "Where installs come from",
+              `Which part of Portal somebody was in when they pressed Install, ${since(f.s)}.`,
+              sheet({
+                ...{ label: "Where installs come from", rows: found, nothing: "No launcher new enough to say has installed anything yet." },
+                cols: [
+                  { head: "From", value: (r) => SOURCES[r.key.slice(5)] ?? r.key },
+                  { head: "Installs", value: (r) => r.n },
+                  { head: "People", value: (r) => r.people },
+                ],
+              }),
+            ),
+            part(
+              "Searches that found nothing",
+              "How often, never what for.",
+              facts(
+                ["discover", "library"].map((where) => [
+                  where === "discover" ? "In Discover" : "In the library",
+                  share(blank(`search.none.${where}`), blank(`search.${where}`)),
+                ]),
+              ),
+            ),
+          ),
         o &&
           part(
             "Friends right now",
@@ -303,7 +371,7 @@ export function statistics({ call, box, title, figures }) {
               {
                 head: "Share",
                 value: (r) => (r.of ? r.crashes / r.of : null),
-                show: (r) => (r.of ? (r.of < 50 ? "Too few to say" : pct(r.crashes, r.of)) : "Not known"),
+                show: (r) => share(r.crashes, r.of),
               },
             ],
           });
@@ -311,8 +379,8 @@ export function statistics({ call, box, title, figures }) {
         !c.of
           ? h("p", { class: "saying" }, sum(days, "plays") ? "Nobody who played says how their games ended." : "No games counted yet.")
           : lead(
-              c.of >= 50 ? pct(c.n, c.of) : count(c.n),
-              c.of >= 50 ? "of games crashed" : c.n === 1 ? "game crashed" : "games crashed",
+              enough(c.of) ? pct(c.n, c.of) : count(c.n),
+              enough(c.of) ? "of games crashed" : c.n === 1 ? "game crashed" : "games crashed",
               ...say`${count(c.n)} of ${count(c.of)} games`,
               ...(b?.of ? [", ", change(way, share(b.n, b.of), { better: -1 })] : []),
               ". ",
@@ -322,6 +390,7 @@ export function statistics({ call, box, title, figures }) {
                 ? say`Fix it worked ${share(s.sum.fixed, s.sum.fixTried)}${words(s.sum.fixTried < 50 ? " times" : " of the time")}.`
                 : []),
             ),
+        crashedPeople(s),
         trouble(s),
         part(
           "Crashes each day",
@@ -369,6 +438,8 @@ export function statistics({ call, box, title, figures }) {
             ],
           }),
         ),
+        crashKinds(s),
+        failures(s),
         compare(s),
         // once the service names enough versions with their loaders above, a second count of them only confuses
         (s.hardware?.game?.rows.length ?? 0) < 3 &&
@@ -681,7 +752,7 @@ function starts(list, { p50, p90 }) {
       n,
       label: i === LAST ? "60 s +" : `${i * 2} s`,
       long: i === LAST ? "A minute or longer" : `${i * 2} to ${i * 2 + 2} seconds`,
-      text: `${many(n, "game")}${all >= 50 ? `, ${pct(n, all)}` : ""}`,
+      text: `${many(n, "game")}${enough(all) ? `, ${pct(n, all)}` : ""}`,
     })),
     {
       ...{ caption: "Games by how long they took to start", head: "Time" },
@@ -690,6 +761,28 @@ function starts(list, { p50, p90 }) {
         { at: at(p90), label: "Nine in ten are open" },
       ],
     },
+  );
+}
+
+// How often Portal was downloaded, as GitHub counts it. An installer is somebody new or on another PC; the zips are
+// mostly what launchers fetch to update themselves.
+function downloaded(d) {
+  if (!d?.releases?.length) return null;
+  const kind = (f) => (/\.appimage$/i.test(f.file) ? "linux" : /setup|install|\.(dmg|msix)$/i.test(f.file) ? "setup" : "other"),
+    of = (r, which) => r.files.filter((f) => kind(f) === which).reduce((t, f) => t + f.total, 0),
+    rows = [...d.releases].sort((a, b) => byVersion(a.tag, b.tag));
+  return part(
+    "Downloads",
+    `Every release, as GitHub counts them. Portal writes them down each night since ${long(d.since)}. The same person can download more than once. On Linux the app updates itself from the file people download, so that count has both.`,
+    sheet({
+      ...{ label: "Downloads", rows, sort: 0 },
+      cols: [
+        { head: "Version", value: (r) => r.tag },
+        { head: "Installers", value: (r) => of(r, "setup") },
+        { head: "Linux app", value: (r) => of(r, "linux") },
+        { head: "Updates and other files", value: (r) => of(r, "other") },
+      ],
+    }),
   );
 }
 
