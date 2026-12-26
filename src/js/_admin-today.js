@@ -2,6 +2,8 @@
 import { bars } from "./_admin-charts.js";
 import { crashes, marks, settled, sum } from "./_admin-figures.js";
 import {
+  crowdIs,
+  enough,
   DAY,
   LATE,
   NO_NAME,
@@ -189,15 +191,16 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
      stands what the same weekday came to, from the last four of them, and nothing while there are fewer. */
   async function numbers() {
     const quiet = (p) => p.catch(() => null),
-      [d, f] = await Promise.all([quiet(figures.daily(62)), quiet(figures.span(7))]),
-      cell = (name, value, more) =>
-        h(
-          "li",
-          {},
-          h("span", { class: "stats4__name" }, name),
-          h("strong", {}, value ?? UNKNOWN),
-          more ? h("span", { class: "stats4__more" }, more) : null,
-        );
+      [d, f] = await Promise.all([quiet(figures.daily(62)), quiet(figures.span(7))]);
+    if (f) crowdIs(f.now.activeMonth);
+    const cell = (name, value, more) =>
+      h(
+        "li",
+        {},
+        h("span", { class: "stats4__name" }, name),
+        h("strong", {}, value ?? UNKNOWN),
+        more ? h("span", { class: "stats4__more" }, more) : null,
+      );
     const of = (metric) => new Map((d?.days ?? []).filter((r) => r.metric === metric).map((r) => [r.day, r.n])),
       day = (back) => iso(Date.now() - back * DAY),
       active = of("active"),
@@ -346,7 +349,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
       [
         t("adm.release.who"),
         !last || last < r.day ? t("adm.release.tomorrow") : share(its, all),
-        last >= r.day && (all < 50 ? t("adm.release.ofThose", short(last)) : t("adm.release.ofAll", count(all), short(last))),
+        last >= r.day && (!enough(all) ? t("adm.release.ofThose", short(last)) : t("adm.release.ofAll", count(all), short(last))),
       ],
     ];
     let verdict = [t("adm.release.early"), ""];
@@ -373,13 +376,13 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
       rows.push([
         start === end ? t("adm.release.crashedOn", short(end)) : t("adm.release.crashed", range(start, end)),
         since.of ? share(since.n, since.of) : t("adm.release.none"),
-        since.of >= 50 ? t("adm.release.anyOf", ofAll(since.n, since.of)) : since.of ? t("adm.release.any") : null,
+        enough(since.of) ? t("adm.release.anyOf", ofAll(since.n, since.of)) : since.of ? t("adm.release.any") : null,
       ]);
       if (before.of)
         rows.push([
           k === 1 ? t("adm.release.dayBefore") : plural("adm.release.before", k),
           share(before.n, before.of),
-          before.of >= 50 && ofAll(before.n, before.of),
+          enough(before.of) && ofAll(before.n, before.of),
         ]);
       if (since.of >= 50 && before.of >= 50) verdict = VERDICT(way);
     }

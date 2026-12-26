@@ -9,6 +9,7 @@ import { LET } from "./_profiles.js";
 import { rove, svg, table, tip } from "./_plot.js";
 import { at as page, plural, region, t } from "./_say.js";
 import {
+  enough,
   DAY,
   GAP,
   MUTED,
@@ -508,7 +509,7 @@ function theirs(y, a, year, helps) {
         ? [silent]
         : crashes.length
           ? flow(
-              say(told < 50 ? t("adm.crash.outOf") : t("adm.crash.share"), share(y.crashes, told)),
+              say(!enough(told) ? t("adm.crash.outOf") : t("adm.crash.share"), share(y.crashes, told)),
               say(plural("adm.crash.back", form(crashes.length)), count(crashes.length), count(back)),
             )
           : say(plural("adm.crash.none", form(told)), count(told))),

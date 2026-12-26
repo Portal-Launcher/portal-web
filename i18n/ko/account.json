@@ -1080,5 +1080,6 @@
   "acc.friends.others": "오프라인",
   "acc.friends.noMatch": "이름이 %1인 친구가 없어요.",
   "acc.friends.noFollowing": "아직 팔로우하는 사람이 없어요. 프로필을 열어 팔로우해 보세요.",
-  "acc.friends.noFollowers": "아직 나를 팔로우하는 사람이 없어요."
+  "acc.friends.noFollowers": "아직 나를 팔로우하는 사람이 없어요.",
+  "acc.set.helpBodyOn": "어떤 기능을 쓰는지, 어떤 PC를 쓰는지, 게임이 어떻게 시작되고 튕기는지 보내요. 끄면 이미 보낸 것은 삭제돼요. 여기나 런처에서 끄기 전까지는 켜져 있어요."
 }

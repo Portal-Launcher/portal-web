@@ -1232,5 +1232,6 @@
   "acc.friends.others": "Offline",
   "acc.friends.noMatch": "Nenhum amigo se chama %1.",
   "acc.friends.noFollowing": "Você ainda não segue ninguém. Abra o perfil de alguém para seguir.",
-  "acc.friends.noFollowers": "Ninguém segue você ainda."
+  "acc.friends.noFollowers": "Ninguém segue você ainda.",
+  "acc.set.helpBodyOn": "Envia quais recursos você usa, que tipo de PC você tem e como os jogos iniciam e falham. Desligar exclui o que foi enviado. Fica ligado até você desligar, aqui ou no launcher."
 }

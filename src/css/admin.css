@@ -403,7 +403,7 @@
 /* marks are words here, not labels in capitals */
 .adm .tag { height: auto; min-height: 24px; font: 500 13.5px/1.3 var(--sans); letter-spacing: 0; text-transform: none; }
 [data-stats-spans], .adm__spans { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.pban__tags > :empty { display: none; } .bar-l > :last-child:not(:first-child) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pban__tags > :empty { display: none; } .bar-l > :not(:first-child):not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .desk__bar .btn { min-height: 40px; }
 @media (max-width: 860px) {
   .prows--all .prow__side { align-self: center; padding: 0; }

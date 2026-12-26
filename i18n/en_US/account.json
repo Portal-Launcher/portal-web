@@ -1156,5 +1156,6 @@
   "acc.friends.others": "Not online",
   "acc.friends.noMatch": "No friend is called %1.",
   "acc.friends.noFollowing": "You don't follow anyone yet. Open somebody's profile to follow them.",
-  "acc.friends.noFollowers": "Nobody follows you yet."
+  "acc.friends.noFollowers": "Nobody follows you yet.",
+  "acc.set.helpBodyOn": "Sends which features you use, what kind of PC you have, and how games start and crash. Turning it off deletes what was sent. It is on unless you turn it off, here or in the launcher."
 }

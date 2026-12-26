@@ -1080,5 +1080,6 @@
   "acc.friends.others": "オフライン",
   "acc.friends.noMatch": "%1という名前のフレンドはいません。",
   "acc.friends.noFollowing": "まだ誰もフォローしていません。プロフィールを開くとフォローできます。",
-  "acc.friends.noFollowers": "フォロワーはまだいません。"
+  "acc.friends.noFollowers": "フォロワーはまだいません。",
+  "acc.set.helpBodyOn": "使っている機能、PCの種類、ゲームの起動とクラッシュの様子を送信します。オフにすると、送信済みのものは削除されます。ここかランチャーでオフにするまではオンです。"
 }

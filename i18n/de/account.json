@@ -1156,5 +1156,6 @@
   "acc.friends.others": "Nicht online",
   "acc.friends.noMatch": "Kein Freund heißt %1.",
   "acc.friends.noFollowing": "Du folgst noch niemandem. Öffne ein Profil, um jemandem zu folgen.",
-  "acc.friends.noFollowers": "Dir folgt noch niemand."
+  "acc.friends.noFollowers": "Dir folgt noch niemand.",
+  "acc.set.helpBodyOn": "Sendet, welche Funktionen du nutzt, was für einen PC du hast und wie Spiele starten und abstürzen. Wenn du es ausschaltest, wird das Gesendete gelöscht. Es ist an, bis du es hier oder im Launcher ausschaltest."
 }
