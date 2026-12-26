@@ -410,3 +410,11 @@
   .adm .desk__back { display: inline-flex; margin-right: auto; } .desk__bar { flex-wrap: wrap; } .desk__done:empty { display: none; } .desk__done { order: 5; flex-basis: 100%; }
 }
 @media (max-width: 640px) { .pban__say { width: 100%; } .pban__name, .pban__about { max-width: 56%; } .pban__about { font-size: 14.5px; line-height: 1.4; } .desk__bar .btn { min-height: 44px; } }
+.stats4__more:first-letter, .stats4__more .chg:first-letter { text-transform: uppercase; } .stats4__more .chg { display: inline-block; }
+.limits .is-over strong { color: var(--danger); } .limits__bar.is-bad i { background: var(--danger); }
+.pick__row.is-above:not(:has(details[open])) { display: none; } .pick__row { align-items: center; } .pick__row:has(details[open]) { align-items: start; }
+.wears + .fold, .wears + details { margin-top: 14px; }
+@media (min-width: 861px) and (max-width: 1100px) { .thirds > :nth-child(2) { grid-row: span 2; } }
+@media (max-width: 860px) { .desk:not(.is-open) .desk__row[aria-current] { background: none; } .adm .btn--sm { min-height: 44px; } }
+@media (max-width: 640px) { .pban { flex-direction: column; } .pban__about { max-width: 56%; } }
+.pick__icon--letter { display: grid; place-items: center; font: 400 20px/1 var(--display); color: var(--muted); }

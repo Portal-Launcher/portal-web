@@ -1508,9 +1508,8 @@
   "adm.today.here.other": "Здесь %1 человека.",
   "adm.today.fine": "Сервис работает нормально.",
   "adm.today.look": "Стоит проверить сервис.",
-  "adm.today.opened": "Открывали Portal сегодня",
-  "adm.today.soFar": "Пока %1",
-  "adm.today.usual": "Обычно к концу дня (%1): %2",
+  "adm.today.opened": "Открывали Portal с %1",
+  "adm.today.usual": "Обычно к концу дня: %1",
   "adm.today.new": "Новые учётные записи за 7 дней",
   "adm.today.games": "Сыграно игр, %1",
   "adm.today.crashed": "Сбои игры, %1",
@@ -1548,5 +1547,7 @@
   "adm.shop.coming.one": "Ещё %1 начнётся позже.",
   "adm.shop.coming.few": "Ещё %1 начнутся позже.",
   "adm.shop.coming.many": "Ещё %1 начнутся позже.",
-  "adm.shop.coming.other": "Ещё %1 начнутся позже."
+  "adm.shop.coming.other": "Ещё %1 начнутся позже.",
+  "adm.badge.none": "Пока нет.",
+  "adm.badge.giveOne": "Выдать значок"
 }

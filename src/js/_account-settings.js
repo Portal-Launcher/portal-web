@@ -85,13 +85,7 @@ export function settings(who, lists) {
         h(
           "div",
           { class: "row" },
-          face({ name: m.name }, "s"),
-          h(
-            "div",
-            { class: "row__main" },
-            h("strong", { class: "as-written" }, m.name),
-            h("span", {}, t("acc.set.connected", ago(m.created))),
-          ),
+          h("div", { class: "row__main" }, h("strong", {}, t("acc.set.connected", ago(m.created)))),
           act(t("acc.links.disconnect"), unlink, async () => {
             if (
               !(await ask({

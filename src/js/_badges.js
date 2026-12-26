@@ -60,6 +60,8 @@ export const thing = (badge) => {
   return b;
 };
 
+// a badge of one day says its year, the others the day they came
+const since = (one, about) => (one.id === "christmas" ? String(new Date(one.at).getFullYear()) : about.since(dayOf(one.at)));
 /** In a list: what it is for and since when, beside it. */
 export const badge = (one) => {
   const about = badgeOf(one.id, one.n),
@@ -67,7 +69,7 @@ export const badge = (one) => {
       "button",
       { class: "bdg", type: "button" },
       art(one.id, 52, "", one.n),
-      h("span", {}, h("strong", {}, about.name), h("small", {}, about.says), one.at ? h("small", {}, about.since(dayOf(one.at))) : null),
+      h("span", {}, h("strong", {}, about.name), h("small", {}, about.says), one.at ? h("small", {}, since(one, about)) : null),
     );
   b.addEventListener("click", () => close(one, b));
   return b;
@@ -100,7 +102,7 @@ function close(badge, back) {
     shown,
     h("h2", { id: "closer-h" }, about.name),
     h("p", {}, about.says),
-    badge.at ? h("p", { class: "closer__since" }, about.since(dayOf(badge.at))) : null,
+    badge.at ? h("p", { class: "closer__since" }, since(badge, about)) : null,
     h("p", {}, h("a", { class: "link", href: `${at("/help/badges")}${about.known ? "#" + badge.id : ""}` }, t("acc.badge.all"))),
   );
   box.addEventListener("click", (e) => e.target === box && box.close());

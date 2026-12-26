@@ -325,59 +325,63 @@ export function person({ call, box, title, meet, known, mine, changed, log, badg
     const all = await badges.book().catch(() => null);
     if (!all || !here()) return;
     badged.replaceChildren(marks(badges.of(all, u)) ?? "");
+    const line = (one) => {
+      const is = badges.standing(all, one.id, u),
+        b = h("button", { class: "btn btn--sm", type: "button" }, is.has ? t("adm.remove") : t("adm.badge.give")),
+        wrong = h("p", { class: "note-line is-bad", role: "alert" });
+      b.addEventListener(
+        "click",
+        hold(b, async () => {
+          wrong.textContent = "";
+          try {
+            if (await badges[is.has ? "take" : "give"](one, u)) await wears(u, out, badged, here);
+          } catch (e) {
+            wrong.textContent = e.message;
+          }
+        }),
+      );
+      return h(
+        "li",
+        { class: is.has ? "is-worn" : null },
+        art(one.id, 64),
+        h(
+          "div",
+          {},
+          h("strong", {}, nameOf(one.id)),
+          h(
+            "span",
+            {},
+            is.how === "team"
+              ? t("adm.wears.team")
+              : is.how === "hand"
+                ? t("adm.wears.hand", date(is.at))
+                : is.how === "asked"
+                  ? t("adm.wears.asked", ago(is.at))
+                  : is.how === "day"
+                    ? t("adm.wears.day")
+                    : is.how === "age"
+                      ? t("adm.wears.age", date(is.at))
+                      : t("adm.wears.not"),
+          ),
+          wrong,
+        ),
+        is.how === "team" || one.fixed ? null : b,
+      );
+    };
+    // what they have first; the rest is behind one line, as giving is rare
+    const theirs_ = all.badges.filter((one) => badges.standing(all, one.id, u).has),
+      rest = all.badges.filter((one) => !theirs_.includes(one)),
+      open = !!out.querySelector("details[open]");
+    let giving = null;
     out.replaceChildren(
       part(
         t("adm.badges"),
         null,
-        h(
-          "ul",
-          { class: "wears" },
-          all.badges.map((one) => {
-            const is = badges.standing(all, one.id, u),
-              b = h("button", { class: "btn btn--sm", type: "button" }, is.has ? t("adm.remove") : t("adm.badge.give")),
-              wrong = h("p", { class: "note-line is-bad", role: "alert" });
-            b.addEventListener(
-              "click",
-              hold(b, async () => {
-                wrong.textContent = "";
-                try {
-                  if (await badges[is.has ? "take" : "give"](one, u)) await wears(u, out, badged, here);
-                } catch (e) {
-                  wrong.textContent = e.message;
-                }
-              }),
-            );
-            return h(
-              "li",
-              { class: is.has ? "is-worn" : null },
-              art(one.id, 64),
-              h(
-                "div",
-                {},
-                h("strong", {}, nameOf(one.id)),
-                h(
-                  "span",
-                  {},
-                  is.how === "team"
-                    ? t("adm.wears.team")
-                    : is.how === "hand"
-                      ? t("adm.wears.hand", date(is.at))
-                      : is.how === "asked"
-                        ? t("adm.wears.asked", ago(is.at))
-                        : is.how === "day"
-                          ? t("adm.wears.day")
-                          : is.how === "age"
-                            ? t("adm.wears.age", date(is.at))
-                            : t("adm.wears.not"),
-                ),
-                wrong,
-              ),
-              is.how === "team" || one.fixed ? null : b,
-            );
-          }),
-        ),
+        theirs_.length ? h("ul", { class: "wears" }, theirs_.map(line)) : empty(t("adm.badge.none")),
+        rest.length ? (giving = fold(t("adm.badge.giveOne"), h("ul", { class: "wears" }, rest.map(line)))) : null,
       ),
     );
+    if (giving && open) giving.open = true;
   }
 
   async function setSuspended(u) {

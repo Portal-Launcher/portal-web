@@ -228,3 +228,9 @@ a.pack:hover img.is-there { scale: 1.03; } .is-bare img { scale: none !important
 /* longer words than the English ones: a line that is cut or kept whole in English may wrap */
 :root:not(:lang(en)) :is(.acc__who span, .vs.vs--first b) { white-space: normal; }
 @media (forced-colors: active) { .years i, .plays i { background: ButtonText; } .years .is-best i { background: Highlight; } .me__bar [aria-current="page"], .places [aria-current] { outline: 2px solid Highlight; outline-offset: -2px; } .vs i { forced-color-adjust: none; } }
+/* the pictures of packs have their names on them already, so ours stands below */
+.mosaic { gap: 16px 14px; } .mosaic .pack { display: flex; flex-direction: column; height: 100%; border-radius: 0; overflow: visible; color: var(--text); } .mosaic .pack__pic { flex: none; } .mosaic--3 li:first-child .pack__pic { flex: 1 1 auto; min-height: 0; height: auto; }
+.mosaic .pack__pic:not(.is-bare)::after { content: none; } .mosaic .pack__say { position: static; padding: 10px 0 0; } .mosaic .pack__say small { color: var(--muted); }
+@media (max-width: 640px) { .strip__go { flex-wrap: wrap; } .strip__go > *, .strip__go > .btn--primary { flex: 1 1 auto; order: 0; } .strip__go .btn { padding-inline: 12px; } .strip > .wrap { padding-block: 12px; gap: 10px; } .mosaic--3 li:first-child .pack__pic { aspect-ratio: 16 / 9; } }
+@media (max-width: 640px) { .strip__go .btn:not(.btn--icon) .icon { display: none; } }
+@media (max-width: 640px) { .strip__go .btn, .strip__go .btn--icon { width: auto; } .strip__go > details > .btn { width: 100%; } }

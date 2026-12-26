@@ -103,11 +103,22 @@ function when(one) {
   if (one.from && one.from > now) return [t("adm.disc.starts", on(one.from)), "tag"];
   return [one.to ? t("adm.disc.outUntil", on(one.to)) : OUT, "tag tag--live"];
 }
+// where there is no picture, the first letter of its name
+const letter = (one) => h("span", { class: "pick__icon pick__icon--letter", "aria-hidden": "true" }, [...nameOf(one)][0] ?? "");
 const picture = (one) => {
   const src = told.get(keyOf(one))?.icon ?? one.icon;
   return src && /^https:\/\/[\w.-]*\.?modrinth\.com\//.test(src)
-    ? h("img", { class: "pick__icon", src, alt: "", width: 40, height: 40, loading: "lazy", referrerpolicy: "no-referrer" })
-    : h("span", { class: "pick__icon", "aria-hidden": "true" });
+    ? h("img", {
+        class: "pick__icon",
+        src,
+        alt: "",
+        width: 40,
+        height: 40,
+        loading: "lazy",
+        referrerpolicy: "no-referrer",
+        onerror: (e) => e.target.replaceWith(letter(one)),
+      })
+    : letter(one);
 };
 
 const by = (name) => t("adm.disc.by", name);
@@ -301,9 +312,17 @@ function frontCard() {
 // ---- picked for the top ----
 function leadCard() {
   const list = h("div", { class: "insts" }),
-    all = of("lead");
+    all = of("lead"),
+    now = today(),
+    // those that stand above as players see them open from there
+    above = new Set(all.filter((one) => !(one.to && one.to < now) && !(one.from && one.from > now)).slice(0, PLACES));
   const ordered = (one) =>
-    h("div", { class: "pick__row", "data-item": `lead:${one.id}` }, row(one), all.length > 1 ? order("lead", all, one) : null);
+    h(
+      "div",
+      { class: `pick__row${above.has(one) ? " is-above" : ""}`, "data-item": `lead:${one.id}` },
+      row(one),
+      all.length > 1 ? order("lead", all, one) : null,
+    );
   const row = (one, isNew) => {
     const line = input(one.body.line, { maxlength: 140, placeholder: t("adm.lead.hint") }),
       d = dates(one),

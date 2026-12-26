@@ -27,11 +27,12 @@ import {
   share,
   short,
   soFar,
+  row,
 } from "./_admin-kit.js";
 import { about, failure, limits } from "./_admin-service.js";
 import { shaped } from "./_api.js";
 import { gameName, losing, rated, release as byRelease, since as reach } from "./_admin-hardware.js";
-import { h } from "./_dom.js";
+import { facts, h } from "./_dom.js";
 import { face } from "./_face.js";
 import { inShort } from "./_admin-health.js";
 import { bust } from "./_figure.js";
@@ -57,6 +58,18 @@ export async function here(call) {
   list.sort((a, b) => (b.state === "playing") - (a.state === "playing") || !!b.world - !!a.world || a.name.localeCompare(b.name, region()));
   return { online: list, worlds, total: total ?? online.length, open: open ?? worlds.length };
 }
+// the same in a list, a line for each
+export const hereRow = (p, has) => {
+  const g = p.state === "playing" ? (playing(p.game) ?? [IN_GAME]) : [IN_LAUNCHER],
+    time = lasting(p.since);
+  return row(p, {
+    words: facts(g[0], g[1] ?? ""),
+    tags: [p.hidden && HIDDEN],
+    more: (p.world && TO[p.world.audience]) || "\u00a0",
+    side: time ? t("adm.here.for", time) : t("adm.here.now"),
+    has,
+  });
+};
 export const hereCard = (p, has) => {
   const g = p.state === "playing" ? (playing(p.game) ?? [IN_GAME]) : [IN_LAUNCHER],
     time = lasting(p.since);
@@ -69,7 +82,9 @@ export const hereCard = (p, has) => {
   });
 };
 // everybody who is here, side by side in Portal's own valley: those in a game first, as many as there is room for
-const CROWD = 7,
+const clockOnly = (ms) => new Date(ms).toLocaleTimeString(region(), { hour: "numeric", minute: "2-digit" });
+const FULL = 500,
+  CROWD = 7,
   HERE = 7;
 export function crowd(list) {
   return h(
@@ -194,15 +209,13 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
             "n",
           ) / 4
         : null,
-      weekday = new Date().toLocaleDateString(region(), { weekday: "long", timeZone: "UTC" }),
       week = (from) =>
         sum(
           Array.from({ length: 7 }, (_, i) => ({ n: joined.get(day(from + i)) ?? 0 })),
           "n",
         ),
       [news, before] = [week(0), week(7)],
-      // a change is said once there is enough to tell it from chance; below that only what it was
-      against = (way, was) => (way === 1 || way === -1 ? was : null);
+      against = (way, was) => (way != null ? was : null);
     const span = f && range(f.from, f.to),
       games = f && sum(f.days, "plays"),
       gamesWere = f?.before && sum(f.before, "plays"),
@@ -211,9 +224,10 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     swap(
       strip,
       cell(
-        t("adm.today.opened"),
-        d && t("adm.today.soFar", count(active.get(day(0)) ?? 0)),
-        usual != null && t("adm.today.usual", weekday, count(usual)),
+        // the day the numbers go by begins at midnight UTC, which is another time on most clocks
+        t("adm.today.opened", clockOnly(new Date().setUTCHours(0, 0, 0, 0))),
+        d && count(active.get(day(0)) ?? 0),
+        usual != null && t("adm.today.usual", count(usual)),
       ),
       cell(t("adm.today.new"), d && count(news), d && against(moved(news, before), change(moved(news, before), count(before)))),
       cell(
@@ -279,7 +293,8 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     meet(users);
     const list = users.filter((u) => u.created > Date.now() - 30 * DAY).sort((a, b) => b.created - a.created),
       since = list.filter((u) => u.created > before).length;
-    fresh.hidden = !list.length;
+    // the service gives those who were here last: once there are more than it sends, somebody new may be missing
+    fresh.hidden = !list.length || users.length >= FULL;
     swap(
       fresh,
       h("h2", {}, t("adm.fresh.title")),

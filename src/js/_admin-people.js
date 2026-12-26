@@ -2,7 +2,7 @@
 import { shaped } from "./_api.js";
 import { h, hold } from "./_dom.js";
 import { MUTED, SUSPENDED, card, choose, count, dayOnly, empty, lastDay, lasting, parts, playing, row } from "./_admin-kit.js";
-import { HIDDEN, crowd, here, hereCard } from "./_admin-today.js";
+import { HIDDEN, crowd, here, hereCard, hereRow } from "./_admin-today.js";
 import { VALLEY } from "./_scenes.js";
 import { pic } from "./_packs.js";
 import { t } from "./_say.js";
@@ -141,8 +141,8 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
         got.online.length
           ? h(
               "ul",
-              { class: "hereabouts" },
-              got.online.map((p) => hereCard(p, badges.of(book, p))),
+              { class: "prows prows--all" },
+              got.online.map((p) => hereRow(p, badges.of(book, p))),
             )
           : empty(t("adm.people.offline")),
         got.total > got.online.length && h("p", { class: "bit__about" }, t("adm.people.first", count(got.online.length), count(got.total))),
