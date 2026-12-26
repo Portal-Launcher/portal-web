@@ -1,4 +1,4 @@
-source: e92d6092
+source: 0a178625
 title: Alle Abzeichen, und wie du sie bekommst
 section: Konten und Freunde
 description: Alle Abzeichen auf Portal, wofür jedes ist, welche du dir selbst holen kannst, welche nur das Portal-Team vergibt und wie du die auswählst, die in deinem Profil stehen.
@@ -42,7 +42,7 @@ Wenn jemand sagt, er sei von Portal, und das Abzeichen „Portal-Team“ nicht h
 
 Dasselbe Fenster zeigt alle Abzeichen, die es gibt, und wie du sie bekommst. Wenn du ein neues bekommst, sagt Portal es dir und niemandem sonst. In deinem Profil ist es zu sehen, sobald du es dort hinsetzt.
 
-Wer deine Abzeichen sieht, ist eine eigene Auswahl: Öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und wähl unter **Wer dein Profil sieht** für die Abzeichen **Alle**, **Nur Freunde** oder **Nur du**.
+Die Abzeichen, die du zeigst, können alle sehen, auch wenn der Rest deines Profils privat ist. Soll niemand ein Abzeichen sehen, nimm es aus deinem Profil.
 
 ## Ein Abzeichen verlieren
 

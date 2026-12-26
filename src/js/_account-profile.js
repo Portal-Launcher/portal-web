@@ -301,7 +301,8 @@ export function profiles(box, use) {
     };
     const there = () =>
       [
-        ["overview", t("acc.pro.overview")],
+        // of a private profile the wardrobe is all there is, and what opens first
+        !(u.shut && hasWardrobe(p)) && ["overview", t("acc.pro.overview")],
         (p.hours || p.firsts?.length || p.best?.length) && ["stats", t("acc.pro.statistics")],
         hasWardrobe(p) && ["wardrobe", t("acc.pro.wardrobe")],
         p.packs?.length && ["played", t("acc.pro.played")],
@@ -309,7 +310,7 @@ export function profiles(box, use) {
         made.length && ["collections", t("acc.nav.collections")],
       ].filter(Boolean);
     const show = (to, pressed) => {
-      if (!there().some(([k]) => k === to)) to = "overview";
+      if (!there().some(([k]) => k === to)) [[to]] = there();
       open = to;
       // names may have been hidden in the wardrobe since
       if (to === "overview" && pressed) delete kept.overview;
@@ -454,9 +455,11 @@ export function profiles(box, use) {
           )
         : null;
     top.show(
-      shut ? null : p,
+      p,
       goesBy(p),
       wordsIn(p),
+      // with a wardrobe there is no box to say it in: the wardrobe is all there is
+      shut && hasWardrobe(p) ? h("p", { class: "front__sub" }, t("acc.pro.shutBody")) : null,
       yours && mine.wordsHidden ? h("p", { class: "front__note" }, t("acc.pro.hidden")) : null,
       yours && mine.muted ? h("p", { class: "front__note" }, t("acc.pro.muted")) : null,
     );
@@ -477,6 +480,7 @@ export function profiles(box, use) {
           strip: strip(numbers(p), ...go),
           front: () => ({
             main: [nothing(as === "friend" ? t("acc.pro.shutFriends") : t("acc.pro.shutOthers"), t("acc.pro.shutBody"))],
+            aside: some(badges(p)),
           }),
         },
       );
@@ -649,7 +653,10 @@ export function profiles(box, use) {
       wrong = h("p", { class: "front__note", role: "alert" });
     use.title(one.name);
     if (p.shown === false) {
-      top.show(null, null);
+      // whoever wears a badge is on Portal: that their page is private is all there is to say
+      const why = t(p.badges?.length ? "acc.pro.private" : "acc.pro.noneBody"),
+        looks = hasWardrobe(p);
+      top.show(p, looks ? h("p", { class: "front__sub" }, why) : null);
       return places(
         top,
         { ...p, name: one.name, relation: "none" },
@@ -658,7 +665,7 @@ export function profiles(box, use) {
           base: `#person/${id}`,
           open: place,
           strip: strip(numbers(p), menu(one, friend, null)),
-          front: () => ({ main: [nothing(hasWardrobe(p) ? t("acc.pro.bare") : t("acc.pro.none"), t("acc.pro.noneBody"))] }),
+          front: () => ({ main: [nothing(p.badges?.length ? t("acc.pro.bare") : t("acc.pro.none"), why)], aside: some(badges(p)) }),
         },
       );
     }

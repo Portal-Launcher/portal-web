@@ -1,4 +1,4 @@
-source: ce60bfca
+source: 4d48fbbc
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -39,7 +39,7 @@ Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich do
 
 ## Wer es sehen kann
 
-Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
+Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst, und auch die [Abzeichen](/help/badges), die du zeigst. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
 
 Was du verbirgst, ist überall verborgen: Ein Freund kann es nicht aus einem Vergleich, einer Zahl oder einer Liste gemeinsamer Freunde herausfinden. Wenn du dein Portal-Konto löschst und später zurückkommst, fragt Portal noch einmal.
 

@@ -1,4 +1,4 @@
-source: e92d6092
+source: 0a178625
 title: Todas las insignias y cómo conseguirlas
 section: Cuentas y amigos
 description: Todas las insignias de Portal, para qué es cada una, cuáles puedes ganar, cuáles solo da el equipo de Portal y cómo elegir las de tu perfil.
@@ -42,7 +42,7 @@ Abre tu perfil y pulsa **Insignias**. Puedes mostrar cinco, en el orden que quie
 
 La misma ventana enumera todas las insignias que hay, con cómo conseguir cada una. Cuando te dan una nueva, Portal te lo dice a ti y a nadie más. Aparece en tu perfil cuando tú la pones ahí.
 
-Quién ve tus insignias se elige por separado: abre los ajustes, en Portal o [en este sitio web](/account#visibility), y elige **Todos**, **Solo amigos** o **Solo tú** en **Quién ve tu perfil**.
+Todo el mundo puede ver las insignias que eliges mostrar, aunque el resto de tu perfil sea privado. Si no quieres que se vea una, quítala de tu perfil.
 
 ## Perder una insignia
 

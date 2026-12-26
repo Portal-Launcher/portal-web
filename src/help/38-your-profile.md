@@ -38,7 +38,7 @@ Portal keeps the name and number of the account, and no way to sign in to it. If
 
 ## Who can see it
 
-Your friends see your profile from the start: everything on it begins at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know. Your previous names, skins and capes are always public, whatever you choose there. You can hide any name or skin, but not a cape.
+Your friends see your profile from the start: everything on it begins at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know. Your previous names, skins and capes are always public, whatever you choose there, and so are the [badges](/help/badges) you show. You can hide any name or skin, but not a cape.
 
 What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. If you delete your Portal account and come back later, Portal asks again.
 
