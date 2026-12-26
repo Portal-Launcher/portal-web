@@ -4,6 +4,12 @@
 import { bars } from "./_admin-charts.js";
 import { h, loader } from "./_dom.js";
 import {
+  enough,
+  form,
+  times as inTimes,
+  CROWD,
+  FAILED,
+  REASONS,
   TOO_FEW,
   byVersion,
   choose,
@@ -56,6 +62,7 @@ const KINDS = [
   ["os", t("adm.hw.os"), system],
   ["game", "Minecraft", gameName],
   ["launcher", "Portal", (k) => `Portal ${k}`],
+  ["pack", t("adm.crash.pack"), String],
 ];
 // a kind: its key, what heads its list, a name in it, what the list is called, and a name that stands on its own
 const kind = (key) => KINDS.find(([k]) => k === key);
@@ -119,11 +126,11 @@ export function standing(s) {
     for (const r of rows) {
       const others = r.rate != null && rest(rows, r, "rate"),
         quicker = r.seconds != null && rest(rows, r, "seconds"),
-        worse = others && others.rate > 0 && r.hit >= 5 && r.rate >= others.rate * TIMES && apart(r, others) >= 3,
+        worse = others && others.rate > 0 && r.people >= CROWD && r.hit >= 5 && r.rate >= others.rate * TIMES && apart(r, others) >= 3,
         slow = quicker && r.people >= 20 && r.seconds >= quicker.seconds * TIMES;
       if (worse || slow)
         out.push({
-          ...{ key, name: whole(r.key), row: r, rate: worse ? others.rate : null, seconds: slow ? quicker.seconds : null },
+          ...{ key, name: r.title || whole(r.key), row: r, rate: worse ? others.rate : null, seconds: slow ? quicker.seconds : null },
           // the furthest from the usual first; what is only slow comes after what crashes
           times: worse ? 100 + r.rate / others.rate : r.seconds / quicker.seconds,
         });
@@ -173,11 +180,12 @@ export function compare(s) {
         sheet({
           ...{ label: label ?? head, rows, limit: 8 },
           cols: [
-            { head, value: (r) => name(r.key) },
+            { head, value: (r) => r.title || name(r.key) },
             {
               head: t("adm.hw.col.wrong"),
-              value: (r) => r.rate,
-              show: (r) => (r.rate == null ? TOO_FEW : rated(r)),
+              // one person of six is no share of anything
+              value: (r) => (r.people < CROWD ? null : r.rate),
+              show: (r) => (r.rate == null || r.people < CROWD ? TOO_FEW : rated(r)),
             },
             {
               head: t("adm.hw.col.hit"),
@@ -194,6 +202,17 @@ export function compare(s) {
               value: (r) => r.seconds,
               show: (r) => (r.seconds == null ? TOO_FEW : took(r.seconds)),
             },
+            // from launchers new enough to measure it
+            ...(rows.some((r) => r.fps != null)
+              ? [
+                  {
+                    head: t("adm.hw.col.fps"),
+                    value: (r) => r.fps,
+                    // one column for both: two more do not fit beside a card's name
+                    show: (r) => (r.fps == null ? TOO_FEW : r.low == null ? count(r.fps) : t("adm.hw.fps", count(r.fps), count(r.low))),
+                  },
+                ]
+              : []),
           ],
         }),
         few ? fewer(few) : "",
@@ -273,7 +292,7 @@ export function newcomers(s) {
   return part(
     t("adm.new.title"),
     t("adm.new.about"),
-    h("p", { class: "bit__say" }, ...say(signedIn < 50 ? t("adm.new.outOf") : t("adm.new.share"), share(up, signedIn))),
+    h("p", { class: "bit__say" }, ...say(!enough(signedIn) ? t("adm.new.outOf") : t("adm.new.share"), share(up, signedIn))),
     h(
       "div",
       { class: "pair" },
@@ -304,6 +323,76 @@ export function newcomers(s) {
 }
 
 const NONE = t("adm.hw.none");
+// what kind of crash, as the launcher reads it from the log
+const CRASHES = {
+  memory: t("adm.kind.memory"),
+  nativeMemory: t("adm.kind.nativeMemory"),
+  java: "Java",
+  driver: t("adm.kind.driver"),
+  dependency: t("adm.kind.dependency"),
+  mismatch: t("adm.kind.mismatch"),
+  duplicate: t("adm.kind.duplicate"),
+  mixin: t("adm.kind.mixin"),
+  inside: t("adm.kind.inside"),
+  exception: t("adm.kind.exception"),
+  unknown: t("adm.kind.unknown"),
+};
+const COUNTED = t("adm.col.times"),
+  PEOPLE = t("adm.col.people");
+// Crashes: how many people they happened to, so one broken PC is not taken for a bad release
+export function crashedPeople(s) {
+  const w = s.wrong;
+  if (!w?.people) return null;
+  const rest = w.hit > 1 && w.most >= 5 && w.most * 2 >= w.times;
+  return h(
+    "p",
+    { class: "bit__say" },
+    ...flow(
+      say(plural("adm.hit", form(w.people)), count(w.people), count(w.hit), words(since(s)), inTimes(w.times)),
+      rest && say(t("adm.hitMost"), count(w.most)),
+    ),
+  );
+}
+export function crashKinds(s) {
+  const rows = s.behind?.crash ?? [],
+    title = t("adm.kinds");
+  if (!rows.length) return null;
+  return part(
+    title,
+    flow(t("adm.kinds.about"), t("adm.hw.from", since(s))),
+    sheet({
+      ...{ label: title, rows, sort: 2, line: 2 },
+      cols: [
+        { head: t("adm.kinds.col"), value: (r) => CRASHES[r.key] ?? r.key },
+        { head: COUNTED, value: (r) => r.n },
+        { head: PEOPLE, value: (r) => r.people },
+      ],
+    }),
+  );
+}
+// Crashes: what else didn't work, by what it was and why
+export function failures(s) {
+  if (!s.behind) return null;
+  const rows = (s.behind.use ?? []).filter((r) => r.key.startsWith("fail.")).map((r) => ({ ...r, of: r.key.split(".") })),
+    title = t("adm.fail"),
+    // one a newer launcher tells of keeps its own name, so that it is not left out
+    others = [...new Set(rows.map((r) => r.of[1]))].filter((k) => !(k in FAILED));
+  return part(
+    title,
+    flow(t("adm.fail.about"), t("adm.hw.from", since(s))),
+    sheet({
+      ...{ label: title, rows, sort: 2, line: 2, nothing: t("adm.fail.none") },
+      group: (r) => r.of[1],
+      groups: [...Object.entries(FAILED), ...others.map((k) => [k, k])],
+      cols: [
+        { head: t("adm.fail.why"), value: (r) => REASONS[r.of[2]] ?? r.of[2] },
+        { head: COUNTED, value: (r) => r.n },
+        { head: PEOPLE, value: (r) => r.people },
+      ],
+    }),
+  );
+}
+
 // PCs: what people have now, each person once
 export function owned(s) {
   const all = s.pcs?.people;

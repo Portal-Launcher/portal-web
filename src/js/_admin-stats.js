@@ -2,7 +2,7 @@
 // of. Players and Games come from people who keep statistics; Features, Crashes and PCs from people who help make
 // Portal better; how many opened Portal or are new counts every account.
 import { bars, spread, stack } from "./_admin-charts.js";
-import { compare, newcomers, owned, trouble } from "./_admin-hardware.js";
+import { compare, crashedPeople, crashKinds, failures, newcomers, owned, since, trouble } from "./_admin-hardware.js";
 import { crashes, marks, sum, told, yearDays } from "./_admin-figures.js";
 import { statistic } from "./_admin-game.js";
 import {
@@ -18,6 +18,10 @@ import {
   count,
   days as inDays,
   LATE,
+  SOURCES,
+  aside,
+  crowdIs,
+  enough,
   eachStarts,
   empty,
   facts,
@@ -84,6 +88,7 @@ const VERSION = t("adm.col.version"),
   LOADER = t("adm.inst.loader"),
   MOD = t("adm.col.mod"),
   TIMES = t("adm.col.times"),
+  PEOPLE = t("adm.col.people"),
   BEFORE = t("adm.col.before"),
   SHARE = t("adm.col.share"),
   GAMES = t("adm.col.games"),
@@ -91,6 +96,7 @@ const VERSION = t("adm.col.version"),
 const UNREAD = t("adm.stats.countsUnread"),
   VERSIONS = t("adm.stats.versions"),
   USED = t("adm.feat.title"),
+  FROM = t("adm.from"),
   CRASHING = t("adm.crashes.what"),
   SYSTEMS = t("adm.pcs.systems"),
   BACK = t("adm.back.title"),
@@ -116,9 +122,10 @@ export function statistics({ call, box, title, figures }) {
   const to = (page, s = span) => `#statistics/${page}${s === 30 ? "" : `/${s}`}`;
   const nav = h("div", {}),
     spans = h("div", {}),
+    whose = h("div", { hidden: true }),
     note = h("p", { class: "bit__about bit__span" }),
     main = h("div", { class: "figures" });
-  box.append(h("div", { class: "bar-l" }, nav, spans), note, main);
+  box.append(h("div", { class: "bar-l" }, nav, spans, whose), note, main);
 
   async function open([page, asked]) {
     const mine = ++turn;
@@ -144,8 +151,25 @@ export function statistics({ call, box, title, figures }) {
     let f;
     try {
       f = await figures.span(span);
+      crowdIs(f.now.activeMonth);
       const made = await PAGE[page](f);
       if (mine !== turn) return;
+      whose.hidden = !f.s.team;
+      if (f.s.team)
+        whose.replaceChildren(
+          choose(
+            t("adm.stats.whose"),
+            [
+              [false, t("adm.stats.players")],
+              [true, t("adm.stats.everyone")],
+            ],
+            figures.everyone(),
+            (on) => {
+              figures.everyone(on);
+              open([page, String(span)]);
+            },
+          ),
+        );
       // whose days these are: see _admin-figures.js
       const theirs = page in { features: 1, crashes: 1, games: 1 },
         over = range(f.from, f.to);
@@ -154,6 +178,7 @@ export function statistics({ call, box, title, figures }) {
         !theirs && eachStarts(),
         f.before && plural("adm.stats.compared", f.n),
         t("adm.stats.since"),
+        f.s.team && (f.s.team.counted ? t("adm.stats.withTeam") : t("adm.stats.withoutTeam", count(f.s.team.people))),
       );
       main.replaceChildren(...made.flat().filter(Boolean));
     } catch (e) {
@@ -167,7 +192,7 @@ export function statistics({ call, box, title, figures }) {
     async players(f) {
       const [releases, daily, clicks, back] = await Promise.all([
         figures.releases(),
-        figures.daily(f.n + f.open.length + 1).catch(() => null),
+        figures.daily(f.n + f.open.length + 1, figures.everyone()).catch(() => null),
         figures.clicks(f.n + 1).catch(() => null),
         figures.retention().catch(() => null),
       ]);
@@ -243,6 +268,7 @@ export function statistics({ call, box, title, figures }) {
           ),
         ),
         newcomers(f.s),
+        downloaded(f.s.downloads),
         comingBack(back?.cohorts ?? []),
         pair(
           part(
@@ -278,7 +304,11 @@ export function statistics({ call, box, title, figures }) {
 
     async features(f) {
       const o = await call("/admin/overview").catch(() => null),
-        rows = (f.top.use ?? []).map((r) => ({ ...r, was: f.was("use", r.key) })),
+        behind = new Map((f.s.behind?.use ?? []).map((r) => [r.key, r.people])),
+        rows = (f.top.use ?? []).filter((r) => !aside(r.key)).map((r) => ({ ...r, was: f.was("use", r.key) })),
+        found = (f.s.behind?.use ?? []).filter((r) => r.key.startsWith("from.")),
+        asked = (key) => (f.top.use ?? []).find((r) => r.key === key)?.n ?? 0,
+        blank = (where) => share(asked(`search.none.${where}`), asked(`search.${where}`)),
         // every feature Portal counts has a line: one nobody used is worth knowing about too
         missing = Object.values(USES)
           .flatMap(Object.keys)
@@ -310,7 +340,7 @@ export function statistics({ call, box, title, figures }) {
         ),
         part(
           USED,
-          flow(t("adm.feat.about"), HELP),
+          flow(t("adm.feat.about"), HELP, behind.size && t("adm.feat.counted", since(f.s))),
           sheet({
             label: USED,
             rows: all,
@@ -319,6 +349,17 @@ export function statistics({ call, box, title, figures }) {
             cols: [
               { head: t("adm.col.feature"), value: (r) => used(r.key) },
               { head: TIMES, value: (r) => r.n },
+              // by whole months, unlike the times beside it: the line above says so
+              ...(behind.size
+                ? [
+                    {
+                      head: PEOPLE,
+                      value: (r) => behind.get(r.key) ?? 0,
+                      // used, and nobody known for it: that was before people were counted
+                      show: (r) => (behind.has(r.key) || !r.n ? count(behind.get(r.key) ?? 0) : UNKNOWN),
+                    },
+                  ]
+                : []),
               ...(f.before
                 ? [
                     {
@@ -336,6 +377,29 @@ export function statistics({ call, box, title, figures }) {
             ],
           }),
         ),
+        f.s.behind &&
+          pair(
+            part(
+              FROM,
+              t("adm.from.about", since(f.s)),
+              sheet({
+                ...{ label: FROM, rows: found, nothing: t("adm.from.none") },
+                cols: [
+                  { head: t("adm.from.col"), value: (r) => SOURCES[r.key.slice(5)] ?? r.key.slice(5) },
+                  { head: t("adm.from.installs"), value: (r) => r.n },
+                  { head: PEOPLE, value: (r) => r.people },
+                ],
+              }),
+            ),
+            part(
+              t("adm.blank"),
+              t("adm.blank.about"),
+              facts([
+                [t("adm.blank.discover"), blank("discover")],
+                [t("adm.blank.library"), blank("library")],
+              ]),
+            ),
+          ),
         o &&
           part(
             t("adm.feat.friends"),
@@ -372,19 +436,19 @@ export function statistics({ call, box, title, figures }) {
               {
                 head: SHARE,
                 value: (r) => (r.of ? r.crashes / r.of : null),
-                show: (r) => (r.of ? (r.of < 50 ? TOO_FEW : pct(r.crashes, r.of)) : UNKNOWN),
+                show: (r) => share(r.crashes, r.of),
               },
             ],
           });
       const blamed = causes[0] && [causes[0].title || causes[0].key, times(causes[0].n)],
         fixed = s.sum.fixTried && share(s.sum.fixed, s.sum.fixTried),
-        few = s.sum.fixTried < 50;
+        few = !enough(s.sum.fixTried);
       return [
         !c.of
           ? h("p", { class: "saying" }, sum(days, "plays") ? t("adm.crashes.silent") : t("adm.crashes.none"))
           : lead(
-              c.of >= 50 ? pct(c.n, c.of) : count(c.n),
-              c.of >= 50 ? t("adm.crashes.leadShare") : plural("adm.crashes.lead", c.n),
+              enough(c.of) ? pct(c.n, c.of) : count(c.n),
+              enough(c.of) ? t("adm.crashes.leadShare") : plural("adm.crashes.lead", c.n),
               ...flow(
                 b?.of
                   ? say(
@@ -400,6 +464,7 @@ export function statistics({ call, box, title, figures }) {
                     : say(few ? t("adm.crashes.fixFewSince") : t("adm.crashes.fixSince"), fixed),
               ),
             ),
+        crashedPeople(s),
         trouble(s),
         part(
           t("adm.crashes.each"),
@@ -447,6 +512,8 @@ export function statistics({ call, box, title, figures }) {
             ],
           }),
         ),
+        crashKinds(s),
+        failures(s),
         compare(s),
         // once the service names enough versions with their loaders above, a second count of them only confuses
         (s.hardware?.game?.rows.length ?? 0) < 3 &&
@@ -623,7 +690,7 @@ export function statistics({ call, box, title, figures }) {
               ? flow(say(t("adm.pcs.common"), most, by), say(t("adm.pcs.less"), share(little, memory), less))
               : tells
                 ? flow(say(t("adm.pcs.lessPeople"), share(smaller, f.s.pcs.people), less), say(MAKES, by, most))
-                : flow(say(gpus < 50 ? t("adm.pcs.makesFew") : MAKES, by, most), say(t("adm.pcs.had"), share(little, memory), less))
+                : flow(say(!enough(gpus) ? t("adm.pcs.makesFew") : MAKES, by, most), say(t("adm.pcs.had"), share(little, memory), less))
             : [NOTHING]),
         ),
         ...(now
@@ -647,7 +714,7 @@ export function statistics({ call, box, title, figures }) {
                         ram.map((r) => ({
                           label: gb(r.gb),
                           value: r.n,
-                          text: commas([share(r.n, memory), memory >= 50 && times(r.n)]),
+                          text: commas([share(r.n, memory), enough(memory) && times(r.n)]),
                         })),
                         { caption: t("adm.hw.ram"), head: MEMORY, height: 200 },
                       )
@@ -761,7 +828,7 @@ function starts(list, { p50, p90 }) {
       n,
       label: i === LAST ? t("adm.starts.last", secs(count(60))) : secs(count(i * 2)),
       long: i === LAST ? t("adm.starts.longest") : t(plural("adm.starts.range", i * 2 + 2), null, count(i * 2)),
-      text: commas([inGames(n), all >= 50 && pct(n, all)]),
+      text: commas([inGames(n), enough(all) && pct(n, all)]),
     })),
     {
       ...{ caption: t("adm.starts.caption"), head: t("adm.col.time") },
@@ -770,6 +837,29 @@ function starts(list, { p50, p90 }) {
         { at: at(p90), label: t("adm.starts.nine") },
       ],
     },
+  );
+}
+
+// How often Portal was downloaded, as GitHub counts it. An installer is somebody new or on another PC; the zips are
+// mostly what launchers fetch to update themselves.
+function downloaded(d) {
+  if (!d?.releases?.length) return null;
+  const kind = (f) => (/\.appimage$/i.test(f.file) ? "linux" : /setup|install|\.(dmg|msix)$/i.test(f.file) ? "setup" : "other"),
+    of = (r, which) => r.files.filter((f) => kind(f) === which).reduce((n, f) => n + f.total, 0),
+    rows = [...d.releases].sort((a, b) => byVersion(a.tag, b.tag)),
+    title = t("adm.down");
+  return part(
+    title,
+    t("adm.down.about", long(d.since)),
+    sheet({
+      ...{ label: title, rows, sort: 0 },
+      cols: [
+        { head: VERSION, value: (r) => r.tag },
+        { head: t("adm.down.installers"), value: (r) => of(r, "setup") },
+        { head: t("adm.down.linux"), value: (r) => of(r, "linux") },
+        { head: t("adm.down.rest"), value: (r) => of(r, "other") },
+      ],
+    }),
   );
 }
 
@@ -806,7 +896,7 @@ function adoption(f, daily) {
     h(
       "p",
       { class: "bit__say" },
-      ...say(all < 50 ? t("adm.stats.hadFew") : t("adm.stats.had"), ...[share(last.parts.at(-1), all), newest[0], last.label]),
+      ...say(!enough(all) ? t("adm.stats.hadFew") : t("adm.stats.had"), ...[share(last.parts.at(-1), all), newest[0], last.label]),
     ),
     h("ul", { class: "legend" }, series.map((v, i) => h("li", {}, h("i", { class: `s${series.length - 1 - i}` }), v)).reverse()),
     stack(days, series, { caption: VERSIONS }),

@@ -99,3 +99,10 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.desk.done` | Said after a decision, over the next report. %1 is the player it was about; `adm.desk.doneOne` when there is no name. |
 | `adm.fresh.since` | How many joined. %2 is how long ago the last visit was: "3 hours ago". |
 | `adm.shop.*` | The five places at the top of Discover. `adm.shop.fills`: nobody chose one for this place, so Portal does. |
+| `adm.hit` | %1 is all the people and picks the plural, %2 those it happened to, %3 one of `adm.hw.since` or `adm.hw.months`, %4 "12 times". |
+| `adm.hitMost` | Comes right after `adm.hit`. %1 is how often it happened to that one person. |
+| `adm.feat.counted`, `adm.from.about` | %1 is one of `adm.hw.since` or `adm.hw.months`. |
+| `adm.fail.*`, `adm.why.*` | What somebody tried, and why it did not work: "Installing" is the heading, "No connection" the line under it. |
+| `adm.from.*` | Where in Portal somebody was when they pressed Install. |
+| `adm.stats.withoutTeam` | %1 is how many people are left out. |
+| `adm.down.about` | %1 is a whole date. |

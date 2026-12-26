@@ -1232,5 +1232,6 @@
   "acc.friends.others": "Sin conexión",
   "acc.friends.noMatch": "Ningún amigo se llama %1.",
   "acc.friends.noFollowing": "Aún no sigues a nadie. Abre el perfil de alguien para seguirle.",
-  "acc.friends.noFollowers": "Aún no te sigue nadie."
+  "acc.friends.noFollowers": "Aún no te sigue nadie.",
+  "acc.set.helpBodyOn": "Envía qué funciones usas, qué tipo de PC tienes y cómo se inician y se cierran inesperadamente las partidas. Si lo desactivas, se elimina lo que se envió. Está activado hasta que lo desactives, aquí o en el launcher."
 }

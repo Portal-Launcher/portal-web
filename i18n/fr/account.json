@@ -1232,5 +1232,6 @@
   "acc.friends.others": "Hors ligne",
   "acc.friends.noMatch": "Aucun ami ne s’appelle %1.",
   "acc.friends.noFollowing": "Vous ne suivez encore personne. Ouvrez un profil pour vous y abonner.",
-  "acc.friends.noFollowers": "Personne ne vous suit pour le moment."
+  "acc.friends.noFollowers": "Personne ne vous suit pour le moment.",
+  "acc.set.helpBodyOn": "Envoie les fonctions que vous utilisez, votre type de PC, et comment les parties démarrent et plantent. La désactivation supprime ce qui a été envoyé. C’est activé tant que vous ne le désactivez pas, ici ou dans le launcher."
 }

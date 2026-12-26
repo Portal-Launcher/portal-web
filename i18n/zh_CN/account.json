@@ -1080,5 +1080,6 @@
   "acc.friends.others": "不在线",
   "acc.friends.noMatch": "没有名为 %1 的好友。",
   "acc.friends.noFollowing": "你还没有关注任何人。打开某人的个人资料即可关注。",
-  "acc.friends.noFollowers": "还没有人关注你。"
+  "acc.friends.noFollowers": "还没有人关注你。",
+  "acc.set.helpBodyOn": "发送你使用哪些功能、你的电脑类型，以及游戏如何启动和崩溃。关闭后，已发送的内容会被删除。此项默认开启，你可以在这里或启动器中关闭。"
 }
