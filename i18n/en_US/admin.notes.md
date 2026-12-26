@@ -91,3 +91,9 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.new.outOf`, `adm.crash.outOf` | %1 is "3 of 12", so these are said with a few people or games; `.share` is the same with a percentage. |
 | `adm.else` | An answer in a list of reasons: something not named above. |
 | `adm.gpu.else` | A graphics card of a maker not named. |
+| `adm.today.some.*` | %1 people have Portal open, %2 of them are in a game. |
+| `adm.today.usual` | %1 is a weekday, %2 how many people had opened Portal by the end of a day like that. |
+| `adm.health.*` | In the menu beside Service, very short. `adm.health.unread`: this page could not ask. `adm.health.used`: %1 is a percentage of the day's limit. |
+| `adm.desk.done` | %1 is the button that was just pressed: "Done: Remove the text." |
+| `adm.fresh.since` | How many joined. %2 is how long ago the last visit was: "3 hours ago". |
+| `adm.shop.*` | The five places at the top of Discover. `adm.shop.fills`: nobody chose one for this place, so Portal does. |

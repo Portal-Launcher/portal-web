@@ -12,6 +12,8 @@ import { packs as lookUp } from "./_packs.js";
 import { SCENES, hoursLong } from "./_life.js";
 import { VALLEY, keyOf, sceneAt } from "./_scenes.js";
 
+const BIG = "Anton",
+  SMALL = "Inter";
 const W = 1200,
   H = 630;
 const load = (src, from) =>
@@ -53,8 +55,8 @@ async function draw(p, person) {
       asked.length ? lookUp(asked) : new Map(),
       still(person.id, 620, 640),
       load("/static/logo-72.webp").catch(() => null),
-      document.fonts.load("400 120px Anton"),
-      document.fonts.load("600 30px Inter"),
+      document.fonts.load(`400 120px ${BIG}`),
+      document.fonts.load(`600 30px ${SMALL}`),
     ]);
   const pack = found.get(key),
     // a picture its site does not let pages draw with is left out, and Portal's own valley stands there

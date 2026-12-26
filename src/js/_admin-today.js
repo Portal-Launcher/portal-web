@@ -127,13 +127,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
             ? t(plural("adm.today.some", n), null, count(inGame))
             : plural("adm.today.here", n),
       [, bad] = inShort(state);
-    const service = !bad
-      ? t("adm.today.fine")
-      : h(
-          "a",
-          { class: "link is-bad", href: "#service" },
-          t("adm.today.look"),
-        );
+    const service = !bad ? t("adm.today.fine") : h("a", { class: "link is-bad", href: "#service" }, t("adm.today.look"));
     swap(saying, ...flow(document.createTextNode(who), service));
     badge("people", n, t("adm.menu.online"));
     // the same people as half a minute ago stay as they are, instead of being drawn again
