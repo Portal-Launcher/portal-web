@@ -12,6 +12,8 @@ const hex = (n) => Math.round(n).toString(16).padStart(2, "0");
 let css = "/* Made by tools/placeholders.mjs. Do not edit by hand. */\n",
   n = 0;
 for (const [name, im] of Object.entries(images)) {
+  // one in another language (de/home) wears the color of the English one
+  if (name.includes("/")) continue;
   const file = join(img, `${name}-${Math.min(...im.widths)}.avif`);
   if (!existsSync(file)) {
     console.log("missing", name);

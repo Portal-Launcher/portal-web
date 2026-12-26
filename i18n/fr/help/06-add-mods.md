@@ -1,4 +1,4 @@
-source: 6331c582
+source: 29020da5
 title: Ajouter des mods
 seo: Ajouter des mods et modpacks dans Portal Launcher
 section: Mods et packs
@@ -15,7 +15,7 @@ Une instance sans chargeur de mods ne peut pas recevoir de mods. Son onglet Cont
 
 **Découvrir** affiche Modrinth et CurseForge côte à côte, pour les packs de mods, les mods, les packs de ressources, les shaders et les packs de données. Chaque projet a une page complète : description, images, versions, journal des modifications, et pour un pack de mods, ce qu’il contient.
 
-![La page Découvrir sur son onglet Packs de mods, avec des onglets pour les mods, les packs de ressources, les shaders, les packs de données et les favoris, des filtres sur le côté, et un bouton Installer sur chaque pack.](discover)
+![La page Découvrir sur son onglet Packs de mods, avec des onglets pour les mods, les packs de ressources, les shaders, les packs de données et les favoris, un bouton Filtres, et un pack en grand avec son bouton Installer.](discover)
 
 Appuyez sur **Ajouter à l’instance** et choisissez l’instance. Pour un pack de mods, le bouton dit **Installer**, et crée une nouvelle instance. Les téléchargements passent dans une file d’attente : vous pouvez donc continuer à parcourir pendant ce temps.
 

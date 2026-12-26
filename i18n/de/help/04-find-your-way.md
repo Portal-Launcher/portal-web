@@ -1,4 +1,4 @@
-source: 04ab2a24
+source: e78daf7f
 title: Alles finden
 seo: Suche und Tastenkürzel in Portal Launcher
 section: Leg los
@@ -7,7 +7,7 @@ keywords: Suche, suchen, Befehlspalette, Tastenkürzel, Tastenkombinationen, Hot
 ---
 Drück irgendwo in Portal **Strg K** und fang an zu tippen.{{#release.dmg}} Auf einem Mac nutzt jedes Tastenkürzel auf dieser Seite die **Befehlstaste**, wo **Strg** steht.{{/release.dmg}} **Strg P** öffnet dasselbe. Die Suche durchsucht deine Instanzen, Welten, Server, installierten Mods, Einstellungen, Freunde und alles, was Portal kann.
 
-![Das Suchfenster, mit den letzten Instanzen, dann den Seiten mit ihren Tasten von Strg 1 bis Strg 5, dann Aktionen wie „Neue Instanz“.](p-palette)
+![Das Suchfenster, mit den letzten Instanzen, dann den Seiten, dann Aktionen wie „Neue Instanz“.](p-palette)
 
 - **Eingabe** spielt die Instanz, öffnet die Seite oder führt die Aktion aus.
 - **Strg Eingabe** öffnet bei einer Instanz ihre Seite, statt sie zu spielen.
@@ -23,6 +23,7 @@ Drück irgendwo in Portal **Strg K** und fang an zu tippen.{{#release.dmg}} Auf 
 | Strg 3 | Entdecken |
 | Strg 4 | Garderobe |
 | Strg 5 | Freunde |
+| Strg 6 | Statistiken |
 | Strg , | Einstellungen |
 | Strg N | Neue Instanz |
 | Strg F | Die aktuelle Seite durchsuchen. Auf „Start“ springt es zum Filter der Bibliothek. |

@@ -8,6 +8,7 @@
     "demo": "node build.mjs --serve --demo",
     "test": "node --test",
     "i18n": "node tools/i18n.mjs",
+    "pictures": "node tools/capture/all.mjs",
     "format": "prettier --write \"src/js/**/*.js\" build.mjs \"tools/**/*.mjs\" \"test/**/*.mjs\" site.config.mjs",
     "format:check": "prettier --check \"src/js/**/*.js\" build.mjs \"tools/**/*.mjs\" \"test/**/*.mjs\" site.config.mjs"
   },

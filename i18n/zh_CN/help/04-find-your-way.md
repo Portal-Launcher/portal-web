@@ -1,4 +1,4 @@
-source: 04ab2a24
+source: e78daf7f
 title: 什么都找得到
 seo: Portal Launcher 的搜索和快捷键
 section: 从这里开始
@@ -7,7 +7,7 @@ keywords: 搜索, 命令面板, 键盘快捷键, 快捷键, 热键, 按键, ctrl
 ---
 在 Portal 的任何地方按 **Ctrl K**，然后开始输入。{{#release.dmg}}在 Mac 上，这个页面中所有写着 **Ctrl** 的快捷键都改用 **Command**。{{/release.dmg}}**Ctrl P** 也能打开同一个窗口。它会搜索你的实例、世界、服务器、已安装的 Mod、设置、好友，以及 Portal 能做的一切。
 
-![搜索窗口，先列出最近的实例，然后是各个页面及其快捷键 Ctrl 1 到 Ctrl 5，再然后是“新建实例”等操作。](p-palette)
+![搜索窗口，先列出最近的实例，然后是各个页面，再然后是“新建实例”等操作。](p-palette)
 
 - **Enter** 会开始玩这个实例、打开这个页面，或执行这个操作。
 - 在实例上按 **Ctrl Enter**，会打开它的页面，而不是开始游戏。
@@ -23,6 +23,7 @@ keywords: 搜索, 命令面板, 键盘快捷键, 快捷键, 热键, 按键, ctrl
 | Ctrl 3 | 发现 |
 | Ctrl 4 | 衣橱 |
 | Ctrl 5 | 好友 |
+| Ctrl 6 | 统计 |
 | Ctrl , | 设置 |
 | Ctrl N | 新建实例 |
 | Ctrl F | 搜索当前页面。在首页按下时，会跳到游戏库的筛选框。 |

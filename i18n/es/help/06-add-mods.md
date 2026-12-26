@@ -1,4 +1,4 @@
-source: 6331c582
+source: 29020da5
 title: Añade mods
 seo: Añadir mods y modpacks en Portal Launcher
 section: Mods y packs
@@ -15,7 +15,7 @@ Una instancia sin loader de mods no admite mods. Su pestaña Contenido te ofrece
 
 **Descubrir** tiene Modrinth y CurseForge uno al lado del otro, para modpacks, mods, paquetes de recursos, shaders y paquetes de datos. Cada proyecto tiene una página completa: descripción, imágenes, versiones, registro de cambios y, en un modpack, lo que lleva dentro.
 
-![La página Descubrir en su pestaña Modpacks, con pestañas para mods, paquetes de recursos, shaders, paquetes de datos y favoritos, filtros a un lado y un botón Instalar en cada pack.](discover)
+![La página Descubrir en su pestaña Modpacks, con pestañas para mods, paquetes de recursos, shaders, paquetes de datos y favoritos, un botón Filtros y un pack en grande con su botón Instalar.](discover)
 
 Pulsa **Añadir a la instancia** y elige la instancia. En un modpack, el botón dice **Instalar** y crea una instancia nueva. Las descargas van a una cola, así que puedes seguir explorando mientras tanto.
 

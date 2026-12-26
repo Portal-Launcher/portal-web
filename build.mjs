@@ -353,21 +353,29 @@ const stamp = (p) => {
 };
 // A launcher picture that also exists in the launcher's light theme (name-light) is put on the page
 // twice, and the page's own theme decides which shows. The hidden one is never downloaded.
-function picture(name, a = {}) {
+// A page in German shows de/name, the same picture taken in German, where there is one, and the English where not.
+const inIts = (name, L) => (images[`${L.code}/${name}`] ? `${L.code}/${name}` : name);
+// The whole picture, for a link to it: the English webp, or the largest one in the page's language.
+const whole = (name, L) => {
+  const its = inIts(name, L);
+  return its === name ? `img/${name}.webp` : `img/${its}-${Math.max(...images[its].widths)}.avif`;
+};
+function picture(name, a = {}, L = ENGLISH) {
   if (!images[name]) throw new Error(`no picture called ${name}`);
-  if (!images[name + "-light"]) return one(name, a);
+  if (!images[name + "-light"]) return one(name, a, L);
   return (
-    one(name, { ...a, class: [a.class, "only-dark"].filter(Boolean).join(" ") }) +
-    one(name + "-light", { ...a, eager: undefined, class: [a.class, "only-light"].filter(Boolean).join(" ") })
+    one(name, { ...a, class: [a.class, "only-dark"].filter(Boolean).join(" ") }, L) +
+    one(name + "-light", { ...a, eager: undefined, class: [a.class, "only-light"].filter(Boolean).join(" ") }, L)
   );
 }
-function one(name, a = {}) {
-  const im = images[name];
-  usedImg.add(name);
-  const file = (w) => stamp(`img/${name}-${w}.avif`);
+function one(name, a = {}, L = ENGLISH) {
+  const its = inIts(name, L),
+    im = images[its];
+  usedImg.add(its);
+  const file = (w) => stamp(`img/${its}-${w}.avif`);
   const set = im.widths.map((w) => `${file(w)} ${w}w`).join(", "),
     sizes = a.sizes ?? "100vw";
-  const fall = existsSync(join(src, `img/${name}.webp`)) ? stamp(`img/${name}.webp`) : file(im.widths.at(-1));
+  const fall = existsSync(join(src, `img/${its}.webp`)) ? stamp(`img/${its}.webp`) : file(im.widths.at(-1));
   const load = a.eager !== undefined ? 'fetchpriority="high"' : 'loading="lazy"';
   return `<picture${a.class ? ` class="${a.class}"` : ""}><source type="image/avif" srcset="${set}" sizes="${sizes}"><img class="p-${name}" src="${fall}" width="${im.w}" height="${im.h}" alt="${esc(a.alt ?? "")}" ${load} decoding="async"></picture>`;
 }
@@ -395,7 +403,7 @@ function render(text, data) {
     if (kind === "img") {
       const a = attrs(rest);
       if (a.say) a.alt = words(data, a.say);
-      return picture(name, a);
+      return picture(name, a, data.lang);
     }
     if (kind === "icon") return icon(name, attrs(rest));
     if (name.startsWith("t."))
@@ -461,13 +469,13 @@ const ACCOUNT_ONLY = ["css/app.css", "css/account.css", "js/account.js", "js/adm
 const ENGLISH_CODE = ["js/stats.js"];
 // A stamp of each file that scripts ask for by name: sounds, skins, and the pictures the look section swaps in.
 // With it in the address, those files can be kept by browsers for a year and still change.
-function stamps() {
-  const of = (dir, keep = () => true) =>
+function stamps(L) {
+  const of = (dir, keep = () => true, at = "") =>
     existsSync(join(src, dir))
       ? Object.fromEntries(
           readdirSync(join(src, dir))
             .filter(keep)
-            .map((f) => [f, hash(readFileSync(join(src, dir, f)))]),
+            .map((f) => [at + f, hash(readFileSync(join(src, dir, f)))]),
         )
       : {};
   return {
@@ -475,7 +483,10 @@ function stamps() {
     skins: of("skins"),
     valley: of("valley"),
     scenes: of("scenes"),
-    look: of("img", (f) => f.startsWith("look-")),
+    // the looks in the page's own language, by the address the page has them at
+    look: images[`${L.code}/look-dark-portal`]
+      ? of(`img/${L.code}`, (f) => f.startsWith("look-"), L.code + "/")
+      : of("img", (f) => f.startsWith("look-")),
   };
 }
 // The words a script shows are put in as it is built: t("key") becomes the words for key in the page's own language,
@@ -541,7 +552,7 @@ async function code(langs, here, said) {
         MICROSOFT: String(config.accounts && config.microsoft),
         YEAR: String(config.year),
         REPO: JSON.stringify(config.repo),
-        FILES: JSON.stringify(stamps()),
+        FILES: JSON.stringify(stamps(L)),
         // true only in a --demo build, so code meant for the demo is left out of the real site
         DEMO: String(!!demo),
         // the page's language, for numbers and plurals, and where its pages are (an English page's are where they are)
@@ -856,7 +867,7 @@ export async function run() {
       image: `${config.origin}/static/brand/portal-launcher-logo-1024.png`,
       screenshot: ["home", "discover", "friends", "crash"]
         .filter((n) => existsSync(join(src, `img/${n}.webp`)))
-        .map((n) => config.origin + stamp(`img/${n}.webp`)),
+        .map((n) => config.origin + stamp(whole(n, L))),
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       isAccessibleForFree: true,
       license: "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -908,6 +919,8 @@ export async function run() {
   // page) is left as it is. Only the addresses of pages are touched, never a file's.
   const localize = (html, L) =>
     html.replace(/<a\s[^>]*>/g, (tag) => {
+      // a link to a picture leads to the one in the page's language, at the largest size there is
+      if (/="\/img\//.test(tag)) return tag.replace(/(="\/)img\/([\w-]+)\.webp/g, (_, to, name) => to + whole(name, L));
       if (/\shreflang="/.test(tag)) return tag;
       const m = tag.match(/\shref="(\/[^"#?]*)([^"]*)"/);
       if (!m || !has[ENGLISH.code].has(m[1] || "/")) return tag;
@@ -1156,7 +1169,7 @@ export async function run() {
             return `<button class="bdg__art" type="button" data-badge="${badge}" aria-label="${esc(text)}"><img src="/static/badges/${badge}.webp" alt="${esc(text)}" width="240" height="240" draggable="false" loading="lazy" decoding="async"></button>`;
           }
           if (!images[href]) throw new Error(`${a.slug} asks for a picture called ${href}`);
-          return `<a class="shot helpshot" href="/img/${href}.webp"${images[href + "-light"] ? ` data-light="/img/${href}-light.webp"` : ""} aria-label="${esc(sayer(L)("help.full"))}">${picture(href, { alt: text, sizes: "(max-width: 900px) 92vw, 720px" })}</a>`;
+          return `<a class="shot helpshot" href="/img/${href}.webp"${images[href + "-light"] ? ` data-light="/img/${href}-light.webp"` : ""} aria-label="${esc(sayer(L)("help.full"))}">${picture(href, { alt: text, sizes: "(max-width: 900px) 92vw, 720px" }, L)}</a>`;
         },
         link({ href, tokens }) {
           const text = this.parser.parseInline(tokens);
@@ -1292,7 +1305,7 @@ export async function run() {
         lang = g.english ? ` lang="${ENGLISH.bcp47}"` : "",
         sizes = as === "gcard" ? "(max-width: 620px) 92vw, (max-width: 1100px) 46vw, 400px" : "(max-width: 900px) 92vw, 760px";
       if (as === "grow") return `<a class="grow" href="/${slug}"${lang}>${words}</a>`;
-      return `<a class="${as}" href="/${slug}"${lang}><span class="gcard__pic">${picture(g.pic, { alt: g.picalt, sizes })}</span>${words}</a>`;
+      return `<a class="${as}" href="/${slug}"${lang}><span class="gcard__pic">${picture(g.pic, { alt: g.picalt, sizes }, L)}</span>${words}</a>`;
     };
     const guideGroup = (name) =>
       Object.keys(guides)
@@ -1348,7 +1361,7 @@ export async function run() {
       const html = write(L, name, meta, body, {
         guide,
         topShot: meta.shot
-          ? `<figure class="gtop__shot">${meta.close ? `<div class="shot is-close">${picture(meta.close, { alt: meta.shotalt, sizes: "92vw" })}</div>` : ""}<div class="shot shot--${meta.shot}">${picture(meta.shot, { alt: meta.shotalt, sizes: "(max-width: 900px) 92vw, 640px", eager: "" })}</div></figure>`
+          ? `<figure class="gtop__shot">${meta.close ? `<div class="shot is-close">${picture(meta.close, { alt: meta.shotalt, sizes: "92vw" }, L)}</div>` : ""}<div class="shot shot--${meta.shot}">${picture(meta.shot, { alt: meta.shotalt, sizes: "(max-width: 900px) 92vw, 640px", eager: "" }, L)}</div></figure>`
           : guide
             ? "<!--shot-->"
             : "",
@@ -1435,9 +1448,12 @@ export async function run() {
   // a picture can also be asked for by a stylesheet
   const styles = readdirSync(join(src, "css")).map((f) => readFileSync(join(src, "css", f), "utf8"));
   for (const [, name] of styles.join("\n").matchAll(/url\("?\/img\/([\w-]+?)(?:-\d+)?\.(?:avif|webp)/g)) usedImg.add(name);
-  for (const f of readdirSync(join(src, "img"))) {
-    const name = f.replace(/(-\d+)?\.(avif|webp)$/, "");
-    if (usedImg.has(name) || name.startsWith("look-")) cpSync(join(src, "img", f), join(dist, "img", f));
+  for (const at of ["", ...LANGS.filter((L) => !L.source).map((L) => L.code + "/")]) {
+    if (!existsSync(join(src, "img", at))) continue;
+    for (const f of readdirSync(join(src, "img", at), { withFileTypes: true }).filter((f) => f.isFile())) {
+      const name = f.name.replace(/(-\d+)?\.(avif|webp)$/, "");
+      if (usedImg.has(at + name) || name.startsWith("look-")) cpSync(join(src, "img", at, f.name), join(dist, "img", at, f.name));
+    }
   }
   // The sitemap names, for each page that is in more than one language, all of them and x-default (the English),
   // which is how a search engine learns which page to show to whom.

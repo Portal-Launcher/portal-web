@@ -14,7 +14,7 @@ An instance without a mod loader cannot take mods. Its Content tab offers **Inst
 
 **Discover** has Modrinth and CurseForge side by side, for modpacks, mods, resource packs, shaders and data packs. Each project has a full page: description, pictures, versions, changelog, and for a modpack, what is inside it.
 
-![The Discover page on its Modpacks tab, with tabs for mods, resource packs, shaders, data packs and favorites, filters down the side, and an Install button on each pack.](discover)
+![The Discover page on its Modpacks tab, with tabs for mods, resource packs, shaders, data packs and favorites, a Filters button, and one pack shown large with its Install button.](discover)
 
 Press **Add to instance** and choose the instance. For a modpack the button says **Install**, and makes a new instance. Downloads go into a queue, so you can keep browsing behind it.
 

@@ -72,15 +72,20 @@ The site speaks the languages the launcher does: English at the addresses it alw
 
 ## Pictures
 
-The launcher pictures are taken from the launcher itself with sample data, by the scripts in `tools/capture`. The capture hides keyboard hints and shows the other launchers' own icons in setup's Import step, so each picture looks like the launcher on a real PC.
+The launcher pictures are taken from the launcher itself with a made-up library, in every language the site speaks, and each page shows the ones in its own language. One command takes them all again, after a release or when a language is new:
 
 ```
-node tools/capture/run.mjs <launcher repo> <fixture> tools/capture/steps.json <out>
-node tools/images.mjs <captures> <world art>
-node tools/placeholders.mjs
+PORTAL_LAB_EXE=<lab build>/portallauncher.exe PORTAL_REPO=<launcher repo> npm run pictures
+npm run pictures -- de ja            # only these languages
+npm run pictures -- de --set=mods    # one set of pictures, once more
+npm run pictures -- --fresh          # everything, even what is there already
 ```
 
-`images.mjs` crops each capture and writes it at the sizes the pages ask for. A page names a picture, `{{img home sizes="100vw" alt="..."}}`, so pages stay the same when the pictures are taken again. `placeholders.mjs` gives each picture its average color to show while it loads.
+It works through every language in `i18n/languages.json` that has `"web": true`, two at a time (`WORKERS=1` for one, on a computer that has other work to do), and goes on where it stopped when it is started again. The window is drawn by the launcher's own files at a release's tag (`RELEASE` in `tools/capture/window.mjs`, which also lists the few things a picture shows differently, such as no snow in December). The program under it is a lab build of the launcher (`tools/dev/LAB.md` in its repository), which never shows a window. `PORTAL_ART` names the folder with the paintings the library is made of (`worlds/` and `shelf/`).
+
+In `tools/capture`, `steps.mjs` says what is visited and photographed, `fixture.mjs` makes the library, `discover.mjs` lists made-up packs with the site's own art, and `mods.mjs` and `words.mjs` hold the mods and what they say about themselves in each language. At the end it names every word the launcher cut off or drew over another one, by language and page, and every picture that looks unlike the same one in the other languages, such as one whose art had not loaded: look at the pictures too.
+
+`tools/images.mjs` cuts the close-ups and writes `src/img` (English), `src/img/<code>` (the others) and `src/images.json`. A page names a picture, `{{img home sizes="100vw" alt="..."}}`, and gets the one in its language, so pages stay the same when the pictures are taken again. `placeholders.mjs` gives each picture its average color to show while it loads.
 
 The world scenes behind the home page are made with AI image generation, and the credits page says so. `tools/og.html` is the picture shown when the site is shared: open it at 1200 by 630 and save it as `src/static/og.jpg`.
 

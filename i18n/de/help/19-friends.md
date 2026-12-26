@@ -1,4 +1,4 @@
-source: 4c750f4e
+source: 4390571a
 title: Freunde hinzufügen und mitspielen
 seo: Freundesliste und Einladungen in Portal Launcher
 section: Konten und Freunde
@@ -7,7 +7,7 @@ keywords: Freundesliste, Freund hinzufügen, Freundschaftsanfrage, online, Statu
 ---
 {{#accounts}}Die Seite **Freunde** zeigt, wer gerade spielt und was. Von dort trittst du der Welt eines Freundes bei, lädst jemanden in ein Paket ein oder siehst, mit wem du in letzter Zeit gespielt hast.
 
-![Die Seite „Freunde“. Zwei Pakete werden gerade gespielt, jedes mit einer Schaltfläche „Join“ zum Beitreten und mit den Freunden, die darin sind.](c-rows)
+![Die Seite „Freunde“. Zwei Pakete werden gerade gespielt, mit den Freunden, die darin sind. Sie sind als „Offen“ markiert.](c-rows)
 
 ## Einschalten
 

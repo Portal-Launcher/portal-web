@@ -1,4 +1,4 @@
-source: 04ab2a24
+source: e78daf7f
 title: Encontre qualquer coisa
 seo: Pesquisa e atalhos no Portal Launcher
 section: Comece por aqui
@@ -7,7 +7,7 @@ keywords: pesquisar, paleta de comandos, atalhos de teclado, teclas de atalho, c
 ---
 Aperte **Ctrl K** em qualquer lugar do Portal e comece a digitar.{{#release.dmg}} No Mac, todos os atalhos desta página usam **Command** onde está escrito **Ctrl**.{{/release.dmg}} **Ctrl P** abre a mesma coisa. Ela pesquisa suas instâncias, mundos, servidores, mods instalados, configurações, amigos e tudo o que o Portal sabe fazer.
 
-![A janela de pesquisa, com as instâncias recentes, depois as páginas com suas teclas de Ctrl 1 a Ctrl 5, depois ações como Nova instância.](p-palette)
+![A janela de pesquisa, com as instâncias recentes, depois as páginas, depois ações como Nova instância.](p-palette)
 
 - **Enter** inicia a instância, abre a página ou executa a ação.
 - **Ctrl Enter** numa instância abre a página dela em vez de jogar.
@@ -23,6 +23,7 @@ Aperte **Ctrl K** em qualquer lugar do Portal e comece a digitar.{{#release.dmg}
 | Ctrl 3 | Descobrir |
 | Ctrl 4 | Guarda-roupa |
 | Ctrl 5 | Amigos |
+| Ctrl 6 | Estatísticas |
 | Ctrl , | Configurações |
 | Ctrl N | Nova instância |
 | Ctrl F | Pesquisa na página em que você está. No Início, vai para o filtro da Biblioteca. |
