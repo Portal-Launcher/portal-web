@@ -531,6 +531,7 @@
   "acc.skin.theirs": "スキン",
   "acc.cape.yours": "自分のマント",
   "acc.cape.theirs": "マント",
+  "acc.cape.seen.other": "Portalは、このマントを%1人のプレイヤーで確認しています。",
   "acc.names.title": "以前の名前",
   "acc.names.how": "以前の名前は、隠したものを除いて誰でも見られます。",
   "acc.names.hidden": "非表示",

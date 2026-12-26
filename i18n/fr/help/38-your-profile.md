@@ -1,4 +1,4 @@
-source: 4d48fbbc
+source: 9564a94c
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -7,7 +7,7 @@ needs: accounts
 ---
 Cliquez sur votre visage en bas de la barre latérale, puis sur votre nom, pour voir votre profil. Cliquez sur le visage ou le nom de n’importe qui d’autre dans Portal pour voir le sien.
 
-Pour trouver quelqu’un, ouvrez la recherche et tapez son nom Minecraft. Toute personne qui a un compte Minecraft peut être trouvée, même si elle n’a jamais utilisé Portal : vous voyez son skin et sa cape, et pouvez la demander en ami ou la suivre. Vous voyez aussi les noms, les skins et les capes qu’elle avait avant, pour autant que Portal les connaisse. Portal enregistre chaque changement qu’il voit, à partir de la première fois que quelqu’un recherche ce joueur. Tout le monde peut les voir, mais les membres de Portal peuvent masquer n’importe lequel de leurs noms ou skins. Sur ce site, votre profil se trouve sur [la page de votre compte](/account).
+Pour trouver quelqu’un, ouvrez la recherche et tapez son nom Minecraft. Toute personne qui a un compte Minecraft peut être trouvée, même si elle n’a jamais utilisé Portal : vous voyez son skin et sa cape, et pouvez la demander en ami ou la suivre. Vous voyez aussi les noms, les skins et les capes qu’elle avait avant, pour autant que Portal les connaisse. Dès la première fois que quelqu’un recherche un joueur, Portal le vérifie de lui-même, jusqu’à deux fois par jour, et enregistre chaque changement. Tout le monde peut les voir, mais les membres de Portal peuvent masquer n’importe lequel de leurs noms ou skins. Sur ce site, votre profil se trouve sur [la page de votre compte](/account).
 
 Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs et les premières fois, et **Avis**. Les onglets vides ne sont pas affichés. Sur ce site, les heures et les premières fois ont leur propre onglet : **Statistiques**.
 
@@ -79,7 +79,7 @@ Portal enregistre chaque nouveau skin que vous portez : ceux d’avant peuvent d
 
 ## Capes et noms
 
-Vos capes viennent de Minecraft lui-même. Portez-en une une fois pendant que vous jouez avec Portal, et elle est ajoutée à votre profil. Chaque cape indique son nom et pourquoi elle a été donnée. Pour les joueurs qui n’utilisent pas Portal, on voit les capes avec lesquelles ils ont été vus.
+Vos capes viennent de Minecraft lui-même. Portez-en une une fois pendant que vous jouez avec Portal, et elle est ajoutée à votre profil. Chaque cape indique son nom et pourquoi elle a été donnée. Pour les joueurs qui n’utilisent pas Portal, on voit les capes avec lesquelles ils ont été vus. Cliquez sur une cape pour voir sur combien de joueurs Portal l’a vue. Ce nombre compte les joueurs que Portal connaît, pas tous ceux qui jouent à Minecraft.
 
 Mojang ne partage plus les anciens noms, Portal tient donc sa propre liste : il ajoute un nom quand il voit un joueur en changer. Les plus anciens peuvent manquer. Chaque nom indique le jour où le joueur l’a pris, quand Portal le connaît. Une date peut aussi être postérieure au changement. Les noms d’avant viennent de [Crafty](https://crafty.gg). Pour masquer l’un des vôtres, cliquez sur **Masquer** à côté, dans votre **Garde-robe**. **Chercher sur NameMC** ouvre une page dans votre navigateur, et NameMC sait alors quel joueur vous avez cherché. Portal lui-même ne demande rien à NameMC.
 

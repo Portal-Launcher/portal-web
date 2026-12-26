@@ -577,6 +577,8 @@
   "acc.skin.theirs": "Their skins",
   "acc.cape.yours": "Your capes",
   "acc.cape.theirs": "Their capes",
+  "acc.cape.seen.one": "Portal has seen this cape on %1 player.",
+  "acc.cape.seen.other": "Portal has seen this cape on %1 players.",
   "acc.names.title": "Previous names",
   "acc.names.how": "Everyone can see your previous names, except the ones you hide.",
   "acc.names.hidden": "Hidden",
