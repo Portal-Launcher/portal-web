@@ -1,6 +1,6 @@
-source: 9588aeed
+source: 4b30f2de
 title: Confidentialité
-changed: 2026-12-25
+changed: 2026-12-26
 keywords: cookies, pistage, télémétrie, statistiques, données, données personnelles, rgpd, gdpr, supprimer mes données, exporter mes données, adresse ip, qui peut voir, vie privée, confidentialité launcher minecraft
 description: Ce que Portal Launcher et ce site conservent sur vous, pourquoi, qui peut le voir, et comment tout télécharger ou tout supprimer.
 css: pages
@@ -9,7 +9,7 @@ css: pages
 <h1 class="display display--m">Confidentialité</h1>
 <p class="legal-note">Cette traduction est là pour vous aider à la lire. C’est la version anglaise qui fait foi.</p>
 <p class="lead">Ce qui est conservé sur vous, pourquoi, et comment vous en débarrasser. En termes simples, et sans rien omettre.</p>
-<p class="legal__date">Dernière modification le 25 décembre 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Toutes les modifications de cette page</a></p>
+<p class="legal__date">Dernière modification le 26 décembre 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Toutes les modifications de cette page</a></p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>En bref</h2>
@@ -29,7 +29,7 @@ css: pages
 
 <h2>Ce site</h2>
 <p>Le site est fait de pages simples. Ses polices, images et sons sont servis par le site lui-même : personne d’autre que son hébergeur ne sait que vous êtes passé. Il n’utilise aucun outil de mesure d’audience.</p>
-{{#accounts}}<p>Une exception, sur les pages destinées à une personne connectée : un joueur y est affiché avec sa tête Minecraft, et ces images viennent de <a class="link" href="https://mc-heads.net">mc-heads.net</a>, qui les dessine à partir des skins de Mojang. Sur la page d’accueil, vous êtes vous-même dans l’image, et votre skin vient aussi de là ; pour cette image, votre navigateur indique aussi quel site la demande. Votre navigateur lui demande chaque tête par l’ID Minecraft du joueur : mc-heads.net voit donc votre adresse IP et les têtes qui ont été affichées. On ne lui dit rien d’autre. Sur un profil, le skin du joueur vient aussi de là, ses capes viennent de <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>, le site de Mojang lui-même, et votre navigateur demande à <a class="link" href="https://modrinth.com">Modrinth</a> les noms et les images des packs qui s’y trouvent. Chacun d’eux voit votre adresse IP et ce qui a été demandé.</p>{{/accounts}}
+{{#accounts}}<p>Une exception, sur les pages destinées à une personne connectée : les joueurs y sont affichés avec leur tête Minecraft ou dans leur skin. Portal sait de quel skin il s’agit, et votre navigateur en récupère l’image, comme celles des capes, sur <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>, le site de Mojang lui-même. Si Portal ne connaît pas le skin d’un joueur, ou si cette image n’arrive pas, votre navigateur la demande à <a class="link" href="https://mc-heads.net">mc-heads.net</a> avec l’ID Minecraft du joueur. Sur la page d’accueil, vous êtes vous-même dans l’image, et votre skin arrive de la même façon. Sur un profil, votre navigateur demande aussi à <a class="link" href="https://modrinth.com">Modrinth</a> les noms et les images des packs qui s’y trouvent. Chacun d’eux voit votre adresse IP et ce qui a été demandé et, pour un skin, quel site le demande.</p>{{/accounts}}
 <p>Votre navigateur peut garder quelques petites notes pour le site, sur votre propre appareil :</p>
 <ul>
 <li><code>portal-look</code> : la couleur et le thème que vous avez choisis.</li>

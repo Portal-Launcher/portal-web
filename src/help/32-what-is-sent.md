@@ -112,7 +112,7 @@ Your [Portal account](/help/portal-account) lives on a service of Portal's own a
 
 Friends who join each other's world connect directly, so they can see each other's IP address. If a direct connection is not possible, the launcher may use a relay run by Cloudflare.
 
-Portal has one admin, the person who makes it. The admin can see names, who is online, what is being played, which worlds are open and each player's statistics. Searching for a person, opening their account and looking at their statistics are each written to a log.
+Portal has one admin, the person who makes it. The admin can see names, who is online, what is being played, which worlds are open, each player's statistics and what they send to help make Portal better. Searching for a person, opening their account and looking at their statistics are each written to a log.
 
 You can see all of it, download it and delete it. See [Download or delete your account data](/help/account-data).
 {{/accounts}}

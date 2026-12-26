@@ -18,8 +18,8 @@
 .bar__tool .icon { width: 17px; height: 17px; }
 /* signed in: the bar shows the player's own head (src/js/_face.js), pixel for pixel, with the letter of their name under it */
 .bar__tool .face { position: relative; overflow: hidden; width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center; flex: none; background: var(--accent-wash); color: var(--accent-text); font: 600 10px/1 var(--sans); }
-.bar__tool .face img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; }
-.bar__tool .face.is-head img { opacity: 1; } .bar__tool .face.is-head .face__letter { visibility: hidden; }
+.bar__tool .face :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; }
+.bar__tool .face.is-head :is(img, canvas) { opacity: 1; } .bar__tool .face.is-head .face__letter { visibility: hidden; }
 .bar__tool .on { display: none; } [aria-pressed="true"] > .on { display: block; } [aria-pressed="true"] > .off { display: none; }
 .bar .btn { margin-left: 8px; }
 @media (max-width: 860px) {
