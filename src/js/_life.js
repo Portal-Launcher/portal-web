@@ -1,6 +1,6 @@
 // How a life in Minecraft is said: hours, what somebody is known for in sizes a person can picture, first times, badges.
 // The launcher says the same things in the same words (launcher/qml/Portal/people/PeopleWords.js): change them there first.
-import { plural, region, t } from "./_say.js";
+import { dated, plural, region, t } from "./_say.js";
 
 const whole = (n) => Math.round(n || 0).toLocaleString(region());
 const tenth = (n, more) => n.toLocaleString(region(), { maximumFractionDigits: 1, ...more });
@@ -21,7 +21,7 @@ export function hoursLong(seconds) {
 const zone = (ms) => (ms % 864e5 ? undefined : "UTC");
 export const monthOf = (ms) => new Date(ms).toLocaleDateString(region(), { month: "long", year: "numeric", timeZone: zone(ms) });
 export const dayOf = (ms) =>
-  new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric", timeZone: zone(ms) });
+  dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric", timeZone: zone(ms) }));
 /** A day, for what is only known by the day. */
 export function dayAgo(ms, now = Date.now()) {
   const start = (at) => new Date(at).setHours(0, 0, 0, 0),

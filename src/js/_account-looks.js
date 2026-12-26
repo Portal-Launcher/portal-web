@@ -1,7 +1,7 @@
 // What makes a profile somebody's own place: the skins they wore, their capes and earlier names, the comments, and what
 // they recommend. Wearing one of those skins and commenting happen in Portal itself; this page shows both.
 import { ask, count, facts, h, hold, icon } from "./_dom.js";
-import { mixed, plural, region, t } from "./_say.js";
+import { dated, mixed, plural, region, t } from "./_say.js";
 import { capeSays } from "./_capes.js";
 import { choose } from "./_choose.js";
 import { CAPES, bust, savePicture, stand } from "./_figure.js";
@@ -52,7 +52,7 @@ export function worn(skin, rough) {
         ? monthOf(ms)
         : year(skin.from)
           ? dayOf(ms)
-          : new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", timeZone: "UTC" }),
+          : dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", timeZone: "UTC" })),
     [from, until] = [say(skin.from), skin.until ? say(skin.until) : ""];
   if (!until) return t("acc.c.since", from);
   return from === until ? (rough ? t("acc.skin.in", from) : from) : t("acc.skin.fromTo", from, until);
@@ -242,8 +242,8 @@ export const isStaff = (who) => (who.badges ?? []).some((one) => (one.id ?? one)
 export const hasWardrobe = (p) => !!(p.skins?.length || p.capes?.length || p.names?.length);
 
 // ---- comments ----
-/** Comments friends left. Fills itself; stays away while they are turned off. `fresh`: how many you have not read yet, `few`: how many to show at first. */
-export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4 }) {
+/** Comments friends left. Fills itself; stays away while they are turned off. `fresh`: how many you have not read yet, `few`: how many to show at first, `off`: you keep comments to yourself. */
+export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4, off = false }) {
   const box = h("section", { class: "part", hidden: true, "aria-label": t("acc.c.part.guests") });
   // One comment with its answers under it, the oldest first. The service leaves out an answer whose comment is gone.
   const said = (book, line) => {
@@ -317,8 +317,8 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4 
         h(
           "p",
           { class: "book__how" },
-          // your own page always takes your comment, unless you keep comments to yourself
-          self && !book.mayWrite
+          // asked of your own setting: a service from before answers never says that you may comment on your own page
+          off
             ? t("acc.book.off")
             : [book.lines.length ? "" : t("acc.book.none"), book.mayWrite ? t(self ? "acc.book.bothCan" : "acc.book.youCan") : ""]
                 .filter(Boolean)

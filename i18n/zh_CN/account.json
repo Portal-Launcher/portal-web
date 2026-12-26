@@ -995,7 +995,7 @@
   "acc.err.ownerOnly": "只有 Portal 的所有者才能这样做。",
   "acc.err.ownerAlready": "对方已经是所有者了。",
   "acc.err.adminNoAccount": "对方还没有 Portal 账户。等对方在启动器中登录一次 Portal，你就可以添加了。",
-  "acc.err.shelfFull": "这超出了“发现”首页能容纳的数量。",
+  "acc.err.shelfFull": "这超出了“发现”精选页能容纳的数量。",
   "acc.err.notCreator": "这不是创作者的 ID。",
   "acc.err.threeProjects": "至少选择这位创作者的三个项目。",
   "acc.err.creatorGone": "那位创作者已经不在 Modrinth 上了。",

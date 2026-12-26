@@ -6,9 +6,17 @@
 //                        instead, and has b for %2
 //   mixed(words, el)     the words as a list for h(), with an element (a bold name, a link) where the language has its %1
 //   listed(names)        "Robin, Ari and Kai"
+//   dated(date)          a date the browser wrote, with the first of a month as French and Portuguese write it
 //   region()             whose dates and numbers: the page's language, as the reader's own country writes it
 //   at("/download")      the address of a page in this page's language, where it has one
-export const t = (s, ...a) => s.replace(/%(\d)/g, (m, i) => String(a[i - 1] ?? m));
+// ("23. Dez." ends in a stop already: a sentence that ends with it gets no second one)
+export const t = (s, ...a) =>
+  s.replace(/%(\d)(\.(?!\.))?/g, (m, i, stop = "") => {
+    const words = String(a[i - 1] ?? `%${i}`);
+    return stop && words.endsWith(".") ? words : words + stop;
+  });
+const FIRST = { fr: "1er", pt: "1º" }[LANG.slice(0, 2)];
+export const dated = (date) => (FIRST ? date.replace(/(^|[\s–])1(?=[\s–])/gu, `$1${FIRST}`) : date);
 let rules, ours;
 export const plural = (forms, n, shown = n.toLocaleString(region()), ...more) =>
   t(forms[(rules ??= new Intl.PluralRules(LANG)).select(n)] ?? forms.other, shown, ...more);

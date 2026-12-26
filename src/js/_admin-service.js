@@ -361,7 +361,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
           },
           { head: t("adm.col.games"), value: (r) => r.starts ?? null, show: (r) => (r.starts == null ? "" : count(r.starts)) },
           { head: t("adm.col.people"), value: (r) => r.people ?? null, show: (r) => (r.people == null ? "" : count(r.people)) },
-          { head: t("adm.col.switch"), value: (r) => (off.has(flip(r.key)) ? 0 : 1), show: toggle },
+          { head: t("adm.col.switch"), value: (r) => (off.has(flip(r.key)) ? 0 : 1), show: toggle, quiet: true },
         ],
       }),
     );
