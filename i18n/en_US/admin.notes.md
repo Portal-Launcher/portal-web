@@ -51,6 +51,7 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.charts.*` | Charts. `adm.charts.keys` is read out by a screen reader, %1 is the chart's name. |
 | `adm.log.*` | What an admin did, past tense, without saying who. %1 is a player, or what it was done to, as a link. `….them` is the same on the page of one player. |
 | `adm.log.week_*` | %1 is a date, the Monday of that week. |
+| `adm.log.shelf_*` | %1 is what was changed, facts with commas: "Mods, At the top, Sodium". `adm.log.shelf.strike` and `.order` stand there too. |
 | `adm.log.key.*` | Small, behind `adm.log.key_added`. |
 | `adm.logged` | Behind the text of a question whose answer goes into the log. |
 | `adm.left`, `adm.leftAlone` | Somebody whose account is gone. The first inside a sentence ("from …", "by …"), the second alone or in front. |

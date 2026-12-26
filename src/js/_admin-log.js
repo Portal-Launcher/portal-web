@@ -2,7 +2,7 @@
 import { shaped } from "./_api.js";
 import { clock, h, hold } from "./_dom.js";
 import { nameOf } from "./_admin-badges.js";
-import { choose, date, empty, part, put, times, who } from "./_admin-kit.js";
+import { choose, commas, date, empty, part, put, times, who } from "./_admin-kit.js";
 import { face } from "./_face.js";
 import { plural, t } from "./_say.js";
 
@@ -68,6 +68,15 @@ export const ACTIONS = {
   stats: [t("adm.log.stats")],
   retention: [t("adm.log.retention")],
 };
+// what a change to Discover was made to: "mod strike <project>", in the service's words
+const KIND = {
+    modpack: t("adm.kind.modpack"),
+    mod: t("adm.kind.mod"),
+    resourcepack: t("adm.kind.resourcepack"),
+    shader: t("adm.kind.shader"),
+    datapack: t("adm.kind.datapack"),
+  },
+  SHELF = { lead: t("adm.lead.title"), creator: t("adm.creator.title"), strike: t("adm.log.shelf.strike") };
 const LOOKS = new Set(["search", "inspect", "stats.view"]),
   ID = /^[0-9a-f]{32}$/;
 
@@ -124,6 +133,10 @@ export function log({ call, meet, known, note }) {
       const [to] = rest,
         whom = ID.test(to) ? account(to) : Number(to) ? t("adm.log.before", date(Number(to))) : t("adm.log.nobody");
       return [...what(nameOf(first)), about ? null : h("span", { class: "muted" }, whom)];
+    }
+    if (a.action.startsWith("shelf_")) {
+      const [place, id] = rest;
+      return what(commas([KIND[first] ?? first, SHELF[place] ?? place, id === "order" ? t("adm.log.shelf.order") : id]));
     }
     // a week is named by its Monday
     if (a.action.startsWith("week_") && /^\d{4}-\d\d-\d\d$/.test(a.target)) return what(date(Date.parse(`${a.target}T12:00:00Z`)));
