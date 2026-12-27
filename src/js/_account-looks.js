@@ -44,7 +44,7 @@ const press = (label, run, cls = "btn btn--sm") => {
 // ---- the wardrobe ----
 /** When they wore it, by the month and as the launcher says it: a row of skins is read at a glance. */
 export function worn(skin) {
-  if (!skin.from) return t("acc.skin.earlier");
+  if (!skin.from) return t("acc.skin.older");
   if (!skin.until) return t("acc.c.since", monthShort(skin.from));
   if (monthOf(skin.from) === monthOf(skin.until)) return monthOf(skin.until);
   const until = new Date(skin.until).getUTCFullYear(),
@@ -87,7 +87,7 @@ export function wardrobe(p, { self, as = "", person, keep, behind, api, note, id
     const { look, cape } = on;
     said.replaceChildren(
       ...[
-        look && h("strong", {}, look.now ? t("acc.stage.now") : look.when),
+        look && h("strong", {}, look.now ? (self ? t("acc.stage.now") : t("acc.stage.nowOf", p.name)) : look.when),
         cape &&
           h(
             "p",
@@ -221,12 +221,12 @@ export function wardrobe(p, { self, as = "", person, keep, behind, api, note, id
       { class: "dress__all" },
       looks.length
         ? part(
-            self ? t("acc.skin.yours") : t("acc.skin.theirs"),
+            t("acc.skin.title"),
             h("div", { class: "looks" }, looks),
             self && !as ? h("p", { class: "book__how" }, t("acc.skin.how")) : null,
           )
         : null,
-      capes.length ? part(self ? t("acc.cape.yours") : t("acc.cape.theirs"), h("div", { class: "capes" }, capes)) : null,
+      capes.length ? part(t("acc.cape.title"), h("div", { class: "capes" }, capes)) : null,
       p.names?.length ? part(t("acc.names.title"), names, self && !as ? h("p", { class: "book__how" }, t("acc.names.how")) : null) : null,
     ),
   );

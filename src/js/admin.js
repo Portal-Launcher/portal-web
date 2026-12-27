@@ -6,7 +6,7 @@
 // a link with data-tab and a panel with data-panel in src/pages/admin.html, and a line in `sections` below with
 // `open(rest, {again})`, where `rest` is what follows the section's name in the address (#name/rest/rest).
 import { api, guard, hinted, me, signOut } from "./_api.js";
-import { $, $$, h, hold, leave } from "./_dom.js";
+import { $, $$, failed, h, hold, leave } from "./_dom.js";
 import { badges as makeBadges } from "./_admin-badges.js";
 import { count, put } from "./_admin-kit.js";
 import { bust } from "./_figure.js";
@@ -68,7 +68,15 @@ async function begin() {
   }
   if (DOOR.includes(wrong.code)) return atDoor();
   if (wrong.code === "sign_in_again") return again();
-  note(wrong.message);
+  // nothing can be read: say so and offer to try again, without empty cards that look as if they were still coming
+  lock();
+  $("[data-body]").after(
+    h(
+      "div",
+      { class: "card off" },
+      failed(wrong, () => location.reload()),
+    ),
+  );
 }
 // signs this sign-in out, then in again, and comes back here
 $("[data-out]").addEventListener("click", () => leave(signOut, `${page("/signin")}?next=/admin`));

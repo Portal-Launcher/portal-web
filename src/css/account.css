@@ -10,7 +10,7 @@
 .me__bar a, .me__bar button { position: relative; display: flex; align-items: center; gap: 8px; flex: none; height: 52px; color: var(--muted); font-weight: 600; font-size: 15px; white-space: nowrap; transition: color var(--fast) var(--ease); }
 .me__bar :is(a, button):hover { color: var(--text); }
 .me__bar small { font: 500 13px/1 var(--sans); color: var(--dim); font-variant-numeric: tabular-nums; } .me__bar small:empty { display: none; }
-.me__bar [aria-current="page"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--mark); }
+.me__bar [aria-current="page"] { color: var(--text); background: linear-gradient(var(--mark), var(--mark)) 0 100% / 100% 2px no-repeat; }
 .me__bar :focus-visible { outline-offset: -2px; }
 .me__side { display: flex; gap: 24px; margin-left: auto; }
 .me__side :is(a, button) { font-weight: 500; }
@@ -190,7 +190,7 @@ a.pack:hover img.is-there:not(.pack__icon) { scale: 1.03; } a.pack:hover .pack__
 .ed__packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px 14px; }
 .ed__pack { position: relative; display: grid; gap: 8px; align-content: start; color: var(--muted); font-weight: 600; font-size: 14.5px; line-height: 1.35; cursor: pointer; } .ed__pack input { position: absolute; opacity: 0; }
  .ed__pack:has(:checked) { color: var(--text); } .ed__pack:has(:checked) .pack__pic { box-shadow: 0 0 0 3px var(--mark); } .ed__pack:hover .pack__pic { box-shadow: 0 0 0 2px var(--line-strong); } .ed__pack:has(:checked):hover .pack__pic { box-shadow: 0 0 0 3px var(--mark); } .ed__pack:has(:focus-visible) .pack__pic { outline: 2px solid var(--ring); outline-offset: 4px; }
-.ed__bar { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--line); background: var(--window); } .ed__bar > .wrap { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-block: 14px; } .ed__bar .note-line { margin: 0 auto 0 0; }
+.ed__bar { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--line); background: var(--window); } .ed__bar > .wrap { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-block: 14px; } .ed__bar .note-line { margin: 0 auto 0 0; } .ed__bar .note-line:empty { display: none; }
 .ed__shut { margin-top: 20px; color: var(--muted); }
 .ed .acc__none { margin-top: 18px; }
 
@@ -218,6 +218,8 @@ a.pack:hover img.is-there:not(.pack__icon) { scale: 1.03; } a.pack:hover .pack__
   .most { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .most li:first-child { grid-column: 1 / -1; } .pack__pic { border-radius: var(--r-md); } .tops b { font-size: 26px; }
   .plays { gap: 10px; } .plays li { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 8px 14px 8px 8px; } .plays a { font-size: 15px; } .counts .box { padding: 16px 16px 6px; } .rev.box { padding: 16px; } .firsts ul { gap: 14px 16px; }
   .seg :is(button, a) { min-height: 44px; } :is(.part__top, .part) > .link, a.num, .book__act { display: inline-flex; align-items: center; min-height: 44px; } .part__top { align-items: center; } .part__go { margin-top: 6px; } .rev.box h3 a { display: block; padding-block: 11px; margin-block: -11px; }
+  /* what can be done with a comment stands under it: beside it, it would leave the words half a line */
+  .book li { grid-template-columns: 40px minmax(0, 1fr); } .book__go { grid-column: 2; margin: 0 0 0 -8px; }
   .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .look { padding: 10px 4px 10px; font-size: 13px; } .look .bust { height: 130px; }
   .ed__two { grid-template-columns: minmax(0, 1fr); } .ed__packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ed__bar .btn { flex: 1; } .ed__bar > .wrap { flex-wrap: wrap; } .ed__bar .note-line:not(:empty) { flex: 1 0 100%; }
   .card-box .ask__go .btn { width: 100%; }
@@ -232,7 +234,7 @@ a.pack:hover img.is-there:not(.pack__icon) { scale: 1.03; } a.pack:hover .pack__
 /* longer words than the English ones: a line that is cut or kept whole in English may wrap */
 :root:not(:lang(en)) :is(.acc__who span, .vs.vs--first b) { white-space: normal; }
 @media (forced-colors: active) { .years i, .plays i { background: ButtonText; } .years .is-lit i { background: Highlight; } .seg [aria-current] { outline: 2px solid Highlight; outline-offset: -2px; } .me__bar [aria-current="page"], .places [aria-current] { outline: 2px solid Highlight; outline-offset: -2px; } .vs i { forced-color-adjust: none; } }
-.place__top:has(> .place__go:only-child) { justify-content: flex-end; } .place__top:not(:has(.place__go > :not([hidden]), .life__of)) { display: none; }
+.place__top:has(> .place__go:only-child) { justify-content: flex-end; } .place__top:not(:has(.place__go > :not([hidden]), .total)) { display: none; }
 .ed__packs:not(.is-all) > :nth-child(n + 7):not(:has(:checked)) { display: none; } .ed__rest { margin-top: 14px; min-height: 32px; }
 .acc__about { display: block; color: var(--dim); font-size: 14px; } #accounts:has(.is-modrinth) .set__modrinth { display: none; }
 .part__top > .place__go { flex-basis: auto; margin-left: auto; } .part__top:has(> .place__go) { justify-content: flex-start; align-items: center; } .part__top + .life__of { margin-top: 0; }
