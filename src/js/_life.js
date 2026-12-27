@@ -160,9 +160,9 @@ const ICONS = {
 };
 // the counts by what they are about, as in the launcher (Compare.js)
 const GROUPS = [
-  [t("acc.pro.travel"), "flown walked sailed ridden swum jumped"],
-  [t("acc.pro.building"), "mined placed crafted enchanted"],
-  [t("acc.pro.adventure"), "killed raids fished bred traded slept advancements deaths"],
+  [t("acc.pro.travel"), ["flown", "walked", "sailed", "ridden", "swum", "jumped"]],
+  [t("acc.pro.building"), ["mined", "placed", "crafted", "enchanted"]],
+  [t("acc.pro.adventure"), ["killed", "raids", "fished", "bred", "traded", "slept", "advancements", "deaths"]],
 ];
 /** One player's counts as a profile writes them: [{name, counts: [{icon, number, label, like}]}]. */
 export function countsOf(stats) {
@@ -170,7 +170,6 @@ export function countsOf(stats) {
   return GROUPS.map(([name, keys]) => ({
     name,
     counts: keys
-      .split(" ")
       .map((key) => ({ icon: ICONS[key], one: trait(key, stats[key] ?? 0, used) }))
       .filter(({ one }) => one)
       .map(({ icon, one }) => ({ icon, ...one })),
