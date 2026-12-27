@@ -45,7 +45,7 @@ select.field { appearance: none; padding-right: 38px; background-image: linear-g
 
 .app { padding-top: calc(var(--bar) + clamp(28px, 6vh, 64px)); padding-bottom: clamp(80px, 12vh, 140px); }
 .app[aria-busy="true"] > :not(.app__wait) { display: none; }
-.app__wait { min-height: 50svh; display: grid; place-items: center; }
+.app__wait { min-height: 50svh; display: flex; align-items: center; justify-content: center; }
 .app:not([aria-busy="true"]) > .app__wait { display: none; }
 .app__head { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 22px; margin-bottom: clamp(28px, 5vh, 48px); }
 .app__head h1 { font: 400 clamp(34px, 4.4vw, 56px)/1 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
