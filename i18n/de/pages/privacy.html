@@ -1,4 +1,4 @@
-source: 1abd3871
+source: 438c8bfd
 title: Datenschutz
 changed: 2026-12-27
 keywords: Datenschutz, Cookies, Tracking, Telemetrie, Analyse, Daten, personenbezogene Daten, DSGVO, meine Daten löschen, Daten exportieren, IP-Adresse, wer kann was sehen, gdpr
@@ -9,14 +9,14 @@ css: pages
 <h1 class="display display--m">Datenschutz</h1>
 <p class="legal-note">Diese Übersetzung soll dir beim Lesen helfen. Maßgeblich ist die englische Fassung.</p>
 <p class="lead">Was über dich gespeichert wird, warum, und wie du es wieder loswirst. In klaren Worten, und alles davon.</p>
-<p class="legal__date">Zuletzt geändert am 26. Dezember 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Jede Änderung an dieser Seite</a></p>
+<p class="legal__date">Zuletzt geändert am 27. Dezember 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Jede Änderung an dieser Seite</a></p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>Die Kurzfassung</h2>
 <ul>
 <li>Keine Werbung, keine Tracker, und nichts wird verkauft oder mit Werbetreibenden geteilt.</li>
 {{^accounts}}<li>Der Launcher hat keine Telemetrie. Er meldet nicht, was du tust.</li>
-<li>Diese Website nutzt keine Analyse und setzt keine Cookies, außer du wählst eine Sprache.</li>{{/accounts}}
+<li>Diese Website zählt Besuche ohne Cookies und setzt keine, außer du wählst eine Sprache.</li>{{/accounts}}
 {{#accounts}}<li>Der Launcher funktioniert ohne Portal-Konto. Mit einem speichert Portal nur, was die Funktionen brauchen, die du nutzt; die Liste steht unten.</li>
 <li>Spielstatistiken werden mit deinem Konto gespeichert, bis du sie ausschaltest. Du und ich können sie sehen, und deine Freunde sehen eine Zusammenfassung in deinem Profil, außer du wählst etwas anderes.</li>
 {{#release.asksHelp}}<li>Was hilft, Portal besser zu machen, etwa Abstürze und was für einen PC du hast, {{^release.helpsFromStart}}wird erst gesendet, wenn du Ja gesagt hast.{{/release.helpsFromStart}}{{#release.helpsFromStart}}wird gesendet, bis du es ausschaltest, bei der Einrichtung oder später.{{/release.helpsFromStart}}</li>
@@ -28,7 +28,7 @@ css: pages
 <p>Wenn du etwas zu dieser Seite fragen willst oder dazu, was über dich gespeichert ist, schreib an <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Um ein Sicherheitsproblem zu melden, schreib an dieselbe Adresse oder nutz die private GitHub-Seite <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a>.</p>
 
 <h2>Diese Website</h2>
-<p>Die Website besteht aus einfachen Seiten. Ihre Schriften, Bilder und Töne kommen von der Website selbst, also erfährt niemand außer ihrem Host, dass du hier warst. Sie nutzt keine Analyse.</p>
+<p>Die Website besteht aus einfachen Seiten. Ihre Schriften, Bilder und Töne kommen von der Website selbst, also erfährt niemand außer ihrem Host, dass du hier warst. Vercel, ihr Host, zählt für mich die Besuche, ohne Cookies: welche Seite geöffnet wurde, von welcher Website du kamst, wo du ungefähr bist, und deinen Browser, dein System und die Art deines Geräts. Konten, Anmeldung und Einladungen werden nicht gezählt.</p>
 {{#accounts}}<p>Eine Ausnahme gibt es auf den Seiten für angemeldete Personen: Spieler werden mit ihrem Minecraft-Kopf oder in ihrem Skin gezeigt. Portal weiß, welcher Skin das ist, und dein Browser holt das Bild dazu, wie auch die Bilder der Umhänge, von Mojangs eigenem <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>. Kennt Portal den Skin eines Spielers nicht oder kommt das Bild nicht an, fragt dein Browser <a class="link" href="https://mc-heads.net">mc-heads.net</a> über die Minecraft-ID des Spielers danach. Auf der Startseite stehst du selbst im Bild, und dein Skin kommt auf demselben Weg. Auf einem Profil fragt dein Browser außerdem <a class="link" href="https://modrinth.com">Modrinth</a> nach den Namen und Bildern der Pakete, die darauf stehen. Jeder dieser Dienste sieht deine IP-Adresse und wonach gefragt wurde, bei einem Skin auch, welche Website danach fragt.</p>{{/accounts}}
 <p>Dein Browser kann ein paar kleine Notizen für die Website speichern, auf deinem eigenen Gerät:</p>
 <ul>
