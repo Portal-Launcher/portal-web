@@ -40,6 +40,7 @@ const ABOUT = {
   staff: t("adm.badge.staff"),
   years: t("adm.badge.years"),
   creator: t("adm.badge.creator", count(10_000)),
+  christmas: t("adm.badge.christmas"),
   maker: t("adm.badge.maker"),
   guide: t("adm.badge.guide"),
   bugs: t("adm.badge.bugs"),

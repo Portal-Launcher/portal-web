@@ -544,6 +544,7 @@
   "adm.badge.staff": "Someone who makes or looks after Portal. Owners and admins have it by themselves, and only an owner can give it to anybody else. It shows to everybody, whatever that person hides.",
   "adm.badge.years": "Comes by itself a year after somebody joined, with one candle more every year. There is nothing to give.",
   "adm.badge.creator": "They ask for it, and Modrinth says whether one of their projects has more than %1 downloads. You can also give it to somebody who publishes elsewhere.",
+  "adm.badge.christmas": "Somebody who opened Portal on December 25, by New York time. It comes by itself. You can also give it to somebody who missed the day.",
   "adm.badge.maker": "Somebody whose code, art or words became a part of Portal.",
   "adm.badge.guide": "Somebody who makes collections for Discover. They can make their own on the website from the moment they have it.",
   "adm.badge.bugs": "Somebody whose report got a bug fixed.",

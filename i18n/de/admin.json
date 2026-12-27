@@ -544,6 +544,7 @@
   "adm.badge.staff": "Macht Portal oder kümmert sich darum. Besitzer und Admins haben es von selbst, und nur ein Besitzer kann es anderen geben. Alle sehen es, egal was diese Person verbirgt.",
   "adm.badge.years": "Kommt von selbst ein Jahr nach der ersten Anmeldung, jedes Jahr mit einer Kerze mehr. Zu vergeben gibt es nichts.",
   "adm.badge.creator": "Spieler fragen selbst danach, und Modrinth sagt, ob eins ihrer Projekte mehr als %1 Downloads hat. Du kannst es auch jemandem geben, der anderswo veröffentlicht.",
+  "adm.badge.christmas": "Hat Portal am 25. Dezember nach New Yorker Zeit geöffnet. Das Abzeichen kommt von selbst. Du kannst es auch jemandem geben, der den Tag verpasst hat.",
   "adm.badge.maker": "Für Code, Bilder oder Texte, die ein Teil von Portal wurden.",
   "adm.badge.guide": "Macht Sammlungen für „Entdecken“. Mit dem Abzeichen geht das sofort, auf der Website.",
   "adm.badge.bugs": "Für eine Meldung, durch die ein Bug behoben wurde.",

@@ -566,6 +566,7 @@
   "adm.badge.staff": "Une personne qui crée Portal ou s’en occupe. Les propriétaires et les admins l’ont automatiquement, et seul un propriétaire peut le donner à quelqu’un d’autre. Tout le monde le voit, même si la personne masque le reste.",
   "adm.badge.years": "Arrive tout seul un an après l’inscription, avec une bougie de plus chaque année. Il n’y a rien à donner.",
   "adm.badge.creator": "Ce badge se demande, et Modrinth dit si l’un des projets de la personne a plus de %1 téléchargements. Vous pouvez aussi le donner à quelqu’un qui publie ailleurs.",
+  "adm.badge.christmas": "Une personne qui a ouvert Portal le 25 décembre, à l’heure de New York. Elle reçoit ce badge automatiquement. Vous pouvez aussi le donner à quelqu’un qui a manqué ce jour-là.",
   "adm.badge.maker": "Une personne dont le code, les visuels ou les textes font partie de Portal.",
   "adm.badge.guide": "Une personne qui crée des collections pour Découvrir. Avec ce badge, elle peut tout de suite créer les siennes sur le site.",
   "adm.badge.bugs": "Une personne dont le signalement a permis de corriger un bug.",

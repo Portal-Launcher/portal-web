@@ -566,6 +566,7 @@
   "adm.badge.staff": "Quem faz o Portal ou cuida dele. Donos e administradores já a têm, e só um dono pode dá-la a outra pessoa. Ela aparece para todos, seja o que for que a pessoa oculte.",
   "adm.badge.years": "Chega sozinha um ano depois de alguém entrar, com mais uma vela a cada ano. Não há nada a dar.",
   "adm.badge.creator": "A pessoa pede, e o Modrinth diz se um dos projetos dela tem mais de %1 downloads. Você também pode dá-la a quem publica em outro lugar.",
+  "adm.badge.christmas": "Quem abriu o Portal em 25 de dezembro, no horário de Nova York. A pessoa a recebe automaticamente. Você também pode dá-la a quem perdeu esse dia.",
   "adm.badge.maker": "Alguém cujo código, arte ou texto virou parte do Portal.",
   "adm.badge.guide": "Quem cria coleções para Descobrir. Pode criar as próprias no site assim que recebe a insígnia.",
   "adm.badge.bugs": "Alguém cujo relato levou à correção de um bug.",
