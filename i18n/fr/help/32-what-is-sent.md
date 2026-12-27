@@ -1,4 +1,4 @@
-source: 7a0ea980
+source: d2e9b49e
 title: Ce que Portal envoie, et à qui
 seo: Ce que Portal Launcher envoie, et à qui
 section: Aide et sécurité
@@ -119,7 +119,7 @@ Vous pouvez tout voir, tout télécharger et tout supprimer. Voir [Télécharger
 
 ## Ce site
 
-Le site n’utilise aucun traqueur. Ses polices, images et sons viennent du site lui-même. La couleur et le thème que vous choisissez sont retenus dans votre propre navigateur, et nulle part ailleurs.{{#accounts}} Si vous vous connectez au site, il garde un cookie pour cette connexion, que les scripts de la page ne peuvent pas lire, et un autre pour la langue que vous choisissez, si vous en choisissez une.{{/accounts}}{{^accounts}} Son seul cookie contient la langue que vous choisissez, et seulement si vous en choisissez une.{{/accounts}} Plus de détails sur la [page Confidentialité](/privacy).
+Le site compte les visites sans cookies, par l’intermédiaire de son hébergeur, Vercel. Ses polices, images et sons viennent du site lui-même. La couleur et le thème que vous choisissez sont retenus dans votre propre navigateur, et nulle part ailleurs.{{#accounts}} Si vous vous connectez au site, il garde un cookie pour cette connexion, que les scripts de la page ne peuvent pas lire, et un autre pour la langue que vous choisissez, si vous en choisissez une.{{/accounts}}{{^accounts}} Son seul cookie contient la langue que vous choisissez, et seulement si vous en choisissez une.{{/accounts}} Plus de détails sur la [page Confidentialité](/privacy).
 
 ## Lire le code
 
