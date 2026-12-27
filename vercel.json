@@ -12,6 +12,21 @@
       "permanent": false
     },
     {
+      "source": "/user/:number(0|[1-9]\\d{0,8})",
+      "destination": "/:number",
+      "permanent": true
+    },
+    {
+      "source": "/user/:number(0|[1-9]\\d{0,8})/:name",
+      "destination": "/:number/:name",
+      "permanent": true
+    },
+    {
+      "source": "/404",
+      "destination": "/404/-",
+      "permanent": false
+    },
+    {
       "source": "/docs",
       "destination": "/help",
       "permanent": true
@@ -753,7 +768,7 @@
       ]
     },
     {
-      "source": "/((?!(?:(?:de|es|fr|ja|ko|pt-br|ru|zh-cn)/)?(?:signin|connect|account|stats|admin)$).*)",
+      "source": "/((?!(?:(?:de|es|fr|ja|ko|pt-br|ru|zh-cn)/)?(?:signin|connect|account|stats|admin|(?:0|[1-9]\\d{0,8})(?:/[^/]*)?)$).*)",
       "headers": [
         {
           "key": "Referrer-Policy",
@@ -762,7 +777,7 @@
       ]
     },
     {
-      "source": "/((?:(?:de|es|fr|ja|ko|pt-br|ru|zh-cn)/)?(?:signin|connect|account|stats|admin))",
+      "source": "/((?:(?:de|es|fr|ja|ko|pt-br|ru|zh-cn)/)?(?:signin|connect|account|stats|admin|(?:0|[1-9]\\d{0,8})(?:/[^/]*)?))",
       "headers": [
         {
           "key": "Cache-Control",
@@ -1009,6 +1024,14 @@
   ],
   "rewrites": [
     {
+      "source": "/:number(0|[1-9]\\d{0,8})",
+      "destination": "/api/person?number=:number"
+    },
+    {
+      "source": "/:number(0|[1-9]\\d{0,8})/:name",
+      "destination": "/api/person?number=:number"
+    },
+    {
       "source": "/join/:code",
       "destination": "/api/join?code=:code"
     },
@@ -1052,6 +1075,9 @@
   "functions": {
     "api/join.mjs": {
       "includeFiles": "dist/join.html"
+    },
+    "api/person.mjs": {
+      "includeFiles": "{dist/{404,account}.html,dist/*/account.html,i18n/languages.json}"
     }
   }
 }

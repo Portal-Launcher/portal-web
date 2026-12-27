@@ -2,6 +2,7 @@
 // about it is ever put in storage. The only note kept is "this browser has signed in before",
 // so that other pages know whether asking who you are is worth a request.
 import { at, t } from "./_say.js";
+import { kept } from "./_number.js";
 
 export class Problem extends Error {
   constructor(status, code, message) {
@@ -141,13 +142,26 @@ export function me(must = false, fresh = false) {
 }
 /** Somebody sent them the address of a profile, and they sign in first: it opens after (signin.js). For this tab only. */
 function keepPlace() {
-  if (
-    (location.pathname === "/account" || location.pathname === at("/account")) &&
-    /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(location.hash)
-  )
+  const place =
+    (location.pathname === "/account" || location.pathname === at("/account")) && LATER.test(location.hash)
+      ? location.hash
+      : kept(location.pathname, location.hash);
+  if (place)
     try {
-      sessionStorage.setItem("portal-after", location.hash);
+      sessionStorage.setItem("portal-after", place);
     } catch {}
+}
+const LATER = /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/;
+/** Where to go once signed in: the place that was kept, if it is a profile or a collection on this site, or `next`. */
+export function afterSignIn(next) {
+  let after = "";
+  try {
+    after = sessionStorage.getItem("portal-after") ?? "";
+    sessionStorage.removeItem("portal-after");
+  } catch {}
+  if (next !== "/account") return at(next);
+  const [path, hash] = after.split(/(?=#)/);
+  return LATER.test(after) ? at(next) + after : kept(path, hash) || at(next);
 }
 // A page that shows somebody's account must stop showing it the moment they are signed out:
 // by any call that answers "signed out", by signing out in another tab, or when the browser

@@ -291,6 +291,7 @@
   "acc.pro.nFriends.other": "친구 %1명",
   "acc.pro.nFollowers.other": "팔로워 %1명",
   "acc.pro.joined": "%1부터 Portal 사용",
+  "acc.pro.number": "프로필 번호 %1",
   "acc.pro.channel": "이건 채널 제목이에요. 다른 사람도 같은 제목을 쓸 수 있어요.",
   "acc.pro.verified": "%1에서 인증됨",
   "acc.pro.hoursByYear": "연도별 시간",

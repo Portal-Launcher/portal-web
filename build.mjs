@@ -25,6 +25,7 @@ import {
   headOf,
   ours,
   parts,
+  pattern,
   route,
   rules,
   slug,
@@ -1659,8 +1660,24 @@ if (serve) {
       return;
     }
     // the rewrites vercel.json gives the real site (one page for many addresses), so those addresses work here too
-    for (const r of config.rewrites ?? [])
-      if (new RegExp("^" + r.source.replace(/:\w+\(([^)]*)\)/g, "($1)") + "$").test(p)) p = r.destination;
+    for (const r of config.rewrites ?? []) {
+      const { re, names } = pattern(r.source),
+        m = p.match(re);
+      if (!m) continue;
+      p = r.destination.replace(/:(\w+)/g, (_, n) => m[names.indexOf(n) + 1]);
+      break;
+    }
+    // A profile at its number is answered by a function, which runs here as it does on Vercel and asks the demo's service.
+    // The other functions are left out: they would count a visit, or ask somebody else's server.
+    if (p.startsWith("/api/person?")) {
+      if (demo || !process.env.PORTAL_API) process.env.PORTAL_API = demo || "http://127.0.0.1:9";
+      const query = new URLSearchParams([...ask.query, ...new URLSearchParams(p.split("?")[1])]);
+      import("./api/person.mjs")
+        .then((m) => m.GET(new Request(`http://localhost/api/person?${query}`, { headers: { ...q.headers } })))
+        .then(async (r) => s.writeHead(r.status, { ...Object.fromEntries(r.headers), ...sent(config, ask) }).end(await r.text()))
+        .catch((e) => s.writeHead(500).end(String(e)));
+      return;
+    }
     let f = join(dist, p === "/" ? "index.html" : p),
       code = 200;
     if (!existsSync(f) || statSync(f).isDirectory()) f = join(dist, p.replace(/\/$/, "") + ".html");

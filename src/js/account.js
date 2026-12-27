@@ -1,6 +1,7 @@
 // Your account: your profile, your friends and your settings, each at an address of its own (#friends, #settings,
-// #edit, #as/<who>, #person/<id>, #compare/<id>), so a reload, Back and a bookmark all work. The parts have a file each; this one is the
-// frame and the live line that keeps the friends up to date.
+// #edit, #as/<who>, #compare/<id>), so a reload, Back and a bookmark all work. Anybody's profile is at its number,
+// /18/Robin (_account-where.js), and at #person/<id> for a player who has none. The parts have a file each; this one is
+// the frame and the live line that keeps the friends up to date.
 import { api, me, shaped } from "./_api.js";
 import { $, $$, stuck } from "./_dom.js";
 import { friends, lists, say } from "./_account-friends.js";
@@ -11,6 +12,7 @@ import { collections } from "./_account-collections.js";
 import { accounts } from "./_account-links.js";
 import { meAt, meBar } from "./_me-bar.js";
 import { told } from "./_account-kit.js";
+import { PARTS, PLACES, follow, numberHere } from "./_account-where.js";
 import { t } from "./_say.js";
 
 const app = $("[data-app]");
@@ -65,11 +67,16 @@ function elsewhere() {
 // ---- addresses ----
 // a part of the settings has an address too: help pages point at them
 // ("modrinth" and "reviews" are what older links say)
-const PARTS = ["visibility", "privacy", "accounts", "modrinth", "devices", "data", "delete"];
+// (PARTS, in _account-where.js)
 let at = "",
   signedIn = null;
 async function go(first = false) {
-  const [name, id = "", place = ""] = decodeURIComponent(location.hash.slice(1)).split("/"),
+  const number = numberHere(),
+    behind = decodeURIComponent(location.hash.slice(1)).split("/"),
+    // at its number a profile is the page, and the # says which part of it is open
+    [name, id = "", place = ""] = number ? ["number", number, PLACES.includes(behind[0]) ? behind[0] : ""] : behind,
+    // your own number is your own page
+    yours = number !== "" && number === String(who.number),
     part = PARTS.includes(name),
     else_ = /^[0-9a-f]{32}$/.test(id) && (name === "person" || name === "compare") ? name : "",
     now =
@@ -85,7 +92,7 @@ async function go(first = false) {
   at = name === "friends" ? name : name + id;
   for (const p of $$("[data-panel]")) p.hidden = p.dataset.panel !== now;
   // somebody else's page is reached from friends, and belongs to them in the menu
-  meAt(else_ ? "friends" : now === "collections" && !who.curator ? "" : now);
+  meAt(else_ || (number && !yours) ? "friends" : now === "collections" && !who.curator ? "" : now);
   if (now !== "profile") page.leave();
   if (moved && !part) scrollTo(0, 0);
   let doing;
@@ -110,6 +117,7 @@ async function go(first = false) {
     if (page.supported()) elsewhere();
     if (part) $(`#${name === "modrinth" ? "accounts" : name}`).scrollIntoView({ block: "start" });
   } else if (else_) doing = page[else_](id, place || undefined);
+  else if (number && !yours) doing = page.numbered(number, place || undefined);
   else if (name === "edit") {
     title(t("acc.pro.edit"));
     doing = page.edit();
@@ -118,13 +126,13 @@ async function go(first = false) {
     doing = page.self(id, place || undefined);
   } else {
     title(who.name);
-    doing = page.self("", (name === "profile" && id) || (name === "reviews" ? name : undefined));
+    doing = page.self("", yours ? place || undefined : (name === "profile" && id) || (name === "reviews" ? name : undefined));
   }
   // after a press in the menu, a screen reader starts at the new heading
   if (!first) $(`[data-panel="${now}"] h1`)?.focus({ preventScroll: true });
   await doing;
 }
-addEventListener("hashchange", () => {
+follow(() => {
   // a question about what was open before does not wait over the next page
   $("dialog.ask[open]")?.close("no");
   go().catch(reportError);

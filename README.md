@@ -139,6 +139,14 @@ Only real quotes, with a link to where each was said. The build stops on one wit
 
 The site runs no analytics script. Instead `api/go.mjs` sends the visitor on to the home page and tells Portal's account service which link was used, which keeps a count by link and day and nothing about who clicked. The counts are on the admin page's Stats tab, under Where visitors came from. Link previews and crawlers aren't counted.
 
+## Profiles
+
+Somebody's profile is at `portallauncher.com/<number>/<name>`, such as `/18/Robin`. The number says who it is and never changes; the name is there to be read. `/18`, `/18/any-name`, `/user/18` and `/user/18/Robin` all lead to the same person, and the page puts the name they have now in the address. The numbers come from the accounts service (`portal-api`, "Every account has a number"). So no page, language or short link here may be called a number, or `user`. `/404` is the one page that is: it goes on to `/404/-`, which is whoever has that number.
+
+`vercel.json` sends these addresses to `api/person.mjs`. It asks the service whether somebody has the number, answers 404 with the "not found" page when nobody does, and otherwise sends the account page in the visitor's language. Who it is, only the page itself learns, once the visitor is signed in, as at `/player/<id>`. That older address works for ever: it opens the profile, and goes on to the number when the profile says one. A player without a Portal account, and a profile that is closed to whoever looks, stay there.
+
+These pages are `noindex`, so neither they nor the names on them are in the sitemap or in link previews. `npm run demo` answers these addresses as well, with the demo's people.
+
 ## Invite links
 
 Portal hands out an invite to a shared pack as `portallauncher.com/join/<invite>`. `vercel.json` sends that to `api/join.mjs`, which fills `src/pages/join.html` in with the pack's name, its icon and who sent it from Modrinth's invite (so a link pasted in Discord shows a small invite card with the pack's picture), or marks the invite as run out. The icon is used only from Modrinth's own hosts, which is why the page's `img-src` allows `https://*.modrinth.com`. The page opens `portal://pack/<invite>` in Portal, offers the download when nothing opens, and links the same invite on Modrinth for Modrinth App users. Modrinth is asked about each invite at most every five minutes, through Vercel's cache.

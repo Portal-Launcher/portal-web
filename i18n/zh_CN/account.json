@@ -291,6 +291,7 @@
   "acc.pro.nFriends.other": "%1 位好友",
   "acc.pro.nFollowers.other": "%1 位关注者",
   "acc.pro.joined": "自 %1起使用 Portal",
+  "acc.pro.number": "个人资料编号 %1",
   "acc.pro.channel": "这是频道的标题，别人也可以用同样的标题。",
   "acc.pro.verified": "已在 %1 认证",
   "acc.pro.hoursByYear": "每年时长",
