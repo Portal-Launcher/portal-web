@@ -108,6 +108,8 @@ test("a profile's address is as private as the account page: not indexed, not ke
     assert.ok(h["Content-Security-Policy"], path);
   }
   for (const path of ["/", "/download", "/180x"]) assert.equal(of(path)["Referrer-Policy"], "strict-origin-when-cross-origin", path);
+  // the script that counts visits sends the address, and is left off pages that say index: no (build.mjs)
+  for (const page of ["account", "404"]) assert.match(readFileSync(here(`../src/pages/${page}.html`), "utf8"), /^index: no$/m, page);
 });
 
 // ---- the function, with a stand-in for the service ----
