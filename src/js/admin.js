@@ -18,6 +18,7 @@ import { health as makeHealth, inShort } from "./_admin-health.js";
 import { log as makeLog } from "./_admin-log.js";
 import { people } from "./_admin-people.js";
 import { person } from "./_admin-person.js";
+import { roadmap } from "./_admin-roadmap.js";
 import { service } from "./_admin-service.js";
 import { statistics } from "./_admin-stats.js";
 import { here, today } from "./_admin-today.js";
@@ -246,6 +247,7 @@ const sections = {
   statistics: statistics({ ...ctx, box: panel("statistics") }),
   discover: shelf({ ...ctx, box: panel("discover") }),
   service: service({ ...ctx, box: panel("service"), log: log.page }),
+  roadmap: roadmap({ ...ctx, box: panel("roadmap") }),
 };
 // one person's page belongs to People in the menu
 const UNDER = { person: "people" };

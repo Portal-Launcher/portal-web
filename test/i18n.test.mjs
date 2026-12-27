@@ -92,6 +92,7 @@ const FINE_IN = {
   "_account-reviews.js": [/^[a-z-]+( [a-z-]+)+$/, "tags by the ids the service knows them by"],
   "_find.js": [/^(data pack|sign in)$/, "words of an English search"],
   "_night.js": [/^\w+$/, "names in a drawn scene"],
+  "_admin-shots.js": [/^Files$/, "what a browser calls files that are dragged in"],
 };
 test("no English is left in a script or on a page instead of in its word file", () => {
   const fine = (file, text) => FINE.some(([re]) => re.test(text)) || FINE_IN[file]?.[0].test(text);
