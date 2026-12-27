@@ -121,13 +121,30 @@ const lost = (rate, game, since) => t("adm.todo.lost", rate, game, since);
 export function today({ call, box, swap, title, figures, waits, badge, health, log, meet }) {
   const saying = h("p", { class: "now" }),
     strip = h("ul", { class: "stats4", "aria-label": t("adm.today.numbers") }),
-    needs = h("section", { class: "box", "aria-label": t("adm.todo.title") }),
-    around = h("section", { class: "box", "aria-label": t("adm.crowd.label") }),
+    needs = h("section", { class: "box todos", "aria-label": t("adm.todo.title") }),
+    around = h("section", { class: "box heres-now", "aria-label": t("adm.crowd.label") }),
     month = h("section", { class: "bit" }),
     release = h("section", { class: "bit release", hidden: true }),
-    fresh = h("section", { class: "bit", hidden: true }),
-    done = h("section", { class: "bit", hidden: true });
-  box.append(saying, h("div", { class: "today" }, strip, needs, around), month, h("div", { class: "thirds" }, release, fresh, done));
+    fresh = h("section", { class: "bit" }),
+    done = h("section", { class: "bit lately" });
+  // the room the numbers and the lists will take is kept until they are there, so nothing under them jumps
+  const wait = (part, name) => part.append(h("h2", {}, name));
+  wait(needs, t("adm.todo.title"));
+  wait(around, t("adm.crowd.label"));
+  wait(done, t("adm.done.title"));
+  wait(fresh, t("adm.fresh.title"));
+  const cards = [strip, needs, around, done, fresh, month],
+    there = (part) => {
+      part.classList.remove("is-soon");
+      part.hidden = false;
+    },
+    // what could not be read is not on the page: an empty card would look as if it were still coming
+    leaveOut = () => {
+      for (const part of cards) if (part.classList.contains("is-soon")) part.hidden = true;
+    };
+  for (const part of cards) part.classList.add("is-soon");
+  const column = (...parts) => h("div", { class: "today__col" }, parts);
+  box.append(saying, h("div", { class: "today" }, strip, column(needs, done), column(around, fresh)), month, release);
   let asked = 0,
     stood = "";
 
@@ -154,6 +171,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
       .join();
     if (all === stood && around.children.length) return;
     stood = all;
+    there(around);
     swap(
       around,
       h("h2", {}, t("adm.crowd.label")),
@@ -187,20 +205,24 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     );
   }
 
+  const cell = (name, when, value, more) =>
+    h(
+      "li",
+      {},
+      h("span", { class: "stats4__name" }, name),
+      h("small", {}, when ?? ""),
+      h("strong", {}, value ?? UNKNOWN),
+      more ? h("span", { class: "stats4__more" }, more) : null,
+    );
+  for (const name of [t("adm.today.opened"), t("adm.today.new"), t("adm.today.games"), t("adm.today.crashed")])
+    strip.append(cell(name, "\u00a0", "\u00a0", "\u00a0"));
+
   /* Four numbers, each with the days it is about. A day that is not over is never held against a whole one: beside it
      stands what the same weekday came to, from the last four of them, and nothing while there are fewer. */
   async function numbers() {
     const quiet = (p) => p.catch(() => null),
       [d, f] = await Promise.all([quiet(figures.daily(62)), quiet(figures.span(7))]);
     if (f) crowdIs(f.now.activeMonth);
-    const cell = (name, value, more) =>
-      h(
-        "li",
-        {},
-        h("span", { class: "stats4__name" }, name),
-        h("strong", {}, value ?? UNKNOWN),
-        more ? h("span", { class: "stats4__more" }, more) : null,
-      );
     const of = (metric) => new Map((d?.days ?? []).filter((r) => r.metric === metric).map((r) => [r.day, r.n])),
       day = (back) => iso(Date.now() - back * DAY),
       active = of("active"),
@@ -219,6 +241,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
         ),
       [news, before] = [week(0), week(7)],
       against = (way, was) => (way != null ? was : null);
+    there(strip);
     const span = f && range(f.from, f.to),
       games = f && sum(f.days, "plays"),
       gamesWere = f?.before && sum(f.before, "plays"),
@@ -228,18 +251,26 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
       strip,
       cell(
         // the day the numbers go by begins at midnight UTC, which is another time on most clocks
-        t("adm.today.opened", clockOnly(new Date().setUTCHours(0, 0, 0, 0))),
+        t("adm.today.opened"),
+        t("adm.today.since", clockOnly(new Date().setUTCHours(0, 0, 0, 0))),
         d && count(active.get(day(0)) ?? 0),
         usual != null && t("adm.today.usual", count(usual)),
       ),
-      cell(t("adm.today.new"), d && count(news), d && against(moved(news, before), change(moved(news, before), count(before)))),
       cell(
-        f ? t("adm.today.games", span) : t("adm.col.games"),
+        t("adm.today.new"),
+        t("adm.today.week"),
+        d && count(news),
+        d && against(moved(news, before), change(moved(news, before), count(before))),
+      ),
+      cell(
+        t("adm.today.games"),
+        span,
         f && count(games),
         gamesWere != null && against(moved(games, gamesWere), change(moved(games, gamesWere), count(gamesWere))),
       ),
       cell(
-        f ? t("adm.today.crashed", span) : t("adm.release.crashedShort"),
+        t("adm.today.crashed"),
+        span,
         f && (c.of ? share(c.n, c.of) : t("adm.release.none")),
         c?.of >= 50 && cWas?.of >= 50
           ? against(
@@ -277,6 +308,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     else if (agent && s) for (const r of losing(s, agent.off)) list.push([lost(rated(r), gameName(r.key), reach(s)), "#service", SWITCHES]);
     if (door?.on && door.keys.length === 1) list.push([t("adm.todo.passkey"), "#service/passkeys", t("adm.todo.passkey.go")]);
     if (!trouble) list.push([t("adm.todo.unread"), "#service", t("adm.todo.unread.go")]);
+    there(needs);
     swap(
       needs,
       h("h2", {}, t("adm.todo.title")),
@@ -297,6 +329,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     const list = users.filter((u) => u.created > Date.now() - 30 * DAY).sort((a, b) => b.created - a.created),
       since = list.filter((u) => u.created > before).length;
     // the service gives those who were here last: once there are more than it sends, somebody new may be missing
+    there(fresh);
     fresh.hidden = !list.length || users.length >= FULL;
     swap(
       fresh,
@@ -306,7 +339,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
         "ul",
         { class: "fresh" },
         list
-          .slice(0, 6)
+          .slice(0, 3)
           .map((u) =>
             h(
               "li",
@@ -326,7 +359,8 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
   }
   async function doneLately() {
     const out = h("div", {}),
-      any = await log.latest(out, 5);
+      any = await log.latest(out, 6);
+    there(done);
     done.hidden = !any;
     swap(done, h("h2", {}, t("adm.done.title")), out, h("a", { class: "link", href: "#service/log" }, t("adm.done.all")));
   }
@@ -409,6 +443,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
       before = list.slice(0, 30),
       a = sum(full, "n"),
       b = sum(before, "n");
+    there(month);
     month.replaceChildren(
       h("h2", {}, t("adm.month.title")),
       h(
@@ -445,12 +480,17 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     live: true,
     async open(_, { again } = {}) {
       title(t("adm.tab.today"));
-      await live();
+      await live().catch((e) => {
+        leaveOut();
+        throw e;
+      });
       // what needs somebody and how the release does are read again every five minutes, the rest when asked for; each
       // on its own, so one that can't be read leaves the others standing
       if (again && Date.now() - asked < 5 * 60_000) return;
+      const first = !asked;
       asked = Date.now();
-      await Promise.allSettled([wants(), numbers(), newest(), ...(again ? [] : [thirty(), joinedLately(), doneLately()])]);
+      await Promise.allSettled([wants(), numbers(), newest(), ...(again && !first ? [] : [thirty(), joinedLately(), doneLately()])]);
+      leaveOut();
     },
   };
 }

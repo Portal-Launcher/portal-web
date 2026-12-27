@@ -4,7 +4,7 @@ description: All the badges on Portal, what each one is for, which you can earn,
 keywords: badge, badges, badge guide, badge list, earn, unlock, get a badge, early supporter, staff, creator, contributor, translator, bug hunter, locksmith, tester, show badge, hide badge, pick badges, curator
 needs: accounts
 ---
-Badges show what someone has done. You can't buy them or get them for hours played.
+Badges show what someone has done. You can't buy them or get them for hours played. Each one shows the day you unlocked it.
 
 ## You can get these yourself
 

@@ -1,11 +1,11 @@
-source: 0a178625
+source: d47baf60
 title: Tous les badges, et comment les obtenir
 section: Comptes et amis
 description: Tous les badges de Portal, à quoi sert chacun, ceux que vous pouvez gagner, ceux que seule l’équipe de Portal donne, et comment choisir ceux de votre profil.
 keywords: badge, badges, guide des badges, liste des badges, gagner, débloquer, obtenir un badge, soutien de la première heure, early supporter, équipe, staff, créateur, contributeur, traducteur, chasseur de bugs, serrurier, testeur, afficher un badge, masquer un badge, choisir ses badges, curateur
 needs: accounts
 ---
-Les badges montrent ce que quelqu’un a fait. On ne peut ni les acheter, ni les obtenir avec des heures de jeu.
+Les badges montrent ce que quelqu’un a fait. On ne peut ni les acheter, ni les obtenir avec des heures de jeu. Chacun indique le jour où vous l’avez obtenu.
 
 ## Ceux que vous pouvez obtenir vous-même
 

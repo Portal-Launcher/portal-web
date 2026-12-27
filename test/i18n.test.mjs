@@ -23,6 +23,7 @@ import {
   rules,
   slug,
   words,
+  speak,
 } from "../tools/_i18n.mjs";
 import { inPage, inScript } from "../tools/_english.mjs";
 import "../tools/_spoken.mjs";
@@ -91,6 +92,7 @@ const FINE_IN = {
   "_account-reviews.js": [/^[a-z-]+( [a-z-]+)+$/, "tags by the ids the service knows them by"],
   "_find.js": [/^(data pack|sign in)$/, "words of an English search"],
   "_night.js": [/^\w+$/, "names in a drawn scene"],
+  "_admin-shots.js": [/^Files$/, "what a browser calls files that are dragged in"],
 };
 test("no English is left in a script or on a page instead of in its word file", () => {
   const fine = (file, text) => FINE.some(([re]) => re.test(text)) || FINE_IN[file]?.[0].test(text);
@@ -104,6 +106,15 @@ test("no English is left in a script or on a page instead of in its word file", 
   for (const f of SPOKEN_PAGES)
     for (const text of inPage(readFileSync(here(`../src/${f}`), "utf8"))) if (!fine(f, text)) left.push(`src/${f}: ${text}`);
   assert.deepEqual(left, [], "put these into i18n/en_US and ask for them with t() or plural(), or say in FINE why not");
+});
+test("a key that would reach people instead of its words stops the build", () => {
+  const said = { "a.one": "One", "a.two": "Two", "a.many.one": "%1 thing", "a.many.other": "%1 things" },
+    put = (code) => speak(code, said, ENGLISH, "x.js");
+  assert.equal(put('on ? t("a.one") : t("a.two")'), 'on ? "One" : "Two"');
+  assert.throws(() => put('t(on ? "a.one" : "a.two")'), /a\.one where no words can be put in/);
+  assert.throws(() => put('const ALL = [["people", "a.two"]]'), /a\.two where/);
+  assert.throws(() => put('plural(on ? "a.many" : "a.many", 2)'), /a\.many where/);
+  assert.equal(put('import x from "./a.one.js"; h("a.link")'), 'import x from "./a.one.js"; h("a.link")');
 });
 test("the check for English left behind sees it where it stands, and leaves codes alone", () => {
   const texts = (code) => inScript(code).map((x) => x.text);

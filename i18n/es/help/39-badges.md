@@ -1,11 +1,11 @@
-source: 0a178625
+source: d47baf60
 title: Todas las insignias y cómo conseguirlas
 section: Cuentas y amigos
 description: Todas las insignias de Portal, para qué es cada una, cuáles puedes ganar, cuáles solo da el equipo de Portal y cómo elegir las de tu perfil.
 keywords: insignia, insignias, badge, badges, medalla, logro, guía de insignias, lista de insignias, ganar, desbloquear, conseguir una insignia, apoyo desde el principio, early supporter, equipo de portal, staff, creación, creador, colaboración, traducción, traductor, cazabugs, cerrajería, tester, mostrar insignia, ocultar insignia, elegir insignias, curaduría, curador
 needs: accounts
 ---
-Las insignias muestran lo que alguien ha hecho. No se pueden comprar ni conseguir por horas jugadas.
+Las insignias muestran lo que alguien ha hecho. No se pueden comprar ni conseguir por horas jugadas. Cada una muestra el día en que la conseguiste.
 
 ## Estas puedes conseguirlas por tu cuenta
 

@@ -66,6 +66,8 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.rep.*` | Reported texts of profiles. `adm.rep.keep`: button, leave the text as it is. `adm.rep.done.*`: %1 is a date. `adm.rep.before.*`: how often each was decided, after "Decided before:". |
 | `adm.rep.sees.*` | Who can read a text; becomes %1 in `adm.rep.now`, so no full stop. |
 | `adm.rep.of`, `adm.crashes.day`, `adm.crashes.of*` | %1 is the whole and chooses the form, %2 the part: "2 of 5 people". |
+| `adm.wears.at` | When somebody got a badge, for one person. %1 is a day and a time: "Dec 5, 2026, 12:43:04 PM". It stands under how they got it (`adm.wears.hand`, `.asked`, `.day`, `.age`, `.team`). |
+| `adm.badge.noTime` | Stands where the time would, beside a date: only the day was kept. Very short. |
 | `adm.badge.*` | What each badge is for, told to the admin who gives it. "Curator", "Tester" and so on as in the account pages. |
 | `adm.early.*` | The badge for having been there early. `take` and `give`: %1 how many people, %2 the badge. |
 | `adm.let*` | Allow somebody to write on their profile again. |
@@ -106,3 +108,11 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.from.*` | Where in Portal somebody was when they pressed Install. |
 | `adm.stats.withoutTeam` | %1 is how many people are left out. |
 | `adm.down.about` | %1 is a whole date. |
+| `adm.tab.roadmap` | The plan of what gets built in Portal. The word people use for that in software; an ordinary word for "plan" where the English one is not used. |
+| `adm.road.out` to `adm.road.idea` | Headings of the columns, from finished to only an idea, each with `….about` under it. One or two words. "Out": players have it. "Built": made, but not released. |
+| `adm.road.new` | On a card and as a filter: something Portal does not have today. |
+| `adm.road.owner` | On a card and as a filter: it waits for something only the owner of Portal can do. |
+| `adm.road.after` | A choice in "Place in the column": the card goes right after the card %1. |
+| `adm.road.moved`, `adm.road.added`, `adm.road.removed` | Said after it was done. %1 is the card's title, any words at all, so no grammar may depend on it. %2 is a column. |
+| `adm.shot.*` | Screenshots of the launcher as it looks now, over the roadmap's cards. `adm.shot.about` stands under the heading. `adm.shot.hint` comes after the button `adm.shot.choose`: another way to give it a picture. |
+| `adm.shot.saved`, `adm.shot.removed` | Said after it was done. %1 is the screenshot's title, any words at all. |

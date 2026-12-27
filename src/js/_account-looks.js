@@ -1,7 +1,7 @@
 // What makes a profile somebody's own place: the skins they wore, their capes and earlier names, the comments, and what
 // they recommend. Wearing one of those skins and commenting happen in Portal itself; this page shows both.
-import { ask, count, facts, h, hold, icon } from "./_dom.js";
-import { dated, mixed, plural, region, t } from "./_say.js";
+import { ask, count, facts, h, hold, icon, letterOf } from "./_dom.js";
+import { mixed, plural, t } from "./_say.js";
 import { capeSays } from "./_capes.js";
 import { choose } from "./_choose.js";
 import { CAPES, bust, savePicture, stand } from "./_figure.js";
@@ -10,7 +10,7 @@ import { packs as lookUp, pic } from "./_packs.js";
 import up from "../icons/thumbs-up.svg";
 import down from "../icons/thumbs-down.svg";
 import turn from "../icons/refresh-cw.svg";
-import { dayAgo, dayOf, hoursLong, monthOf } from "./_life.js";
+import { dayAgo, dayOf, hoursLong, monthOf, monthShort } from "./_life.js";
 
 const WHY = [
   ["rude", t("acc.why.rude")],
@@ -42,20 +42,15 @@ const press = (label, run, cls = "btn btn--sm") => {
 };
 
 // ---- the wardrobe ----
-/** When they wore it, as exactly as the service says it to this reader. */
-export function worn(skin, rough) {
-  if (!skin.from) return t("acc.skin.earlier");
-  // the year only where it is not this one: a row of skins is read at a glance
-  const year = (ms) => new Date(ms).getFullYear() !== new Date().getFullYear(),
-    say = (ms) =>
-      rough
-        ? monthOf(ms)
-        : year(skin.from)
-          ? dayOf(ms)
-          : dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", timeZone: "UTC" })),
-    [from, until] = [say(skin.from), skin.until ? say(skin.until) : ""];
-  if (!until) return t("acc.c.since", from);
-  return from === until ? (rough ? t("acc.skin.in", from) : from) : t("acc.skin.fromTo", from, until);
+/** When they wore it, by the month and as the launcher says it: a row of skins is read at a glance. */
+export function worn(skin) {
+  if (!skin.from) return t("acc.skin.older");
+  if (!skin.until) return t("acc.c.since", monthShort(skin.from));
+  if (monthOf(skin.from) === monthOf(skin.until)) return monthOf(skin.until);
+  const until = new Date(skin.until).getUTCFullYear(),
+    same = new Date(skin.from).getUTCFullYear() === until;
+  // the year once where it is the same, and not at all while it is this one
+  return t("acc.skin.fromTo", monthShort(skin.from, !same), monthShort(skin.until, !same || until !== new Date().getFullYear()));
 }
 const POSES = [
   ["stand", t("acc.stage.stand")],
@@ -64,17 +59,18 @@ const POSES = [
 ];
 /**
  * Everything they wore, beside a stage. A press puts a skin or a cape on whoever stands there, and both stay on together.
- * `keep(figure)`: stops it when the page is left, `api`, `note(text)`, `id`: whose it is, `as`: seen as somebody else.
+ * `keep(figure)`: stops it when the page is left, `behind(box)`: the picture they stand in, `api`, `note(text)`, `id`: whose
+ * it is, `as`: seen as somebody else.
  */
-export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
-  // strangers get the month of a skin, not the day
-  const rough = as === "everyone" || (!self && p.relation === "none"),
-    fig = h("div", { class: "stage__fig fig" }),
+export function wardrobe(p, { self, as = "", person, keep, behind, api, note, id }) {
+  const fig = h("div", { class: "stage__fig fig" }),
     said = h("div", { class: "stage__on", role: "status" }),
+    place = h("div", { class: "stage__place" }),
     figure = stand(fig, person, 1, { whole: true }),
     all = [],
     on = { look: null, cape: null };
   keep(figure);
+  behind?.(place);
 
   // ---- the stage ----
   const poses = POSES.map(([, label]) => h("button", { type: "button", role: "radio" }, label)),
@@ -91,7 +87,7 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
     const { look, cape } = on;
     said.replaceChildren(
       ...[
-        look && h("p", {}, h("strong", {}, look.now ? t("acc.stage.now") : look.when)),
+        look && h("strong", {}, look.now ? (self && !as ? t("acc.stage.now") : t("acc.stage.nowOf", p.name)) : look.when),
         cape &&
           h(
             "p",
@@ -105,32 +101,46 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
             "div",
             { class: "stage__go" },
             press(t("acc.skin.save"), () => savePicture(look.skin.hash, `${p.name}-skin`)),
+            // the one they wear is on every page about them: only an earlier one can be kept to oneself
+            self && !as && !look.now ? hiding(look) : null,
             self || isStaff(p)
               ? null
-              : press(
-                  t("acc.c.report"),
-                  async () => {
-                    const sent = await complain({
-                      title: t("acc.skin.report", p.name),
-                      shown: h("div", { class: "looks__one" }, bust({ skin: look.skin.hash, slim: look.skin.slim })),
-                      after: t("acc.c.reportAfter", p.name),
-                      send: (why) => api(`/people/${id}/skins/${look.skin.hash}/report`, { method: "POST", body: { why } }),
-                      back: look.b,
-                    });
-                    if (sent) note(t("acc.c.reported"));
-                  },
-                  "btn btn--sm btn--quiet",
-                ),
+              : press(t("acc.c.report"), async () => {
+                  const sent = await complain({
+                    title: t("acc.skin.report", p.name),
+                    shown: h("div", { class: "looks__one" }, bust({ skin: look.skin.hash, slim: look.skin.slim })),
+                    after: t("acc.c.reportAfter", p.name),
+                    send: (why) => api(`/people/${id}/skins/${look.skin.hash}/report`, { method: "POST", body: { why } }),
+                    back: look.b,
+                  });
+                  if (sent) note(t("acc.c.reported"));
+                }),
           ),
       ].filter(Boolean),
     );
   }
+  const off = (skin) => !!(skin.hidden || skin.off);
+  /** Keeping an earlier skin from everybody else, and showing it again. */
+  function hiding(look) {
+    return press(off(look.skin) ? t("acc.c.show") : t("acc.c.hide"), async () => {
+      const now = !off(look.skin);
+      try {
+        await api("/people/me", { method: "PATCH", body: { [now ? "hideSkin" : "showSkin"]: look.skin.hash } });
+      } catch (e) {
+        return note(e.message);
+      }
+      look.skin.hidden = false;
+      look.skin.off = now;
+      look.b.replaceChildren(...lookIn(look));
+      wears();
+      said.querySelector("button:last-child")?.focus({ preventScroll: true });
+    });
+  }
   const stage = h(
     "div",
     { class: "stage" },
-    h("div", { class: "stage__in night" }, fig),
+    h("div", { class: "stage__in night" }, place, fig, said),
     h("div", { class: "stage__how" }, h("div", { class: "seg", role: "radiogroup", "aria-label": t("acc.stage.pose") }, poses), around),
-    said,
     self && !as ? h("p", { class: "book__how" }, t("acc.stage.only")) : null,
   );
   /** A press puts it on them, and a second one takes it off. */
@@ -152,29 +162,17 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
     return b;
   };
 
-  // ---- skins, a year at a time ----
-  const by = new Map();
+  // ---- skins, the latest first ----
   let now0 = null;
-  (p.skins ?? []).forEach((skin, i) => {
-    const when = worn(skin, rough),
-      now = i === 0 && !!skin.from && !skin.until,
-      y = skin.from ? new Date(skin.from).getUTCFullYear() : 0;
-    const one = { skin, when, now };
-    if (now) now0 = one;
-    by.set(y, [
-      ...(by.get(y) ?? []),
-      button(
-        "look",
-        one,
-        now ? t("acc.skin.putNow") : t("acc.skin.put", when),
-        bust({ skin: skin.hash, slim: skin.slim }),
-        h("span", {}, now ? t("acc.skin.now") : when, skin.hidden || skin.off ? h("small", {}, t("acc.skin.onlyYou")) : null),
-      ),
-    ]);
+  const lookIn = ({ skin, when, now }) => [
+    bust({ skin: skin.hash, slim: skin.slim }, "", { whole: true }),
+    h("span", {}, now ? t("acc.skin.now") : when, off(skin) ? h("small", {}, t("acc.skin.onlyYou")) : null),
+  ];
+  const looks = (p.skins ?? []).map((skin, i) => {
+    const one = { skin, when: worn(skin), now: i === 0 && !!skin.from && !skin.until };
+    if (one.now) now0 = one;
+    return button("look", one, one.now ? t("acc.skin.putNow") : t("acc.skin.put", one.when), ...lookIn(one));
   });
-  const looks = [...by].map(([y, kids]) =>
-    h("div", { class: "looks__year" }, by.size > 1 ? h("h3", {}, y || t("acc.skin.earlier")) : null, h("div", { class: "looks" }, kids)),
-  );
   // who stands there wears this one already
   if (now0) (now0.b.setAttribute("aria-pressed", "true"), (on.look = now0), wears());
   // ---- names: each with the day they changed to it, and yours with a way to hide it from everybody else ----
@@ -221,8 +219,14 @@ export function wardrobe(p, { self, as = "", person, keep, api, note, id }) {
     h(
       "div",
       { class: "dress__all" },
-      looks.length ? part(self ? t("acc.skin.yours") : t("acc.skin.theirs"), h("div", { class: "looks__all" }, looks)) : null,
-      capes.length ? part(self ? t("acc.cape.yours") : t("acc.cape.theirs"), h("div", { class: "capes" }, capes)) : null,
+      looks.length
+        ? part(
+            t("acc.skin.title"),
+            h("div", { class: "looks" }, looks),
+            self && !as ? h("p", { class: "book__how" }, t("acc.skin.how")) : null,
+          )
+        : null,
+      capes.length ? part(t("acc.cape.title"), h("div", { class: "capes" }, capes)) : null,
       p.names?.length ? part(t("acc.names.title"), names, self && !as ? h("p", { class: "book__how" }, t("acc.names.how")) : null) : null,
     ),
   );
@@ -242,6 +246,28 @@ export const namesOf = (p, { few, onAll }) =>
         t("acc.names.title"),
         h("ul", { class: "names" }, p.names.slice(0, few).map(named)),
         p.names.length > few ? press(t("acc.c.showAll", count(p.names.length)), onAll, "link part__go") : null,
+      )
+    : null;
+/** Their latest skins, to look at, on the first page of a profile that shows little else. The rest is in the wardrobe. */
+export const skinsOf = (p, { few, onAll }) =>
+  p.skins?.length
+    ? part(
+        t("acc.skin.title"),
+        h(
+          "ul",
+          { class: "looks" },
+          p.skins
+            .slice(0, few)
+            .map((skin, i) =>
+              h(
+                "li",
+                { class: "look is-still" },
+                bust({ skin: skin.hash, slim: skin.slim }, "", { whole: true }),
+                h("span", {}, i === 0 && skin.from && !skin.until ? t("acc.skin.now") : worn(skin)),
+              ),
+            ),
+        ),
+        p.skins.length > few ? press(t("acc.c.showAll", count(p.skins.length)), onAll, "link part__go") : null,
       )
     : null;
 /** Portal's own staff, whom nobody reports. */
@@ -278,7 +304,7 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4,
               ? press(t("acc.c.delete"), async () => show(await api(`/people/${id}/guests/${line.id}`, { method: "DELETE" })), "book__act")
               : null,
             // your own comment is yours to delete, not to report. Nobody reports Portal's own staff
-            (self || !line.mayRemove) && !isStaff(line.by)
+            (self ? line.by.id !== id : !line.mayRemove) && !isStaff(line.by)
               ? press(
                   t("acc.c.report"),
                   async () => {
@@ -401,45 +427,93 @@ function votes(r, { api, note }) {
   draw();
   return box;
 }
+/** How many they recommend, and how many not. */
+export const sumOf = (all) => {
+  const yes = all.filter((r) => r.answer > 1).length,
+    no = all.length - yes;
+  return !no ? t("acc.rev.sumYes", count(yes)) : !yes ? t("acc.rev.sumNo", count(no)) : t("acc.rev.sumBoth", count(yes), count(no));
+};
+/** The icon of what is written about, its name, whether it is recommended, and what else there is to say in one line. */
+export const reviewTop = (one, r, ...said) =>
+  h(
+    "div",
+    { class: "rev__top" },
+    h("span", { class: "recs__pic" }, one.icon ? pic(one.icon) : h("b", { "aria-hidden": "true" }, letterOf(one.title ?? one.site))),
+    h(
+      "div",
+      {},
+      h(
+        "h3",
+        {},
+        h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, one.title ?? t("acc.c.somethingFrom", one.site)),
+      ),
+      h(
+        "p",
+        { class: "rev__facts" },
+        h(
+          "span",
+          { class: `rev__said${r.answer > 1 ? "" : " is-no"}` },
+          icon(r.answer > 1 ? up : down),
+          r.answer > 1 ? t("acc.rev.yes") : t("acc.rev.no"),
+        ),
+        h("span", {}, facts(...said)),
+      ),
+    ),
+  );
+/** Cards in two columns, each filled on its own, so no short one leaves a hole under it. In one where there is no room for two. */
+export function inColumns(box, cards) {
+  const size = (li) => 5 + Math.ceil(li.textContent.length / 60);
+  let now = 0;
+  const lay = (n) => {
+    if (n === now) return;
+    now = n;
+    const had = box.contains(document.activeElement) ? document.activeElement : null,
+      lists = Array.from({ length: n }, () => h("ul", {})),
+      full = lists.map(() => 0);
+    for (const li of cards) {
+      const at = full.indexOf(Math.min(...full));
+      lists[at].append(li);
+      full[at] += size(li);
+    }
+    box.replaceChildren(...lists);
+    had?.focus({ preventScroll: true });
+  };
+  const fits = (wide) => (wide >= 700 && cards.length > 1 ? 2 : 1);
+  lay(fits(Math.min(innerWidth - 48, 1360)));
+  new ResizeObserver(([it]) => it.contentRect.width && requestAnimationFrame(() => lay(fits(it.contentRect.width)))).observe(box);
+}
 /** `few`: only what they recommend, that many at most, their own words first. `use`: { api, note } where the reader is not the writer. */
 export function reviews(all, { few = 0, onAll = null, use = null } = {}) {
   const yes = all.filter((r) => r.answer > 1),
     shown = few ? [...yes.filter((r) => r.words), ...yes.filter((r) => !r.words)].slice(0, few) : all;
   if (!shown.length) return null;
-  const box = h("ul", { class: few ? "recs recs--few" : "recs", "aria-busy": "true" });
+  const box = h("div", { class: "revs__all", "aria-busy": "true" });
   lookUp(shown.map((r) => r.project)).then((found) => {
     box.removeAttribute("aria-busy");
-    box.replaceChildren(
-      ...shown.map((r) => {
-        const one = found.get(r.project);
+    inColumns(
+      box,
+      shown.map((r) => {
         const li = h(
           "li",
-          {},
-          h("span", { class: "recs__pic" }, one.icon ? pic(one.icon) : h("b", { "aria-hidden": "true" }, (one.title ?? one.site)[0])),
-          h(
-            "div",
-            {},
-            h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, one.title ?? t("acc.c.somethingFrom", one.site)),
-            h(
-              "small",
-              { class: r.answer > 1 ? null : "is-no" },
-              facts(
-                few ? "" : r.answer > 1 ? t("acc.rev.yes") : t("acc.rev.no"),
-                r.minutes >= 60 ? plural("acc.rev.hoursPlayed", Math.floor(r.minutes / 60)) : "",
-              ),
-            ),
-            r.words ? h("p", { dir: "auto" }, r.words) : null,
-            use && r.words ? votes(r, use) : null,
-          ),
+          { class: `rev box${few ? " is-few" : ""}` },
+          reviewTop(found.get(r.project), r, r.minutes >= 60 ? plural("acc.rev.hoursPlayed", Math.floor(r.minutes / 60)) : ""),
+          r.words ? h("p", { class: "rev__words", dir: "auto" }, r.words) : null,
+          use && r.words ? votes(r, use) : null,
         );
         if (use) counted(use.api, li, r.id);
         return li;
       }),
     );
   });
-  return part(
-    few ? t("acc.rev.recommends") : t("acc.nav.reviews"),
+  return h(
+    "section",
+    { class: "part" },
+    h(
+      "div",
+      { class: "part__top" },
+      h("h2", {}, few ? t("acc.rev.recommends") : sumOf(all)),
+      few && all.length > shown.length && onAll ? press(t("acc.c.seeAll"), onAll, "link") : null,
+    ),
     box,
-    few && all.length > shown.length && onAll ? press(t("acc.c.seeAll"), onAll, "link part__go") : null,
   );
 }

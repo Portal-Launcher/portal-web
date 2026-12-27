@@ -2,6 +2,7 @@
 // once. The service holds every field to its size again; this page only says so earlier.
 import { h, hold, icon } from "./_dom.js";
 import { listed, t } from "./_say.js";
+import { picture } from "./_account-parts.js";
 import { packs as lookUp, pic } from "./_packs.js";
 import { sceneAt } from "./_scenes.js";
 import { art } from "./_badges.js";
@@ -181,15 +182,7 @@ export function editor({ mine, show, again, save, done }) {
             "label",
             { class: "ed__pack" },
             pick,
-            h(
-              "span",
-              { class: "pack__pic" },
-              one?.small
-                ? pic(one.small)
-                : one?.icon
-                  ? pic(one.icon)
-                  : h("b", { "aria-hidden": "true" }, one?.title ?? one?.site ?? t("acc.edit.aPack")),
-            ),
+            picture(one ?? { site: t("acc.edit.aPack") }),
             h("span", {}, one?.title ?? (one?.site ? t("acc.c.packFrom", one.site) : t("acc.edit.aPack"))),
           );
         }),

@@ -1,4 +1,4 @@
-source: 9564a94c
+source: f1685693
 title: Seu perfil, suas skins e todas as suas horas
 section: Contas e amigos
 description: O que há no seu perfil, as skins e as capas que ele mostra, os comentários, quem pode ver cada parte, como todas as suas horas são contadas, e como comparar, bloquear ou denunciar.
@@ -39,7 +39,7 @@ O Portal guarda o nome e o número da conta, e nada que permita entrar nela. Se 
 
 ## Quem pode ver
 
-Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil**: todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha, e também as [insígnias](/help/badges) que você mostra. Você pode ocultar qualquer nome ou skin, mas não uma capa.
+Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil**: todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha, e também as [insígnias](/help/badges) que você mostra, o seu fundo, o dia em que você entrou no Portal e quantas pessoas seguem você. Você pode ocultar qualquer nome ou skin, mas não uma capa.
 
 O que você esconde fica escondido em todo lugar: um amigo não consegue descobrir por uma comparação, por uma contagem nem por uma lista de amigos em comum. Se você excluir a sua conta do Portal e voltar mais tarde, o Portal pergunta de novo.
 
@@ -91,7 +91,11 @@ Você pode excluir qualquer comentário no seu próprio perfil e qualquer um que
 
 ## Quando você entrou
 
-O seu perfil pode dizer desde quando você joga Minecraft e desde quando está no Portal. A Mojang só conta a primeira data ao Portal sobre você mesmo, quando você está com login, então ela existe para quem usa o Portal e para mais ninguém. Quem vê as duas é uma escolha só, em **Quem vê seu perfil**, nas Configurações, e quem não é seu amigo vê o mês, e não o dia.
+O seu perfil diz em que dia você entrou no Portal, e todos podem ver isso. Ele também pode dizer desde quando você joga Minecraft. A Mojang só conta isso ao Portal sobre você mesmo, quando você está com login, então essa data existe para quem usa o Portal e para mais ninguém. Você escolhe quem a vê em **Quem vê seu perfil**, nas Configurações. Dessa data, quem não é seu amigo vê o mês, e não o dia.
+
+## O seu ID do Portal
+
+O seu ID do Portal é o número que fica no endereço do seu perfil, como `portallauncher.com/18`. Ele nunca muda, nem quando o seu nome muda. Neste site, ele fica ao lado do seu nome nas [Configurações](/account#visibility), com um botão para copiar. Para copiar o de outra pessoa, abra o menu no perfil dela.
 
 ## Seguir alguém
 

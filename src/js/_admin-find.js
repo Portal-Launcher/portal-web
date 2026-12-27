@@ -22,23 +22,23 @@ export const looked = ({ id, name }) => {
   } catch {}
 };
 const PLACES = [
-  ["people", "online", "adm.people.online"],
-  ["people", "worlds", "adm.people.worlds"],
-  ["profiles", "social", "adm.rep.social"],
-  ["profiles", "decided", "adm.rep.decided"],
-  ["profiles", "badges", "adm.badges"],
-  ["discover", "collections", "adm.disc.collections"],
-  ["discover", "weeks", "adm.disc.weeks"],
-  ["discover", "reviews", "adm.disc.reviews"],
-  ["discover", "makers", "adm.disc.makers"],
-  ["statistics", "players", "adm.stats.players"],
-  ["statistics", "features", "adm.stats.features"],
-  ["statistics", "crashes", "adm.stats.crashes"],
-  ["statistics", "games", "adm.col.games"],
-  ["statistics", "pcs", "adm.stats.pcs"],
-  ["service", "team", "adm.service.team"],
-  ["service", "passkeys", "adm.service.passkeys"],
-  ["service", "log", "adm.service.log"],
+  ["people", "online", t("adm.people.online")],
+  ["people", "worlds", t("adm.people.worlds")],
+  ["profiles", "social", t("adm.rep.social")],
+  ["profiles", "decided", t("adm.rep.decided")],
+  ["profiles", "badges", t("adm.badges")],
+  ["discover", "collections", t("adm.disc.collections")],
+  ["discover", "weeks", t("adm.disc.weeks")],
+  ["discover", "reviews", t("adm.disc.reviews")],
+  ["discover", "makers", t("adm.disc.makers")],
+  ["statistics", "players", t("adm.stats.players")],
+  ["statistics", "features", t("adm.stats.features")],
+  ["statistics", "crashes", t("adm.stats.crashes")],
+  ["statistics", "games", t("adm.col.games")],
+  ["statistics", "pcs", t("adm.stats.pcs")],
+  ["service", "team", t("adm.service.team")],
+  ["service", "passkeys", t("adm.service.passkeys")],
+  ["service", "log", t("adm.service.log")],
 ];
 
 /** `form` has one field; `known` are the people this page has read; `search(typed)` asks the service. */
@@ -55,7 +55,7 @@ export function finder({ form, known, search }) {
     field.setAttribute(k, v);
   const tabs = $$("[data-tab]").map((a) => ({ href: a.hash, name: a.querySelector("span").textContent }));
   const under = (tab) => tabs.find((one) => one.href === `#${tab}`)?.name ?? "";
-  const pages = [...tabs, ...PLACES.map(([tab, part, name]) => ({ href: `#${tab}/${part}`, name: t(name), of: under(tab) }))];
+  const pages = [...tabs, ...PLACES.map(([tab, part, name]) => ({ href: `#${tab}/${part}`, name, of: under(tab) }))];
   let at = -1;
   const shut = () => {
     list.hidden = true;

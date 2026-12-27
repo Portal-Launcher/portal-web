@@ -64,8 +64,7 @@ const amount = (text, name) => {
   return [rgb(h), m[2] / 100];
 };
 
-const WHITE = [1, 1, 1],
-  ink = rgb(token(dark, "accent-ink"));
+const WHITE = [1, 1, 1];
 const themes = {
   dark: {
     surfaces: ["sunken", "window", "surface", "raised"].map((n) => [n, rgb(token(dark, n))]),
@@ -94,15 +93,17 @@ for (const [theme, t] of Object.entries(themes)) {
     });
   }
 }
-// A filled button is the accent itself in both themes, with dark words on it.
+// A filled button is the accent as deep as white words need, or the accent itself with dark words (Theme.button in the launcher).
 for (const { name, hex } of ACCENTS) {
-  const accent = rgb(hex);
+  const own = css.indexOf(`:root[data-accent="${hex.slice(1)}"] {`),
+    button = own < 0 ? dark : css.slice(own).split("}")[0];
   test(`${name}: the words on a filled button read, at rest, under the pointer and pressed`, () => {
-    const states = {
-      rest: accent,
-      hover: mix(accent, ...amount(dark, "accent-hover")),
-      pressed: mix(accent, ...amount(dark, "accent-pressed")),
-    };
-    for (const [s, c] of Object.entries(states)) assert.ok(ratio(ink, c) >= 4.5, `${s}: ${ratio(ink, c).toFixed(2)}`);
+    // only the colour the site starts with has no line of its own
+    assert.equal(own < 0, hex === token(dark, "accent"));
+    const ink = token(button, "btn-ink") === "#fff" ? WHITE : rgb(token(button, "btn-ink"));
+    for (const s of ["btn", "btn-hover", "btn-pressed"]) {
+      const r = ratio(ink, rgb(token(button, s)));
+      assert.ok(r >= 4.5, `${s}: ${r.toFixed(2)}`);
+    }
   });
 }

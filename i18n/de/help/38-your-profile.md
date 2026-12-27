@@ -1,4 +1,4 @@
-source: 9564a94c
+source: f1685693
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -39,7 +39,7 @@ Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich do
 
 ## Wer es sehen kann
 
-Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst, und auch die [Abzeichen](/help/badges), die du zeigst. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
+Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst, und auch die [Abzeichen](/help/badges), die du zeigst, dein Hintergrund, der Tag, an dem du zu Portal gekommen bist, und wie viele Leute dir folgen. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
 
 Was du verbirgst, ist überall verborgen: Ein Freund kann es nicht aus einem Vergleich, einer Zahl oder einer Liste gemeinsamer Freunde herausfinden. Wenn du dein Portal-Konto löschst und später zurückkommst, fragt Portal noch einmal.
 
@@ -91,7 +91,11 @@ Du kannst jeden Kommentar in deinem eigenen Profil löschen und jeden, den du ge
 
 ## Seit wann du dabei bist
 
-Dein Profil kann sagen, seit wann du Minecraft spielst und seit wann du auf Portal bist. Seit wann du Minecraft spielst, sagt Mojang Portal nur über dich selbst, wenn du angemeldet bist, deshalb steht das nur bei Leuten, die Portal benutzen, und bei niemandem sonst. Wer beides sieht, ist eine einzige Auswahl unter **Wer dein Profil sieht** in den Einstellungen, und Leute, die nicht deine Freunde sind, sehen den Monat und nicht den Tag.
+Dein Profil sagt, an welchem Tag du zu Portal gekommen bist, und das können alle sehen. Es kann auch sagen, seit wann du Minecraft spielst. Das sagt Mojang Portal nur über dich selbst, wenn du angemeldet bist, deshalb steht es nur bei Leuten, die Portal benutzen, und bei niemandem sonst. Wer es sieht, wählst du unter **Wer dein Profil sieht** in den Einstellungen. Davon sehen Leute, die nicht deine Freunde sind, den Monat und nicht den Tag.
+
+## Deine Portal-ID
+
+Deine Portal-ID ist die Nummer in der Adresse deines Profils, zum Beispiel `portallauncher.com/18`. Sie ändert sich nie, auch wenn sich dein Name ändert. Auf dieser Website steht sie in den [Einstellungen](/account#visibility) neben deinem Namen, mit einem Knopf zum Kopieren. Um die von jemand anderem zu kopieren, öffne das Menü auf dem Profil.
 
 ## Jemandem folgen
 

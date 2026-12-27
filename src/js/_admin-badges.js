@@ -24,14 +24,19 @@ export function badges({ call, changed }) {
     }));
   const book = (fresh = false) => (fresh ? read() : (got ?? read()));
 
-  /** How `u` stands with one badge: {has, how, at}. `how` is "team", "hand", "asked", "day", "age", or "" without it. */
+  /**
+   * How `u` stands with one badge: {has, how, at}. `how` is "team", "hand", "asked", "day", "age", or "" without it; `at` the
+   * moment they unlocked it, with `day` when only the day is known. Of "age", `before` is what the account is older than.
+   */
   const standing = (all, id, u) => {
     const one = all.given.find((g) => g.badge === id && g.id === u.id);
     if (one?.taken) return { has: false, how: "" };
     if (one?.team) return { has: true, how: "team", at: one.at };
-    if (one) return { has: true, how: { checked: "asked", day: "day" }[howOf(all, id)] ?? "hand", at: one.at };
+    if (one) return { has: true, how: { checked: "asked", day: "day" }[howOf(all, id)] ?? "hand", at: one.at, day: one.day };
     const rule = all.rules.find((r) => r.badge === id);
-    return rule && u.created && u.created < rule.before ? { has: true, how: "age", at: rule.before } : { has: false, how: "" };
+    return rule && u.created && u.created < rule.before
+      ? { has: true, how: "age", at: u.created, before: rule.before }
+      : { has: false, how: "" };
   };
   const of = (all, u) => (all ? all.badges.filter((b) => standing(all, b.id, u).has).map((b) => ({ id: b.id })) : []);
 

@@ -269,7 +269,7 @@ export function speak(code, said, L, file) {
     if (!(k in said)) throw new Error(`${file} asks for words called ${k}, which i18n/${ENGLISH.code} does not have`);
     return JSON.stringify(unentity(said[k]));
   };
-  return code
+  const spoken = code
     .replace(/(?<![\w.$])t\(\s*"([\w.]+)"\s*(\)|,)/g, (_, k, end) => (end === ")" ? say(k) : `t(${say(k)},`))
     .replace(/(?<![\w.$])plural\(\s*"([\w.]+)"\s*,/g, (_, k) => {
       const other = say(`${k}.other`);
@@ -277,6 +277,11 @@ export function speak(code, said, L, file) {
         .map((f) => `${f}:${`${k}.${f}` in said ? say(`${k}.${f}`) : other}`)
         .join(",")}},`;
     });
+  // a key that stands anywhere else, as in t(a ? "one.key" : "other.key"), would be shown to people instead of its words
+  for (const [, k] of spoken.matchAll(/["'`]([a-z]\w*(?:\.\w+)+)["'`]/g))
+    if (k in said || `${k}.other` in said)
+      throw new Error(`${file} has the key ${k} where no words can be put in: write t("${k}") for each one`);
+  return spoken;
 }
 
 // ---- what a translation is made of ----

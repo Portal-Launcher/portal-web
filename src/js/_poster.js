@@ -1,7 +1,7 @@
 // A collection the way the launcher draws it (StoreCollection.qml, StorePlace.qml): a picture with its name, what it is
 // about and the first of what is in it. What the launcher finds out by itself, a missing cover and the names of projects
 // that came without one, is asked of Modrinth here.
-import { facts, h } from "./_dom.js";
+import { facts, h, letterOf } from "./_dom.js";
 import { packs, pic } from "./_packs.js";
 import { mixed, plural, t } from "./_say.js";
 
@@ -60,7 +60,7 @@ export const coverAt = (cover) => (cover?.startsWith("/covers/") ? API + cover :
 
 export const iconOf = (one, cls = "") => {
   const it = of(one),
-    box = h("span", { class: `picon ${cls}`.trim() }, h("b", { "aria-hidden": "true" }, nameOf(one)[0]));
+    box = h("span", { class: `picon ${cls}`.trim() }, h("b", { "aria-hidden": "true" }, letterOf(nameOf(one))));
   if (it.icon) box.append(pic(it.icon, "", { eager: true }));
   return box;
 };

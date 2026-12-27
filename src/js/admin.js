@@ -6,10 +6,10 @@
 // a link with data-tab and a panel with data-panel in src/pages/admin.html, and a line in `sections` below with
 // `open(rest, {again})`, where `rest` is what follows the section's name in the address (#name/rest/rest).
 import { api, guard, hinted, me, signOut } from "./_api.js";
-import { $, $$, h, hold, leave } from "./_dom.js";
+import { $, $$, failed, h, hold, leave } from "./_dom.js";
 import { badges as makeBadges } from "./_admin-badges.js";
 import { count, put } from "./_admin-kit.js";
-import { face } from "./_face.js";
+import { bust } from "./_figure.js";
 import { profiles } from "./_profiles.js";
 import { figures as makeFigures } from "./_admin-figures.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
@@ -18,9 +18,10 @@ import { health as makeHealth, inShort } from "./_admin-health.js";
 import { log as makeLog } from "./_admin-log.js";
 import { people } from "./_admin-people.js";
 import { person } from "./_admin-person.js";
+import { roadmap } from "./_admin-roadmap.js";
 import { service } from "./_admin-service.js";
 import { statistics } from "./_admin-stats.js";
-import { today } from "./_admin-today.js";
+import { here, today } from "./_admin-today.js";
 import { at as page, region, t } from "./_say.js";
 import { shelf } from "./_shelf.js";
 
@@ -57,17 +58,27 @@ async function begin() {
   document.body.classList.add("is-admin");
   $("[data-app]").hidden = false;
   $("[data-mine]").replaceChildren(
-    face(who, "s"),
+    bust(who),
     h("span", {}, h("strong", { class: "as-written" }, who.name), h("small", {}, t("foot.account"))),
   );
   open = true;
   if (!wrong) {
     go();
-    return void tell();
+    tell();
+    return void counts();
   }
   if (DOOR.includes(wrong.code)) return atDoor();
   if (wrong.code === "sign_in_again") return again();
-  note(wrong.message);
+  // nothing can be read: say so and offer to try again, without empty cards that look as if they were still coming
+  lock();
+  $(".adm").classList.add("is-off");
+  $("[data-body]").after(
+    h(
+      "div",
+      { class: "card off" },
+      failed(wrong, () => location.reload()),
+    ),
+  );
 }
 // signs this sign-in out, then in again, and comes back here
 $("[data-out]").addEventListener("click", () => leave(signOut, `${page("/signin")}?next=/admin`));
@@ -198,6 +209,13 @@ async function tell() {
   b.textContent = words;
   b.classList.toggle("is-bad", bad);
 }
+// the other numbers in the menu, for whoever starts somewhere else than on Today, which reads them anyway
+function counts() {
+  if (at[0] === "today") return;
+  const quiet = () => {};
+  if (at[0] !== "people") here(call).then((got) => badge("people", got.total, t("adm.menu.online")), quiet);
+  for (const read of waits) read().catch(quiet);
+}
 // The people this page has been told of, by Minecraft ID, so a line of the log can say whom it is about without
 // asking the service (asking would be a search, and a search is written down).
 const known = new Map();
@@ -229,6 +247,7 @@ const sections = {
   statistics: statistics({ ...ctx, box: panel("statistics") }),
   discover: shelf({ ...ctx, box: panel("discover") }),
   service: service({ ...ctx, box: panel("service"), log: log.page }),
+  roadmap: roadmap({ ...ctx, box: panel("roadmap") }),
 };
 // one person's page belongs to People in the menu
 const UNDER = { person: "people" };

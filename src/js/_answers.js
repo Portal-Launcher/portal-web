@@ -176,6 +176,10 @@ export const SAYS = {
   "This is your only passkey. Add another one first.": t("acc.err.lastKey"),
   "That passkey is gone already.": t("acc.err.keyGone"),
   "Passkeys are switched off for this admin page.": t("acc.err.keysOff"),
+  "Give the card a title.": t("acc.err.cardTitle"),
+  "That card is not on the roadmap any more.": t("acc.err.cardGone"),
+  "Give the screenshot a title.": t("acc.err.shotTitle"),
+  "That screenshot is not here any more.": t("acc.err.shotGone"),
 };
 // the sentences with a number or a name in them
 const FILLED = [
@@ -184,6 +188,8 @@ const FILLED = [
   [/^(\d+) collections are the most\. Delete one first\.$/, (n) => plural("acc.err.mostCollections", +n)],
   [/^(\d+) people are the most\.$/, (n) => plural("acc.err.mostPeople", +n)],
   [/^(\d+) admins are the most\.$/, (n) => plural("acc.err.mostAdmins", +n)],
+  [/^(\d+) cards are the most\.$/, (n) => plural("acc.err.mostCards", +n)],
+  [/^(\d+) screenshots are the most\. Remove one first\.$/, (n) => plural("acc.err.mostShots", +n)],
   [/^(\d+) passkeys are the most\. Remove one first\.$/, (n) => plural("acc.err.mostKeys", +n)],
   [/^(\d+) are the most for one week\.$/, (n) => plural("acc.err.mostWeek", +n)],
   [/^Choose this week or one of the next (\d+)\.$/, (n) => plural("acc.err.weeks", +n)],

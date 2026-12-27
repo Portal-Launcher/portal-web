@@ -2,8 +2,8 @@
 // Until the picture arrives, and for good if it cannot, the first letter of their name, as they write it.
 // It is cut out of the skin the service knows (_skins.js). For anybody else the picture comes from mc-heads.net, which is
 // told the player's Minecraft ID and nothing else.
-import { h } from "./_dom.js";
-import { idOf, TEXTURES, wornBy } from "./_skins.js";
+import { h, letterOf } from "./_dom.js";
+import { idOf, pictureAt, TEXTURES, wornBy } from "./_skins.js";
 
 export const HEADS = "https://mc-heads.net/avatar/";
 // heads already shown on this page: drawn again (a list that refreshes), they go straight in, with no letter between
@@ -12,12 +12,8 @@ const drawn = new Map();
 
 /** The head of a skin, 8 by 8. */
 async function cut(hash) {
-  const img = new Image();
-  img.crossOrigin = "anonymous";
-  img.referrerPolicy = "no-referrer";
-  img.src = TEXTURES + hash;
-  await img.decode();
-  const c = document.createElement("canvas"),
+  const img = await pictureAt(TEXTURES + hash),
+    c = document.createElement("canvas"),
     g = c.getContext("2d", { willReadFrequently: true });
   c.width = c.height = 8;
   // a hat with no hole in it is how a picture from before 2014 says there is none
@@ -46,7 +42,7 @@ export function face(person, size = "", { eager = false } = {}) {
     box = h(
       "span",
       { class: `face${size ? ` face--${size}` : ""}`, "aria-hidden": "true" },
-      h("span", { class: "face__letter" }, name[0] ?? "?"),
+      h("span", { class: "face__letter" }, letterOf(name)),
     ),
     id = idOf(person?.id);
   if (!id) return box;

@@ -3,14 +3,14 @@
 import { ask, facts, failed, h, hold, icon } from "./_dom.js";
 import { mixed, plural, t } from "./_say.js";
 import { act, note as noteOn } from "./_account-kit.js";
-import { packs, pic } from "./_packs.js";
+import { packs } from "./_packs.js";
+import { inColumns, reviewTop, sumOf } from "./_account-looks.js";
 import { choose } from "./_choose.js";
 import { ago, count } from "./_dom.js";
 import up from "../icons/thumbs-up.svg";
 import down from "../icons/thumbs-down.svg";
 import eye from "../icons/eye.svg";
-import pencil from "../icons/pencil.svg";
-import gone from "../icons/trash-2.svg";
+import more from "../icons/ellipsis.svg";
 
 // the launcher's own words (ReviewWords.js)
 export const TAGS = {
@@ -58,7 +58,8 @@ export function mine(box, { api, note }) {
   let all = [],
     found = new Map(),
     turn = 0;
-  const top = (...more) => h("header", { class: "part__top" }, h("h2", { id: "h-reviews", tabindex: "-1" }, t("acc.rev.yours")), ...more);
+  const top = (title = t("acc.rev.yours"), ...more) =>
+    h("header", { class: "part__top" }, h("h2", { id: "h-reviews", tabindex: "-1" }, title), ...more);
   const nameOf = (r) => found.get(r.project)?.title ?? t("acc.c.somethingFrom", found.get(r.project)?.site ?? "Modrinth");
 
   /** What others made of it. What nobody could have seen has no numbers. */
@@ -72,8 +73,6 @@ export function mine(box, { api, note }) {
         ? h("span", { class: "rev__n" }, t("acc.rev.onlyYou"))
         : one(up, r.helpful ?? 0, (n) => plural("acc.rev.likes", n, "%1")),
       r.audience === "nobody" ? null : one(down, r.nays ?? 0, (n) => plural("acc.rev.dislikes", n, "%1")),
-      // counting them would say which friend looked
-      r.audience === "friends" ? h("span", { class: "rev__n" }, t("acc.rev.noViews")) : null,
     );
   };
 
@@ -144,7 +143,7 @@ export function mine(box, { api, note }) {
         "div",
         { class: "card__go" },
         ok,
-        act(t("acc.c.cancel"), null, () => (draw(r, li), li.querySelector("[data-edit]")?.focus())),
+        act(t("acc.c.cancel"), null, () => (draw(r, li), li.querySelector("summary")?.focus())),
       ),
     );
     form.addEventListener("submit", (e) => e.preventDefault());
@@ -156,81 +155,82 @@ export function mine(box, { api, note }) {
           Object.assign(r, { seen: undefined, nays: 0 }, got.review ?? now);
           note(t("acc.rev.saved"));
           await open();
-          box.querySelector(`[data-review="${r.id}"] [data-edit]`)?.focus();
+          box.querySelector(`[data-review="${r.id}"] summary`)?.focus();
         } catch (e) {
           noteOn(said, e.message, "bad");
         }
       }),
     );
-    li.replaceChildren(head(r, false), form);
+    li.replaceChildren(head(r), form);
     words.focus();
   }
-  const head = (r, says = true) => {
-    const one = found.get(r.project) ?? { site: "Modrinth" };
-    return h(
-      "div",
-      { class: "rev__top" },
-      h("span", { class: "recs__pic" }, one.icon ? pic(one.icon) : h("b", { "aria-hidden": "true" }, nameOf(r)[0])),
-      h(
-        "div",
-        {},
-        h("h3", {}, one.href ? h("a", { href: one.href, target: "_blank", rel: "noopener noreferrer" }, nameOf(r)) : nameOf(r)),
-        h("small", {}, facts(played(r.minutes), r.version && t("acc.rev.version", r.version), ago(r.changed || r.at))),
-      ),
-      // while it is changed, the buttons below say it
-      says
-        ? h(
-            "span",
-            { class: `rev__said${r.answer > 1 ? "" : " is-no"}` },
-            icon(r.answer > 1 ? up : down),
-            r.answer > 1 ? t("acc.rev.yes") : t("acc.rev.no"),
-          )
-        : null,
-    );
+  const head = (r, ...ways) => {
+    const one = found.get(r.project) ?? { site: "Modrinth" },
+      el = reviewTop(one, r, played(r.minutes), ago(r.changed || r.at), r.version && t("acc.rev.version", r.version));
+    el.append(...ways);
+    return el;
   };
-  function draw(r, li) {
-    const edit = act(t("acc.c.edit"), pencil, () => changing(r, li), "btn btn--sm btn--ghost", t("acc.c.editIt", nameOf(r)));
-    edit.dataset.edit = "";
-    li.replaceChildren(
-      head(r),
-      r.words ? h("p", { class: "rev__words", dir: "auto" }, r.words) : null,
-      r.tags?.length ? h("p", { class: "rev__fits" }, facts(r.tags.map((key) => TAGS[key]))) : null,
-      r.hidden ? h("p", { class: "cur__warn" }, t("acc.rev.hidden")) : null,
-      r.reply
-        ? h("blockquote", { class: "rev__reply", dir: "auto" }, h("small", {}, t("acc.rev.reply", ago(r.reply.at))), r.reply.words)
-        : null,
+  /** Changing and deleting it, behind the three dots. */
+  function ways(r, li) {
+    const item = (label, run, cls) => {
+      const b = h("button", { type: "button", class: cls }, label);
+      b.addEventListener(
+        "click",
+        hold(b, async () => {
+          menu.open = false;
+          await run();
+        }),
+      );
+      return b;
+    };
+    const menu = h(
+      "details",
+      { class: "more" },
+      h("summary", { class: "btn btn--icon btn--ghost", "aria-label": t("acc.c.moreFor", nameOf(r)) }, icon(more)),
       h(
         "div",
-        { class: "rev__foot" },
-        impressions(r),
-        h(
-          "div",
-          { class: "rev__acts" },
-          h("small", {}, r.audience === "everyone" ? t("acc.rev.forEveryone") : r.audience === "friends" ? t("acc.rev.forFriends") : ""),
-          edit,
-          act(
-            t("acc.c.delete"),
-            gone,
-            async () => {
-              const sure = await ask({
-                title: t("acc.rev.deleteAsk", nameOf(r)),
-                body: t("acc.rev.deleteBody"),
-                yes: t("acc.c.delete"),
-                danger: true,
-                act: () => api(`/reviews/${r.id}`, { method: "DELETE" }),
-              });
-              if (!sure) return;
-              note(t("acc.rev.deleted"));
-              await open();
-              box.querySelector("h2")?.focus({ preventScroll: true });
-            },
-            "btn btn--sm btn--ghost",
-            t("acc.c.deleteIt", nameOf(r)),
-          ),
+        { class: "more__menu" },
+        item(t("acc.c.edit"), () => changing(r, li)),
+        item(
+          t("acc.c.delete"),
+          async () => {
+            const sure = await ask({
+              title: t("acc.rev.deleteAsk", nameOf(r)),
+              body: t("acc.rev.deleteBody"),
+              yes: t("acc.c.delete"),
+              danger: true,
+              back: menu.firstChild,
+              act: () => api(`/reviews/${r.id}`, { method: "DELETE" }),
+            });
+            if (!sure) return;
+            note(t("acc.rev.deleted"));
+            await open();
+            box.querySelector("h2")?.focus({ preventScroll: true });
+          },
+          "is-danger",
         ),
       ),
     );
-    for (const kid of [...li.childNodes]) if (kid.nodeType === 3) kid.remove();
+    return menu;
+  }
+  function draw(r, li) {
+    li.replaceChildren(
+      ...[
+        head(r, ways(r, li)),
+        r.words ? h("p", { class: "rev__words", dir: "auto" }, r.words) : null,
+        r.tags?.length ? h("p", { class: "rev__fits" }, facts(r.tags.map((key) => TAGS[key]))) : null,
+        r.hidden ? h("p", { class: "cur__warn" }, t("acc.rev.hidden")) : null,
+        r.reply
+          ? h("blockquote", { class: "rev__reply", dir: "auto" }, h("small", {}, t("acc.rev.reply", ago(r.reply.at))), r.reply.words)
+          : null,
+        h(
+          "div",
+          { class: "rev__foot" },
+          impressions(r),
+          h("small", {}, r.audience === "everyone" ? t("acc.rev.forEveryone") : r.audience === "friends" ? t("acc.rev.forFriends") : ""),
+        ),
+      ].filter(Boolean),
+    );
   }
   async function open() {
     const my = ++turn;
@@ -249,23 +249,18 @@ export function mine(box, { api, note }) {
     const sum = (key) => all.reduce((n, r) => n + (r[key] ?? 0), 0),
       seen = sum("seen"),
       liked = sum("helpful");
+    const cards = h("div", { class: "revs__all" });
     box.replaceChildren(
-      top(
-        h(
-          "p",
-          { class: "part__by" },
-          facts(plural("acc.rev.n", all.length), seen && plural("acc.rev.views", seen), liked && plural("acc.rev.likes", liked)),
-        ),
-      ),
-      h(
-        "ul",
-        { class: "revs__all" },
-        ...all.map((r) => {
-          const li = h("li", { class: "rev", "data-review": r.id });
-          draw(r, li);
-          return li;
-        }),
-      ),
+      top(sumOf(all), h("p", { class: "part__by" }, facts(seen && plural("acc.rev.views", seen), liked && plural("acc.rev.likes", liked)))),
+      cards,
+    );
+    inColumns(
+      cards,
+      all.map((r) => {
+        const li = h("li", { class: "rev box", "data-review": r.id });
+        draw(r, li);
+        return li;
+      }),
     );
   }
   return { open };

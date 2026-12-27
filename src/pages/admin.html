@@ -20,12 +20,13 @@ needs: accounts
 <a href="#discover" data-tab="discover">{{icon compass}}<span>{{t.adm.tab.discover}}</span><small></small></a>
 <a href="#statistics" data-tab="statistics">{{icon bar-chart-3}}<span>{{t.adm.tab.statistics}}</span><small></small></a>
 <a href="#service" data-tab="service">{{icon activity}}<span>{{t.adm.tab.service}}</span><small></small></a>
+<a href="#roadmap" data-tab="roadmap">{{icon kanban}}<span>{{t.adm.tab.roadmap}}</span><small></small></a>
 <div class="adm__foot"><a class="adm__me" href="/account" data-mine></a><details class="adm__lang"><summary>{{icon globe}}{{t.lang.label}}</summary>{{langs}}</details></div>
 </nav>
 </div>
 <div class="adm__main">
 <header class="adm__top"><div class="adm__title"><span class="adm__face" data-face></span><h1 data-title tabindex="-1">{{t.adm.name}}</h1></div>
-<div class="adm__tools" data-tools><form class="find find--all" role="search" data-find>{{icon search}}<input class="field" name="q" type="search" maxlength="36" placeholder="{{t.adm.find}}" aria-label="{{t.adm.findLong}}" autocomplete="off" spellcheck="false"></form><span class="stamp" data-stamp role="status"></span><button class="btn btn--sm" type="button" data-refresh>{{icon refresh-cw}}{{t.adm.refresh}}</button></div></header>
+<div class="adm__tools" data-tools><form class="find find--all" role="search" data-find>{{icon search}}<input class="field" name="q" type="search" maxlength="36" placeholder="{{t.adm.find}}" aria-label="{{t.adm.findLong}}" autocomplete="off" spellcheck="false"></form><span class="stamp" data-stamp role="status"></span><button class="btn btn--sm" type="button" data-refresh>{{icon refresh-cw}}<span>{{t.adm.refresh}}</span></button></div></header>
 <p class="note-line is-bad" data-note role="alert"></p>
 
 <div class="card off" data-again hidden>
@@ -57,6 +58,7 @@ needs: accounts
 <section id="statistics" data-panel="statistics" aria-label="{{t.adm.tab.statistics}}" hidden></section>
 <section id="discover" data-panel="discover" aria-label="{{t.adm.tab.discover}}" hidden></section>
 <section id="service" data-panel="service" aria-label="{{t.adm.tab.service}}" hidden></section>
+<section id="roadmap" data-panel="roadmap" aria-label="{{t.adm.tab.roadmap}}" hidden></section>
 </div>
 </div>
 </div>

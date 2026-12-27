@@ -37,6 +37,8 @@ export function ago(ms, now = Date.now()) {
 export const day = (ms) => dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "long", year: "numeric" }));
 export const clock = (ms) => new Date(ms).toLocaleString(region(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 export const count = (n) => Math.round(n).toLocaleString(region());
+/** The letter that stands for a name where there is no picture of it: its first, past any sign or emoji before it. */
+export const letterOf = (name) => name.match(/[\p{L}\p{N}]/u)?.[0] ?? [...name][0] ?? "?";
 /** Short facts beside each other, "Fabric, 12 hours, changed today", without the ones that are not there. */
 export const facts = (...list) =>
   list
@@ -88,8 +90,21 @@ export function tabKeys(tabs, pick) {
 // With `act`, saying yes runs it while the dialog stays open: the button says `busy`, and a failure is shown in
 // the dialog, so it can be tried again or cancelled. The answer is true only once `act` has gone through.
 // When it closes, the keyboard goes back to `back`, or to whatever had it, if that can still be seen.
+// `aside` is a button of its own at the other end, such as Remove, and `cls` a class for the dialog.
 let asked = 0;
-export function ask({ title, body, yes, no = t("acc.c.cancel"), danger = false, type = "", back = null, act = null, busy = "" }) {
+export function ask({
+  title,
+  body,
+  yes,
+  no = t("acc.c.cancel"),
+  danger = false,
+  type = "",
+  back = null,
+  act = null,
+  busy = "",
+  cls = "",
+  aside = null,
+}) {
   return new Promise((done) => {
     const from = document.activeElement,
       n = ++asked;
@@ -101,7 +116,7 @@ export function ask({ title, body, yes, no = t("acc.c.cancel"), danger = false, 
     const said = h("p", { class: "note-line is-bad ask__note", role: "alert" });
     const box = h(
       "dialog",
-      { class: "ask", "aria-labelledby": `ask-title-${n}`, "aria-describedby": `ask-body-${n}` },
+      { class: `ask ${cls}`, "aria-labelledby": `ask-title-${n}`, "aria-describedby": `ask-body-${n}` },
       h(
         "form",
         { method: "dialog" },
@@ -111,7 +126,7 @@ export function ask({ title, body, yes, no = t("acc.c.cancel"), danger = false, 
           h("label", { class: "ask__label", for: field.id }, ...mixed(t("acc.c.typeIt"), h("strong", { class: "as-written" }, type))),
         field,
         act && said,
-        h("div", { class: "ask__go" }, stop, go),
+        h("div", { class: "ask__go" }, aside, stop, go),
       ),
     );
     field?.addEventListener("input", () => {

@@ -5,7 +5,7 @@ import { art } from "./_badges.js";
 import { bust } from "./_figure.js";
 import { desk } from "./_admin-desk.js";
 import { nameOf } from "./_admin-badges.js";
-import { GONE, LEFT, MUTED, SUSPENDED, commas, date, empty, flow, parts, people, tag, who, written } from "./_admin-kit.js";
+import { GONE, LEFT, MUTED, SUSPENDED, commas, empty, flow, moment, parts, people, tag, who, written } from "./_admin-kit.js";
 import { plural, t } from "./_say.js";
 
 const WHYS = {
@@ -40,6 +40,7 @@ const ABOUT = {
   staff: t("adm.badge.staff"),
   years: t("adm.badge.years"),
   creator: t("adm.badge.creator", count(10_000)),
+  christmas: t("adm.badge.christmas"),
   maker: t("adm.badge.maker"),
   guide: t("adm.badge.guide"),
   bugs: t("adm.badge.bugs"),
@@ -313,7 +314,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     rest();
     swap(
       list,
-      all.length && h("p", { class: "bit__about" }, decided ? t("adm.rep.decided.about") : t("adm.rep.about")),
+      all.length > 0 && h("p", { class: "bit__about" }, decided ? t("adm.rep.decided.about") : t("adm.rep.about")),
       all.length
         ? decided
           ? cards
@@ -463,6 +464,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     if (mine !== turn) return;
     if (!all) return missing();
     meet(all.given);
+    for (const one of all.badges) meet(one.people);
     swap(
       list,
       h(
@@ -473,9 +475,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     );
   }
   function card(one, all) {
-    const given = all.given.filter((g) => g.badge === one.id),
-      has = given.filter((g) => !g.taken),
-      rule = all.rules.find((r) => r.badge === one.id),
+    const rule = all.rules.find((r) => r.badge === one.id),
       wrong = wrongLine();
     const again = () => shelf(++turn);
     const tried = (run) => async () => {
@@ -516,6 +516,8 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         }),
       ),
     );
+    // the day decides who is early; one person more or less is a matter for that person's page
+    const byDay = one.how === "rule";
     const line = (g) =>
       h(
         "li",
@@ -523,10 +525,10 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         h(
           "a",
           { class: "prow", href: `#person/${g.id}` },
-          who(g),
-          h("span", { class: "prow__side" }, g.team ? t("adm.badge.team") : t("adm.since", date(g.at))),
+          h("span", { class: "prow__main" }, who(g), g.way === "team" ? tag(t("adm.badge.team")) : null),
+          h("span", { class: "prow__side" }, moment(g)),
         ),
-        g.team || one.fixed
+        g.way === "team" || one.fixed || byDay
           ? null
           : press(
               t("adm.remove"),
@@ -535,8 +537,28 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
               { "aria-label": t("adm.badge.take.from", g.name || LEFT) },
             ),
       );
-    // the day decides who is early; one person more or less is a matter for that person's page
-    const byDay = one.how === "rule";
+    // the newest who have it came with the page; the others are read a page at a time
+    const has = new Set(one.people.map((g) => g.id)),
+      rows = h("ul", { class: "bg__list" }, one.people.map(line)),
+      latest = h("p", { class: "bit__about", role: "status" }),
+      more = press(
+        t("adm.more"),
+        tried(async () => {
+          const next = shaped(await call(`/admin/badges/${one.id}/people?from=${read}`), "people:list").people;
+          read = next.length ? read + next.length : one.total;
+          meet(next);
+          // somebody who got it meanwhile moved the others down by one
+          rows.append(...next.filter((g) => !has.has(g.id)).map(line));
+          for (const g of next) has.add(g.id);
+          tell();
+        }),
+      ),
+      tell = () => {
+        more.hidden = latest.hidden = read >= one.total;
+        latest.textContent = t("adm.badge.latest", count(has.size), count(one.total));
+      };
+    let read = one.people.length;
+    tell();
     return h(
       "section",
       { class: "bg", "aria-label": nameOf(one.id) },
@@ -547,12 +569,10 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         h("h2", {}, nameOf(one.id)),
         h("p", { class: "bit__about" }, ABOUT[one.id] ?? t("adm.badge.unknown")),
         one.how === "rule" ? everybody(one, rule, tried, wrong) : null,
-        byDay ? null : [h("div", { class: "bg__by" }, h("h3", {}, t("adm.badge.who")), one.fixed ? null : form)],
+        h("div", { class: "bg__by" }, h("h3", {}, t("adm.badge.who")), one.fixed || byDay ? null : form),
         wrong,
-        byDay ? null : has.length ? h("ul", { class: "bg__list" }, has.map(line)) : empty(t("adm.badge.nobody")),
-        !byDay && one.total > has.length
-          ? h("p", { class: "bit__about" }, t("adm.badge.latest", count(has.length), count(one.total)))
-          : null,
+        one.people.length ? rows : empty(t("adm.badge.nobody")),
+        h("div", { class: "bg__more" }, more, latest),
       ),
     );
   }

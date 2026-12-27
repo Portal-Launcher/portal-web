@@ -1,11 +1,11 @@
-source: 0a178625
+source: d47baf60
 title: Alle Abzeichen, und wie du sie bekommst
 section: Konten und Freunde
 description: Alle Abzeichen auf Portal, wofür jedes ist, welche du dir selbst holen kannst, welche nur das Portal-Team vergibt und wie du die auswählst, die in deinem Profil stehen.
 keywords: Abzeichen, Badge, Badges, Abzeichen Liste, Abzeichen bekommen, verdienen, freischalten, Früher Unterstützer, Portal-Team, Ersteller, Mitwirkender, Übersetzer, Bugjäger, Schlüsseldienst, Tester, Abzeichen zeigen, Abzeichen verbergen, Abzeichen auswählen, early supporter, staff, Kurator
 needs: accounts
 ---
-Abzeichen zeigen, was jemand gemacht hat. Man kann sie nicht kaufen und bekommt sie nicht für gespielte Stunden.
+Abzeichen zeigen, was jemand gemacht hat. Man kann sie nicht kaufen und bekommt sie nicht für gespielte Stunden. Bei jedem steht der Tag, an dem du es bekommen hast.
 
 ## Diese kannst du dir selbst holen
 

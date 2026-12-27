@@ -29,6 +29,7 @@ export function setLook(change) {
   if (l.theme === "light") el.dataset.theme = "light";
   else delete el.dataset.theme;
   el.style.setProperty("--accent", l.accent);
+  el.dataset.accent = l.accent.slice(1);
   document.querySelector('meta[name="theme-color"]').content = l.theme === "light" ? "#f3f0f8" : "#0b0911";
   try {
     localStorage.setItem("portal-look", JSON.stringify(l));

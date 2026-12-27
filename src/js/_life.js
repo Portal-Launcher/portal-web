@@ -1,6 +1,24 @@
 // How a life in Minecraft is said: hours, what somebody is known for in sizes a person can picture, first times, badges.
 // The launcher says the same things in the same words (launcher/qml/Portal/people/PeopleWords.js): change them there first.
 import { dated, plural, region, t } from "./_say.js";
+import mined from "../icons/pickaxe.svg";
+import placed from "../icons/blocks.svg";
+import crafted from "../icons/hammer.svg";
+import walked from "../icons/footprints.svg";
+import flown from "../icons/feather.svg";
+import sailed from "../icons/sailboat.svg";
+import ridden from "../icons/train-track.svg";
+import swum from "../icons/waves.svg";
+import killed from "../icons/swords.svg";
+import fished from "../icons/fish.svg";
+import bred from "../icons/heart.svg";
+import traded from "../icons/gem.svg";
+import enchanted from "../icons/sparkles.svg";
+import slept from "../icons/bed.svg";
+import jumped from "../icons/chevrons-up.svg";
+import raids from "../icons/flag.svg";
+import advancements from "../icons/trophy.svg";
+import deaths from "../icons/skull.svg";
 
 const whole = (n) => Math.round(n || 0).toLocaleString(region());
 const tenth = (n, more) => n.toLocaleString(region(), { maximumFractionDigits: 1, ...more });
@@ -20,6 +38,9 @@ export function hoursLong(seconds) {
 // Greenwich would see the day before.
 const zone = (ms) => (ms % 864e5 ? undefined : "UTC");
 export const monthOf = (ms) => new Date(ms).toLocaleDateString(region(), { month: "long", year: "numeric", timeZone: zone(ms) });
+/** The same in as few letters as the language has for it. */
+export const monthShort = (ms, year = true) =>
+  new Date(ms).toLocaleDateString(region(), { month: "short", ...(year ? { year: "numeric" } : {}), timeZone: zone(ms) });
 export const dayOf = (ms) =>
   dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric", timeZone: zone(ms) }));
 /** A day, for what is only known by the day. */
@@ -120,6 +141,43 @@ export function trait(key, n, used) {
     like: km >= 42 ? road(km, used) : "",
   };
 }
+const ICONS = {
+  mined,
+  placed,
+  crafted,
+  walked,
+  flown,
+  sailed,
+  ridden,
+  swum,
+  killed,
+  fished,
+  bred,
+  traded,
+  enchanted,
+  slept,
+  jumped,
+  raids,
+  advancements,
+  deaths,
+};
+// the counts by what they are about, as in the launcher (Compare.js)
+const GROUPS = [
+  [t("acc.pro.travel"), ["flown", "walked", "sailed", "ridden", "swum", "jumped"]],
+  [t("acc.pro.building"), ["mined", "placed", "crafted", "enchanted"]],
+  [t("acc.pro.adventure"), ["killed", "raids", "fished", "bred", "traded", "slept", "advancements", "deaths"]],
+];
+/** One player's counts as a profile writes them: [{name, counts: [{icon, number, label, like}]}]. */
+export function countsOf(stats) {
+  const used = {};
+  return GROUPS.map(([name, keys]) => ({
+    name,
+    counts: keys
+      .map((key) => ({ icon: ICONS[key], one: trait(key, stats[key] ?? 0, used) }))
+      .filter(({ one }) => one)
+      .map(({ icon, one }) => ({ icon, ...one })),
+  })).filter((group) => group.counts.length);
+}
 
 export const FIRSTS = {
   world: t("acc.c.first.world"),
@@ -134,24 +192,23 @@ export const FIRSTS = {
 };
 // Badges by the name the service gives them, in its order. Years is not given at the moment, and waits here with its model. One this page does not know yet still shows, by a plain mark.
 // The launcher says the same (launcher/qml/Portal/people/PeopleWords.js), and /help/badges has what each is for.
-const since = (when) => t("acc.c.since", when),
-  here = (when) => t("acc.c.badge.here", when);
+const since = (when) => t("acc.c.badge.unlocked", when);
 export const BADGES = {
   staff: {
     name: t("acc.c.badge.staff"),
     says: t("acc.c.badge.staffSays"),
     since: (when) => t("acc.c.badge.staffSince", when),
   },
-  early: { name: t("acc.c.badge.early"), says: t("acc.c.badge.earlySays"), since: here },
+  early: { name: t("acc.c.badge.early"), says: t("acc.c.badge.earlySays"), since },
   years: {
     name: t("acc.c.badge.years"),
     says: t("acc.c.badge.yearsSays"),
-    since: (when) => t("acc.c.badge.yearsSince", when),
+    since,
   },
   creator: {
     name: t("acc.c.badge.creator"),
     says: t("acc.c.badge.creatorSays"),
-    since: (when) => t("acc.c.badge.creatorSince", when),
+    since,
   },
   christmas: { name: t("acc.c.badge.christmas"), says: t("acc.c.badge.christmasSays"), since },
   maker: { name: t("acc.c.badge.maker"), says: t("acc.c.badge.makerSays"), since },
