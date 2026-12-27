@@ -327,7 +327,7 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4,
           // asked of your own setting: a service from before answers never says that you may comment on your own page
           off
             ? t("acc.book.off")
-            : [book.lines.length ? "" : t("acc.book.none"), book.mayWrite ? t(self ? "acc.book.bothCan" : "acc.book.youCan") : ""]
+            : [book.lines.length ? "" : t("acc.book.none"), book.mayWrite ? (self ? t("acc.book.bothCan") : t("acc.book.youCan")) : ""]
                 .filter(Boolean)
                 .join(" "),
         ),

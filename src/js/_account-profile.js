@@ -654,7 +654,7 @@ export function profiles(box, use) {
     use.title(one.name);
     if (p.shown === false) {
       // whoever wears a badge is on Portal: that their page is private is all there is to say
-      const why = t(p.badges?.length ? "acc.pro.private" : "acc.pro.noneBody"),
+      const why = p.badges?.length ? t("acc.pro.private") : t("acc.pro.noneBody"),
         looks = hasWardrobe(p);
       top.show(p, looks ? h("p", { class: "front__sub" }, why) : null);
       return places(
