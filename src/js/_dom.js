@@ -37,6 +37,8 @@ export function ago(ms, now = Date.now()) {
 export const day = (ms) => dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "long", year: "numeric" }));
 export const clock = (ms) => new Date(ms).toLocaleString(region(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 export const count = (n) => Math.round(n).toLocaleString(region());
+/** The letter that stands for a name where there is no picture of it: its first, past any sign or emoji before it. */
+export const letterOf = (name) => name.match(/[\p{L}\p{N}]/u)?.[0] ?? [...name][0] ?? "?";
 /** Short facts beside each other, "Fabric, 12 hours, changed today", without the ones that are not there. */
 export const facts = (...list) =>
   list

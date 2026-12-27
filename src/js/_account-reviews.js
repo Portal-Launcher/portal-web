@@ -4,7 +4,7 @@ import { ask, facts, failed, h, hold, icon } from "./_dom.js";
 import { mixed, plural, t } from "./_say.js";
 import { act, note as noteOn } from "./_account-kit.js";
 import { packs } from "./_packs.js";
-import { reviewTop, sumOf } from "./_account-looks.js";
+import { inColumns, reviewTop, sumOf } from "./_account-looks.js";
 import { choose } from "./_choose.js";
 import { ago, count } from "./_dom.js";
 import up from "../icons/thumbs-up.svg";
@@ -73,8 +73,6 @@ export function mine(box, { api, note }) {
         ? h("span", { class: "rev__n" }, t("acc.rev.onlyYou"))
         : one(up, r.helpful ?? 0, (n) => plural("acc.rev.likes", n, "%1")),
       r.audience === "nobody" ? null : one(down, r.nays ?? 0, (n) => plural("acc.rev.dislikes", n, "%1")),
-      // counting them would say which friend looked
-      r.audience === "friends" ? h("span", { class: "rev__n" }, t("acc.rev.noViews")) : null,
     );
   };
 
@@ -251,17 +249,18 @@ export function mine(box, { api, note }) {
     const sum = (key) => all.reduce((n, r) => n + (r[key] ?? 0), 0),
       seen = sum("seen"),
       liked = sum("helpful");
+    const cards = h("div", { class: "revs__all" });
     box.replaceChildren(
       top(sumOf(all), h("p", { class: "part__by" }, facts(seen && plural("acc.rev.views", seen), liked && plural("acc.rev.likes", liked)))),
-      h(
-        "ul",
-        { class: "revs__all" },
-        ...all.map((r) => {
-          const li = h("li", { class: "rev box", "data-review": r.id });
-          draw(r, li);
-          return li;
-        }),
-      ),
+      cards,
+    );
+    inColumns(
+      cards,
+      all.map((r) => {
+        const li = h("li", { class: "rev box", "data-review": r.id });
+        draw(r, li);
+        return li;
+      }),
     );
   }
   return { open };

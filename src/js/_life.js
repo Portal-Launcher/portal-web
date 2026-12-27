@@ -38,6 +38,9 @@ export function hoursLong(seconds) {
 // Greenwich would see the day before.
 const zone = (ms) => (ms % 864e5 ? undefined : "UTC");
 export const monthOf = (ms) => new Date(ms).toLocaleDateString(region(), { month: "long", year: "numeric", timeZone: zone(ms) });
+/** The same in as few letters as the language has for it. */
+export const monthShort = (ms, year = true) =>
+  new Date(ms).toLocaleDateString(region(), { month: "short", ...(year ? { year: "numeric" } : {}), timeZone: zone(ms) });
 export const dayOf = (ms) =>
   dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric", timeZone: zone(ms) }));
 /** A day, for what is only known by the day. */

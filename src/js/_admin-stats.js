@@ -22,7 +22,6 @@ import {
   aside,
   crowdIs,
   enough,
-  eachStarts,
   empty,
   facts,
   flow,
@@ -160,7 +159,7 @@ export function statistics({ call, box, title, figures }) {
           choose(
             t("adm.stats.whose"),
             [
-              [false, t("adm.stats.players")],
+              [false, t("adm.stats.noTeam")],
               [true, t("adm.stats.everyone")],
             ],
             figures.everyone(),
@@ -170,16 +169,7 @@ export function statistics({ call, box, title, figures }) {
             },
           ),
         );
-      // whose days these are: see _admin-figures.js
-      const theirs = page in { features: 1, crashes: 1, games: 1 },
-        over = range(f.from, f.to);
-      note.textContent = flow(
-        theirs ? t("adm.stats.spanOwn", over) : t("adm.stats.span", over),
-        !theirs && eachStarts(),
-        f.before && plural("adm.stats.compared", f.n),
-        t("adm.stats.since"),
-        f.s.team && (f.s.team.counted ? t("adm.stats.withTeam") : t("adm.stats.withoutTeam", count(f.s.team.people))),
-      );
+      note.textContent = flow(t("adm.stats.span", range(f.from, f.to)), f.before && plural("adm.stats.compared", f.n));
       main.replaceChildren(...made.flat().filter(Boolean));
     } catch (e) {
       if (mine === turn && !main.children.length) main.replaceChildren(empty(t("adm.stats.unread")));

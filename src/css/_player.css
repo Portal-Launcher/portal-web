@@ -54,7 +54,12 @@
 .front__go { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; } .front__go:empty { display: none; }
 .front__go .btn:not(.btn--primary) { background: rgb(8 6 14 / .62); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); } .front__go .btn:not(.btn--primary):hover { background: rgb(38 30 58 / .88); } .front__go .more__menu { left: 0; right: auto; min-width: 210px; }
 .front__face { display: none; }
-@media (max-width: 1040px) { .front__say { width: min(100%, 620px); } .front__words { max-width: 54cqw; } }
+@media (min-width: 641px) and (max-width: 1100px) {
+  /* less room: the words keep to their half, dark enough to read, and the player stands as large as the other half lets them */
+  .front__back::after { background: linear-gradient(90deg, rgb(8 6 14 / .9), rgb(8 6 14 / .74) 50%, rgb(8 6 14 / .18) 80%, rgb(8 6 14 / 0) 92%), linear-gradient(0deg, rgb(8 6 14 / .6), rgb(8 6 14 / 0) 46%); }
+  .front__say, .front__name, .front__words, .facts { max-width: 52cqw; } .front h1 { font-size: clamp(36px, calc(88cqw / var(--n)), 72px); }
+  .front__wrap > .fig { top: auto; right: 0; width: min(45cqw, 440px); height: min(calc(100% + 24px), 56cqw); }
+}
 /* past the first page: the same picture as a low strip, their head beside their name */
 .is-low .front__wrap { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; min-height: 124px; padding: 0 22px; }
 .is-low .front__back::after { background: linear-gradient(90deg, rgb(8 6 14 / .84), rgb(8 6 14 / .56) 60%, rgb(8 6 14 / .3)); }

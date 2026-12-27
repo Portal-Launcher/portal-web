@@ -147,7 +147,12 @@ export function person({ call, box, title, meet, known, mine, changed, log, badg
     const now = new Date().getFullYear(),
       year = Number(asked) || now,
       view = Object.hasOwn(PARTS, part_) ? part_ : "account";
-    if (!fresh && stands?.key === `${id} ${year}`) return stands.show(view);
+    // on the way back to somebody the heading was another page's meanwhile
+    const heading = () => title(u.name, true, h("a", { class: "adm__up", href: "#people" }, icon(back), t("adm.tab.people")));
+    if (!fresh && stands?.key === `${id} ${year}`) {
+      heading();
+      return stands.show(view);
+    }
     const round = ++turn;
     stands = null;
     title(t("adm.tab.person"));
@@ -157,7 +162,7 @@ export function person({ call, box, title, meet, known, mine, changed, log, badg
     if (round !== turn) return;
     if (!got) return void box.replaceChildren(empty(t("adm.person.nobody")));
     u = got;
-    title(u.name, true, h("a", { class: "adm__up", href: "#people" }, icon(back), t("adm.tab.people")));
+    heading();
     looked(u);
     const about = h("p", { class: "pban__about" }),
       badged = h("span", { class: "pban__marks" }),

@@ -56,7 +56,7 @@ function names(s, rows, x, W, y) {
     const { label } = rows[i],
       end = x(i) > W - 24,
       right = x(i) + (end ? 0 : wide(label) / 2);
-    if (right + 4 > free) continue;
+    if (right + 10 > free) continue;
     free = right - wide(label);
     s.append(text(x(i), y, label, end ? "end" : "middle"));
   }

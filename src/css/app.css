@@ -3,6 +3,8 @@
 @keyframes spin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; border-top-color: var(--line-strong); } }
 .field { width: 100%; height: 42px; padding: 0 14px; border-radius: var(--r); background: var(--sunken); border: 0; box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); outline: 0; transition: box-shadow var(--fast) var(--ease); }
+select.field { appearance: none; padding-right: 38px; background-image: linear-gradient(45deg, transparent 42%, var(--muted) 43% 57%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--muted) 43% 57%, transparent 58%); background-position: right 20px center, right 14px center; background-size: 6px 6px; background-repeat: no-repeat; }
+:root[dir="rtl"] select.field { background-position: left 14px center, left 20px center; }
 .field::placeholder { color: var(--dim); }
 .field:focus-visible { box-shadow: inset 0 0 0 2px var(--ring); outline: 0; border-radius: var(--r); }
 .btn--danger { color: var(--danger); }
@@ -117,7 +119,7 @@
 /* ---- statistics ---- */
 .yeartabs { display: inline-flex; gap: 2px; padding: 4px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border-radius: 10px; }
 .yeartabs button { height: 34px; padding: 0 14px; border-radius: var(--r-sm); color: var(--muted); font: 500 14px/1 var(--mono); transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
-.yeartabs button:hover { color: var(--text); } .yeartabs [aria-pressed="true"] { background: var(--accent-wash); color: var(--accent-text); }
+.yeartabs button:hover { color: var(--text); } .yeartabs [aria-pressed="true"] { background: var(--accent-wash); color: var(--text); }
 .heroes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .hero-n { background: var(--surface); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); padding: 22px 24px 24px; min-width: 0; }
 .hero-n dt { color: var(--muted); font-size: 14.5px; display: flex; align-items: center; gap: 8px; } .hero-n dt .icon { width: 16px; height: 16px; color: var(--dim); }

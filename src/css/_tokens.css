@@ -14,7 +14,8 @@
   --text: #f4f0fb; --read: #d3cae3; --muted: #b1a6ca; --dim: #8d81ab;
   --line: rgb(199 173 255 / .09); --line-strong: rgb(199 173 255 / .2);
   --accent-ink: #150a24;
-  --accent-hover: color-mix(in oklab, var(--accent), #fff 14%); --accent-pressed: color-mix(in oklab, var(--accent), #000 8%);
+  /* the filled button: Theme.primary, deep enough for white words on it, and darker while it is pointed at and pressed */
+  --btn: #9645ea; --btn-ink: #fff; --btn-hover: #8a3fd7; --btn-pressed: #7b39c0;
   /* a filled mark that has to be told from the surface it is on: a chart's cells and bars, a switch that is on */
   --mark: var(--accent);
   --accent-text: color-mix(in oklab, var(--accent), #fff 16%); --accent-wash: color-mix(in srgb, var(--accent) 14%, transparent); --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);

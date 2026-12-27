@@ -2,7 +2,7 @@
 // Until the picture arrives, and for good if it cannot, the first letter of their name, as they write it.
 // It is cut out of the skin the service knows (_skins.js). For anybody else the picture comes from mc-heads.net, which is
 // told the player's Minecraft ID and nothing else.
-import { h } from "./_dom.js";
+import { h, letterOf } from "./_dom.js";
 import { idOf, pictureAt, TEXTURES, wornBy } from "./_skins.js";
 
 export const HEADS = "https://mc-heads.net/avatar/";
@@ -42,7 +42,7 @@ export function face(person, size = "", { eager = false } = {}) {
     box = h(
       "span",
       { class: `face${size ? ` face--${size}` : ""}`, "aria-hidden": "true" },
-      h("span", { class: "face__letter" }, name[0] ?? "?"),
+      h("span", { class: "face__letter" }, letterOf(name)),
     ),
     id = idOf(person?.id);
   if (!id) return box;

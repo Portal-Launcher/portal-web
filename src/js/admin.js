@@ -20,7 +20,7 @@ import { people } from "./_admin-people.js";
 import { person } from "./_admin-person.js";
 import { service } from "./_admin-service.js";
 import { statistics } from "./_admin-stats.js";
-import { today } from "./_admin-today.js";
+import { here, today } from "./_admin-today.js";
 import { at as page, region, t } from "./_say.js";
 import { shelf } from "./_shelf.js";
 
@@ -63,7 +63,8 @@ async function begin() {
   open = true;
   if (!wrong) {
     go();
-    return void tell();
+    tell();
+    return void counts();
   }
   if (DOOR.includes(wrong.code)) return atDoor();
   if (wrong.code === "sign_in_again") return again();
@@ -197,6 +198,13 @@ async function tell() {
     b = $('[data-tab="service"] small');
   b.textContent = words;
   b.classList.toggle("is-bad", bad);
+}
+// the other numbers in the menu, for whoever starts somewhere else than on Today, which reads them anyway
+function counts() {
+  if (at[0] === "today") return;
+  const quiet = () => {};
+  if (at[0] !== "people") here(call).then((got) => badge("people", got.total, t("adm.menu.online")), quiet);
+  for (const read of waits) read().catch(quiet);
 }
 // The people this page has been told of, by Minecraft ID, so a line of the log can say whom it is about without
 // asking the service (asking would be a search, and a search is written down).

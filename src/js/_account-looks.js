@@ -1,7 +1,7 @@
 // What makes a profile somebody's own place: the skins they wore, their capes and earlier names, the comments, and what
 // they recommend. Wearing one of those skins and commenting happen in Portal itself; this page shows both.
-import { ask, count, facts, h, hold, icon } from "./_dom.js";
-import { dated, mixed, plural, region, t } from "./_say.js";
+import { ask, count, facts, h, hold, icon, letterOf } from "./_dom.js";
+import { mixed, plural, t } from "./_say.js";
 import { capeSays } from "./_capes.js";
 import { choose } from "./_choose.js";
 import { CAPES, bust, savePicture, stand } from "./_figure.js";
@@ -10,7 +10,7 @@ import { packs as lookUp, pic } from "./_packs.js";
 import up from "../icons/thumbs-up.svg";
 import down from "../icons/thumbs-down.svg";
 import turn from "../icons/refresh-cw.svg";
-import { dayAgo, dayOf, hoursLong, monthOf } from "./_life.js";
+import { dayAgo, dayOf, hoursLong, monthOf, monthShort } from "./_life.js";
 
 const WHY = [
   ["rude", t("acc.why.rude")],
@@ -42,20 +42,15 @@ const press = (label, run, cls = "btn btn--sm") => {
 };
 
 // ---- the wardrobe ----
-/** When they wore it, as exactly as the service says it to this reader. */
-export function worn(skin, rough) {
+/** When they wore it, by the month and as the launcher says it: a row of skins is read at a glance. */
+export function worn(skin) {
   if (!skin.from) return t("acc.skin.earlier");
-  // the year only where it is not this one: a row of skins is read at a glance
-  const year = (ms) => new Date(ms).getFullYear() !== new Date().getFullYear(),
-    say = (ms) =>
-      rough
-        ? monthOf(ms)
-        : year(skin.from)
-          ? dayOf(ms)
-          : dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", timeZone: "UTC" })),
-    [from, until] = [say(skin.from), skin.until ? say(skin.until) : ""];
-  if (!until) return t("acc.c.since", from);
-  return from === until ? (rough ? t("acc.skin.in", from) : from) : t("acc.skin.fromTo", from, until);
+  if (!skin.until) return t("acc.c.since", monthShort(skin.from));
+  if (monthOf(skin.from) === monthOf(skin.until)) return monthOf(skin.until);
+  const until = new Date(skin.until).getUTCFullYear(),
+    same = new Date(skin.from).getUTCFullYear() === until;
+  // the year once where it is the same, and not at all while it is this one
+  return t("acc.skin.fromTo", monthShort(skin.from, !same), monthShort(skin.until, !same || until !== new Date().getFullYear()));
 }
 const POSES = [
   ["stand", t("acc.stage.stand")],
@@ -68,9 +63,7 @@ const POSES = [
  * it is, `as`: seen as somebody else.
  */
 export function wardrobe(p, { self, as = "", person, keep, behind, api, note, id }) {
-  // strangers get the month of a skin, not the day
-  const rough = as === "everyone" || (!self && p.relation === "none"),
-    fig = h("div", { class: "stage__fig fig" }),
+  const fig = h("div", { class: "stage__fig fig" }),
     said = h("div", { class: "stage__on", role: "status" }),
     place = h("div", { class: "stage__place" }),
     figure = stand(fig, person, 1, { whole: true }),
@@ -176,7 +169,7 @@ export function wardrobe(p, { self, as = "", person, keep, behind, api, note, id
     h("span", {}, now ? t("acc.skin.now") : when, off(skin) ? h("small", {}, t("acc.skin.onlyYou")) : null),
   ];
   const looks = (p.skins ?? []).map((skin, i) => {
-    const one = { skin, when: worn(skin, rough), now: i === 0 && !!skin.from && !skin.until };
+    const one = { skin, when: worn(skin), now: i === 0 && !!skin.from && !skin.until };
     if (one.now) now0 = one;
     return button("look", one, one.now ? t("acc.skin.putNow") : t("acc.skin.put", one.when), ...lookIn(one));
   });
@@ -289,7 +282,7 @@ export function guestbook(p, { self, as = "", api, note, id, fresh = 0, few = 4,
               ? press(t("acc.c.delete"), async () => show(await api(`/people/${id}/guests/${line.id}`, { method: "DELETE" })), "book__act")
               : null,
             // your own comment is yours to delete, not to report. Nobody reports Portal's own staff
-            (self || !line.mayRemove) && !isStaff(line.by)
+            (self ? line.by.id !== id : !line.mayRemove) && !isStaff(line.by)
               ? press(
                   t("acc.c.report"),
                   async () => {
@@ -423,7 +416,7 @@ export const reviewTop = (one, r, ...said) =>
   h(
     "div",
     { class: "rev__top" },
-    h("span", { class: "recs__pic" }, one.icon ? pic(one.icon) : h("b", { "aria-hidden": "true" }, (one.title ?? one.site)[0])),
+    h("span", { class: "recs__pic" }, one.icon ? pic(one.icon) : h("b", { "aria-hidden": "true" }, letterOf(one.title ?? one.site))),
     h(
       "div",
       {},
@@ -445,16 +438,39 @@ export const reviewTop = (one, r, ...said) =>
       ),
     ),
   );
+/** Cards in two columns, each filled on its own, so no short one leaves a hole under it. In one where there is no room for two. */
+export function inColumns(box, cards) {
+  const size = (li) => 5 + Math.ceil(li.textContent.length / 60);
+  let now = 0;
+  const lay = (n) => {
+    if (n === now) return;
+    now = n;
+    const had = box.contains(document.activeElement) ? document.activeElement : null,
+      lists = Array.from({ length: n }, () => h("ul", {})),
+      full = lists.map(() => 0);
+    for (const li of cards) {
+      const at = full.indexOf(Math.min(...full));
+      lists[at].append(li);
+      full[at] += size(li);
+    }
+    box.replaceChildren(...lists);
+    had?.focus({ preventScroll: true });
+  };
+  const fits = (wide) => (wide >= 700 && cards.length > 1 ? 2 : 1);
+  lay(fits(Math.min(innerWidth - 48, 1360)));
+  new ResizeObserver(([it]) => it.contentRect.width && requestAnimationFrame(() => lay(fits(it.contentRect.width)))).observe(box);
+}
 /** `few`: only what they recommend, that many at most, their own words first. `use`: { api, note } where the reader is not the writer. */
 export function reviews(all, { few = 0, onAll = null, use = null } = {}) {
   const yes = all.filter((r) => r.answer > 1),
     shown = few ? [...yes.filter((r) => r.words), ...yes.filter((r) => !r.words)].slice(0, few) : all;
   if (!shown.length) return null;
-  const box = h("ul", { class: "revs__all", "aria-busy": "true" });
+  const box = h("div", { class: "revs__all", "aria-busy": "true" });
   lookUp(shown.map((r) => r.project)).then((found) => {
     box.removeAttribute("aria-busy");
-    box.replaceChildren(
-      ...shown.map((r) => {
+    inColumns(
+      box,
+      shown.map((r) => {
         const li = h(
           "li",
           { class: `rev box${few ? " is-few" : ""}` },

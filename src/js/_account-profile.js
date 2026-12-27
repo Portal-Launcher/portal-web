@@ -286,13 +286,13 @@ export function profiles(box, use) {
                 off: yours && mine?.who?.guests === "nobody",
               });
         const names = namesOf(p, { few: 5, onAll: () => show("wardrobe", true) }),
-          right = some(...aside, names && h("div", { class: "is-names" }, names), book && h("div", { class: "is-book" }, book));
+          right = some(...aside, names && h("div", { class: "is-names" }, names));
         return some(
           ahead,
           h(
             "div",
             { class: `over${right.length ? "" : " is-one"}` },
-            h("div", { class: "over__main" }, some(...main, empty, recommends)),
+            h("div", { class: "over__main" }, some(...main, empty, recommends, book && h("div", { class: "is-book" }, book))),
             right.length ? h("div", { class: "over__side" }, right) : null,
           ),
         );
@@ -369,7 +369,7 @@ export function profiles(box, use) {
       );
       const at = list.querySelector("[aria-current]");
       if (had) at?.focus({ preventScroll: true });
-      if (at && list.scrollWidth > list.clientWidth) list.scrollLeft = at.offsetLeft - 24;
+      if (at && list.scrollWidth > list.clientWidth) list.scrollLeft = at.offsetLeft - 56;
     };
     const wanted = open,
       mark = h("div", { class: "places__mark" });
@@ -600,7 +600,7 @@ export function profiles(box, use) {
     here = "edit";
     const my = ++turn;
     clear();
-    const top = banner(me),
+    const top = banner(me, home("#profile", t("acc.c.yourProfile"))),
       body = h("div", { class: "wrap pro__body" }, h("p", { class: "empty" }, t("acc.pro.getting")));
     top.card.classList.add("front--edit");
     box.replaceChildren(top.el, body);

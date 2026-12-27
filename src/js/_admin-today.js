@@ -127,6 +127,11 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     release = h("section", { class: "bit release", hidden: true }),
     fresh = h("section", { class: "bit", hidden: true }),
     done = h("section", { class: "bit", hidden: true });
+  // the room the numbers and both lists will take is kept until they are there, so nothing under them jumps
+  const wait = (part, name) => part.append(h("h2", {}, name));
+  wait(needs, t("adm.todo.title"));
+  wait(around, t("adm.crowd.label"));
+  for (const part of [needs, around, month]) part.classList.add("is-soon");
   box.append(saying, h("div", { class: "today" }, strip, needs, around), month, h("div", { class: "thirds" }, release, fresh, done));
   let asked = 0,
     stood = "";
@@ -154,6 +159,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
       .join();
     if (all === stood && around.children.length) return;
     stood = all;
+    around.classList.remove("is-soon");
     swap(
       around,
       h("h2", {}, t("adm.crowd.label")),
@@ -187,20 +193,24 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     );
   }
 
+  const cell = (name, when, value, more) =>
+    h(
+      "li",
+      {},
+      h("span", { class: "stats4__name" }, name),
+      h("small", {}, when ?? ""),
+      h("strong", {}, value ?? UNKNOWN),
+      more ? h("span", { class: "stats4__more" }, more) : null,
+    );
+  for (const name of [t("adm.today.opened"), t("adm.today.new"), t("adm.today.games"), t("adm.today.crashed")])
+    strip.append(cell(name, "\u00a0", "\u00a0", "\u00a0"));
+
   /* Four numbers, each with the days it is about. A day that is not over is never held against a whole one: beside it
      stands what the same weekday came to, from the last four of them, and nothing while there are fewer. */
   async function numbers() {
     const quiet = (p) => p.catch(() => null),
       [d, f] = await Promise.all([quiet(figures.daily(62)), quiet(figures.span(7))]);
     if (f) crowdIs(f.now.activeMonth);
-    const cell = (name, value, more) =>
-      h(
-        "li",
-        {},
-        h("span", { class: "stats4__name" }, name),
-        h("strong", {}, value ?? UNKNOWN),
-        more ? h("span", { class: "stats4__more" }, more) : null,
-      );
     const of = (metric) => new Map((d?.days ?? []).filter((r) => r.metric === metric).map((r) => [r.day, r.n])),
       day = (back) => iso(Date.now() - back * DAY),
       active = of("active"),
@@ -228,18 +238,26 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
       strip,
       cell(
         // the day the numbers go by begins at midnight UTC, which is another time on most clocks
-        t("adm.today.opened", clockOnly(new Date().setUTCHours(0, 0, 0, 0))),
+        t("adm.today.opened"),
+        t("adm.today.since", clockOnly(new Date().setUTCHours(0, 0, 0, 0))),
         d && count(active.get(day(0)) ?? 0),
         usual != null && t("adm.today.usual", count(usual)),
       ),
-      cell(t("adm.today.new"), d && count(news), d && against(moved(news, before), change(moved(news, before), count(before)))),
       cell(
-        f ? t("adm.today.games", span) : t("adm.col.games"),
+        t("adm.today.new"),
+        t("adm.today.week"),
+        d && count(news),
+        d && against(moved(news, before), change(moved(news, before), count(before))),
+      ),
+      cell(
+        t("adm.today.games"),
+        span,
         f && count(games),
         gamesWere != null && against(moved(games, gamesWere), change(moved(games, gamesWere), count(gamesWere))),
       ),
       cell(
-        f ? t("adm.today.crashed", span) : t("adm.release.crashedShort"),
+        t("adm.today.crashed"),
+        span,
         f && (c.of ? share(c.n, c.of) : t("adm.release.none")),
         c?.of >= 50 && cWas?.of >= 50
           ? against(
@@ -277,6 +295,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
     else if (agent && s) for (const r of losing(s, agent.off)) list.push([lost(rated(r), gameName(r.key), reach(s)), "#service", SWITCHES]);
     if (door?.on && door.keys.length === 1) list.push([t("adm.todo.passkey"), "#service/passkeys", t("adm.todo.passkey.go")]);
     if (!trouble) list.push([t("adm.todo.unread"), "#service", t("adm.todo.unread.go")]);
+    needs.classList.remove("is-soon");
     swap(
       needs,
       h("h2", {}, t("adm.todo.title")),
@@ -409,6 +428,7 @@ export function today({ call, box, swap, title, figures, waits, badge, health, l
       before = list.slice(0, 30),
       a = sum(full, "n"),
       b = sum(before, "n");
+    month.classList.remove("is-soon");
     month.replaceChildren(
       h("h2", {}, t("adm.month.title")),
       h(
