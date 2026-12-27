@@ -14,6 +14,21 @@ export const idOf = (id) => {
     .toLowerCase();
   return ID.test(clean) ? clean : "";
 };
+/** A picture from somebody else's host. One that is not there after `most` milliseconds counts as one that cannot be had. */
+export const pictureAt = (src, most = 7000) =>
+  new Promise((ok, no) => {
+    const img = new Image(),
+      late = setTimeout(() => {
+        img.onload = img.onerror = null;
+        img.src = "";
+        no(new Error("late"));
+      }, most);
+    img.crossOrigin = "anonymous";
+    img.referrerPolicy = "no-referrer";
+    img.onload = () => (clearTimeout(late), ok(img));
+    img.onerror = () => (clearTimeout(late), no(new Error("none")));
+    img.src = src;
+  });
 const known = new Map();
 let waiting = null;
 function ask() {

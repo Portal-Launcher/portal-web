@@ -54,3 +54,20 @@ test("no skin, one that is no picture's name and a service that does not know th
   answer = (ids) => ({ [ids[0]]: { hash: HASH, slim: false } });
   assert.deepEqual(await wornBy({ id: id(912) }), { hash: HASH, slim: false }, "what failed is asked again");
 });
+
+test("a picture that never comes counts as one that cannot be had, so nobody stays an empty square", async () => {
+  const { pictureAt } = await import("../src/js/_skins.js");
+  let how;
+  globalThis.Image = class {
+    set src(at) {
+      if (at) setTimeout(() => (how === "comes" ? this.onload?.() : how === "gone" ? this.onerror?.() : null), 1);
+    }
+  };
+  how = "comes";
+  assert.ok(await pictureAt("https://textures.minecraft.net/texture/x", 40));
+  how = "gone";
+  await assert.rejects(pictureAt("https://textures.minecraft.net/texture/x", 40), /none/);
+  how = "hangs";
+  await assert.rejects(pictureAt("https://textures.minecraft.net/texture/x", 40), /late/);
+  delete globalThis.Image;
+});

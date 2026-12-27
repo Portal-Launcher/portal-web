@@ -6,7 +6,7 @@
 import { h } from "./_dom.js";
 import { box, move, mul, rot } from "./_model.js";
 import { t } from "./_say.js";
-import { HASH, idOf, TEXTURES as CAPES, wornBy } from "./_skins.js";
+import { HASH, idOf, pictureAt as load, TEXTURES as CAPES, wornBy } from "./_skins.js";
 
 export const SKINS = "https://mc-heads.net/skin/";
 export { CAPES };
@@ -26,15 +26,18 @@ const FACES = [
 ];
 
 // ---- the graphics card, once for the page ----
-let gl, prog, at, parts, tried;
+let gl,
+  prog,
+  at,
+  parts,
+  tried = 0;
 function card() {
-  if (gl || tried) return gl;
-  tried = true;
-  const canvas = document.createElement("canvas");
-  gl = canvas.getContext("webgl", { alpha: true, antialias: true, powerPreference: "low-power" });
-  if (!gl) return null;
-  // dropped by the card: the next picture starts over
-  canvas.addEventListener("webglcontextlost", () => ((gl = null), (tried = false)), { once: true });
+  // a phone takes the card back from a page nobody looks at: the next picture starts over, a few times
+  if (gl?.isContextLost()) gl = null;
+  if (gl || tried > 4) return gl;
+  tried++;
+  gl = document.createElement("canvas").getContext("webgl", { alpha: true, antialias: true, powerPreference: "low-power" });
+  if (!gl || gl.isContextLost()) return (gl = null);
   prog = gl.createProgram();
   for (const [type, text] of [
     [gl.VERTEX_SHADER, VS],
@@ -95,15 +98,6 @@ function card() {
 }
 
 // ---- skins ----
-const load = (src) =>
-  new Promise((ok, no) => {
-    const i = new Image();
-    i.crossOrigin = "anonymous";
-    i.referrerPolicy = "no-referrer";
-    i.onload = () => ok(i);
-    i.onerror = no;
-    i.src = src;
-  });
 const PLAIN = { key: [180, 108, 255], fill: [122, 96, 190] };
 /** A sheet of today's shape, whatever shape the picture has: one from before 2014 has one arm and one leg for both sides. */
 function sheetOf(img) {
@@ -173,6 +167,9 @@ function lights(px) {
   return { key: key?.c ?? PLAIN.key, fill: fill?.c ?? key?.c ?? PLAIN.fill };
 }
 const skins = new Map();
+/** Somebody in plain violet: until their skin is there, and in its place when it cannot be had. */
+let plainOne;
+const plain = () => (plainOne ??= { ...sheetOf(null), missing: true });
 export function skinOf(id) {
   const clean = idOf(id);
   if (!skins.has(clean))
@@ -181,7 +178,7 @@ export function skinOf(id) {
       wornBy({ id: clean })
         .then(async (worn) => ({ ...sheetOf(await load(CAPES + worn.hash)), slim: worn.slim }))
         .catch(() => (clean ? load(SKINS + clean).then(sheetOf) : Promise.reject()))
-        .catch(() => (skins.delete(clean), sheetOf(null))),
+        .catch(() => (skins.delete(clean), clean ? plain() : sheetOf(null))),
     );
   return skins.get(clean);
 }
@@ -193,10 +190,27 @@ export function skinAt(hash, slim) {
       key,
       (HASH.test(hash) ? load(CAPES + hash) : Promise.reject()).then(
         (img) => ({ ...sheetOf(img), ...(slim == null ? {} : { slim: !!slim }) }),
-        () => (skins.delete(key), sheetOf(null)),
+        () => (skins.delete(key), HASH.test(hash) ? plain() : sheetOf(null)),
       ),
     );
   return skins.get(key);
+}
+const AGAIN = [6_000, 30_000, 120_000];
+/**
+ * Has `wear` put the skin that `from` gets on whoever stands in `el`, and the plain one after `soon` milliseconds without
+ * it, so nobody is an empty square. One that could not be had is asked for again while they are on the page.
+ */
+function dress(el, from, wear, soon) {
+  let came = false,
+    asks = 0;
+  const ask = async () => {
+    const skin = await from();
+    came = true;
+    wear(skin);
+    if (skin.missing && asks < AGAIN.length) setTimeout(() => el.isConnected && ask(), AGAIN[asks++]);
+  };
+  ask();
+  setTimeout(() => came || wear(plain()), soon);
 }
 /** Saves the picture of a skin as it is, under that name. */
 export async function savePicture(hash, name) {
@@ -269,6 +283,27 @@ function paint(skin, me, { tall, wide, cy, side = 1, cape = null }, s) {
   g.drawImage(c, 0, 0, W, H, 0, 0, W, H);
   return true;
 }
+/** Head and shoulders from the front, flat: for a page that gets no graphics card to draw with. */
+function flat({ sheet, slim }, me) {
+  const g = me.getContext("2d"),
+    u = me.width / 14,
+    left = me.width / 2 - 4 * u,
+    neck = me.height * 0.72,
+    arm = slim ? 3 : 4;
+  g.clearRect(0, 0, me.width, me.height);
+  g.imageSmoothingEnabled = false;
+  for (const [x, y, w, t, to, down] of [
+    [44, 20, arm, 12, -arm, 0],
+    [36, 52, arm, 12, 8, 0],
+    [20, 20, 8, 12, 0, 0],
+    [44, 36, arm, 12, -arm, 0],
+    [52, 52, arm, 12, 8, 0],
+    [20, 36, 8, 12, 0, 0],
+    [8, 8, 8, 8, 0, -8],
+    [40, 8, 8, 8, 0, -8],
+  ])
+    g.drawImage(sheet, x, y, w, t, left + to * u, neck + down * u, w * u, t * u);
+}
 const glow = (el, skin) => {
   el.style.setProperty("--key", `rgb(${skin.key})`);
   el.style.setProperty("--fill", `rgb(${skin.fill})`);
@@ -290,15 +325,24 @@ export async function still(id, W, H, side = -1) {
 export function bust(person, cls = "") {
   const canvas = h("canvas", { class: "bust__me" }),
     out = h("span", { class: `bust ${cls}`, "aria-hidden": "true" }, canvas);
-  (person?.skin ? skinAt(person.skin, person.slim) : skinOf(person?.id)).then((skin) => {
-    glow(out, skin);
-    const draw = () => {
-      if (!canvas.clientWidth) return;
-      fit(canvas);
-      if (paint(skin, canvas, { tall: 17, wide: 17, cy: 24.6 }, rest(1))) out.classList.add("is-there");
-    };
-    new ResizeObserver(draw).observe(canvas);
-  });
+  let skin;
+  const draw = () => {
+    if (!skin || !canvas.clientWidth) return;
+    fit(canvas);
+    if (!paint(skin, canvas, { tall: 17, wide: 17, cy: 24.6 }, rest(1))) flat(skin, canvas);
+    out.classList.add("is-there");
+  };
+  dress(
+    out,
+    () => (person?.skin ? skinAt(person.skin, person.slim) : skinOf(person?.id)),
+    (got) => {
+      skin = got;
+      glow(out, skin);
+      draw();
+    },
+    400,
+  );
+  new ResizeObserver(draw).observe(canvas);
   return out;
 }
 
@@ -361,13 +405,18 @@ export function stand(out, person, side = -1, { whole = false } = {}) {
   const wake = () => {
     raf ||= requestAnimationFrame(draw);
   };
-  skinOf(person.id).then((got) => {
-    if (gone || tries) return;
-    skin = got;
-    glow(out, skin);
-    last = performance.now();
-    wake();
-  });
+  dress(
+    me,
+    () => skinOf(person.id),
+    (got) => {
+      if (gone || tries) return;
+      skin = got;
+      glow(out, skin);
+      last = performance.now();
+      wake();
+    },
+    1500,
+  );
   const size = new ResizeObserver(wake);
   size.observe(me);
   // where they look
