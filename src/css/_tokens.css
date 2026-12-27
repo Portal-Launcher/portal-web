@@ -14,7 +14,7 @@
   --text: #f4f0fb; --read: #d3cae3; --muted: #b1a6ca; --dim: #8d81ab;
   --line: rgb(199 173 255 / .09); --line-strong: rgb(199 173 255 / .2);
   --accent-ink: #150a24;
-  /* the filled button: Theme.primary, deep enough for white words on it, and darker while it is pointed at and pressed */
+  /* the filled button: Theme.button, deep enough for white words on it, and darker while it is pointed at and pressed */
   --btn: #9645ea; --btn-ink: #fff; --btn-hover: #8a3fd7; --btn-pressed: #7b39c0;
   /* a filled mark that has to be told from the surface it is on: a chart's cells and bars, a switch that is on */
   --mark: var(--accent);
@@ -32,6 +32,13 @@
   --gutter: clamp(20px, 4.4vw, 72px); --wrap: 1360px;
   --bar: 60px;
 }
+/* the same for the accents a visitor picks: one that would no longer be itself that deep keeps its colour and the dark words */
+:root[data-accent="ff7fa8"] { --btn: #ff7fa8; --btn-ink: #150a24; --btn-hover: #ff99b9; --btn-pressed: #e06f93; }
+:root[data-accent="ff9a57"] { --btn: #ff9a57; --btn-ink: #150a24; --btn-hover: #ffa971; --btn-pressed: #e0874c; }
+:root[data-accent="f2c14e"] { --btn: #f2c14e; --btn-ink: #150a24; --btn-hover: #ffcf5d; --btn-pressed: #d4a944; }
+:root[data-accent="49d6bd"] { --btn: #49d6bd; --btn-ink: #150a24; --btn-hover: #50ebd0; --btn-pressed: #40bca6; }
+:root[data-accent="5ccbf5"] { --btn: #5ccbf5; --btn-ink: #150a24; --btn-hover: #6ed7ff; --btn-pressed: #51b2d7; }
+:root[data-accent="8198ff"] { --btn: #4563ea; --btn-ink: #fff; --btn-hover: #3f5bd7; --btn-pressed: #3951c0; }
 :root[data-theme="light"] {
   color-scheme: light;
   --sunken: #e9e4f1; --window: #f3f0f8; --surface: #fff; --raised: #fff; --hover: #e7e0f1; --pressed: #dbd1ea; --obsidian: #0c0a13;
