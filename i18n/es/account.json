@@ -343,6 +343,7 @@
   "acc.pro.nFollowers.many": "%1 seguidores",
   "acc.pro.nFollowers.other": "%1 seguidores",
   "acc.pro.joined": "En Portal desde %1",
+  "acc.pro.number": "Número de perfil %1",
   "acc.pro.channel": "Este es el título del canal. Otros pueden usar el mismo.",
   "acc.pro.verified": "Verificado en %1",
   "acc.pro.hoursByYear": "Horas por año",

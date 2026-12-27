@@ -317,6 +317,7 @@
   "acc.pro.nFollowers.one": "%1 follower",
   "acc.pro.nFollowers.other": "%1 followers",
   "acc.pro.joined": "On Portal since %1",
+  "acc.pro.number": "Profile number %1",
   "acc.pro.channel": "This is the channel's title. Others can use the same one.",
   "acc.pro.verified": "Verified on %1",
   "acc.pro.hoursByYear": "Hours by year",

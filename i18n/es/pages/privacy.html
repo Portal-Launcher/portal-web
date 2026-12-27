@@ -1,6 +1,6 @@
-source: 4713d3a1
+source: 438c8bfd
 title: Privacidad
-changed: 2026-12-26
+changed: 2026-12-27
 keywords: cookies, rastreo, telemetría, analíticas, datos, datos personales, rgpd, gdpr, borrar mis datos, eliminar mis datos, exportar datos, dirección ip, quién puede ver, privacidad portal launcher
 description: Qué guardan sobre ti Portal Launcher y este sitio web, por qué lo necesitan, quién puede verlo y cómo descargarlo o eliminarlo todo.
 css: pages
@@ -9,14 +9,14 @@ css: pages
 <div class="wrap page-head">
 <h1 class="display display--m">Privacidad</h1>
 <p class="lead">Qué se guarda sobre ti, por qué, y cómo deshacerte de ello. En palabras sencillas, y todo.</p>
-<p class="legal__date">Última modificación: 26 de diciembre de 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Todos los cambios de esta página</a></p>
+<p class="legal__date">Última modificación: 27 de diciembre de 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Todos los cambios de esta página</a></p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>La versión corta</h2>
 <ul>
 <li>Sin anuncios, sin rastreadores, y no se vende ni se comparte nada con anunciantes.</li>
 {{^accounts}}<li>El launcher no tiene telemetría. No informa de lo que haces.</li>
-<li>Este sitio web no usa analíticas, y no pone ninguna cookie salvo que elijas un idioma.</li>{{/accounts}}
+<li>Este sitio web cuenta las visitas sin cookies, y no pone ninguna salvo que elijas un idioma.</li>{{/accounts}}
 {{#accounts}}<li>El launcher funciona sin una cuenta de Portal. Con una, Portal guarda solo lo que necesitan las funciones que usas, que se enumeran más abajo.</li>
 <li>Las estadísticas de juego se guardan con tu cuenta hasta que las desactives. Tú y yo podemos verlas, y tus amigos ven un resumen en tu perfil, salvo que elijas otra cosa.</li>
 {{#release.asksHelp}}<li>Lo que ayuda a mejorar Portal, como los cierres inesperados y qué tipo de PC tienes, {{^release.helpsFromStart}}solo se envía después de que digas que sí.{{/release.helpsFromStart}}{{#release.helpsFromStart}}se envía hasta que lo desactives, durante la configuración inicial o más tarde.{{/release.helpsFromStart}}</li>
@@ -29,7 +29,7 @@ css: pages
 <p>Para preguntar sobre cualquier cosa de esta página, o sobre lo que se guarda sobre ti, escribe a <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Para informar de un problema de seguridad, escribe a la misma dirección o usa la página privada <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> de GitHub.</p>
 
 <h2>Este sitio web</h2>
-<p>El sitio son páginas sencillas. Sus fuentes, imágenes y sonidos se sirven desde el propio sitio, así que nadie salvo su proveedor de alojamiento sabe que estuviste aquí. No usa analíticas.</p>
+<p>El sitio son páginas sencillas. Sus fuentes, imágenes y sonidos se sirven desde el propio sitio, así que nadie salvo su proveedor de alojamiento sabe que estuviste aquí. Vercel, su alojamiento, cuenta las visitas para mí sin cookies: qué página se abrió, desde qué sitio llegaste, dónde estás aproximadamente, y tu navegador, tu sistema y el tipo de dispositivo. Las cuentas, el inicio de sesión y las invitaciones no se cuentan.</p>
 {{#accounts}}<p>Una excepción, en las páginas para una persona con la sesión iniciada: los jugadores se muestran con su cabeza de Minecraft o con su skin. Portal sabe qué skin es, y tu navegador obtiene la imagen, igual que las de las capas, de <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>, que es del propio Mojang. Si Portal no conoce la skin de un jugador o esa imagen no llega, tu navegador se la pide a <a class="link" href="https://mc-heads.net">mc-heads.net</a> con el ID de Minecraft del jugador. En la página de inicio sales tú en la imagen, y tu skin llega de la misma forma. En un perfil, tu navegador también le pide a <a class="link" href="https://modrinth.com">Modrinth</a> los nombres y las imágenes de los packs que aparecen en él. Cada uno de ellos ve tu dirección IP y qué se le pidió y, en el caso de una skin, también qué sitio web la pide.</p>{{/accounts}}
 <p>Tu navegador puede guardar unas pocas notas pequeñas para el sitio, en tu propio dispositivo:</p>
 <ul>
@@ -56,6 +56,7 @@ css: pages
 <thead><tr><th>Qué se guarda</th><th>Por qué</th></tr></thead>
 <tbody>
 <tr><td>Tu ID y tu nombre de Minecraft</td><td>Para que tus amigos puedan encontrarte, y para que la cuenta sea tuya en cualquier PC.</td></tr>
+<tr><td>El número de tu perfil</td><td>Está en la dirección de tu perfil. Las cuentas se numeran en el orden en que se crearon. El número sigue siendo el mismo si cambias de nombre, y nadie más lo recibe nunca.</td></tr>
 <tr><td>Cuándo se creó la cuenta y cuándo se usó por última vez</td><td>Para contar cuántas cuentas están en uso. Portal no elimina cuentas por no usarse.</td></tr>
 <tr><td>Un aviso diario</td><td>Una vez al día, el launcher dice en qué sistema operativo y con qué versión de Portal funciona. Portal lo suma a los totales del día, que no llevan nombres.</td></tr>
 <tr><td>Si la cuenta está suspendida</td><td>Para dejar fuera a una cuenta suspendida.</td></tr>

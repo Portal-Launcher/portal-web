@@ -137,7 +137,15 @@ Only real quotes, with a link to where each was said. The build stops on one wit
 | portallauncher.com/blog | Articles and blog posts |
 | portallauncher.com/dc | The Get Portal button on players' Discord status |
 
-The site runs no analytics script. Instead `api/go.mjs` sends the visitor on to the home page and tells Portal's account service which link was used, which keeps a count by link and day and nothing about who clicked. The counts are on the admin page's Stats tab, under Where visitors came from. Link previews and crawlers aren't counted.
+Vercel Web Analytics counts visits to the real site, without cookies. `build.mjs` leaves its script off every page with `index: no`, such as accounts, sign-in and invites, whose addresses can say who somebody is. For the short links, `api/go.mjs` sends the visitor on to the home page and tells Portal's account service which link was used, which keeps a count by link and day and nothing about who clicked. The counts are on the admin page's Stats tab, under Where visitors came from. Link previews and crawlers aren't counted.
+
+## Profiles
+
+Somebody's profile is at `portallauncher.com/<number>/<name>`, such as `/18/Robin`. The number says who it is and never changes; the name is there to be read. `/18`, `/18/any-name`, `/user/18` and `/user/18/Robin` all lead to the same person, and the page puts the name they have now in the address. The numbers come from the accounts service (`portal-api`, "Every account has a number"). So no page, language or short link here may be called a number, or `user`. `/404` is the one page that is: it goes on to `/404/-`, which is whoever has that number.
+
+`vercel.json` sends these addresses to `api/person.mjs`. It asks the service whether somebody has the number, answers 404 with the "not found" page when nobody does, and otherwise sends the account page in the visitor's language. Who it is, only the page itself learns, once the visitor is signed in, as at `/player/<id>`. That older address works for ever: it opens the profile, and goes on to the number when the profile says one. A player without a Portal account, and a profile that is closed to whoever looks, stay there.
+
+These pages are `noindex`, so neither they nor the names on them are in the sitemap or in link previews. `npm run demo` answers these addresses as well, with the demo's people.
 
 ## Invite links
 

@@ -1,6 +1,7 @@
 import * as sound from "./_sound.js";
 import { $, $$ } from "./_dom.js";
 import { t, at } from "./_say.js";
+import { numberIn } from "./_number.js";
 import "./_glide.js";
 
 // tells the first script that this one arrived; without it, that script shows everything it had hidden for arrivals.
@@ -233,8 +234,13 @@ if (asked.has("lang")) {
   asked.delete("lang");
   history.replaceState(history.state, "", location.pathname + (asked.size ? "?" + asked : "") + location.hash);
 }
-// A heading has the same id in every language, so switching keeps the place on the page.
-for (const a of $$(".langs a, .bar__langs a")) a.addEventListener("click", () => location.hash && (a.hash = location.hash));
+// A heading has the same id in every language, so switching keeps the place on the page. A profile has one address in all
+// of them, and the choice alone goes with it.
+for (const a of $$(".langs a, .bar__langs a"))
+  a.addEventListener("click", () => {
+    if (numberIn(location.pathname)) a.pathname = location.pathname;
+    if (location.hash) a.hash = location.hash;
+  });
 // The list in the bar is a disclosure (details), which works with no script at all. With one, it also closes the way
 // a menu does: on Escape, which gives the keyboard back to its button, on a press anywhere else, and once the
 // keyboard has moved on past it.

@@ -369,6 +369,7 @@
   "acc.pro.nFollowers.many": "%1 подписчиков",
   "acc.pro.nFollowers.other": "%1 подписчика",
   "acc.pro.joined": "Регистрация в Portal: %1",
+  "acc.pro.number": "Номер профиля: %1",
   "acc.pro.channel": "Это название канала. Такое же может быть и у других.",
   "acc.pro.verified": "Подтверждено на %1",
   "acc.pro.hoursByYear": "Часы по годам",

@@ -39,6 +39,8 @@ import { copyLink, share } from "./_account-share.js";
 import { known as learnt, learn, poster } from "./_poster.js";
 import { SCENES, hoursIn, hoursLong, hoursOf, monthOf } from "./_life.js";
 import { behind, keyOf } from "./_scenes.js";
+import { inside, put } from "./_account-where.js";
+import { numberIn, profileAt } from "./_number.js";
 
 const wrap = (...kids) => h("div", { class: "wrap" }, ...kids);
 const some = (...kids) => kids.flat().filter(Boolean);
@@ -219,7 +221,7 @@ export function profiles(box, use) {
   // ---- the places of a profile ----
   /**
    * One thing at a time: who they are first, and what they wore, played and wrote each a press away. The address says which
-   * is open, so it can be sent to somebody. `person`: whose it is, `u`: who looks, `base`: the address of the page itself,
+   * is open, so it can be sent to somebody. `p`: whose it is, `u`: who looks, `base`: the address of the page itself,
    * `open`: the place, `front()`: what the first one shows, `strip`: what stands under the picture, `line`: a word about it all.
    */
   function places(top, p, u, { base, open, front, strip, line = null }) {
@@ -318,7 +320,7 @@ export function profiles(box, use) {
       room.replaceChildren(...kept[to]);
       menu();
       if (!pressed) return;
-      history.replaceState(null, "", to === "overview" ? base : `${base}/${to}`);
+      put(inside(base, to));
       // far down one place, the next is read from its start
       if (bar.classList.contains("is-stuck")) bar.nextElementSibling.scrollIntoView({ block: "start" });
     };
@@ -328,7 +330,7 @@ export function profiles(box, use) {
       bar.hidden = all.length < 2;
       list.replaceChildren(
         ...all.map(([key, label]) => {
-          const a = h("a", { href: key === "overview" ? base : `${base}/${key}`, "aria-current": key === open ? "page" : null }, label);
+          const a = h("a", { href: inside(base, key), "aria-current": key === open ? "page" : null }, label);
           a.addEventListener("click", (e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
             e.preventDefault();
@@ -377,7 +379,7 @@ export function profiles(box, use) {
   /** Your page as others see it, one press from it. */
   const placeNow = () => {
     const [name, a, b] = location.hash.slice(1).split("/"),
-      at = name === "as" ? b : a;
+      at = numberIn(location.pathname) ? name : name === "as" ? b : a;
     return at ? `/${at}` : "";
   };
   function views(as) {
@@ -489,9 +491,12 @@ export function profiles(box, use) {
     const start = yours && !p.hours ? await year() : null;
     if (my !== turn) return;
     if (yours) now();
+    // opened at its number, with whatever name behind it: the page stays there, and says the name you have now
+    const base = as ? `#as/${as}` : numberIn(location.pathname) ? profileAt(me) : "#profile";
+    if (!base.startsWith("#")) put(inside(base, place));
     const u = { self: true, as, compare: yours ? () => versus() : null };
     places(top, whole, u, {
-      base: as ? `#as/${as}` : "#profile",
+      base,
       open: place,
       line,
       strip: strip(numbers(p, yours ? { hours: "#profile/stats", friends: "#friends", followers: "#friends/followers" } : {}), ...go),
@@ -630,31 +635,56 @@ export function profiles(box, use) {
     const s = use.social() ?? {};
     return [...(s.friends ?? []), ...(s.incoming ?? []), ...(s.outgoing ?? [])].find((f) => f.id === id);
   };
-  async function person(id, place = "overview") {
+  /** Whoever has this number, whatever name stands behind it in the address. */
+  async function numbered(number, place) {
+    here = "number";
+    const my = ++turn,
+      plain = (...kids) => box.replaceChildren(h("div", { class: "wrap pro__plain" }, ...kids));
+    clear();
+    // nobody's figure or name is shown until it is known whose they are
+    plain(h("p", { class: "empty" }, t("acc.pro.gettingTheirs")));
+    let p;
+    try {
+      p = (await api(`/people/number/${number}`)).profile;
+    } catch (e) {
+      if (my !== turn) return;
+      if (e.status !== 404) return plain(failed(e, () => numbered(number, place)));
+      use.title(t("lost.title"));
+      return plain(nothing(t("lost.title"), t("acc.err.notPlayer")));
+    }
+    if (my === turn) await person(p.id, place, { number: Number(number), p });
+  }
+  /** `number`: the one their page was opened by, and `p` what the service said then. */
+  async function person(id, place = "overview", { number, p } = {}) {
     here = id;
     const my = ++turn,
       close = nearOf(id),
       up = () => home("#friends", t("acc.c.part.friends"));
     clear();
-    const waiting = banner({ id, name: close?.name ?? "" }, up());
-    box.replaceChildren(waiting.el, strip(null), wrap(h("p", { class: "empty" }, t("acc.pro.gettingTheirs"))));
-    let p;
-    try {
-      p = (await api(`/people/${id}`)).profile;
-    } catch (e) {
-      if (my === turn) box.replaceChildren(waiting.el, strip(null), wrap(failed(e, () => person(id, place))));
-      return;
+    if (!p) {
+      const waiting = banner({ id, name: close?.name ?? "" }, up());
+      box.replaceChildren(waiting.el, strip(null), wrap(h("p", { class: "empty" }, t("acc.pro.gettingTheirs"))));
+      try {
+        p = (await api(`/people/${id}`)).profile;
+      } catch (e) {
+        if (my === turn) box.replaceChildren(waiting.el, strip(null), wrap(failed(e, () => person(id, place, { number }))));
+        return;
+      }
+      if (my !== turn) return;
+      clear();
     }
-    if (my !== turn) return;
-    clear();
-    const one = { id, name: p.name ?? close?.name ?? t("acc.c.aPlayer") },
+    // Their page is at its number, however it was opened. One that is closed does not say its number, and stays where it is.
+    number = p.number ?? number;
+    const base = Number.isInteger(number) ? profileAt({ number, name: p.name ?? close?.name }) : `#person/${id}`;
+    if (!base.startsWith("#")) put(inside(base, place));
+    const one = { id, number, name: p.name ?? close?.name ?? t("acc.c.aPlayer") },
       top = banner(one, up()),
       friend = p.relation === "friend" || (p.shown === false && close?.friendsSince != null),
       wrong = h("p", { class: "front__note", role: "alert" });
     use.title(one.name);
     if (p.shown === false) {
       // whoever wears a badge is on Portal: that their page is private is all there is to say
-      const why = t(p.badges?.length ? "acc.pro.private" : "acc.pro.noneBody"),
+      const why = p.badges?.length ? t("acc.pro.private") : t("acc.pro.noneBody"),
         looks = hasWardrobe(p);
       top.show(p, looks ? h("p", { class: "front__sub" }, why) : null);
       return places(
@@ -662,7 +692,7 @@ export function profiles(box, use) {
         { ...p, name: one.name, relation: "none" },
         { self: false, id, shut: true },
         {
-          base: `#person/${id}`,
+          base,
           open: place,
           strip: strip(numbers(p), menu(one, friend, null)),
           front: () => ({ main: [nothing(p.badges?.length ? t("acc.pro.bare") : t("acc.pro.none"), why)], aside: some(badges(p)) }),
@@ -678,7 +708,7 @@ export function profiles(box, use) {
           wrong.textContent = "";
           try {
             await run();
-            await person(id, place);
+            await person(id, place, { number });
           } catch (e) {
             wrong.textContent = e.message;
           }
@@ -726,7 +756,7 @@ export function profiles(box, use) {
         () => {},
       );
     places(top, whole, u, {
-      base: `#person/${id}`,
+      base,
       open: place,
       strip: strip(
         numbers(p),
@@ -789,9 +819,11 @@ export function profiles(box, use) {
         { class: "more__menu" },
         item(t("acc.pro.copy"), async () => {
           top.closest("details").open = false;
-          await copyLink(one.id, use.note);
+          await copyLink(one, use.note);
         }),
-        friend ? item(t("acc.friends.remove"), async () => (await use.remove(one, top)) && person(one.id)) : null,
+        friend
+          ? item(t("acc.friends.remove"), async () => (await use.remove(one, top)) && person(one.id, undefined, { number: one.number }))
+          : null,
         p && wrote(p) && !isStaff(p) ? item(t("acc.pro.report"), () => report(one, p, top)) : null,
         item(t("acc.friends.block"), async () => (await use.block(one, top)) && (location.hash = "#friends")),
       ),
@@ -827,6 +859,7 @@ export function profiles(box, use) {
       return mine;
     },
     person,
+    numbered,
     compare,
     /** nothing is shown any more: whoever stood there goes */
     leave() {

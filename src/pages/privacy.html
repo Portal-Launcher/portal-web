@@ -1,5 +1,5 @@
 title: Privacy
-changed: 2026-12-26
+changed: 2026-12-27
 keywords: cookies, tracking, telemetry, analytics, data, personal data, gdpr, delete my data, export, ip address, who can see
 description: What Portal Launcher and this website store about you, why they need it, who can see it, and how to download or delete all of it.
 css: pages
@@ -7,14 +7,14 @@ css: pages
 <div class="wrap page-head">
 <h1 class="display display--m">Privacy</h1>
 <p class="lead">What is stored about you, why, and how to get rid of it. In plain words, and all of it.</p>
-<p class="legal__date">Last changed December 26, 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Every change to this page</a></p>
+<p class="legal__date">Last changed December 27, 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Every change to this page</a></p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>The short version</h2>
 <ul>
 <li>No ads, no trackers, and nothing is sold or shared with advertisers.</li>
 {{^accounts}}<li>The launcher has no telemetry. It does not report what you do.</li>
-<li>This website runs no analytics, and sets no cookies unless you choose a language.</li>{{/accounts}}
+<li>This website counts visits without cookies, and sets none unless you choose a language.</li>{{/accounts}}
 {{#accounts}}<li>The launcher works without a Portal account. With one, Portal stores only what the features you use need, listed below.</li>
 <li>Play statistics are kept with your account until you turn them off. You and I can see them, and your friends see a summary on your profile, unless you choose otherwise.</li>
 {{#release.asksHelp}}<li>What helps make Portal better, such as crashes and what kind of PC you have, {{^release.helpsFromStart}}is sent only after you say yes.{{/release.helpsFromStart}}{{#release.helpsFromStart}}is sent unless you turn it off, during setup or later.{{/release.helpsFromStart}}</li>
@@ -26,7 +26,7 @@ css: pages
 <p>To ask about anything on this page, or about what is stored about you, write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. To report a security problem, write to the same address or use GitHub's private <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> page.</p>
 
 <h2>This website</h2>
-<p>The site is plain pages. Its fonts, pictures and sounds are served from the site itself, so nobody but its host learns that you were here. It runs no analytics.</p>
+<p>The site is plain pages. Its fonts, pictures and sounds are served from the site itself, so nobody but its host learns that you were here. Vercel, its host, counts visits for me without cookies: which page was opened, which site you came from, roughly where you are, and your browser, system and kind of device. Accounts, sign-in and invites are not counted.</p>
 {{#accounts}}<p>One exception, on the pages for a signed-in person: players are shown with their Minecraft head or in their skin. Portal knows which skin that is, and your browser gets its picture, like the pictures of capes, from Mojang's own <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>. When Portal does not know a player's skin, or that picture does not come, your browser asks <a class="link" href="https://mc-heads.net">mc-heads.net</a> for it by the player's Minecraft ID. On the home page you stand in the picture yourself, and your skin comes the same way. On a profile, your browser also asks <a class="link" href="https://modrinth.com">Modrinth</a> for the names and pictures of the packs on it. Each of them sees your IP address and what was asked for, and with a skin also which website is asking.</p>{{/accounts}}
 <p>Your browser can keep a few small notes for the site, on your own device:</p>
 <ul>
@@ -53,6 +53,7 @@ css: pages
 <thead><tr><th>What is stored</th><th>Why</th></tr></thead>
 <tbody>
 <tr><td>Your Minecraft ID and name</td><td>So friends can find you, and so the account is yours on every PC.</td></tr>
+<tr><td>Your profile's number</td><td>It is in the address of your profile. Accounts are numbered in the order they were made. The number stays the same when your name changes, and nobody else ever gets it.</td></tr>
 <tr><td>When the account was made and last used</td><td>To count how many accounts are in use. Portal does not remove accounts for being unused.</td></tr>
 <tr><td>A daily check-in</td><td>Once a day the launcher says which operating system and which Portal version it runs. Portal adds that to the day's totals, which have no names in them.</td></tr>
 <tr><td>Whether the account is suspended</td><td>To keep a suspended account out.</td></tr>

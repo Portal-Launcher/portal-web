@@ -291,6 +291,7 @@
   "acc.pro.nFriends.other": "フレンド%1人",
   "acc.pro.nFollowers.other": "フォロワー%1人",
   "acc.pro.joined": "%1からPortalを利用",
+  "acc.pro.number": "プロフィール番号 %1",
   "acc.pro.channel": "これはチャンネルのタイトルです。ほかの人も同じものを使えます。",
   "acc.pro.verified": "%1で認証済み",
   "acc.pro.hoursByYear": "年ごとの時間",

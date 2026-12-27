@@ -1,4 +1,4 @@
-import { api, hint, hinted, me, refused, shaped, signOut, unreached } from "./_api.js";
+import { afterSignIn, api, hint, hinted, me, refused, shaped, signOut, unreached } from "./_api.js";
 import { $, $$ } from "./_dom.js";
 import { microsoftSignIn, titleOf } from "./_microsoft.js";
 import { at, plural, t } from "./_say.js";
@@ -21,14 +21,7 @@ const show = (name) => {
 };
 const done = () => {
   hint("new");
-  let after = "";
-  try {
-    after = sessionStorage.getItem("portal-after") ?? "";
-    sessionStorage.removeItem("portal-after");
-  } catch {}
-  location.replace(
-    next === "/account" && /^#(person\/[0-9a-f]{32}(\/[a-z]+)?|collection\/[\w-]{1,40})$/.test(after) ? at(next) + after : at(next),
-  );
+  location.replace(afterSignIn(next));
 };
 const down = (e) => {
   $("[data-down-title]").textContent = titleOf(e);

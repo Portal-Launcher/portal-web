@@ -11,6 +11,7 @@ import { still } from "./_figure.js";
 import { packs as lookUp } from "./_packs.js";
 import { SCENES, hoursLong } from "./_life.js";
 import { VALLEY, keyOf, sceneAt } from "./_scenes.js";
+import { profileAt } from "./_number.js";
 
 const W = 1200,
   H = 630;
@@ -103,8 +104,9 @@ async function draw(p, person) {
   write(person.name, `400 ${size}px ${display}`, y - 6, "#ffffff", 60);
   return canvas;
 }
-export const copyLink = async (id, note) => {
-  await navigator.clipboard.writeText(`${location.origin}/player/${id}`);
+/** `person`: {id, name, number}. */
+export const copyLink = async (person, note) => {
+  await navigator.clipboard.writeText(location.origin + profileAt(person));
   note(t("acc.pro.copied"));
 };
 /** The picture in a dialog, to save or copy. `open()`: the profile as everybody sees it. */
@@ -126,7 +128,7 @@ export async function picture({ person, open, note, back }) {
     h(
       "div",
       { class: "ask__go" },
-      act(t("acc.share.link"), link, () => copyLink(person.id, note), "btn"),
+      act(t("acc.share.link"), link, () => copyLink(person, note), "btn"),
       globalThis.ClipboardItem
         ? act(
             t("acc.share.copy"),
@@ -170,7 +172,7 @@ export function share({ person, open, note, svg }) {
         { class: "more__menu" },
         item(t("acc.share.link"), link, async () => {
           box.open = false;
-          await copyLink(person.id, note);
+          await copyLink(person, note);
         }),
         item(t("acc.share.make"), download, async () => {
           box.open = false;

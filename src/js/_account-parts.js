@@ -4,6 +4,7 @@ import { count, facts, h, icon } from "./_dom.js";
 import { mixed, plural, t } from "./_say.js";
 import pin from "../icons/map-pin.svg";
 import since from "../icons/calendar.svg";
+import hash from "../icons/hash.svg";
 import users from "../icons/users.svg";
 import checked from "../icons/badge-check.svg";
 import { siteMark } from "./_site-marks.js";
@@ -62,6 +63,8 @@ export function about(p, more = []) {
       p.place ? line(icon(pin), before(t("acc.c.part.place")), h("span", { dir: "auto" }, p.place)) : null,
       ...more.map((text) => line(icon(users), text)),
       p.joined ? line(icon(since), t("acc.pro.joined", monthOf(p.joined))) : null,
+      // as it stands in the address, with nothing between its digits
+      Number.isInteger(p.number) ? line(icon(hash), t("acc.pro.number", p.number)) : null,
       ...linksOf(p.links).map((l) =>
         h(
           "li",
