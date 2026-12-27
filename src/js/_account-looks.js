@@ -248,6 +248,28 @@ export const namesOf = (p, { few, onAll }) =>
         p.names.length > few ? press(t("acc.c.showAll", count(p.names.length)), onAll, "link part__go") : null,
       )
     : null;
+/** Their latest skins, to look at, on the first page of a profile that shows little else. The rest is in the wardrobe. */
+export const skinsOf = (p, { few, onAll }) =>
+  p.skins?.length
+    ? part(
+        t("acc.skin.title"),
+        h(
+          "ul",
+          { class: "looks" },
+          p.skins
+            .slice(0, few)
+            .map((skin, i) =>
+              h(
+                "li",
+                { class: "look is-still" },
+                bust({ skin: skin.hash, slim: skin.slim }, "", { whole: true }),
+                h("span", {}, i === 0 && skin.from && !skin.until ? t("acc.skin.now") : worn(skin)),
+              ),
+            ),
+        ),
+        p.skins.length > few ? press(t("acc.c.showAll", count(p.skins.length)), onAll, "link part__go") : null,
+      )
+    : null;
 /** Portal's own staff, whom nobody reports. */
 export const isStaff = (who) => (who.badges ?? []).some((one) => (one.id ?? one) === "staff");
 export const hasWardrobe = (p) => !!(p.skins?.length || p.capes?.length || p.names?.length);

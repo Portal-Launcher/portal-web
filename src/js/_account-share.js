@@ -109,6 +109,11 @@ export const copyLink = async (person, note) => {
   await navigator.clipboard.writeText(location.origin + profileAt(person));
   note(t("acc.pro.copied"));
 };
+/** Their Portal ID on its own. It stands on nobody's page, only in the address, as on Steam. */
+export const copyId = async (person, note) => {
+  await navigator.clipboard.writeText(String(person.number));
+  note(t("acc.pro.idCopied"));
+};
 /** The picture in a dialog, to save or copy. `open()`: the profile as everybody sees it. */
 export async function picture({ person, open, note, back }) {
   const p = await open(),

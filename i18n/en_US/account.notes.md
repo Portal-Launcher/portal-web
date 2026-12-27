@@ -22,7 +22,8 @@ For whoever translates the words of the account, sign-in and connect pages. Most
 | `acc.friends.asked`, `acc.col.changed`, `acc.col.changedAt`, `acc.rev.reply`, `acc.set.connected`, `acc.set.usedWeb`, `acc.set.usedPc`, the `%2` of `acc.held.listsAre` | A moment: "just now", "5 minutes ago", "yesterday" or a date such as "Dec 3, 2026", written by the browser in your language. The sentence has to fit all four |
 | `acc.c.onDay` | `%1` is a date. Stands where otherwise "yesterday" or "5 days ago" does |
 | `acc.c.since`, `acc.c.badge.*Since`, `acc.pro.joined`, `acc.friends.since`, `acc.friends.newSince`, `acc.pro.friendsSince` | `%1` is a month and a year, "December 2026", as your browser writes it on its own (Russian: "декабрь 2026 г."), so choose words that need no other case, or a colon |
-| `acc.pro.number` | `%1` is the number of somebody's profile, as it stands in its address: "Profile number 18" for portallauncher.com/18. The launcher shows the same line, in the same words |
+| `acc.pro.number` | `%1` is the number of somebody's account, as it stands in the address of their profile: "Portal ID: 18" for portallauncher.com/18. It stands beside your name in Settings. The launcher calls it the same |
+| `acc.pro.lockFriendsBody`, `acc.pro.lockNobodyBody` | `%1` is the name of the player whose profile it is |
 | `acc.pro.hoursSince` | `%1` is the hours, large and bold, `%2` a month and a year |
 | `acc.pro.hoursYear` | `%2` is a year |
 | `acc.pro.hoursIn` | `%1` is the hours, large and bold, `%2` is `acc.c.sessions` with its number: "12 hours in 5 sessions" |

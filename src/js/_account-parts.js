@@ -5,7 +5,6 @@ import { mixed, plural, t } from "./_say.js";
 import pin from "../icons/map-pin.svg";
 import pad from "../icons/gamepad-2.svg";
 import portal from "../icons/hexagon.svg";
-import hash from "../icons/hash.svg";
 import users from "../icons/users.svg";
 import checked from "../icons/badge-check.svg";
 import { siteMark } from "./_site-marks.js";
@@ -59,8 +58,6 @@ export function about(p, { shut = false } = {}) {
       p.place ? line(pin, before(t("acc.c.part.place")), h("span", { dir: "auto" }, p.place)) : null,
       p.minecraft ? line(pad, t("acc.pro.playing", monthOf(p.minecraft))) : null,
       p.joined ? line(portal, t("acc.pro.joined", monthOf(p.joined))) : null,
-      // as it stands in the address, with nothing between its digits
-      Number.isInteger(p.number) ? line(hash, t("acc.pro.number", p.number)) : null,
       p.friendsSince ? line(users, t("acc.friends.since", monthOf(p.friendsSince))) : null,
       shut && n ? line(users, plural("acc.pro.nFollowers", n, count(n))) : null,
     ].filter(Boolean);

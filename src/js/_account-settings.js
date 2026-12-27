@@ -6,11 +6,25 @@ import x from "../icons/x.svg";
 import laptop from "../icons/laptop.svg";
 import globe from "../icons/globe.svg";
 import unlink from "../icons/unlink.svg";
+import copy from "../icons/copy.svg";
 import { face } from "./_face.js";
-import { act, note } from "./_account-kit.js";
+import { act, note, told } from "./_account-kit.js";
+import { copyId } from "./_account-share.js";
 
 /** `lists`: makes the friends lists the service sends fit to show. */
 export function settings(who, lists) {
+  // ---- who you are here: your Portal ID stands beside your name, and nowhere on your profile ----
+  // a service from before numbers has none to say
+  if (Number.isInteger(who.number)) {
+    const box = $("[data-myid]");
+    box.hidden = false;
+    box.replaceChildren(
+      h("strong", { class: "as-written" }, who.name),
+      h("span", {}, t("acc.pro.number", who.number)),
+      act(t("acc.pro.copyId"), copy, () => copyId(who, told)),
+    );
+  }
+
   // ---- privacy ----
   // Help make Portal better has a switch of its own wherever the service knows it: true, false, or null while nobody
   // has answered, which is off.

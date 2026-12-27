@@ -9,12 +9,14 @@ import pencil from "../icons/pencil.svg";
 import eye from "../icons/eye.svg";
 import send from "../icons/external-link.svg";
 import scale from "../icons/scale.svg";
+import lock from "../icons/lock.svg";
+import users from "../icons/users.svg";
 import { face } from "./_face.js";
 import { bust, stand } from "./_figure.js";
 import { thing } from "./_badges.js";
 import { act } from "./_account-kit.js";
 import { editor } from "./_account-edit.js";
-import { complain, guestbook, hasWardrobe, isStaff, namesOf, reviews, wardrobe } from "./_account-looks.js";
+import { complain, guestbook, hasWardrobe, isStaff, namesOf, reviews, skinsOf, wardrobe } from "./_account-looks.js";
 import {
   about,
   away,
@@ -35,7 +37,7 @@ import {
 } from "./_account-parts.js";
 import { mine as ownReviews } from "./_account-reviews.js";
 import { side } from "./_account-compare.js";
-import { copyLink, share } from "./_account-share.js";
+import { copyId, copyLink, share } from "./_account-share.js";
 import { known as learnt, learn, poster } from "./_poster.js";
 import { SCENES, hoursIn, hoursLong, hoursOf } from "./_life.js";
 import { behind, keyOf } from "./_scenes.js";
@@ -46,6 +48,16 @@ const wrap = (...kids) => h("div", { class: "wrap" }, ...kids);
 const some = (...kids) => kids.flat().filter(Boolean);
 const wordsIn = (p) => (p.words ? h("p", { class: "front__words", dir: "auto" }, p.words) : null);
 const nothing = (title, ...about) => h("div", { class: "nothing" }, h("h2", {}, title), about.length ? h("p", {}, ...about) : null);
+/** That there is more than this viewer sees, and who does see it. */
+const shutTo = (svg, title, about) =>
+  h("section", { class: "shut box" }, h("span", { class: "shut__mark" }, icon(svg)), h("div", {}, h("h2", {}, title), h("p", {}, about)));
+/** `p.rest`: who sees the rest of somebody else's profile that shows nothing they have a choice about. */
+const shutBy = (p, name) =>
+  p.rest === "friends"
+    ? shutTo(users, t("acc.pro.lockFriends"), t("acc.pro.lockFriendsBody", name))
+    : p.rest
+      ? shutTo(lock, t("acc.pro.lockNobody"), t("acc.pro.lockNobodyBody", name))
+      : null;
 /** Who is around them, and where else they are: what stands first beside what they play. */
 const around = (...kids) => (some(...kids).length ? h("div", { class: "around" }, some(...kids)) : null);
 const home = (href, words) => h("a", { class: "front__up", href }, icon(back), words);
@@ -265,7 +277,9 @@ export function profiles(box, use) {
       kept = {},
       all = [],
       made = [],
-      reads = u.self ? null : { api, note };
+      reads = u.self ? null : { api, note },
+      // of a player who is not on Portal the wardrobe is all there is, and what opens first
+      only = u.shut && !u.self && !p.rest && hasWardrobe(p);
     const recommends = h("div", { hidden: true }),
       empty = h("div", { hidden: true });
     const make = {
@@ -325,8 +339,7 @@ export function profiles(box, use) {
     };
     const there = () =>
       [
-        // of a private profile the wardrobe is all there is, and what opens first
-        !(u.shut && hasWardrobe(p)) && ["overview", t("acc.pro.overview")],
+        !only && ["overview", t("acc.pro.overview")],
         hasStats(p) && ["stats", t("acc.pro.statistics")],
         hasWardrobe(p) && ["wardrobe", t("acc.pro.wardrobe"), p.skins?.length],
         p.packs?.length && ["played", t("acc.pro.played")],
@@ -336,7 +349,7 @@ export function profiles(box, use) {
     const show = (to, pressed) => {
       if (!there().some(([k]) => k === to)) [[to]] = there();
       open = to;
-      top.low(to !== "overview" && !u.shut);
+      top.low(to !== "overview" && !only);
       // names may have been hidden in the wardrobe since
       if (to === "overview" && pressed) delete kept.overview;
       kept[to] ??= make[to]();
@@ -479,8 +492,6 @@ export function profiles(box, use) {
       p,
       goesBy(p),
       wordsIn(p),
-      // with a wardrobe there is no box to say it in: the wardrobe is all there is
-      shut && hasWardrobe(p) ? h("p", { class: "front__sub" }, t("acc.pro.shutBody")) : null,
       about(p, { shut }),
       yours && mine.wordsHidden ? h("p", { class: "front__note" }, t("acc.pro.hidden")) : null,
       yours && mine.muted ? h("p", { class: "front__note" }, t("acc.pro.muted")) : null,
@@ -502,8 +513,8 @@ export function profiles(box, use) {
         {
           base: `#as/${as}`,
           open: place,
-          front: () => ({
-            main: [nothing(as === "friend" ? t("acc.pro.shutFriends") : t("acc.pro.shutOthers"), t("acc.pro.shutBody"))],
+          front: (show) => ({
+            main: some(shutTo(eye, t("acc.pro.shutOthers"), t("acc.pro.shutBody")), skinsOf(p, { few: 5, onAll: () => show("wardrobe") })),
             aside: some(badges(p)),
           }),
         },
@@ -525,13 +536,17 @@ export function profiles(box, use) {
           got = some(plays(p, { ...u, more: all("played") }), brief(p, all("stats")));
         return {
           before: yours ? finish(p) : null,
-          main: [...got, start],
+          main: some(
+            p.rest && shutTo(eye, as === "friend" ? t("acc.pro.shutFriends") : t("acc.pro.shutOthers"), t("acc.pro.shutBody")),
+            ...got,
+            start,
+          ),
           aside: some(
             around(numbers(p, yours ? { friends: "#friends", followers: "#friends/followers" } : {}), links(p)),
             yours ? near : null,
           ),
           bare:
-            yours || got.length || hasWardrobe(p)
+            yours || got.length || hasWardrobe(p) || p.rest
               ? null
               : nothing(
                   as === "friend"
@@ -698,7 +713,7 @@ export function profiles(box, use) {
       if (my !== turn) return;
       clear();
     }
-    // Their page is at its number, however it was opened. One that is closed does not say its number, and stays where it is.
+    // Their page is at its number, however it was opened. A player who has none, since they are not on Portal, stays where they are.
     number = p.number ?? number;
     const base = Number.isInteger(number) ? profileAt({ number, name: p.name ?? close?.name }) : `#person/${id}`;
     if (!base.startsWith("#")) put(inside(base, place));
@@ -707,24 +722,6 @@ export function profiles(box, use) {
       friend = p.relation === "friend" || (p.shown === false && close?.friendsSince != null),
       wrong = h("p", { class: "front__note", role: "alert" });
     use.title(one.name);
-    if (p.shown === false) {
-      // whoever wears a badge is on Portal: that their page is private is all there is to say
-      const why = p.badges?.length ? t("acc.pro.private") : t("acc.pro.noneBody"),
-        looks = hasWardrobe(p);
-      top.show(p, looks ? h("p", { class: "front__sub" }, why) : null, about(p, { shut: true }));
-      top.ways([menu(one, friend, null)]);
-      return places(
-        top,
-        { ...p, name: one.name, relation: "none" },
-        { self: false, id, shut: true },
-        {
-          base,
-          open: place,
-          front: () => ({ main: [nothing(p.badges?.length ? t("acc.pro.bare") : t("acc.pro.none"), why)], aside: some(badges(p)) }),
-        },
-      );
-    }
-    const doing = friend && close?.state && close.state !== "offline" ? use.say(close) : null;
     const press = (label, run, cls = "btn") =>
       act(
         label,
@@ -740,6 +737,43 @@ export function profiles(box, use) {
         },
         cls,
       );
+    const asking =
+        !friend && !use.social()?.outgoing?.some((o) => o.id === id)
+          ? press(
+              t("acc.pro.askFriends"),
+              async () => {
+                await api("/friends/requests", { method: "POST", body: { name: one.name } });
+                await use.changed();
+              },
+              "btn btn--primary",
+            )
+          : null,
+      following = (may) =>
+        friend || !(p.follows || may)
+          ? null
+          : p.follows
+            ? press(t("acc.friends.unfollow"), () => api(`/follows/${id}`, { method: "DELETE" }))
+            : press(t("acc.pro.follow"), () => api(`/follows/${id}`, { method: "PUT" }));
+    if (p.shown === false) {
+      // without an account there is nobody who could have closed it
+      const why = p.rest ? null : t("acc.pro.noneBody");
+      top.show(p, why && hasWardrobe(p) ? h("p", { class: "front__sub" }, why) : null, about(p, { shut: true }), wrong);
+      top.ways(p.rest ? [asking, following(true), menu(one, friend, null)] : [menu(one, friend, null)]);
+      return places(
+        top,
+        { ...p, name: one.name, relation: "none" },
+        { self: false, id, shut: true },
+        {
+          base,
+          open: place,
+          front: (show) => ({
+            main: some(shutBy(p, one.name) ?? nothing(t("acc.pro.none"), why), skinsOf(p, { few: 5, onAll: () => show("wardrobe") })),
+            aside: some(badges(p)),
+          }),
+        },
+      );
+    }
+    const doing = friend && close?.state && close.state !== "offline" ? use.say(close) : null;
     top.show(
       p,
       goesBy(p),
@@ -755,22 +789,9 @@ export function profiles(box, use) {
       wrong,
     );
     top.ways([
-      !friend && !use.social()?.outgoing?.some((o) => o.id === id)
-        ? press(
-            t("acc.pro.askFriends"),
-            async () => {
-              await api("/friends/requests", { method: "POST", body: { name: one.name } });
-              await use.changed();
-            },
-            "btn btn--primary",
-          )
-        : null,
+      asking,
       p.comparing === "on" ? h("a", { class: "btn", href: `#compare/${id}` }, icon(scale), h("span", {}, t("acc.pro.compare"))) : null,
-      !friend && (p.follows || p.mayFollow)
-        ? p.follows
-          ? press(t("acc.friends.unfollow"), () => api(`/follows/${id}`, { method: "DELETE" }))
-          : press(t("acc.pro.follow"), () => api(`/follows/${id}`, { method: "PUT" }))
-        : null,
+      following(p.mayFollow),
       menu(one, friend, p),
     ]);
     const u = {
@@ -807,9 +828,9 @@ export function profiles(box, use) {
         const all = (to) => act(t("acc.c.seeAll"), null, () => show(to), "link"),
           got = some(plays(p, { ...u, more: all("played") }), brief(p, all("stats")));
         return {
-          main: got,
+          main: some(shutBy(p, one.name), ...got),
           aside: some(around(numbers(p), links(p)), theirs),
-          bare: got.length || hasWardrobe(p) ? null : nothing(t("acc.pro.bare")),
+          bare: got.length || hasWardrobe(p) || p.rest ? null : nothing(t("acc.pro.bare")),
         };
       },
     });
@@ -849,6 +870,12 @@ export function profiles(box, use) {
           top.closest("details").open = false;
           await copyLink(one, use.note);
         }),
+        Number.isInteger(one.number)
+          ? item(t("acc.pro.copyId"), async () => {
+              top.closest("details").open = false;
+              await copyId(one, use.note);
+            })
+          : null,
         friend
           ? item(t("acc.friends.remove"), async () => (await use.remove(one, top)) && person(one.id, undefined, { number: one.number }))
           : null,

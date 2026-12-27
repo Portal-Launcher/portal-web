@@ -1,4 +1,4 @@
-source: 9564a94c
+source: 7e420fab
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -39,7 +39,7 @@ Portal garde le nom et le numéro du compte, et rien qui permette de s’y conne
 
 ## Qui peut le voir
 
-Vos amis voient votre profil dès le début : tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas. Vos anciens noms, vos skins et vos capes sont toujours publics, quel que soit votre choix, tout comme les [badges](/help/badges) que vous affichez. Vous pouvez masquer n’importe quel nom ou skin, mais pas une cape.
+Vos amis voient votre profil dès le début : tout ce qui s’y trouve commence sur **Amis uniquement**. Pour changer cela, ouvrez les paramètres, dans Portal ou [sur ce site](/account#visibility), et cherchez **Qui voit votre profil** : tout le monde, vos amis uniquement, ou vous uniquement, pour l’ensemble d’un coup ou pour chaque partie. Seul ce que vous réglez sur tout le monde peut être vu par des personnes que vous ne connaissez pas. Vos anciens noms, vos skins et vos capes sont toujours publics, quel que soit votre choix, tout comme les [badges](/help/badges) que vous affichez, votre arrière-plan, le mois de votre arrivée sur Portal et le nombre de personnes qui vous suivent. Vous pouvez masquer n’importe quel nom ou skin, mais pas une cape.
 
 Ce que vous masquez est masqué partout : un ami ne peut le déduire ni d’une comparaison, ni d’un nombre, ni d’une liste d’amis en commun. Si vous supprimez votre compte Portal et revenez plus tard, Portal vous repose la question.
 
@@ -91,7 +91,11 @@ Vous pouvez supprimer n’importe quel commentaire de votre propre profil, et to
 
 ## Votre arrivée
 
-Votre profil peut dire depuis quand vous jouez à Minecraft et depuis quand vous êtes sur Portal. Mojang ne donne la première date à Portal que pour vous-même, quand vous êtes connecté : elle existe donc pour les personnes qui utilisent Portal et pour personne d’autre. Qui voit les deux est un seul choix, sous **Qui voit votre profil** dans les paramètres, et les personnes qui ne sont pas vos amis voient le mois et pas le jour.
+Votre profil dit depuis quand vous êtes sur Portal, et tout le monde peut le voir. Il peut aussi dire depuis quand vous jouez à Minecraft. Mojang ne donne cette date à Portal que pour vous-même, quand vous êtes connecté : elle existe donc pour les personnes qui utilisent Portal et pour personne d’autre. Vous choisissez qui la voit sous **Qui voit votre profil** dans les paramètres. Les personnes qui ne sont pas vos amis voient le mois et pas le jour.
+
+## Votre ID Portal
+
+Votre ID Portal est le numéro qui figure dans l’adresse de votre profil, par exemple `portallauncher.com/18`. Il ne change jamais, même quand votre nom change. Sur ce site, il se trouve à côté de votre nom dans les [paramètres](/account#visibility), avec un bouton pour le copier. Pour copier celui de quelqu’un d’autre, ouvrez le menu de son profil.
 
 ## Suivre quelqu’un
 
