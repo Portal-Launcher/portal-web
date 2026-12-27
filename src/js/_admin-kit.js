@@ -1,11 +1,12 @@
 // What the admin page's sections share: how a number is said, how two are compared, and the few pieces a section
 // is made of. One rule for small counts holds for the whole page: a share of fewer than 50 is written as "3 of 16",
 // and a change is only called one when it is bigger than chance alone makes.
-import { ago, count, h, loader, span } from "./_dom.js";
+import { ago, count, h, icon, loader, span } from "./_dom.js";
 import { dated, plural, region, t } from "./_say.js";
 import { marks } from "./_badges.js";
 import { bust } from "./_figure.js";
 import { face } from "./_face.js";
+import dots from "../icons/ellipsis.svg";
 
 export const DAY = 864e5;
 export const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -347,6 +348,25 @@ export const GONE = t("adm.leftAlone");
 export const empty = (text) => h("p", { class: "empty" }, text);
 export const part = (title, about, ...kids) =>
   h("section", { class: "bit" }, h("h2", {}, title), about && h("p", { class: "bit__about" }, about), ...kids);
+/** What is needed less often, behind the three dots. Closed by a click beside it and by Escape. */
+export function menu(label, ...items) {
+  const box = h(
+      "details",
+      { class: "more" },
+      h("summary", { class: "btn btn--icon btn--sm", "aria-label": label }, icon(dots)),
+      h("div", { class: "more__menu" }, ...items),
+    ),
+    beside = (e) => {
+      if (!box.contains(e.target)) box.open = false;
+    };
+  box.addEventListener("toggle", () => document[box.open ? "addEventListener" : "removeEventListener"]("click", beside));
+  box.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !box.open) return;
+    box.open = false;
+    box.firstChild.focus();
+  });
+  return box;
+}
 export const pair = (...kids) => h("div", { class: "pair" }, ...kids);
 
 export const lead = (number, unit, ...words) =>

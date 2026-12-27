@@ -1,6 +1,24 @@
 // How a life in Minecraft is said: hours, what somebody is known for in sizes a person can picture, first times, badges.
 // The launcher says the same things in the same words (launcher/qml/Portal/people/PeopleWords.js): change them there first.
 import { dated, plural, region, t } from "./_say.js";
+import mined from "../icons/pickaxe.svg";
+import placed from "../icons/blocks.svg";
+import crafted from "../icons/hammer.svg";
+import walked from "../icons/footprints.svg";
+import flown from "../icons/feather.svg";
+import sailed from "../icons/sailboat.svg";
+import ridden from "../icons/train-track.svg";
+import swum from "../icons/waves.svg";
+import killed from "../icons/swords.svg";
+import fished from "../icons/fish.svg";
+import bred from "../icons/heart.svg";
+import traded from "../icons/gem.svg";
+import enchanted from "../icons/sparkles.svg";
+import slept from "../icons/bed.svg";
+import jumped from "../icons/chevrons-up.svg";
+import raids from "../icons/flag.svg";
+import advancements from "../icons/trophy.svg";
+import deaths from "../icons/skull.svg";
 
 const whole = (n) => Math.round(n || 0).toLocaleString(region());
 const tenth = (n, more) => n.toLocaleString(region(), { maximumFractionDigits: 1, ...more });
@@ -119,6 +137,44 @@ export function trait(key, n, used) {
     label,
     like: km >= 42 ? road(km, used) : "",
   };
+}
+const ICONS = {
+  mined,
+  placed,
+  crafted,
+  walked,
+  flown,
+  sailed,
+  ridden,
+  swum,
+  killed,
+  fished,
+  bred,
+  traded,
+  enchanted,
+  slept,
+  jumped,
+  raids,
+  advancements,
+  deaths,
+};
+// the counts by what they are about, as in the launcher (Compare.js)
+const GROUPS = [
+  [t("acc.pro.travel"), "flown walked sailed ridden swum jumped"],
+  [t("acc.pro.building"), "mined placed crafted enchanted"],
+  [t("acc.pro.adventure"), "killed raids fished bred traded slept advancements deaths"],
+];
+/** One player's counts as a profile writes them: [{name, counts: [{icon, number, label, like}]}]. */
+export function countsOf(stats) {
+  const used = {};
+  return GROUPS.map(([name, keys]) => ({
+    name,
+    counts: keys
+      .split(" ")
+      .map((key) => ({ icon: ICONS[key], one: trait(key, stats[key] ?? 0, used) }))
+      .filter(({ one }) => one)
+      .map(({ icon, one }) => ({ icon, ...one })),
+  })).filter((group) => group.counts.length);
 }
 
 export const FIRSTS = {

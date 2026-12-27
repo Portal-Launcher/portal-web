@@ -100,7 +100,7 @@
 .more__menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; min-width: 190px; padding: 6px; background: var(--raised); border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line-strong), var(--shade); display: grid; }
 .more__menu button { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--r-sm); font-size: 14.5px; font-weight: 500; transition: background-color var(--fast) var(--ease); }
 .more__menu button:hover { background: var(--hover); }
-.more__menu .icon { width: 16px; height: 16px; color: var(--dim); }
+.more__menu button.is-danger { color: var(--danger); } .more__menu .icon { width: 16px; height: 16px; color: var(--dim); }
 .add { display: flex; gap: 8px; margin-top: 16px; }
 .add .field { flex: 1; min-width: 0; }
 

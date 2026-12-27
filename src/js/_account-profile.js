@@ -7,11 +7,10 @@ import back from "../icons/arrow-right.svg";
 import more from "../icons/ellipsis.svg";
 import pencil from "../icons/pencil.svg";
 import eye from "../icons/eye.svg";
-import check from "../icons/check.svg";
 import send from "../icons/external-link.svg";
 import scale from "../icons/scale.svg";
 import { face } from "./_face.js";
-import { stand } from "./_figure.js";
+import { bust, stand } from "./_figure.js";
 import { thing } from "./_badges.js";
 import { act } from "./_account-kit.js";
 import { editor } from "./_account-edit.js";
@@ -20,24 +19,25 @@ import {
   about,
   away,
   badges,
+  brief,
+  counted,
   faces,
-  firsts,
   goesBy,
-  known,
+  hasStats,
+  life,
+  links,
   numbers,
   part,
   played,
   plays,
-  timed,
   total,
   wrote,
-  years,
 } from "./_account-parts.js";
 import { mine as ownReviews } from "./_account-reviews.js";
 import { side } from "./_account-compare.js";
 import { copyLink, share } from "./_account-share.js";
 import { known as learnt, learn, poster } from "./_poster.js";
-import { SCENES, hoursIn, hoursLong, hoursOf, monthOf } from "./_life.js";
+import { SCENES, hoursIn, hoursLong, hoursOf } from "./_life.js";
 import { behind, keyOf } from "./_scenes.js";
 import { inside, put } from "./_account-where.js";
 import { numberIn, profileAt } from "./_number.js";
@@ -46,6 +46,8 @@ const wrap = (...kids) => h("div", { class: "wrap" }, ...kids);
 const some = (...kids) => kids.flat().filter(Boolean);
 const wordsIn = (p) => (p.words ? h("p", { class: "front__words", dir: "auto" }, p.words) : null);
 const nothing = (title, ...about) => h("div", { class: "nothing" }, h("h2", {}, title), about.length ? h("p", {}, ...about) : null);
+/** Who is around them, and where else they are: what stands first beside what they play. */
+const around = (...kids) => (some(...kids).length ? h("div", { class: "around" }, some(...kids)) : null);
 const home = (href, words) => h("a", { class: "front__up", href }, icon(back), words);
 
 /**
@@ -71,21 +73,26 @@ export function profiles(box, use) {
     return out;
   };
 
-  /** The picture at the top: them, in what they play. What is said over it can change while they stand there. */
+  /**
+   * The card at the top: them, in what they play. What is said over it can change while they stand there. `up`: the way
+   * back over it. Everywhere but on the first page of a profile it is low, with their head beside their name.
+   */
   function banner(person, up = null) {
     const picture = h("div", { class: "front__back" }),
       above = h("p", { class: "front__in" }),
       say = h("div", { class: "front__more" }),
+      go = h("div", { class: "front__go" }),
+      over = h("div", { class: "head__over" }, up),
       things = h("div", { class: "things" }),
       name = h("h1", { class: "as-written", tabindex: -1, style: `--n:${Math.max(7, [...person.name].length)}` }, person.name),
-      el = h(
+      card = h(
         "header",
         { class: "front night" },
         picture,
         h(
           "div",
-          { class: "wrap front__wrap" },
-          up,
+          { class: "front__wrap" },
+          bust(person, "front__face"),
           figure(person),
           h(
             "div",
@@ -93,13 +100,22 @@ export function profiles(box, use) {
             h("div", { class: "front__top" }, above, h("div", { class: "front__name" }, name, things)),
             say,
           ),
+          go,
         ),
-      );
+      ),
+      el = h("div", { class: "wrap head" }, over, card);
     let at;
     return {
       el,
+      card,
       say,
       things,
+      low: (is) => card.classList.toggle("is-low", is),
+      /** What can be done here, and who sees it: `as` stands over the card, at its right. */
+      ways(all, as = null) {
+        go.replaceChildren(...some(...all));
+        over.replaceChildren(...some(up, as));
+      },
       show(p, ...more) {
         const key = keyOf(p),
           pack = p?.packs?.find((k) => k.key === key);
@@ -107,7 +123,7 @@ export function profiles(box, use) {
         things.replaceChildren(...(p?.badges ?? []).slice(0, 5).map(thing));
         // while it is edited, what is typed stands there and stays
         if (more.length) say.replaceChildren(...some(...more));
-        el.classList.toggle("is-clear", p?.pins?.shadow === false);
+        card.classList.toggle("is-clear", p?.pins?.shadow === false);
         if (at === key) return;
         at = key;
         above.replaceChildren();
@@ -222,9 +238,9 @@ export function profiles(box, use) {
   /**
    * One thing at a time: who they are first, and what they wore, played and wrote each a press away. The address says which
    * is open, so it can be sent to somebody. `p`: whose it is, `u`: who looks, `base`: the address of the page itself,
-   * `open`: the place, `front()`: what the first one shows, `strip`: what stands under the picture, `line`: a word about it all.
+   * `open`: the place, `front()`: what the first one shows.
    */
-  function places(top, p, u, { base, open, front, strip, line = null }) {
+  function places(top, p, u, { base, open, front }) {
     const id = u.self ? me.id : u.id,
       note = use.note,
       yours = u.self && !u.as,
@@ -269,29 +285,35 @@ export function profiles(box, use) {
                 fresh: yours ? (mine?.newLines ?? 0) : 0,
                 off: yours && mine?.who?.guests === "nobody",
               });
-        const names = namesOf(p, { few: 3, onAll: () => show("wardrobe", true) }),
-          right = some(...aside, names && h("div", { class: "is-names" }, names));
+        const names = namesOf(p, { few: 5, onAll: () => show("wardrobe", true) }),
+          right = some(...aside, names && h("div", { class: "is-names" }, names), book && h("div", { class: "is-book" }, book));
         return some(
           ahead,
           h(
             "div",
             { class: `over${right.length ? "" : " is-one"}` },
-            h("div", { class: "over__main" }, some(...main, empty, recommends, book && h("div", { class: "is-book" }, book))),
+            h("div", { class: "over__main" }, some(...main, empty, recommends)),
             right.length ? h("div", { class: "over__side" }, right) : null,
           ),
         );
       },
       stats: () => {
         const go = YEAR && yours && me.prefs.stats && p.hours ? h("a", { class: "link", href: "/stats" }, t("acc.pro.seeYear")) : null;
-        const ways = h("div", { class: "place__go" }, some(go, u.compare?.())),
-          chart = years(p, { tall: true, go: ways });
-        return some(
-          chart ?? h("div", { class: "place__top" }, ways),
-          timed(p, u.self),
-          h("div", { class: "two" }, some(firsts(p), known(p))),
-        );
+        const ways = h("div", { class: "place__go" }, some(go, u.compare?.()));
+        return some(h("div", { class: "place__top" }, some(total(p, u.self), ways)), life(p), counted(p));
       },
-      wardrobe: () => some(wardrobe(p, { ...u, api, note, id, person: { id, name: p.name }, keep: (f) => figures.push(f) })),
+      wardrobe: () =>
+        some(
+          wardrobe(p, {
+            ...u,
+            api,
+            note,
+            id,
+            person: { id, name: p.name },
+            keep: (f) => figures.push(f),
+            behind: (to) => behind(to, keyOf(p)),
+          }),
+        ),
       played: () => some(played(p, u)),
       reviews: () => {
         if (!yours) return some(reviews(all, { use: reads }));
@@ -305,15 +327,16 @@ export function profiles(box, use) {
       [
         // of a private profile the wardrobe is all there is, and what opens first
         !(u.shut && hasWardrobe(p)) && ["overview", t("acc.pro.overview")],
-        (p.hours || p.firsts?.length || p.best?.length) && ["stats", t("acc.pro.statistics")],
-        hasWardrobe(p) && ["wardrobe", t("acc.pro.wardrobe")],
+        hasStats(p) && ["stats", t("acc.pro.statistics")],
+        hasWardrobe(p) && ["wardrobe", t("acc.pro.wardrobe"), p.skins?.length],
         p.packs?.length && ["played", t("acc.pro.played")],
-        (all.length || (yours && !u.shut)) && ["reviews", t("acc.nav.reviews")],
-        made.length && ["collections", t("acc.nav.collections")],
+        (all.length || (yours && !u.shut)) && ["reviews", t("acc.nav.reviews"), all.length],
+        made.length && ["collections", t("acc.nav.collections"), made.length],
       ].filter(Boolean);
     const show = (to, pressed) => {
       if (!there().some(([k]) => k === to)) [[to]] = there();
       open = to;
+      top.low(to !== "overview" && !u.shut);
       // names may have been hidden in the wardrobe since
       if (to === "overview" && pressed) delete kept.overview;
       kept[to] ??= make[to]();
@@ -329,8 +352,13 @@ export function profiles(box, use) {
         had = list.contains(document.activeElement);
       bar.hidden = all.length < 2;
       list.replaceChildren(
-        ...all.map(([key, label]) => {
-          const a = h("a", { href: inside(base, key), "aria-current": key === open ? "page" : null }, label);
+        ...all.map(([key, label, n]) => {
+          const a = h(
+            "a",
+            { href: inside(base, key), "aria-current": key === open ? "page" : null },
+            label,
+            n ? h("small", {}, count(n)) : null,
+          );
           a.addEventListener("click", (e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
             e.preventDefault();
@@ -345,7 +373,7 @@ export function profiles(box, use) {
     };
     const wanted = open,
       mark = h("div", { class: "places__mark" });
-    box.replaceChildren(...some(top.el, strip, line && wrap(line), mark, bar, h("div", { class: "wrap pro__body" }, room)));
+    box.replaceChildren(top.el, mark, bar, h("div", { class: "wrap pro__body" }, room));
     show(open);
     watching?.disconnect();
     watching = new IntersectionObserver(([it]) => bar.classList.toggle("is-stuck", !it.isIntersecting && it.boundingClientRect.top < 0));
@@ -373,9 +401,6 @@ export function profiles(box, use) {
       () => {},
     );
   }
-  const strip = (nums, ...go) =>
-    h("div", { class: "strip" }, wrap(nums ?? h("span", {}), go.length ? h("div", { class: "strip__go" }, some(...go)) : null));
-
   /** Your page as others see it, one press from it. */
   const placeNow = () => {
     const [name, a, b] = location.hash.slice(1).split("/"),
@@ -383,39 +408,42 @@ export function profiles(box, use) {
     return at ? `/${at}` : "";
   };
   function views(as) {
-    const all = [
-      ["", t("acc.c.you"), "#profile"],
-      ["friend", t("acc.as.friend"), "#as/friend"],
-      ["everyone", t("acc.as.everyone"), "#as/everyone"],
-    ];
-    const box = h(
-      "details",
-      { class: "more" },
-      h("summary", { class: "btn" }, icon(eye), h("span", {}, as ? t("acc.as.now", all.find(([k]) => k === as)[1]) : t("acc.as.short"))),
+    const one = (k, label, href) => {
+      const a = h("a", { href, "aria-current": k === as ? "page" : null }, label);
+      // the same part of the page stays open, whichever that is by now
+      a.addEventListener("click", () => (a.href = href + placeNow()), true);
+      return a;
+    };
+    return h(
+      "div",
+      { class: "head__as" },
+      as
+        ? h(
+            "p",
+            { class: "seen", role: "status" },
+            icon(eye),
+            h("span", {}, as === "friend" ? t("acc.as.friendLine") : t("acc.as.everyoneLine")),
+          )
+        : null,
+      h("span", { class: "head__say", "aria-hidden": "true" }, t("acc.as.short")),
       h(
         "nav",
-        { class: "more__menu", "aria-label": t("acc.as.view") },
-        all.map(([k, label, href]) =>
-          h("a", { href, "aria-current": k === as ? "page" : null }, h("span", {}, label), k === as ? icon(check) : ""),
-        ),
+        { class: "seg", "aria-label": t("acc.as.view") },
+        one("", t("acc.c.you"), "#profile"),
+        one("friend", t("acc.as.friend"), "#as/friend"),
+        one("everyone", t("acc.as.everyone"), "#as/everyone"),
       ),
     );
-    // the same part of the page stays open, whichever that is by now
-    box.addEventListener("toggle", () =>
-      box.querySelectorAll("a").forEach((a, i) => {
-        a.href = all[i][2] + placeNow();
-      }),
-    );
-    return box;
   }
   /** Your own page. `as`: what a friend, or anybody else, sees of it. `place`: which part of it is open. */
   async function self(as = "", place = "overview") {
     here = as ? "as" : "self";
     const again = () => self(as, place),
       my = ++turn,
-      wait = (...kids) => box.replaceChildren(top.el, strip(null), h("div", { class: "wrap pro__body" }, ...kids));
+      wait = (...kids) => box.replaceChildren(top.el, h("div", { class: "wrap pro__body" }, ...kids));
     clear();
     const top = banner(me);
+    top.low(place !== "overview");
     if (!mine) {
       wait();
       try {
@@ -446,30 +474,26 @@ export function profiles(box, use) {
     }
     const yours = !as,
       shut = p.shown === false,
-      whole = { ...p, name: me.name },
-      line = as
-        ? h(
-            "p",
-            { class: "seen", role: "status" },
-            icon(eye),
-            h("span", {}, as === "friend" ? t("acc.as.friendLine") : t("acc.as.everyoneLine")),
-            h("a", { class: "link", href: "#profile" }, t("acc.as.back")),
-          )
-        : null;
+      whole = { ...p, name: me.name };
     top.show(
       p,
       goesBy(p),
       wordsIn(p),
       // with a wardrobe there is no box to say it in: the wardrobe is all there is
       shut && hasWardrobe(p) ? h("p", { class: "front__sub" }, t("acc.pro.shutBody")) : null,
+      about(p, { shut }),
       yours && mine.wordsHidden ? h("p", { class: "front__note" }, t("acc.pro.hidden")) : null,
       yours && mine.muted ? h("p", { class: "front__note" }, t("acc.pro.muted")) : null,
     );
-    const go = [
+    top.ways(
+      yours
+        ? [
+            h("a", { class: "btn", href: "#edit" }, icon(pencil), h("span", {}, t("acc.pro.edit"))),
+            share({ person: me, svg: send, note: use.note, open: async () => (await api("/people/me?as=everyone")).profile }),
+          ]
+        : [],
       views(as),
-      yours ? share({ person: me, svg: send, note: use.note, open: async () => (await api("/people/me?as=everyone")).profile }) : null,
-      yours ? h("a", { class: "btn btn--primary", href: "#edit" }, icon(pencil), h("span", {}, t("acc.pro.edit"))) : null,
-    ];
+    );
     if (shut)
       return places(
         top,
@@ -478,8 +502,6 @@ export function profiles(box, use) {
         {
           base: `#as/${as}`,
           open: place,
-          line,
-          strip: strip(numbers(p), ...go),
           front: () => ({
             main: [nothing(as === "friend" ? t("acc.pro.shutFriends") : t("acc.pro.shutOthers"), t("acc.pro.shutBody"))],
             aside: some(badges(p)),
@@ -498,14 +520,16 @@ export function profiles(box, use) {
     places(top, whole, u, {
       base,
       open: place,
-      line,
-      strip: strip(numbers(p, yours ? { hours: "#profile/stats", friends: "#friends", followers: "#friends/followers" } : {}), ...go),
       front: (show) => {
-        const got = some(years(p) ?? total(p, true), plays(p, { ...u, more: act(t("acc.c.seeAll"), null, () => show("played"), "link") }));
+        const all = (to) => act(t("acc.c.seeAll"), null, () => show(to), "link"),
+          got = some(plays(p, { ...u, more: all("played") }), brief(p, all("stats")));
         return {
           before: yours ? finish(p) : null,
           main: [...got, start],
-          aside: some(badges(p), about(p), yours ? near : null),
+          aside: some(
+            around(numbers(p, yours ? { friends: "#friends", followers: "#friends/followers" } : {}), links(p)),
+            yours ? near : null,
+          ),
           bare:
             yours || got.length || hasWardrobe(p)
               ? null
@@ -578,7 +602,7 @@ export function profiles(box, use) {
     clear();
     const top = banner(me),
       body = h("div", { class: "wrap pro__body" }, h("p", { class: "empty" }, t("acc.pro.getting")));
-    top.el.classList.add("front--edit");
+    top.card.classList.add("front--edit");
     box.replaceChildren(top.el, body);
     // asked anew: the launcher, or this page on another PC, may have saved something since
     const again = async () => ((asking = null), await ready(), mine);
@@ -663,11 +687,12 @@ export function profiles(box, use) {
     clear();
     if (!p) {
       const waiting = banner({ id, name: close?.name ?? "" }, up());
-      box.replaceChildren(waiting.el, strip(null), wrap(h("p", { class: "empty" }, t("acc.pro.gettingTheirs"))));
+      waiting.low(place !== "overview");
+      box.replaceChildren(waiting.el, wrap(h("p", { class: "empty" }, t("acc.pro.gettingTheirs"))));
       try {
         p = (await api(`/people/${id}`)).profile;
       } catch (e) {
-        if (my === turn) box.replaceChildren(waiting.el, strip(null), wrap(failed(e, () => person(id, place, { number }))));
+        if (my === turn) box.replaceChildren(waiting.el, wrap(failed(e, () => person(id, place, { number }))));
         return;
       }
       if (my !== turn) return;
@@ -686,7 +711,8 @@ export function profiles(box, use) {
       // whoever wears a badge is on Portal: that their page is private is all there is to say
       const why = p.badges?.length ? t("acc.pro.private") : t("acc.pro.noneBody"),
         looks = hasWardrobe(p);
-      top.show(p, looks ? h("p", { class: "front__sub" }, why) : null);
+      top.show(p, looks ? h("p", { class: "front__sub" }, why) : null, about(p, { shut: true }));
+      top.ways([menu(one, friend, null)]);
       return places(
         top,
         { ...p, name: one.name, relation: "none" },
@@ -694,7 +720,6 @@ export function profiles(box, use) {
         {
           base,
           open: place,
-          strip: strip(numbers(p), menu(one, friend, null)),
           front: () => ({ main: [nothing(p.badges?.length ? t("acc.pro.bare") : t("acc.pro.none"), why)], aside: some(badges(p)) }),
         },
       );
@@ -726,8 +751,28 @@ export function profiles(box, use) {
             ...mixed(doing[1] ? t("acc.pro.doingMore") : t("acc.pro.doing"), h("strong", {}, doing[0]), doing[1]),
           )
         : null,
+      about(p),
       wrong,
     );
+    top.ways([
+      !friend && !use.social()?.outgoing?.some((o) => o.id === id)
+        ? press(
+            t("acc.pro.askFriends"),
+            async () => {
+              await api("/friends/requests", { method: "POST", body: { name: one.name } });
+              await use.changed();
+            },
+            "btn btn--primary",
+          )
+        : null,
+      p.comparing === "on" ? h("a", { class: "btn", href: `#compare/${id}` }, icon(scale), h("span", {}, t("acc.pro.compare"))) : null,
+      !friend && (p.follows || p.mayFollow)
+        ? p.follows
+          ? press(t("acc.friends.unfollow"), () => api(`/follows/${id}`, { method: "DELETE" }))
+          : press(t("acc.pro.follow"), () => api(`/follows/${id}`, { method: "PUT" }))
+        : null,
+      menu(one, friend, p),
+    ]);
     const u = {
         self: false,
         id,
@@ -758,29 +803,12 @@ export function profiles(box, use) {
     places(top, whole, u, {
       base,
       open: place,
-      strip: strip(
-        numbers(p),
-        p.comparing === "on"
-          ? h("a", { class: "btn btn--primary", href: `#compare/${id}` }, icon(scale), h("span", {}, t("acc.pro.compare")))
-          : null,
-        !friend && (p.follows || p.mayFollow)
-          ? p.follows
-            ? press(t("acc.friends.unfollow"), () => api(`/follows/${id}`, { method: "DELETE" }))
-            : press(t("acc.pro.follow"), () => api(`/follows/${id}`, { method: "PUT" }), "btn btn--primary")
-          : null,
-        !friend && !use.social()?.outgoing?.some((o) => o.id === id)
-          ? press(t("acc.pro.askFriends"), async () => {
-              await api("/friends/requests", { method: "POST", body: { name: one.name } });
-              await use.changed();
-            })
-          : null,
-        menu(one, friend, p),
-      ),
       front: (show) => {
-        const got = some(years(p) ?? total(p, false), plays(p, { ...u, more: act(t("acc.c.seeAll"), null, () => show("played"), "link") }));
+        const all = (to) => act(t("acc.c.seeAll"), null, () => show(to), "link"),
+          got = some(plays(p, { ...u, more: all("played") }), brief(p, all("stats")));
         return {
           main: got,
-          aside: some(badges(p), about(whole, p.friendsSince ? [t("acc.friends.since", monthOf(p.friendsSince))] : []), theirs),
+          aside: some(around(numbers(p), links(p)), theirs),
           bare: got.length || hasWardrobe(p) ? null : nothing(t("acc.pro.bare")),
         };
       },
@@ -791,7 +819,7 @@ export function profiles(box, use) {
     here = "compare";
     const my = ++turn,
       up = home(`#person/${id}`, nearOf(id)?.name ?? t("acc.c.back")),
-      plain = (...kids) => box.replaceChildren(h("div", { class: "wrap pro__plain" }, up, ...kids));
+      plain = (...kids) => box.replaceChildren(h("div", { class: "wrap head" }, h("div", { class: "head__over" }, up)), wrap(...kids));
     clear();
     plain(h("p", { class: "empty" }, t("acc.vs.getting")));
     let two;

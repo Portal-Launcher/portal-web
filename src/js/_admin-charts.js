@@ -30,7 +30,7 @@ function plot(draw) {
   watch.observe(box);
   return box;
 }
-const BLOCKS = 24,
+const BLOCKS = 6,
   LEFT = 34;
 // whole numbers on the axis: the top, and the middle when that is whole too
 const top = (max) => {
@@ -111,7 +111,7 @@ export function bars(rows, { caption, head = DAY, height = 190, marks = [], bloc
             y: Math.min(y(r.value), y(0) - 2),
             width: w,
             height: Math.max(2, y(0) - y(r.value)),
-            rx: Math.min(2, w / 3),
+            rx: Math.min(4, w / 3),
           }),
         );
       s.append(g);
@@ -130,6 +130,8 @@ export function bars(rows, { caption, head = DAY, height = 190, marks = [], bloc
       return g;
     });
     cells[picked]?.classList.add("is-picked");
+    // the newest day that is over stands out, as the best year does on a profile
+    cells[rows.findLastIndex((r) => !r.open && r.value)]?.classList.add("is-lit");
     rove(s, cells);
     names(s, rows, x, W, H - 4);
     return [

@@ -9,7 +9,7 @@ import { api, guard, hinted, me, signOut } from "./_api.js";
 import { $, $$, h, hold, leave } from "./_dom.js";
 import { badges as makeBadges } from "./_admin-badges.js";
 import { count, put } from "./_admin-kit.js";
-import { face } from "./_face.js";
+import { bust } from "./_figure.js";
 import { profiles } from "./_profiles.js";
 import { figures as makeFigures } from "./_admin-figures.js";
 import { addPasskey, canPasskey, showPasskey } from "./_passkey.js";
@@ -57,7 +57,7 @@ async function begin() {
   document.body.classList.add("is-admin");
   $("[data-app]").hidden = false;
   $("[data-mine]").replaceChildren(
-    face(who, "s"),
+    bust(who),
     h("span", {}, h("strong", { class: "as-written" }, who.name), h("small", {}, t("foot.account"))),
   );
   open = true;

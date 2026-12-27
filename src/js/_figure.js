@@ -284,15 +284,19 @@ function paint(skin, me, { tall, wide, cy, side = 1, cape = null }, s) {
   return true;
 }
 /** Head and shoulders from the front, flat: for a page that gets no graphics card to draw with. */
-function flat({ sheet, slim }, me) {
+function flat({ sheet, slim }, me, whole = false) {
   const g = me.getContext("2d"),
-    u = me.width / 14,
+    u = whole ? Math.min(me.width / 18, me.height / 35) : me.width / 14,
     left = me.width / 2 - 4 * u,
-    neck = me.height * 0.72,
+    neck = whole ? me.height / 2 - 8 * u : me.height * 0.72,
     arm = slim ? 3 : 4;
   g.clearRect(0, 0, me.width, me.height);
   g.imageSmoothingEnabled = false;
   for (const [x, y, w, t, to, down] of [
+    [4, 20, 4, 12, 0, 12],
+    [20, 52, 4, 12, 4, 12],
+    [4, 36, 4, 12, 0, 12],
+    [4, 52, 4, 12, 4, 12],
     [44, 20, arm, 12, -arm, 0],
     [36, 52, arm, 12, 8, 0],
     [20, 20, 8, 12, 0, 0],
@@ -321,15 +325,18 @@ export async function still(id, W, H, side = -1) {
   ((canvas.width = W), (canvas.height = H));
   return paint(await skinOf(id), canvas, { ...KNEES, side }, rest(side)) ? canvas : null;
 }
-/** Head and shoulders of somebody, once: a picture in a list. Colours what it stands in after their skin. `{skin, slim}` in place of an `id` is a skin by itself. */
-export function bust(person, cls = "") {
+/**
+ * Head and shoulders of somebody, once: a picture in a list. Colours what it stands in after their skin. `{skin, slim}` in
+ * place of an `id` is a skin by itself. With `whole` all of them, down to the feet.
+ */
+export function bust(person, cls = "", { whole = false } = {}) {
   const canvas = h("canvas", { class: "bust__me" }),
     out = h("span", { class: `bust ${cls}`, "aria-hidden": "true" }, canvas);
   let skin;
   const draw = () => {
     if (!skin || !canvas.clientWidth) return;
     fit(canvas);
-    if (!paint(skin, canvas, { tall: 17, wide: 17, cy: 24.6 }, rest(1))) flat(skin, canvas);
+    if (!paint(skin, canvas, whole ? { tall: 36, wide: 20, cy: 16 } : { tall: 17, wide: 17, cy: 24.6 }, rest(1))) flat(skin, canvas, whole);
     out.classList.add("is-there");
   };
   dress(

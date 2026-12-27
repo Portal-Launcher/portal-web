@@ -9,6 +9,7 @@ import { LET } from "./_profiles.js";
 import { rove, svg, table, tip } from "./_plot.js";
 import { at as page, plural, region, t } from "./_say.js";
 import {
+  menu,
   enough,
   DAY,
   GAP,
@@ -164,23 +165,24 @@ export function person({ call, box, title, meet, known, mine, changed, log, badg
       status = h("span", {}),
       years = Array.from({ length: now - new Date(u.created).getFullYear() + 1 }, (_, i) => now - i);
     const act = h("div", { class: "pban__act" }),
-      idCopy = h("button", { class: "btn btn--sm", type: "button", title: u.id }, t("adm.person.copyId")),
-      copy = h("button", { class: "btn btn--sm", type: "button", hidden: true }, COPY);
+      idCopy = h("button", { type: "button", title: u.id }, t("adm.person.copyId")),
+      copy = h("button", { type: "button", hidden: true }, COPY),
+      more = menu(t("acc.c.moreFor", u.name), idCopy, copy);
     const flag = () => {
       status.replaceChildren(...[u.suspended && SUSPENDED, u.muted && MUTED, u.id === mine() && t("adm.you")].filter(Boolean).map(tag));
       act.replaceChildren(
         h("a", { class: "btn btn--sm", href: `${page("/account")}#person/${u.id}` }, t("adm.person.profile")),
-        idCopy,
-        copy,
         ...(u.muted ? [write] : []),
-        ...(u.id === mine() ? [] : [suspend]),
+        more,
       );
       suspend.textContent = u.suspended ? t("adm.suspend.lift") : SUSPEND;
     };
-    const suspend = h("button", { class: "btn btn--sm btn--quiet", type: "button" });
+    const suspend = h("button", { class: "is-danger", type: "button" });
+    if (u.id !== mine()) more.lastChild.append(suspend);
     suspend.addEventListener(
       "click",
       hold(suspend, async () => {
+        more.open = false;
         if (await setSuspended(u)) flag();
       }),
     );
@@ -267,12 +269,16 @@ export function person({ call, box, title, meet, known, mine, changed, log, badg
           "div",
           { class: "pban__say" },
           // the page's heading has the name already
-          h("p", { class: "pban__name as-written", "aria-hidden": "true" }, u.name),
-          h("p", { class: "pban__tags" }, status, badged),
+          h(
+            "div",
+            { class: "pban__line" },
+            h("p", { class: "pban__name as-written", "aria-hidden": "true" }, u.name),
+            h("p", { class: "pban__tags" }, status, badged),
+          ),
           about,
         ),
+        act,
       ),
-      act,
       nav,
       ...Object.values(boxes),
     );

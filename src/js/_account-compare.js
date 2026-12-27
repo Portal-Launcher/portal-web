@@ -147,18 +147,22 @@ export function side(two, { figure, up }) {
   show("");
   return [
     h(
-      "header",
-      { class: "front duo night" },
-      left,
-      own !== other ? right : "",
+      "div",
+      { class: "wrap head" },
+      h("div", { class: "head__over" }, up),
       h(
-        "div",
-        { class: "wrap front__wrap" },
-        up,
-        h("h1", { class: "sr", tabindex: -1 }, t("acc.vs.title", b.name)),
-        h("div", { class: "duo__figs" }, figure(a, 1), figure(b, -1)),
-        one(a, ""),
-        one(b, "duo__one--b"),
+        "header",
+        { class: "front duo night" },
+        left,
+        own !== other ? right : "",
+        h(
+          "div",
+          { class: "front__wrap" },
+          h("h1", { class: "sr", tabindex: -1 }, t("acc.vs.title", b.name)),
+          h("div", { class: "duo__figs" }, figure(a, 1), figure(b, -1)),
+          one(a, ""),
+          one(b, "duo__one--b"),
+        ),
       ),
     ),
     h(

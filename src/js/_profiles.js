@@ -313,7 +313,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     rest();
     swap(
       list,
-      all.length && h("p", { class: "bit__about" }, decided ? t("adm.rep.decided.about") : t("adm.rep.about")),
+      all.length > 0 && h("p", { class: "bit__about" }, decided ? t("adm.rep.decided.about") : t("adm.rep.about")),
       all.length
         ? decided
           ? cards
