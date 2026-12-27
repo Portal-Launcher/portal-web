@@ -70,6 +70,7 @@ async function begin() {
   if (wrong.code === "sign_in_again") return again();
   // nothing can be read: say so and offer to try again, without empty cards that look as if they were still coming
   lock();
+  $(".adm").classList.add("is-off");
   $("[data-body]").after(
     h(
       "div",

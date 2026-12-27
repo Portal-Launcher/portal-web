@@ -87,7 +87,7 @@ export function wardrobe(p, { self, as = "", person, keep, behind, api, note, id
     const { look, cape } = on;
     said.replaceChildren(
       ...[
-        look && h("strong", {}, look.now ? (self ? t("acc.stage.now") : t("acc.stage.nowOf", p.name)) : look.when),
+        look && h("strong", {}, look.now ? (self && !as ? t("acc.stage.now") : t("acc.stage.nowOf", p.name)) : look.when),
         cape &&
           h(
             "p",
