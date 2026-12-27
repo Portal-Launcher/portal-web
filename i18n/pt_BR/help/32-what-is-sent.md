@@ -1,4 +1,4 @@
-source: 7a0ea980
+source: d2e9b49e
 title: O que o Portal envia, e para quem
 seo: O que o Portal Launcher envia, e para quem
 section: Ajuda e segurança
@@ -120,7 +120,7 @@ Você pode ver tudo isso, baixar e excluir. Veja [Baixar ou excluir os dados da 
 
 ## Este site
 
-O site não usa rastreadores. As fontes, imagens e sons vêm do próprio site. A cor e o tema que você escolhe ficam lembrados no seu próprio navegador, e em nenhum outro lugar.{{#accounts}} Se você fizer login no site, ele guarda um cookie para esse login, que os scripts da própria página não conseguem ler, e mais um para o idioma que você escolher, se escolher um.{{/accounts}}{{^accounts}} O único cookie dele guarda o idioma que você escolhe, e só se você escolher um.{{/accounts}} Mais na [página de privacidade](/privacy).
+O site conta as visitas sem cookies, por meio da Vercel, que o hospeda. As fontes, imagens e sons vêm do próprio site. A cor e o tema que você escolhe ficam lembrados no seu próprio navegador, e em nenhum outro lugar.{{#accounts}} Se você fizer login no site, ele guarda um cookie para esse login, que os scripts da própria página não conseguem ler, e mais um para o idioma que você escolher, se escolher um.{{/accounts}}{{^accounts}} O único cookie dele guarda o idioma que você escolhe, e só se você escolher um.{{/accounts}} Mais na [página de privacidade](/privacy).
 
 ## Ler o código
 

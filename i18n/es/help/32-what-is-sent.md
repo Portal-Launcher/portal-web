@@ -1,4 +1,4 @@
-source: 7a0ea980
+source: d2e9b49e
 title: Qué envía Portal, y a quién
 seo: Qué envía Portal Launcher, y a quién
 section: Ayuda y seguridad
@@ -119,7 +119,7 @@ Puedes verlo todo, descargarlo y eliminarlo. Consulta [Descargar o eliminar los 
 
 ## Este sitio web
 
-El sitio web no usa rastreadores. Sus fuentes, imágenes y sonidos vienen del propio sitio. El color y el tema que eliges se recuerdan en tu propio navegador, y en ningún otro sitio.{{#accounts}} Si inicias sesión en el sitio web, guarda una cookie para esa sesión, que los scripts de la propia página no pueden leer, y otra más para el idioma que elijas, si eliges uno.{{/accounts}}{{^accounts}} Su única cookie guarda el idioma que elijas, y solo si eliges uno.{{/accounts}} Más en la [página de privacidad](/privacy).
+El sitio web cuenta las visitas sin cookies, a través de su alojamiento, Vercel. Sus fuentes, imágenes y sonidos vienen del propio sitio. El color y el tema que eliges se recuerdan en tu propio navegador, y en ningún otro sitio.{{#accounts}} Si inicias sesión en el sitio web, guarda una cookie para esa sesión, que los scripts de la propia página no pueden leer, y otra más para el idioma que elijas, si eliges uno.{{/accounts}}{{^accounts}} Su única cookie guarda el idioma que elijas, y solo si eliges uno.{{/accounts}} Más en la [página de privacidad](/privacy).
 
 ## Leer el código
 

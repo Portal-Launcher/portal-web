@@ -1,4 +1,4 @@
-source: 7a0ea980
+source: d2e9b49e
 title: Was Portal sendet, und an wen
 seo: Was Portal Launcher sendet, und an wen
 section: Hilfe und Sicherheit
@@ -120,7 +120,7 @@ Du kannst alles davon sehen, herunterladen und löschen. Siehe [Deine Kontodaten
 
 ## Diese Website
 
-Die Website verwendet keine Tracker. Ihre Schriften, Bilder und Sounds kommen von der Website selbst. Die Farbe und das Design, die du wählst, werden in deinem eigenen Browser gespeichert und nirgends sonst.{{#accounts}} Wenn du dich auf der Website anmeldest, speichert sie ein Cookie für diese Anmeldung, das die Skripte der Seite selbst nicht lesen können, und noch eins für die Sprache, die du wählst, falls du eine wählst.{{/accounts}}{{^accounts}} Ihr einziges Cookie hält die Sprache, die du wählst, und nur, falls du eine wählst.{{/accounts}} Mehr auf der [Datenschutzseite](/privacy).
+Die Website zählt Besuche ohne Cookies, über ihren Host Vercel. Ihre Schriften, Bilder und Sounds kommen von der Website selbst. Die Farbe und das Design, die du wählst, werden in deinem eigenen Browser gespeichert und nirgends sonst.{{#accounts}} Wenn du dich auf der Website anmeldest, speichert sie ein Cookie für diese Anmeldung, das die Skripte der Seite selbst nicht lesen können, und noch eins für die Sprache, die du wählst, falls du eine wählst.{{/accounts}}{{^accounts}} Ihr einziges Cookie hält die Sprache, die du wählst, und nur, falls du eine wählst.{{/accounts}} Mehr auf der [Datenschutzseite](/privacy).
 
 ## Den Code lesen
 
