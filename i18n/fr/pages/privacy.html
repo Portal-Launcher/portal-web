@@ -1,6 +1,6 @@
-source: 4713d3a1
+source: 9e842422
 title: Confidentialité
-changed: 2026-12-26
+changed: 2026-12-27
 keywords: cookies, pistage, télémétrie, statistiques, données, données personnelles, rgpd, gdpr, supprimer mes données, exporter mes données, adresse ip, qui peut voir, vie privée, confidentialité launcher minecraft
 description: Ce que Portal Launcher et ce site conservent sur vous, pourquoi, qui peut le voir, et comment tout télécharger ou tout supprimer.
 css: pages
@@ -9,14 +9,14 @@ css: pages
 <h1 class="display display--m">Confidentialité</h1>
 <p class="legal-note">Cette traduction est là pour vous aider à la lire. C’est la version anglaise qui fait foi.</p>
 <p class="lead">Ce qui est conservé sur vous, pourquoi, et comment vous en débarrasser. En termes simples, et sans rien omettre.</p>
-<p class="legal__date">Dernière modification le 26 décembre 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Toutes les modifications de cette page</a></p>
+<p class="legal__date">Dernière modification le 27 décembre 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Toutes les modifications de cette page</a></p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>En bref</h2>
 <ul>
 <li>Pas de publicités, pas de traqueurs, et rien n’est vendu ni partagé avec des annonceurs.</li>
 {{^accounts}}<li>Le launcher n’a aucune télémétrie. Il ne rapporte pas ce que vous faites.</li>
-<li>Ce site n’utilise aucun outil de mesure d’audience, et ne dépose aucun cookie, sauf si vous choisissez une langue.</li>{{/accounts}}
+<li>Ce site compte les visites sans cookies, et n’en dépose aucun, sauf si vous choisissez une langue.</li>{{/accounts}}
 {{#accounts}}<li>Le launcher fonctionne sans compte Portal. Avec un compte, Portal ne conserve que ce dont ont besoin les fonctions que vous utilisez, listé plus bas.</li>
 <li>Les statistiques de jeu sont gardées avec votre compte jusqu’à ce que vous les désactiviez. Vous et moi pouvons les voir, et vos amis en voient un résumé sur votre profil, sauf si vous en décidez autrement.</li>
 {{#release.asksHelp}}<li>Ce qui aide à améliorer Portal, comme les plantages et le type de PC que vous avez, {{^release.helpsFromStart}}n’est envoyé qu’après que vous avez dit oui.{{/release.helpsFromStart}}{{#release.helpsFromStart}}est envoyé tant que vous ne le désactivez pas, pendant la configuration ou plus tard.{{/release.helpsFromStart}}</li>
@@ -28,7 +28,7 @@ css: pages
 <p>Pour toute question sur cette page, ou sur ce qui est conservé sur vous, écrivez à <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Pour signaler un problème de sécurité, écrivez à la même adresse ou utilisez la page privée <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> de GitHub.</p>
 
 <h2>Ce site</h2>
-<p>Le site est fait de pages simples. Ses polices, images et sons sont servis par le site lui-même : personne d’autre que son hébergeur ne sait que vous êtes passé. Il n’utilise aucun outil de mesure d’audience.</p>
+<p>Le site est fait de pages simples. Ses polices, images et sons sont servis par le site lui-même : personne d’autre que son hébergeur ne sait que vous êtes passé. Vercel, son hébergeur, compte les visites pour moi, sans cookies : la page ouverte, le site d’où vous venez, l’endroit approximatif où vous êtes, ainsi que votre navigateur, votre système et le type d’appareil. Les comptes, la connexion et les invitations ne sont pas comptés.</p>
 {{#accounts}}<p>Une exception, sur les pages destinées à une personne connectée : les joueurs y sont affichés avec leur tête Minecraft ou dans leur skin. Portal sait de quel skin il s’agit, et votre navigateur en récupère l’image, comme celles des capes, sur <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>, le site de Mojang lui-même. Si Portal ne connaît pas le skin d’un joueur, ou si cette image n’arrive pas, votre navigateur la demande à <a class="link" href="https://mc-heads.net">mc-heads.net</a> avec l’ID Minecraft du joueur. Sur la page d’accueil, vous êtes vous-même dans l’image, et votre skin arrive de la même façon. Sur un profil, votre navigateur demande aussi à <a class="link" href="https://modrinth.com">Modrinth</a> les noms et les images des packs qui s’y trouvent. Chacun d’eux voit votre adresse IP et ce qui a été demandé et, pour un skin, quel site le demande.</p>{{/accounts}}
 <p>Votre navigateur peut garder quelques petites notes pour le site, sur votre propre appareil :</p>
 <ul>

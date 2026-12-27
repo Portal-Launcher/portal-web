@@ -1,6 +1,6 @@
-source: 4713d3a1
+source: 9e842422
 title: Privacidade
-changed: 2026-12-26
+changed: 2026-12-27
 keywords: cookies, rastreamento, telemetria, analytics, dados, dados pessoais, lgpd, gdpr, excluir meus dados, exportar dados, endereço ip, quem pode ver, privacidade portal launcher
 description: O que o Portal Launcher e este site guardam sobre você, por que precisam disso, quem pode ver e como baixar ou excluir tudo.
 css: pages
@@ -9,14 +9,14 @@ css: pages
 <h1 class="display display--m">Privacidade</h1>
 <p class="legal-note">Esta tradução existe para ajudar você a ler. A versão em inglês é a que vale.</p>
 <p class="lead">O que é guardado sobre você, por quê, e como se livrar disso. Em palavras simples, e tudo.</p>
-<p class="legal__date">Última alteração em 26 de dezembro de 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Todas as alterações desta página</a></p>
+<p class="legal__date">Última alteração em 27 de dezembro de 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">Todas as alterações desta página</a></p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>A versão curta</h2>
 <ul>
 <li>Sem anúncios, sem rastreadores, e nada é vendido nem compartilhado com anunciantes.</li>
 {{^accounts}}<li>O launcher não tem telemetria. Ele não informa o que você faz.</li>
-<li>Este site não usa analytics, e não cria cookies, a menos que você escolha um idioma.</li>{{/accounts}}
+<li>Este site conta as visitas sem cookies, e não cria nenhum, a menos que você escolha um idioma.</li>{{/accounts}}
 {{#accounts}}<li>O launcher funciona sem uma conta do Portal. Com uma, o Portal guarda só o que os recursos que você usa precisam, listado abaixo.</li>
 <li>As estatísticas de jogo ficam guardadas com a sua conta até você desligá-las. Você e eu podemos vê-las, e os seus amigos veem um resumo no seu perfil, a menos que você escolha outra coisa.</li>
 {{#release.asksHelp}}<li>O que ajuda a melhorar o Portal, como as falhas e o tipo de PC que você tem, {{^release.helpsFromStart}}só é enviado depois que você diz sim.{{/release.helpsFromStart}}{{#release.helpsFromStart}}é enviado até você desligar, na configuração inicial ou depois.{{/release.helpsFromStart}}</li>
@@ -28,7 +28,7 @@ css: pages
 <p>Para perguntar sobre qualquer coisa desta página, ou sobre o que é guardado sobre você, escreva para <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Para relatar um problema de segurança, escreva para o mesmo endereço ou use a página privada <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> do GitHub.</p>
 
 <h2>Este site</h2>
-<p>O site é feito de páginas simples. As fontes, imagens e sons dele vêm do próprio site, então ninguém além da hospedagem fica sabendo que você esteve aqui. Ele não usa analytics.</p>
+<p>O site é feito de páginas simples. As fontes, imagens e sons dele vêm do próprio site, então ninguém além da hospedagem fica sabendo que você esteve aqui. A Vercel, que hospeda o site, conta as visitas para mim sem cookies: qual página foi aberta, de qual site você veio, onde você está aproximadamente, e o seu navegador, o seu sistema e o tipo de aparelho. Contas, login e convites não são contados.</p>
 {{#accounts}}<p>Uma exceção, nas páginas para quem fez login: os jogadores aparecem com a cabeça do personagem do Minecraft ou com a skin deles. O Portal sabe qual é a skin, e o seu navegador busca a imagem, assim como as das capas, no <a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>, da própria Mojang. Quando o Portal não conhece a skin de um jogador, ou essa imagem não chega, o seu navegador a pede ao <a class="link" href="https://mc-heads.net">mc-heads.net</a> pelo ID do Minecraft do jogador. Na página inicial, você mesmo aparece na imagem, e a sua skin chega do mesmo jeito. Num perfil, o seu navegador também pede ao <a class="link" href="https://modrinth.com">Modrinth</a> os nomes e as imagens dos packs que aparecem nele. Cada um deles vê o seu endereço IP e o que foi pedido e, no caso de uma skin, também qual site está pedindo.</p>{{/accounts}}
 <p>O seu navegador pode guardar algumas pequenas anotações para o site, no seu próprio dispositivo:</p>
 <ul>

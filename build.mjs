@@ -979,6 +979,9 @@ export async function run() {
       langs: "<!--langs-->",
       langMenu: "<!--langmenu-->",
       robots: meta.index === "no" ? '<meta name="robots" content="noindex">' : "",
+      // Vercel counts visits on the real site only. Pages kept out of search are left out: the addresses of an invite, a
+      // sign-in or an account can say who somebody is, and the script sends the address.
+      counter: process.env.VERCEL_ENV === "production" && meta.index !== "no" ? '<script defer src="/_vercel/insights/script.js"></script>' : "",
       bodyClass: meta.body ?? "",
       styles: css.map((f) => `<link rel="stylesheet" href="${A.map[f]}">`).join(""),
       scripts:

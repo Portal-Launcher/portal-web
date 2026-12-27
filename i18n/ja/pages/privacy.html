@@ -1,6 +1,6 @@
-source: 4713d3a1
+source: 9e842422
 title: プライバシー
-changed: 2026-12-26
+changed: 2026-12-27
 keywords: プライバシー, プライバシーポリシー, Cookie, クッキー, トラッキング, テレメトリ, アナリティクス, データ, 個人情報, 個人データ, GDPR, データ削除, エクスポート, IPアドレス, 誰に見えるか
 description: Portal LauncherとこのWebサイトが保存するもの、必要な理由、見られる人、そしてすべてをダウンロードまたは削除する方法。
 css: pages
@@ -9,14 +9,14 @@ css: pages
 <div class="wrap page-head">
 <h1 class="display display--m">プライバシー</h1>
 <p class="lead">自分について何が保存されるか、なぜ保存されるか、どうすれば消せるか。わかりやすい言葉で、すべてを書いています。</p>
-<p class="legal__date">最終更新：2026年12月26日。<a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">このページのすべての変更履歴</a></p>
+<p class="legal__date">最終更新：2026年12月27日。<a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/privacy.html">このページのすべての変更履歴</a></p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>要約</h2>
 <ul>
 <li>広告もトラッカーもありません。何かを販売したり、広告主と共有したりすることもありません。</li>
 {{^accounts}}<li>ランチャーにはテレメトリーがありません。何をしたかを報告することはありません。</li>
-<li>このWebサイトはアナリティクスを使っておらず、言語を選ばない限りCookieを設定しません。</li>{{/accounts}}
+<li>このWebサイトはCookieを使わずに訪問数を数えており、言語を選ばない限りCookieを設定しません。</li>{{/accounts}}
 {{#accounts}}<li>ランチャーはPortalアカウントなしで使えます。アカウントがある場合、Portalが保存するのは、使っている機能に必要なものだけです。一覧は下にあります。</li>
 <li>プレイ統計は、オフにするまでアカウントに保存されます。見られるのは本人と私です。別の選択をしない限り、フレンドにはプロフィールで要約が見えます。</li>
 {{#release.asksHelp}}<li>クラッシュやPCの種類など、Portalの改善に役立つ情報は、{{^release.helpsFromStart}}「はい」と答えた後にだけ送られます。{{/release.helpsFromStart}}{{#release.helpsFromStart}}初期設定か後からオフにするまで送られます。{{/release.helpsFromStart}}</li>
@@ -28,7 +28,7 @@ css: pages
 <p>このページの内容や、自分について保存されているものについての質問は、<a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>に連絡してください。セキュリティの問題を報告するには、同じアドレスに連絡するか、GitHubの非公開の<a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a>ページを使ってください。</p>
 
 <h2>このWebサイト</h2>
-<p>このサイトはシンプルなページだけでできています。フォント、画像、音声はサイト自身から配信しているので、ホスト以外に、このサイトを訪れたことを知る人はいません。アナリティクスは使っていません。</p>
+<p>このサイトはシンプルなページだけでできています。フォント、画像、音声はサイト自身から配信しているので、ホスト以外に、このサイトを訪れたことを知る人はいません。ホストのVercelが、私のためにCookieを使わずに訪問数を数えています。記録されるのは、開いたページ、どのサイトから来たか、おおよその場所、ブラウザ、システム、デバイスの種類です。アカウント、サインイン、招待のページは数えません。</p>
 {{#accounts}}<p>1つだけ例外があり、サインインしている人向けのページでは、プレイヤーがMinecraftの頭やスキンの姿で表示されます。どのスキンかはPortalが知っていて、その画像は、マントの画像と同じく、Mojang自身の<a class="link" href="https://textures.minecraft.net">textures.minecraft.net</a>からブラウザーが読み込みます。Portalがプレイヤーのスキンを知らないときや、画像が届かないときは、ブラウザーがプレイヤーのMinecraft IDを使って<a class="link" href="https://mc-heads.net">mc-heads.net</a>に要求します。トップページでは自分自身が絵の中に立っていて、そのスキンも同じ方法で読み込まれます。プロフィールでは、ブラウザーは、そこに載っているパックの名前と画像も<a class="link" href="https://modrinth.com">Modrinth</a>に問い合わせます。それぞれの相手に、IPアドレスと何が要求されたかが伝わり、スキンの場合はどのサイトが要求しているかも伝わります。</p>{{/accounts}}
 <p>ブラウザーは、このサイトのための小さなメモをいくつか、自分のデバイスに保存することがあります。</p>
 <ul>
