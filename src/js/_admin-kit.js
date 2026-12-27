@@ -18,6 +18,28 @@ export const range = (from, to, how = DAYS) => dated(new Intl.DateTimeFormat(reg
 export const long = (day) =>
   dated(at(day).toLocaleDateString(region(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }));
 export const date = (ms) => dated(new Date(ms).toLocaleDateString(region(), { day: "numeric", month: "short", year: "numeric" }));
+// When something happened, to the second, on the clock of whoever reads it. With `day` only the day of it is known.
+const DATE = { day: "numeric", month: "short", year: "numeric" },
+  TIME = { hour: "numeric", minute: "2-digit", second: "2-digit" };
+export const exact = ({ at, day }) =>
+  dated(
+    day
+      ? new Date(at).toLocaleDateString(region(), { ...DATE, timeZone: "UTC" })
+      : new Date(at).toLocaleString(region(), { ...DATE, ...TIME }),
+  );
+/** The same in two parts for a list, the time with its zone; held under the mouse it says the moment in UTC. */
+export const moment = ({ at, day }) =>
+  h(
+    "time",
+    {
+      class: "moment",
+      datetime: day ? iso(at) : new Date(at).toISOString(),
+      title: day ? null : dated(new Date(at).toLocaleString(region(), { ...DATE, ...TIME, timeZone: "UTC", timeZoneName: "short" })),
+    },
+    h("span", {}, day ? exact({ at, day }) : date(at)),
+    " ",
+    h("small", {}, day ? t("adm.badge.noTime") : new Date(at).toLocaleTimeString(region(), { ...TIME, timeZoneName: "short" })),
+  );
 // the same without the year while it is this one, where there is little room
 export const dayOnly = (ms) =>
   new Date(ms).getFullYear() === new Date().getFullYear()

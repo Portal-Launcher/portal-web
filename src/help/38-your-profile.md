@@ -38,7 +38,7 @@ Portal keeps the name and number of the account, and no way to sign in to it. If
 
 ## Who can see it
 
-Your friends see your profile from the start: everything on it begins at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know. Your previous names, skins and capes are always public, whatever you choose there, and so are the [badges](/help/badges) you show, your background, the month you joined Portal and how many people follow you. You can hide any name or skin, but not a cape.
+Your friends see your profile from the start: everything on it begins at **Friends only**. To change it, open Settings, in Portal or [on this website](/account#visibility), and look for **Who sees your profile**: everyone, friends only, or only you, for all of it at once or for each part. Only what you set to everybody can be seen by people you don't know. Your previous names, skins and capes are always public, whatever you choose there, and so are the [badges](/help/badges) you show, your background, the day you joined Portal and how many people follow you. You can hide any name or skin, but not a cape.
 
 What you hide is hidden everywhere: a friend can't work it out from a comparison, a count or a list of friends in common. If you delete your Portal account and come back later, Portal asks again.
 
@@ -90,7 +90,7 @@ You can delete any comment on your own profile, and any you wrote. When a friend
 
 ## When you joined
 
-Your profile says since when you are on Portal, and everyone can see that. It can also say since when you play Minecraft. Mojang tells Portal that only about yourself, when you are signed in, so it is there for people who use Portal and for nobody else. You choose who sees it under **Who sees your profile** in Settings. People who aren't your friends see the month and not the day.
+Your profile says which day you joined Portal, and everyone can see that. It can also say since when you play Minecraft. Mojang tells Portal that only about yourself, when you are signed in, so it is there for people who use Portal and for nobody else. You choose who sees it under **Who sees your profile** in Settings. Of that one, people who aren't your friends see the month and not the day.
 
 ## Your Portal ID
 

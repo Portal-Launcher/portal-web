@@ -24,6 +24,7 @@ import {
   commas,
   date,
   empty,
+  exact,
   facts,
   flow,
   fold,
@@ -366,15 +367,16 @@ export function person({ call, box, title, meet, known, mine, changed, log, badg
             is.how === "team"
               ? t("adm.wears.team")
               : is.how === "hand"
-                ? t("adm.wears.hand", date(is.at))
+                ? t("adm.wears.hand")
                 : is.how === "asked"
-                  ? t("adm.wears.asked", ago(is.at))
+                  ? t("adm.wears.asked")
                   : is.how === "day"
                     ? t("adm.wears.day")
                     : is.how === "age"
-                      ? t("adm.wears.age", date(is.at))
+                      ? t("adm.wears.age", date(is.before))
                       : t("adm.wears.not"),
           ),
+          is.at ? h("small", {}, t("adm.wears.at", exact(is))) : null,
           wrong,
         ),
         is.how === "team" || one.fixed ? null : b,

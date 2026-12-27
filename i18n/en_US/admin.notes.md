@@ -66,6 +66,8 @@ Texts are plain and short. "They" and "their" are one player, never a group.
 | `adm.rep.*` | Reported texts of profiles. `adm.rep.keep`: button, leave the text as it is. `adm.rep.done.*`: %1 is a date. `adm.rep.before.*`: how often each was decided, after "Decided before:". |
 | `adm.rep.sees.*` | Who can read a text; becomes %1 in `adm.rep.now`, so no full stop. |
 | `adm.rep.of`, `adm.crashes.day`, `adm.crashes.of*` | %1 is the whole and chooses the form, %2 the part: "2 of 5 people". |
+| `adm.wears.at` | When somebody got a badge, for one person. %1 is a day and a time: "Dec 5, 2026, 12:43:04 PM". It stands under how they got it (`adm.wears.hand`, `.asked`, `.day`, `.age`, `.team`). |
+| `adm.badge.noTime` | Stands where the time would, beside a date: only the day was kept. Very short. |
 | `adm.badge.*` | What each badge is for, told to the admin who gives it. "Curator", "Tester" and so on as in the account pages. |
 | `adm.early.*` | The badge for having been there early. `take` and `give`: %1 how many people, %2 the badge. |
 | `adm.let*` | Allow somebody to write on their profile again. |

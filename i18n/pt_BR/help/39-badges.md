@@ -1,11 +1,11 @@
-source: 0a178625
+source: d47baf60
 title: Todas as insígnias, e como ganhar cada uma
 section: Contas e amigos
 description: Todas as insígnias do Portal, o que cada uma significa, quais você pode ganhar, quais só a equipe do Portal dá e como escolher as do seu perfil.
 keywords: insígnia, insígnias, emblema, medalha, guia de insígnias, lista de insígnias, ganhar, desbloquear, conseguir uma insígnia, apoio desde o início, equipe, criação, criador, colaboração, colaborador, tradução, tradutor, caça-bugs, chave-mestra, testes, testador, mostrar insígnia, esconder insígnia, escolher insígnias, badge, badges, curadoria, curador
 needs: accounts
 ---
-As insígnias mostram o que alguém fez. Não dá para comprá-las nem ganhá-las por horas jogadas.
+As insígnias mostram o que alguém fez. Não dá para comprá-las nem ganhá-las por horas jogadas. Cada uma mostra o dia em que você a conseguiu.
 
 ## Estas você mesmo pode ganhar
 

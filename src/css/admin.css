@@ -371,7 +371,7 @@
 .wears { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0 56px; margin-top: 10px; max-width: 900px; }
 .wears li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
 .wears .badge-art { flex: none; width: 56px; height: 56px; } .wears li:not(.is-worn) .badge-art { filter: grayscale(1); opacity: .42; }
-.wears div { flex: 1; min-width: 0; } .wears strong { display: block; font-weight: 600; } .wears div > span { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.wears div { flex: 1; min-width: 0; } .wears div > small { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; } .wears strong { display: block; font-weight: 600; } .wears div > span { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
 
 /* ---- profiles: what was reported ---- */
 [data-panel="profiles"] .bit__about { margin-top: 18px; }
@@ -398,7 +398,8 @@
 .bg__art { display: grid; place-items: start center; } .bg__art .badge-art { width: 168px; height: 168px; }
 .bg h2 { font: 400 34px/1.1 var(--display); text-transform: uppercase; } .bg h2 + .bit__about { margin-top: 8px; }
 .bg h3 { font-size: 16px; font-weight: 600; } .bg__rule, .bg__by { margin-top: 24px; } .bg__rule .bit__about { margin-top: 2px; } .bg .find { margin-top: 10px; flex-wrap: wrap; } .bg__off { margin-top: 24px; }
-.bg__list { margin: 12px 0 0 -12px; max-width: 720px; } .bg__list li { display: flex; align-items: center; gap: 6px; } .bg__list .prow { flex: 1; min-width: 0; min-height: 48px; padding-block: 5px; grid-template-columns: minmax(0, 1fr) auto; }
+.bg__list { margin: 12px 0 0 -12px; max-width: 720px; } .bg__list li { display: flex; align-items: center; gap: 6px; } .bg__list .prow { flex: 1; min-width: 0; min-height: 48px; padding-block: 5px; grid-template-columns: minmax(0, 1fr) auto; } .bg__list .prow__main { align-items: center; } .bg__list .prow__main > span { flex-basis: auto; color: inherit; font-size: inherit; } .bg__more { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.moment { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; } .moment span { color: var(--text); white-space: nowrap; } .moment small { font-size: inherit; white-space: nowrap; }
 .sure { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; min-width: 0; } .sure > div { min-width: 0; } .sure strong, .sure small { display: block; overflow-wrap: anywhere; } .sure small { color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 @media (max-width: 640px) {

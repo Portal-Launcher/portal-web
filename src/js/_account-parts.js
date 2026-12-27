@@ -57,7 +57,7 @@ export function about(p, { shut = false } = {}) {
     rows = [
       p.place ? line(pin, before(t("acc.c.part.place")), h("span", { dir: "auto" }, p.place)) : null,
       p.minecraft ? line(pad, t("acc.pro.playing", monthOf(p.minecraft))) : null,
-      p.joined ? line(portal, t("acc.pro.joined", monthOf(p.joined))) : null,
+      p.joined ? line(portal, t("acc.pro.joined", dayOf(p.joined))) : null,
       p.friendsSince ? line(users, t("acc.friends.since", monthOf(p.friendsSince))) : null,
       shut && n ? line(users, plural("acc.pro.nFollowers", n, count(n))) : null,
     ].filter(Boolean);
