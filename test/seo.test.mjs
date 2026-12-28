@@ -62,19 +62,17 @@ test("after a deploy, IndexNow is told only about pages whose day of last change
   <url><loc>https://portallauncher.com/install-rlcraft</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://portallauncher.com/help</loc></url>
 </urlset>`;
-  // nothing kept from before: only what changed today, never older changes
-  assert.deepEqual(fresh(xml, null, "2026-12-28"), ["https://portallauncher.com/", "https://portallauncher.com/install-rlcraft"]);
   // what was sent is kept, so the same page on the same day is not sent twice
   const sent = days(xml);
   assert.deepEqual(sent["https://portallauncher.com/faq"], "2026-12-20");
-  assert.deepEqual(fresh(xml, sent, "2026-12-28"), []);
+  assert.deepEqual(fresh(xml, sent), []);
   // a page that changed again, or a new one, is sent; the rest are not
   const later = xml
     .replace("faq</loc><lastmod>2026-12-20", "faq</loc><lastmod>2026-12-29")
     .replace("</urlset>", "<url><loc>https://portallauncher.com/install-dawncraft</loc><lastmod>2026-12-29</lastmod></url></urlset>");
-  assert.deepEqual(fresh(later, sent, "2026-12-29"), ["https://portallauncher.com/faq", "https://portallauncher.com/install-dawncraft"]);
+  assert.deepEqual(fresh(later, sent), ["https://portallauncher.com/faq", "https://portallauncher.com/install-dawncraft"]);
   // and only those go in what is sent
-  const body = payload(later, { origin: "https://portallauncher.com", key: "k", only: fresh(later, sent, "2026-12-29") });
+  const body = payload(later, { origin: "https://portallauncher.com", key: "k", only: fresh(later, sent) });
   assert.deepEqual(body.urlList, ["https://portallauncher.com/faq", "https://portallauncher.com/install-dawncraft"]);
 });
 

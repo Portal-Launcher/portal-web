@@ -6,9 +6,10 @@
 //   node tools/indexnow.mjs --changed --since 2026-12-01
 //   node tools/indexnow.mjs --dry           say what would be sent, and send nothing
 // Those read the sitemap of the last build (dist/, or OUT=), so build first.
-//   node tools/indexnow.mjs --live          what .github/workflows/indexnow.yml runs once a deploy to the site is live:
-//                                           reads the live sitemap, and sends only the pages whose day of last change
-//                                           is new since the last time IndexNow took them (kept in .indexnow/sent.json)
+//   node tools/indexnow.mjs --live          what .github/workflows/indexnow.yml runs for each commit to main: waits for
+//                                           Vercel to put it live, reads the live sitemap, and sends only the pages
+//                                           whose day of last change is new since IndexNow last took them (kept in
+//                                           .indexnow/sent.json)
 // IndexNow asks for changed pages only, and not the same page again and again, so --live never sends the whole
 // sitemap. A refusal or a network error is a warning in the log and never stops anything else.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -46,14 +47,11 @@ export function payload(xml, { origin, key: k, since, only } = {}) {
 // Each page of a sitemap and the day it last changed, as --live keeps it between runs.
 export const days = (xml) => Object.fromEntries(pages(xml).map((p) => [p.loc, p.lastmod.slice(0, 10)]));
 
-// The pages to send: those with a day of last change that IndexNow has not been told yet. With nothing kept from
-// an earlier run (the first, or once GitHub has let the cache go), only the pages that changed today, so an old
-// change is never sent again (the sitemap's lastmod tells search engines about those).
-export function fresh(xml, sent, today) {
-  return pages(xml)
-    .filter((p) => p.lastmod && (sent ? sent[p.loc] !== p.lastmod.slice(0, 10) : p.lastmod.slice(0, 10) >= today))
+// The pages to send: new ones, and those whose day of last change IndexNow has not been told yet.
+export const fresh = (xml, sent) =>
+  pages(xml)
+    .filter((p) => p.lastmod && sent[p.loc] !== p.lastmod.slice(0, 10))
     .map((p) => p.loc);
-}
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const get = async (url) => {
@@ -62,41 +60,68 @@ const get = async (url) => {
 };
 const warn = (m) => console.log(`::warning title=IndexNow::${m}`);
 
-// After a deploy: wait for it to be what the site serves, then send what changed. Never throws.
+// The live site's sitemap, or "" when it can't be read.
+const sitemap = async (origin) => {
+  const m = await get(`${origin}/sitemap.xml`).catch(() => ({ ok: false }));
+  return m.ok && m.text.includes("<urlset") ? m.text : "";
+};
+
+// Vercel's deploy of this commit to the live site, as GitHub records it: its address once it is done, "" if it
+// failed, or null if it has not finished in 15 minutes.
+async function deployed(repo, sha, token) {
+  const api = (path) =>
+    fetch(`https://api.github.com/repos/${repo}/${path}`, {
+      headers: { accept: "application/vnd.github+json", authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(20000),
+    }).then((r) => (r.ok ? r.json() : []));
+  for (let i = 0; i < 60; i++) {
+    if (i) await pause(15000);
+    const [d] = await api(`deployments?sha=${sha}&environment=Production&per_page=1`).catch(() => []);
+    if (!d) continue;
+    const [now] = await api(`deployments/${d.id}/statuses?per_page=1`).catch(() => []);
+    if (now?.state === "success") return now.environment_url || "x";
+    if (now?.state === "failure" || now?.state === "error") return "";
+  }
+  return null;
+}
+
+// When a commit reaches main: note what the site shows now, wait for Vercel to put the commit live, then send the
+// pages that changed. Never throws, so it never fails anything else.
 async function live(config, k) {
   const origin = config.origin,
     state = join(root, ".indexnow", "sent.json"),
-    out = process.env.GITHUB_OUTPUT;
-  const done = () => out && writeFileSync(out, "saved=true\n", { flag: "a" });
+    out = process.env.GITHUB_OUTPUT,
+    { GITHUB_REPOSITORY: repo, GITHUB_SHA: sha, GITHUB_TOKEN: token } = process.env;
   try {
+    // With nothing kept from an earlier run (the first, or once GitHub has let the cache go), what the site shows
+    // before this deploy is what IndexNow already had the chance to hear about.
+    let sent = existsSync(state) ? JSON.parse(readFileSync(state, "utf8")) : null;
+    if (!sent) {
+      const before = await sitemap(origin);
+      if (!before) return warn(`could not read ${origin}/sitemap.xml, so nothing was sent`);
+      sent = days(before);
+      console.log("nothing kept from an earlier run: counting from what the site shows before this deploy");
+    } else console.log(`kept from the last run: ${Object.keys(sent).length} pages`);
+    const at = await deployed(repo, sha, token);
+    if (at === null) return warn("Vercel's deploy of this commit did not finish in 15 minutes, so nothing was sent");
+    if (at === "") return warn("Vercel's deploy of this commit failed, so nothing was sent");
     // the deploy's own copy of the sitemap, when Vercel lets it be read, shows when the site has switched to it
-    let want = "";
-    if (process.env.DEPLOY_URL) {
-      const d = await get(`${process.env.DEPLOY_URL.replace(/\/$/, "")}/sitemap.xml`).catch(() => ({ ok: false }));
-      if (d.ok && d.text.includes("<urlset")) want = d.text;
-    }
+    const want = at.startsWith("https://") ? await sitemap(at.replace(/\/$/, "")) : "";
     let xml = "";
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 8 && (!xml || (want && xml !== want)); i++) {
       if (i) await pause(15000);
-      const m = await get(`${origin}/sitemap.xml`).catch(() => ({ ok: false }));
-      if (!m.ok || !m.text.includes("<urlset")) continue;
-      xml = m.text;
-      if (!want || xml === want) break;
+      xml = await sitemap(origin);
     }
     if (!xml) return warn(`could not read ${origin}/sitemap.xml, so nothing was sent`);
     if (want && xml !== want) warn("the live sitemap is not yet this deploy's, so this sends what it shows now");
     const keyFile = await get(`${origin}/${k}.txt`).catch(() => ({ ok: false }));
     if (!keyFile.ok || keyFile.text.trim() !== k) return warn(`${origin}/${k}.txt does not hold the key, so nothing was sent`);
-    const sent = existsSync(state) ? JSON.parse(readFileSync(state, "utf8")) : null,
-      list = fresh(xml, sent, new Date().toISOString().slice(0, 10)),
+    const list = fresh(xml, sent),
       keep = () => {
         mkdirSync(dirname(state), { recursive: true });
         writeFileSync(state, JSON.stringify(days(xml), null, 2) + "\n");
-        done();
+        if (out) writeFileSync(out, "saved=true\n", { flag: "a" });
       };
-    console.log(
-      sent ? `kept from the last run: ${Object.keys(sent).length} pages` : "nothing kept from an earlier run: only today's pages",
-    );
     if (!list.length) {
       console.log("no page has changed since IndexNow was last told");
       return keep();
