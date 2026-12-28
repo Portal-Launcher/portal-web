@@ -2,10 +2,11 @@
 // #edit, #as/<who>, #compare/<id>), so a reload, Back and a bookmark all work. Anybody's profile is at its number,
 // /18/Robin (_account-where.js), and at #person/<id> for a player who has none. The parts have a file each; this one is
 // the frame and the live line that keeps the friends up to date.
-import { api, me, shaped } from "./_api.js";
+import { Problem, api, me, shaped } from "./_api.js";
 import { $, $$, stuck } from "./_dom.js";
-import { friends, lists, say } from "./_account-friends.js";
+import { friends, lists, say as whatOf } from "./_account-friends.js";
 import { profiles } from "./_account-profile.js";
+import { messages } from "./_account-chat.js";
 import { settings } from "./_account-settings.js";
 import { privacy } from "./_account-privacy.js";
 import { collections } from "./_account-collections.js";
@@ -18,22 +19,28 @@ import { t } from "./_say.js";
 const app = $("[data-app]");
 const who = await me(true).catch(stuck);
 meBar(who);
-const title = (text) => (document.title = t("title.short", text));
+// the tab says how many messages are new, whatever part of the page is open
+let named = document.title,
+  fresh = 0;
+const titled = () => (document.title = fresh ? `(${fresh > 99 ? "99+" : fresh}) ${named}` : named);
+const title = (text) => ((named = t("title.short", text)), titled());
 
 const listeners = [];
 // whether the service has profiles is known once yours was asked for; until then nobody's name is a link
-const social = friends({ open: () => page?.supported() === true, heard: () => listeners.forEach((run) => run()) });
-let page = null;
+const social = friends({ open: () => page?.supported() === true, heard: () => listeners.forEach((run) => run()), chat: () => chat });
+let page = null,
+  chat = null;
 page = profiles($('[data-panel="profile"]'), {
   api,
   me: who,
-  say,
+  say: whatOf,
   note: told,
   title,
   social: () => social.now,
   on: (run) => listeners.push(run),
   remove: social.remove,
   block: social.block,
+  write: (id) => chat.way(id),
   changed: () => social.load().catch(() => {}),
   // this year so far, for a profile with no hours of its own yet
   async year() {
@@ -43,6 +50,19 @@ page = profiles($('[data-panel="profile"]'), {
   },
 });
 const set = settings(who, lists);
+chat = messages({
+  me: who,
+  say,
+  social,
+  doing: whatOf,
+  fresh(n) {
+    social.wrote(n);
+    if (n !== fresh) ((fresh = n), titled());
+  },
+  prefs: set.messages,
+  leave: () => (location.hash = "#friends"),
+});
+listeners.push(chat.changed);
 const cols = collections($('[data-panel="collections"]'), { api, me: who, note: told, title });
 /** The accounts elsewhere, saved with every press. They stand on the profile, and are connected here. */
 function elsewhere() {
@@ -80,23 +100,29 @@ async function go(first = false) {
     part = PARTS.includes(name),
     else_ = /^[0-9a-f]{32}$/.test(id) && (name === "person" || name === "compare") ? name : "",
     now =
-      name === "friends"
-        ? name
+      name === "friends" || name === "messages"
+        ? "friends"
         : name === "settings" || part
           ? "settings"
           : // whoever is no curator has nothing there, but can open a collection somebody published
             (name === "collections" && who.curator) || (name === "collection" && id)
             ? "collections"
             : "profile",
-    moved = at !== (name === "friends" ? name : name + id);
-  at = name === "friends" ? name : name + id;
+    // one conversation after another is the same page
+    where = name === "friends" || name === "messages" ? name : name + id,
+    moved = at !== where;
+  at = where;
   for (const p of $$("[data-panel]")) p.hidden = p.dataset.panel !== now;
   // somebody else's page is reached from friends, and belongs to them in the menu
   meAt(else_ || (number && !yours) ? "friends" : now === "collections" && !who.curator ? "" : now);
   if (now !== "profile") page.leave();
   if (moved && !part) scrollTo(0, 0);
+  if (name !== "messages") chat.shut();
   let doing;
-  if (now === "friends") {
+  if (name === "messages") {
+    doing = social.view(name);
+    title(chat.open(id));
+  } else if (now === "friends") {
     title(t("acc.c.part.friends"));
     doing = social.view(id);
   } else if (now === "collections") {
@@ -129,7 +155,7 @@ async function go(first = false) {
     doing = page.self("", yours ? place || undefined : (name === "profile" && id) || (name === "reviews" ? name : undefined));
   }
   // after a press in the menu, a screen reader starts at the new heading
-  if (!first) $(`[data-panel="${now}"] h1`)?.focus({ preventScroll: true });
+  if (!first && !(name === "messages" && chat.focus())) $(`[data-panel="${now}"] h1`)?.focus({ preventScroll: true });
   await doing;
 }
 follow(() => {
@@ -180,6 +206,9 @@ addEventListener("focusout", (e) => {
 // first message has the lists as they are, so nothing is missed while it was down. Without the line (it could not
 // open, or it dropped) the lists are read every two minutes while the page is in front.
 let line = null,
+  // its first word has come
+  ready = false,
+  refs = 0,
   tries = 0,
   again = 0,
   beat = 0,
@@ -189,13 +218,31 @@ function live() {
   if (line) return;
   let ws;
   try {
-    ws = new WebSocket(new URL(API + "/live", location.href).href.replace(/^http/, "ws"));
+    ws = new WebSocket(new URL(API + "/live?chat=1", location.href).href.replace(/^http/, "ws"));
   } catch {
     return;
   }
   line = ws;
   ws.addEventListener("message", (e) => heard(e.data));
   ws.addEventListener("close", (e) => lost(ws, e.code));
+}
+// What is said on the line and wants an answer: messages between friends. The answer as it came, or it was not reached.
+const asked = new Map();
+function say(message) {
+  if (!ready) return Promise.reject(new Problem(0, "offline", t("acc.err.offline")));
+  const ref = String(++refs);
+  return new Promise((done, lost) => {
+    const late = setTimeout(() => answered({ ref, t: "error", code: "timeout" }), 12_000);
+    asked.set(ref, { done, lost, late });
+    line.send(JSON.stringify({ ...message, ref }));
+  });
+}
+function answered(m) {
+  const one = asked.get(m.ref);
+  if (!one) return;
+  asked.delete(m.ref);
+  clearTimeout(one.late);
+  m.code === "offline" || m.code === "timeout" ? one.lost(new Problem(0, m.code, t("acc.err.offline"))) : one.done(m);
 }
 function heard(text) {
   if (typeof text !== "string" || text === "pong") return;
@@ -205,11 +252,14 @@ function heard(text) {
   } catch {
     return;
   }
+  if (m?.t === "ok" || m?.t === "error") return answered(m);
   if (m?.t === "hello") {
     tries = 0;
     clearInterval(beat);
     // the service answers this itself, and drops a line it has not heard from for a few minutes
     beat = setInterval(() => line?.readyState === WebSocket.OPEN && line.send("ping"), 50_000);
+    ready = true;
+    chat.hello(m);
     if (!social.latest) return;
     const next = { ...social.latest };
     for (const key of ["friends", "incoming", "incomingNext", "outgoing", "imported", "blocked"]) if (key in m) next[key] = m[key];
@@ -218,6 +268,7 @@ function heard(text) {
     } catch {}
     return;
   }
+  if (m?.t && chat.heard(m)) return;
   if (m?.t === "presence") {
     const at = social.latest?.friends.findIndex((f) => f.id === m.id) ?? -1;
     if (at < 0) return;
@@ -234,7 +285,10 @@ function heard(text) {
 function lost(ws, code) {
   if (ws !== line) return;
   line = null;
+  ready = false;
   clearInterval(beat);
+  for (const ref of [...asked.keys()]) answered({ ref, t: "error", code: "offline" });
+  chat.lost();
   // signed out elsewhere, or told it sends too much: the page does not keep knocking
   if (code === 4003 || code === 1008) return;
   // too many launchers on the account take every place: a page waits its turn

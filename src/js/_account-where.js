@@ -7,7 +7,7 @@ import { numberIn } from "./_number.js";
 export const PLACES = ["overview", "stats", "wardrobe", "played", "reviews", "collections"];
 // what else can stand behind the # at /account, and never means part of the profile that is open
 const PARTS = ["visibility", "privacy", "accounts", "modrinth", "devices", "data", "delete"],
-  OWN = ["profile", "friends", "settings", "edit", "as", "person", "compare", "collections", "collection", ...PARTS];
+  OWN = ["profile", "friends", "messages", "settings", "edit", "as", "person", "compare", "collections", "collection", ...PARTS];
 export { PARTS };
 
 let now = location.href;

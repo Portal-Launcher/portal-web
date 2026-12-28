@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
-import { createServer } from "node:http";
+import { createServer, request } from "node:http";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build as bundle } from "esbuild";
@@ -628,6 +628,8 @@ export async function run() {
     rel = await latest();
   // Worlds friends keep going together came with the release after 2.2.0: their pages show from that release on.
   if (process.env.PORTAL_SHARED_WORLDS !== "0" && newer(rel.version, "2.2.0") > 0) config.sharedWorlds = true;
+  // Messages between friends came with the release after 2.3.2: what the pages say about them shows from then on.
+  if (process.env.PORTAL_MESSAGES !== "0" && newer(rel.version, "2.3.2") > 0) config.messages = true;
   await installerSound(config, process.env.VERCEL_ENV === "production");
   pictures();
   // while serving, a rebuild writes over the last one, so there is never a moment with no site
@@ -1632,7 +1634,7 @@ if (serve) {
         out[h.key.toLowerCase()] = h.value.replace("; upgrade-insecure-requests", "");
     return out;
   };
-  createServer((q, s) => {
+  const server = createServer((q, s) => {
     let p;
     try {
       p = decodeURIComponent(new URL(q.url, "http://x").pathname);
@@ -1724,7 +1726,28 @@ if (serve) {
       ...sent(config, ask),
       "cache-control": /^\/(a|img|fonts|sound)\//.test(p) ? "max-age=600" : "no-store",
     }).end(readFileSync(f));
-  }).listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}`));
+  });
+  // the account page's live line (friends coming and going, and messages between them), handed on to the demo service
+  server.on("upgrade", (q, near, head) => {
+    if (!demo || !q.url.startsWith("/api/live")) return near.destroy();
+    const to = new URL(demo + q.url.slice(4)),
+      ask = request({ host: to.hostname, port: to.port, path: to.pathname + to.search, headers: { ...q.headers, host: to.host } });
+    const over = () => near.destroy();
+    near.on("error", over);
+    ask.on("error", over).on("response", over);
+    ask.on("upgrade", (r, far, first) => {
+      const said = [];
+      for (let i = 0; i < r.rawHeaders.length; i += 2) said.push(`${r.rawHeaders[i]}: ${r.rawHeaders[i + 1]}`);
+      near.write(`HTTP/1.1 101 Switching Protocols\r\n${said.join("\r\n")}\r\n\r\n`);
+      far.on("error", over).on("close", over);
+      near.on("close", () => far.destroy());
+      if (head.length) far.write(head);
+      if (first.length) near.write(first);
+      near.pipe(far).pipe(near);
+    });
+    ask.end();
+  });
+  server.listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}`));
   // one build at a time: a change that arrives during a build starts another when it ends
   let t,
     busy = false,

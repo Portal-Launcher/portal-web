@@ -42,8 +42,8 @@ export function say(f) {
   return [f.state === "offline" ? t("acc.friends.offline") : t("acc.friends.idle"), ""];
 }
 
-/** `open()`: whether somebody has a page here to open. `heard(lists)`: they changed. */
-export function friends({ open, heard }) {
+/** `open()`: whether somebody has a page here to open. `heard(lists)`: they changed. `chat()`: messages, once they are there. */
+export function friends({ open, heard, chat = () => null }) {
   let now = null,
     seen = "",
     asked = 0,
@@ -92,6 +92,8 @@ export function friends({ open, heard }) {
     );
   }
 
+  /** What can be done with a friend: write to them, and the rest behind a press. */
+  const can = (f) => [f.chat ? chat()?.button(f) : null, menu(f)].filter(Boolean);
   const part = (title, items, cls = "rows") =>
     items.length ? [h("section", { class: "fr__part" }, h("h2", {}, title), h("ul", { class: cls }, items))] : [];
   // the name opens their page, and the whole line with it
@@ -121,7 +123,7 @@ export function friends({ open, heard }) {
         rest ? h("small", {}, rest) : null,
         f.confirmed === false ? h("small", {}, INVITE) : null,
       ),
-      menu(f),
+      h("div", { class: "here__go" }, can(f)),
     );
   }
 
@@ -148,13 +150,13 @@ export function friends({ open, heard }) {
             ...part(t("acc.friends.onlineList"), on.map(here), "heres"),
             ...part(
               on.length ? t("acc.friends.others") : t("acc.friends.yours"),
-              off.map((p) => row(p, quiet(p), menu(p))),
+              off.map((p) => row(p, quiet(p), can(p))),
               "rows rows--two",
             ),
           ]
         : part(
             t("acc.friends.yours"),
-            got.map((p) => row(p, p.state === "offline" ? quiet(p) : say(p)[0], menu(p))),
+            got.map((p) => row(p, p.state === "offline" ? quiet(p) : say(p)[0], can(p))),
             "rows rows--two",
           );
     $("[data-friends]").replaceChildren(
@@ -180,11 +182,21 @@ export function friends({ open, heard }) {
   function view(to = "") {
     at = $(`[data-fr="${CSS.escape(to)}"]`) ? to : "";
     for (const box of $$("[data-fr]")) box.hidden = box.dataset.fr !== at;
-    for (const a of $$("[data-fr-nav] a")) a.hash = a.dataset.view ? `friends/${a.dataset.view}` : "friends";
+    for (const a of $$("[data-fr-nav] a"))
+      a.hash = a.dataset.view === "messages" ? "messages" : a.dataset.view ? `friends/${a.dataset.view}` : "friends";
     for (const a of $$("[data-fr-nav] a"))
       a.dataset.view === at ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     if (now) (tab("waiting", now.outgoing.length + now.imported.length), tab("blocked", now.blocked.length));
-    return follows();
+    // whoever is writing has no use for the people they follow
+    return at === "messages" ? undefined : follows();
+  }
+
+  /** Beside Friends in the menu: how many ask or wrote, else how many friends there are. `written`: messages not read yet. */
+  let written = 0;
+  function news() {
+    const waits = (now?.incoming.length ?? 0) + written,
+      all = now?.friends.length ?? 0;
+    $('[data-n="friends"]').textContent = waits ? t("acc.c.nNew", count(waits)) : all ? count(all) : "";
   }
 
   function draw() {
@@ -197,9 +209,8 @@ export function friends({ open, heard }) {
       place = was ? every().indexOf(was.closest("[data-k]")) : -1;
     const all = f.friends,
       on = all.filter((p) => p.state !== "offline"),
-      playing = on.filter((p) => p.state === "playing").length,
-      waits = f.incoming.length;
-    $('[data-n="friends"]').textContent = waits ? t("acc.c.nNew", count(waits)) : f.friends.length ? count(f.friends.length) : "";
+      playing = on.filter((p) => p.state === "playing").length;
+    news();
     $("[data-say]").textContent = !all.length
       ? ""
       : !on.length
@@ -431,6 +442,15 @@ export function friends({ open, heard }) {
     view,
     remove,
     block,
+    opens: open,
+    wrote(n) {
+      if (n !== written) ((written = n), news());
+    },
+    /** Whether somebody can be written to is another thing now. The rows show nothing of it, so none is drawn again. */
+    stands(id, chat) {
+      for (const all of [now, latest]) for (const f of all?.friends ?? []) if (f.id === id) f.chat = chat;
+      if (now) seen = JSON.stringify(now);
+    },
     get now() {
       return now;
     },
