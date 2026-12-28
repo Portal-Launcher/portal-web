@@ -89,7 +89,7 @@ body: home
 <dl class="rest__list">
 <div><dt>設定の同期</dt><dd>キー割り当てを一度変えれば、すべての起動構成に反映されます。</dd></div>
 <div><dt>ワールドのバックアップ</dt><dd>ワンクリックでワールドをバックアップし、あとで復元できます。</dd></div>
-<div><dt>サーバー一覧</dt><dd>ゲームを起動する前に、どのサーバーが動いていて、どれくらい混んでいるかがわかります。</dd></div>
+<div><dt>サーバーリスト</dt><dd>ゲームを起動する前に、どのサーバーが動いていて、どれくらい混んでいるかがわかります。</dd></div>
 <div><dt>Modリスト</dt><dd>毎回入れるModを保存しておけば、まとめて一度に追加できます。</dd></div>
 <div><dt>ランタイムブースト</dt><dd>起動構成ごとにJavaの設定と速いほうのグラフィックカードを選び、毎回の起動時間を計ります。初期設定ではオフです。</dd></div>
 <div><dt>検索</dt><dd>起動構成、ワールド、サーバー、Mod、設定から、Portalのあらゆる機能まで、まとめて検索できます。</dd></div>
@@ -104,9 +104,9 @@ body: home
 <h2 class="display display--s arrive">自分の目で確かめる</h2>
 <dl class="trust__list">
 <div class="arrive"><dt>{{icon code}}オープンソース</dt><dd>ベースになっているPrism Launcherと同じGPL-3.0です。コードは誰でも読むことができ、どのリリースもビルドの過程まで公開されています。</dd><dd><a class="link" href="https://github.com/{{config.repo}}">ソースコード</a></dd></div>
-<div class="arrive i1"><dt>{{icon eye-off}}広告なし、トラッカーなし</dt><dd>有料プランも課金もありません。Portalが通信するのは必要なサービスだけで、すべて一覧にしてあります{{#accounts}}。プレイ統計が何を記録するかと、それをオフにするスイッチも載っています{{/accounts}}。</dd><dd><a class="link" href="/help/what-is-sent">Portalが何を誰に送るか</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}広告なし、トラッカーなし</dt><dd>有料プランも課金もありません。Portalが通信するのは必要なサービスだけで、すべて一覧にしてあります{{#accounts}}。プレイ統計が何を記録するかと、それをオフにするスイッチも載っています{{/accounts}}。</dd><dd><a class="link" href="/help/what-is-sent">Portalが送るものと送り先</a></dd></div>
 <div class="arrive i2"><dt>{{icon folder}}ファイルは自分のもの</dt><dd>起動構成はPCの普通のフォルダーです。ワールド、Mod、スクリーンショットは、わかりやすい場所にあります。</dd><dd><a class="link" href="/help/move-in">起動構成を移す</a></dd></div>
-{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Windowsの警告について</dt><dd>インストーラーにはまだコード署名がないため、実行前にWindowsの確認画面が表示されます。どのリリースにも照合用のチェックサムがあります{{#config.signPath}}。署名をどう行うかはコード署名ポリシーに書いてあります{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">ダウンロードを確認</a>{{#config.signPath}} · <a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}署名済みで、確認もできる</dt><dd>{{#config.signPath}}無料のコード署名はSignPath.ioが提供し、証明書はSignPath Foundationが発行しています。{{/config.signPath}}{{^config.signPath}}PortalのWindows用ファイルには署名があります。{{/config.signPath}}どのリリースにも照合用のチェックサムもあります。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">コード署名ポリシー</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">ダウンロードを確認</a></dd></div>{{/config.signed}}
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Windowsの警告について</dt><dd>インストーラーにはまだコード署名がないため、実行前にWindowsの確認画面が表示されます。どのリリースにも照合用のチェックサムがあります{{#config.signPath}}。署名をどう行うかはコード署名ポリシーに書いてあります{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">ダウンロードを確認する</a>{{#config.signPath}} · <a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}署名済みで、確認もできる</dt><dd>{{#config.signPath}}無料のコード署名はSignPath.ioが提供し、証明書はSignPath Foundationが発行しています。{{/config.signPath}}{{^config.signPath}}PortalのWindows用ファイルには署名があります。{{/config.signPath}}どのリリースにも照合用のチェックサムもあります。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">コード署名ポリシー</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">ダウンロードを確認する</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
 {{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong>ダウンロード</span>{{#github.starry}}<span>GitHubのスター<strong data-gh="stars">{{github.starsText}}</strong></span>{{/github.starry}}</p>{{/github}}

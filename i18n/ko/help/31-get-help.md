@@ -1,6 +1,6 @@
 source: e6870f7b
-title: 도움 받기
-seo: Portal Launcher 도움 받기
+title: 도움받기
+seo: Portal Launcher 도움받기
 section: 도움말과 안전
 description: Discord나 GitHub에서 Portal Launcher에 관해 물어볼 곳, 그리고 한 번에 고칠 수 있게 어떤 로그와 정보를 보내면 되는지 알려 드려요.
 keywords: 지원, 고객 지원, 문의, 연락처, 버그 신고, 버그 제보, 오류 신고, 이슈, github, 피드백, 건의, 기능 요청, 로그, 버전 번호, prism launcher, 신고, 이메일, 비공개 문의

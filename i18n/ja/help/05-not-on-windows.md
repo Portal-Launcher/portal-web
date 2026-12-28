@@ -28,7 +28,7 @@ MicrosoftアカウントでJava Editionを持っている必要があります�
 {{#os.every}}どのOSのフレンドもPortalを使えます。ほかのランチャーを使うフレンドも、Java Editionで遊んでいれば、同じパックを使えます。{{/os.every}}{{^os.every}}MacやLinuxのフレンドも、Java Editionで遊んでいれば、同じパックを使えます。{{/os.every}}
 
 - **共有する**。Portalから共有したパックはModrinthのShared Instancesサービスを使うので、同じ招待リンクがModrinth Appでも開けます。[パックを共有する](/help/share-a-pack)をご覧ください。
-- **ファイルを送る**。起動構成を、Modrinthやほかのランチャーで開ける`.mrpack`ファイルの**Modrinthのパック**としてエクスポートするか、Prism LauncherとMultiMCでインポートできる**Portal zip**としてエクスポートします。[パックのエクスポートとインポート](/help/export-and-import)をご覧ください。
+- **ファイルを送る**。起動構成を、Modrinthやほかのランチャーで開ける`.mrpack`ファイルの**Modrinthパック**としてエクスポートするか、Prism LauncherとMultiMCでインポートできる**Portal zip**としてエクスポートします。[パックのエクスポートとインポート](/help/export-and-import)をご覧ください。
 
 どのランチャーから起動しても、Minecraft自体は同じです。MinecraftのバージョンとModがそろっていれば、ランチャーが違うフレンドとも同じサーバーで遊べます。
 

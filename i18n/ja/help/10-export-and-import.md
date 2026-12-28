@@ -17,7 +17,7 @@ keywords: エクスポート, インポート, mrpack, Modrinth パック, Curse
 | 種類 | 内容 |
 |---|---|
 | **Portal zip** | 起動構成全体を1つのファイルにしたコピー。Portal、Prism Launcher、MultiMCでインポートできます。別のPCへの引っ越しやバックアップにはこれを選びます。 |
-| **Modrinthのパック** | Modrinthやほかのランチャーで開ける`.mrpack`ファイル。ModrinthのModは入手元の情報だけが記録され、それ以外はすべてファイルに含まれます。 |
+| **Modrinthパック** | Modrinthやほかのランチャーで開ける`.mrpack`ファイル。ModrinthのModは入手元の情報だけが記録され、それ以外はすべてファイルに含まれます。 |
 | **CurseForgeパック** | CurseForgeのパック形式のzip。CurseForgeのModは入手元の情報だけが記録され、それ以外はすべてファイルに含まれます。 |
 
 ModrinthやCurseForgeのパックでは、**パック名**、**バージョン**、**概要**、**作者**を入力できます。

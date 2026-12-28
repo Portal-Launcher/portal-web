@@ -45,24 +45,24 @@ css: pages
 <ul class="dl__files">
 <li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Полный установщик</strong><span>Всё в одном файле, поэтому при установке ничего не докачивается. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
 {{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Zip-архив</strong><span>Распакуйте куда угодно и запустите portallauncher.exe. Экземпляры всё равно хранятся в вашей папке пользователя. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
-<li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Для Windows</strong><span>Установщик для Windows 10 и 11. Во время установки он скачивает самую новую версию Portal.</span></span>{{icon download}}</a></li>
+<li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Для Windows</strong><span>Установщик для Windows 10 и 11. Во время установки он скачивает последнюю версию Portal.</span></span>{{icon download}}</a></li>
 {{#release.dmg}}<li class="not-mac"><a href="{{release.dmg.url}}">{{icon apple}}<span><strong>Для Mac</strong><span>Образ диска для macOS 13 и новее, Apple silicon и Intel. {{release.dmgSize}}.</span></span>{{icon download}}</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="not-linux"><a href="{{release.appimage.url}}">{{icon terminal}}<span><strong>Для Linux</strong><span>AppImage для 64-битных ПК x86 и Steam Deck. {{release.appimageSize}}.</span></span>{{icon download}}</a></li>{{/release.appimage}}
-<li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>Старые версии</strong><span>Все выпуски с примечаниями.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>Старые версии</strong><span>Все релизы с примечаниями.</span></span>{{icon arrow-right}}</a></li>
 <li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Исходный код</strong><span>GPL-3.0. Соберите сами или поставьте звезду, чтобы Portal было легче найти другим.</span></span>{{icon arrow-right}}</a></li>
 <li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>Задавайте вопросы, делитесь сборками и знакомьтесь с другими игроками.</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>
 <div class="dl__stack"><section class="panel dl__card">
 <h2>Проверьте файл</h2>
-<p class="muted">Каждый выпуск собирается публично из кода, который можно прочитать. <a class="link" href="/help/check-your-download">Как проверить скачанный файл, шаг за шагом</a></p>
+<p class="muted">Каждый релиз собирается публично из кода, который можно прочитать. <a class="link" href="/help/check-your-download">Как проверить скачанный файл, шаг за шагом</a></p>
 <details class="dl__sums"><summary>Суммы SHA-256{{icon chevron-down}}</summary>
 <p><code>{{config.installer.name}}</code></p><p class="dl__hash"><code>{{release.webSum}}</code></p>
 <p><code>{{release.setup.name}}</code></p><p class="dl__hash"><code>{{release.sum}}</code></p>
 {{#release.dmg}}<p><code>{{release.dmg.name}}</code></p><p class="dl__hash"><code>{{release.dmgSum}}</code></p>
 {{/release.dmg}}{{#release.appimage}}<p><code>{{release.appimage.name}}</code></p><p class="dl__hash"><code>{{release.appimageSum}}</code></p>
 {{/release.appimage}}</details>
-{{#config.signPath}}<p class="muted">Бесплатная подпись кода предоставлена <a class="link" href="https://about.signpath.io">SignPath.io</a>, сертификат — <a class="link" href="https://signpath.org">SignPath Foundation</a>. Какие файлы подписываются и кто одобряет каждый выпуск, описано в <a class="link" href="/code-signing">политике подписи кода</a>.</p>{{/config.signPath}}
+{{#config.signPath}}<p class="muted">Бесплатная подпись кода предоставлена <a class="link" href="https://about.signpath.io">SignPath.io</a>, сертификат — <a class="link" href="https://signpath.org">SignPath Foundation</a>. Какие файлы подписываются и кто одобряет каждый релиз, описано в <a class="link" href="/code-signing">политике подписи кода</a>.</p>{{/config.signPath}}
 </section>
 {{#os.every}}<section class="panel dl__card">
 <h2>Windows, Mac и Linux</h2>

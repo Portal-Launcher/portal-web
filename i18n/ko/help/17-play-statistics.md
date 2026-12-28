@@ -14,7 +14,7 @@ Portal은 [Portal 계정](/help/portal-account)에 플레이 기록을 남겨요
 - PC 시계가 UTC와 몇 시간 차이 나는지. 그래야 밤늦게 플레이한 것이 내가 사는 곳 기준으로 밤으로 집계돼요. 내 위치는 기록하지 않아요.
 {{^release.asksHelp}}- 세션이 어떻게 끝났는지. 크래시도 포함해요.
 {{/release.asksHelp}}- 참가한 공개 서버, 그리고 함께 플레이한 친구.
-- 캔 블록 수, 걸은 거리, 달성한 발전 과제처럼 내 세계와 [서버](#on-servers)에서 Minecraft가 기록해 두는 수치.
+- 채굴한 블록 수, 걸은 거리, 달성한 발전 과제처럼 내 세계와 [서버](#on-servers)에서 Minecraft가 기록해 두는 수치.
 {{^release.asksHelp}}- 어떤 Portal 기능을 쓰는지, 어떤 PC로 플레이하는지.{{/release.asksHelp}}
 
 세계 이름, 시드, 좌표, 채팅은 절대 기록하지 않아요.

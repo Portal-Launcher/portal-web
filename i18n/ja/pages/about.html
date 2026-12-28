@@ -34,8 +34,8 @@ css: pages
 
 <h2 id="signing">コード署名</h2>
 {{#config.signPath}}<p>無料のコード署名は<a class="link" href="https://about.signpath.io">SignPath.io</a>が提供し、証明書は<a class="link" href="https://signpath.org">SignPath Foundation</a>が発行しています。どのファイルに署名するか、リリースをどうビルドするか、私が各リリースをどう承認するかは、<a class="link" href="/code-signing">コード署名ポリシー</a>にあります。</p>{{/config.signPath}}
-{{^config.signed}}<p>リリースにはまだ署名がないため、インストーラーを実行する前にWindows SmartScreenの確認画面が出ます。ただし、発行元の名前よりも確かなものを、今でも確認できます。1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開ビルドされ、完全版の各ダウンロードにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。小さなインストーラーには、代わりに<a class="link" href="/download">ダウンロードページ</a>にチェックサムがあります。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
-{{#config.signed}}<p>1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開ビルドもされ、完全版の各ダウンロードにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。小さなインストーラーには、代わりに<a class="link" href="/download">ダウンロードページ</a>にチェックサムがあります。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>{{/config.signed}}
+{{^config.signed}}<p>リリースにはまだ署名がないため、インストーラーを実行する前にWindows SmartScreenの確認画面が出ます。ただし、発行元の名前よりも確かなものを、今でも確認できます。1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開ビルドされ、完全版の各ダウンロードにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。小さなインストーラーには、代わりに<a class="link" href="/download">ダウンロードページ</a>にチェックサムがあります。<a class="link" href="/help/check-your-download">ダウンロードを確認する</a></p>{{/config.signed}}
+{{#config.signed}}<p>1.0.6以降のすべてのリリースは、誰でも読めるコミットからGitHub Actionsで公開ビルドもされ、完全版の各ダウンロードにはそれを示す署名付きの記録（ビルドの来歴証明、build provenance attestation）が付いています。小さなインストーラーには、代わりに<a class="link" href="/download">ダウンロードページ</a>にチェックサムがあります。<a class="link" href="/help/check-your-download">ダウンロードを確認する</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="Portalの概要">
 <dl>

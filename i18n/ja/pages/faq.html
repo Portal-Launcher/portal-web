@@ -17,14 +17,14 @@ css: pages
 <p>はい。Portal Launcherは無料で、広告も有料プランもアプリ内課金もありません。GPL-3.0ライセンスのオープンソースです。<a class="link" href="/about">Portalについて</a></p>
 
 <h3 id="safe">Portal Launcherは安全ですか？</h3>
-<p>どのリリースも、誰でも読めるソースコードからGitHub Actionsで公開ビルドしていて、ダウンロードしたファイルがビルドされたファイルとまったく同じかを確かめられます。MinecraftへのサインインはMicrosoftのページで行うので、パスワードがPortalに渡ることはありません。{{^accounts}}ランチャーにはテレメトリーがなく、{{/accounts}}{{#accounts}}ランチャーには広告もサードパーティの分析もなく、{{/accounts}}通信するサービスはすべて一覧にしてあります。<a class="link" href="/help/what-is-sent">Portalが何を誰に送るか</a></p>
-{{^config.signed}}<p>インストーラーにはまだコード署名がないため、初めて開くときにWindowsの警告が出ます。証明書がないために出る警告で、中身に問題があるという意味ではありません。<a class="link" href="/help/check-your-download">ダウンロードを確認</a>{{#config.signPath}} · <a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>PortalのWindows用ファイルには署名があります{{#config.signPath}}。無料のコード署名はSignPath.ioが提供し、証明書はSignPath Foundationが発行しています。<a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}{{^config.signPath}}。<a class="link" href="/help/check-your-download">ダウンロードを確認</a>{{/config.signPath}}</p>{{/config.signed}}
+<p>どのリリースも、誰でも読めるソースコードからGitHub Actionsで公開ビルドしていて、ダウンロードしたファイルがビルドされたファイルとまったく同じかを確かめられます。MinecraftへのサインインはMicrosoftのページで行うので、パスワードがPortalに渡ることはありません。{{^accounts}}ランチャーにはテレメトリーがなく、{{/accounts}}{{#accounts}}ランチャーには広告もサードパーティの分析もなく、{{/accounts}}通信するサービスはすべて一覧にしてあります。<a class="link" href="/help/what-is-sent">Portalが送るものと送り先</a></p>
+{{^config.signed}}<p>インストーラーにはまだコード署名がないため、初めて開くときにWindowsの警告が出ます。証明書がないために出る警告で、中身に問題があるという意味ではありません。<a class="link" href="/help/check-your-download">ダウンロードを確認する</a>{{#config.signPath}} · <a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>PortalのWindows用ファイルには署名があります{{#config.signPath}}。無料のコード署名はSignPath.ioが提供し、証明書はSignPath Foundationが発行しています。<a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}{{^config.signPath}}。<a class="link" href="/help/check-your-download">ダウンロードを確認する</a>{{/config.signPath}}</p>{{/config.signed}}
 
 <h3 id="own-minecraft">Minecraftを持っている必要がありますか？</h3>
 <p>はい。Minecraft: Java Editionを持っているMicrosoftアカウントで、Microsoftのページからサインインします。ゲームを持っていないアカウントでは、Portalは製品版のゲームを起動しません。好きな名前のオフラインアカウントも追加できますが、先にゲームを持っているアカウントでサインインしておく必要があります。<a class="link" href="/help/install">Portalをインストール</a></p>
 
 <h3 id="mac-linux">Portal LauncherはMacやLinuxで動きますか？</h3>
-{{#os.every}}<p>はい。Portal Launcherは、Windows 10と11、macOS 13以降のMac（AppleシリコンとIntel）、Linux（AppImage）で動きます。<a class="link" href="/download">ダウンロード</a></p>{{/os.every}}{{^os.every}}<p>まだです。Portal Launcher {{release.version}}は、64ビットPCのWindows 10とWindows 11で動きます。macOSとLinuxは対応を再開予定です。それまでの間も、Portalから共有したパックはModrinth Appでも開けるので、MacやLinuxのフレンドも同じパックで遊べます。<a class="link" href="/help/not-on-windows">Windows以外の場合</a></p>{{/os.every}}
+{{#os.every}}<p>はい。Portal Launcherは、Windows 10と11、macOS 13以降のMac（AppleシリコンとIntel）、Linux（AppImage）で動きます。<a class="link" href="/download">ダウンロード</a></p>{{/os.every}}{{^os.every}}<p>まだです。Portal Launcher {{release.version}}は、64ビットPCのWindows 10とWindows 11で動きます。macOSとLinuxは対応を再開予定です。それまでの間も、Portalから共有したパックはModrinth Appでも開けるので、MacやLinuxのフレンドも同じパックで遊べます。<a class="link" href="/help/not-on-windows">Windows以外で使う</a></p>{{/os.every}}
 
 <h3 id="old-windows">Portal LauncherはWindows 7、Windows 8、32ビットPCで動きますか？</h3>
 <p>いいえ。Windowsでは、64ビットのWindows 10かWindows 11が必要です。{{#release.dmg}}MacではmacOS 13以降が必要です。{{/release.dmg}}<a class="link" href="/requirements">必要なもの</a></p>
@@ -66,7 +66,7 @@ css: pages
 {{#accounts}}<p>はい。ランチャーでワールドをフレンドに公開すると、Portalのフレンドリストにいるフレンドが自分のランチャーから参加できます。サーバーを借りる必要はありません。フレンドがそのまま入れるようにするか、先に参加リクエストを送ってもらうかは、自分で選べます。2台のPCは直接つながるので、お互いのIPアドレスが相手に見えます。<a class="link" href="/join-a-friends-world">サーバーなしでフレンドのワールドに参加</a></p>{{/accounts}}{{^accounts}}<p>Portalを通しては、まだできません。フレンドは、Minecraft自体にある方法で参加できます。サーバー、Realm、同じネットワークでの「LANに公開」です。Portalの役目は、全員のパックをそろえておくことです。一度共有すれば、パックの変更は、フレンドが次に「プレイ」を押したときに届きます。<a class="link" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ</a></p>{{/accounts}}
 
 <h3 id="modrinth-account">Modrinthアカウントは必要ですか？</h3>
-<p>いいえ。起動構成を作る、Modを追加してアップデートする、クローゼットなど、1人で使う機能はすべてアカウントなしで使えます。{{^accounts}}無料のModrinthアカウントが必要なのは、パックを共有するとき、パックに参加するとき、フレンドリストを使うときだけです。{{/accounts}}{{#accounts}}無料のModrinthアカウントが必要なのは、パックを共有するときとパックに参加するときだけです。フレンド機能はPortalアカウントに含まれています。{{/accounts}}<a class="link" href="/help/share-a-pack">パックを共有</a></p>
+<p>いいえ。起動構成を作る、Modを追加してアップデートする、クローゼットなど、1人で使う機能はすべてアカウントなしで使えます。{{^accounts}}無料のModrinthアカウントが必要なのは、パックを共有するとき、パックに参加するとき、フレンドリストを使うときだけです。{{/accounts}}{{#accounts}}無料のModrinthアカウントが必要なのは、パックを共有するときとパックに参加するときだけです。フレンド機能はPortalアカウントに含まれています。{{/accounts}}<a class="link" href="/help/share-a-pack">パックを共有する</a></p>
 
 {{#accounts}}<h3 id="portal-account">Portalアカウントは必要ですか？</h3>
 <p>いいえ。ランチャーはアカウントなしで使えます。PortalアカウントはMinecraftアカウントそのもので、パスワードもメールアドレスもいりません。フレンド機能、PC間での設定の同期、プレイ統計（オフにもできます）に使います。<a class="link" href="/rules">アカウントのルール</a></p>{{/accounts}}
@@ -95,7 +95,7 @@ css: pages
 <p>Windowsの設定を開き、「アプリ」、「インストールされているアプリ」の順に進みます。Portal Launcherを見つけて「アンインストール」を選びます。起動構成とそのワールドは、別のフォルダー<code>%APPDATA%\PortalLauncher</code>にあります。残しておきたいものがあれば、フォルダーを削除する前にコピーしておきましょう。インストーラーではなくzipを使った場合は、展開したフォルダーを削除します。{{#release.dmg}}Macでは、「アプリケーション」からPortal Launcherをゴミ箱にドラッグします。データは<code>~/Library/Application Support/PortalLauncher</code>にあります。{{/release.dmg}}{{#release.appimage}}Linuxでは、AppImageを削除します。データは<code>~/.local/share/PortalLauncher</code>にあります。{{/release.appimage}}<a class="link" href="/help/update-or-remove">Portalのアップデートと削除</a></p>
 
 <h3 id="data">Portalはプレイヤーのデータを収集しますか？</h3>
-{{^accounts}}<p>いいえ。ランチャーにはテレメトリーも、分析も、広告もなく、何をしているかを送信することもありません。通信するのは、Microsoft、Modrinth、CurseForge、GitHubなど、動作に必要なサービスだけです。<a class="link" href="/help/what-is-sent">Portalが何を誰に送るか</a></p>{{/accounts}}
+{{^accounts}}<p>いいえ。ランチャーにはテレメトリーも、分析も、広告もなく、何をしているかを送信することもありません。通信するのは、Microsoft、Modrinth、CurseForge、GitHubなど、動作に必要なサービスだけです。<a class="link" href="/help/what-is-sent">Portalが送るものと送り先</a></p>{{/accounts}}
 {{#accounts}}<p>ランチャーには広告もトラッカーもなく、Portalアカウントがなくても使えます。アカウントがある場合、Portalは、Minecraftの名前、フレンド、同期すると選んだものなど、使っている機能に必要なものを保存します。アカウントでオフにしない限り、フレンドには、オンラインかどうかと、何を遊んでいるかが見えます。プレイ統計は、オフにするまでアカウントに保存されます。<a class="link" href="/privacy">プライバシー</a></p>{{/accounts}}
 <p>知っておいてほしいことが1つあります。ランチャーでModrinthにサインインすると、Modrinthのフレンドには、Portalを開いているときと、遊んでいる起動構成の名前が見えます。初期設定ではオンです。名前を隠すには、設定の「共有とプライバシー」で<strong>プレイ中のゲーム</strong>をオフにします。まったく見えないようにするには、Modrinthからサインアウトします。<a class="link" href="/help/friends">フレンド</a></p>
 
@@ -105,7 +105,7 @@ css: pages
 <p>はい。<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>では、質問したり、パックを一緒に遊ぶ人を探したり、作ったものを見せたり、Portalを作っている本人と話したりできます。</p>
 
 <h3 id="help">バグの報告や質問はどこでできますか？</h3>
-<p>ちょっとした質問は<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>へ、バグの報告は<a class="link" href="https://github.com/{{config.repo}}/issues">GitHubのissue</a>へどうぞ。何をしたか、どうなるはずだったか、実際にどうなったかを書き、ゲームのログとPortalのバージョンを添えてください。ゲームがクラッシュした場合は、先に<a class="link" href="/help/fix-a-crash">クラッシュを直す</a>を試してみましょう。Prism Launcherのコミュニティには問い合わせないようお願いします。Portalは別のプロジェクトなので、Prismの側では直せません。<a class="link" href="/help/get-help">助けを求める</a></p>
+<p>ちょっとした質問は<a class="link" href="{{config.discord}}" rel="noopener">PortalのDiscord</a>へ、バグの報告は<a class="link" href="https://github.com/{{config.repo}}/issues">GitHubのissue</a>へどうぞ。何をしたか、どうなるはずだったか、実際にどうなったかを書き、ゲームのログとPortalのバージョンを添えてください。ゲームがクラッシュした場合は、先に<a class="link" href="/help/fix-a-crash">クラッシュを直す</a>を試してみましょう。Prism Launcherのコミュニティには問い合わせないようお願いします。Portalは別のプロジェクトなので、Prismの側では直せません。<a class="link" href="/help/get-help">困ったときの相談先</a></p>
 
 <h3 id="security">セキュリティの問題を見つけました。どこに報告すればいいですか？</h3>
 <p>公開のissueには書かないでください。GitHubの<a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">脆弱性の報告</a>ページか、<a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>へのメールで、非公開で報告してください。ほかの人に知られる前に修正できます。</p>

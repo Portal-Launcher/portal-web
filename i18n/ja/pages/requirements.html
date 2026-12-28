@@ -28,7 +28,7 @@ css: pages
 
 <h2 id="windows">Windows</h2>
 <p>Portalは、64ビットのIntelとAMDのプロセッサーで動くWindows 10とWindows 11向けに作られています。それより古いWindowsには対応していません。{{#os.windowsOnly}}MacとLinux向けのPortalはまだありませんが、どちらも対応を再開する予定です。<a class="link" href="/faq#mac-linux">それまでに使えるもの</a>{{/os.windowsOnly}}</p>
-<p>インストーラーはPortalを自分のユーザーフォルダー<code>%LOCALAPPDATA%\Programs\PortalLauncher</code>に入れるので、Portal自体に管理者権限は要りません。<a class="link" href="/help/install">Portalをインストールする</a></p>
+<p>インストーラーはPortalを自分のユーザーフォルダー<code>%LOCALAPPDATA%\Programs\PortalLauncher</code>に入れるので、Portal自体に管理者権限は要りません。<a class="link" href="/help/install">Portalをインストール</a></p>
 <p>Portalには、多くのWindowsプログラムが共通で使うMicrosoftのVisual C++ランタイムも必要です。<strong>Visual Studio Runtime</strong>のチェックを外さない限り、インストーラーがMicrosoftからダウンロードして実行します。この部分はMicrosoftのインストーラーなので、管理者権限を求められることがあります。zip版はこれを取得しません。zip版のPortalを起動したときに<code>vcruntime140.dll</code>などのファイルが見つからないとWindowsに表示されたら、<a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">Microsoftからランタイムを入手してください</a>。</p>
 
 {{#release.dmg}}<h2 id="mac">Mac</h2>
@@ -44,7 +44,7 @@ css: pages
 <p>Portalは、いくつの起動構成が使っていても、Modファイルを1つずつしか持ちません。同じModを使う10個のパックも、1個分の容量で済みます。<a class="link" href="/help/disk-space">ディスク容量</a></p>
 
 <h2 id="java">Java</h2>
-<p>Javaをインストールする必要はありません。Minecraftのバージョンによって必要なJavaのバージョンが違いますが、それを必要とする起動構成を初めてプレイするときに、Portalが合うものをダウンロードします。Javaを自分で管理したい場合は、初回の起動時に選べて、後から設定で変えることもできます。</p>
+<p>Javaをインストールする必要はありません。Minecraftのバージョンによって必要なJavaのバージョンが違いますが、それを必要とする起動構成を初めてプレイするときに、Portalが合うものをダウンロードします。Javaを自分で管理したい場合は、初回の起動時に選べて、あとから設定で変えることもできます。</p>
 
 <h2 id="memory">メモリ</h2>
 <p>初回の起動時に、PortalはPCのメモリ量を調べ、ゲームが使ってよい量を決めます。8 GBか16 GBのPCでは3 GB、32 GBのPCでは6 GBです。PCのメモリの4分の3を超える量になることはありません。決めた数値は画面に表示され、変えることもできます。大きなパックにはそれより多く必要です。PCにあるメモリの半分くらいまでを目安に、6～8 GBに増やしましょう。<a class="link" href="/allocate-more-ram-to-minecraft">どれくらい割り当てるか</a></p>

@@ -24,7 +24,7 @@ needs: signpath
 <li><code>portallauncher.exe</code>：ランチャー本体。</li>
 <li><code>PortalUpdate.exe</code>、<code>portallauncher_updater.exe</code>、<code>portallauncher_filelink.exe</code>：ランチャーと同じ場所に置かれ、アップデートの適用やファイルリンクの設定を行う補助プログラム。</li>
 </ul>
-{{^os.windowsOnly}}<p>MacとLinuxのファイルは対象外です。Macのアプリは証明書ではなくビルド自体によって署名されていて、Appleの公証も受けていないため、初めて開くときに一度だけmacOSの確認が出ます。LinuxのAppImageには署名がありません。どちらも、リリースに付いているビルドの来歴証明（build provenance attestation）とチェックサムで、どのコミットからビルドされたかがわかります。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></p>
+{{^os.windowsOnly}}<p>MacとLinuxのファイルは対象外です。Macのアプリは証明書ではなくビルド自体によって署名されていて、Appleの公証も受けていないため、初めて開くときに一度だけmacOSの確認が出ます。LinuxのAppImageには署名がありません。どちらも、リリースに付いているビルドの来歴証明（build provenance attestation）とチェックサムで、どのコミットからビルドされたかがわかります。<a class="link" href="/help/check-your-download">ダウンロードを確認する</a></p>
 {{/os.windowsOnly}}<p>どのファイルも製品名がPortal Launcherで、バージョンは一緒に配布されるリリースと同じです。署名に送る前に、ビルドの中でこの両方を確認し、違うファイルがあればそこで止まります。</p>
 <p>Portalが作ったものでないものは、作者の署名のまま、または署名なしのままです。ランチャーと一緒に配布されるQtなどのライブラリ、<a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>、PortalがMinecraftのバージョンごとにダウンロードするJava、Microsoft自身が署名するMicrosoftのVisual C++ランタイムがこれにあたります。PortalはMod、Modパック、Minecraftに署名することはありません。<a class="link" href="/credits">Portalと一緒に配布されるもの一覧</a></p>
 
@@ -34,7 +34,7 @@ needs: signpath
 <li>GitHub Actionsが、GitHub自身のマシン上で、そのコミットからすべてのファイルをビルドします。個人のパソコンでビルドしたものに署名することは決してありません。</li>
 <li>ビルドしたファイルは、GitHub Actionsから直接、1つの署名リクエストとしてSignPathに送られます。</li>
 <li>私がリクエストを確認します。リリースビルドから来たものか、mainブランチのタグか、私が把握しているコミットか。そのうえで承認するか却下します。すべてのリクエストは、1件ずつ手作業で承認しています。</li>
-<li>SignPathがSignPath Foundationの証明書でファイルに署名し、リリースはそのファイルで公開されます。各ファイルにはビルドの来歴証明も残るので、どのコミットからビルドされたかを確認できます。<a class="link" href="/help/check-your-download">ダウンロードを確認</a></li>
+<li>SignPathがSignPath Foundationの証明書でファイルに署名し、リリースはそのファイルで公開されます。各ファイルにはビルドの来歴証明も残るので、どのコミットからビルドされたかを確認できます。<a class="link" href="/help/check-your-download">ダウンロードを確認する</a></li>
 </ol>
 
 <h2 id="team-roles">チームの役割</h2>
