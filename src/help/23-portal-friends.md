@@ -39,7 +39,19 @@ Turn the switch off on your account page, under **Privacy**, and friends do not 
 
 ## What friends did lately
 
-**Friends** in Portal shows what your friends did lately: a new skin, something they recommend, or a comment on your profile. Only what they let friends see is there.
+**Friends** in Portal shows what your friends did lately: a new skin, something they recommend, or a comment on your profile. Only what they let friends see is there.{{#config.messages}}
+
+## Messages
+
+You can write to a friend once you have both added each other in the launcher. Press the message button beside their name, in Portal or on [your account page](/account#messages).
+
+- If they are on Portal, they get it at once. If not, it waits for them for up to 30 days.
+- **Sent** means that Portal has your message. **Delivered** means that their launcher has it.
+- Your messages are kept on your PC and on your friend's. To see older ones on the website, Portal has to be open on your PC.
+- **Mute** stops the notices when that friend writes. **Report messages** sends Portal staff the ones you pick, and nothing else.
+- If you don't want messages, turn off **Messages** under **Privacy**.
+
+Never send a password or a sign-in code to anyone, friends included. Nobody from Portal ever asks for one.{{/config.messages}}
 
 ## Remove a friend
 

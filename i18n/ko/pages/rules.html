@@ -1,6 +1,6 @@
-source: 5b9d853a
+source: 3396b005
 title: 계정 규칙
-changed: 2026-12-18
+changed: 2026-12-28
 keywords: 이용약관, 약관, 서비스 약관, tos, 행동 강령, 커뮤니티 규칙, 차단, 밴, 정지, 계정 정지, 플레이어 신고, 이의 제기, 괴롭힘
 description: Portal 계정의 짧은 규칙이에요. 계정이 무엇인지, 다른 사람을 어떻게 대해야 하는지, 규칙을 어기면 어떻게 되는지 알려 드려요.
 css: pages
@@ -9,7 +9,7 @@ needs: accounts
 <div class="wrap page-head">
 <h1 class="display display--m">계정 규칙</h1>
 <p class="lead">Portal 계정은 선택 사항이고, 규칙도 짧아요.</p>
-<p class="legal__date">마지막 변경: 2026년 12월 18일.</p>
+<p class="legal__date">마지막 변경: 2026년 12월 28일.</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>계정이란</h2>
@@ -21,11 +21,13 @@ needs: accounts
 <ul>
 <li>친구에게는 내 Minecraft 이름과 플레이 중인 팩 이름이 보여요. 팩 이름은 다른 사람이 읽어도 괜찮게 지어 주세요.</li>
 <li>친구 요청이나 초대로 누군가를 괴롭히지 마세요. 상대가 거절하면 계속 요청하지 마세요.</li>
+{{#config.messages}}<li>메시지는 친구와 이야기하기 위한 거예요. 협박, 성적인 내용, 괴롭힘은 안 돼요. 누구에게도 비밀번호나 로그인 코드를 묻지 마세요.</li>{{/config.messages}}
 <li>서비스에 요청을 대량으로 보내거나, 서비스를 공격하거나, 취약점을 캐거나, 다른 사람의 계정에 접근하려 하지 마세요. 보안 문제를 찾았다면 <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">비공개로 알려 주세요</a>.</li>
 </ul>
 
 <h2>누군가 괴롭힌다면</h2>
 <p><a class="link" href="/account">내 계정</a>에서 차단하세요. 차단한 플레이어는 친구 목록에서 빠져요. 그 사람은 더 이상 나에게 요청을 보낼 수 없고, 나를 초대하거나 내 세계에 참가할 수 없어요. 차단했다는 사실은 상대에게 알려지지 않아요. 친구 요청을 아예 끌 수도 있어요.</p>
+{{#config.messages}}<p>메시지 때문이라면 대화 메뉴에서 <strong>메시지 신고</strong>를 고르고 해당하는 메시지를 고르세요. 저는 고른 것만 볼 수 있고, 나머지 대화는 보지 못해요. 친구에게 메시지를 보내거나 공개적으로 글을 쓰지 못하게 할 수 있어요.</p>{{/config.messages}}
 <p>차단으로 부족하다면 <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>로 메일을 보내 주세요. 누구였는지와 무슨 일이 있었는지를 그 사람의 Minecraft 이름과 함께 적어 주세요. 신고는 제가 모두 읽고, 계정을 정지할 수 있어요.</p>
 
 <h2>계정 정지</h2>

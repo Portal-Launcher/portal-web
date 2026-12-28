@@ -1,4 +1,4 @@
-source: 266989f7
+source: 6ef89cb1
 title: Muat turun atau padam data akaun anda
 seo: Muat Turun atau Padam Data Portal Launcher Anda
 section: Bantuan dan keselamatan
@@ -41,7 +41,8 @@ Rakan, profil, ulasan, koleksi, tetapan yang disegerakkan dan statistik anda aka
 
 - **Akaun Minecraft anda.** Akaun itu milik Microsoft dan Mojang, dan Portal tidak boleh mengubahnya.
 - **Instance dan dunia anda.** Semuanya fail pada PC anda. Lihat [Kemas kini atau buang Portal](/help/update-or-remove) kalau anda mahu membuangnya juga.
-{{#config.sharedWorlds}}- **Salinan dunia yang anda kongsi.** Rakan yang boleh jadi hos sesuatu dunia masih menyimpan salinannya pada PC mereka.
+{{#config.messages}}- **Mesej pada PC anda dan PC rakan anda.** Portal tidak menyimpannya. Anda boleh memadam mesej anda dalam launcher. Mesej yang masih menunggu seseorang akan dipadam.
+{{/config.messages}}{{#config.sharedWorlds}}- **Salinan dunia yang anda kongsi.** Rakan yang boleh jadi hos sesuatu dunia masih menyimpan salinannya pada PC mereka.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Dunia dalam Google Drive anda.** Dunia itu kekal di situ sehingga anda memadamnya. Sebelum memadam akaun, putuskan sambungan Google Drive dalam launcher dengan **Padam dan putuskan sambungan**, pada setiap PC yang anda sambungkan. Atau padam sendiri folder “Portal shared worlds” dalam Google Drive, yang juga boleh dibuat selepas itu.
 {{/config.googleDrive}}- **Akaun Modrinth anda.** Rakan dan pack dikongsi di Modrinth disimpan oleh Modrinth. Apabila anda memutuskan sambungan Modrinth di halaman akaun, Portal melupakan ID dan nama Modrinth anda, dan tiada apa-apa berubah di Modrinth.
 

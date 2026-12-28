@@ -1,4 +1,4 @@
-source: f6b43c10
+source: 6e3ca1e4
 title: Mga friend request at privacy
 seo: Mga Friend Request, Privacy at Pag-block - Portal Launcher
 section: Mga account at kaibigan
@@ -40,7 +40,19 @@ I-off ang switch sa account page mo, sa ilalim ng **Privacy**, at hindi na nila 
 
 ## Ano ang ginawa ng mga kaibigan mo kamakailan
 
-Sa **Mga Kaibigan** sa Portal, makikita mo ang mga ginawa ng mga kaibigan mo kamakailan: bagong skin, bagay na inirerekomenda nila, o comment sa profile mo. Ang mga hinayaan lang nilang makita ng mga kaibigan ang nandoon.
+Sa **Mga Kaibigan** sa Portal, makikita mo ang mga ginawa ng mga kaibigan mo kamakailan: bagong skin, bagay na inirerekomenda nila, o comment sa profile mo. Ang mga hinayaan lang nilang makita ng mga kaibigan ang nandoon.{{#config.messages}}
+
+## Mga message
+
+Puwede kang mag-message sa kaibigan kapag parehong nakapag-add na kayo sa isa’t isa sa launcher. Pindutin ang button ng message sa tabi ng pangalan niya, sa Portal o sa [account page mo](/account#messages).
+
+- Kung nasa Portal siya, matatanggap niya ito agad. Kung wala, maghihintay ito nang hanggang 30 araw.
+- Ang ibig sabihin ng **Naipadala** ay nasa Portal na ang message mo. Ang ibig sabihin ng **Natanggap** ay nasa launcher na niya ito.
+- Nasa PC mo at sa PC ng kaibigan mo ang mga message mo. Para makita ang mga mas luma sa website, kailangang nakabukas ang Portal sa PC mo.
+- Inaalis ng **I-mute** ang mga notification kapag nag-message ang kaibigang iyon. Ipinapadala ng **I-report ang mga message** sa staff ng Portal ang mga pinili mo, at wala nang iba.
+- Kung ayaw mo ng mga message, i-off ang **Mga message** sa ilalim ng **Privacy**.
+
+Huwag magpadala ng password o sign-in code kahit kanino, kahit sa mga kaibigan. Walang taga-Portal na hihingi nito kahit kailan.{{/config.messages}}
 
 ## Mag-alis ng kaibigan
 

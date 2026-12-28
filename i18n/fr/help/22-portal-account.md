@@ -1,4 +1,4 @@
-source: 8f2fff36
+source: bb14418d
 title: Votre compte Portal
 seo: Compte Portal Launcher : confidentialité et appareils
 section: Comptes et amis
@@ -32,7 +32,8 @@ Si un lien a expiré, la page propose **Obtenir un nouveau code**.
 | Partie | Ce qu’on y trouve |
 |---|---|
 | **Amis** | Vos amis, les demandes qui vous attendent, et celles que vous avez envoyées. Voir [Demandes d’ami et confidentialité](/help/portal-friends). |
-| **Confidentialité** | Les interrupteurs décrits ci-dessous. |
+{{#config.messages}}| **Messages** | Ce que vos amis et vous vous écrivez. Voir [Demandes d’ami et confidentialité](/help/portal-friends#messages). |
+{{/config.messages}}| **Confidentialité** | Les interrupteurs décrits ci-dessous. |
 | **Comptes connectés** | Les comptes de votre profil, comme Discord ou YouTube, et votre compte Modrinth. |
 | **Où vous êtes connecté** | Chaque launcher et chaque navigateur connecté à votre compte. |
 | **Vos données** | Téléchargez tout ce que Portal conserve sur vous. Pour supprimer le compte, allez juste en dessous, à **Supprimer le compte**. Voir [Télécharger ou supprimer les données de votre compte](/help/account-data). |
@@ -43,7 +44,8 @@ Si un lien a expiré, la page propose **Obtenir un nouveau code**.
 |---|---|---|
 | **Demandes d’ami** | Toute personne qui connaît votre pseudo peut vous demander en ami. | Les demandes sont masquées, et l’expéditeur n’en est pas informé. Vous les verrez si vous réactivez cette option. |
 | **Montrer à mes amis ce que je fais** | Vos amis voient quand vous êtes en ligne et à quoi vous jouez. | Vos amis ne le voient pas. |
-| **Statistiques de jeu** | Portal enregistre quand vous jouez et à quoi. Les heures et les chiffres de votre profil en viennent. C’est le réglage par défaut d’un nouveau compte. | Rien n’est enregistré. |
+{{#config.messages}}| **Messages** | Vos amis peuvent vous écrire, dans Portal et sur le site. | Personne ne peut vous écrire, et vous ne pouvez écrire à personne. |
+{{/config.messages}}| **Statistiques de jeu** | Portal enregistre quand vous jouez et à quoi. Les heures et les chiffres de votre profil en viennent. C’est le réglage par défaut d’un nouveau compte. | Rien n’est enregistré. |
 {{#release.asksHelp}}| **Aider à améliorer Portal** | Portal envoie les fonctionnalités que vous utilisez, le type de PC que vous avez, et la façon dont les jeux démarrent et plantent.{{#release.helpsFromStart}} C’est activé tant que vous ne le désactivez pas, pendant la configuration ou plus tard.{{/release.helpsFromStart}} | Rien de tout cela n’est envoyé, et ce qui l’a été avant est supprimé.{{^release.helpsFromStart}} Cela reste ainsi tant que vous n’avez pas dit oui.{{/release.helpsFromStart}} |
 | **Indiquer mon processeur et ma carte graphique** | Les informations sur votre PC comprennent ces noms, comme AMD Ryzen 7 5800X. | Les noms ne sont pas envoyés, et ceux qui l’ont été avant sont supprimés. |
 {{/release.asksHelp}}

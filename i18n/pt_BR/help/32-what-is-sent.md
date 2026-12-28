@@ -1,4 +1,4 @@
-source: 47809777
+source: 32f98984
 title: O que o Portal envia, e para quem
 seo: O que o Portal Launcher envia, e para quem
 section: Ajuda e segurança
@@ -103,7 +103,8 @@ Sua [conta do Portal](/help/portal-account) fica num serviço do próprio Portal
 | Seu histórico completo de jogo | Enquanto as estatísticas de jogo estão ligadas, mesmo quando você não sincroniza nada: suas horas em cada mês e em cada instância, as horas e os contadores de cada mundo, seus primeiros feitos, e dois totais para cada PC: quanto tempo você esteve no teclado e quanto tempo esteve ausente. Ele mantém certa a soma de todas as suas horas entre os seus PCs. Nenhum outro jogador o vê, e ele some quando você exclui as suas estatísticas. |
 | Skins no seu perfil | Qual skin você usou e a partir de que dia, e as mais antigas que você adicionou. Todos podem vê-las, menos as que você ocultar. O Portal guarda o nome que a Mojang deu à imagem, nunca a imagem em si. |
 | Comentários | Os comentários que você escreveu e os que estão no seu perfil, com o dia e quem escreveu. |
-| Pessoas | Quem você segue e quem segue você. |
+{{#config.messages}}| Mensagens para amigos | Só enquanto uma espera por um amigo que não está, por no máximo 30 dias, ou pelo seu próprio PC, se você escreveu no site. A conversa fica no seu PC e no do seu amigo. Se você denunciar mensagens: as que você escolheu. |
+{{/config.messages}}| Pessoas | Quem você segue e quem segue você. |
 | Jogadores que você procura | Quando você abre o perfil de qualquer jogador de Minecraft com o login feito, o Portal recebe o nome, a skin e a capa desse jogador, assinados pela Mojang, para guardar um histórico do que mudou. Não fica guardado quem olhou. O seu próprio histórico faz parte do seu perfil. Todos podem vê-lo, menos os nomes e as skins que você ocultar. |
 | Denúncias | Se você denunciar o que alguém escreveu ou uma skin: o que era, por quê, e que foi você. A pessoa não é avisada. |
 {{^release.asksHelp}}| Estatísticas de jogo | Ligadas numa conta nova até você desligá-las: cada sessão, quando e por quanto tempo, o pack e os mods dele, como terminou, os servidores públicos em que você entrou e os amigos com quem você jogou, as contagens do próprio Minecraft dos seus mundos e servidores, quais recursos do Portal você usa e que tipo de PC você tem. Também quanto tempo o jogo levou para iniciar, quanta memória e qual Java ele recebeu, quantas capturas de tela você tirou e quantas outras pessoas estavam numa sessão. Para cada instância: a versão do Minecraft, o carregador, os mods, quantos pacotes de recursos e de shaders ela tem, e o shader que está ligado. Para uma falha: o código de saída, o mod que o relatório de falha culpou e se a solução proposta funcionou. Nunca nomes de mundos, sementes, coordenadas nem o chat. Veja [Estatísticas de jogo](/help/play-statistics). |

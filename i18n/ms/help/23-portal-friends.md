@@ -1,4 +1,4 @@
-source: f6b43c10
+source: 6e3ca1e4
 title: Permintaan rakan dan privasi
 seo: Permintaan Rakan, Privasi dan Sekatan - Portal Launcher
 section: Akaun dan rakan
@@ -40,7 +40,19 @@ Matikan suis itu di halaman akaun anda, di bawah **Privasi**, dan rakan tidak ak
 
 ## Apa yang rakan buat baru-baru ini
 
-Halaman **Rakan** dalam Portal menunjukkan apa yang rakan anda buat baru-baru ini: skin baharu, sesuatu yang disyorkan, atau komen pada profil anda. Hanya perkara yang mereka benarkan rakan lihat ada di situ.
+Halaman **Rakan** dalam Portal menunjukkan apa yang rakan anda buat baru-baru ini: skin baharu, sesuatu yang disyorkan, atau komen pada profil anda. Hanya perkara yang mereka benarkan rakan lihat ada di situ.{{#config.messages}}
+
+## Mesej
+
+Anda boleh menghantar mesej kepada rakan selepas anda berdua saling menambah dalam launcher. Tekan butang mesej di sebelah namanya, dalam Portal atau pada [halaman akaun anda](/account#messages).
+
+- Jika dia ada di Portal, mesej terus sampai. Jika tiada, mesej menunggunya sehingga 30 hari.
+- **Dihantar** bermaksud Portal sudah menerima mesej anda. **Sudah sampai** bermaksud launchernya sudah menerimanya.
+- Mesej anda disimpan pada PC anda dan PC rakan anda. Untuk melihat mesej lama di laman web, Portal mesti dibuka pada PC anda.
+- **Senyapkan** menghentikan pemberitahuan apabila rakan itu menghantar mesej. **Laporkan mesej** menghantar mesej yang anda pilih sahaja kepada pasukan Portal.
+- Jika anda tidak mahu mesej, matikan **Mesej** di bawah **Privasi**.
+
+Jangan hantar kata laluan atau kod log masuk kepada sesiapa, termasuk rakan. Tiada sesiapa daripada Portal akan memintanya.{{/config.messages}}
 
 ## Buang rakan
 

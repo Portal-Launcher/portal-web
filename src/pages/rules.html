@@ -1,5 +1,5 @@
 title: Account rules
-changed: 2026-12-18
+changed: 2026-12-28
 keywords: terms, terms of service, tos, code of conduct, ban, banned, suspension, suspended, report a player, appeal, harassment
 description: The short rules for Portal accounts: what an account is, how to treat other people, and what happens when the rules are broken.
 css: pages
@@ -8,7 +8,7 @@ needs: accounts
 <div class="wrap page-head">
 <h1 class="display display--m">Account rules</h1>
 <p class="lead">A Portal account is optional, and the rules for one are short.</p>
-<p class="legal__date">Last changed December 18, 2026.</p>
+<p class="legal__date">Last changed December 28, 2026.</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>What an account is</h2>
@@ -20,11 +20,13 @@ needs: accounts
 <ul>
 <li>Friends see your Minecraft name and the name of the pack you are playing. Keep pack names fit for other people to read.</li>
 <li>Do not use friend requests or invites to harass anybody. If someone declines, don't keep asking.</li>
+{{#config.messages}}<li>Messages are for talking with friends. No threats, nothing sexual, no harassment. Never ask anybody for a password or a sign-in code.</li>{{/config.messages}}
 <li>Do not flood, attack or probe the service, or try to get at other people's accounts. If you find a security problem, <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">report it privately</a>.</li>
 </ul>
 
 <h2>If somebody bothers you</h2>
 <p>Block them in <a class="link" href="/account">your account</a>. A blocked player comes off your friends list. Their requests no longer reach you, and they cannot invite you or join your world. They are not told. You can also turn friend requests off.</p>
+{{#config.messages}}<p>If it was a message, choose <strong>Report messages</strong> in the menu of the conversation and pick the ones it is about. I see those and nothing else you wrote to each other. I can stop somebody from writing to friends and in public.</p>{{/config.messages}}
 <p>If blocking is not enough, write to <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Say who it was and what happened, with their Minecraft name. I read every report, and I can suspend an account.</p>
 
 <h2>Suspension</h2>

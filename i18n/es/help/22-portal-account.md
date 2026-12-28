@@ -1,4 +1,4 @@
-source: 8f2fff36
+source: bb14418d
 title: Tu cuenta de Portal
 seo: Tu cuenta de Portal Launcher: privacidad y dispositivos
 section: Cuentas y amigos
@@ -32,7 +32,8 @@ Si un enlace caducó, la página te ofrece **Obtener un código nuevo** en su lu
 | Parte | Qué hay |
 |---|---|
 | **Amigos** | Tus amigos, las solicitudes que te esperan y las que enviaste. Consulta [Solicitudes de amistad y privacidad](/help/portal-friends). |
-| **Privacidad** | Los interruptores que se describen abajo. |
+{{#config.messages}}| **Mensajes** | Lo que tú y tus amigos se escriben. Consulta [Solicitudes de amistad y privacidad](/help/portal-friends#messages). |
+{{/config.messages}}| **Privacidad** | Los interruptores que se describen abajo. |
 | **Cuentas conectadas** | Las cuentas de tu perfil, como Discord o YouTube, y tu cuenta de Modrinth. |
 | **Dónde tienes la sesión iniciada** | Todos los launchers y navegadores donde iniciaste sesión con tu cuenta. |
 | **Tus datos** | Descarga todo lo que Portal guarda sobre ti. Para eliminar la cuenta, usa **Eliminar cuenta**, más abajo. Consulta [Descargar o eliminar los datos de tu cuenta](/help/account-data). |
@@ -43,7 +44,8 @@ Si un enlace caducó, la página te ofrece **Obtener un código nuevo** en su lu
 |---|---|---|
 | **Solicitudes de amistad** | Cualquiera que sepa tu nombre puede enviarte una solicitud. | Las solicitudes se ocultan, y no se avisa a quien las envía. Las verás si vuelves a activarlo. |
 | **Mostrar a mis amigos lo que hago** | Tus amigos ven cuándo estás en línea y a qué juegas. | Tus amigos no ven eso. |
-| **Estadísticas de juego** | Portal lleva un registro de cuándo y a qué juegas. Las horas y los números de tu perfil salen de ahí. Así empieza una cuenta nueva. | No se registra nada. |
+{{#config.messages}}| **Mensajes** | Tus amigos pueden escribirte, en Portal y en el sitio web. | Nadie puede escribirte, y tú no puedes escribirle a nadie. |
+{{/config.messages}}| **Estadísticas de juego** | Portal lleva un registro de cuándo y a qué juegas. Las horas y los números de tu perfil salen de ahí. Así empieza una cuenta nueva. | No se registra nada. |
 {{#release.asksHelp}}| **Ayudar a mejorar Portal** | Portal envía qué funciones usas, qué tipo de PC tienes y cómo se inician y se cierran inesperadamente los juegos.{{#release.helpsFromStart}} Está activado hasta que lo desactives, durante la configuración inicial o más tarde.{{/release.helpsFromStart}} | No se envía nada de eso, y lo que se envió antes se elimina.{{^release.helpsFromStart}} Sigue así hasta que aceptes.{{/release.helpsFromStart}} |
 | **Indicar mi procesador y mi tarjeta gráfica** | Los datos de tu PC incluyen esos nombres, como AMD Ryzen 7 5800X. | Los nombres no se envían, y los que se enviaron antes se eliminan. |
 {{/release.asksHelp}}

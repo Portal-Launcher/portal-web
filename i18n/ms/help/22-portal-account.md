@@ -1,4 +1,4 @@
-source: 8f2fff36
+source: bb14418d
 title: Akaun Portal anda
 seo: Akaun Portal Launcher Anda: Privasi dan Peranti
 section: Akaun dan rakan
@@ -32,7 +32,8 @@ Semuanya ada di satu tempat, iaitu di [akaun anda](/account).
 | Bahagian | Apa yang ada di situ |
 |---|---|
 | **Rakan** | Rakan anda, permintaan yang menunggu jawapan anda dan permintaan yang anda hantar. Lihat [Permintaan rakan dan privasi](/help/portal-friends). |
-| **Privasi** | Suis yang diterangkan di bawah. |
+{{#config.messages}}| **Mesej** | Apa yang anda dan rakan tulis kepada satu sama lain. Lihat [Permintaan rakan dan privasi](/help/portal-friends#messages). |
+{{/config.messages}}| **Privasi** | Suis yang diterangkan di bawah. |
 | **Akaun yang disambungkan** | Akaun pada profil anda, seperti Discord atau YouTube, dan akaun Modrinth anda. |
 | **Tempat anda log masuk** | Setiap launcher dan pelayar yang log masuk ke akaun anda. |
 | **Data anda** | Muat turun semua yang Portal simpan tentang anda. Untuk memadam akaun, guna **Padam akaun** di bawahnya. Lihat [Muat turun atau padam data akaun anda](/help/account-data). |
@@ -43,7 +44,8 @@ Semuanya ada di satu tempat, iaitu di [akaun anda](/account).
 |---|---|---|
 | **Permintaan rakan** | Sesiapa yang tahu nama anda boleh menghantar permintaan rakan. | Permintaan disembunyikan, dan pengirimnya tidak diberitahu. Anda akan melihatnya apabila suis ini dihidupkan semula. |
 | **Tunjukkan aktiviti saya kepada rakan** | Rakan nampak bila anda dalam talian dan apa yang anda main. | Rakan tidak nampak semua itu. |
-| **Statistik permainan** | Portal merekodkan bila dan apa yang anda main. Jam bermain dan angka pada profil anda datang daripada rekod ini. Akaun baharu bermula dengan suis ini hidup. | Tiada apa-apa direkodkan. |
+{{#config.messages}}| **Mesej** | Rakan boleh menghantar mesej kepada anda, dalam Portal dan di laman web. | Tiada sesiapa boleh menghantar mesej kepada anda, dan anda tidak boleh menghantar mesej kepada sesiapa. |
+{{/config.messages}}| **Statistik permainan** | Portal merekodkan bila dan apa yang anda main. Jam bermain dan angka pada profil anda datang daripada rekod ini. Akaun baharu bermula dengan suis ini hidup. | Tiada apa-apa direkodkan. |
 {{#release.asksHelp}}| **Bantu menambah baik Portal** | Portal menghantar maklumat tentang ciri yang anda guna, jenis PC anda, dan cara permainan bermula dan ranap.{{#release.helpsFromStart}} Suis ini hidup melainkan anda mematikannya, semasa persediaan atau selepas itu.{{/release.helpsFromStart}} | Semua itu tidak dihantar, dan apa yang sudah dihantar dipadam.{{^release.helpsFromStart}} Suis ini kekal mati sehingga anda bersetuju.{{/release.helpsFromStart}} |
 | **Kongsi nama pemproses dan kad grafik saya** | Butiran PC anda menyertakan nama itu, contohnya AMD Ryzen 7 5800X. | Nama itu tidak dihantar, dan yang sudah dihantar dipadam. |
 {{/release.asksHelp}}
