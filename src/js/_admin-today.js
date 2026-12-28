@@ -50,11 +50,18 @@ const IN_GAME = t("adm.here.inGame"),
   IN_LAUNCHER = t("adm.here.inLauncher");
 export const HIDDEN = t("adm.here.hidden");
 // everybody here now, with the world they have open: those in a game first, then those who opened a world
+// One call for both, so each refresh asks the server once; a server without it yet still answers the two old ones.
 export async function here(call) {
-  const [{ online, total }, { worlds, total: open }] = await Promise.all([
-    call("/admin/online").then((r) => shaped(r, "online:list")),
-    call("/admin/worlds").then((r) => shaped(r, "worlds:list")),
-  ]);
+  const both = await call("/admin/live", { quiet: [404] })
+    .then((r) => shaped(r, "online:list", "worlds:list"))
+    .catch((e) => {
+      if (e?.status !== 404) throw e;
+      return Promise.all([
+        call("/admin/online").then((r) => shaped(r, "online:list")),
+        call("/admin/worlds").then((r) => shaped(r, "worlds:list")),
+      ]).then(([o, w]) => ({ ...o, worlds: w.worlds, worldsTotal: w.total }));
+    });
+  const { online, total, worlds, worldsTotal: open } = both;
   const by = new Map(worlds.map((w) => [w.host, w]));
   const list = online.map((p) => ({ ...p, world: by.get(p.id) }));
   list.sort((a, b) => (b.state === "playing") - (a.state === "playing") || !!b.world - !!a.world || a.name.localeCompare(b.name, region()));

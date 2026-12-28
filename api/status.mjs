@@ -31,7 +31,17 @@ async function probe(url, { method = "GET", follow = false, ok = (r) => r.ok } =
 // What Portal's service saw over the last 30 days: it checks the same things every 30 minutes and keeps each time one
 // was down or slow (and still was when looked at again 20 seconds later). Without it the page shows how things are now and nothing about before.
 const PARTS = new Set(["accounts", "friends", "signin", "mods", "downloads"]);
+// The service adds to it only every 30 minutes, so it is asked for at most every 15, not with every look; when it
+// cannot be had, the last one that came stays in use.
+const HISTORY_EVERY = 15 * 60 * 1000;
+let pastKept = { at: 0, body: null };
 async function history() {
+  if (pastKept.body && Date.now() - pastKept.at < HISTORY_EVERY) return pastKept.body;
+  const body = await historyNow();
+  if (body) pastKept = { at: Date.now(), body };
+  return body ?? pastKept.body;
+}
+async function historyNow() {
   try {
     const r = await fetch(`${SERVICE}/status/history`, {
       signal: AbortSignal.timeout(5000),
