@@ -1,0 +1,62 @@
+source: d18af9e8
+title: Dasar penandatanganan kod
+seo: Dasar penandatanganan kod Portal Launcher
+changed: 2026-12-21
+keywords: penandatanganan kod, tandatangan digital, ditandatangani, sijil, penerbit tidak dikenali, selamat ke, dipercayai, code signing, signed, certificate, signpath, signpath foundation, smartscreen, authenticode, unknown publisher, release
+description: Fail Portal Launcher yang ditandatangani, cara sesuatu versi dibina dan ditandatangani, siapa yang meluluskannya, dan apa yang dihantar oleh program itu.
+css: pages
+needs: signpath
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Dasar penandatanganan kod</h1>
+<p class="lead">Penandatanganan kod percuma disediakan oleh <a class="link" href="https://about.signpath.io">SignPath.io</a>, sijil daripada <a class="link" href="https://signpath.org">SignPath Foundation</a>.</p>
+<p class="legal__date">Kali terakhir diubah pada 21 Disember 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">Setiap perubahan pada halaman ini</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<p>Tandatangan memberitahu Windows, dan anda, siapa yang membuat sesuatu fail dan bahawa tiada sesiapa mengubahnya sejak itu. SignPath Foundation memberikan sijil kepada projek sumber terbuka secara percuma, dan halaman ini ialah janji yang mengiringinya: apa yang Portal tandatangani, bagaimana, dan siapa yang membuat keputusan.</p>
+{{^config.signed}}<p>Fail Portal belum ditandatangani. Selagi belum ada versi yang ditandatangani, Windows memberi amaran sebelum menjalankan pemasang, dan cara untuk memastikan sesuatu muat turun itu tulen ialah dengan <a class="link" href="/help/check-your-download">menyemaknya sendiri</a>.</p>{{/config.signed}}
+
+<h2 id="what-is-signed">Apa yang ditandatangani</h2>
+<p>Hanya program Windows yang Portal bina sendiri, daripada kod sumber dalam <a class="link" href="https://github.com/{{config.repo}}">repositori awamnya</a>:</p>
+<ul>
+<li><code>PortalLauncherInstaller.exe</code>, pemasang kecil yang ditawarkan di laman ini.</li>
+<li><code>PortalLauncher-Setup-</code><em>versi</em><code>.exe</code>, pemasang penuh untuk setiap versi.</li>
+<li><code>portallauncher.exe</code>, launcher itu sendiri.</li>
+<li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> dan <code>portallauncher_filelink.exe</code>, program pembantu yang memasang kemas kini dan menyediakan pautan fail.</li>
+</ul>
+{{^os.windowsOnly}}<p>Fail Mac dan Linux tidak termasuk dalam hal ini. Apl Mac ditandatangani oleh proses binaan itu sendiri, bukan dengan sijil, dan tidak melalui pengesahan Apple (notarization), jadi macOS bertanya sekali sebelum membukanya. AppImage Linux tidak ditandatangani. Untuk kedua-duanya, build provenance attestation dan checksum pada setiap versi menunjukkan commit mana yang menghasilkannya. <a class="link" href="/help/check-your-download">Semak muat turun anda</a></p>
+{{/os.windowsOnly}}<p>Setiap satu menyatakan Portal Launcher sebagai produknya, dan nombor versi yang sama dengan keluaran tempat ia disertakan. Kedua-duanya diperiksa semasa binaan sebelum apa-apa dihantar untuk ditandatangani, dan binaan dihentikan jika ada fail yang menyatakan sebaliknya.</p>
+<p>Apa yang bukan buatan Portal mengekalkan tandatangan pembuatnya, atau tiada tandatangan. Ini termasuk Qt dan pustaka kod lain yang disertakan bersama launcher, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, Java yang dimuat turun oleh Portal untuk setiap versi Minecraft, dan runtime Visual C++ Microsoft, yang ditandatangani oleh Microsoft sendiri. Portal tidak pernah menandatangani mod, modpack atau Minecraft. <a class="link" href="/credits">Semua yang disertakan bersama Portal</a></p>
+
+<h2 id="how-a-release-is-signed">Cara sesuatu versi ditandatangani</h2>
+<ol>
+<li>Setiap versi bermula sebagai tag pada commit awam dalam repositori Portal. Tag yang tidak sepadan dengan versi dalam kod sumber akan menghentikan binaan.</li>
+<li>GitHub Actions membina setiap fail daripada commit itu, pada mesin GitHub sendiri. Apa-apa yang dibina pada komputer peribadi tidak akan ditandatangani.</li>
+<li>Semua fail dihantar kepada SignPath sebagai satu permintaan tandatangan, terus dari GitHub Actions.</li>
+<li>Saya memeriksa permintaan itu: bahawa ia datang daripada binaan untuk keluaran, daripada tag pada cawangan utama, dan daripada commit yang saya kenal. Kemudian saya meluluskannya atau menolaknya. Setiap permintaan diluluskan secara manual, satu demi satu.</li>
+<li>SignPath menandatangani fail itu dengan sijil SignPath Foundation, dan versi itu dikeluarkan bersamanya. Setiap fail masih membawa build provenance attestation, jadi anda boleh menyemak commit mana yang menghasilkannya. <a class="link" href="/help/check-your-download">Semak muat turun anda</a></li>
+</ol>
+
+<h2 id="team-roles">Peranan dalam pasukan</h2>
+<p>Portal dibuat oleh seorang sahaja, jadi saya memegang semua peranan. Jika itu berubah, jadual ini diubah dahulu.</p>
+<div class="table"><table>
+<thead><tr><th>Peranan</th><th>Maksudnya</th><th>Siapa</th></tr></thead>
+<tbody>
+<tr><td>Committer</td><td>Boleh mengubah kod sumber Portal tanpa disemak oleh orang lain.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Penyemak</td><td>Membaca setiap perubahan yang dicadangkan oleh orang yang bukan committer, sebelum perubahan itu boleh digabungkan.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Pelulus</td><td>Meluluskan setiap permintaan tandatangan, selepas memeriksa asal-usulnya.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+</tbody></table></div>
+<p>Perubahan daripada orang lain masuk sebagai pull request, dan saya membaca setiap satu sepenuhnya sebelum digabungkan. Tiada orang lain yang boleh meluluskan permintaan tandatangan. <a class="link" href="/about">Perihal pembuat Portal</a></p>
+
+<h2 id="privacy">Privasi</h2>
+<p>Program yang ditandatangani berhubung dengan perkhidmatan yang diperlukan oleh Portal untuk berfungsi: Microsoft dan Mojang untuk log masuk dan memuat turun permainan, Modrinth dan CurseForge untuk mod, GitHub untuk kemas kini Portal sendiri, dan server metadata Prism Launcher untuk senarai versi{{#accounts}}, serta perkhidmatan akaun Portal sendiri apabila anda menggunakan akaun Portal{{/accounts}}. <a class="link" href="/help/what-is-sent">Senarai penuh, dan apa yang diberitahu kepada setiap satu</a></p>
+{{#accounts}}<p>Dengan akaun Portal, launcher juga menyimpan statistik permainan bersama akaun itu, sehingga anda mematikannya.{{#release.asksStatistics}} Pemasang memberitahu hal ini sebelum memasang apa-apa, dan Pilihannya ada suis <strong>Statistik permainan</strong> untuk mematikannya sejak awal.{{/release.asksStatistics}} Tetapan launcher dan halaman akaun anda ada suis yang sama.</p>{{/accounts}}
+{{^accounts}}<p>Launcher ini tiada telemetri. Ia tidak melaporkan apa yang anda buat.</p>{{/accounts}}
+<p>Semua yang disimpan, sebabnya, dan cara membuangnya ada dalam <a class="link" href="/privacy">dasar privasi</a>. Perkhidmatan di atas ada dasar privasi masing-masing, dan pautannya ada di halaman itu.</p>
+
+<h2 id="removing-portal">Membuang Portal</h2>
+<p>Portal boleh dibuang seperti apl lain: dalam Windows, buka Tetapan, kemudian Apl, kemudian Apl dipasang, dan pilih Nyahpasang di sebelah Portal Launcher. Pemasang juga boleh membuangnya. Dunia dan instance anda kekal dalam folder data anda sehingga anda memadamnya. <a class="link" href="/help/update-or-remove">Kemas kini atau buang Portal</a></p>
+
+<h2 id="report-a-problem">Jika ada yang mencurigakan</h2>
+<p>Jika anda menemui fail bertandatangan dengan nama Portal yang bukan datang dari laman ini atau dari <a class="link" href="https://github.com/{{config.repo}}/releases">keluaran Portal di GitHub</a>, atau program Portal bertandatangan yang melakukan sesuatu yang tidak disebut di halaman ini, beritahu saya: tulis kepada <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>, atau gunakan halaman tertutup <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> di GitHub. Anda juga boleh memberitahu <a class="link" href="https://signpath.org">SignPath Foundation</a>, pemilik sijil itu.</p>
+</div></div>

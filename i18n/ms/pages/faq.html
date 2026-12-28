@@ -1,0 +1,112 @@
+source: 2183e590
+title: Soalan lazim
+seo: Soalan Lazim Portal Launcher: Percuma, Selamat, Ada di Mac?
+keywords: soalan lazim, faq, soalan, jawapan, harga, bayar, bayaran balik, derma, percuma, selamat, selamat ke, virus, java, pasang java, log masuk, akaun microsoft, mojang, rasmi, microsoft, mac, linux, modpack curseforge, sertai dunia saya, main dengan kawan, realms, lan, alat kawalan, controller, gamepad, windows 7, windows 8, 32-bit, modrinth app, curseforge app
+ld: faq
+description: Jawapan ringkas tentang Portal Launcher: percuma dan selamat atau tidak, Java, log masuk Microsoft, mod loader, pack CurseForge dan berpindah dari Prism.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Soalan lazim</h1>
+<p class="lead">Portal Launcher percuma, sumber terbuka, dan boleh digunakan pada {{os.names}}. Ini soalan lain yang kerap ditanya, setiap satu dijawab dalam beberapa baris.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Sebelum memuat turun</h2>
+
+<h3 id="free">Adakah Portal Launcher percuma?</h3>
+<p>Ya. Portal Launcher percuma, tanpa iklan, tanpa versi berbayar dan tiada apa-apa untuk dibeli di dalamnya. Kodnya sumber terbuka di bawah lesen GPL-3.0. <a class="link" href="/about">Perihal Portal</a></p>
+
+<h3 id="safe">Adakah Portal Launcher selamat?</h3>
+<p>Setiap versi dibina secara terbuka oleh GitHub Actions daripada kod sumber yang boleh dibaca oleh sesiapa, dan anda boleh menyemak bahawa fail yang anda muat turun memang fail yang dibina itu. Anda log masuk ke Minecraft di halaman Microsoft sendiri, jadi Portal tidak pernah melihat kata laluan anda. {{^accounts}}Launcher ini tiada telemetri, dan setiap{{/accounts}}{{#accounts}}Launcher ini tiada iklan dan tiada analitik pihak ketiga, dan setiap{{/accounts}} perkhidmatan yang dihubunginya disenaraikan. <a class="link" href="/help/what-is-sent">Apa yang Portal hantar, dan kepada siapa</a></p>
+{{^config.signed}}<p>Windows memberi amaran tentang pemasang pada kali pertama kerana ia belum ada tandatangan kod. Amaran itu tentang sijil yang belum ada, bukan tentang isi failnya. <a class="link" href="/help/check-your-download">Semak muat turun anda</a>{{#config.signPath}} · <a class="link" href="/code-signing">Dasar penandatanganan kod</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>Fail Windows Portal sudah ditandatangani{{#config.signPath}}, dengan penandatanganan kod percuma yang disediakan oleh SignPath.io dan sijil daripada SignPath Foundation. <a class="link" href="/code-signing">Dasar penandatanganan kod</a>{{/config.signPath}}{{^config.signPath}}. <a class="link" href="/help/check-your-download">Semak muat turun anda</a>{{/config.signPath}}</p>{{/config.signed}}
+
+<h3 id="own-minecraft">Perlukah saya memiliki Minecraft?</h3>
+<p>Ya. Anda log masuk dengan akaun Microsoft yang memiliki Minecraft: Java Edition, di halaman Microsoft sendiri, dan Portal tidak akan membuka permainan penuh untuk akaun yang tidak memilikinya. Anda boleh menambah akaun luar talian dengan nama pilihan anda, tetapi hanya selepas anda log masuk dengan akaun yang memiliki permainan itu. <a class="link" href="/help/install">Pasang Portal</a></p>
+
+<h3 id="mac-linux">Bolehkah Portal Launcher digunakan pada Mac atau Linux?</h3>
+{{#os.every}}<p>Boleh. Portal Launcher berjalan pada Windows 10 dan 11, pada macOS 13 atau lebih baharu untuk Mac Apple silicon dan Intel, dan pada Linux sebagai AppImage. <a class="link" href="/download">Muat turun</a></p>{{/os.every}}{{^os.every}}<p>Belum lagi. Portal Launcher {{release.version}} berjalan pada Windows 10 dan Windows 11, pada PC 64-bit. macOS dan Linux akan kembali. Sementara itu, pack yang dikongsi dari Portal juga boleh dibuka dalam Modrinth App, jadi rakan yang menggunakan Mac atau Linux masih boleh bermain pack yang sama dengan anda. <a class="link" href="/help/not-on-windows">Kalau bukan Windows</a></p>{{/os.every}}
+
+<h3 id="old-windows">Bolehkah Portal Launcher digunakan pada Windows 7, Windows 8 atau PC 32-bit?</h3>
+<p>Tidak. Pada Windows, Portal memerlukan Windows 10 atau Windows 11 64-bit.{{#release.dmg}} Pada Mac, ia memerlukan macOS 13 atau lebih baharu.{{/release.dmg}} <a class="link" href="/requirements">Apa yang anda perlukan</a></p>
+
+<h3 id="bedrock">Bolehkah Portal Launcher digunakan dengan Bedrock, konsol atau telefon?</h3>
+<p>Tidak. Portal membuka Minecraft: Java Edition pada {{os.names}}. Portal tidak membuka Bedrock Edition, dan tiada Portal untuk konsol, telefon atau tablet.</p>
+
+<h3 id="mojang">Adakah Portal Launcher dibuat oleh Mojang?</h3>
+<p>Tidak. Portal Launcher bukan produk rasmi Minecraft, dan tidak diluluskan oleh atau dikaitkan dengan Mojang atau Microsoft. Pembuatnya ialah Tinsley Devers. Anda log masuk melalui Microsoft dan permainan dimuat turun dari server Mojang sendiri, sama seperti launcher rasmi. <a class="link" href="/about">Siapa yang membuatnya</a></p>
+
+<h2>Log masuk dan Java</h2>
+
+<h3 id="sign-in">Bagaimana cara log masuk dengan Microsoft?</h3>
+<p>Portal menunjukkan kod pendek dan membuka halaman log masuk Microsoft sendiri dalam pelayar anda. Taip kod itu di sana dan log masuk, dan akaun anda akan muncul dalam Portal dengan nama pemain anda. Kata laluan anda pergi terus kepada Microsoft dan tidak pernah melalui Portal. Anda boleh menambah lebih daripada satu akaun, dan <strong>Log keluar</strong> membuang akaun itu daripada PC ini tanpa mengusik akaun itu sendiri. <a class="link" href="/help/minecraft-accounts">Akaun Minecraft</a></p>
+
+<h3 id="java">Perlukah saya memasang Java?</h3>
+<p>Tidak. Portal memuat turun Java yang betul untuk setiap versi Minecraft dan sentiasa mengemas kininya, kerana versi Minecraft yang berbeza memerlukan versi Java yang berbeza. Jika sesuatu pack memerlukan Java tertentu, anda boleh memilih yang sudah ada pada PC anda, atau biarkan Portal memuat turunnya. <a class="link" href="/help/memory-and-java">Memori dan Java</a></p>
+
+<h2>Mod dan modpack</h2>
+
+<h3 id="curseforge">Bolehkah Portal Launcher memasang modpack CurseForge?</h3>
+<p>Boleh. Terokai memaparkan CurseForge dan Modrinth di satu tempat: cari modpack CurseForge, tekan Pasang, dan Portal membuat instance serta mengisinya. Pack yang sudah ada dalam apl CurseForge boleh disalin ke Portal pada kali pertama Portal dibuka. Beberapa mod CurseForge perlu dimuat turun melalui pelayar anda, dan Portal membimbing anda langkah demi langkah. <a class="link" href="/curseforge-app-alternative">Portal Launcher sebagai alternatif apl CurseForge</a></p>
+
+<h3 id="sources">Bolehkah saya mendapatkan mod dari CurseForge dan Modrinth sekali?</h3>
+<p>Boleh. Terokai memaparkan kedua-duanya di satu tempat, untuk modpack, mod, resource pack, shader dan data pack. Di dalam instance, carian hanya menunjukkan apa yang sesuai dengan versi Minecraft dan mod loadernya. Sesetengah pembuat mod di CurseForge tidak membenarkan launcher lain memuat turun fail mereka. Untuk mod seperti itu, Portal membuka halaman muat turunnya dalam pelayar anda dan mengambil failnya daripada folder Muat turun anda. <a class="link" href="/help/add-mods">Tambah mod</a></p>
+
+<h3 id="loaders">Adakah Portal Launcher menyokong Forge, NeoForge, Fabric dan Quilt?</h3>
+<p>Ya, keempat-empatnya. Pilih satu semasa membuat instance, atau biarkan pada Vanilla untuk Minecraft biasa. Jika anda memasang modpack dari Terokai, Portal membuat instance itu untuk anda. <a class="link" href="/help/make-an-instance">Buat instance</a></p>
+
+<h3 id="optifine">Bagaimana dengan OptiFine?</h3>
+<p>Portal tiada pemasang OptiFine, dan OptiFine tidak ada di Modrinth atau CurseForge, jadi anda tidak akan menjumpainya dalam Terokai. Jika anda ada fail <code>.jar</code> dari laman OptiFine sendiri, seret fail itu ke senarai Mod sesuatu instance seperti fail mod yang lain. Sama ada ia berfungsi dengan versi Minecraft dan mod loader anda bergantung pada OptiFine. Ramai pemain menggunakan Sodium dan Iris sebagai ganti, yang ada di Modrinth dan boleh dipasang dari Terokai. <a class="link" href="/help/add-mods">Tambah mod</a></p>
+
+<h3 id="move">Bolehkah instance saya dari Prism Launcher, MultiMC atau CurseForge dibawa masuk?</h3>
+<p>Boleh. Pada kali pertama dibuka, Portal mencari launcher yang sudah ada pada PC anda dan menawarkan untuk menyalin instancenya, bersama mod, dunia dan tetapan. Portal boleh membaca Prism Launcher, MultiMC, PolyMC, Modrinth App, CurseForge, Minecraft Launcher, GDLauncher, ATLauncher, XMCL dan Technic. Launcher yang lama tetap menyimpan salinannya sendiri tanpa diusik. <a class="link" href="/help/move-in">Apa yang dibawa masuk dari setiap launcher</a></p>
+
+<h2>Bermain bersama rakan</h2>
+
+<h3 id="join-world">Bolehkah rakan menyertai dunia saya dengan Portal Launcher?</h3>
+{{#accounts}}<p>Boleh. Buka dunia anda kepada rakan dalam launcher, dan sesiapa dalam senarai rakan Portal anda boleh menyertainya dari launcher mereka, tanpa perlu menyewa server. Anda memilih sama ada rakan boleh terus masuk atau perlu meminta izin dahulu. PC anda berdua bersambung secara terus, jadi masing-masing boleh melihat alamat internet yang satu lagi. <a class="link" href="/join-a-friends-world">Sertai dunia rakan tanpa server</a></p>{{/accounts}}{{^accounts}}<p>Belum boleh melalui Portal. Rakan boleh menyertai anda dengan cara yang disediakan oleh Minecraft sendiri: server, Realm, atau LAN pada rangkaian yang sama. Apa yang Portal buat ialah memastikan semua orang menggunakan pack yang sama: kongsi sekali, dan apabila anda mengubahnya, rakan anda mendapat perubahan itu apabila mereka menekan Main nanti. <a class="link" href="/play-modpacks-with-friends">Main modpack bersama rakan</a></p>{{/accounts}}
+
+<h3 id="modrinth-account">Perlukah saya akaun Modrinth?</h3>
+<p>Tidak. Membuat instance, menambah dan mengemas kini mod, menggunakan almari dan semua yang anda buat seorang diri boleh dilakukan tanpanya. {{^accounts}}Anda hanya memerlukan akaun Modrinth percuma untuk berkongsi pack, menyertai pack, atau menggunakan senarai rakan.{{/accounts}}{{#accounts}}Anda hanya memerlukan akaun Modrinth percuma untuk berkongsi pack atau menyertainya. Senarai rakan pula datang bersama akaun Portal anda.{{/accounts}} <a class="link" href="/help/share-a-pack">Kongsi pack</a></p>
+
+{{#accounts}}<h3 id="portal-account">Perlukah saya akaun Portal?</h3>
+<p>Tidak. Launcher boleh digunakan tanpanya. Akaun Portal ialah akaun Minecraft anda, tanpa kata laluan dan tanpa alamat e-mel. Gunanya untuk rakan, untuk menyegerakkan tetapan anda antara PC, dan untuk statistik permainan, yang boleh anda matikan. <a class="link" href="/rules">Peraturan akaun</a></p>{{/accounts}}
+
+<h3 id="realms">Bolehkah saya bermain di Realms dan LAN?</h3>
+<p>Boleh. Kedua-duanya sebahagian daripada Minecraft sendiri, dan Portal membuka permainan yang sama. Buka daripada menu permainan itu sendiri. Untuk Realm, anda perlukan instance dengan versi Minecraft yang digunakan oleh Realm itu.</p>
+
+<h2>Portal dan launcher lain</h2>
+
+<h3 id="prism">Apa beza Portal Launcher dengan Prism Launcher?</h3>
+<p>Portal ialah fork Prism Launcher, dan banyak yang berlaku di sebalik tabir masih hasil kerja Prism. Portal menambah rakan{{#accounts}} dan cara menyertai dunia mereka{{/accounts}}, pack yang sentiasa sama untuk semua orang yang berkongsi dengan anda, bantuan selepas permainan ranap, kemas kini mod yang boleh dibuat asal, almari 3D, sokongan alat kawalan dan antara muka baharu. <a class="link" href="/portal-vs-prism-launcher">Portal vs Prism Launcher</a></p>
+<p>Tetingkap klasik Prism masih disertakan dengan Portal: buka Portal dengan <code>--classic</code> untuk menggunakannya. Portal tidak disokong oleh atau dikaitkan dengan projek Prism Launcher. <a class="link" href="https://github.com/{{config.repo}}/blob/{{release.version}}/README.md#differences-from-prism-launcher">Senarai penuh perbezaannya</a></p>
+
+<h3 id="other-apps">Apa beza Portal Launcher dengan Modrinth App dan apl CurseForge?</h3>
+<p>Kedua-duanya memasang dari katalog masing-masing dan memaparkan iklan melainkan anda membayar. Portal memasang dari kedua-dua katalog tanpa iklan, {{#accounts}}membenarkan rakan menyertai dunia anda, {{/accounts}}mencari mod yang menyebabkan ranap, dan ada almari untuk skin. Pack yang anda kongsi dari Portal juga boleh dibuka dalam Modrinth App. <a class="link" href="/compare">Perbandingan launcher Minecraft</a></p>
+
+<h2>Menggunakan Portal</h2>
+
+<h3 id="controller">Bolehkah saya bermain dengan alat kawalan?</h3>
+<p>Dalam Portal, boleh. Semua halaman boleh digunakan dengan alat kawalan: alat kawalan Xbox secara terus, manakala PlayStation dan Switch melalui Steam Input. Apabila dibuka dari Steam Big Picture atau pada Steam Deck, Portal memenuhi skrin dengan paparan besar, dan medan teks memunculkan papan kekunci pada skrin. Minecraft: Java Edition sendiri tidak menyokong alat kawalan, jadi untuk permainan, tambah mod alat kawalan yang dibuat untuk versi Minecraft anda dari Terokai. <a class="link" href="/minecraft-steam-deck-controller">Sediakan alat kawalan atau Steam Deck</a></p>
+
+<h3 id="update">Bagaimana cara mengemas kini Portal Launcher?</h3>
+<p>Portal menyemak versi baharu sekali sehari dan memberitahu anda apabila ada. Kemas kini hanya menggantikan launcher; instance, tetapan dan akaun anda tidak disentuh. Dari versi 2.0.1 atau lebih lama, pengemas kini terbina dalam tidak dapat terus beralih ke {{release.version}}: muat turun pemasang dan jalankannya sekali. <a class="link" href="/help/update-or-remove">Kemas kini atau buang Portal</a></p>
+
+<h3 id="uninstall">Bagaimana cara menyahpasang Portal Launcher?</h3>
+<p>Buka Tetapan Windows, kemudian Apl, kemudian Apl dipasang. Cari Portal Launcher dan pilih Nyahpasang. Instance anda, bersama dunianya, ada dalam folder berasingan, <code>%APPDATA%\PortalLauncher</code>. Salin apa-apa yang anda mahu simpan sebelum memadam folder itu. Jika anda menggunakan zip dan bukan pemasang, padam folder yang anda unzip.{{#release.dmg}} Pada Mac, seret Portal Launcher dari Applications ke Tong Sampah; data anda ada dalam <code>~/Library/Application Support/PortalLauncher</code>.{{/release.dmg}}{{#release.appimage}} Pada Linux, padam AppImage itu; data anda ada dalam <code>~/.local/share/PortalLauncher</code>.{{/release.appimage}} <a class="link" href="/help/update-or-remove">Kemas kini atau buang Portal</a></p>
+
+<h3 id="data">Adakah Portal mengumpul data tentang saya?</h3>
+{{^accounts}}<p>Tidak. Launcher ini tiada telemetri, tiada analitik dan tiada iklan, dan tidak melaporkan apa yang anda buat. Portal hanya berhubung dengan perkhidmatan yang diperlukannya untuk berfungsi, seperti Microsoft, Modrinth, CurseForge dan GitHub. <a class="link" href="/help/what-is-sent">Apa yang Portal hantar, dan kepada siapa</a></p>{{/accounts}}
+{{#accounts}}<p>Launcher ini tiada iklan dan tiada penjejak, dan boleh digunakan tanpa akaun Portal. Dengan akaun, Portal menyimpan apa yang diperlukan oleh ciri yang anda guna, seperti nama Minecraft anda, rakan anda dan apa yang anda pilih untuk disegerakkan. Rakan anda boleh melihat bila anda dalam talian dan apa yang anda main, melainkan anda mematikannya dalam akaun anda. Statistik permainan disimpan bersama akaun sehingga anda mematikannya. <a class="link" href="/privacy">Privasi</a></p>{{/accounts}}
+<p>Satu perkara yang perlu anda tahu: jika anda log masuk ke Modrinth dalam launcher, rakan Modrinth anda boleh melihat bila Portal dibuka dan nama instance yang anda main. Ini dihidupkan sejak awal. Untuk menyembunyikan nama itu, matikan <strong>Apa yang saya main</strong> dalam Tetapan, di bawah Perkongsian dan privasi. Untuk tidak dilihat langsung, log keluar daripada Modrinth. <a class="link" href="/help/friends">Rakan</a></p>
+
+<h2>Bantuan</h2>
+
+<h3 id="discord">Adakah Portal Launcher ada Discord?</h3>
+<p>Ada. <a class="link" href="{{config.discord}}" rel="noopener">Discord Portal</a> ialah tempat untuk bertanya, mencari orang untuk bermain pack bersama, menunjukkan apa yang anda bina, dan berbual dengan pembuat Portal.</p>
+
+<h3 id="help">Di mana saya boleh melaporkan pepijat atau meminta bantuan?</h3>
+<p>Untuk soalan ringkas, tanya di <a class="link" href="{{config.discord}}" rel="noopener">Discord Portal</a>. Untuk pepijat, buka <a class="link" href="https://github.com/{{config.repo}}/issues">isu di GitHub</a>. Terangkan apa yang anda buat, apa yang anda jangka dan apa yang sebenarnya berlaku, dan sertakan log permainan serta versi Portal anda. Jika permainan ranap, cuba <a class="link" href="/help/fix-a-crash">Baiki permainan yang ranap</a> dahulu. Jangan bertanya kepada komuniti Prism Launcher: Portal ialah projek berasingan, dan mereka tidak dapat membaikinya. <a class="link" href="/help/get-help">Dapatkan bantuan</a></p>
+
+<h3 id="security">Saya menemui masalah keselamatan. Ke mana patut saya laporkan?</h3>
+<p>Bukan dalam isu terbuka. Laporkan secara tertutup melalui halaman <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> di GitHub atau dengan menulis kepada <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>, supaya masalah itu dapat dibaiki sebelum orang lain membacanya.</p>
+</div></div>

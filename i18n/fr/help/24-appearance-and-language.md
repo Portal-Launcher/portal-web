@@ -1,4 +1,4 @@
-source: 7852f2b9
+source: 443cdd1d
 title: Apparence et langue
 seo: Thèmes, couleurs et langues de Portal Launcher
 section: À votre façon
@@ -43,7 +43,7 @@ Portal change de langue dès que vous en choisissez une. Le tout premier écran 
 
 Cela ne change que Portal. Minecraft garde son propre réglage de langue, dans le jeu.
 
-La liste contient les langues dans lesquelles Portal est entièrement traduit : anglais, allemand, espagnol, français, japonais, coréen, portugais du Brésil, russe et chinois simplifié. **Comme ce PC** suit la langue de votre ordinateur, ou utilise l’anglais si Portal ne l’a pas.
+La liste contient les langues dans lesquelles Portal est entièrement traduit : anglais, allemand, espagnol, français, japonais, coréen, portugais du Brésil, russe, chinois simplifié, malais et filipino. **Comme ce PC** suit la langue de votre ordinateur, ou utilise l’anglais si Portal ne l’a pas.
 
 ## Dates et nombres
 

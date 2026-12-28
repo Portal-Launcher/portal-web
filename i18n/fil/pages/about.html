@@ -1,0 +1,56 @@
+source: ca459fd2
+title: Tungkol sa Portal
+seo: Tungkol sa Portal Launcher at sa gumagawa nito
+keywords: sino ang gumawa, sino ang gumagawa, who made, who makes, author, developer, creator, maker, zambied, contact, email, open source, libre, free, donate, donation, company, discord
+ld: person
+description: Kung sino ang gumagawa ng Portal Launcher, bakit ito ginawa, paano makipag-ugnayan sa project at kung nasaan ang code at mga lisensya nito.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Tungkol sa Portal</h1>
+<p class="lead">Libre at open source na Minecraft launcher ang Portal Launcher para sa {{os.names}}. Ako si Tinsley Devers, at ako ang gumagawa nito.</p>
+</div>
+<div class="wrap letters"><div class="legal letter">
+<h2>Bakit ito ginawa</h2>
+<p>Dati, kapag naglaro ng modpack ang magkakaibigan, kailangang magpasahan ng zip, o kanya-kanyang update ang lahat at umaasang tugma ang mga bersyon. Kalahati ng gabi, nauubos sa pagpasok lang sa iisang world.</p>
+<p>Doon nagsimula ang Portal. Isa lang ang magbabago sa pack, at nasa lahat na ang pagbabago sa susunod na pindutin nila ang “Maglaro”. <a class="link" href="/play-modpacks-with-friends">Paano gumagana ang mga shared na pack</a></p>
+<p>Sa ganoon ding ideya nanggaling ang iba pa: ang launcher na dapat ang bahala sa mga maselang detalye. {{#accounts}}Makakasali ang mga kaibigan mo sa world mo nang walang server. {{/accounts}}Kapag nag-crash ang laro, may dahilan at may button. Kapag pumalpak ang update ng isang mod, puwede mo itong i-undo. <a class="link" href="/features">Lahat ng kaya ng Portal</a></p>
+
+<h2>Sino ang gumagawa nito</h2>
+<p>ZambieD ang pangalan ko online. Gumagawa rin ako ng mga Minecraft mod, na nasa <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> at <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
+<p>Personal na project ang Portal. Walang ads, walang premium tier at walang binibili. Pampubliko ang code sa ilalim ng GPL-3.0, kaya ikaw mismo ang makakakita kung ano ang ginagawa nito. <a class="link" href="https://github.com/{{config.repo}}">Basahin ang source code</a></p>
+
+<h2>Ang pinagbatayan nito</h2>
+<p>Nakabatay ang Portal sa <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, na nanggaling sa PolyMC at MultiMC. Nasa ilalim ng lahat ng nandito ang ilang taong maingat na trabaho ng mga project na iyon. Hiwalay sa kanila ang Portal. Hindi ito inendorso ng project ng Prism Launcher at wala itong kaugnayan sa kanila. <a class="link" href="/credits">Credits at mga lisensya</a></p>
+
+<h2 id="contact">Paano ako makakausap</h2>
+<ul>
+<li><strong>Makipag-usap sa ibang player.</strong> Sumali sa <a class="link" href="{{config.discord}}" rel="noopener">Discord ng Portal</a>.</li>
+<li><strong>Mga tanong, bug at ideya.</strong> Magbukas ng <a class="link" href="https://github.com/{{config.repo}}/issues">issue sa GitHub</a>. Pampubliko ang mga issue, kaya huwag isama ang mga pribadong detalye. <a class="link" href="/help/get-help">Ano ang ipapadala</a></li>
+<li><strong>Anumang pribado.</strong> Sumulat sa <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>: tanong tungkol sa data mo, problema sa account mo, o anumang ayaw mong ilagay sa pampublikong issue.</li>
+<li><strong>Mga problema sa seguridad.</strong> I-report ang mga ito nang pribado, sa page na <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> ng GitHub, o sumulat sa address sa itaas. Huwag ilagay ang mga ito sa pampublikong issue.</li>
+</ul>
+<p>Sa Portal dalhin ang mga problema ng Portal, hindi sa community ng Prism Launcher. Hindi nila maaayos ang mga iyon.</p>
+
+<h2 id="signing">Code signing</h2>
+{{#config.signPath}}<p>Libreng code signing mula sa <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate mula sa <a class="link" href="https://signpath.org">SignPath Foundation</a>. Nasa <a class="link" href="/code-signing">Policy sa code signing</a> kung aling mga file ang signed, paano bina-build ang isang release at paano ko inaaprubahan ang bawat isa.</p>{{/config.signPath}}
+{{^config.signed}}<p>Hindi pa signed ang mga release, kaya nagtatanong muna ang Windows SmartScreen bago patakbuhin ang installer. Mas matibay pa sa pangalan ang puwede mong i-check ngayon: mula 1.0.6, bina-build sa publiko ng GitHub Actions ang bawat release mula sa commit na mababasa mo, at may dalang signed na tala nito ang bawat buong download, na tinatawag na build provenance attestation. May checksum naman sa <a class="link" href="/download">download page</a> ang maliit na installer. <a class="link" href="/help/check-your-download">I-check ang download mo</a></p>{{/config.signed}}
+{{#config.signed}}<p>Mula 1.0.6, bina-build din sa publiko ng GitHub Actions ang bawat release mula sa commit na mababasa mo, at may dalang signed na tala nito ang bawat buong download, na tinatawag na build provenance attestation. May checksum naman sa <a class="link" href="/download">download page</a> ang maliit na installer. <a class="link" href="/help/check-your-download">I-check ang download mo</a></p>{{/config.signed}}
+</div>
+<aside class="facts" aria-label="Ang Portal sa madaling salita">
+<dl>
+<div><dt>Bersyon</dt><dd><a class="link" href="/changelog">{{release.version}}</a>, {{release.day}}</dd></div>
+<div><dt>Presyo</dt><dd>Libre, walang ads</dd></div>
+<div><dt>Lisensya</dt><dd><a class="link" href="https://github.com/{{config.repo}}">GPL-3.0, open source</a></dd></div>
+<div><dt>Gumagana sa</dt><dd>{{os.names}}</dd></div>
+</dl>
+<ul>
+<li><a class="link" href="/download">Download</a></li>
+<li><a class="link" href="/press">Press kit at mga logo</a></li>
+<li><a class="link" href="/credits">Credits at mga lisensya</a></li>
+<li><a class="link" href="/privacy">Privacy</a></li>
+{{#config.signPath}}<li><a class="link" href="/code-signing">Policy sa code signing</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Mga patakaran sa account</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}/releases">Bawat release</a></li>
+</ul>
+</aside></div>

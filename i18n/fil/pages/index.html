@@ -1,0 +1,136 @@
+source: b38518af
+title: Portal Launcher: Libreng Minecraft Launcher para sa Modpack
+ld: home
+description: Libreng Minecraft launcher na walang ads. Mag-install ng mga modpack mula sa Modrinth at CurseForge, at sumali sa world ng mga kaibigan, pare-pareho ang mod.
+css: home
+js: home
+body: home
+---
+<section class="step night" data-step data-bed="tale" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Ang home screen ng Portal: handa nang laruin ang Cherry Valley SMP, at nasa ilalim nito ang iba pang pack na nilalaro mo."}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="Isang village sa cherry grove ng Minecraft habang lumulubog ang araw, may mga pink na puno ng cherry sa tabi ng ilog at mga bundok sa likod."}}</div>
+</div>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
+<h1 class="display"><span class="sr">Portal Launcher. </span>Pumasok<br>sa portal.</h1>
+<p class="lead">Libre at open source na launcher ng Minecraft: Java Edition ang Portal Launcher para sa {{os.names}}, ginawa para sa paglalaro ng mga modpack kasama ang mga kaibigan. Mag-install ng mga pack mula sa Modrinth at CurseForge. Kapag in-update ng nag-share ang pack, updated na rin ito para sa lahat.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>I-download para sa Windows</span></a><a class="btn btn--lg" href="/download">Iba pang download</a></div>
+<p class="step__meta">Libre at open source, nakabatay sa Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 at 11, at babalik ang macOS at Linux{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Bersyon {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Buong installer</a>, {{release.setupSize}}.</span></p>
+{{^config.signed}}<p class="step__meta step__warn">Baka magbabala ang Windows tungkol sa installer sa unang beses. <a class="link" href="/help/check-your-download">Bakit, at paano ito i-check</a></p>{{/config.signed}}
+</div>
+<p class="step__line display display--m" data-line aria-hidden="true">Nandiyan na<br>ang world mo.</p>
+</div>
+</section>
+
+<section class="tour" id="tour" data-bed="still">
+<div class="wrap">
+<div class="tour__head">
+<h2 class="display display--m arrive">Silipin<br>ang loob</h2>
+<p class="lead arrive i1">Pumili ng page para makita ito.</p>
+</div>
+<div class="tour__tabs" role="tablist" aria-label="Mga bahagi ng launcher">
+<button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}Home</button>
+<button type="button" role="tab" id="t-library" aria-controls="tour-view" aria-selected="true" data-tour="library">{{icon library}}Library</button>
+<button type="button" role="tab" id="t-discover" aria-controls="tour-view" aria-selected="false" data-tour="discover">{{icon compass}}Tuklasin</button>
+<button type="button" role="tab" id="t-wardrobe" aria-controls="tour-view" aria-selected="false" data-tour="wardrobe">{{icon shirt}}Wardrobe</button>
+<button type="button" role="tab" id="t-friends" aria-controls="tour-view" aria-selected="false" data-tour="friends">{{icon users}}Mga Kaibigan</button>
+</div>
+<div class="tour__say" aria-live="polite">
+<p data-say="home" hidden><strong>Nasa unahan ang huli mong nilaro.</strong> Pindutin ang “Maglaro”, o dumiretso sa world o server na iniwan mo.</p>
+<p data-say="library"><strong>Lahat ng instance, nakaayos sa mga grupong ikaw ang gumawa.</strong> May sariling mga mod, world at setting ang bawat isa, kaya hindi masisira ng isa ang iba.</p>
+<p data-say="discover" hidden><strong>Magkatabi ang Modrinth at CurseForge.</strong> Mga mod, modpack, resource pack at shaders, naka-filter ayon sa tugma sa instance na nilalagyan mo.</p>
+<p data-say="wardrobe" hidden><strong>Ang mga skin, cape at outfit mo.</strong> Isukat ang isa, iikot, pintahan, saka isuot.</p>
+<p data-say="friends" hidden><strong>Kung sino ang naglalaro ng ano.</strong> Kung pack na shared ninyo, isang pindot lang para makasali.</p>
+</div>
+<div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
+<div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Ang Library, may mga instance na nakaayos sa mga grupong Adventures at Building."}}</div>
+<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Ang Home, nasa itaas ang huling pack na nilaro."}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Ang Tuklasin, may mga modpack mula sa Modrinth."}}</template>
+<template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Ang Wardrobe, may player model at mga naka-save na skin."}}</template>
+<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Ang Mga Kaibigan, may dalawang pack na nilalaro ngayon."}}</template>
+</div>
+</div>
+</section>
+
+<section class="mods" data-bed="still">
+<div class="wrap mods__in">
+<div class="mods__copy">
+<h2 class="display display--m arrive">Mag-update ng mod nang ligtas</h2>
+<p class="lead arrive i1">Ipinapakita muna ng Portal kung ano ang magbabago bago nito galawin ang kahit ano. Kung mas pumangit sa bagong bersyon, ibalik ang luma.</p>
+</div>
+<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Listahan ng mga mod na may walong update na naghihintay, at mga button para tingnan ang mga ito o i-update lahat."}}</div>
+<dl class="trio">
+<div class="arrive"><dt>I-pin ang mod sa bersyon nito</dt><dd>O laktawan lang ang isang bersyong may problema. Hindi na ito iaalok ng Portal.</dd></div>
+<div class="arrive i1"><dt>I-undo mula sa history</dt><dd>Puwede mong i-undo ang anumang idinagdag, in-update o inalis.</dd></div>
+<div class="arrive i2"><dt>Isang kopya ng bawat file</dt><dd>Iisang kopya lang ang pinaghahatian ng mga pack na may parehong mod file.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="looks" data-bed="still">
+<div class="wrap">
+<div class="looks__head">
+<div><h2 class="display display--m arrive">Ayon sa gusto mo</h2>
+<p class="lead arrive i1">Pitong kulay, dark o light. Pumili ng isa at sasabay ang page na ito.</p></div>
+<div class="looks__tools arrive i2">
+<div class="looks__dots" role="radiogroup" aria-label="Accent color" data-accents></div>
+<div class="seg" role="radiogroup" aria-label="Tema" data-themes><button type="button" role="radio" data-theme-set="dark">{{icon moon}}Dark</button><button type="button" role="radio" data-theme-set="light">{{icon sun}}Light</button></div>
+</div>
+</div>
+<div class="looks__shot shot pan arrive" data-look data-pan="0.27">{{img look-dark-portal sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Ang home screen ng Portal sa napiling kulay at tema."}}</div>
+</div>
+</section>
+
+<section class="rest" data-bed="still">
+<div class="wrap rest__in">
+<h2 class="display display--s arrive">Marami pa itong kaya</h2>
+<dl class="rest__list">
+<div><dt>Pag-sync ng mga setting</dt><dd>Palitan ang isang keybind nang isang beses, at ganoon na ito sa bawat instance.</dd></div>
+<div><dt>Mga backup ng world</dt><dd>I-back up ang world sa isang pindot, at i-restore ito kapag kailangan.</dd></div>
+<div><dt>Listahan ng mga server</dt><dd>Tingnan kung alin ang bukas at gaano karami ang tao bago mo simulan ang laro.</dd></div>
+<div><dt>Mga listahan ng mod</dt><dd>I-save ang mga lagi mong idinadagdag, tapos idagdag ang lahat sa isang bagsakan.</dd></div>
+<div><dt>Runtime boost</dt><dd>Pumipili ng mga setting ng Java at ng mas mabilis na graphics card para sa isang instance, at inoorasan ang bawat pagbukas ng laro. Naka-off ito hangga’t hindi mo ino-on.</dd></div>
+<div><dt>Paghahanap</dt><dd>Iisang search para sa mga instance, world, server, mod at setting mo, at sa lahat ng kaya ng Portal.</dd></div>
+<div><dt>Discord status</dt><dd>Ipakita sa mga kaibigan mo sa Discord kung ano ang nilalaro mo. Kailangan ng Discord application ID para i-on ito.</dd></div>
+<div><dt>Namimili ka pa ba?</dt><dd>Pinagkukumpara sa <a class="link" href="/best-minecraft-launcher">Ang pinakamagandang Minecraft launcher sa 2026</a> ang anim na launcher, para makapili ka ayon sa paraan ng paglalaro mo. O tingnan ang <a class="link" href="/features">lahat ng kaya ng Portal</a>.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="trust" data-bed="still">
+<div class="wrap trust__in">
+<h2 class="display display--s arrive">Ikaw mismo ang mag-check</h2>
+<dl class="trust__list">
+<div class="arrive"><dt>{{icon code}}Open source</dt><dd>GPL-3.0, gaya ng Prism Launcher na pinagbatayan nito. Bina-build sa publiko ang bawat release mula sa code na puwede mong basahin.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Source code</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}Walang ads, walang tracker</dt><dd>Walang premium tier, walang kailangang bilhin. Mga serbisyong kailangan lang nito ang kinakausap ng Portal, at nakalista ang lahat ng iyon{{#accounts}}, pati kung ano ang sine-save ng mga play statistic mo at ang switch para i-off ang mga ito{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Ano ang ipinapadala ng Portal, at kanino</a></dd></div>
+<div class="arrive i2"><dt>{{icon folder}}Sa iyo pa rin ang mga file mo</dt><dd>Mga karaniwang folder sa PC mo ang mga instance. Nasa inaasahan mong lugar ang mga world, mod at screenshot.</dd><dd><a class="link" href="/help/move-in">Dalhin dito ang mga instance mo</a></dd></div>
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Ang babala ng Windows</dt><dd>Hindi pa code signed ang installer, kaya nagtatanong muna ang Windows bago ito patakbuhin. May checksum ang bawat release na puwede mong ikumpara{{#config.signPath}}, at nasa policy sa code signing kung paano gagana ang pag-sign{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">I-check ang download mo</a>{{#config.signPath}} · <a class="link" href="/code-signing">Policy sa code signing</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Signed at puwedeng i-check</dt><dd>{{#config.signPath}}Libreng code signing mula sa SignPath.io, certificate mula sa SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Signed ang mga file ng Portal para sa Windows.{{/config.signPath}} May checksum din ang bawat release na puwede mong ikumpara.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Policy sa code signing</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">I-check ang download mo</a></dd></div>{{/config.signed}}
+</dl>
+<div class="proof arrive">
+{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> download</span>{{#github.starry}}<span><strong data-gh="stars">{{github.starsText}}</strong> star sa GitHub</span>{{/github.starry}}</p>{{/github}}
+<p class="proof__ask">Nagustuhan mo ba? Nakakatulong ang star sa GitHub para mahanap ng ibang player ang Portal. Sa Discord naman puwedeng magtanong, mag-share ng mga pack at magsabi kung ano ang dapat gawin sa susunod.</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}I-star sa GitHub</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Sumali sa Discord</a></div>
+</div>
+</div>
+</section>
+{{#said}}<section class="said" data-bed="still" aria-labelledby="said">
+<div class="wrap said__in">
+<h2 class="display display--s arrive" id="said">Ang sabi ng mga player</h2>
+{{said}}
+<p class="said__more arrive">Nasubukan mo na? <a class="link" href="{{config.discord}}" rel="noopener">Ikuwento sa amin sa Discord</a></p>
+</div>
+</section>{{/said}}
+
+<section class="last night" data-bed="night" data-last>
+<div class="world__art last__art" aria-hidden="true">
+<div class="last__valley">{{img valley-night sizes="100vw" alt="Isang village ng Minecraft sa gitna ng mga puno ng cherry sa gabi, may ilaw ang bawat bintana at makikita sa ilog ang mga lampara."}}</div>
+<canvas class="step__portal"></canvas>
+</div>
+<div class="wrap last__in">
+<h2 class="display arrive">Kita-kits<br>sa kabila</h2>
+<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>I-download para sa Windows</span></a><a class="btn btn--lg" href="/help/install">Paano i-install</a></div>
+<p class="step__meta arrive i2">Bersyon {{release.version}}, {{release.day}}. <a class="link" href="{{release.setup.url}}" data-download>Buong installer</a>, {{release.setupSize}}.</p>
+</div>
+</section>

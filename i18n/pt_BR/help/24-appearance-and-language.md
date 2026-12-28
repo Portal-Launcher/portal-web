@@ -1,4 +1,4 @@
-source: 7852f2b9
+source: 443cdd1d
 title: Aparência e idioma
 seo: Temas, cores e idiomas no Portal Launcher
 section: Do seu jeito
@@ -43,7 +43,7 @@ O Portal muda assim que você escolhe. A primeira tela da configuração inicial
 
 Isso muda só o Portal. O Minecraft tem a própria configuração de idioma, dentro do jogo.
 
-A lista tem os idiomas para os quais o Portal está totalmente traduzido: inglês, alemão, espanhol, francês, japonês, coreano, português do Brasil, russo e chinês simplificado. **Igual a este PC** segue o idioma do seu computador, ou usa o inglês se o Portal não tiver esse idioma.
+A lista tem os idiomas para os quais o Portal está totalmente traduzido: inglês, alemão, espanhol, francês, japonês, coreano, português do Brasil, russo, chinês simplificado, malaio e filipino. **Igual a este PC** segue o idioma do seu computador, ou usa o inglês se o Portal não tiver esse idioma.
 
 ## Datas e números
 

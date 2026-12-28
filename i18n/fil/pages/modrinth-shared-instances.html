@@ -1,0 +1,64 @@
+source: cf8219fc
+title: Ano ang Shared Instances ng Modrinth
+seo: Modrinth Shared Instances: Paano at Saan Gumagana
+crumb: guides
+published: 2026-12-19
+ld: faq app
+keywords: modrinth shared instances, shared instances, ano ang shared instances, prism launcher shared instances, modrinth app shared instances, sync modpack with friends, modpack sync, i-share ang minecraft instance, share instance minecraft, packwiz alternative, modrinth share link
+description: Ano ang Shared Instances ng Modrinth, aling mga launcher ang may suporta, ano ang kasama at hindi kasama, at ano ang kaibahan nito sa zip, share code at packwiz.
+lead: Ang Shared Instances ay serbisyo ng Modrinth na nagpapanatili sa buong grupo sa iisang modpack at bersyon. Ise-share ng may-ari ang instance at magpa-publish siya ng mga update, at makukuha ng lahat ang mga iyon sa susunod nilang laro. Gumagana ito sa Modrinth App, ang launcher na talagang pinaglaanan nito, at sa Portal Launcher.
+group: together
+order: 3
+card: Ano ang Shared Instances ng Modrinth
+say: Ang serbisyo sa likod ng mga pack na laging pare-pareho, at ang mga launcher na mayroon nito.
+pic: c-shared
+picalt: Isang pack na sa iyo na may button na “I-publish ang update”, at isang pack na miyembro ka na may button na “Mag-update ngayon”.
+go: /help/share-a-pack|Mag-share ng pack sa Portal
+end: I-share ang una mong pack.
+next: play-modpacks-with-friends portal-vs-modrinth-app portal-vs-prism-launcher
+---
+<div class="gd">
+<h2>Paano gumagana ang Shared Instances</h2>
+<p>Inanunsyo ng Modrinth ang serbisyo noong Hulyo 24, 2026. Isang tao ang may-ari ng pack, at iniimbitahan niya ang iba gamit ang pangalan nila sa Modrinth o isang link. Kapag may nagbago sa kopya ng may-ari, ipinapakita ng launcher na nauuna na ito sa kopya ng iba, at ipa-publish ng may-ari ang mga pagbabago. Matitingnan ng mga miyembro kung ano ang bago, at makukuha nila ito sa susunod nilang laro.</p>
+<p>Hindi mababago ng mga miyembro ang content ng may-ari, pero puwede silang magdagdag ng sarili nila. Kailangan ng lahat ng libreng Modrinth account.</p>
+<figure class="fig"><div class="shot">{{img c-push sizes="(max-width: 1100px) 92vw, 900px" alt="Ang window ng Portal para sa shared na pack: nakalista ang tatlong pagbabago mula noong bersyon 14, may kahon para sa note at button para i-publish ang update sa 4 na miyembro."}}</div><figcaption>Sa Portal, nakikita ng may-ari kung ano ang nagbago mula noong bersyon 14, naglalagay siya ng note, at ipina-publish ito sa apat na kaibigan.</figcaption></figure>
+
+<h2>Aling mga launcher ang may Shared Instances</h2>
+<div class="compare" role="region" aria-label="Mga launcher at ang Shared Instances" tabindex="0"><table>
+<thead><tr><th scope="col">Launcher</th><th scope="col">Shared Instances</th><th scope="col">Ano ang mayroon ito para sa pag-share</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="compare__us">Portal Launcher</th><td>Oo</td><td>Mga shared na pack, may kasama nang paghahanap sa CurseForge</td></tr>
+<tr><th scope="row">Modrinth App</th><td>Oo</td><td>Mga shared na pack. Para sa launcher na ito ginawa ang serbisyo</td></tr>
+<tr><th scope="row">Prism Launcher 12</th><td>Hindi</td><td>Nag-e-export ng pack bilang file. May request para sa Shared Instances sa GitHub nito</td></tr>
+<tr><th scope="row">CurseForge app</th><td>Hindi</td><td>Nagse-share ng profile bilang code o file, na kopya lang</td></tr>
+<tr><th scope="row">GDLauncher</th><td>Hindi</td><td>Nagse-share ng code para sa kopya, na nag-e-expire pagkalipas ng 1 o 7 araw</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Tiningnan noong Disyembre 2026. Bumubukas sa Modrinth App ang pack na naka-share mula sa Portal, at bumubukas din sa Portal ang mga mula roon.</p>
+
+<h2>Ano ang kasama, at ano ang hindi</h2>
+<dl class="points">
+<div><dt>Mga mod at resource pack</dt><dd>Sa eksaktong bersyong nasa may-ari. Hindi isinasama ang mga mod na naka-off sa kanya.</dd></div>
+<div><dt>Minecraft at ang mod loader</dt><dd>Parehong bersyon ng dalawa, naka-set up na para sa bawat miyembro.</dd></div>
+<div><dt>Mga config file, kung gusto ng may-ari</dt><dd>Sa Portal, i-on ang “I-share ang mga config file”.</dd></div>
+<div><dt>Mga file na wala sa Modrinth</dt><dd>Isang beses ina-upload kasama ng pack. Tinatanong muna ang mga miyembro, dahil hindi ito na-check ng Modrinth.</dd></div>
+<div><dt>Hindi kasama ang mga world mo</dt><dd>Kanya-kanya pa rin ng world. Para magsama sa iisang world, kailangan pa rin ninyo ng server o ng world na binuksan sa iba.</dd></div>
+<div><dt>Hindi kasama ang mga keybind mo</dt><dd>Sa bawat player pa rin ang sarili niyang controls at video settings.</dd></div>
+</dl>
+
+<h2>Shared Instances o packwiz?</h2>
+<p>Command-line tool ang <a class="link" href="https://packwiz.infra.link/" rel="noopener">packwiz</a> na nagtatabi ng pack bilang mga file na ikaw mismo ang magho-host, at may updater na gumagana sa MultiMC at sa mga launcher na batay rito. Bagay ito sa mga gumagawa ng pack na gustong nasa Git ang pack nila. Walang iho-host at walang command line sa Shared Instances, kaya mas madali ito para sa isang grupo ng magkakaibigan.</p>
+
+<h2>Mga madalas itanong</h2>
+<h3>May suporta ba ang Prism Launcher para sa Shared Instances ng Modrinth?</h3>
+<p>Wala. Hanggang sa Prism Launcher 12.0.0, na lumabas noong Disyembre 2026, wala pa ito. Batay sa Prism Launcher ang Portal Launcher, at mayroon ito. <a class="link" href="/portal-vs-prism-launcher">Portal vs Prism Launcher</a></p>
+<h3>Libre ba ang Shared Instances?</h3>
+<p>Walang binanggit na presyo sa anunsyo ng Modrinth, at libreng Modrinth account lang ang kailangan para mag-share o sumali sa pack. Libre din ang Portal.</p>
+<h3>Puwede bang may mga mod mula sa CurseForge ang shared na instance?</h3>
+<p>Oo, mula sa Portal. Isang beses ina-upload kasama ng pack ang mod na wala sa Modrinth, at tinatanong ang mga miyembro bago ito idagdag.</p>
+<h3>Ano ang mangyayari kapag binuksan ko ang invite link?</h3>
+<p>Bubuksan ng <code>modrinth.com/share</code> na link ang imbitasyon. Sa Portal, i-paste ito kahit saan at iaalok sa iyo ang pack. <a class="link" href="/help/join-a-pack">Sumali sa pack</a></p>
+
+<section class="srcs"><h2 class="srcs__h">Mga pinagkunan</h2>
+<p><a class="link" href="https://modrinth.com/news/article/shared-instances/" rel="noopener">Anunsyo ng Modrinth</a>, <a class="link" href="https://prismlauncher.org/news/release-12.0.0/" rel="noopener">Prism Launcher 12.0.0</a> at <a class="link" href="https://github.com/PrismLauncher/PrismLauncher/issues/5838" rel="noopener">ang request para sa feature na ito</a>, <a class="link" href="https://support.curseforge.com/en/support/solutions/articles/9000197912" rel="noopener">CurseForge tungkol sa pag-share ng profile</a>, <a class="link" href="https://gdlauncher.com/guides/share-an-instance" rel="noopener">GDLauncher tungkol sa pag-share ng instance</a>.</p></section>
+</div>

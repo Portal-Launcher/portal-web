@@ -1,0 +1,62 @@
+source: d18af9e8
+title: Policy sa code signing
+seo: Policy sa code signing ng Portal Launcher
+changed: 2026-12-21
+keywords: code signing, signed, signature, certificate, signpath, signpath foundation, smartscreen, authenticode, publisher, unknown publisher, approver, reviewer, committer, release, ligtas ba, is it safe, mapagkakatiwalaan, trust
+description: Kung aling mga file ng Portal Launcher ang signed, paano bina-build at sina-sign ang isang release, sino ang nag-aapruba, at ano ang ipinapadala ng mga signed na program.
+css: pages
+needs: signpath
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Policy sa code signing</h1>
+<p class="lead">Libreng code signing mula sa <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate mula sa <a class="link" href="https://signpath.org">SignPath Foundation</a>.</p>
+<p class="legal__date">Huling binago noong Disyembre 21, 2026. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">Bawat pagbabago sa page na ito</a></p>
+</div>
+<div class="wrap"><div class="legal">
+<p>Sinasabi ng signature sa Windows, at sa iyo, kung sino ang gumawa ng isang file at na walang nagbago nito pagkatapos. Nagbibigay ang SignPath Foundation ng libreng certificate sa mga open source na project, at ang page na ito ang pangakong kasama niyon: ano ang sina-sign ng Portal, paano, at sino ang nagpapasya.</p>
+{{^config.signed}}<p>Hindi pa signed ang mga file ng Portal. Hangga’t walang release na signed, magbababala ang Windows bago nito patakbuhin ang installer, at para makasiguro sa na-download mo, <a class="link" href="/help/check-your-download">ikaw mismo ang mag-check</a>.</p>{{/config.signed}}
+
+<h2 id="what-is-signed">Ano ang sina-sign</h2>
+<p>Mga program lang para sa Windows na ang Portal mismo ang nagbi-build, mula sa source sa <a class="link" href="https://github.com/{{config.repo}}">pampublikong repository</a> nito:</p>
+<ul>
+<li><code>PortalLauncherInstaller.exe</code>, ang maliit na installer na iniaalok ng site na ito.</li>
+<li><code>PortalLauncher-Setup-</code><em>bersyon</em><code>.exe</code>, ang buong installer sa bawat release.</li>
+<li><code>portallauncher.exe</code>, ang mismong launcher.</li>
+<li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> at <code>portallauncher_filelink.exe</code>, ang mga katulong sa tabi nito na naglalagay ng mga update at nagse-set up ng mga file link.</li>
+</ul>
+{{^os.windowsOnly}}<p>Hindi kasama rito ang mga file para sa Mac at Linux. Ang mismong build ang nagsa-sign sa Mac app, hindi certificate, at hindi ito notarized ng Apple, kaya nagtatanong nang isang beses ang macOS bago ito buksan. Hindi signed ang AppImage para sa Linux. Para sa dalawa, ang build provenance attestation at ang mga checksum sa release ang nagsasabi kung aling commit ang pinagmulan nila. <a class="link" href="/help/check-your-download">I-check ang download mo</a></p>
+{{/os.windowsOnly}}<p>Portal Launcher ang nakasulat na product sa bawat isa, at pareho ang bersyon nito sa kasama nitong release. Tinitingnan ng build ang dalawang iyon bago ipadala ang kahit ano para ma-sign, at tumitigil ito kung iba ang sinasabi ng isang file.</p>
+<p>Ang hindi gawa ng Portal ay may signature pa rin ng gumawa nito, o wala. Sakop niyon ang Qt at ang iba pang library na kasama ng launcher, ang <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, ang Java na dina-download ng Portal para sa bawat bersyon ng Minecraft, at ang Visual C++ runtime ng Microsoft, na Microsoft mismo ang nagsa-sign. Hindi kailanman nagsa-sign ang Portal ng mga mod, modpack o Minecraft. <a class="link" href="/credits">Lahat ng kasama sa Portal</a></p>
+
+<h2 id="how-a-release-is-signed">Paano sina-sign ang isang release</h2>
+<ol>
+<li>Nagsisimula ang release bilang tag sa isang pampublikong commit sa repository ng Portal. Kapag hindi tugma ang tag sa bersyon sa source, titigil ang build.</li>
+<li>Bina-build ng GitHub Actions ang bawat file mula sa commit na iyon, sa sariling mga machine ng GitHub. Walang kahit anong na-build sa personal na computer ang sina-sign.</li>
+<li>Ipinapadala ng build ang mga file sa SignPath bilang isang signing request, diretso mula sa GitHub Actions.</li>
+<li>Sinusuri ko ang request: kung galing ito sa build ng isang release, ng tag sa main branch, ng commit na kilala ko. Pagkatapos, inaaprubahan ko ito o tinatanggihan. Mano-mano ang pag-apruba sa bawat request, isa-isa.</li>
+<li>Sina-sign ng SignPath ang mga file gamit ang certificate ng SignPath Foundation, at inilalabas ang release kasama ang mga iyon. Dala pa rin ng bawat file ang build provenance attestation nito, kaya makikita mo kung aling commit ang pinagmulan nito. <a class="link" href="/help/check-your-download">I-check ang download mo</a></li>
+</ol>
+
+<h2 id="team-roles">Mga papel sa team</h2>
+<p>Iisang tao ang gumagawa ng Portal, kaya nasa akin ang lahat ng papel. Kung magbago iyon, ang table na ito ang unang babaguhin.</p>
+<div class="table"><table>
+<thead><tr><th>Papel</th><th>Ano ang ibig sabihin</th><th>Sino</th></tr></thead>
+<tbody>
+<tr><td>Mga committer</td><td>Puwedeng magbago ng source code ng Portal nang walang ibang nagre-review.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Mga reviewer</td><td>Binabasa ang bawat pagbabagong iminumungkahi ng hindi committer, bago ito puwedeng i-merge.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+<tr><td>Mga approver</td><td>Inaaprubahan ang bawat signing request, pagkatapos tingnan kung saan ito nanggaling.</td><td><a class="link" href="https://github.com/TinsleyDevers">Tinsley Devers</a></td></tr>
+</tbody></table></div>
+<p>Dumarating bilang pull request ang mga pagbabago mula sa iba, at binabasa ko nang buo ang bawat isa bago ito i-merge. Walang ibang puwedeng mag-apruba ng signing request. <a class="link" href="/about">Tungkol sa gumagawa ng Portal</a></p>
+
+<h2 id="privacy">Privacy</h2>
+<p>Kinakausap ng mga signed na program ang mga serbisyong kailangan ng Portal para gumana: Microsoft at Mojang para i-sign in ka at i-download ang laro, Modrinth at CurseForge para sa mga mod, GitHub para sa mga update ng Portal mismo, at ang metadata server ng Prism Launcher para sa mga listahan ng bersyon{{#accounts}}, at ang sariling account service ng Portal kapag gumagamit ka na ng Portal account{{/accounts}}. <a class="link" href="/help/what-is-sent">Ang buong listahan, at ano ang sinasabi sa bawat isa</a></p>
+{{#accounts}}<p>Kapag may Portal account ka, nagse-save din ang launcher ng mga play statistic sa account, hanggang i-off mo ang mga ito.{{#release.asksStatistics}} Sinasabi iyon ng installer bago ito mag-install ng kahit ano, at may switch na <strong>Mga play statistic</strong> sa Mga opsyon nito para i-off ang mga ito mula sa simula.{{/release.asksStatistics}} Nasa Mga Setting ng launcher at sa account page mo ang ganoon ding switch.</p>{{/accounts}}
+{{^accounts}}<p>Walang telemetry ang launcher. Hindi nito inire-report ang ginagawa mo.</p>{{/accounts}}
+<p>Nasa <a class="link" href="/privacy">privacy policy</a> ang lahat ng naka-store, kung bakit, at paano ito alisin. May sariling privacy policy ang mga serbisyo sa itaas, na naka-link sa page na iyon.</p>
+
+<h2 id="removing-portal">Pag-alis ng Portal</h2>
+<p>Inaalis ang Portal gaya ng kahit anong app: sa Windows, buksan ang Settings, tapos Apps, tapos Installed apps, at piliin ang Uninstall sa tabi ng Portal Launcher. Kaya rin itong alisin ng installer. Mananatili sa data folder mo ang mga world at instance mo hanggang i-delete mo iyon. <a class="link" href="/help/update-or-remove">I-update o alisin ang Portal</a></p>
+
+<h2 id="report-a-problem">Kung parang may mali</h2>
+<p>Kung may makita kang signed na file na nakapangalan sa Portal pero hindi galing sa site na ito o sa <a class="link" href="https://github.com/{{config.repo}}/releases">mga release sa GitHub</a> ng Portal, o signed na program ng Portal na may ginagawang hindi nakasulat sa page na ito, sabihin sa akin: sumulat sa <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>, o gamitin ang pribadong page na <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> ng GitHub. Puwede mo ring sabihin sa <a class="link" href="https://signpath.org">SignPath Foundation</a>, na may-ari ng certificate.</p>
+</div></div>

@@ -1,0 +1,71 @@
+source: 8069193f
+title: Paano mag-install ng mod sa Minecraft Java
+seo: Paano Mag-install ng Mods sa Minecraft Java Edition
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: paano mag install ng mods sa minecraft, paano maglagay ng mods sa minecraft java, how to install minecraft mods, add mods to minecraft java, install fabric mods, install forge mods, neoforge, quilt, minecraft mods folder, nasaan ang mods folder, mod loader, install fabric, install forge
+description: Paano mag-install ng mod sa Minecraft: Java Edition, gamit ang launcher o mano-mano: pumili ng mod loader, itugma ang bersyon, at idagdag ang mga kailangan.
+lead: Para makapag-install ng mod sa Minecraft: Java Edition, kailangan mo ng mod loader gaya ng Fabric o NeoForge, at ng mga mod na ginawa para sa loader na iyon at sa bersyon ng Minecraft mo. Kung may launcher ka gaya ng Portal, ito na ang mag-aayos ng loader at magdaragdag ng kailangan ng bawat mod. Kung mano-mano, ikaw ang magpapatakbo ng installer ng loader at magkokopya ng mga file sa mods folder.
+group: mods
+order: 2
+card: Mag-install ng mod sa Minecraft Java
+say: Pumili ng loader, itugma ang bersyon, idagdag ang mga mod. Ang mabilis na paraan at ang mano-mano.
+pic: c-library
+picalt: Anim na Minecraft instance sa Library ng Portal, nakasulat ang bersyon ng Minecraft at mod loader ng bawat isa.
+shot: c-create
+shotalt: Ang window na “Bagong instance” ng Portal, may pangalan, bersyon ng Minecraft at hanay ng mga mod loader na mapagpipilian.
+go: #by-hand|Gawin nang mano-mano
+end: Ilang minuto na lang ang una mong modded world.
+next: install-minecraft-modpacks update-minecraft-mods fix-minecraft-modpack-crash
+---
+<div class="gd">
+<h2>Mag-install ng mod gamit ang launcher</h2>
+<ol class="steps">
+<li><strong>Gumawa ng instance</strong>Sa <a class="link" href="/download">Portal Launcher</a>, pindutin ang “Bagong instance”. Pumili ng bersyon ng Minecraft at mod loader. Hiwalay itong kopya ng laro, kaya ligtas ang iba mong world.</li>
+<li><strong>Magdagdag ng mga mod</strong>Buksan ang Content tab nito at pindutin ang “Magdagdag ng content”. Naghahanap ito sa Modrinth at CurseForge, at ipinapakita lang ang mga mod na tugma sa bersyon at loader mo.</li>
+<li><strong>Pindutin ang “Maglaro”</strong>Kasama nang naidagdag ang anumang kailangan ng mod, gaya ng Fabric API. Nakuha na rin ang tamang Java.</li>
+</ol>
+
+<h2>Fabric, Forge, NeoForge o Quilt?</h2>
+<p>Ginagawa ang mod para sa isang partikular na loader, kaya ang mga mod na gusto mo ang magpapasya. Nakasulat sa page ng bawat mod kung alin ang suportado nito.</p>
+<dl class="points">
+<div><dt>Fabric</dt><dd>Magaan, at mabilis sumuporta sa mga bagong bersyon ng Minecraft. Nandito ang maraming performance mod, gaya ng Sodium.</dd></div>
+<div><dt>NeoForge</dt><dd>Nandito ang karamihan ng malalaking content mod para sa mga mas bagong bersyon ng Minecraft.</dd></div>
+<div><dt>Forge</dt><dd>Ang gamit ng mga mas lumang pack at mod.</dd></div>
+<div><dt>Quilt</dt><dd>Kamag-anak ng Fabric, at kayang patakbuhin ang maraming Fabric mod.</dd></div>
+</dl>
+
+<h2 id="by-hand">Mag-install ng mod nang mano-mano</h2>
+<p>Gumagana ito sa opisyal na Minecraft Launcher.</p>
+<ol class="steps">
+<li><strong>I-install ang loader</strong>I-download ang installer nito mula sa sariling site ng loader, patakbuhin para sa bersyon ng Minecraft mo, at magdaragdag ito ng profile sa Minecraft Launcher.</li>
+<li><strong>Buksan nang isang beses ang profile na iyon</strong>Gagawin nito ang mods folder. Isara ang laro pagkatapos.</li>
+<li><strong>I-download ang mod</strong>Mula sa page nito sa Modrinth o CurseForge. Dapat tugma ang bersyon ng Minecraft at ang loader.</li>
+<li><strong>Kunin ang mga kailangan nito</strong>Nakalista sa page ang ibang mod na kailangan nito. Sa Fabric, halos palaging kasama roon ang Fabric API.</li>
+<li><strong>Kopyahin ang mga .jar file sa mods folder</strong>Huwag i-unzip ang mga ito. Buksan ulit ang profile ng loader.</li>
+</ol>
+
+<h2>Nasaan ang mods folder ng Minecraft</h2>
+<div class="compare" role="region" aria-label="Nasaan ang mods folder" tabindex="0"><table>
+<thead><tr><th scope="col">System</th><th scope="col">Opisyal na launcher</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td><code>%APPDATA%\.minecraft\mods</code></td></tr>
+<tr><th scope="row">macOS</th><td><code>~/Library/Application Support/minecraft/mods</code></td></tr>
+<tr><th scope="row">Linux</th><td><code>~/.minecraft/mods</code></td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Sa Portal at sa ibang launcher na may mga instance, may sariling mods folder ang bawat instance. Sa Portal, hindi mo na kailangang buksan ito: i-drag lang ang <code>.jar</code> sa listahan ng “Mga mod”.</p>
+
+<h2>Mga madalas itanong</h2>
+<h3>Bakit hindi lumalabas sa laro ang mga mod ko?</h3>
+<p>Malamang na ang karaniwang Minecraft ang nabuksan mo at hindi ang profile ng loader, o para sa ibang loader o bersyon ang mod. Sa Forge at NeoForge, may Mods button sa title screen na naglilista ng mga na-load.</p>
+<h3>Puwede bang pagsamahin ang mga Fabric at Forge mod?</h3>
+<p>Karaniwan, hindi. Pumili ng isang loader para sa bawat instance. Maraming mod ang may bersyon para sa dalawa.</p>
+<h3>Ligtas ba ang mga Minecraft mod?</h3>
+<p>Mga program ang mod, kaya mahalaga kung saan mo kinukuha ang mga ito. Gumamit ng Modrinth, CurseForge o sariling page ng gumawa, at umiwas sa mga site na nagre-reupload lang.</p>
+<h3>Paano mag-alis ng mod?</h3>
+<p>Sa Portal, i-off o alisin ito sa Content tab, at i-undo iyon mula sa History kung magbago ang isip mo. Kung mano-mano, alisin ang jar nito sa mods folder. Mawawala sa world mo ang mga block at item ng mod na iyon, kaya i-back up muna ang world.</p>
+<h3>Ganito rin ba ang pagdagdag ng shaders?</h3>
+<p>Halos. Kailangan din ng shader pack ng shader mod, gaya ng Iris. <a class="link" href="/help/shaders-and-resource-packs">Mga shader at resource pack</a></p>
+</div>

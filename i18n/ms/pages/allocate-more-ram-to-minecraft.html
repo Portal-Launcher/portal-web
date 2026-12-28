@@ -1,0 +1,72 @@
+source: a891a0a1
+title: Cara menambah RAM untuk Minecraft
+seo: Cara Tambah RAM untuk Minecraft (dan Berapa Banyak)
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: cara tambah ram minecraft, tambah ram minecraft, berapa ram untuk minecraft modded, minecraft kehabisan memori, minecraft lag, memori minecraft, minecraft out of memory, xmx, java arguments, versi java minecraft, ram untuk modpack, allocate more ram to minecraft, how much ram for modded minecraft
+description: Cara memberi Minecraft lebih RAM dalam launcher rasmi, Portal, CurseForge, Modrinth dan Prism, berapa yang modpack perlukan, dan Java untuk setiap versi.
+lead: Untuk memberi Minecraft lebih RAM, naikkan had memori dalam tetapan launcher anda. Minecraft biasa cukup dengan 2 hingga 4 GB, kebanyakan modpack memerlukan 4 hingga 6 GB, dan pack besar 6 hingga 8 GB. Jangan melebihi separuh daripada RAM komputer anda: memori yang lebih daripada keperluan tidak membuat permainan lebih laju.
+group: fix
+order: 2
+card: Tambah RAM untuk Minecraft
+say: Berapa yang modpack perlukan, dan di mana menetapkannya dalam setiap launcher.
+pic: c-memory
+picalt: Butiran satu pack dalam Portal, dengan memori ditetapkan kepada 4 GB.
+go: /help/memory-and-java|Memori dalam Portal
+end: Atau biar Portal yang menentukan jumlahnya.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="Berapa banyak memori untuk Minecraft">
+<h2 id="how-much">Berapa RAM yang Minecraft perlukan</h2>
+<table><thead><tr><th scope="col">Apa yang anda main</th><th scope="col">Beri kepada permainan</th><th scope="col">Kalau RAM komputer</th></tr></thead><tbody>
+<tr><th scope="row">Minecraft biasa, atau beberapa mod</th><td>2 hingga 4 GB</td><td>8 GB</td></tr>
+<tr><th scope="row">Kebanyakan modpack</th><td>4 hingga 6 GB</td><td>12 hingga 16 GB</td></tr>
+<tr><th scope="row">Pack besar, atau jarak render yang jauh</th><td>6 hingga 8 GB</td><td>16 GB atau lebih</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>Di mana menukarnya dalam setiap launcher</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>Tetapan, Minecraft, <strong>Memori untuk permainan.</strong> Untuk satu pack: tab Tetapan pack itu, di bawah “Java dan memori”. Portal menunjukkan jumlah yang disyorkan di sebelahnya.</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>Installations, Edit, More options, <strong>JVM arguments.</strong> Tukar <code>-Xmx2G</code> kepada <code>-Xmx4G</code> untuk 4 GB.</dd></div>
+<div><dt>Apl CurseForge</dt><dd>Settings, Minecraft, <strong>Allocated memory.</strong> Jumlah lain boleh ditetapkan dalam pilihan setiap profil.</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings, Default instance options, <strong>Memory allocated.</strong> Atau dalam tetapan instance itu sendiri.</dd></div>
+<div><dt>Prism Launcher</dt><dd>Settings, Java, <strong>Maximum memory allocation.</strong> Atau dalam tetapan instance itu sendiri.</dd></div>
+</dl>
+<p class="compare__note">Nama tetapan boleh berubah sedikit antara versi. Disember 2026.</p>
+
+<h2>Cara Portal menguruskan memori</h2>
+<dl class="points">
+<div><dt>Permulaan yang munasabah</dt><dd>Kali pertama dibuka, Portal menetapkan jumlah yang selamat berdasarkan RAM komputer anda, dan menunjukkan angkanya. Untuk pack besar, naikkan sehingga separuh daripada RAM komputer.</dd></div>
+<div><dt>Lebih untuk pack yang memerlukannya</dt><dd>Beri satu modpack yang berat hadnya sendiri, dan biarkan yang lain.</dd></div>
+<div><dt>Butang selepas ranap</dt><dd>Kalau pack kehabisan memori, Portal memberitahu anda dan menawarkan untuk menambahnya.</dd></div>
+<div><dt>Semakan sebelum bermain</dt><dd>Kalau komputer tidak ada memori kosong sebanyak itu, Portal bertanya dahulu dan menawarkan untuk bermula dengan jumlah yang lebih kecil.</dd></div>
+</dl>
+
+<h2>Memori terlalu sedikit, atau terlalu banyak?</h2>
+<p><strong>Terlalu sedikit:</strong> permainan berhenti dengan <code>java.lang.OutOfMemoryError</code>, atau tersekat sekejap setiap beberapa saat semasa Java mengosongkan ruang.</p>
+<p><strong>Terlalu banyak:</strong> komputer anda jadi perlahan, atau Java berhenti dengan mesej “insufficient memory for the Java Runtime Environment”. Kurangkan jumlahnya. Tidak pasti yang mana satu? <a class="link" href="/fix-minecraft-modpack-crash#read">Tampal log anda dan lihat</a>.</p>
+
+<h2>Java untuk setiap versi Minecraft</h2>
+<p>Memori yang tidak cukup dan Java yang salah mudah tertukar, kerana kedua-duanya membuat pack tidak dapat dimulakan.</p>
+<div class="compare" role="region" aria-label="Java untuk setiap versi Minecraft" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 dan lebih baharu</th><td>Java 25</td></tr>
+<tr><th scope="row">1.20.5 hingga 1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">1.18 hingga 1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17 dan 1.17.1</th><td>Java 16 atau lebih baharu</td></tr>
+<tr><th scope="row">1.16.5 dan lebih lama</th><td>Java 8, yang juga diperlukan oleh mod lama</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Daripada <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>, Disember 2026. Portal memuat turun Java yang betul untuk setiap versi secara automatik.</p>
+
+<h2>Soalan lazim</h2>
+<h3>Adakah lebih RAM memberi Minecraft lebih FPS?</h3>
+<p>Hanya kalau sebelum ini memorinya tidak cukup. Selepas cukup, tiada bezanya. Untuk FPS lebih tinggi, kurangkan jarak render dan tambah mod prestasi seperti Sodium. <a class="link" href="/help/runtime-boost">Pecutan prestasi dalam Portal</a></p>
+<h3>Cukupkah RAM 8 GB untuk Minecraft dengan mod?</h3>
+<p>Untuk banyak pack, cukup. Beri permainan 3 hingga 4 GB dan tutup pelayar web semasa bermain. Pack yang sangat besar memang akan tersekat-sekat.</p>
+<h3>Apa maksud -Xmx?</h3>
+<p>Itulah jumlah memori paling banyak yang boleh digunakan oleh Java. <code>-Xmx4G</code> bermaksud 4 GB, dan <code>-Xmx4096M</code> ialah jumlah yang sama dalam megabait.</p>
+</div>
