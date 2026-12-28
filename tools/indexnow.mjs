@@ -1,12 +1,17 @@
 // Tells the search engines that take IndexNow (Bing, which ChatGPT search reads, as well as Yandex, Seznam,
 // Naver and others) which pages are new or changed, so they come and read them soon instead of some day.
-// Only run by hand, after a deploy is live. Never part of a build or a test.
+// Never part of a build or a test.
 //   node tools/indexnow.mjs                 every page in the built sitemap
 //   node tools/indexnow.mjs --changed       only pages changed on or after --since (two days ago if not given)
 //   node tools/indexnow.mjs --changed --since 2026-12-01
 //   node tools/indexnow.mjs --dry           say what would be sent, and send nothing
-// It reads the sitemap of the last build (dist/, or OUT=), so build first.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+// Those read the sitemap of the last build (dist/, or OUT=), so build first.
+//   node tools/indexnow.mjs --live          what .github/workflows/indexnow.yml runs once a deploy to the site is live:
+//                                           reads the live sitemap, and sends only the pages whose day of last change
+//                                           is new since the last time IndexNow took them (kept in .indexnow/sent.json)
+// IndexNow asks for changed pages only, and not the same page again and again, so --live never sends the whole
+// sitemap. A refusal or a network error is a warning in the log and never stops anything else.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -27,18 +32,95 @@ export const pages = (xml) =>
   [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)].map((m) => ({ loc: m[1], lastmod: m[2] ?? "" }));
 
 // What is sent: https://www.indexnow.org/documentation
-export function payload(xml, { origin, key: k, since } = {}) {
+export function payload(xml, { origin, key: k, since, only } = {}) {
   const host = new URL(origin).host;
   const urlList = pages(xml)
     .filter((p) => new URL(p.loc).host === host)
     .filter((p) => !since || (p.lastmod && p.lastmod.slice(0, 10) >= since))
+    .filter((p) => !only || only.includes(p.loc))
     .map((p) => p.loc)
     .slice(0, 10000);
   return { host, key: k, keyLocation: `${origin}/${k}.txt`, urlList };
 }
 
+// Each page of a sitemap and the day it last changed, as --live keeps it between runs.
+export const days = (xml) => Object.fromEntries(pages(xml).map((p) => [p.loc, p.lastmod.slice(0, 10)]));
+
+// The pages to send: those with a day of last change that IndexNow has not been told yet. With nothing kept from
+// an earlier run (the first, or once GitHub has let the cache go), only the pages that changed today, so an old
+// change is never sent again (the sitemap's lastmod tells search engines about those).
+export function fresh(xml, sent, today) {
+  return pages(xml)
+    .filter((p) => p.lastmod && (sent ? sent[p.loc] !== p.lastmod.slice(0, 10) : p.lastmod.slice(0, 10) >= today))
+    .map((p) => p.loc);
+}
+
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const get = async (url) => {
+  const r = await fetch(url, { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(20000) });
+  return { ok: r.ok, status: r.status, text: r.ok ? await r.text() : "" };
+};
+const warn = (m) => console.log(`::warning title=IndexNow::${m}`);
+
+// After a deploy: wait for it to be what the site serves, then send what changed. Never throws.
+async function live(config, k) {
+  const origin = config.origin,
+    state = join(root, ".indexnow", "sent.json"),
+    out = process.env.GITHUB_OUTPUT;
+  const done = () => out && writeFileSync(out, "saved=true\n", { flag: "a" });
+  try {
+    // the deploy's own copy of the sitemap, when Vercel lets it be read, shows when the site has switched to it
+    let want = "";
+    if (process.env.DEPLOY_URL) {
+      const d = await get(`${process.env.DEPLOY_URL.replace(/\/$/, "")}/sitemap.xml`).catch(() => ({ ok: false }));
+      if (d.ok && d.text.includes("<urlset")) want = d.text;
+    }
+    let xml = "";
+    for (let i = 0; i < 8; i++) {
+      if (i) await pause(15000);
+      const m = await get(`${origin}/sitemap.xml`).catch(() => ({ ok: false }));
+      if (!m.ok || !m.text.includes("<urlset")) continue;
+      xml = m.text;
+      if (!want || xml === want) break;
+    }
+    if (!xml) return warn(`could not read ${origin}/sitemap.xml, so nothing was sent`);
+    if (want && xml !== want) warn("the live sitemap is not yet this deploy's, so this sends what it shows now");
+    const keyFile = await get(`${origin}/${k}.txt`).catch(() => ({ ok: false }));
+    if (!keyFile.ok || keyFile.text.trim() !== k) return warn(`${origin}/${k}.txt does not hold the key, so nothing was sent`);
+    const sent = existsSync(state) ? JSON.parse(readFileSync(state, "utf8")) : null,
+      list = fresh(xml, sent, new Date().toISOString().slice(0, 10)),
+      keep = () => {
+        mkdirSync(dirname(state), { recursive: true });
+        writeFileSync(state, JSON.stringify(days(xml), null, 2) + "\n");
+        done();
+      };
+    console.log(
+      sent ? `kept from the last run: ${Object.keys(sent).length} pages` : "nothing kept from an earlier run: only today's pages",
+    );
+    if (!list.length) {
+      console.log("no page has changed since IndexNow was last told");
+      return keep();
+    }
+    const body = payload(xml, { origin, key: k, only: list });
+    const r = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json; charset=utf-8" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(20000),
+    });
+    console.log(body.urlList.join("\n"));
+    if (r.status !== 200 && r.status !== 202)
+      return warn(`IndexNow answered ${r.status} for ${body.urlList.length} pages, so they are sent again after the next deploy`);
+    console.log(`sent ${body.urlList.length} pages to IndexNow, which answered ${r.status}`);
+    keep();
+  } catch (e) {
+    warn(`nothing was sent: ${e.message ?? e}`);
+  }
+}
+
 async function main(argv) {
   const { default: config } = await import(pathToFileURL(join(root, "site.config.mjs")).href);
+  if (argv.includes("--live")) return live(config, key());
   const dist = join(root, process.env.OUT ?? "dist"),
     map = join(dist, "sitemap.xml");
   if (!existsSync(map)) throw new Error(`no sitemap in ${dist}: build first`);
