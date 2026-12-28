@@ -39,4 +39,4 @@ La même page propose encore :
 
 - **Archiver** range dans un seul fichier une instance à laquelle vous ne jouez pas, et la retire de votre bibliothèque. **Restaurer** la ramène telle qu’elle était.
 - **Libérer de l’espace** efface ce que Portal peut retélécharger : les packs et les images téléchargés, les listes de versions, et les journaux de plus de 30 jours.
-- **Vérifier les fichiers stockés** lit chaque fichier partagé et le compare à ce qui a été téléchargé. Un fichier abîmé est téléchargé de nouveau.
+- **Vérifier les fichiers stockés** lit chaque fichier partagé et le compare à ce qui a été téléchargé. Un fichier endommagé est téléchargé de nouveau.

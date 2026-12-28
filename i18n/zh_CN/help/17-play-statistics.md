@@ -12,7 +12,7 @@ Portal 会把你的游戏情况记录在 [Portal 账户](/help/portal-account)�
 
 - 你什么时候玩、玩了多久，在哪个整合包、哪个 Minecraft 版本和 Mod 加载器里玩，以及这个整合包的 Mod。
 - 你电脑的时间和 UTC 相差多少，这样“深夜”会按你当地的时间算。不记录你在哪里。
-{{^release.asksHelp}}- 一个游戏时段是怎么结束的，包括崩溃。
+{{^release.asksHelp}}- 每次游戏是怎么结束的，包括崩溃。
 {{/release.asksHelp}}- 你加入过的公共服务器，以及和你一起玩的好友。
 - Minecraft 为你记录的各种计数，比如挖掘的方块数、步行的距离和获得的进度，包括你自己的世界和[服务器上](#on-servers)的。
 {{^release.asksHelp}}- 你用了 Portal 的哪些功能，以及你用什么样的电脑玩。{{/release.asksHelp}}
@@ -21,9 +21,9 @@ Portal 会把你的游戏情况记录在 [Portal 账户](/help/portal-account)�
 
 在[你的账户页面](/account)上点 **下载我的数据**，就能把这些全部存成一个文件。Portal 的管理员也能看到，用来查明出问题的原因：[隐私页面](/privacy)写明了管理员能看到什么，以及每次查看会怎么记录下来。
 
-{{#release.asksHelp}}你用了 Portal 的哪些功能、你的电脑配置、游戏启动和崩溃的情况，都不在其中。它们属于[帮助 Portal 变得更好](#help-make-portal-better)，那是单独的一项选择。
+{{#release.asksHelp}}你用了 Portal 的哪些功能、你的电脑配置、游戏启动和崩溃的情况，都不在其中。它们属于[帮助改进 Portal](#help-make-portal-better)，那是单独的一项选择。
 
-{{/release.asksHelp}}没有联网时的游戏时段会先留在你的电脑上，下次一起发送。
+{{/release.asksHelp}}没有联网时玩的记录会先留在你的电脑上，下次一起发送。
 
 ## 在服务器上
 
@@ -33,11 +33,11 @@ Portal 会把你的游戏情况记录在 [Portal 账户](/help/portal-account)�
 
 目前还不统计 Realms。
 
-不想让某个实例附带它，就在那个实例的设置里打开 **不使用 Portal 代理启动**。统计关闭时，所有实例都不会附带。
+不想让某个实例附带它，就在那个实例的设置里打开 **不使用 Portal Agent 启动**。统计关闭时，所有实例都不会附带。
 
 ## 关闭或开启
 
-- **在启动器里：** **设置** > {{^release.asksHelp}}**Portal 账户**{{/release.asksHelp}}{{#release.asksHelp}}**账户**{{/release.asksHelp}} > **保留我的游戏统计**。
+- **在启动器里：** **设置** > {{^release.asksHelp}}**Portal 账户**{{/release.asksHelp}}{{#release.asksHelp}}**账户**{{/release.asksHelp}} > **保存我的游戏统计**。
 - **在这个网站上：** [你的账户页面](/account)上 **隐私** 下的 **游戏统计**。
 {{#release.asksStatistics}}- **安装时：** 在安装程序的 **选项** 里关闭 **游戏统计**，或者在完整安装程序的组件页面上取消勾选 **Play statistics**。这样，Portal 第一次登录时，会在发送任何内容之前先在你的账户上关掉它。{{/release.asksStatistics}}
 
@@ -45,9 +45,9 @@ Portal 会把你的游戏情况记录在 [Portal 账户](/help/portal-account)�
 
 Portal 2.1.0 之前创建的账户沿用原来的选择，所以统计会保持关闭，直到你打开它。
 
-{{#release.asksHelp}}## 帮助 Portal 变得更好
+{{#release.asksHelp}}## 帮助改进 Portal
 
-{{^release.helpsFromStart}}Portal 只会在首次设置时问你一次，而且不会替你预先选好。如果你设置 Portal 的时候还没有这个问题，会有一条提示告诉你开关在哪里，只提示一次。如果你同意，它会发送{{/release.helpsFromStart}}{{#release.helpsFromStart}}这一项默认开启，你可以随时关掉。首次设置时会说明发送哪些内容，你可以在那里取消勾选。如果你在那之前就设置过 Portal，会有一条提示告诉你它已开启以及在哪里关闭，只提示一次。在你看到说明或提示之前，什么都不会发送。它会发送{{/release.helpsFromStart}}你使用 Portal 各项功能的频率、你的电脑配置（包括处理器和显卡的型号）、你在这台电脑上用到了哪一步、每次启动游戏的情况和花了多久、你玩的时候电脑或 Portal 有没有中途关掉、服务器上的计数有没有统计到、每个游戏时段是怎么结束的，以及游戏崩溃时它运行在什么环境上、最后查出是哪个 Mod 的问题。电脑配置信息在你登录时就会发送，哪怕你还什么都没玩；信息有变化时也会再发送。{{^release.helpsFromStart}}在你同意之前，这些都不会发送。{{/release.helpsFromStart}}{{#release.helpsFromStart}}它还会发送帧率、游戏有多少个 Mod、是哪种崩溃、你在“发现”的哪个位置安装了内容、搜索没有结果的次数（绝不包含你搜索的内容），以及哪些安装、更新、导入、登录和加入好友的尝试失败了、原因是什么。在你保留游戏统计期间，还包括每次启动的是哪个整合包。{{/release.helpsFromStart}}绝不发送文件、日志或聊天内容，也绝不发送序列号或你电脑的名称。
+{{^release.helpsFromStart}}Portal 只会在首次设置时问你一次，而且不会替你预先选好。如果你设置 Portal 的时候还没有这个问题，会有一条提示告诉你开关在哪里，只提示一次。如果你同意，它会发送{{/release.helpsFromStart}}{{#release.helpsFromStart}}这一项默认开启，你可以随时关掉。首次设置时会说明发送哪些内容，你可以在那里取消勾选。如果你在那之前就设置过 Portal，会有一条提示告诉你它已开启以及在哪里关闭，只提示一次。在你看到说明或提示之前，什么都不会发送。它会发送{{/release.helpsFromStart}}你使用 Portal 各项功能的频率、你的电脑配置（包括处理器和显卡的型号）、你在这台电脑上用到了哪一步、每次启动游戏的情况和花了多久、你玩的时候电脑或 Portal 有没有中途关掉、服务器上的计数有没有统计到、每次游戏是怎么结束的，以及游戏崩溃时它运行在什么环境上、最后查出是哪个 Mod 的问题。电脑配置信息在你登录时就会发送，哪怕你还什么都没玩；信息有变化时也会再发送。{{^release.helpsFromStart}}在你同意之前，这些都不会发送。{{/release.helpsFromStart}}{{#release.helpsFromStart}}它还会发送帧率、游戏有多少个 Mod、是哪种崩溃、你在“发现”的哪个位置安装了内容、搜索没有结果的次数（绝不包含你搜索的内容），以及哪些安装、更新、导入、登录和加入好友的尝试失败了、原因是什么。在你保留游戏统计期间，还包括每次启动的是哪个整合包。{{/release.helpsFromStart}}绝不发送文件、日志或聊天内容，也绝不发送序列号或你电脑的名称。
 
 {{#release.helpsFromStart}}作为回报，等有足够多的玩家提供数据之后，实例的统计里会显示：在内存和你一样大的电脑上，同等规模的整合包启动要多久。
 
@@ -55,13 +55,13 @@ Portal 2.1.0 之前创建的账户沿用原来的选择，所以统计会保持�
 
 这项选择和你的游戏统计没有关系：两者可以只开其中一个。你随时可以再关掉它：之后不会再发送任何内容，以前发送过的会立即删除。
 
-- **在启动器里：** **设置** > **账户** > **帮助 Portal 变得更好**。
-- **在这个网站上：** [你的账户页面](/account)上 **隐私** 下的 **帮助 Portal 变得更好**。
+- **在启动器里：** **设置** > **账户** > **帮助改进 Portal**。
+- **在这个网站上：** [你的账户页面](/account)上 **隐私** 下的 **帮助改进 Portal**。
 
 在 Portal 开始询问之前就有的账户，以前两项共用一个开关，现在沿用当时的状态。如果那个开关当时是打开的，就算作你已经同意，即使你从没动过它。
 
 {{/release.asksHelp}}## 删除已收集的内容
 
-在[你的账户页面](/account)的 **你的数据** 下点 **删除我的统计**，或者在启动器的 {{^release.asksHelp}}**Portal 账户**{{/release.asksHelp}}{{#release.asksHelp}}**账户**{{/release.asksHelp}} 设置里点 **移除我的统计**。已收集的所有年份的统计都会删除，而且无法撤销。{{#release.asksHelp}}为帮助 Portal 变得更好而发送的内容也会一起删除。如果那一项还开着，启动器不久后又会发送你的电脑配置。{{/release.asksHelp}}是否保存新的统计由开关决定，所以想彻底停止，还要把开关关掉。
+在[你的账户页面](/account)的 **你的数据** 下点 **删除我的统计**，或者在启动器的 {{^release.asksHelp}}**Portal 账户**{{/release.asksHelp}}{{#release.asksHelp}}**账户**{{/release.asksHelp}} 设置里点 **移除我的统计**。已收集的所有年份的统计都会删除，而且无法撤销。{{#release.asksHelp}}为帮助改进 Portal而发送的内容也会一起删除。如果那一项还开着，启动器不久后又会发送你的电脑配置。{{/release.asksHelp}}是否保存新的统计由开关决定，所以想彻底停止，还要把开关关掉。
 
 删除整个账户也会删除你的统计。参见[下载或删除你的账户数据](/help/account-data)。

@@ -27,7 +27,7 @@ Portal 自己的 **设置** 中，**性能** 下有一个对所有实例同时�
 | 性能更强的显卡 | 在有两块显卡的电脑上（很多笔记本都是这样），Portal 会在 Windows 里设置让 Java 使用高性能的那块。这就是 Windows“图形”设置里可以按应用选择的那一项，只对你的用户生效。 |
 | 游戏进程 | Minecraft 以稍高一点的优先级运行，不受 Windows 对后台应用的节能限制，在大小核处理器上还会优先使用更快的核心。 |
 | 性能 Mod | Portal 有一份简短的 Mod 列表，会向 Modrinth 查询其中哪些适合这个实例的 Minecraft 版本和加载器，然后下载。列表里都是知名的 Mod，比如 Sodium、Lithium、FerriteCore、Entity Culling、ImmediatelyFast 和 ModernFix，以及 Forge 和 NeoForge 上的同类 Mod。 |
-| 启动计时 | Portal 会记录启动用时。之后“概览”会多出 **启动** 一行，比如“12 秒进入标题画面”，并和平时比较。 |
+| 启动计时 | Portal 会记录启动用时。之后“概览”会多出 **启动** 一行，比如“12 秒进入标题屏幕”，并和平时比较。 |
 
 ## 关于添加的 Mod
 

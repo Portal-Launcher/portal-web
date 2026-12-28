@@ -20,7 +20,7 @@ Portal lädt das Spiel und das passende Java für diese Version herunter, wenn d
 
 ## Aus einem Modpack
 
-Öffne **Entdecken**, such dir ein Modpack auf Modrinth oder CurseForge und drücke auf **Installieren**. Portal legt die Instanz an und füllt sie. Du kannst weiterstöbern, während es herunterlädt.
+Öffne **Entdecken**, suche dir ein Modpack auf Modrinth oder CurseForge und drücke auf **Installieren**. Portal legt die Instanz an und füllt sie. Du kannst weiterstöbern, während es herunterlädt.
 
 Hast du ein Pack stattdessen als Datei oder Link, siehe [Ein Pack exportieren und importieren](/help/export-and-import).
 

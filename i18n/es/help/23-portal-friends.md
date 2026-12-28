@@ -22,9 +22,9 @@ La solicitud funciona con jugadores que todavía no tienen Portal. Queda pendien
 
 | Encabezado en la página | Qué es |
 |---|---|
-| **Te pide amistad** | Alguien te envió una solicitud. Presiona **Aceptar** o **Rechazar**. |
+| **Te envió una solicitud de amistad** | Alguien quiere ser tu amigo. Presiona **Aceptar** o **Rechazar**. |
 | **Esperando respuesta** | Le enviaste una solicitud a alguien. Con la cruz la cancelas. |
-| **De Modrinth, aún no en Portal** | Amigos de una cuenta de Modrinth que conectaste. Pasan a ser amigos en Portal en cuanto ellos también conectan Modrinth. |
+| **En Modrinth, pero aún no en Portal** | Amigos de una cuenta de Modrinth que conectaste. Pasan a ser amigos en Portal en cuanto ellos también conectan Modrinth. |
 
 ## Qué ven tus amigos
 

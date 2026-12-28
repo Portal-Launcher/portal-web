@@ -34,8 +34,8 @@ css: pages
 
 <h2 id="signing">Firma de código</h2>
 {{#config.signPath}}<p>Firma de código gratuita proporcionada por <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado de <a class="link" href="https://signpath.org">SignPath Foundation</a>. Qué archivos se firman, cómo se compila una versión y cómo apruebo cada una está en la <a class="link" href="/code-signing">política de firma de código</a>.</p>{{/config.signPath}}
-{{^config.signed}}<p>Las versiones todavía no están firmadas, así que Windows SmartScreen pregunta antes de ejecutar el instalador. Lo que puedes comprobar hoy vale más que un nombre: todas las versiones desde la 1.0.6 se compilan en público con GitHub Actions a partir de un commit que puedes leer, y cada descarga completa lleva un registro firmado de ello, llamado atestación de procedencia de la compilación. El instalador pequeño tiene en su lugar una suma de comprobación en la <a class="link" href="/download">página de descarga</a>. <a class="link" href="/help/check-your-download">Comprueba tu descarga</a></p>{{/config.signed}}
-{{#config.signed}}<p>Todas las versiones desde la 1.0.6 se compilan además en público con GitHub Actions a partir de un commit que puedes leer, y cada descarga completa lleva un registro firmado de ello, llamado atestación de procedencia de la compilación. El instalador pequeño tiene en su lugar una suma de comprobación en la <a class="link" href="/download">página de descarga</a>. <a class="link" href="/help/check-your-download">Comprueba tu descarga</a></p>{{/config.signed}}
+{{^config.signed}}<p>Las versiones todavía no están firmadas, así que Windows SmartScreen pregunta antes de ejecutar el instalador. Lo que puedes comprobar hoy vale más que un nombre: todas las versiones desde la 1.0.6 se compilan en público con GitHub Actions a partir de un commit que puedes leer, y cada descarga completa lleva un registro firmado de ello, llamado atestación de procedencia de la compilación. El instalador pequeño tiene en su lugar una suma de comprobación en la <a class="link" href="/download">página de descarga</a>. <a class="link" href="/help/check-your-download">Comprobar tu descarga</a></p>{{/config.signed}}
+{{#config.signed}}<p>Todas las versiones desde la 1.0.6 se compilan además en público con GitHub Actions a partir de un commit que puedes leer, y cada descarga completa lleva un registro firmado de ello, llamado atestación de procedencia de la compilación. El instalador pequeño tiene en su lugar una suma de comprobación en la <a class="link" href="/download">página de descarga</a>. <a class="link" href="/help/check-your-download">Comprobar tu descarga</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="Portal en pocas palabras">
 <dl>
@@ -50,7 +50,7 @@ css: pages
 <li><a class="link" href="/credits">Créditos y licencias</a></li>
 <li><a class="link" href="/privacy">Privacidad</a></li>
 {{#config.signPath}}<li><a class="link" href="/code-signing">Política de firma de código</a></li>
-{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Normas de las cuentas</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Reglas de las cuentas</a></li>
 {{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}/releases">Todas las versiones</a></li>
 </ul>
 </aside></div>

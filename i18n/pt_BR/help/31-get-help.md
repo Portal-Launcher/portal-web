@@ -2,19 +2,19 @@ source: e6870f7b
 title: Pedir ajuda
 seo: Pedir ajuda com o Portal Launcher
 section: Ajuda e segurança
-description: Onde pedir ajuda com o Portal Launcher, no Discord ou no GitHub, e qual registro e quais detalhes mandar para resolver logo na primeira vez.
+description: Onde pedir ajuda com o Portal Launcher, no Discord ou no GitHub, e qual log e quais detalhes mandar para resolver logo na primeira vez.
 keywords: suporte, ajuda, contato, relatar bug, reportar bug, bug report, issue, github, feedback, sugestão, pedido de recurso, feature request, log, registro, número da versão, prism launcher, denunciar, email, privado
 ---
 ## Algo não funciona
 
 [Abra uma issue no GitHub](https://github.com/{{config.repo}}/issues). Diga o que você fez, o que esperava e o que aconteceu de fato. Duas coisas ajudam a resolver o problema:
 
-- **O registro do jogo**, da aba **Logs** da instância, se o jogo fechou inesperadamente ou não funcionou direito.
+- **O log do jogo**, da aba **Logs** da instância, se o jogo fechou inesperadamente ou não funcionou direito.
 - **A versão do Portal**, que fica em **Configurações**, em **Sobre**. **Copiar detalhes** copia para você.
 
-Se foi o próprio Portal que fechou inesperadamente ou não funcionou direito, **Salvar relatório**, em **Relatório de problema**, no mesmo lugar, junta num só zip os registros e os relatórios de falha do Portal, sem nomes nem dados de login. Arraste o zip para a issue.
+Se foi o próprio Portal que fechou inesperadamente ou não funcionou direito, **Salvar relatório**, em **Relatório de problema**, no mesmo lugar, junta num só zip os logs e os relatórios de falha do Portal, sem nomes nem dados de login. Arraste o zip para a issue.
 
-Leia um registro antes de postar. Ele pode ter o seu nome de usuário do Windows nos caminhos de arquivos.
+Leia um log antes de postar. Ele pode ter o seu nome de usuário do Windows nos caminhos de arquivos.
 
 ## Os amigos, o login ou o compartilhamento pararam de funcionar
 
@@ -26,7 +26,7 @@ Tente primeiro [Resolver uma falha](/help/fix-a-crash). Muitas vezes o Portal co
 
 ## O próprio Portal não abre
 
-Veja [O Portal não instala ou não abre](/help/wont-open). Lá você também vê onde fica o registro do próprio launcher.
+Veja [O Portal não instala ou não abre](/help/wont-open). Lá você também vê onde fica o log do próprio launcher.
 
 ## Um mod não funciona direito
 

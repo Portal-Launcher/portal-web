@@ -24,7 +24,7 @@ Sous Windows, collez un chemin dans la barre d’adresse de l’Explorateur de f
 Les instances sont la partie la plus lourde, et Portal peut les lire depuis plusieurs endroits.
 
 1. Ouvrez **Paramètres**, puis **Dossiers**.
-2. À côté de **Dossiers des instances**, appuyez sur **Ajouter un dossier** et choisissez un dossier sur l’autre disque.
+2. À côté de **Dossiers des instances**, cliquez sur **Ajouter un dossier** et choisissez un dossier sur l’autre disque.
 3. Sur le nouveau dossier, choisissez **Définir par défaut**. Les nouvelles instances y vont désormais.
 
 Les instances déjà présentes dans un dossier que vous ajoutez apparaissent dans votre bibliothèque.

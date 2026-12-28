@@ -23,7 +23,7 @@ A solicitação funciona para quem ainda não tem o Portal. Ela fica esperando p
 | Título na página | O que é |
 |---|---|
 | **Quer sua amizade** | Alguém enviou uma solicitação para você. Clique em **Aceitar** ou **Recusar**. |
-| **Esperando resposta** | Você enviou uma solicitação a alguém. O X cancela a solicitação. |
+| **Aguardando resposta** | Você enviou uma solicitação a alguém. O X cancela a solicitação. |
 | **Do Modrinth, ainda não estão no Portal** | Amigos de uma conta do Modrinth que você conectou. Eles viram seus amigos aqui assim que também conectarem o Modrinth. |
 
 ## O que os amigos veem
@@ -65,6 +65,6 @@ Um mundo fica fechado até quem o hospeda abri-lo no launcher e escolher quem po
 - Como a conexão é direta, vocês dois podem ver o endereço IP um do outro, como em qualquer partida sem um servidor no meio. O launcher avisa isso antes da primeira vez.
 - Fechar o mundo, sair do jogo, remover um amigo ou bloquear a pessoa acaba com o acesso dela na hora.
 
-Algumas redes não permitem uma conexão direta. Nesse caso, o launcher pode usar um relay mantido pela Cloudflare para fazer a conexão.{{#config.sharedWorlds}}
+Algumas redes não permitem uma conexão direta. Nesse caso, o launcher pode usar um servidor intermediário (relay) mantido pela Cloudflare para fazer a conexão.{{#config.sharedWorlds}}
 
 O mundo de um amigo só fica aberto enquanto esse amigo joga. Para jogar quando ele não está, veja [Compartilhar um mundo](/help/shared-worlds).{{/config.sharedWorlds}}

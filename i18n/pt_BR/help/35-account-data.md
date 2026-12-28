@@ -40,7 +40,7 @@ Isso remove seus amigos, seu perfil, suas avaliações, suas coleções, suas co
 ## O que não é excluído
 
 - **Sua conta do Minecraft.** Ela pertence à Microsoft e à Mojang, e o Portal não pode mudá-la.
-- **Suas instâncias e mundos.** São arquivos no seu PC. Veja [Atualizar ou remover o Portal](/help/update-or-remove) se quiser apagar isso também.
+- **Suas instâncias e mundos.** São arquivos no seu PC. Veja [Atualizar ou remover o Portal](/help/update-or-remove) se quiser excluir isso também.
 {{#config.sharedWorlds}}- **Cópias dos mundos que você compartilhou.** Os amigos que podiam hospedar um mundo ficam com a cópia no PC deles.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Mundos no seu Google Drive.** Eles ficam lá até você excluí-los. Antes de excluir a conta, desconecte o Google Drive no launcher com **Excluir e desconectar**, em cada PC que você conectou. Ou exclua por conta própria a pasta “Portal shared worlds” no Google Drive, o que também dá para fazer depois.
 {{/config.googleDrive}}- **Sua conta do Modrinth.** Os amigos e os packs compartilhados no Modrinth são guardados pelo Modrinth. Desconectar o Modrinth na página da sua conta faz o Portal esquecer seu ID e seu nome do Modrinth, e não muda nada no próprio Modrinth.
@@ -51,6 +51,6 @@ Talvez você não precise excluir nada:
 
 - Para não ser mais visto pelos amigos, desligue **Mostrar aos amigos o que estou fazendo**.
 - Para não receber solicitações, desligue **Solicitações de amizade**.
-- Para encerrar um login num PC que você não usa mais, use **Onde você está conectado**.
+- Para encerrar um login num PC que você não usa mais, use **Onde sua conta está conectada**.
 
 As três coisas ficam na página da sua conta. [Sua conta do Portal](/help/portal-account) explica cada uma.

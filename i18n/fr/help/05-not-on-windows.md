@@ -15,7 +15,7 @@ Il n’y a pas de Portal pour ChromeOS, ni pour Windows ou Linux sur processeurs
 
 ## Mac et Linux, en attendant
 
-Portal est construit sur [Prism Launcher](https://prismlauncher.org), qui a des versions Mac et Linux. C’est un projet distinct avec sa propre aide, et il peut ouvrir une instance que vous exportez depuis Portal.
+Portal est basé sur [Prism Launcher](https://prismlauncher.org), qui a des versions Mac et Linux. C’est un projet distinct avec sa propre aide, et il peut ouvrir une instance que vous exportez depuis Portal.
 
 {{/os.every}}## Bedrock, consoles et téléphones
 
@@ -28,7 +28,7 @@ Votre compte Microsoft doit posséder la Java Edition. Voir [Comptes Minecraft](
 {{#os.every}}Un ami sur n’importe quel système peut utiliser Portal lui aussi. Un ami qui utilise un autre launcher peut quand même avoir votre pack, du moment qu’il joue à la Java Edition.{{/os.every}}{{^os.every}}Un ami sur Mac ou sous Linux peut quand même avoir votre pack, du moment qu’il joue à la Java Edition.{{/os.every}}
 
 - **Partagez-le.** Un pack que vous partagez depuis Portal utilise le service Shared Instances de Modrinth, et le même lien d’invitation s’ouvre dans la Modrinth App. Voir [Partager un pack](/help/share-a-pack).
-- **Envoyez un fichier.** Exportez l’instance en **Modpack de Modrinth**, un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir, ou en **Instance complète**, un zip que Prism Launcher et MultiMC peuvent importer. Voir [Exporter et importer un pack](/help/export-and-import).
+- **Envoyez un fichier.** Exportez l’instance en **Pack Modrinth**, un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir, ou en **Instance complète**, un zip que Prism Launcher et MultiMC peuvent importer. Voir [Exporter et importer un pack](/help/export-and-import).
 
 Pour Minecraft lui-même, peu importe le launcher qui l’a lancé. Des amis qui utilisent des launchers différents peuvent rejoindre le même serveur, du moment qu’ils ont la même version de Minecraft et les mêmes mods.
 

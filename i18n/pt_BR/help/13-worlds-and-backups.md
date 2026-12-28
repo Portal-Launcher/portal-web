@@ -15,12 +15,12 @@ Clique em **Fazer backup** no cartão do mundo. O Portal faz uma cópia do mundo
 
 Um backup é um zip comum do mundo, então pode ser importado em qualquer lugar que aceite o zip de um mundo. Se o mundo não mudou desde o último backup, nenhuma cópia nova é feita.
 
-## Fazer backup antes de cada início
+## Fazer backup antes de cada inicialização
 
 O Portal pode fazer isso por você. Vem desligado, e você liga em cada instância que quiser.
 
 1. Abra a instância e vá na aba **Configurações** dela.
-2. Em **Backups de mundos**, ligue **Fazer backup dos mundos antes de cada início**.
+2. Em **Backups de mundos**, ligue **Fazer backup dos mundos antes de iniciar o jogo**.
 3. Ajuste **Backups a manter** para 3, 5, 10 ou 20.
 
 Só os mundos que mudaram desde o último backup são copiados. O número vale para cada mundo. Os backups mais antigos são excluídos para abrir espaço, menos os que você mesmo fez com **Fazer backup**.
@@ -35,7 +35,7 @@ Antes, o mundo como está agora é salvo como um backup novo, então a própria 
 
 ## Ir direto para um mundo
 
-**Jogar** no cartão de um mundo inicia o jogo e abre esse mundo, sem passar pela tela de título. Para entrar direto num mundo, a versão do Minecraft precisa ser nova o bastante para ter esse recurso. Numa versão mais antiga, abra o mundo pelo menu do próprio jogo.
+**Jogar** no cartão de um mundo inicia o jogo e abre esse mundo, sem passar pelo menu principal. Para entrar direto num mundo, a versão do Minecraft precisa ser nova o bastante para ter esse recurso. Numa versão mais antiga, abra o mundo pelo menu do próprio jogo.
 
 Para uma instância sempre abrir o mesmo mundo, vá na aba **Configurações** dela e ajuste **Quando o jogo inicia** para **Um mundo**. Essa opção só aparece quando o Minecraft da instância tem esse recurso.
 

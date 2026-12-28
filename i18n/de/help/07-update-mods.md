@@ -2,7 +2,7 @@ source: 9d91c85b
 title: Mods sicher aktualisieren
 seo: Mod-Updates prüfen, anheften, rückgängig machen in Portal
 section: Mods und Packs
-description: Sehen, was ein Update ändert, bevor du es installierst, eine Mod an ihre Version anheften und ein Update rückgängig machen, das alles schlimmer gemacht hat.
+description: Sehen, was ein Update ändert, bevor du es installierst, eine Mod auf ihre Version festlegen und ein Update rückgängig machen, das alles schlimmer gemacht hat.
 keywords: Updates, aktualisieren, upgraden, Changelog, Änderungen, prüfen, anheften, Version anheften, festhalten, überspringen, rückgängig machen, zurücksetzen, downgraden, ältere Version, Verlauf, Modpack-Update, Rollback, sicher aktualisieren, update mods
 ---
 Wenn Updates warten, steht in der Übersicht der Instanz und oben im Tab „Inhalte“, wie viele es sind.
@@ -15,10 +15,10 @@ Drücke auf **Prüfen**. Portal zeigt zu jedem Update die Version, die du hast, 
 
 ## Anheften oder überspringen
 
-- **Anheften** hält eine Mod auf der Version, die sie gerade hat. Portal bietet dafür keine Updates mehr an, bis du sie löst.
+- **Anheften** hält eine Mod auf der Version, die sie gerade hat. Portal bietet dafür keine Updates mehr an, solange sie angeheftet ist.
 - **Überspringen** lässt nur eine einzige Version aus. Wenn 2.3 kaputt ist, überspring sie, dann wird dir 2.4 angeboten, sobald sie kommt.
 
-Beides steht im Menü der Mod in ihrer Zeile im Tab „Inhalte“, als **Auf … anheften** und **… überspringen** mit der Versionsnummer. Es steht auch in **Prüfen**, wo **Lösen** und **Nicht mehr überspringen** es rückgängig machen.
+Beides steht im Menü der Mod in ihrer Zeile im Tab „Inhalte“, als **Auf … festlegen** und **… überspringen** mit der Versionsnummer. Es steht auch in **Prüfen**, wo **Nicht mehr anheften** und **Nicht mehr überspringen** es rückgängig machen.
 
 ## Rückgängig machen
 

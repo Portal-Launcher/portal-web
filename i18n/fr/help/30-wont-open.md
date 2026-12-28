@@ -9,7 +9,7 @@ Cette page concerne le launcher lui-même. Si Portal s’ouvre mais pas le jeu, 
 
 ## Windows bloque l’installateur
 
-Une fenêtre bleue affiche **Windows a protégé votre ordinateur**. Appuyez sur **Informations complémentaires**, puis sur **Exécuter quand même**.
+Une fenêtre bleue affiche **Windows a protégé votre ordinateur**. Cliquez sur **Informations complémentaires**, puis sur **Exécuter quand même**.
 
 Windows affiche ce message pour chaque fichier qui n’a pas de signature de code, et l’installateur de Portal n’est pas encore signé. L’avertissement porte sur le certificat manquant, pas sur ce que contient le fichier.
 
@@ -35,7 +35,7 @@ Si le lancement de Portal affiche un message sur `VCRUNTIME140.dll` ou `MSVCP140
 
 {{#release.dmg}}## Sur Mac : un message dit que Portal ne peut pas être ouvert
 
-La première fois, macOS dit qu’il ne peut pas vérifier que Portal Launcher est exempt de logiciels malveillants, parce que Portal n’est pas encore notarié par Apple. Appuyez sur **Terminé**, ouvrez **Réglages Système**, puis **Confidentialité et sécurité**, et appuyez sur **Ouvrir quand même** à côté de Portal Launcher. Sous macOS 13 et 14, faites un Contrôle-clic sur l’app dans **Applications** et choisissez **Ouvrir**. Vous n’aurez à le faire qu’une fois. Voir [Installer Portal](/help/install#on-a-mac).
+La première fois, macOS dit qu’il ne peut pas vérifier que Portal Launcher est exempt de logiciels malveillants, parce que Portal n’est pas encore notarisé par Apple. Cliquez sur **Terminé**, ouvrez **Réglages Système**, puis **Confidentialité et sécurité**, et cliquez sur **Ouvrir quand même** à côté de Portal Launcher. Sous macOS 13 et 14, faites un Contrôle-clic sur l’app dans **Applications** et choisissez **Ouvrir**. Vous n’aurez à le faire qu’une fois. Voir [Installer Portal](/help/install#on-a-mac).
 
 {{/release.dmg}}{{#release.appimage}}## Sous Linux : l’AppImage ne fait rien
 

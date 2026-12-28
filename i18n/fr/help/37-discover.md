@@ -11,14 +11,14 @@ Ouvrez **Découvrir**. La recherche et les filtres sont en haut et fonctionnent 
 
 - **En hausse cette semaine** montre ce qui a progressé bien plus vite que les autres projets de même taille. Un petit pack qui a doublé y figure, un pack qui a toujours été gros, non. Portal le calcule chaque nuit à partir des chiffres que Modrinth montre à tout le monde.
 - **Parce que vous jouez à** part d’un pack de votre bibliothèque, et en montre d’autres qui ont en commun les mods qui le caractérisent. Pour les mods, c’est ce qui va avec ceux que vous avez. C’est calculé sur votre PC.
-- Les **Collections** sont composées à la main, par Portal et par des curateurs, avec une phrase qui dit pourquoi chaque élément y est. De nouvelles arrivent chaque lundi, tirées au hasard. Appuyez sur le nom de la personne qui en a fait une pour ouvrir son profil.
+- Les **Collections** sont composées à la main, par Portal et par des curateurs, avec une phrase qui dit pourquoi chaque élément y est. De nouvelles arrivent chaque lundi, tirées au hasard. Cliquez sur le nom de la personne qui en a fait une pour ouvrir son profil.
 - **Nouveaux et populaires** montre des projets récents que les gens apprécient. **Pépites cachées** en montre de moins connus, que la plupart des gens gardent.
 
 Une partie qui n’a rien d’intéressant à montrer est laissée de côté pour la journée. Ce que vous avez déjà est signalé : **Installé**, **Mise à jour en attente** ou **En file d’attente**.
 
 ## Suivre un créateur
 
-Appuyez sur le nom de la personne qui a fait un pack ou un mod pour voir toutes ses créations, et sur **Suivre** pour être au courant de la prochaine. Ce qu’elle publie apparaît sur la page d’accueil et dans vos notifications.
+Cliquez sur le nom de la personne qui a fait un pack ou un mod pour voir toutes ses créations, et sur **Suivre** pour être au courant de la prochaine. Ce qu’elle publie apparaît sur la page d’accueil et dans vos notifications.
 
 Un créateur n’est pas informé que vous le suivez. Vous n’avez pas besoin de compte pour suivre quelqu’un. Avec un [compte Portal](/help/portal-account), la liste est la même sur tous vos PC.
 
@@ -30,7 +30,7 @@ Pour évaluer quelque chose, jouez-y d’abord une demi-heure. Il y a deux répo
 
 - sur la page du pack ou du mod dans Découvrir, sous **Avis**
 - à côté de chaque mod, dans la liste des mods d’une instance
-- pour toute une instance à la fois : ouvrez sa liste de mods et appuyez sur **Évaluer les mods**
+- pour toute une instance à la fois : ouvrez sa liste de mods et cliquez sur **Évaluer les mods**
 - dans l’**Aperçu** d’une instance : après une partie, il vous demande votre avis sur deux choses que vous n’avez pas encore évaluées, une fois par semaine au plus
 
 **C’est vous qui décidez qui le lit** : tout le monde, vos amis, ou personne. Une réponse que personne ne peut lire compte quand même dans la note. Votre temps de jeu n’apparaît à côté que pour les personnes qui peuvent voir vos heures sur votre profil.

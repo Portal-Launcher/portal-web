@@ -9,12 +9,12 @@ Sur CurseForge, certains auteurs n’autorisent pas les autres launchers à tél
 
 ## Que faire
 
-1. Pour chaque fichier de la liste, appuyez sur **Ouvrir la page de téléchargement**. La page du mod s’ouvre dans votre navigateur.
+1. Pour chaque fichier de la liste, cliquez sur **Ouvrir la page de téléchargement**. La page du mod s’ouvre dans votre navigateur.
 2. Téléchargez-y le fichier. Laissez-le là où votre navigateur le met.
 3. Revenez dans Portal. L’étiquette du fichier passe de **En attente du téléchargement** à **Trouvé dans Téléchargements**.
 4. Quand tous les fichiers requis sont trouvés, l’installation continue automatiquement.
 
-Portal surveille votre dossier Téléchargements tout du long : vous n’avez rien à déplacer ni à renommer. Si un fichier n’apparaît pas, appuyez sur **Vérifier maintenant**.
+Portal surveille votre dossier Téléchargements tout du long : vous n’avez rien à déplacer ni à renommer. Si un fichier n’apparaît pas, cliquez sur **Vérifier maintenant**.
 
 ## Requis et optionnels
 

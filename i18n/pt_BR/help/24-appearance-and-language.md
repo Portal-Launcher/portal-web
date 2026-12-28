@@ -19,7 +19,7 @@ A aparência do Portal fica em **Configurações**, em **Aparência**. Tudo lá 
 
 ## Cor de destaque
 
-**Cor de destaque** é a cor do botão principal, do que está selecionado e do contorno de foco. Há sete para escolher: Violeta Portal, Cereja, Cobre, Pedra luminosa, Prismarinho, Diamante e Lápis-lazúli. O botão no fim da fileira aceita uma cor sua.
+**Cor de destaque** é a cor do botão principal, do que está selecionado e do contorno de foco. Há sete para escolher: Violeta Portal, Cerejeira, Cobre, Pedra luminosa, Prismarinho, Diamante e Lápis-lazúli. O botão no fim da fileira aceita uma cor sua.
 
 ## Tamanho
 

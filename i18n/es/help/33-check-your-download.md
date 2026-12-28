@@ -1,5 +1,5 @@
 source: 003ba861
-title: Comprueba tu descarga
+title: Comprobar tu descarga
 seo: Comprueba que tu descarga de Portal Launcher es auténtica
 section: Ayuda y seguridad
 description: Comprueba que el archivo que descargaste se compiló a partir del código fuente público de Portal y que no se modificó desde entonces.

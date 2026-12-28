@@ -16,6 +16,7 @@ O compartilhamento usa o serviço Shared Instances do Modrinth, então você pre
 3. Convide pessoas pelo nome delas no Modrinth, ou copie o link de convite e mande do jeito que preferir.
 
 ## Fazer mudanças
+
 Adicione, remova ou atualize mods como sempre. O Portal avisa quando o pack tem mudanças que seus amigos ainda não têm.
 
 Clique em **Publicar atualização** na Visão geral da instância, ou abra **Compartilhado**, o novo nome do botão Compartilhar, e publique pela aba **Atualizar**. Você pode escrever uma linha sobre o que mudou. Os membros podem ler o texto, junto com a lista de mudanças.

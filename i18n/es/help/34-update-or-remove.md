@@ -17,7 +17,7 @@ Cada cuánto busca Portal, y si recibe versiones terminadas o anticipadas, está
 
 {{/release.dmg}}{{#release.appimage}}**En Linux,** el AppImage se actualiza solo: Portal descarga, en el mismo archivo, solo las partes de la versión nueva que cambiaron.
 
-{{/release.appimage}}> **Desde la 2.0.1 o anterior,** el actualizador integrado no puede instalar la 2.0.2 o posterior. [Descarga el instalador]({{release.setup.url}}) y ejecútalo una vez. Consulta [Instala Portal](/help/install).
+{{/release.appimage}}> **Desde la 2.0.1 o anterior,** el actualizador integrado no puede instalar la 2.0.2 o posterior. [Descarga el instalador]({{release.setup.url}}) y ejecútalo una vez. Consulta [Instalar Portal](/help/install).
 
 ## Quitar Portal
 

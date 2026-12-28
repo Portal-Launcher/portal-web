@@ -11,13 +11,13 @@ keywords: liste d’amis, ajouter un ami, demande d’ami, en ligne, présence, 
 
 ## L’activer
 
-Les amis viennent avec votre [compte Portal](/help/portal-account), qui est votre compte Minecraft. Pas de deuxième inscription, pas de mot de passe. La première fois, appuyez sur **Activer** sur la page Amis.
+Les amis viennent avec votre [compte Portal](/help/portal-account), qui est votre compte Minecraft. Pas de deuxième inscription, pas de mot de passe. La première fois, cliquez sur **Activer** sur la page Amis.
 
 Pour vous déconnecter, passez par la même page, ou par **Paramètres**, puis **Compte**.
 
 ## Ajouter quelqu’un
 
-Appuyez sur **Ajouter un ami** et tapez son pseudo Minecraft. S’il n’utilise pas encore Portal, la demande l’attend. Les personnes que vous avez croisées en jeu sont listées sous **Joueurs récents**.
+Cliquez sur **Ajouter un ami** et tapez son pseudo Minecraft. S’il n’utilise pas encore Portal, la demande l’attend. Les personnes que vous avez croisées en jeu sont listées sous **Joueurs croisés récemment**.
 
 ## Rejoindre un ami
 
@@ -48,5 +48,5 @@ Les packs que vous partagez, et ceux dont vous êtes membre, sont sur la même p
 Connectez-vous à Modrinth, et vos amis Modrinth sont listés sous **Depuis Modrinth**. Ils s’ajoutent automatiquement à vos amis ici dès qu’ils se connectent à Portal. Vos amis Modrinth peuvent voir quand Portal est ouvert et le nom de l’instance à laquelle vous jouez. Pour masquer le nom, désactivez **Ce à quoi je joue** dans **Paramètres**, sous **Partage et confidentialité**. Pour ne pas y être vu du tout, déconnectez-vous de Modrinth.
 {{/accounts}}{{^accounts}}La page **Amis** montre les personnes dont vous êtes ami sur Modrinth, vos packs partagés, et les invitations qui vous attendent.
 
-Appuyez sur **Se connecter avec Modrinth** sur la page Amis. La page de connexion s’ouvre dans votre navigateur. Appuyez ensuite sur **Ajouter un ami** et ajoutez quelqu’un par son nom Modrinth.
+Cliquez sur **Se connecter avec Modrinth** sur la page Amis. La page de connexion s’ouvre dans votre navigateur. Cliquez ensuite sur **Ajouter un ami** et ajoutez quelqu’un par son pseudo Modrinth.
 {{/accounts}}

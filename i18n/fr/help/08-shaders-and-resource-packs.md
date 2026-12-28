@@ -13,7 +13,7 @@ Les packs de ressources et les packs de shaders s’ajoutent de la même façon 
 
 1. Ouvrez l’instance et allez dans **Contenu**.
 2. Choisissez **Packs de ressources** ou **Shaders**.
-3. Appuyez sur **Ajouter du contenu** pour parcourir Modrinth et CurseForge pour cette instance, ou faites glisser sur la liste un `.zip` que vous avez déjà.
+3. Cliquez sur **Ajouter du contenu** pour parcourir Modrinth et CurseForge pour cette instance, ou faites glisser sur la liste un `.zip` que vous avez déjà.
 
 **Découvrir** a aussi des onglets **Packs de ressources** et **Shaders**, si vous préférez parcourir d’abord et choisir l’instance ensuite.
 

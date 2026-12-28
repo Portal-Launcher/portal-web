@@ -14,7 +14,7 @@ Portal 可以在 Windows 10 和 Windows 11{{#release.dmg}}、macOS 13 或更新�
 3. 点 **安装 Portal**，或者先点 **选项**。在选项里可以选择别的文件夹或版本{{^release.asksStatistics}}，以及添加桌面快捷方式{{/release.asksStatistics}}{{#release.asksStatistics}}、添加桌面快捷方式，以及关闭 **游戏统计**（由 Portal 账户保存，用在你的个人资料里）{{/release.asksStatistics}}。无论改不改选项，安装程序都会把 Portal 设为打开 `modrinth://` 和 `curseforge://` 链接的应用。
 4. 装好后，Portal 就在你的“开始”菜单里。
 
-{{^config.signed}}> **为什么会有警告？** Portal 的安装程序还没有代码签名，而 Windows 会对每个未签名的文件发出警告。不想光听我们说，想自己核实，就参见[检查你的下载](/help/check-your-download)。{{#config.signPath}}以后怎么签名，写在[代码签名政策](/code-signing)里。{{/config.signPath}}
+{{^config.signed}}> **为什么会有警告？** Portal 的安装程序还没有代码签名，而 Windows 会对每个未签名的文件发出警告。不想光听我们说，想自己核实，就参见[检查下载的文件](/help/check-your-download)。{{#config.signPath}}以后怎么签名，写在[代码签名政策](/code-signing)里。{{/config.signPath}}
 
 {{/config.signed}}> **完整安装程序的组件页面上也有这些选项。** **Visual Studio Runtime** 和 **Start Menu Shortcut** 已经选中{{#release.asksStatistics}}，**Play statistics** 也是{{/release.asksStatistics}}。默认关闭的 **Shell Association** 会把 Portal 加到整合包文件的 **打开方式** 里。**Visual Studio Runtime** 这一项会从 Microsoft 下载 Microsoft 的 Visual C++ 运行库，并运行 Microsoft 自己的安装程序，后者可能会请求管理员权限。完整安装程序的其他部分都不需要。
 
@@ -29,7 +29,7 @@ Portal 可以在 macOS 13 Ventura 或更新版本上运行，支持搭载 Apple 
 
 在 macOS 13 和 14 上有个更快的办法：在 **应用程序** 中按住 Control 键点按 Portal Launcher，选择 **打开**，再点一次 **打开**。
 
-> **为什么会有警告？** 应用要先用付费的 Apple 开发者账户签名，再送交 Apple 检查，打开时才不会有警告。Portal 的 Mac 版还没有走这一步。不想光听我们说，想自己核实，就参见[检查你的下载](/help/check-your-download)。
+> **为什么会有警告？** 应用要先用付费的 Apple 开发者账户签名，再送交 Apple 检查，打开时才不会有警告。Portal 的 Mac 版还没有走这一步。不想光听我们说，想自己核实，就参见[检查下载的文件](/help/check-your-download)。
 
 {{/release.dmg}}{{#release.appimage}}## 在 Linux 上
 

@@ -10,8 +10,8 @@ Portal fonctionne sous Windows 10 et Windows 11{{#release.dmg}}, sous macOS 13 o
 ## Télécharger et lancer
 
 1. [Téléchargez l’installateur]({{release.web}}). Il est léger et télécharge la dernière version de Portal pendant l’installation. Pour tout avoir dans un seul fichier, prenez plutôt l’[installateur complet]({{release.setup.url}}) ({{release.setupSize}}).
-2. Ouvrez le fichier.{{^config.signed}} Windows peut afficher une fenêtre bleue avec le message **Windows a protégé votre ordinateur**. Appuyez sur **Informations complémentaires**, puis sur **Exécuter quand même**.{{/config.signed}}
-3. Appuyez sur **Installer Portal**, ou d’abord sur **Options**. Les options vous permettent de choisir un autre dossier ou une autre version{{^release.asksStatistics}} et d’ajouter un raccourci sur le Bureau{{/release.asksStatistics}}{{#release.asksStatistics}}, d’ajouter un raccourci sur le Bureau, et de désactiver les **Statistiques de jeu**, qu’un compte Portal garde pour votre profil{{/release.asksStatistics}}. Dans les deux cas, l’installateur fait de Portal l’app qui ouvre les liens `modrinth://` et `curseforge://`.
+2. Ouvrez le fichier.{{^config.signed}} Windows peut afficher une fenêtre bleue avec le message **Windows a protégé votre ordinateur**. Cliquez sur **Informations complémentaires**, puis sur **Exécuter quand même**.{{/config.signed}}
+3. Cliquez sur **Installer Portal**, ou d’abord sur **Options**. Les options vous permettent de choisir un autre dossier ou une autre version{{^release.asksStatistics}} et d’ajouter un raccourci sur le Bureau{{/release.asksStatistics}}{{#release.asksStatistics}}, d’ajouter un raccourci sur le Bureau, et de désactiver les **Statistiques de jeu**, qu’un compte Portal garde pour votre profil{{/release.asksStatistics}}. Dans les deux cas, l’installateur fait de Portal l’app qui ouvre les liens `modrinth://` et `curseforge://`.
 4. Une fois l’installation terminée, Portal est dans votre menu Démarrer.
 
 {{^config.signed}}> **Pourquoi cet avertissement ?** L’installateur de Portal n’a pas encore de signature de code, et Windows avertit pour chaque fichier non signé. Si vous préférez vérifier plutôt que faire confiance, voir [Vérifier votre téléchargement](/help/check-your-download).{{#config.signPath}} La façon dont la signature fonctionnera est décrite dans la [politique de signature de code](/code-signing).{{/config.signPath}}
@@ -24,8 +24,8 @@ Portal fonctionne sous macOS 13 Ventura ou plus récent, sur les Mac Apple silic
 
 1. [Téléchargez l’image disque]({{release.dmg.url}}) ({{release.dmgSize}}) et ouvrez-la.
 2. Faites glisser **Portal Launcher** dans **Applications**.
-3. Ouvrez Portal depuis **Applications**. La première fois, macOS dit qu’il ne peut pas vérifier que Portal est exempt de logiciels malveillants, parce que Portal n’est pas encore notarié par Apple. Appuyez sur **Terminé**.
-4. Ouvrez **Réglages Système**, puis **Confidentialité et sécurité**. Vers le bas, à côté de la ligne sur Portal Launcher, appuyez sur **Ouvrir quand même**, et confirmez avec votre mot de passe ou Touch ID. Ensuite, Portal s’ouvre comme n’importe quelle autre app.
+3. Ouvrez Portal depuis **Applications**. La première fois, macOS dit qu’il ne peut pas vérifier que Portal est exempt de logiciels malveillants, parce que Portal n’est pas encore notarisé par Apple. Cliquez sur **Terminé**.
+4. Ouvrez **Réglages Système**, puis **Confidentialité et sécurité**. Vers le bas, à côté de la ligne sur Portal Launcher, cliquez sur **Ouvrir quand même**, et confirmez avec votre mot de passe ou Touch ID. Ensuite, Portal s’ouvre comme n’importe quelle autre app.
 
 Sous macOS 13 et 14, il y a plus court : faites un Contrôle-clic sur Portal Launcher dans **Applications**, choisissez **Ouvrir**, puis de nouveau **Ouvrir**.
 
@@ -50,7 +50,7 @@ S’il ne démarre pas, lancez-le depuis un terminal pour voir pourquoi. Sur cer
 La première fois qu’il s’ouvre, Portal vous pose quelques questions :
 
 - **Votre compte Minecraft.** Vous vous connectez sur la page de Microsoft elle-même dans votre navigateur, avec un code court que Portal vous montre. Portal ne voit jamais votre mot de passe. Vous pouvez remettre ça à plus tard, mais le jeu ne démarre pas tant qu’un compte qui possède Minecraft: Java Edition n’est pas connecté. Voir [Comptes Minecraft](/help/minecraft-accounts).
-- **Les instances que vous avez déjà.** Si un autre launcher est installé, Portal propose de copier ses instances. Voir [Venir d’un autre launcher](/help/move-in).
+- **Les instances que vous avez déjà.** Si un autre launcher est installé, Portal propose de copier ses instances. Voir [Passer d’un autre launcher à Portal](/help/move-in).
 - **Son apparence.** Sombre, claire ou comme Windows, et une couleur d’accentuation. Vous pouvez changer les deux plus tard dans les Paramètres.
 - **Les performances.** Portal règle la mémoire et Java en fonction de votre PC. Changez ce qui ne vous convient pas.
 - **Votre première instance.** Choisissez Minecraft sans mods ou un modpack populaire, ou passez cette étape.

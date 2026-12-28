@@ -18,7 +18,7 @@ css: pages
 
 <h3 id="safe">Portal Launcher 安全吗？</h3>
 <p>每个版本都由 GitHub Actions 用公开的源代码构建，过程也是公开的，你可以核对下载的文件是不是构建出来的那一个。你在 Microsoft 官方页面上登录 Minecraft，所以 Portal 永远看不到你的密码。{{^accounts}}启动器没有遥测，所有会连接的{{/accounts}}{{#accounts}}启动器没有广告，也没有第三方统计，所有会连接的{{/accounts}}服务都列了出来。<a class="link" href="/help/what-is-sent">Portal 会发送什么，发给谁</a></p>
-{{^config.signed}}<p>第一次运行安装程序时，Windows 会发出警告，因为它还没有代码签名。警告是因为缺少证书，不是因为文件内容有问题。<a class="link" href="/help/check-your-download">检查你的下载</a>{{#config.signPath}} · <a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>Portal 的 Windows 文件已签名{{#config.signPath}}，免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 颁发。<a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}{{^config.signPath}}。<a class="link" href="/help/check-your-download">检查你的下载</a>{{/config.signPath}}</p>{{/config.signed}}
+{{^config.signed}}<p>第一次运行安装程序时，Windows 会发出警告，因为它还没有代码签名。警告是因为缺少证书，不是因为文件内容有问题。<a class="link" href="/help/check-your-download">检查下载的文件</a>{{#config.signPath}} · <a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}</p>{{/config.signed}}{{#config.signed}}<p>Portal 的 Windows 文件已签名{{#config.signPath}}，免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 颁发。<a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}{{^config.signPath}}。<a class="link" href="/help/check-your-download">检查下载的文件</a>{{/config.signPath}}</p>{{/config.signed}}
 
 <h3 id="own-minecraft">需要正版 Minecraft 吗？</h3>
 <p>需要。你要在 Microsoft 官方页面上，用拥有 Minecraft: Java Edition 的 Microsoft 账户登录；账户没有这款游戏，Portal 就不会启动完整版游戏。你也可以添加离线账户，名字自己定，但要先登录一个拥有游戏的账户。<a class="link" href="/help/install">安装 Portal</a></p>
@@ -30,7 +30,7 @@ css: pages
 <p>不能。在 Windows 上，Portal 需要 64 位的 Windows 10 或 Windows 11。{{#release.dmg}}在 Mac 上，它需要 macOS 13 或更新版本。{{/release.dmg}}<a class="link" href="/requirements">系统要求</a></p>
 
 <h3 id="bedrock">Portal Launcher 支持基岩版、主机或手机吗？</h3>
-<p>不支持。Portal 只能在 {{os.names}} 上启动 Minecraft: Java Edition，不能启动基岩版，也没有主机、手机或平板版。</p>
+<p>不支持。Portal 只能在 {{os.names}} 上启动 Minecraft Java 版，不能启动基岩版，也没有主机、手机或平板版。</p>
 
 <h3 id="mojang">Portal Launcher 是 Mojang 做的吗？</h3>
 <p>不是。Portal Launcher 不是 Minecraft 官方产品，未获 Mojang 或 Microsoft 的认可，也与它们没有关联。它的作者是 Tinsley Devers。和官方启动器一样，它通过 Microsoft 登录，并从 Mojang 的服务器下载游戏。<a class="link" href="/about">关于作者</a></p>
@@ -86,17 +86,17 @@ css: pages
 <h2>使用 Portal</h2>
 
 <h3 id="controller">能用手柄玩吗？</h3>
-<p>在 Portal 里可以。每个页面都能用手柄操作：Xbox 手柄直接可用，PlayStation 和 Switch 手柄通过 Steam Input 使用。从 Steam 大屏幕模式或在 Steam Deck 上启动时，Portal 会全屏、大字显示，文本框会调出屏幕键盘。Minecraft: Java Edition 本身不支持手柄，所以玩游戏时，要从“发现”添加一个适用于你的 Minecraft 版本的手柄 Mod。<a class="link" href="/minecraft-steam-deck-controller">设置手柄或 Steam Deck</a></p>
+<p>在 Portal 里可以。每个页面都能用手柄操作：Xbox 手柄直接可用，PlayStation 和 Switch 手柄通过 Steam Input 使用。从 Steam 大屏幕模式或在 Steam Deck 上启动时，Portal 会全屏、大字显示，文本框会调出屏幕键盘。Minecraft Java 版 本身不支持手柄，所以玩游戏时，要从“发现”添加一个适用于你的 Minecraft 版本的手柄 Mod。<a class="link" href="/minecraft-steam-deck-controller">设置手柄或 Steam Deck</a></p>
 
 <h3 id="update">怎么更新 Portal Launcher？</h3>
-<p>Portal 每天检查一次新版本，有新版本时会告诉你。更新只替换启动器本身，不会动你的实例、设置和账户。如果你用的是 2.0.1 或更早的版本，内置的更新程序无法直接升级到 {{release.version}}：下载安装程序，运行一次。<a class="link" href="/help/update-or-remove">更新或移除 Portal</a></p>
+<p>Portal 每天检查一次新版本，有新版本时会告诉你。更新只替换启动器本身，不会动你的实例、设置和账户。如果你用的是 2.0.1 或更早的版本，内置的更新程序无法直接升级到 {{release.version}}：下载安装程序，运行一次。<a class="link" href="/help/update-or-remove">更新或卸载 Portal</a></p>
 
 <h3 id="uninstall">怎么卸载 Portal Launcher？</h3>
-<p>在 Windows 中打开“设置”，进入“应用”，再进入“已安装的应用”。找到 Portal Launcher，选择“卸载”。你的实例及其中的世界在另一个单独的文件夹里：<code>%APPDATA%\PortalLauncher</code>。删除那个文件夹之前，先把想保留的东西复制出来。如果你用的是 zip 而不是安装程序，删除你解压出来的文件夹即可。{{#release.dmg}}在 Mac 上，把 Portal Launcher 从“应用程序”拖到废纸篓；你的数据在 <code>~/Library/Application Support/PortalLauncher</code>。{{/release.dmg}}{{#release.appimage}}在 Linux 上，删除 AppImage；你的数据在 <code>~/.local/share/PortalLauncher</code>。{{/release.appimage}}<a class="link" href="/help/update-or-remove">更新或移除 Portal</a></p>
+<p>在 Windows 中打开“设置”，进入“应用”，再进入“已安装的应用”。找到 Portal Launcher，选择“卸载”。你的实例及其中的世界在另一个单独的文件夹里：<code>%APPDATA%\PortalLauncher</code>。删除那个文件夹之前，先把想保留的东西复制出来。如果你用的是 zip 而不是安装程序，删除你解压出来的文件夹即可。{{#release.dmg}}在 Mac 上，把 Portal Launcher 从“应用程序”拖到废纸篓；你的数据在 <code>~/Library/Application Support/PortalLauncher</code>。{{/release.dmg}}{{#release.appimage}}在 Linux 上，删除 AppImage；你的数据在 <code>~/.local/share/PortalLauncher</code>。{{/release.appimage}}<a class="link" href="/help/update-or-remove">更新或卸载 Portal</a></p>
 
 <h3 id="data">Portal 会收集我的数据吗？</h3>
 {{^accounts}}<p>不会。启动器没有遥测、没有统计分析，也没有广告，不会上报你做了什么。它只和完成工作所需的服务通信，比如 Microsoft、Modrinth、CurseForge 和 GitHub。<a class="link" href="/help/what-is-sent">Portal 会发送什么，发给谁</a></p>{{/accounts}}
-{{#accounts}}<p>启动器没有广告，也没有追踪器，而且不用 Portal 账户也能用。用了账户，Portal 会保存你用到的功能所需要的信息，比如你的 Minecraft 名称、你的好友，以及你选择同步的内容。除非你在账户里关掉，否则你的好友能看到你什么时候在线、在玩什么。游戏统计会随账户保存，直到你关掉它。<a class="link" href="/privacy">隐私</a></p>{{/accounts}}
+{{#accounts}}<p>启动器没有广告，也没有追踪器，而且不用 Portal 账户也能用。用了账户，Portal 会保存你用到的功能所需要的信息，比如你的 Minecraft 用户名、你的好友，以及你选择同步的内容。除非你在账户里关掉，否则你的好友能看到你什么时候在线、在玩什么。游戏统计会随账户保存，直到你关掉它。<a class="link" href="/privacy">隐私</a></p>{{/accounts}}
 <p>有一点要知道：如果你在启动器里登录了 Modrinth，你的 Modrinth 好友就能看到 Portal 什么时候开着，以及你正在玩的实例的名称。这一项默认开启。想隐藏名称，在“设置”的“分享与隐私”下关闭<strong>我在玩什么</strong>。想完全不让人看到，就退出 Modrinth 登录。<a class="link" href="/help/friends">好友</a></p>
 
 <h2>帮助</h2>

@@ -12,7 +12,7 @@ Les amis de votre [compte Portal](/help/portal-account) s’ajoutent par leur ps
 
 1. Ouvrez [la page de votre compte](/account).
 2. Sous **Amis**, saisissez son pseudo Minecraft. Un pseudo compte 16 caractères au plus : lettres, chiffres et tirets bas.
-3. Appuyez sur **Ajouter un ami**.
+3. Cliquez sur **Ajouter un ami**.
 
 Portal envoie la demande. Si cette personne vous en avait déjà envoyé une, vous devenez amis tout de suite.
 
@@ -22,9 +22,9 @@ La demande fonctionne pour les joueurs qui n’ont pas encore Portal. Elle les a
 
 | Titre sur la page | Ce que c’est |
 |---|---|
-| **Vous demande en ami** | Quelqu’un vous a envoyé une demande. Appuyez sur **Accepter** ou **Refuser**. |
+| **Vous demande en ami** | Quelqu’un vous a envoyé une demande. Cliquez sur **Accepter** ou **Refuser**. |
 | **En attente d’une réponse** | Vous avez envoyé une demande à quelqu’un. La croix l’annule. |
-| **De Modrinth, pas encore sur Portal** | Des amis d’un compte Modrinth que vous avez associé. Vous devenez amis ici dès qu’ils associent Modrinth eux aussi. |
+| **Amis Modrinth, pas encore sur Portal** | Des amis d’un compte Modrinth que vous avez associé. Vous devenez amis ici dès qu’ils associent Modrinth eux aussi. |
 
 ## Ce que voient vos amis
 
@@ -44,7 +44,7 @@ Dans Portal, **Amis** montre ce que vos amis ont fait dernièrement : un nouvea
 
 ## Retirer un ami
 
-Ouvrez le menu sur sa ligne et choisissez **Retirer l’ami**. Vous ne vous voyez plus en ligne l’un l’autre, et les commentaires que chacun a laissés sur le profil de l’autre sont supprimés. Vous pourrez l’ajouter à nouveau plus tard.
+Ouvrez le menu sur sa ligne et choisissez **Retirer des amis**. Vous ne vous voyez plus en ligne l’un l’autre, et les commentaires que chacun a laissés sur le profil de l’autre sont supprimés. Vous pourrez l’ajouter à nouveau plus tard.
 
 ## Bloquer quelqu’un
 

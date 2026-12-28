@@ -1,5 +1,5 @@
 source: 89aee778
-title: Instala Portal
+title: Instalar Portal
 seo: Cómo instalar Portal Launcher en Windows, Mac y Linux
 section: Primeros pasos
 description: Instala Portal Launcher en Windows, macOS o Linux: descárgalo, pasa el aviso de la primera vez, inicia sesión en Minecraft y abre tu primer pack.
@@ -14,7 +14,7 @@ Portal funciona en Windows 10 y Windows 11{{#release.dmg}}, en macOS 13 o poster
 3. Presiona **Instalar Portal**, o antes **Opciones**. En Opciones puedes elegir otra carpeta u otra versión{{^release.asksStatistics}} y agregar un acceso directo en el escritorio{{/release.asksStatistics}}{{#release.asksStatistics}}, agregar un acceso directo en el escritorio y desactivar **Estadísticas de juego**, que una cuenta de Portal guarda para tu perfil{{/release.asksStatistics}}. En cualquier caso, el instalador hace que Portal sea la app que abre los enlaces `modrinth://` y `curseforge://`.
 4. Cuando termine, tendrás Portal en el menú Inicio.
 
-{{^config.signed}}> **¿Por qué el aviso?** El instalador de Portal todavía no tiene firma de código, y Windows avisa de todos los archivos sin firmar. Si prefieres comprobarlo en vez de confiar, consulta [Comprueba tu descarga](/help/check-your-download).{{#config.signPath}} Cómo funcionará la firma está en la [Política de firma de código](/code-signing).{{/config.signPath}}
+{{^config.signed}}> **¿Por qué el aviso?** El instalador de Portal todavía no tiene firma de código, y Windows avisa de todos los archivos sin firmar. Si prefieres comprobarlo en vez de confiar, consulta [Comprobar tu descarga](/help/check-your-download).{{#config.signPath}} Cómo funcionará la firma está en la [Política de firma de código](/code-signing).{{/config.signPath}}
 
 {{/config.signed}}> **El instalador completo pregunta lo mismo, en su página Components.** **Visual Studio Runtime** y **Start Menu Shortcut** ya vienen seleccionados{{#release.asksStatistics}}, y también **Play statistics**{{/release.asksStatistics}}. **Shell Association**, que viene desactivado, agrega Portal a **Abrir con** para los archivos de pack. La parte **Visual Studio Runtime** descarga de Microsoft el runtime de Visual C++ y ejecuta el propio instalador de Microsoft, que puede pedir permiso de administrador. Ninguna otra parte del instalador completo lo hace.
 
@@ -29,7 +29,7 @@ Portal funciona en macOS 13 Ventura o posterior, en las Mac con Apple silicon y 
 
 En macOS 13 y 14 hay un camino más corto: haz Control-clic en Portal Launcher en **Aplicaciones**, elige **Abrir** y luego **Abrir** otra vez.
 
-> **¿Por qué el aviso?** Para que una app se abra sin ese aviso, hay que firmarla con una cuenta de desarrollador de Apple, que es de pago, y enviársela a Apple para que la revise. Con la app de Portal para Mac eso todavía no se hizo. Si prefieres comprobarlo en vez de confiar, consulta [Comprueba tu descarga](/help/check-your-download).
+> **¿Por qué el aviso?** Para que una app se abra sin ese aviso, hay que firmarla con una cuenta de desarrollador de Apple, que es de pago, y enviársela a Apple para que la revise. Con la app de Portal para Mac eso todavía no se hizo. Si prefieres comprobarlo en vez de confiar, consulta [Comprobar tu descarga](/help/check-your-download).
 
 {{/release.dmg}}{{#release.appimage}}## En Linux
 
@@ -50,7 +50,7 @@ Si no arranca, inícialo desde una terminal para ver por qué. En algunas distri
 Portal te pregunta algunas cosas la primera vez que se abre:
 
 - **Tu cuenta de Minecraft.** Inicias sesión en la propia página de Microsoft en tu navegador, con un código corto que te muestra Portal. Portal nunca ve tu contraseña. Puedes dejarlo para más tarde, pero el juego no se inicia hasta que inicies sesión con una cuenta que tenga Minecraft: Java Edition. Consulta [Cuentas de Minecraft](/help/minecraft-accounts).
-- **Las instancias que ya tienes.** Si hay otro launcher instalado, Portal te ofrece copiar sus instancias. Consulta [Trae tus instancias de otro launcher](/help/move-in).
+- **Las instancias que ya tienes.** Si hay otro launcher instalado, Portal te ofrece copiar sus instancias. Consulta [Traer tus instancias de otro launcher](/help/move-in).
 - **Cómo quieres que se vea.** Oscuro, claro o lo que use Windows, y un color de énfasis. Puedes cambiar las dos cosas más tarde en Ajustes.
 - **Rendimiento.** Portal ajusta la memoria y Java según lo que tenga tu PC. Cambia lo que no te parezca bien.
 - **Tu primera instancia.** Elige Minecraft sin mods o un modpack popular, o sáltatelo.

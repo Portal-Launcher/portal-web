@@ -22,7 +22,7 @@ Mods, Welten, Ressourcenpakete, Shaderpacks, Screenshots und Spieloptionen komme
 
 ## Später
 
-Du kannst jederzeit noch einmal importieren. Drücke **Strg K**, tipp **import** und wähle **Aus anderem Launcher importieren**. Dieselbe Auswahl findest du unter **Neue Instanz** in der Bibliothek.
+Du kannst jederzeit noch einmal importieren. Drücke **Strg K**, tippe **import** und wähle **Aus anderem Launcher importieren**. Dieselbe Auswahl findest du unter **Neue Instanz** in der Bibliothek.
 
 ## Wenn Portal deinen Launcher nicht findet
 

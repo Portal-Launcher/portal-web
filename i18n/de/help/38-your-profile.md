@@ -9,7 +9,7 @@ Klicke unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um 
 
 Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Du siehst auch die Namen, Skins und Umhänge von früher, soweit Portal sie kennt. Sobald jemand einen Spieler zum ersten Mal ansieht, prüft Portal diesen Spieler von selbst immer wieder, bis zu zweimal am Tag, und speichert jede Änderung. Alle können sie sehen, aber wer Portal benutzt, kann einzelne eigene Namen und Skins ausblenden. Auf dieser Website findest du dein eigenes Profil auf [deiner Kontoseite](/account).
 
-Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Packs und Premieren und **Bewertungen**. Leere Tabs werden nicht angezeigt. Auf dieser Website haben Stunden und Premieren einen eigenen Tab: **Statistiken**.
+Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Packs und Meilensteinen und **Bewertungen**. Leere Tabs werden nicht angezeigt. Auf dieser Website haben Stunden und Meilensteine einen eigenen Tab: **Statistiken**.
 
 Um jemandem dein Profil zu schicken, öffne das Menü neben den Schaltflächen und kopiere den Link. Wer ihn öffnet, meldet sich zuerst an und sieht nur, was du ihm zeigst. Auf dieser Website drückst du auf **Teilen**.
 
@@ -21,7 +21,7 @@ Drücke in Portal oder auf [deiner Kontoseite](/account#edit) auf **Profil bearb
 - eine Beschreibung mit bis zu 300 Zeichen
 - deinen Ort: eine Stadt, ein Land oder einen Server
 - Links zu deinen Konten anderswo, etwa bei Discord oder YouTube
-- einen Hintergrund: Artwork aus einem Pack, das du spielst, oder eine von Portals Szenen
+- einen Hintergrund: ein Bild aus einem Pack, das du spielst, oder eine von Portals Szenen
 
 All das ist dir überlassen, und was du leer lässt, steht nicht auf deiner Seite. Andere Leute lesen es, also lass deinen vollen Namen, deine Adresse und deine Schule weg.
 
@@ -39,7 +39,7 @@ Portal behält den Namen und die Nummer des Kontos, aber nichts, womit es sich d
 
 ## Wer es sehen kann
 
-Deine Freunde sehen dein Profil von Anfang an: Alles darin steht am Anfang auf **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst, und auch die [Abzeichen](/help/badges), die du zeigst, dein Hintergrund, der Tag, an dem du zu Portal gekommen bist, und wie viele Leute dir folgen. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
+Deine Freunde sehen dein Profil von Anfang an: Alles darin steht am Anfang auf **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und suche nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst, und auch die [Abzeichen](/help/badges), die du zeigst, dein Hintergrund, der Tag, an dem du zu Portal gekommen bist, und wie viele Leute dir folgen. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
 
 Was du verbirgst, ist überall verborgen: Ein Freund kann es nicht aus einem Vergleich, einer Zahl oder einer Liste gemeinsamer Freunde herausfinden. Wenn du dein Portal-Konto löschst und später zurückkommst, fragt Portal noch einmal.
 
@@ -79,7 +79,7 @@ Portal speichert jeden neuen Skin, den du trägst, daher können Skins aus der Z
 
 ## Umhänge und Namen
 
-Deine Umhänge kommen von Minecraft selbst. Trag einen einmal, während du mit Portal spielst, dann wird er zu deinem Profil hinzugefügt. Bei jedem Umhang steht, wie er heißt und wofür es ihn gab. Bei Spielern, die Portal nicht benutzen, siehst du die Umhänge, die an ihnen gesehen wurden. Klicke auf einen Umhang, um zu sehen, bei wie vielen Spielern Portal ihn gesehen hat. Gezählt werden die Spieler, die Portal kennt, nicht alle, die Minecraft spielen.
+Deine Umhänge kommen von Minecraft selbst. Trage einen einmal, während du mit Portal spielst, dann wird er zu deinem Profil hinzugefügt. Bei jedem Umhang steht, wie er heißt und wofür es ihn gab. Bei Spielern, die Portal nicht benutzen, siehst du die Umhänge, die an ihnen gesehen wurden. Klicke auf einen Umhang, um zu sehen, bei wie vielen Spielern Portal ihn gesehen hat. Gezählt werden die Spieler, die Portal kennt, nicht alle, die Minecraft spielen.
 
 Mojang gibt alte Namen nicht mehr weiter, daher führt Portal eine eigene Liste: Es fügt einen Namen hinzu, wenn es sieht, dass ein Spieler ihn ändert. Ältere können fehlen. Bei jedem Namen steht der Tag, an dem der Spieler zu ihm gewechselt ist, soweit Portal ihn kennt. Ein Datum kann auch später sein als der Wechsel. Namen aus der Zeit davor kommen von [Crafty](https://crafty.gg). Um einen eigenen zu verbergen, klicke daneben in deiner **Garderobe** auf **Ausblenden**. **Auf NameMC nachsehen** öffnet eine Seite in deinem Browser, und NameMC weiß dann, nach welchem Spieler du geschaut hast. Portal selbst fragt NameMC nichts.
 
@@ -101,11 +101,11 @@ Deine Portal-ID ist die Nummer in der Adresse deines Profils, zum Beispiel `port
 
 **Folgen** ist für Leute, die nicht deine Freunde sind. Du siehst, was sie öffentlich gemacht haben, etwa ihre Bewertungen, und nicht mehr. Du kannst jedem folgen; zeigt jemand nichts, gibt es nichts zu sehen, bis sich das ändert. Jeder kann sehen, wer ihm folgt, und kann jeden davon entfernen.
 
-Jedes Profil zeigt, wie viele Follower jemand hat, auch eines, das du nicht sehen kannst. Wem jemand folgt, steht dort nicht. Drücke auf eine Zahl, um zu sehen, wer es ist, wenn der Spieler das erlaubt. **Follower** unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer deine sieht. **Gefolgt** legt fest, ob du bei den Leuten, denen du folgst, in der Follower-Liste stehst. **Freunde** legt fest, wer sieht, wer deine Freunde sind und wie viele du hast. Wer eine Liste privat hält, wird auch in den Listen anderer nicht genannt.
+Jedes Profil zeigt, wie viele Follower jemand hat, auch eines, das du nicht sehen kannst. Wem jemand folgt, steht dort nicht. Drücke auf eine Zahl, um zu sehen, wer es ist, wenn der Spieler das erlaubt. **Follower** unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer deine sieht. **Wem du folgst** legt fest, ob du bei den Leuten, denen du folgst, in der Follower-Liste stehst. **Freunde** legt fest, wer sieht, wer deine Freunde sind und wie viele du hast. Wer eine Liste privat hält, wird auch in den Listen anderer nicht genannt.
 
 ## Vergleichen
 
-Drücke im Profil eines Freundes auf **Vergleichen**. Du siehst die Statistiken, die ihr beide zeigt, nebeneinander: Stunden, Blöcke, Strecken, Monster, Premieren und mehr. Zeig auf eine, um sie größer zu sehen.
+Drücke im Profil eines Freundes auf **Vergleichen**. Du siehst die Statistiken, die ihr beide zeigt, nebeneinander: Stunden, Blöcke, Strecken, Monster, Meilensteine und mehr. Zeig auf eine, um sie größer zu sehen.
 
 - **Pro Stunde** macht es fair, wenn einer von euch viel länger gespielt hat. Es richtet sich nach den Stunden in euren eigenen Welten, weil Server ihre Zahlen für sich behalten.
 - Wenn ihr beide dasselbe Pack spielt, wähle es oben aus, um nur dieses Pack zu vergleichen.

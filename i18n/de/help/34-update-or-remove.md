@@ -9,7 +9,7 @@ keywords: Update, aktualisieren, upgraden, neue Version, nach Updates suchen, au
 
 Portal sucht einmal am Tag nach einer neuen Version und sagt dir, wenn es eine gibt. Nichts wird installiert, ohne dich zu fragen. Ein Update ersetzt den Launcher und lässt deine Instanzen, Einstellungen und Konten in Ruhe.
 
-Um selbst nachzusehen, drücke **Strg K**, tipp **neuer** und wähle **Nach neuerem Portal suchen**. Das öffnet die Einstellungen, wo du auf **Jetzt prüfen** drückst.
+Um selbst nachzusehen, drücke **Strg K**, tippe **neuer** und wähle **Nach neuerem Portal suchen**. Das öffnet die Einstellungen, wo du auf **Jetzt prüfen** drückst.
 
 Wie oft Portal nachsieht und ob es fertige oder frühe Versionen bekommt, legst du in **Einstellungen** unter **Allgemein** fest. Siehe [Neue Versionen früher bekommen](/help/beta-channel).
 
@@ -21,7 +21,7 @@ Wie oft Portal nachsieht und ob es fertige oder frühe Versionen bekommt, legst 
 
 ## Entfernen
 
-Öffne in Windows die **Einstellungen**, dann **Apps**, dann **Installierte Apps**. Such Portal Launcher und wähle **Deinstallieren**. Das entfernt das Programm, seine Verknüpfungen und seinen Eintrag in der Liste der installierten Apps.
+Öffne in Windows die **Einstellungen**, dann **Apps**, dann **Installierte Apps**. Suche Portal Launcher und wähle **Deinstallieren**. Das entfernt das Programm, seine Verknüpfungen und seinen Eintrag in der Liste der installierten Apps.
 
 Beim Deinstallieren bleiben deine Daten, wo sie sind. Deine Instanzen, Welten, Einstellungen und Konten bleiben in `%APPDATA%\PortalLauncher`, bis du diesen Ordner selbst löschst.
 {{#release.dmg}}

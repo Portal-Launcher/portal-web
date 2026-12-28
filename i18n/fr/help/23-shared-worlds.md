@@ -14,7 +14,7 @@ Une seule personne à la fois peut l’avoir ouvert : il n’en existe donc jam
 
 1. Ouvrez l’instance et allez dans son onglet **Mondes**.
 2. Ouvrez le menu du monde et choisissez **Partager le monde**.
-3. Choisissez ce que chaque ami peut faire, puis appuyez sur **Partager le monde**.
+3. Choisissez ce que chaque ami peut faire, puis cliquez sur **Partager le monde**.
 
 | Choix | Ce que cela permet |
 |---|---|
@@ -40,8 +40,8 @@ Tout le monde a besoin du même pack. Si le vôtre est différent, Portal vous l
 Les amis qui peuvent héberger peuvent connecter leur propre Google Drive. La dernière sauvegarde y est stockée, et le joueur suivant peut donc la récupérer même si personne d’autre n’est en ligne.
 
 1. Ouvrez **Paramètres** et allez dans **Compte**. C’est là que se trouve **Connexions**.
-2. À côté de **Google Drive**, appuyez sur **Connecter**.
-3. Lisez ce qui est indiqué, appuyez sur **Connecter**, et terminez dans votre navigateur.
+2. À côté de **Google Drive**, cliquez sur **Connecter**.
+3. Lisez ce qui est indiqué, cliquez sur **Connecter**, et terminez dans votre navigateur.
 
 Vous n’avez jamais besoin de Google Drive pour rejoindre un monde.
 
@@ -52,7 +52,7 @@ Vous n’avez jamais besoin de Google Drive pour rejoindre un monde.
 
 Si votre Drive est plein ou si la connexion est coupée, vous pouvez continuer à jouer. Vos amis ne peuvent alors recevoir votre dernière sauvegarde que quand votre PC est allumé, et Portal vous le dit.
 
-Pour arrêter, appuyez sur **Déconnecter** au même endroit. Vous choisissez si les mondes dans votre Drive sont supprimés aussi. Les mondes sur votre PC restent.
+Pour arrêter, cliquez sur **Déconnecter** au même endroit. Vous choisissez si les mondes dans votre Drive sont supprimés aussi. Les mondes sur votre PC restent.
 {{/config.googleDrive}}
 
 ## Si le PC de quelqu’un se déconnecte
@@ -63,7 +63,7 @@ Vous pouvez aussi continuer sans cette sauvegarde. Le propriétaire du monde peu
 
 ## Revenir à une sauvegarde précédente
 
-Ouvrez les paramètres du monde depuis sa carte. Sous **Sauvegardes précédentes**, appuyez sur **Restaurer** à côté de celle que vous voulez. Le monde revient en arrière pour tout le monde. Les sauvegardes suivantes restent pour l’instant sur le PC où vous faites cela, au cas où vous changeriez d’avis.
+Ouvrez les paramètres du monde depuis sa carte. Sous **Sauvegardes précédentes**, cliquez sur **Restaurer** à côté de celle que vous voulez. Le monde revient en arrière pour tout le monde. Les sauvegardes suivantes restent pour l’instant sur le PC où vous faites cela, au cas où vous changeriez d’avis.
 
 ## Retirer quelqu’un, ou arrêter le partage
 

@@ -17,22 +17,22 @@ css: pages
 <tr><td>Windows</td><td>Windows 10 o Windows 11.</td></tr>
 {{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura o posterior, con Apple silicon o Intel.</td></tr>
 {{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>La mayoría de las distribuciones de los últimos años, como AppImage. También la Steam Deck. <a class="link" href="/minecraft-steam-deck-controller">Cómo prepararla</a></td></tr>
-{{/release.appimage}}<tr><td>Procesador</td><td>De 64 bits, Intel o AMD.{{#release.dmg}} En un Mac, también Apple silicon.{{/release.dmg}} No hay versión de 32 bits ni versión ARM para Windows{{#release.appimage}} ni para Linux{{/release.appimage}}.</td></tr>
+{{/release.appimage}}<tr><td>Procesador</td><td>De 64 bits, Intel o AMD.{{#release.dmg}} En una Mac, también Apple silicon.{{/release.dmg}} No hay versión de 32 bits ni versión ARM para Windows{{#release.appimage}} ni para Linux{{/release.appimage}}.</td></tr>
 <tr><td>Descarga</td><td>{{release.setupSize}} el instalador de Windows{{#release.dmg}}, {{release.dmgSize}} la imagen de disco de Mac{{/release.dmg}}{{#release.appimage}}, {{release.appimageSize}} el AppImage de Linux{{/release.appimage}}.</td></tr>
 <tr><td>Java</td><td>No hay nada que instalar. Portal descarga el Java adecuado para cada versión de Minecraft.</td></tr>
 <tr><td>Memoria</td><td>Portal elige una cantidad inicial para el juego según la que tiene tu PC. Más abajo hay más detalles.</td></tr>
-<tr><td>Gráficos</td><td>Nada extra para el launcher. En Windows, su ventana se dibuja con Direct3D 11, que viene con Windows{{#release.dmg}}, y en un Mac con Metal{{/release.dmg}}.</td></tr>
+<tr><td>Gráficos</td><td>Nada extra para el launcher. En Windows, su ventana se dibuja con Direct3D 11, que viene con Windows{{#release.dmg}}, y en una Mac con Metal{{/release.dmg}}.</td></tr>
 <tr><td>Internet</td><td>Para iniciar sesión y para descargar el juego, Java y los mods.</td></tr>
 <tr><td>Cuenta</td><td>Una cuenta de Microsoft que tenga Minecraft: Java Edition.</td></tr>
 </tbody></table></div>
 
 <h2 id="windows">Windows</h2>
 <p>Portal está hecho para Windows 10 y Windows 11 en procesadores Intel y AMD de 64 bits. Las versiones anteriores de Windows no son compatibles.{{#os.windowsOnly}} Todavía no hay Portal para Mac ni para Linux: los dos volverán. <a class="link" href="/faq#mac-linux">Qué usar mientras tanto</a>{{/os.windowsOnly}}</p>
-<p>El instalador pone Portal en tu propia carpeta de usuario, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, así que Portal en sí no necesita permisos de administrador. <a class="link" href="/help/install">Instala Portal</a></p>
+<p>El instalador pone Portal en tu propia carpeta de usuario, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, así que Portal en sí no necesita permisos de administrador. <a class="link" href="/help/install">Instalar Portal</a></p>
 <p>Portal también necesita el runtime de Visual C++ de Microsoft, que comparten muchos programas de Windows. El instalador lo descarga de Microsoft y lo ejecuta, salvo que desmarques <strong>Visual Studio Runtime</strong>. Esa parte es el propio instalador de Microsoft, y puede pedir permisos de administrador. El zip no lo descarga: si Windows dice que falta un archivo como <code>vcruntime140.dll</code> cuando inicias Portal desde el zip, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">consigue el runtime en el sitio de Microsoft</a>.</p>
 
 {{#release.dmg}}<h2 id="mac">Mac</h2>
-<p>Portal funciona en macOS 13 Ventura y posteriores. La misma app funciona de forma nativa en los Mac con Apple silicon y en los Mac con Intel. Todavía no está notarizada por Apple, así que la primera vez que se abre, macOS te pide que la permitas en Configuración del Sistema. <a class="link" href="/help/install#on-a-mac">Instalar Portal en un Mac</a></p>
+<p>Portal funciona en macOS 13 Ventura y posteriores. La misma app funciona de forma nativa en las Mac con Apple silicon y en las Mac con Intel. Todavía no está notarizada por Apple, así que la primera vez que se abre, macOS te pide que la permitas en Configuración del Sistema. <a class="link" href="/help/install#on-a-mac">Instalar Portal en una Mac</a></p>
 <p>Tus instancias y mundos se guardan en <code>~/Library/Application Support/PortalLauncher</code>.</p>
 
 {{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
@@ -55,7 +55,7 @@ css: pages
 <p>Lo que el juego necesite de tu tarjeta gráfica depende de Minecraft y de los mods que agregues, no de Portal.</p>
 
 <h2 id="internet">Internet</h2>
-<p>Necesitas conexión para iniciar sesión y para descargar el juego, Java, los mods y las actualizaciones. Una vez que iniciaste sesión y descargaste una instancia, puedes seguir jugándola en modo sin conexión aunque no se pueda contactar con Microsoft. <a class="link" href="/help/what-is-sent">Qué envía Portal, y a quién</a></p>
+<p>Necesitas conexión para iniciar sesión y para descargar el juego, Java, los mods y las actualizaciones. Una vez que iniciaste sesión y descargaste una instancia, puedes seguir jugándola en modo sin conexión aunque no se pueda conectar con Microsoft. <a class="link" href="/help/what-is-sent">Qué envía Portal, y a quién</a></p>
 
 <h2 id="account">Una cuenta de Minecraft</h2>
 <p>Necesitas una cuenta de Microsoft que tenga Minecraft: Java Edition. Inicias sesión en la propia página de Microsoft, en tu navegador, y Portal nunca ve tu contraseña. Portal no vende el juego, y no inicia el juego completo con una cuenta que no lo tenga. <a class="link" href="/faq#own-minecraft">Más sobre las cuentas</a></p>

@@ -9,18 +9,18 @@ Une instance est une copie séparée du jeu : une version de Minecraft, un char
 
 ## À partir de zéro
 
-1. Appuyez sur **Nouvelle instance** dans la Bibliothèque et choisissez **Créer de zéro**, ou appuyez sur **Ctrl N** n’importe où.
+1. Cliquez sur **Nouvelle instance** dans la Bibliothèque et choisissez **Créer à partir de zéro**, ou appuyez sur **Ctrl N** n’importe où.
 2. Donnez-lui un nom et choisissez une version de Minecraft. Cochez **Afficher les snapshots et les anciennes versions** pour voir plus que les versions stables.
 3. Choisissez un chargeur de mods : Fabric, NeoForge, Forge ou Quilt. Laissez **Vanilla** pour un Minecraft sans mods.
-4. Appuyez sur **Créer**.
+4. Cliquez sur **Créer**.
 
 ![La fenêtre Nouvelle instance, avec un nom, une version de Minecraft, un groupe, une rangée de chargeurs de mods qui commence par Vanilla, une grille d’icônes et un bouton Créer.](create)
 
-Portal télécharge le jeu, et le bon Java pour cette version, la première fois que vous appuyez sur Jouer.
+Portal télécharge le jeu, et le bon Java pour cette version, la première fois que vous cliquez sur Jouer.
 
 ## À partir d’un modpack
 
-Ouvrez **Découvrir**, trouvez un modpack sur Modrinth ou CurseForge, et appuyez sur **Installer**. Portal crée l’instance et la remplit. Vous pouvez continuer à parcourir pendant le téléchargement.
+Ouvrez **Découvrir**, trouvez un modpack sur Modrinth ou CurseForge, et cliquez sur **Installer**. Portal crée l’instance et la remplit. Vous pouvez continuer à parcourir pendant le téléchargement.
 
 Si vous avez plutôt un pack sous forme de fichier ou de lien, voir [Exporter et importer un pack](/help/export-and-import).
 

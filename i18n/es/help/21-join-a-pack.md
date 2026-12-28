@@ -36,4 +36,4 @@ Si el propietario marcó algunos mods como opcionales, puedes desactivarlos en l
 
 ## Salir
 
-Abre la instancia, presiona **Compartido** y luego **Salir del pack**. La instancia se queda en tu biblioteca como una instancia normal, y deja de actualizarse.
+Abre la instancia, presiona **Compartida** y luego **Salir del pack**. La instancia se queda en tu biblioteca como una instancia normal, y deja de actualizarse.

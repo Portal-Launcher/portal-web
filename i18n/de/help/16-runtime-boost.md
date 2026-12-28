@@ -7,7 +7,7 @@ keywords: FPS, Lag, ruckelt, langsam, Ruckler, Leistung, Performance, optimieren
 ---
 Der **Laufzeit-Boost** ist ein Schalter, der aus ist, bis du ihn einschaltest. Ist er an, richtet Portal bei jedem Start des Spiels ein paar Dinge ein und misst, wie lange der Start dauert. Im Log heißt er Portal Runtime.
 
-Portal verspricht keine bestimmte Zahl. Wie viel der Boost bringt, hängt von deinem PC und vom Pack ab, also probier ihn an einer Instanz aus und mach dir selbst ein Bild.
+Portal verspricht keine bestimmte Zahl. Wie viel der Boost bringt, hängt von deinem PC und vom Pack ab, also probiere ihn an einer Instanz aus und mach dir selbst ein Bild.
 
 ## Einschalten
 

@@ -24,7 +24,7 @@ needs: signpath
 <li><code>portallauncher.exe</code>，启动器本身。</li>
 <li><code>PortalUpdate.exe</code>、<code>portallauncher_updater.exe</code> 和 <code>portallauncher_filelink.exe</code>，启动器旁边的辅助程序，负责安装更新和设置文件链接。</li>
 </ul>
-{{^os.windowsOnly}}<p>Mac 和 Linux 的文件不在此列。Mac 应用由构建过程自行签名，没有使用证书，也没有经过 Apple 公证，所以 macOS 会在第一次打开前询问一次。Linux 的 AppImage 没有签名。这两种文件都可以通过版本附带的构建来源证明（build provenance attestation）和校验和，查到是由哪个提交构建的。<a class="link" href="/help/check-your-download">检查你的下载</a></p>
+{{^os.windowsOnly}}<p>Mac 和 Linux 的文件不在此列。Mac 应用由构建过程自行签名，没有使用证书，也没有经过 Apple 公证，所以 macOS 会在第一次打开前询问一次。Linux 的 AppImage 没有签名。这两种文件都可以通过版本附带的构建来源证明（build provenance attestation）和校验和，查到是由哪个提交构建的。<a class="link" href="/help/check-your-download">检查下载的文件</a></p>
 {{/os.windowsOnly}}<p>每个程序的产品名称都写着 Portal Launcher，版本号也和它所属的版本相同。文件送去签名之前，构建流程会检查这两项，只要有一个文件对不上就会停止。</p>
 <p>不是 Portal 制作的文件，会保留原制作者的签名，原本没有签名的就没有。这包括 Qt 和其他随启动器一起提供的库、<a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>、Portal 为每个 Minecraft 版本下载的 Java，以及由 Microsoft 自己签名的 Microsoft Visual C++ 运行库。Portal 从不为 Mod、整合包或 Minecraft 签名。<a class="link" href="/credits">随 Portal 一起提供的所有内容</a></p>
 
@@ -34,7 +34,7 @@ needs: signpath
 <li>GitHub Actions 在 GitHub 自己的机器上，用那个提交构建每一个文件。在个人电脑上构建的东西绝不会拿去签名。</li>
 <li>构建流程直接从 GitHub Actions 把这些文件作为一个签名请求发送给 SignPath。</li>
 <li>我检查这个请求：确认它来自发布版本的构建，对应主分支上的标签，而且是我认得的提交。然后批准或拒绝。每个请求都由我手动逐个批准。</li>
-<li>SignPath 用 SignPath Foundation 的证书为这些文件签名，新版本就带着这些文件发布。每个文件仍附有构建来源证明，所以你可以查到它是由哪个提交构建的。<a class="link" href="/help/check-your-download">检查你的下载</a></li>
+<li>SignPath 用 SignPath Foundation 的证书为这些文件签名，新版本就带着这些文件发布。每个文件仍附有构建来源证明，所以你可以查到它是由哪个提交构建的。<a class="link" href="/help/check-your-download">检查下载的文件</a></li>
 </ol>
 
 <h2 id="team-roles">团队角色</h2>
@@ -55,7 +55,7 @@ needs: signpath
 <p>保存了什么、为什么保存、如何删除，都写在<a class="link" href="/privacy">隐私政策</a>里。上面这些服务也有各自的隐私政策，那个页面里有它们的链接。</p>
 
 <h2 id="removing-portal">移除 Portal</h2>
-<p>Portal 和其他应用一样可以卸载：在 Windows 中打开“设置”，进入“应用”，再进入“已安装的应用”，在 Portal Launcher 旁边选择“卸载”。也可以用安装程序移除。你的世界和实例会留在你的数据文件夹里，直到你把它删除。<a class="link" href="/help/update-or-remove">更新或移除 Portal</a></p>
+<p>Portal 和其他应用一样可以卸载：在 Windows 中打开“设置”，进入“应用”，再进入“已安装的应用”，在 Portal Launcher 旁边选择“卸载”。也可以用安装程序移除。你的世界和实例会留在你的数据文件夹里，直到你把它删除。<a class="link" href="/help/update-or-remove">更新或卸载 Portal</a></p>
 
 <h2 id="report-a-problem">如果发现不对劲</h2>
 <p>如果你发现一个带有 Portal 名字的签名文件，却不是来自这个网站或 Portal 的 <a class="link" href="https://github.com/{{config.repo}}/releases">GitHub 发布页</a>，或者某个签名的 Portal 程序做了这个页面没有说明的事，就告诉我：发邮件到 <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>，或者使用 GitHub 的非公开 <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> 页面。你也可以告诉证书的持有方 <a class="link" href="https://signpath.org">SignPath Foundation</a>。</p>

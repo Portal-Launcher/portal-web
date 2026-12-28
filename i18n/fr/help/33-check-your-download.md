@@ -5,7 +5,7 @@ section: Aide et sécurité
 description: Prouvez que le fichier téléchargé a été compilé à partir du code source public de Portal, et qu’il n’a pas été modifié depuis.
 keywords: est-ce sûr, portal est-il sûr, virus, malware, logiciel malveillant, antivirus, smartscreen, somme de contrôle, checksum, sha256, hash, empreinte, vérifier, attestation, provenance, signature, non signé, signature de code, faux téléchargement, sûr, confiance
 ---
-Vous n’avez à croire personne sur parole quant au contenu de l’installateur de Portal. Chaque version est compilée publiquement par GitHub Actions à partir d’un commit que vous pouvez lire, et chacun de ses fichiers en porte une preuve signée, appelée attestation de provenance de build.
+Vous n’avez à croire personne sur parole quant au contenu de l’installateur de Portal. Chaque version est compilée publiquement par GitHub Actions à partir d’un commit que vous pouvez lire, et chacun de ses fichiers en porte une preuve signée, appelée attestation de provenance de compilation.
 
 Le petit installateur du bouton Télécharger, `{{config.installer.name}}`, n’a pas encore cette attestation. Sa somme de contrôle figure sur la [page de téléchargement](/download), et il vérifie tout ce qu’il récupère avant de l’installer. Si vous voulez cette attestation pour le fichier que vous lancez, prenez l’installateur complet.
 

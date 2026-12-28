@@ -55,4 +55,4 @@ También puedes pegar cualquiera de estos en cualquier parte de Portal.
 
 ## Instancias de otro launcher
 
-Si la instancia sigue dentro de otro launcher en esta PC, no necesitas un archivo. Consulta [Trae tus instancias de otro launcher](/help/move-in).
+Si la instancia sigue dentro de otro launcher en esta PC, no necesitas un archivo. Consulta [Traer tus instancias de otro launcher](/help/move-in).

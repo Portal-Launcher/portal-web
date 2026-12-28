@@ -7,7 +7,7 @@ keywords: 登录, 登不上, 无法登录, 登录失败, 登录未完成, 微软
 ---
 正常情况下怎么登录，见 [Minecraft 账户](/help/minecraft-accounts)。这个页面讲的是出问题的时候。
 
-登录失败时，**设置** 的 **账户** 下会显示 **登录未完成**，下面写着原因。第一次启动时，同样的原因会显示在 **登录没有完成** 下。**重试** 会获取一个新代码。
+登录失败时，**设置** 的 **账户** 下会显示 **登录失败**，下面写着原因。第一次启动时，同样的原因会显示在 **登录没有完成** 下。**重试** 会获取一个新代码。
 
 ## 账户没有 Xbox 档案
 
@@ -15,9 +15,9 @@ keywords: 登录, 登不上, 无法登录, 登录失败, 登录未完成, 微软
 
 ## 儿童账户
 
-原因写着 **此 Microsoft 账户未成年，且未与家庭关联。** 需要一位成年人把这个账户添加到 Microsoft 家庭组里。提示信息会指向 [Minecraft 的帮助页面](https://help.minecraft.net/hc/en-us/articles/4408968616077)，上面有具体步骤。
+原因写着 **此 Microsoft 账户属于未成年人，且没有加入家庭组。** 需要一位成年人把这个账户添加到 Microsoft 家庭组里。提示信息会指向 [Minecraft 的帮助页面](https://help.minecraft.net/hc/en-us/articles/4408968616077)，上面有具体步骤。
 
-如果写的是 **监护人未授予你在线玩游戏的权限**，由那位成年人在 [account.microsoft.com/family](https://account.microsoft.com/family/) 上更改。
+如果写的是 **监护人没有允许你在线游戏**，由那位成年人在 [account.microsoft.com/family](https://account.microsoft.com/family/) 上更改。
 
 ## 账户没有购买游戏
 

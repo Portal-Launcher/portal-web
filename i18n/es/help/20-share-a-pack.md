@@ -19,7 +19,7 @@ Para compartir se usa el servicio de instancias compartidas de Modrinth, así qu
 
 Agrega, quita o actualiza mods como lo harías normalmente. Portal te avisa cuando el pack tiene cambios que tus amigos todavía no tienen.
 
-Presiona **Publicar actualización** en el Resumen de la instancia, o abre **Compartido**, que es lo que dice ahora el botón Compartir, y publícala desde la pestaña **Actualizar**. Puedes escribir una línea sobre lo que cambió. Los miembros pueden leerla, junto con la lista de cambios.
+Presiona **Publicar actualización** en el Resumen de la instancia, o presiona **Compartida**, que es lo que dice ahora el botón Compartir, y publícala desde la pestaña **Actualizar**. Puedes escribir una línea sobre lo que cambió. Los miembros pueden leerla, junto con la lista de cambios.
 
 ![La ventana de un pack compartido en su pestaña Actualizar, con tres cambios desde la versión 14, un cuadro para una nota y un botón Publicar la actualización para 4 miembros.](p-share)
 

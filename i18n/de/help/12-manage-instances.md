@@ -16,7 +16,7 @@ Wähle **Umbenennen** oder **Symbol und Titelbild ändern**. Beide öffnen dasse
 ## Gruppen und Anheften
 
 - **In Gruppe verschieben** setzt die Instanz unter eine Überschrift in der Bibliothek. **Neue Gruppe** im selben Menü legt eine an. Eine Gruppe hat einen Namen, ein Kennzeichen und eine Farbe.
-- **An Seitenleiste anheften** hält die Instanz nur einen Klick entfernt, egal auf welcher Seite du bist. **Von Seitenleiste lösen** nimmt sie wieder weg.
+- **An Seitenleiste anheften** hält die Instanz nur einen Klick entfernt, egal auf welcher Seite du bist. **Nicht mehr an Seitenleiste anheften** nimmt sie wieder weg.
 
 Wenn du eine Gruppe löschst, wird ihr Inhalt nicht gelöscht. Die Instanzen bleiben ohne Gruppe in deiner Bibliothek.
 

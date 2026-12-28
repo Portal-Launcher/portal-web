@@ -11,7 +11,7 @@ Chaque instance a ses propres mondes. Ils sont dans l’onglet **Mondes** de l�
 
 ## Sauvegarder un monde
 
-Appuyez sur **Sauvegarder** sur la carte du monde. Portal fait une copie du monde tel qu’il est maintenant et la garde avec l’instance.
+Cliquez sur **Sauvegarder** sur la carte du monde. Portal fait une copie du monde tel qu’il est maintenant et la garde avec l’instance.
 
 Une sauvegarde est un simple zip du monde : elle peut donc être importée partout où un zip de monde peut l’être. Si le monde n’a pas changé depuis sa dernière sauvegarde, aucune nouvelle copie n’est faite.
 
@@ -29,7 +29,7 @@ Seuls les mondes qui ont changé depuis leur dernière sauvegarde sont copiés. 
 
 1. Ouvrez le menu du monde sur sa carte et choisissez **Restaurer une sauvegarde**.
 2. Choisissez le moment auquel revenir.
-3. Appuyez sur **Restaurer**.
+3. Cliquez sur **Restaurer**.
 
 Le monde tel qu’il est maintenant est d’abord enregistré comme une nouvelle sauvegarde : la restauration peut donc elle-même être annulée.
 
@@ -41,7 +41,7 @@ Pour qu’une instance ouvre toujours le même monde, allez dans son onglet **Pa
 
 ## Importer un monde
 
-Appuyez sur **Importer un monde** et choisissez un `.zip`, ou déposez un dossier de monde ou un `.zip` n’importe où dans l’onglet Mondes.
+Cliquez sur **Importer un monde** et choisissez un `.zip`, ou déposez un dossier de monde ou un `.zip` n’importe où dans l’onglet Mondes.
 
 ## Copier un monde vers une autre instance
 

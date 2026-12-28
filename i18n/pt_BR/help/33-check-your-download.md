@@ -5,7 +5,7 @@ section: Ajuda e segurança
 description: Comprove que o arquivo que você baixou foi gerado a partir do código-fonte público do Portal e não foi alterado depois.
 keywords: é seguro, portal launcher é seguro, vírus, malware, antivírus, smartscreen, checksum, soma de verificação, sha256, hash, verificar, verificar download, attestation, atestado, provenance, procedência, assinatura, sem assinatura, assinatura de código, code signing, download falso, seguro, confiável
 ---
-Você não precisa acreditar na palavra de ninguém sobre o que tem no instalador do Portal. Cada versão é gerada em público pelo GitHub Actions a partir de um commit que você pode ler, e cada arquivo dela leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation).
+Você não precisa acreditar na palavra de ninguém sobre o que tem no instalador do Portal. Cada versão é gerada em público pelo GitHub Actions a partir de um commit que você pode ler, e cada arquivo dela leva um registro assinado disso, chamado atestado de procedência da build (build provenance attestation).
 
 O instalador pequeno do botão de download, `{{config.installer.name}}`, ainda não tem esse registro. O checksum dele está na [página de download](/download), e ele confere tudo o que baixa antes de instalar. Se você quer o registro para o arquivo que vai rodar, pegue o instalador completo.
 

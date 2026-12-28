@@ -11,11 +11,11 @@ Pour trouver quelqu’un, ouvrez la recherche et tapez son pseudo Minecraft. Tou
 
 Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs et les premières fois, et **Avis**. Les onglets vides ne sont pas affichés. Sur ce site, les heures et les premières fois ont leur propre onglet : **Statistiques**.
 
-Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses boutons et copiez le lien. Pour l’ouvrir, il faut d’abord se connecter, et on n’y voit que ce que vous montrez. Sur ce site, appuyez sur **Partager**.
+Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses boutons et copiez le lien. Pour l’ouvrir, il faut d’abord se connecter, et on n’y voit que ce que vous montrez. Sur ce site, cliquez sur **Partager**.
 
 ## Dire qui vous êtes
 
-Appuyez sur **Modifier le profil**, dans Portal ou sur [la page de votre compte](/account#edit). Vous pouvez ajouter :
+Cliquez sur **Modifier le profil**, dans Portal ou sur [la page de votre compte](/account#edit). Vous pouvez ajouter :
 
 - un surnom et vos pronoms. Votre pseudo Minecraft est toujours affiché au-dessus
 - une description, de 300 caractères au plus
@@ -29,7 +29,7 @@ Rien de tout cela n’est obligatoire, et ce que vous laissez vide n’est pas s
 
 Un lien sur un profil mène toujours à un compte auquel son propriétaire s’est connecté : personne ne peut donc faire passer la chaîne d’un autre pour la sienne. Il n’y a rien à taper.
 
-Sous **Modifier le profil**, appuyez sur **Connecter** à côté d’un site. Il s’ouvre dans votre navigateur. Connectez-vous là-bas, vérifiez que c’est le bon compte, et il est sur votre profil. Discord peut en apporter d’autres : les comptes YouTube, Twitch, TikTok, X et autres que vous y avez reliés et que Discord a vérifiés. Sur ce site, vous les associez dans **Paramètres**, sous **Comptes connectés**.
+Sous **Modifier le profil**, cliquez sur **Connecter** à côté d’un site. Il s’ouvre dans votre navigateur. Connectez-vous là-bas, vérifiez que c’est le bon compte, et il est sur votre profil. Discord peut en apporter d’autres : les comptes YouTube, Twitch, TikTok, X et autres que vous y avez reliés et que Discord a vérifiés. Sur ce site, vous les associez dans **Paramètres**, sous **Comptes connectés**.
 
 - Faites glisser les comptes pour les mettre dans l’ordre, ou utilisez les flèches du clavier.
 - Désactivez-en un pour le garder connecté sans l’afficher.
@@ -62,7 +62,7 @@ Avec une manette que Portal ne sait pas lire, une longue période sans action ne
 
 ## Badges
 
-Les badges montrent par exemple que vous êtes arrivé tôt, que vous faites des mods ou que vous avez trouvé un bug. Seul Portal peut les donner. Appuyez sur **Badges** sur votre propre page pour choisir les cinq qui s’affichent et voir tous les autres.
+Les badges montrent par exemple que vous êtes arrivé tôt, que vous faites des mods ou que vous avez trouvé un bug. Seul Portal peut les donner. Cliquez sur **Badges** sur votre propre page pour choisir les cinq qui s’affichent et voir tous les autres.
 
 [Tous les badges, et comment les obtenir](/help/badges)
 
@@ -70,7 +70,7 @@ Les badges montrent par exemple que vous êtes arrivé tôt, que vous faites des
 
 ## Skins
 
-La **Garde-robe** d’un profil montre les skins avec lesquels la personne a été vue, chacun avec ses dates. Appuyez sur l’un d’eux pour le voir sur le personnage. Sur le profil de quelqu’un d’autre, dans Portal, vous pouvez alors :
+La **Garde-robe** d’un profil montre les skins avec lesquels la personne a été vue, chacun avec ses dates. Cliquez sur l’un d’eux pour le voir sur le personnage. Sur le profil de quelqu’un d’autre, dans Portal, vous pouvez alors :
 
 - **Le porter**, ce qui change le skin de votre compte Minecraft. Celui que vous aviez reste dans votre garde-robe
 - **Enregistrer** une copie dans [votre propre garde-robe](/help/wardrobe)
@@ -101,11 +101,11 @@ Votre ID Portal est le numéro qui figure dans l’adresse de votre profil, par 
 
 **Suivre** sert pour les personnes qui ne sont pas vos amis. Vous voyez ce qu’elles ont rendu public, comme leurs avis, et rien de plus. Vous pouvez suivre n’importe qui ; si la personne ne montre rien, il n’y a rien à voir tant que cela ne change pas. Chacun peut voir qui le suit et peut retirer n’importe qui.
 
-Chaque profil montre combien d’abonnés a la personne, même un profil que vous ne pouvez pas voir. Il ne dit pas qui elle suit. Appuyez sur un nombre pour voir de qui il s’agit, si ce joueur le permet. **Abonnés**, sous **Qui voit votre profil** dans les paramètres, décide de qui voit les vôtres. **Suivi** décide si vous apparaissez dans la liste d’abonnés des personnes que vous suivez. **Amis** décide à la fois de qui voit vos amis et de qui voit combien vous en avez. Une personne qui garde une liste privée n’est pas nommée non plus dans les listes des autres.
+Chaque profil montre combien d’abonnés a la personne, même un profil que vous ne pouvez pas voir. Il ne dit pas qui elle suit. Cliquez sur un nombre pour voir de qui il s’agit, si ce joueur le permet. **Abonnés**, sous **Qui voit votre profil** dans les paramètres, décide de qui voit les vôtres. **Suivi** décide si vous apparaissez dans la liste d’abonnés des personnes que vous suivez. **Amis** décide à la fois de qui voit vos amis et de qui voit combien vous en avez. Une personne qui garde une liste privée n’est pas nommée non plus dans les listes des autres.
 
 ## Comparer
 
-Appuyez sur **Comparer** sur le profil d’un ami. Vous voyez côte à côte les statistiques que vous montrez tous les deux : heures, blocs, distances, monstres, premières fois et plus encore. Passez la souris sur l’une d’elles pour la voir en plus grand.
+Cliquez sur **Comparer** sur le profil d’un ami. Vous voyez côte à côte les statistiques que vous montrez tous les deux : heures, blocs, distances, monstres, premières fois et plus encore. Passez la souris sur l’une d’elles pour la voir en plus grand.
 
 - **Par heure** rend la comparaison juste quand l’un de vous a joué bien plus longtemps. Le calcul se base sur les heures dans vos propres mondes, car les serveurs gardent leurs chiffres pour eux.
 - Si vous jouez tous les deux au même pack, choisissez-le en haut pour ne comparer que ce pack.

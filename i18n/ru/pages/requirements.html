@@ -7,7 +7,7 @@ css: pages
 ---
 <div class="wrap page-head">
 <h1 class="display display--m">Что нужно для работы Portal</h1>
-<p class="lead">Portal Launcher работает на {{os.names}}, на любом 64-битном компьютере, который тянет Minecraft: Java Edition. Нужны интернет и аккаунт Microsoft, на которой куплена игра. Java скачает сам Portal.</p>
+<p class="lead">Portal Launcher работает на {{os.names}}, на любом 64-битном компьютере, который тянет Minecraft: Java Edition. Нужны интернет и аккаунт Microsoft, на котором куплена игра. Java скачает сам Portal.</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>Коротко</h2>
@@ -23,11 +23,11 @@ css: pages
 <tr><td>Память</td><td>Portal выбирает начальный объём для игры исходя из того, сколько памяти у вашего компьютера. Подробнее ниже.</td></tr>
 <tr><td>Графика</td><td>Лаунчеру ничего дополнительно не нужно. На Windows его окно рисуется через Direct3D 11, который входит в Windows{{#release.dmg}}, а на Mac — через Metal{{/release.dmg}}.</td></tr>
 <tr><td>Интернет</td><td>Чтобы войти и скачать игру, Java и моды.</td></tr>
-<tr><td>Аккаунт</td><td>Аккаунт Microsoft, на которой куплена Minecraft: Java Edition.</td></tr>
+<tr><td>Аккаунт</td><td>Аккаунт Microsoft, на котором куплена Minecraft: Java Edition.</td></tr>
 </tbody></table></div>
 
 <h2 id="windows">Windows</h2>
-<p>Portal сделан для Windows 10 и Windows 11 на 64-битных процессорах Intel и AMD. Более старые версии Windows не поддерживаются.{{#os.windowsOnly}} Portal для Mac и Linux пока нет: обе версии скоро вернутся. <a class="link" href="/faq#mac-linux">Чем пользоваться до тех пор</a>{{/os.windowsOnly}}</p>
+<p>Portal сделан для Windows 10 и Windows 11 на 64-битных процессорах Intel и AMD. Более старые версии Windows не поддерживаются.{{#os.windowsOnly}} Portal для Mac и Linux пока нет: обе версии ещё вернутся. <a class="link" href="/faq#mac-linux">Чем пользоваться до тех пор</a>{{/os.windowsOnly}}</p>
 <p>Установщик ставит Portal в вашу собственную папку пользователя, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, поэтому самому Portal права администратора не нужны. <a class="link" href="/help/install">Установка Portal</a></p>
 <p>Ещё Portal нужна среда выполнения Visual C++ от Microsoft, которой пользуются многие программы для Windows. Установщик скачивает её у Microsoft и запускает, если вы не снимете флажок <strong>Visual Studio Runtime</strong>. Эта часть — собственный установщик Microsoft, и он может запросить права администратора. Zip-архив её не скачивает: если при запуске Portal из zip-архива Windows сообщает, что не хватает файла вроде <code>vcruntime140.dll</code>, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">скачайте среду выполнения у Microsoft</a>.</p>
 
@@ -36,15 +36,15 @@ css: pages
 <p>Ваши экземпляры и миры хранятся в <code>~/Library/Application Support/PortalLauncher</code>.</p>
 
 {{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
-<p>Portal для Linux — это AppImage для 64-битных компьютеров x86. Он несёт свои библиотеки с собой, поэтому работает на большинстве дистрибутивов и на Steam Deck в режиме рабочего стола. Ему нужен рабочий стол на X11 или Wayland. <a class="link" href="/help/install#on-linux">Установка Portal на Linux</a></p>
+<p>Portal для Linux — это AppImage для 64-битных компьютеров x86. Все нужные библиотеки уже внутри, поэтому он работает на большинстве дистрибутивов и на Steam Deck в режиме рабочего стола. Ему нужен рабочий стол на X11 или Wayland. <a class="link" href="/help/install#on-linux">Установка Portal на Linux</a></p>
 <p>Ваши экземпляры и миры хранятся в <code>~/.local/share/PortalLauncher</code>.</p>
 
 {{/release.appimage}}<h2 id="disk">Место на диске</h2>
-<p>Установщик весит {{release.setupSize}}. Minecraft, Java и ваши моды добавляются сверху и скачиваются, когда они впервые понадобятся экземпляру. На Windows ваши экземпляры и миры хранятся в <code>%APPDATA%\PortalLauncher</code>.</p>
+<p>Установщик весит {{release.setupSize}}. Minecraft, Java и ваши моды займут место дополнительно: они скачиваются, когда впервые понадобятся экземпляру. На Windows ваши экземпляры и миры хранятся в <code>%APPDATA%\PortalLauncher</code>.</p>
 <p>Portal хранит одну копию каждого файла мода, сколько бы экземпляров им ни пользовалось, так что десять сборок с одним и тем же модом занимают место одной. <a class="link" href="/help/disk-space">Место на диске</a></p>
 
 <h2 id="java">Java</h2>
-<p>Java вы не устанавливаете. Разным версиям Minecraft нужны разные версии Java, и Portal скачивает нужную, когда вы впервые играете в экземпляр, которому она нужна. Если вы предпочитаете следить за Java сами, об этом спросят при первом запуске, а позже это можно изменить в Настройках.</p>
+<p>Устанавливать Java не нужно. Разным версиям Minecraft нужны разные версии Java, и Portal скачивает нужную, когда вы впервые играете в экземпляр, которому она нужна. Если вы хотите управлять Java сами, это можно выбрать при первом запуске, а позже изменить в Настройках.</p>
 
 <h2 id="memory">Память</h2>
 <p>При первом запуске Portal смотрит, сколько памяти у вашего компьютера, и решает, сколько может использовать игра: 3 ГБ на компьютере с 8 или 16 ГБ и 6 ГБ на компьютере с 32 ГБ. Он никогда не выбирает больше трёх четвертей того, что есть у компьютера, и показывает вам это число, чтобы вы могли его изменить. Большим сборкам нужно больше: поднимите его до 6 или 8 ГБ, но примерно не выше половины памяти компьютера. <a class="link" href="/allocate-more-ram-to-minecraft">Сколько памяти дать</a></p>
@@ -58,6 +58,6 @@ css: pages
 <p>Подключение нужно, чтобы войти и скачать игру, Java, моды и обновления. Если вы уже вошли и экземпляр скачан, он запустится и тогда, когда до Microsoft не достучаться, — в автономном режиме. <a class="link" href="/help/what-is-sent">Что Portal отправляет и кому</a></p>
 
 <h2 id="account">Аккаунт Minecraft</h2>
-<p>Нужна аккаунт Microsoft, на которой куплена Minecraft: Java Edition. Вы входите на собственной странице Microsoft в браузере, и Portal никогда не видит ваш пароль. Portal не продаёт игру и не запустит полную версию для аккаунта, на которой она не куплена. <a class="link" href="/faq#own-minecraft">Подробнее об аккаунтах</a></p>
-<p>{{^accounts}}Бесплатный аккаунт Modrinth нужна, только чтобы делиться сборками и пользоваться списком друзей.{{/accounts}}{{#accounts}}Бесплатный аккаунт Modrinth нужна, только чтобы делиться сборками. Аккаунт Portal тоже необязательна.{{/accounts}} <a class="link" href="/faq#modrinth-account">Нужна ли она мне?</a></p>
+<p>Нужен аккаунт Microsoft, на котором куплена Minecraft: Java Edition. Вы входите на странице самой Microsoft в браузере, и Portal никогда не видит ваш пароль. Portal не продаёт игру и не запустит полную версию для аккаунта, на котором она не куплена. <a class="link" href="/faq#own-minecraft">Подробнее об аккаунтах</a></p>
+<p>{{^accounts}}Бесплатный аккаунт Modrinth нужен, только чтобы делиться сборками и пользоваться списком друзей.{{/accounts}}{{#accounts}}Бесплатный аккаунт Modrinth нужен, только чтобы делиться сборками. Аккаунт Portal тоже необязателен.{{/accounts}} <a class="link" href="/faq#modrinth-account">Нужен ли он мне?</a></p>
 </div></div>

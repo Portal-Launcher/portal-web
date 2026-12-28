@@ -26,7 +26,7 @@ Você não precisa se candidatar a estas. É a equipe do Portal que as dá.
 | ![Girar a insígnia Testes](badge:tester) | Testes | Testa versões antecipadas do Portal. | Ajude a testar o Portal. Com esta insígnia, você pode escolher [versões antecipadas](/help/beta-channel) nas Configurações. |
 | ![Girar a insígnia Curadoria](badge:guide) | Curadoria | Cria coleções para o Descobrir. | A equipe do Portal escolhe quem recebe. Com esta insígnia, você pode [criar coleções](/help/discover#make-collections). |
 | ![Girar a insígnia Tradução](badge:words) | Tradução | Ajudou a traduzir o Portal. | Traduza o Portal ou melhore uma tradução. |
-| ![Girar a insígnia Chave-mestra](badge:lock) | Chave-mestra | Encontrou um problema de segurança e o relatou de forma privada. | Encontre um problema de segurança no Portal e [relate-o só à equipe do Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
+| ![Girar a insígnia Chave-mestra](badge:lock) | Chave-mestra | Encontrou um problema de segurança e o relatou em particular. | Encontre um problema de segurança no Portal e [relate-o só à equipe do Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 
 ## Só para a equipe do Portal
 

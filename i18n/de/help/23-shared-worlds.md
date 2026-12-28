@@ -46,8 +46,8 @@ Freunde, die hosten dürfen, können ihr eigenes Google Drive verbinden. Der neu
 Um einer Welt beizutreten, brauchst du nie Google Drive.
 
 - **Portal sieht nur seine eigenen Dateien.** Es bekommt einen eigenen Ordner, und der Rest deines Drive bleibt ihm verschlossen.
-- **Es braucht deinen Speicherplatz.** Eine Welt braucht einmal ihre volle Größe. Danach kommt mit jedem Spielstand dazu, was sich geändert hat. Portal lässt immer 2 GB frei.
-- **Die Welten werden verschlüsselt**, bevor sie deinen PC verlassen. Nur Freunde, die die Welt hosten dürfen, können sie öffnen. Portals Server können es nicht. Google könnte es, weil der Schlüssel auch in deinem Drive liegt.
+- **Es nutzt deinen Speicherplatz.** Eine Welt braucht einmal ihre volle Größe. Danach kommt mit jedem Spielstand dazu, was sich geändert hat. Portal lässt immer 2 GB frei.
+- **Die Welten sind verschlüsselt**, noch bevor sie deinen PC verlassen. Nur Freunde, die die Welt hosten dürfen, können sie öffnen. Portals Server können es nicht. Google könnte es, weil der Schlüssel auch in deinem Drive liegt.
 - **Was Freunde vielleicht sehen.** Sie holen die Welt aus deinem Drive und sehen deshalb vielleicht den Namen, das Bild und eventuell auch die E-Mail-Adresse deines Google-Kontos.
 
 Ist dein Drive voll oder endet die Verbindung, kannst du weiterspielen. Deine Freunde bekommen deinen neuesten Spielstand dann nur, während dein PC an ist, und Portal sagt dir das.

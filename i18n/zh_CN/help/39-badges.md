@@ -22,10 +22,10 @@ needs: accounts
 | 徽章 | 名称 | 代表什么 | 怎样获得 |
 | --- | --- | --- | --- |
 | ![转动“贡献者”徽章](badge:maker) | 贡献者 | 为 Portal 贡献了代码、美术或文字。 | 做出被 Portal 采用的内容。Portal 的代码[对所有人开放](https://github.com/Portal-Launcher/PortalLauncher)。 |
-| ![转动“Bug 猎人”徽章](badge:bugs) | Bug 猎人 | 发现了 Bug，并帮助修复了它。 | 报告 Bug 并帮助修复它。[报告一个](https://github.com/Portal-Launcher/PortalLauncher/issues) |
+| ![转动“Bug 猎人”徽章](badge:bugs) | Bug 猎人 | 发现了 Bug，并协助修复。 | 报告 Bug 并协助修复。[报告一个](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![转动“测试员”徽章](badge:tester) | 测试员 | 测试 Portal 的抢先版本。 | 帮忙测试 Portal。有了这枚徽章，你可以在设置里选择[抢先版本](/help/beta-channel)。 |
 | ![转动“鉴赏家”徽章](badge:guide) | 鉴赏家 | 为“发现”制作合集。 | 由 Portal 团队决定颁给谁。有了这枚徽章，你可以[制作合集](/help/discover#make-collections)。 |
-| ![转动“译者”徽章](badge:words) | 译者 | 帮助翻译了 Portal。 | 翻译 Portal，或改进已有的翻译。 |
+| ![转动“译者”徽章](badge:words) | 译者 | 参与了 Portal 的翻译。 | 翻译 Portal，或改进已有的翻译。 |
 | ![转动“锁匠”徽章](badge:lock) | 锁匠 | 发现了安全问题并私下报告。 | 发现 Portal 的安全问题，并且[只报告给 Portal 团队](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new)。 |
 
 ## 只属于 Portal 团队

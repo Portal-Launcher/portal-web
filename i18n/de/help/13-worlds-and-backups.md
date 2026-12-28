@@ -21,7 +21,7 @@ Portal kann das für dich übernehmen. Das ist aus, bis du es einschaltest, und 
 
 1. Öffne die Instanz und geh zu ihrem Tab **Einstellungen**.
 2. Schalte unter **Weltsicherungen** die Option **Welten vor jedem Start sichern** ein.
-3. Stelle **Aufzubewahrende Sicherungen** auf 3, 5, 10 oder 20.
+3. Stelle **Anzahl der Sicherungen** auf 3, 5, 10 oder 20.
 
 Kopiert werden nur Welten, die sich seit ihrer letzten Sicherung verändert haben. Die Zahl gilt pro Welt. Ältere Sicherungen werden gelöscht, um Platz zu schaffen, außer denen, die du selbst mit **Sichern** gemacht hast.
 

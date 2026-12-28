@@ -12,7 +12,7 @@ Les badges montrent ce que quelqu’un a fait. On ne peut ni les acheter, ni les
 | Badge | Nom | À quoi il correspond | Comment l’obtenir |
 | --- | --- | --- | --- |
 | ![Faire tourner le badge Soutien de la première heure](badge:early) | Soutien de la première heure | L’un des premiers joueurs sur Portal. | Rejoignez Portal tant qu’il est nouveau. Une fois cette période passée, aucun nouveau venu ne pourra l’obtenir, et cette page le dira. |
-| ![Faire tourner le badge Créateur](badge:creator) | Créateur | Crée des mods ou des packs pour les autres joueurs. | Ayez sur Modrinth un mod ou un pack à plus de 10 000 téléchargements, et associez ce compte Modrinth à Portal. Ouvrez ensuite vos badges et appuyez sur le bouton à côté de Créateur. |
+| ![Faire tourner le badge Créateur](badge:creator) | Créateur | Crée des mods ou des packs pour les autres joueurs. | Ayez sur Modrinth un mod ou un pack à plus de 10 000 téléchargements, et associez ce compte Modrinth à Portal. Ouvrez ensuite vos badges et cliquez sur le bouton à côté de Créateur. |
 | ![Faire tourner le badge Noël](badge:christmas) | Noël | A ouvert Portal le jour de Noël. | Ouvrez Portal le 25 décembre, à l’heure de New York. C’est possible chaque année. |
 
 ## Donnés par l’équipe de Portal
@@ -23,7 +23,7 @@ Vous n’avez pas besoin de les demander. C’est l’équipe de Portal qui les 
 | --- | --- | --- | --- |
 | ![Faire tourner le badge Contributeur](badge:maker) | Contributeur | A apporté du code, des visuels ou des textes à Portal. | Créez quelque chose qui est intégré à Portal. Son code est [ouvert à tout le monde](https://github.com/Portal-Launcher/PortalLauncher). |
 | ![Faire tourner le badge Chasseur de bugs](badge:bugs) | Chasseur de bugs | A trouvé un bug et aidé à le corriger. | Signalez un bug et aidez à le corriger. [En signaler un](https://github.com/Portal-Launcher/PortalLauncher/issues) |
-| ![Faire tourner le badge Testeur](badge:tester) | Testeur | Teste les versions anticipées de Portal. | Aidez à tester Portal. Avec ce badge, vous pouvez choisir des [versions anticipées](/help/beta-channel) dans les Paramètres. |
+| ![Faire tourner le badge Testeur](badge:tester) | Testeur | Teste les versions de test de Portal. | Aidez à tester Portal. Avec ce badge, vous pouvez choisir des [versions de test](/help/beta-channel) dans les Paramètres. |
 | ![Faire tourner le badge Curateur](badge:guide) | Curateur | Crée des collections pour Découvrir. | L’équipe de Portal choisit qui le reçoit. Avec ce badge, vous pouvez [créer des collections](/help/discover#make-collections). |
 | ![Faire tourner le badge Traducteur](badge:words) | Traducteur | A aidé à traduire Portal. | Traduisez Portal, ou améliorez une traduction. |
 | ![Faire tourner le badge Serrurier](badge:lock) | Serrurier | A trouvé un problème de sécurité et l’a signalé en privé. | Trouvez un problème de sécurité dans Portal, et [signalez-le uniquement à l’équipe de Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
@@ -38,7 +38,7 @@ Si quelqu’un dit faire partie de l’équipe de Portal et n’a pas ce badge, 
 
 ## Choisir ceux qui s’affichent
 
-Ouvrez votre profil et appuyez sur **Badges**. Vous pouvez en afficher cinq, dans l’ordre qui vous plaît, et les faire glisser pour le changer. Le badge de l’équipe s’ajoute à ces cinq.
+Ouvrez votre profil et cliquez sur **Badges**. Vous pouvez en afficher cinq, dans l’ordre qui vous plaît, et les faire glisser pour le changer. Le badge de l’équipe s’ajoute à ces cinq.
 
 La même fenêtre liste tous les badges qui existent, avec la façon de les obtenir. Quand vous en recevez un nouveau, Portal ne le dit qu’à vous. Il apparaît sur votre profil une fois que vous l’y avez mis.
 

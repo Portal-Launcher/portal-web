@@ -61,9 +61,9 @@ O Portal guarda suas instâncias e configurações em `%APPDATA%\PortalLauncher`
 
 O atualizador dessas versões não consegue instalar a 2.0.2 ou mais nova. Baixe o instalador e rode-o uma vez. Veja [Instalar o Portal](/help/install).
 
-## Encontrar o registro do próprio launcher
+## Encontrar o log do próprio launcher
 
-O Portal escreve um registro próprio cada vez que abre. Ele é separado do registro do jogo.
+O Portal escreve um log próprio cada vez que abre. Ele é separado do log do jogo.
 
 ```
 %APPDATA%\PortalLauncher\logs\PortalLauncher-0.log

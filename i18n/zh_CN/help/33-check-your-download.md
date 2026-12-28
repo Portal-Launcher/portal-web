@@ -1,5 +1,5 @@
 source: 003ba861
-title: 检查你的下载
+title: 检查下载的文件
 seo: 确认你下载的 Portal Launcher 是真的
 section: 帮助与安全
 description: 证明你下载的文件是用 Portal 公开的源代码构建的，而且之后没有被改动过。

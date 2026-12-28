@@ -11,14 +11,14 @@ Une instance peut être enregistrée en un seul fichier, et un fichier de pack p
 
 1. Ouvrez l’instance, ouvrez le menu à trois points près du bouton **Jouer**, et choisissez **Exporter**. Ou faites un clic droit sur l’instance dans la Bibliothèque et choisissez **Exporter**.
 2. Choisissez le type de fichier.
-3. Appuyez sur **Choisir l’emplacement**.
+3. Cliquez sur **Choisir l’emplacement**.
 4. Quand c’est terminé, **Afficher dans le dossier** ouvre le dossier où se trouve le fichier.
 
 | Type | Ce que c’est |
 |---|---|
 | **Instance complète** | Une copie de toute l’instance en un seul fichier. Portal, Prism Launcher et MultiMC peuvent l’importer. Choisissez-la pour passer à un autre PC ou pour garder une sauvegarde. |
-| **Modpack de Modrinth** | Un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir. Les mods de Modrinth y sont listés sous forme de liens, et tout le reste est inclus dans le fichier. |
-| **Modpack de CurseForge** | Un zip au format de pack de CurseForge. Les mods de CurseForge y sont listés sous forme de liens, et tout le reste est inclus dans le fichier. |
+| **Pack Modrinth** | Un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir. Les mods de Modrinth y sont listés sous forme de liens, et tout le reste est inclus dans le fichier. |
+| **Pack CurseForge** | Un zip au format de pack de CurseForge. Les mods de CurseForge y sont listés sous forme de liens, et tout le reste est inclus dans le fichier. |
 
 Pour un pack Modrinth ou CurseForge, vous pouvez remplir un **Nom du pack**, une **Version**, un **Résumé** et un **Auteur**.
 
@@ -36,10 +36,10 @@ Les journaux, les rapports de plantage et les caches sont toujours laissés de c
 
 ## Importer un fichier de pack
 
-1. Appuyez sur **Nouvelle instance** dans la Bibliothèque, ou sur **Ctrl N**.
+1. Cliquez sur **Nouvelle instance** dans la Bibliothèque, ou appuyez sur **Ctrl N**.
 2. Ouvrez **Avancé**.
 3. Sous **Partir de**, choisissez **Un fichier**.
-4. Appuyez sur **Choisir un fichier** et sélectionnez-le. Portal accepte un `.mrpack`, un zip CurseForge ou une instance exportée.
+4. Cliquez sur **Choisir un fichier** et sélectionnez-le. Portal accepte un `.mrpack`, un zip CurseForge ou une instance exportée.
 
 Vous pouvez aussi déposer le fichier n’importe où sur la fenêtre de Portal.
 
@@ -55,4 +55,4 @@ Coller l’un de ces éléments n’importe où dans Portal fonctionne aussi.
 
 ## Les instances d’un autre launcher
 
-Si l’instance est encore dans un autre launcher sur ce PC, vous n’avez pas besoin de fichier. Voir [Venir d’un autre launcher](/help/move-in).
+Si l’instance est encore dans un autre launcher sur ce PC, vous n’avez pas besoin de fichier. Voir [Passer d’un autre launcher à Portal](/help/move-in).

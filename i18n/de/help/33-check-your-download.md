@@ -7,7 +7,7 @@ keywords: ist es sicher, ist Portal sicher, Virus, Malware, Antivirus, SmartScre
 ---
 Du musst niemandem einfach glauben, was in Portals Installer steckt. Jede Version wird öffentlich von GitHub Actions aus einem Commit gebaut, den du lesen kannst, und jede Datei darin trägt einen signierten Nachweis darüber, eine sogenannte Build Provenance Attestation.
 
-Der kleine Installer hinter der Download-Schaltfläche, `{{config.installer.name}}`, hat noch keinen solchen Nachweis. Seine Prüfsumme steht auf der [Download-Seite](/download), und er prüft alles, was er holt, bevor er es installiert. Willst du den Nachweis für die Datei, die du ausführst, nimm den vollständigen Installer.
+Der kleine Installer hinter der Download-Schaltfläche, `{{config.installer.name}}`, hat noch keinen solchen Nachweis. Seine Prüfsumme steht auf der [Downloadseite](/download), und er prüft alles, was er holt, bevor er es installiert. Willst du den Nachweis für die Datei, die du ausführst, nimm den vollständigen Installer.
 
 ## Mit der GitHub CLI
 
@@ -21,7 +21,7 @@ Sie antwortet mit dem Commit und dem Workflow, die die Datei gebaut haben, oder 
 
 ## Mit einer Prüfsumme
 
-GitHub nennt für jede Datei auf der [Release-Seite]({{release.url}}) eine SHA-256-Prüfsumme, und die der beiden Installer stehen auf der [Download-Seite](/download). In PowerShell, mit dem Namen der Datei, die du hast:
+GitHub nennt für jede Datei auf der [Release-Seite]({{release.url}}) eine SHA-256-Prüfsumme, und die der beiden Installer stehen auf der [Downloadseite](/download). In PowerShell, mit dem Namen der Datei, die du hast:
 
 ```
 Get-FileHash {{config.installer.name}}

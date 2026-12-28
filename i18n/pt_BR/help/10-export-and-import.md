@@ -20,7 +20,7 @@ Uma instância pode ser salva como um único arquivo, e um arquivo de pack pode 
 | **Pack do Modrinth** | Um arquivo `.mrpack` que o Modrinth e outros launchers conseguem abrir. Os mods do Modrinth entram como links, e todo o resto vai dentro do arquivo. |
 | **Pack do CurseForge** | Um zip no formato de pack do CurseForge. Os mods do CurseForge entram como links, e todo o resto vai dentro do arquivo. |
 
-Num pack do Modrinth ou do CurseForge, você pode preencher **Nome do pack**, **Versão**, **Sumário** e **Autor**.
+Num pack do Modrinth ou do CurseForge, você pode preencher **Nome do pack**, **Versão**, **Resumo** e **Autor**.
 
 ## O que vai junto
 
@@ -30,7 +30,7 @@ Na própria página da instância, **Incluir também** tem três caixas:
 - **Capturas de tela**
 - **Seus ajustes do jogo e a lista de servidores**
 
-Registros, relatórios de falha e caches ficam sempre de fora.
+Logs, relatórios de falha e caches ficam sempre de fora.
 
 > Um arquivo de pack com os seus mundos dentro pode ficar grande, e quem receber o arquivo leva os seus mundos também. Deixe **Mundos e os backups deles** desmarcado quando só quiser enviar os mods.
 
@@ -38,7 +38,7 @@ Registros, relatórios de falha e caches ficam sempre de fora.
 
 1. Clique em **Nova instância** na Biblioteca, ou **Ctrl N**.
 2. Abra **Avançado**.
-3. Em **Começar de**, escolha **Um arquivo**.
+3. Em **Criar a partir de**, escolha **Um arquivo**.
 4. Clique em **Escolher arquivo** e escolha o arquivo. O Portal aceita um `.mrpack`, um zip do CurseForge ou uma instância exportada.
 
 Você também pode soltar o arquivo em qualquer lugar da janela do Portal.

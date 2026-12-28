@@ -6,8 +6,8 @@ published: 2026-12-18
 ld: faq app
 js: compare
 keywords: curseforge или modrinth, prism launcher или modrinth app, сравнение лаунчеров майнкрафт, какой лаунчер майнкрафт выбрать, modrinth или prism, лаунчер для модов сравнение, gdlauncher или, curseforge vs modrinth, prism launcher vs curseforge, minecraft launcher comparison
-description: CurseForge, Modrinth, Prism и Portal: лаунчеры Minecraft рядом. Цена, реклама, источники модов, друзья, общие сборки, системы и открытый исходный код.
-lead: Приложение CurseForge и Modrinth App устанавливают каждый из своего каталога и показывают рекламу. Prism, GDLauncher и Portal устанавливают из обоих. А Portal ещё и держит сборки одинаковыми у друзей и пускает их в ваш мир — бесплатно и без рекламы.
+description: CurseForge, Modrinth, Prism и Portal: сравнение лаунчеров Minecraft. Цена, реклама, источники модов, друзья, общие сборки, системы и открытый исходный код.
+lead: Приложение CurseForge и Modrinth App работают только со своим каталогом и показывают рекламу. Prism, GDLauncher и Portal ставят моды из обоих. А с Portal ещё и сборка у друзей всегда такая же, как у вас, и они могут зайти в ваш мир — бесплатно и без рекламы.
 group: choose
 order: 4
 card: CurseForge, Modrinth, Prism или Portal
@@ -19,20 +19,20 @@ end: Посмотрите сами.
 next: best-minecraft-launcher portal-vs-modrinth-app portal-vs-prism-launcher
 ---
 <div class="wrap cmp">
-<h2 class="sr" id="table">Шесть лаунчеров Minecraft рядом</h2>
+<h2 class="sr" id="table">Сравнение шести лаунчеров Minecraft</h2>
 <p class="cmp__pick" hidden><label for="rival">Сравнить Portal с</label><select id="rival"></select></p>
 <div class="compare compare--full" role="region" aria-label="Лаунчеры рядом" tabindex="0"><table>
 <thead><tr><th scope="col"><span class="sr">Что</span></th><th scope="col" class="compare__us">Portal Launcher</th><th scope="col">Приложение CurseForge</th><th scope="col">Modrinth App</th><th scope="col">Prism Launcher</th><th scope="col">GDLauncher</th><th scope="col">Minecraft Launcher</th></tr></thead>
 <tbody>
-<tr><th scope="row">Цена</th><td>Бесплатно</td><td>Бесплатно</td><td>Бесплатно</td><td>Бесплатно</td><td>Бесплатно</td><td>Входит в игру</td></tr>
+<tr><th scope="row">Цена</th><td>Бесплатно</td><td>Бесплатно</td><td>Бесплатно</td><td>Бесплатно</td><td>Бесплатно</td><td>Идёт вместе с игрой</td></tr>
 <tr><th scope="row">Реклама</th><td>Нет</td><td>Есть, или Premium за 2,99 $ в месяц</td><td>Есть, или Modrinth+ за 4,99 $ в месяц</td><td>Нет</td><td>Один баннер</td><td>Нет</td></tr>
-<tr><th scope="row">Откуда моды и сборки</th><td>Modrinth и CurseForge</td><td>CurseForge</td><td>Modrinth</td><td>Modrinth и CurseForge</td><td>Modrinth и CurseForge</td><td>Ничего встроенного</td></tr>
+<tr><th scope="row">Откуда моды и сборки</th><td>Modrinth и CurseForge</td><td>CurseForge</td><td>Modrinth</td><td>Modrinth и CurseForge</td><td>Modrinth и CurseForge</td><td>Встроенного каталога нет</td></tr>
 <tr><th scope="row">Другие источники сборок</th><td>FTB, ATLauncher и Technic, в классическом окне</td><td>Нет</td><td>Нет</td><td>FTB, ATLauncher, Technic</td><td>Не указаны</td><td>Нет</td></tr>
 <tr><th scope="row">Загрузчики модов</th><td>Fabric, Forge, NeoForge, Quilt</td><td>Fabric, Forge, NeoForge, Quilt</td><td>Fabric, Forge, NeoForge, Quilt</td><td>Fabric, Forge, NeoForge, Quilt, LiteLoader</td><td>Fabric, Forge, NeoForge, Quilt</td><td>Собственный установщик каждого загрузчика</td></tr>
-<tr><th scope="row">Общая сборка остаётся одинаковой</th><td>Да</td><td>Нет, копия</td><td>Да</td><td>Нет, копия</td><td>Нет, копия</td><td>Нет</td></tr>
+<tr><th scope="row">Общая сборка одинакова у всех</th><td>Да</td><td>Нет, копия</td><td>Да</td><td>Нет, копия</td><td>Нет, копия</td><td>Нет</td></tr>
 <tr><th scope="row">Список друзей</th><td>Да</td><td>Нет</td><td>Да</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
 {{#accounts}}<tr><th scope="row">Зайти в мир друга</th><td>Да, без сервера</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td></tr>
-{{/accounts}}<tr><th scope="row">Запускает сервер</th><td>Нет</td><td>Не указано</td><td>Арендованный, через Modrinth Hosting</td><td>Нет</td><td>Да</td><td>Нет</td></tr>
+{{/accounts}}<tr><th scope="row">Запуск сервера</th><td>Нет</td><td>Не указано</td><td>Арендованный, через Modrinth Hosting</td><td>Нет</td><td>Да</td><td>Нет</td></tr>
 <tr><th scope="row">Открытый исходный код</th><td>Да, GPL-3.0</td><td>Нет</td><td>Да, GPL-3.0</td><td>Да, GPL-3.0</td><td>Код доступен для просмотра</td><td>Нет</td></tr>
 <tr><th scope="row">Bedrock Edition</th><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Да, на Windows</td></tr>
 <tr><th scope="row">Системы</th><td>{{os.names}}</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux (на некоторых системах есть известные проблемы)</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td></tr>
@@ -45,7 +45,7 @@ next: best-minecraft-launcher portal-vs-modrinth-app portal-vs-prism-launcher
 <dl class="points">
 <div><dt>Выбирайте Portal Launcher, если</dt><dd>играете в сборки с друзьями, хотите оба каталога без рекламы или хотите знать, почему сборка вылетела. <a class="link" href="/features">Всё, что умеет Portal</a></dd></div>
 <div><dt>Выбирайте приложение CurseForge, если</dt><dd>пользуетесь им и для других игр. Для его сборок Minecraft <a class="link" href="/curseforge-app-alternative">приложение не нужно</a>.</dd></div>
-<div><dt>Выбирайте Modrinth App, если</dt><dd>пользуетесь только Modrinth и вам нравится его собственный лаунчер. Общие сборки у него с Portal одни и те же. <a class="link" href="/portal-vs-modrinth-app">Portal или Modrinth App</a></dd></div>
+<div><dt>Выбирайте Modrinth App, если</dt><dd>пользуетесь только Modrinth и вам нравится его лаунчер. Общие сборки работают и в нём, и в Portal. <a class="link" href="/portal-vs-modrinth-app">Portal или Modrinth App</a></dd></div>
 <div><dt>Выбирайте Prism Launcher, если</dt><dd>вам нравится классическое окно или нужны сборки FTB и Technic сразу под рукой. <a class="link" href="/portal-vs-prism-launcher">Portal или Prism Launcher</a></dd></div>
 <div><dt>Выбирайте GDLauncher, если</dt><dd>хотите запускать сервер из лаунчера. <a class="link" href="/portal-vs-gdlauncher">Portal или GDLauncher</a></dd></div>
 <div><dt>Выбирайте Minecraft Launcher, если</dt><dd>играете в Bedrock Edition или никогда не ставите моды.</dd></div>
@@ -53,9 +53,9 @@ next: best-minecraft-launcher portal-vs-modrinth-app portal-vs-prism-launcher
 
 <h2>Частые вопросы</h2>
 <h3>Что лучше: CurseForge или Modrinth?</h3>
-<p>Как каталоги вам пригодятся оба: некоторые сборки и моды есть только на одном из них. Как лаунчеры — каждый устанавливает только со своего сайта. Portal, Prism и GDLauncher ищут на обоих.</p>
+<p>Каталоги пригодятся оба: некоторые сборки и моды есть только на одном из них. А их лаунчеры ставят моды каждый только со своего сайта. Portal, Prism и GDLauncher ищут на обоих.</p>
 <h3>Prism Launcher лучше, чем Modrinth App?</h3>
-<p>В Prism больше источников сборок, тоньше настройка и нет рекламы. В Modrinth App есть друзья и общие сборки. Portal основан на Prism, и в нём есть всё это. <a class="link" href="/best-minecraft-launcher">Лучший лаунчер для того, как вы играете</a></p>
+<p>В Prism больше источников сборок, тоньше настройка и нет рекламы. В Modrinth App есть друзья и общие сборки. Portal основан на Prism, и в нём есть всё это. <a class="link" href="/best-minecraft-launcher">Какой лаунчер подойдёт вам</a></p>
 <h3>Можно ли перенести сборки из одного лаунчера в другой?</h3>
 <p>Да. Portal копирует экземпляры из десяти лаунчеров, а экспортирует их как сборку Modrinth, zip-архив CurseForge или полную копию. <a class="link" href="/help/move-in">Переезд из другого лаунчера</a></p>
 

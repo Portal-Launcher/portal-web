@@ -1,5 +1,5 @@
 source: 505311d0
-title: Trae tus instancias de otro launcher
+title: Traer tus instancias de otro launcher
 seo: Pasar instancias de otro launcher a Portal Launcher
 section: Primeros pasos
 description: Copia a Portal instancias con sus mods, mundos y ajustes desde Prism, CurseForge, la Modrinth App, GDLauncher y seis launchers más.

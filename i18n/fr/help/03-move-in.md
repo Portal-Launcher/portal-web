@@ -1,5 +1,5 @@
 source: 505311d0
-title: Venir d’un autre launcher
+title: Passer d’un autre launcher à Portal
 seo: Transférer ses instances vers Portal Launcher
 section: Pour commencer
 description: Copiez vos instances avec leurs mods, mondes et paramètres depuis Prism, CurseForge, la Modrinth App, GDLauncher et six autres launchers.
@@ -26,7 +26,7 @@ Vous pouvez importer de nouveau à tout moment. Appuyez sur **Ctrl K**, tapez **
 
 ## Si Portal ne trouve pas votre launcher
 
-Un MultiMC portable sur un autre disque, par exemple. Sur l’écran d’import, appuyez sur **Chercher dans un autre dossier** et indiquez-le à Portal. Il comprend tout seul si vous avez choisi le dossier de données du launcher, son dossier d’instances, ou une seule instance.
+Un MultiMC portable sur un autre disque, par exemple. Sur l’écran d’import, cliquez sur **Chercher dans un autre dossier** et indiquez-le à Portal. Il comprend tout seul si vous avez choisi le dossier de données du launcher, son dossier d’instances, ou une seule instance.
 
 ## Les comptes de Prism Launcher
 

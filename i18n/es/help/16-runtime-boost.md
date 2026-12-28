@@ -46,9 +46,9 @@ Si un paso falla, por ejemplo porque Modrinth no responde, Portal se salta ese p
 
 Desactiva el interruptor e inicia el juego otra vez. Si el problema desapareció, la mejora tenía algo que ver, y el registro del inicio que hiciste con ella activada dice qué agregó. Esto también es lo primero que hay que probar cuando un mod da problemas en una instancia que tiene la mejora activada.
 
-## Fotogramas más estables
+## FPS más estables
 
-En el mismo grupo **Rendimiento**, **Fotogramas más estables** configura el recolector de basura de Java para pausas cortas, así el juego da menos tirones mientras ordena la memoria. Y en **Recolector de basura** eliges entre dos:
+En el mismo grupo **Rendimiento**, **FPS más estables** configura el recolector de basura de Java para pausas cortas, así el juego da menos tirones mientras ordena la memoria. Y en **Recolector de basura** eliges entre dos:
 
 - **G1**, con ajustes pensados para Minecraft. Funciona con todas las versiones de Java.
 - **Shenandoah**, que logra las pausas más cortas. Necesita Java 11 o posterior.

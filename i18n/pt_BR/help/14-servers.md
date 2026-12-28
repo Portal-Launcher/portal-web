@@ -2,7 +2,7 @@ source: ff7bf936
 title: Servidores
 seo: Lista de servidores e entrada rápida no Portal Launcher
 section: Seu jogo
-description: Tenha uma lista de servidores para cada instância, veja quais servidores estão no ar antes de abrir o jogo e entre num deles sem passar pela tela de título.
+description: Tenha uma lista de servidores para cada instância, veja quais servidores estão no ar antes de abrir o jogo e entre num deles sem passar pelo menu principal.
 keywords: servidor, servidor de minecraft, multijogador, multiplayer, entrar num servidor, endereço do servidor, ip do servidor, ping, servidor offline, lista de servidores, servers.dat, conexão direta, jogadores online
 ---
 Cada instância tem uma aba **Servidores**. É a mesma lista do menu Multijogador do próprio jogo: um servidor que você adiciona no Portal aparece no jogo, e vice-versa.
@@ -19,7 +19,7 @@ Clique em **Adicionar servidor** e digite o **Endereço**. O **Nome** é opciona
 
 ## Entrar
 
-Clique em **Entrar** na linha de um servidor. O jogo abre e se conecta, sem parar na tela de título.
+Clique em **Entrar** na linha de um servidor. O jogo abre e se conecta, sem parar no menu principal.
 
 **Entrar pelo endereço** faz o mesmo para um servidor que não está na sua lista, sem salvá-lo.
 

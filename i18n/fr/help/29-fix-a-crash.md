@@ -25,13 +25,13 @@ Quand Minecraft plante, ouvrez l’instance. L’Aperçu affiche **A planté la 
 
 ## Quand le journal ne dit rien
 
-Appuyez sur **Trouver le mod fautif**. Portal désactive la moitié de vos mods et vous demande d’appuyer sur Jouer. En général, il voit tout seul si le jeu a planté. Quand il ne peut pas, c’est vous qui le dites : **Ça a planté** ou **Ça a marché**. Ensuite, il divise encore par deux. Un pack de 200 mods se réduit à un seul nom en neuf essais environ.
+Cliquez sur **Trouver le mod fautif**. Portal désactive la moitié de vos mods et vous demande de cliquer sur Jouer. En général, il voit tout seul si le jeu a planté. Quand il ne peut pas, c’est vous qui le dites : **Ça a planté** ou **Ça a marché**. Ensuite, il divise encore par deux. Un pack de 200 mods se réduit à un seul nom en neuf essais environ.
 
 Quand c’est fini, tous les mods sont réactivés, y compris celui qu’il a trouvé. C’est vous qui choisissez ce qu’il devient : le laisser désactivé, le mettre à jour s’il existe une version plus récente, ou le laisser tel quel.
 
 ## Toujours bloqué
 
-Si l’instance a le [Boost d’exécution](/help/runtime-boost) activé, désactivez-le et réessayez une fois, pour écarter cette piste.
+Si l’instance a le [Boost de performances](/help/runtime-boost) activé, désactivez-le et réessayez une fois, pour écarter cette piste.
 
 L’onglet **Journaux** contient tout ce que le jeu a affiché. Si vous [demandez de l’aide](/help/get-help), c’est ce journal qui permet de résoudre le problème.
 

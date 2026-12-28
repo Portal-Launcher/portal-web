@@ -2,7 +2,7 @@ source: d47baf60
 title: Todas las insignias y cómo conseguirlas
 section: Cuentas y amigos
 description: Todas las insignias de Portal, para qué es cada una, cuáles puedes ganar, cuáles solo da el equipo de Portal y cómo elegir las de tu perfil.
-keywords: insignia, insignias, badge, badges, medalla, logro, guía de insignias, lista de insignias, ganar, desbloquear, conseguir una insignia, apoyo desde el principio, early supporter, equipo de portal, staff, creación, creador, colaboración, traducción, traductor, cazabugs, cerrajería, tester, mostrar insignia, ocultar insignia, elegir insignias, curaduría, curador
+keywords: insignia, insignias, badge, badges, medalla, logro, guía de insignias, lista de insignias, ganar, desbloquear, conseguir una insignia, apoyo desde el principio, early supporter, equipo de portal, staff, creación, creador, colaboración, traducción, traductor, cazabugs, seguridad, tester, mostrar insignia, ocultar insignia, elegir insignias, curaduría, curador
 needs: accounts
 ---
 Las insignias muestran lo que hizo alguien. No se compran ni se consiguen por horas jugadas. Cada una muestra el día en que la conseguiste.
@@ -26,7 +26,7 @@ No hace falta pedirlas. El equipo de Portal decide a quién dárselas.
 | ![Girar la insignia Tester](badge:tester) | Tester | Prueba versiones anticipadas de Portal. | Ayuda a probar Portal. Con esta insignia puedes elegir [versiones anticipadas](/help/beta-channel) en Ajustes. |
 | ![Girar la insignia Curaduría](badge:guide) | Curaduría | Crea colecciones para Descubrir. | El equipo de Portal elige quién la recibe. Con esta insignia puedes [crear colecciones](/help/discover#make-collections). |
 | ![Girar la insignia Traducción](badge:words) | Traducción | Ayudó a traducir Portal. | Traduce Portal o mejora una traducción. |
-| ![Girar la insignia Cerrajería](badge:lock) | Cerrajería | Encontró un problema de seguridad y lo reportó en privado. | Encuentra un problema de seguridad en Portal y [repórtalo solo al equipo de Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
+| ![Girar la insignia Seguridad](badge:lock) | Seguridad | Encontró un problema de seguridad y lo reportó en privado. | Encuentra un problema de seguridad en Portal y [repórtalo solo al equipo de Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 
 ## Solo para el equipo de Portal
 

@@ -1,5 +1,5 @@
 source: 4390571a
-title: Agrega amigos y únete a ellos
+title: Agregar amigos y unirte a ellos
 seo: Lista de amigos e invitaciones en Portal Launcher
 section: Cuentas y amigos
 description: Agrega amigos por su nombre de Minecraft en Portal Launcher, mira quién juega a qué pack, únete a sus mundos e invítalos a un pack o al tuyo.

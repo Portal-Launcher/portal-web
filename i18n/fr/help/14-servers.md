@@ -11,15 +11,15 @@ Chaque instance a un onglet **Serveurs**. C’est la même liste que celle du me
 
 Pour chaque serveur de la liste, Portal affiche le message du serveur, le nombre de joueurs connectés et le ping en millisecondes. Il interroge chaque serveur de la même façon que le jeu.
 
-Un serveur qui ne répond pas est marqué **Hors-ligne**. Cela peut vouloir dire que le serveur est arrêté, ou que l’adresse est fausse.
+Un serveur qui ne répond pas est marqué **Hors ligne**. Cela peut vouloir dire que le serveur est arrêté, ou que l’adresse est fausse.
 
 ## Ajouter un serveur
 
-Appuyez sur **Ajouter le serveur** et saisissez son **Adresse**. Le **Nom** est facultatif. Chaque ligne a ensuite des boutons pour le modifier ou le supprimer.
+Cliquez sur **Ajouter le serveur** et saisissez son **Adresse**. Le **Nom** est facultatif. Chaque ligne a ensuite des boutons pour le modifier ou le supprimer.
 
 ## Rejoindre
 
-Appuyez sur **Rejoindre** sur la ligne d’un serveur. Le jeu démarre et se connecte, sans s’arrêter à l’écran titre.
+Cliquez sur **Rejoindre** sur la ligne d’un serveur. Le jeu démarre et se connecte, sans s’arrêter à l’écran titre.
 
 **Rejoindre par adresse** fait la même chose pour un serveur qui n’est pas dans votre liste, sans l’enregistrer.
 

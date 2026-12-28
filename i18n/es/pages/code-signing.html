@@ -24,7 +24,7 @@ needs: signpath
 <li><code>portallauncher.exe</code>, el propio launcher.</li>
 <li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> y <code>portallauncher_filelink.exe</code>, los programas auxiliares que lo acompañan, que instalan las actualizaciones y configuran los vínculos de archivos.</li>
 </ul>
-{{^os.windowsOnly}}<p>Los archivos de Mac y Linux no forman parte de esto. La app de Mac la firma el propio proceso de compilación, no con un certificado, y no está notarizada por Apple, así que macOS pregunta una vez antes de abrirla. El AppImage de Linux no está firmado. En ambos casos, la atestación de procedencia de la compilación y las sumas de comprobación de la versión dicen qué commit los compiló. <a class="link" href="/help/check-your-download">Comprueba tu descarga</a></p>
+{{^os.windowsOnly}}<p>Los archivos de Mac y Linux no forman parte de esto. La app de Mac la firma el propio proceso de compilación, no con un certificado, y no está notarizada por Apple, así que macOS pregunta una vez antes de abrirla. El AppImage de Linux no está firmado. En ambos casos, la atestación de procedencia de la compilación y las sumas de comprobación de la versión dicen qué commit los compiló. <a class="link" href="/help/check-your-download">Comprobar tu descarga</a></p>
 {{/os.windowsOnly}}<p>Cada uno indica Portal Launcher como producto y lleva el mismo número que la versión con la que se publica. La compilación comprueba ambas cosas antes de enviar nada a firmar, y se detiene si un archivo dice otra cosa.</p>
 <p>Lo que no hizo Portal conserva la firma de quien lo hizo, o va sin firma. Eso incluye Qt y las demás bibliotecas que se distribuyen junto al launcher, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, el Java que Portal descarga para cada versión de Minecraft, y el runtime de Visual C++ de Microsoft, que firma la propia Microsoft. Portal nunca firma mods, modpacks ni Minecraft. <a class="link" href="/credits">Todo lo que se distribuye con Portal</a></p>
 
@@ -34,7 +34,7 @@ needs: signpath
 <li>GitHub Actions compila cada archivo a partir de ese commit, en las propias máquinas de GitHub. Nunca se firma nada compilado en una PC personal.</li>
 <li>La compilación envía los archivos a SignPath como una sola solicitud de firma, directamente desde GitHub Actions.</li>
 <li>Reviso la solicitud: que venga de una compilación de versión, de una etiqueta en la rama principal, de un commit que conozco. Luego la apruebo o la rechazo. Cada solicitud se aprueba a mano, una por una.</li>
-<li>SignPath firma los archivos con el certificado de SignPath Foundation, y la versión se publica con ellos. Cada archivo conserva su atestación de procedencia de la compilación, así que puedes comprobar qué commit lo compiló. <a class="link" href="/help/check-your-download">Comprueba tu descarga</a></li>
+<li>SignPath firma los archivos con el certificado de SignPath Foundation, y la versión se publica con ellos. Cada archivo conserva su atestación de procedencia de la compilación, así que puedes comprobar qué commit lo compiló. <a class="link" href="/help/check-your-download">Comprobar tu descarga</a></li>
 </ol>
 
 <h2 id="team-roles">Roles del equipo</h2>

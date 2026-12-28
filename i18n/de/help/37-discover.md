@@ -29,13 +29,13 @@ Niemand erfährt, dass du ihm folgst. Du brauchst dafür kein Konto. Mit einem [
 Um etwas zu bewerten, spiel es zuerst eine halbe Stunde. Es gibt zwei Antworten, **Empfehlen** und **Nicht empfehlen**, und du kannst bis zu drei Stichwörter und ein paar Zeilen dazuschreiben. Du kannst deine Antwort jederzeit ändern oder löschen. Antworten kannst du:
 
 - auf der Seite des Packs oder der Mod in „Entdecken“, unter **Bewertungen**
-- neben jeder Mod in der Mod-Liste einer Instanz
-- für eine ganze Instanz auf einmal: Öffne ihre Mod-Liste und drücke auf **Mods bewerten**
+- neben jeder Mod in der Modliste einer Instanz
+- für eine ganze Instanz auf einmal: Öffne ihre Modliste und drücke auf **Mods bewerten**
 - in der **Übersicht** einer Instanz: Nachdem du sie gespielt hast, fragt sie nach zwei Dingen, die du noch nicht bewertet hast, höchstens einmal pro Woche
 
 **Du entscheidest, wer es liest**: alle, deine Freunde oder niemand. Eine Antwort, die niemand lesen kann, zählt trotzdem in die Wertung. Wie lange du gespielt hast, sehen daneben nur Leute, die deine Stunden in deinem Profil sehen dürfen.
 
-Bewertungen von Freunden und von Leuten, denen du folgst, kommen zuerst. Wenn ein Freund etwas empfiehlt, siehst du seinen Namen daneben, in „Entdecken“ und in deiner Mod-Liste. Alles, was du empfiehlst und andere lesen dürfen, steht in [deinem Profil](/help/your-profile).
+Bewertungen von Freunden und von Leuten, denen du folgst, kommen zuerst. Wenn ein Freund etwas empfiehlt, siehst du seinen Namen daneben, in „Entdecken“ und in deiner Modliste. Alles, was du empfiehlst und andere lesen dürfen, steht in [deinem Profil](/help/your-profile).
 
 Unter einer Bewertung stehen ein Daumen hoch und ein Daumen runter, für die Frage, ob sie dir geholfen hat. [Deine Bewertungen](/account#reviews) stehen alle zusammen auf dieser Website: Dort kannst du sie ändern oder löschen und siehst, wie viele Leute sie gesehen haben und was sie davon hielten. Portal zählt das, ohne zu speichern, wer es war.
 

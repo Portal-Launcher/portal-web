@@ -11,7 +11,7 @@ Quand une connexion échoue, **Paramètres**, sous **Compte**, affiche **La conn
 
 ## Le compte n’a pas de profil Xbox
 
-La raison commence par **Ce compte Microsoft n’a pas de profil Xbox Live.** Le compte n’a jamais été utilisé avec Xbox. Connectez-vous une fois sur [minecraft.net](https://www.minecraft.net) avec le même compte et terminez ce qui vous est demandé. Si le compte n’a pas acheté le jeu, achetez-le d’abord là-bas. Puis appuyez sur **Réessayer**.
+La raison commence par **Ce compte Microsoft n’a pas de profil Xbox Live.** Le compte n’a jamais été utilisé avec Xbox. Connectez-vous une fois sur [minecraft.net](https://www.minecraft.net) avec le même compte et terminez ce qui vous est demandé. Si le compte n’a pas acheté le jeu, achetez-le d’abord là-bas. Puis cliquez sur **Réessayer**.
 
 ## Un compte enfant
 
@@ -21,42 +21,42 @@ Si le message dit **votre tuteur ne vous a pas donné la permission de jouer en 
 
 ## Le compte ne possède pas le jeu
 
-La connexion fonctionne, mais le bouton **Jouer** affiche **Pas de jeu sur ce compte**, et appuyer dessus affiche **Ce compte ne possède pas Minecraft**.
+La connexion fonctionne, mais le bouton **Jouer** affiche **Pas de jeu sur ce compte**, et cliquer dessus affiche **Ce compte ne possède pas Minecraft**.
 
 Portal demande au service de Minecraft lui-même si le compte a Minecraft: Java Edition, et s’en tient à sa réponse. C’est pareil pour un jeu inclus dans le Game Pass.
 
-- Le jeu est sur un autre compte Microsoft. Appuyez sur **Utiliser un autre compte** et connectez-vous avec celui-là.
+- Le jeu est sur un autre compte Microsoft. Cliquez sur **Utiliser un autre compte** et connectez-vous avec celui-là.
 - Le compte a une autre édition, comme Bedrock sur une console ou un téléphone. Portal ne fait tourner que la Java Edition.
 
 ## Le compte n’a pas de nom de profil
 
-Le jeu ne démarre pas, et Portal dit **Ce compte Microsoft n’a pas encore de profil Minecraft. Créez-en un sur minecraft.net, puis appuyez de nouveau sur Jouer.**
+Le jeu ne démarre pas, et Portal dit **Ce compte Microsoft n’a pas encore de profil Minecraft. Créez-en un sur minecraft.net, puis cliquez de nouveau sur « Jouer ».**
 
-Choisissez votre nom de joueur sur [minecraft.net](https://www.minecraft.net). Ouvrez ensuite **Paramètres**, puis **Compte**, appuyez sur les trois points de la ligne du compte et choisissez **Vérifier la connexion**, pour que Portal récupère le nom.
+Choisissez votre pseudo sur [minecraft.net](https://www.minecraft.net). Ouvrez ensuite **Paramètres**, puis **Compte**, cliquez sur les trois points de la ligne du compte et choisissez **Vérifier la connexion**, pour que Portal récupère le nom.
 
 ## Le code a expiré, ou a servi pour le mauvais compte
 
-Un code ne fonctionne que pendant un certain temps. Quand il est sur le point d’expirer, Portal en obtient un nouveau, l’affiche, et rouvre la page de Microsoft. Saisissez le code affiché à l’écran à ce moment-là. Si Microsoft refuse un code, appuyez sur **Réessayer**.
+Un code ne fonctionne que pendant un certain temps. Quand il est sur le point d’expirer, Portal en obtient un nouveau, l’affiche, et rouvre la page de Microsoft. Saisissez le code affiché à l’écran à ce moment-là. Si Microsoft refuse un code, cliquez sur **Réessayer**.
 
-Si votre navigateur était connecté à un autre compte Microsoft, c’est ce compte qui a été ajouté à Portal. Appuyez sur **Se déconnecter** sur sa ligne, appuyez sur **Ajouter un compte**, et choisissez le bon compte sur la page de Microsoft.
+Si votre navigateur était connecté à un autre compte Microsoft, c’est ce compte qui a été ajouté à Portal. Cliquez sur **Se déconnecter** sur sa ligne, cliquez sur **Ajouter un compte**, et choisissez le bon compte sur la page de Microsoft.
 
 ## Microsoft est injoignable
 
-Pendant que vous ajoutez un compte, la raison nomme l’étape qui a échoué, comme **L’autorisation de l’appareil a échoué**. Vérifiez votre connexion et appuyez sur **Réessayer**.
+Pendant que vous ajoutez un compte, la raison nomme l’étape qui a échoué, comme **L’autorisation de l’appareil a échoué**. Vérifiez votre connexion et cliquez sur **Réessayer**.
 
 Avec un compte déjà présent sur ce PC, vous pouvez quand même jouer :
 
-- Si Microsoft est injoignable quand vous appuyez sur **Jouer**, le jeu démarre tout seul hors ligne.
+- Si Microsoft est injoignable quand vous cliquez sur **Jouer**, le jeu démarre tout seul hors ligne.
 - **Jouer hors ligne**, sous la flèche à côté de **Jouer**, lance le jeu sans interroger Microsoft, même après l’expiration de la connexion.
 
 Le jeu hors ligne demande qu’un compte qui possède le jeu soit déjà présent sur ce PC, et sert à jouer seul. Les serveurs qui vérifient les comptes ne vous laisseront pas entrer.
 
 ## Votre connexion a expiré
 
-Dans **Paramètres**, sous **Compte**, le compte affiche **Connexion expirée**, et **Jouer** affiche **Se reconnecter**. Appuyez sur **Se reconnecter** et refaites une fois l’étape du code.
+Dans **Paramètres**, sous **Compte**, le compte affiche **Connexion expirée**, et **Jouer** affiche **Se reconnecter**. Cliquez sur **Se reconnecter** et refaites une fois l’étape du code.
 
 **Vérifier la connexion**, sous les trois points de la ligne du compte, teste un compte à tout moment.
 
-Si ça ne suffit pas, appuyez sur **Se déconnecter** sur la ligne du compte, puis sur **Ajouter un compte**. **Se déconnecter** ne fait qu’oublier le compte sur ce PC.
+Si ça ne suffit pas, cliquez sur **Se déconnecter** sur la ligne du compte, puis sur **Ajouter un compte**. **Se déconnecter** ne fait qu’oublier le compte sur ce PC.
 
 Toujours bloqué ? [Demandez de l’aide](/help/get-help), en indiquant les mots exacts que Portal a affichés.

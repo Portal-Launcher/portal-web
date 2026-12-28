@@ -37,7 +37,7 @@ Quand vous créez une instance, **Avancé** dans la fenêtre **Nouvelle instance
 ## Quand il n’y en a pas assez
 
 - Si le jeu a planté parce qu’il a manqué de mémoire, l’Aperçu de l’instance le dit et propose de lui en donner plus. Voir [Résoudre un plantage](/help/fix-a-crash).
-- Si le PC n’a pas autant de mémoire libre quand vous appuyez sur **Jouer**, Portal vous demande d’abord, et propose de démarrer avec moins.
+- Si le PC n’a pas autant de mémoire libre quand vous cliquez sur **Jouer**, Portal vous demande d’abord, et propose de démarrer avec moins.
 
 ## Java
 
@@ -57,7 +57,7 @@ Certaines de ces lignes n’apparaissent que si **Paramètres avancés** est act
 
 ## Un autre Java pour une seule instance
 
-Dans l’onglet **Paramètres** de l’instance, sous **Java et mémoire**, appuyez sur **En utiliser un autre** à côté de **Java**, ou choisissez-en un avec **Parcourir**. L’instance démarre alors toujours avec le Java que vous avez choisi, et Portal ne le met pas à jour et ne le remplace pas.
+Dans l’onglet **Paramètres** de l’instance, sous **Java et mémoire**, cliquez sur **En utiliser un autre** à côté de **Java**, ou choisissez-en un avec **Parcourir**. L’instance démarre alors toujours avec le Java que vous avez choisi, et Portal ne le met pas à jour et ne le remplace pas.
 
 ## Où Java est rangé
 
@@ -65,7 +65,7 @@ Les versions de Java que Portal télécharge sont décompressées dans le **Doss
 
 ## Réglages fins
 
-**Images plus régulières** et **Ramasse-miettes** changent la façon dont Java libère la mémoire pendant que le jeu tourne. [Boost d’exécution](/help/runtime-boost) les explique, avec l’interrupteur qui les règle pour vous.
+**FPS plus stables** et **Ramasse-miettes** changent la façon dont Java libère la mémoire pendant que le jeu tourne. [Boost de performances](/help/runtime-boost) les explique, avec l’interrupteur qui les règle pour vous.
 
 ## Combien en donner
 

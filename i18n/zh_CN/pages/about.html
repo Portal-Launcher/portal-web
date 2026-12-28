@@ -34,8 +34,8 @@ css: pages
 
 <h2 id="signing">代码签名</h2>
 {{#config.signPath}}<p>免费代码签名由 <a class="link" href="https://about.signpath.io">SignPath.io</a> 提供，证书由 <a class="link" href="https://signpath.org">SignPath Foundation</a> 颁发。哪些文件有签名、版本如何构建、我如何逐个批准，都写在<a class="link" href="/code-signing">代码签名政策</a>里。</p>{{/config.signPath}}
-{{^config.signed}}<p>目前的版本还没有签名，所以 Windows SmartScreen 会在运行安装程序之前先问你。不过，你现在就能查验的东西比发布者的名字更可靠：从 1.0.6 起，每个版本都由 GitHub Actions 用公开的提交构建，过程也是公开的，每个完整安装包都附有一份签名记录作为证明，叫作构建来源证明（build provenance attestation）。小型安装程序则在<a class="link" href="/download">下载页面</a>上提供校验和。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
-{{#config.signed}}<p>从 1.0.6 起，每个版本也都由 GitHub Actions 用公开的提交构建，过程也是公开的，每个完整安装包都附有一份签名记录作为证明，叫作构建来源证明（build provenance attestation）。小型安装程序则在<a class="link" href="/download">下载页面</a>上提供校验和。<a class="link" href="/help/check-your-download">检查你的下载</a></p>{{/config.signed}}
+{{^config.signed}}<p>目前的版本还没有签名，所以 Windows SmartScreen 会在运行安装程序之前先问你。不过，你现在就能查验的东西比发布者的名字更可靠：从 1.0.6 起，每个版本都由 GitHub Actions 用公开的提交构建，过程也是公开的，每个完整安装包都附有一份签名记录作为证明，叫作构建来源证明（build provenance attestation）。小型安装程序则在<a class="link" href="/download">下载页面</a>上提供校验和。<a class="link" href="/help/check-your-download">检查下载的文件</a></p>{{/config.signed}}
+{{#config.signed}}<p>从 1.0.6 起，每个版本也都由 GitHub Actions 用公开的提交构建，过程也是公开的，每个完整安装包都附有一份签名记录作为证明，叫作构建来源证明（build provenance attestation）。小型安装程序则在<a class="link" href="/download">下载页面</a>上提供校验和。<a class="link" href="/help/check-your-download">检查下载的文件</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="Portal 简介">
 <dl>

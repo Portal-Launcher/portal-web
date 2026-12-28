@@ -5,7 +5,7 @@ section: Primeros pasos
 description: En qué equipos funciona Portal, qué pasa con Bedrock, las consolas y los celulares, y cómo jugar con amigos que usan otros launchers.
 keywords: mac, macos, apple, linux, steam deck, chromebook, android, ios, móvil, celular, bedrock, consola, xbox, playstation, switch, windows 10 edition, otras plataformas, minecraft en mac, minecraft en linux
 ---
-{{#os.every}}Portal Launcher funciona en Windows 10 y 11, en macOS 13 o posterior (Mac con Apple silicon o Intel) y en Linux como AppImage para PC x86 de 64 bits y la Steam Deck. Es el mismo launcher en los tres. [Descárgalo](/download), o consulta [Instala Portal](/help/install) para cada sistema.
+{{#os.every}}Portal Launcher funciona en Windows 10 y 11, en macOS 13 o posterior (Mac con Apple silicon o Intel) y en Linux como AppImage para PC x86 de 64 bits y la Steam Deck. Es el mismo launcher en los tres. [Descárgalo](/download), o consulta [Instalar Portal](/help/install) para cada sistema.
 
 ## Chromebooks y ARM
 

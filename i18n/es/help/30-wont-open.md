@@ -18,7 +18,7 @@ Windows muestra esto con todos los archivos que no tienen firma de código, y el
 Por el mismo motivo, un antivirus puede advertirte sobre el instalador o sobre los archivos de Portal. No te quedes solo con nuestra palabra de que es un error. Comprueba el archivo:
 
 1. Asegúrate de que lo descargaste de este sitio o de las [versiones de Portal en GitHub](https://github.com/{{config.repo}}/releases).
-2. Sigue [Comprueba tu descarga](/help/check-your-download). Demuestra que el archivo es el que se compiló en público a partir del código fuente de Portal, y que nadie lo cambió después.
+2. Sigue [Comprobar tu descarga](/help/check-your-download). Demuestra que el archivo es el que se compiló en público a partir del código fuente de Portal, y que nadie lo cambió después.
 
 Si la comprobación sale bien, el archivo es el que publicó el proyecto, y puedes permitirlo en tu antivirus. Si sale mal, elimina el archivo y vuelve a descargarlo desde aquí.
 
@@ -35,11 +35,11 @@ Si al iniciar Portal aparece un mensaje sobre `VCRUNTIME140.dll` o `MSVCP140.dll
 
 {{#release.dmg}}## En una Mac: dice que no se puede abrir
 
-La primera vez, macOS dice que no puede comprobar que Portal Launcher no tenga malware, porque Apple todavía no notarizó Portal. Presiona **Listo**, abre **Configuración del Sistema** y luego **Privacidad y seguridad**, y presiona **Abrir de todos modos** junto a Portal Launcher. En macOS 13 y 14, haz Control-clic en la app en **Aplicaciones** y elige **Abrir**. Solo tienes que hacerlo una vez. Consulta [Instala Portal](/help/install#on-a-mac).
+La primera vez, macOS dice que no puede comprobar que Portal Launcher no tenga malware, porque Apple todavía no notarizó Portal. Presiona **Listo**, abre **Configuración del Sistema** y luego **Privacidad y seguridad**, y presiona **Abrir de todos modos** junto a Portal Launcher. En macOS 13 y 14, haz Control-clic en la app en **Aplicaciones** y elige **Abrir**. Solo tienes que hacerlo una vez. Consulta [Instalar Portal](/help/install#on-a-mac).
 
 {{/release.dmg}}{{#release.appimage}}## En Linux: el AppImage no hace nada
 
-Asegúrate de que pueda ejecutarse como programa (`chmod +x`) y luego inícialo desde una terminal para ver qué dice. En algunas distribuciones antiguas, un AppImage necesita FUSE: instala el paquete llamado `fuse` o `libfuse2`, o inícialo con `--appimage-extract-and-run`. Consulta [Instala Portal](/help/install#on-linux).
+Asegúrate de que pueda ejecutarse como programa (`chmod +x`) y luego inícialo desde una terminal para ver qué dice. En algunas distribuciones antiguas, un AppImage necesita FUSE: instala el paquete llamado `fuse` o `libfuse2`, o inícialo con `--appimage-extract-and-run`. Consulta [Instalar Portal](/help/install#on-linux).
 
 {{/release.appimage}}## La ventana está en blanco o se ve mal
 
@@ -59,7 +59,7 @@ Portal guarda tus instancias y ajustes en `%APPDATA%\PortalLauncher`, y no puede
 
 ## Tienes la 2.0.1 o anterior y la actualización falla
 
-El actualizador de esas versiones no puede instalar la 2.0.2 ni posteriores. Descarga el instalador y ejecútalo una vez. Consulta [Instala Portal](/help/install).
+El actualizador de esas versiones no puede instalar la 2.0.2 ni posteriores. Descarga el instalador y ejecútalo una vez. Consulta [Instalar Portal](/help/install).
 
 ## Encontrar el registro del propio launcher
 

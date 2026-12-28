@@ -5,7 +5,7 @@ section: À votre façon
 description: Copiez les commandes, les réglages graphiques et sonores, l’ordre des packs de ressources et la liste des serveurs d’une instance à l’autre.
 keywords: synchroniser, synchronisation, touches, raccourcis clavier, commandes, keybinds, options.txt, réglages graphiques, son, paramètres du jeu, mêmes paramètres, liste des serveurs, réglages des shaders, copier les options
 ---
-Chaque instance a ses propres options du jeu : il faut donc reconfigurer vos touches à chaque nouvelle instance. **Synchronisation**, dans les **Paramètres**, les copie de l’une à l’autre. Appuyez sur **Activer la synchronisation** pour commencer.
+Chaque instance a ses propres options du jeu : il faut donc reconfigurer vos touches à chaque nouvelle instance. **Synchronisation**, dans les **Paramètres**, les copie de l’une à l’autre. Cliquez sur **Activer la synchronisation** pour commencer.
 
 ## Ce qu’elle peut copier
 
@@ -23,7 +23,7 @@ C’est vous qui choisissez. Beaucoup de joueurs synchronisent les commandes et 
 
 ## Comment ça marche
 
-Choisissez l’instance dont vous aimez les options et les instances qui doivent les recevoir. Portal montre d’abord ce qui changerait dans chacune. La première fois, rien n’est écrit tant que vous n’avez pas accepté. Ensuite, Portal copie ce que vous avez changé chaque fois que vous fermez le jeu. Désactivez **Synchroniser automatiquement** pour ne synchroniser que quand vous appuyez sur **Synchroniser maintenant**.
+Choisissez l’instance dont vous aimez les options et les instances qui doivent les recevoir. Portal montre d’abord ce qui changerait dans chacune. La première fois, rien n’est écrit tant que vous n’avez pas accepté. Ensuite, Portal copie ce que vous avez changé chaque fois que vous fermez le jeu. Désactivez **Synchroniser automatiquement** pour ne synchroniser que quand vous cliquez sur **Synchroniser maintenant**.
 
 Si le résultat n’est pas celui que vous vouliez, annulez-le. Les options reviennent à ce qu’elles étaient.
 

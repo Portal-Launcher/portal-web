@@ -34,7 +34,7 @@ A [sua conta](/account) tem tudo num só lugar.
 | **Amigos** | Seus amigos, as solicitações esperando por você e as solicitações que você enviou. Veja [Solicitações de amizade e privacidade](/help/portal-friends). |
 | **Privacidade** | As opções descritas abaixo. |
 | **Contas conectadas** | As contas do seu perfil, como Discord ou YouTube, e a sua conta do Modrinth. |
-| **Onde você está conectado** | Todos os launchers e navegadores logados na sua conta. |
+| **Onde sua conta está conectada** | Todos os launchers e navegadores logados na sua conta. |
 | **Seus dados** | Baixar tudo o que o Portal guarda sobre você. Para excluir a conta, use **Excluir conta**, logo abaixo. Veja [Baixar ou excluir os dados da sua conta](/help/account-data). |
 
 ## Privacidade
@@ -55,7 +55,7 @@ O Portal funciona sem o Modrinth. Conecte no launcher se quiser compartilhar pac
 
 Quando há uma conta conectada, a página da conta mostra o nome dela e tem um botão para desconectar. Desconectar faz o Portal esquecer seu ID e seu nome do Modrinth, e limpa a lista de amigos do Modrinth que ainda não estão no Portal. Seus amigos daqui continuam, e nada muda no próprio Modrinth.
 
-## Onde você está logado
+## Onde sua conta está conectada
 
 A lista mostra cada login como **Site** ou **Launcher**, com a data do último uso. O que você está usando agora aparece como **Aqui**.
 

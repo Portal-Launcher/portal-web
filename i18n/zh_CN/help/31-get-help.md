@@ -42,7 +42,7 @@ Portal 基于 Prism Launcher 打造，但它是一个独立的项目。Portal �
 
 ## 不方便公开的事
 
-GitHub 上的 issue 是公开的。不想公开发的事情，比如关于你的账户或你的数据的问题，写信到 [{{config.contact}}](mailto:{{config.contact}})。
+GitHub 上的 issue 是公开的。不想公开发的事情，比如关于你的账户或你的数据的问题，发邮件到 [{{config.contact}}](mailto:{{config.contact}})。
 
 ## 建议
 

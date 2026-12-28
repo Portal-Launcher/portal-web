@@ -11,7 +11,7 @@ O botão **Jogar** não abre o jogo se a sua conta não tiver o Minecraft, e nã
 
 ## Fazer login
 
-1. Abra **Configurações**, depois **Conta**, e clique em **Adicionar conta**. Na primeira vez que o Portal abre, a mesma opção aparece como **Login com a Microsoft**.
+1. Abra **Configurações**, depois **Conta**, e clique em **Adicionar conta**. Na primeira vez que o Portal abre, a mesma opção aparece como **Fazer login com a Microsoft**.
 2. O Portal mostra um código curto e abre a própria página da Microsoft no seu navegador.
 3. Digite o código lá e faça login na sua conta Microsoft.
 4. Volte ao Portal. Sua conta está lá, com o nome do seu jogador.
@@ -33,7 +33,7 @@ O botão de conta, na parte de baixo da barra lateral, mostra quem está logado.
 Adicione cada uma do mesmo jeito. Depois, em **Configurações**, em **Conta**:
 
 - **Definir como padrão** escolhe a conta com que todas as instâncias abrem.
-- **Perguntar quem vai jogar a cada início** faz o Portal perguntar toda vez.
+- **Perguntar quem vai jogar a cada inicialização** faz o Portal perguntar toda vez.
 - **Sair da conta** tira uma conta deste PC. Nada acontece com a conta em si.
 
 Uma instância pode usar sempre uma conta específica. Abra a aba **Configurações** dela e escolha a conta em **Jogando**, ao lado de **Conta**. Para uma vez só, abra a seta ao lado do botão **Jogar** e escolha **Jogar com outra conta**.

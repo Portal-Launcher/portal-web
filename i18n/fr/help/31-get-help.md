@@ -34,7 +34,7 @@ Si le jeu tourne mais qu’un mod fait ce qu’il ne devrait pas, adressez-vous 
 
 ## Merci de ne pas demander à Prism Launcher
 
-Portal est construit sur Prism Launcher, mais c’est un projet distinct. Si quelque chose ne marche pas dans Portal, c’est la faute de Portal, pas celle de l’équipe de Prism Launcher, qui ne peut pas le corriger.
+Portal est basé sur Prism Launcher, mais c’est un projet distinct. Si quelque chose ne marche pas dans Portal, c’est la faute de Portal, pas celle de l’équipe de Prism Launcher, qui ne peut pas le corriger.
 
 ## Demander à d’autres joueurs
 

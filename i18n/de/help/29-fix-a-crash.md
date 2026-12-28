@@ -7,7 +7,7 @@ keywords: Absturz, abgestürzt, stürzt ab, Spiel startet nicht, Minecraft schli
 ---
 Wenn Minecraft abstürzt, öffne die Instanz. Die Übersicht zeigt **Beim letzten Spielen abgestürzt**, dazu in einem Satz, was schiefgelaufen ist, und die Lösung auf einer Schaltfläche.
 
-![Die Übersicht nach einem Absturz. Sie sagt, dass eine benötigte Mod fehlt, und bietet eine Schaltfläche, um diese Mod zu holen, und ein Menü namens „Andere Wege“.](p-crash)
+![Die Übersicht nach einem Absturz. Sie sagt, dass eine benötigte Mod fehlt, und bietet eine Schaltfläche, um diese Mod zu holen, und ein Menü namens „Andere Möglichkeiten“.](p-crash)
 
 ## Was sie dir sagen kann
 
@@ -21,7 +21,7 @@ Wenn Minecraft abstürzt, öffne die Instanz. Die Übersicht zeigt **Beim letzte
 | Bevor du mehreres geändert hast, ging es | Zu den letzten Mods zurückkehren, die funktioniert haben. |
 | Eine Mod wird im Absturz genannt | Diese Mod ausschalten. |
 
-**Andere Wege** neben der Hauptschaltfläche listet alles andere auf, was infrage kommt.
+**Andere Möglichkeiten** neben der Hauptschaltfläche listet alles andere auf, was infrage kommt.
 
 ## Wenn das Log es nicht verrät
 

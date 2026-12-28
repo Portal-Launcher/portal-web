@@ -9,7 +9,7 @@ keywords: atualizar, atualização, nova versão, verificar atualizações, atua
 
 O Portal verifica se há uma versão nova uma vez por dia, e avisa quando há. Nada é instalado sem perguntar a você. Atualizar substitui o launcher e não mexe nas suas instâncias, configurações e contas.
 
-Para verificar manualmente, aperte **Ctrl K**, digite **verificar** e escolha **Verificar se há um Portal mais novo**. Isso abre as Configurações, onde você clica em **Verificar agora**.
+Para verificar manualmente, aperte **Ctrl K**, digite **verificar** e escolha **Verificar se há uma versão mais nova do Portal**. Isso abre as Configurações, onde você clica em **Verificar agora**.
 
 Com que frequência o Portal procura, e se ele recebe versões estáveis ou antecipadas, você escolhe em **Configurações**, em **Geral**. Veja [Receber as versões novas antes](/help/beta-channel).
 

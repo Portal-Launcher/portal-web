@@ -1,5 +1,5 @@
 source: 29020da5
-title: Agrega mods
+title: Agregar mods
 seo: Agregar mods y modpacks en Portal Launcher
 section: Mods y packs
 description: Busca mods, paquetes de recursos y shaders en Modrinth y CurseForge, y guarda listas de los que usas siempre.

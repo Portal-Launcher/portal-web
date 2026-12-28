@@ -13,10 +13,10 @@ needs: signpath
 <p class="legal__date">마지막 변경: 2026년 12월 21일. <a class="link" href="https://github.com/Portal-Launcher/portal-web/commits/main/src/pages/code-signing.html">이 페이지의 모든 변경 기록</a></p>
 </div>
 <div class="wrap"><div class="legal">
-<p>서명은 Windows와 사용자에게 누가 파일을 만들었는지, 그리고 그 뒤로 아무도 파일을 바꾸지 않았다는 걸 알려 줘요. SignPath Foundation은 오픈 소스 프로젝트에 인증서를 무료로 주고, 이 페이지는 그에 따르는 약속이에요. Portal이 무엇을, 어떻게 서명하는지, 그리고 누가 결정하는지요.</p>
-{{^config.signed}}<p>Portal의 파일은 아직 서명되어 있지 않아요. 릴리스가 서명되기 전까지는 Windows가 설치 파일을 실행하기 전에 경고하고, 다운로드를 확실히 믿으려면 <a class="link" href="/help/check-your-download">직접 확인</a>하는 방법밖에 없어요.</p>{{/config.signed}}
+<p>서명은 Windows와 사용자에게 누가 파일을 만들었는지, 그리고 그 뒤로 아무도 파일을 바꾸지 않았다는 걸 알려 줘요. SignPath Foundation은 오픈 소스 프로젝트에 인증서를 무료로 주고, 이 페이지는 그에 따르는 약속이에요. Portal이 무엇에 어떻게 서명하는지, 누가 결정하는지 적어 두었어요.</p>
+{{^config.signed}}<p>Portal의 파일은 아직 서명되어 있지 않아요. 릴리스가 서명되기 전까지는 Windows가 설치 파일을 실행하기 전에 경고하고, 다운로드한 파일이 진짜인지 알려면 <a class="link" href="/help/check-your-download">직접 확인</a>하는 방법밖에 없어요.</p>{{/config.signed}}
 
-<h2 id="what-is-signed">무엇을 서명하나요</h2>
+<h2 id="what-is-signed">어떤 파일에 서명하나요</h2>
 <p><a class="link" href="https://github.com/{{config.repo}}">공개 저장소</a>의 소스로 Portal이 직접 빌드하는 Windows 프로그램만 서명해요.</p>
 <ul>
 <li><code>PortalLauncherInstaller.exe</code>: 이 사이트에서 받는 작은 설치 파일.</li>
@@ -24,17 +24,17 @@ needs: signpath
 <li><code>portallauncher.exe</code>: 런처 자체.</li>
 <li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code>, <code>portallauncher_filelink.exe</code>: 런처 옆에서 업데이트를 적용하고 파일 링크를 만드는 도우미 프로그램.</li>
 </ul>
-{{^os.windowsOnly}}<p>Mac과 Linux 파일은 여기에 포함되지 않아요. Mac 앱은 인증서가 아니라 빌드 자체로 서명되고 Apple의 공증을 받지 않아서, macOS가 처음 열 때 한 번 물어봐요. Linux AppImage는 서명되지 않아요. 두 경우 모두 릴리스에 있는 빌드 출처 증명(build provenance attestation)과 체크섬으로 어떤 커밋이 빌드했는지 알 수 있어요. <a class="link" href="/help/check-your-download">다운로드 확인하기</a></p>
+{{^os.windowsOnly}}<p>Mac과 Linux 파일은 여기에 포함되지 않아요. Mac 앱은 인증서 없이 빌드 과정에서 서명되고 Apple의 공증을 받지 않아서, 처음 열 때 macOS가 한 번 물어봐요. Linux AppImage는 서명되지 않아요. 두 경우 모두 릴리스에 있는 빌드 출처 증명(build provenance attestation)과 체크섬으로 어떤 커밋이 빌드했는지 알 수 있어요. <a class="link" href="/help/check-your-download">다운로드 확인하기</a></p>
 {{/os.windowsOnly}}<p>각 파일은 제품 이름이 Portal Launcher이고, 함께 나오는 릴리스와 같은 버전이 적혀 있어요. 빌드는 서명을 요청하기 전에 이 두 가지를 확인하고, 다르게 적힌 파일이 있으면 멈춰요.</p>
 <p>Portal이 만들지 않은 것은 만든 곳의 서명을 그대로 두거나, 서명이 없어요. 런처와 함께 들어 있는 Qt와 그 밖의 라이브러리, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, Portal이 Minecraft 버전마다 다운로드하는 Java, Microsoft가 직접 서명하는 Microsoft Visual C++ 런타임이 그래요. Portal은 모드, 모드팩, Minecraft에 절대 서명하지 않아요. <a class="link" href="/credits">Portal에 함께 들어 있는 모든 것</a></p>
 
-<h2 id="how-a-release-is-signed">릴리스는 이렇게 서명해요</h2>
+<h2 id="how-a-release-is-signed">릴리스 서명 과정</h2>
 <ol>
 <li>릴리스는 Portal 저장소의 공개 커밋에 붙인 태그에서 시작해요. 태그가 소스의 버전과 맞지 않으면 빌드가 멈춰요.</li>
-<li>GitHub Actions가 그 커밋에서 모든 파일을 GitHub의 서버에서 빌드해요. 개인 컴퓨터에서 빌드한 파일은 절대 서명하지 않아요.</li>
+<li>GitHub Actions가 그 커밋으로 모든 파일을 GitHub 서버에서 빌드해요. 개인 컴퓨터에서 빌드한 파일은 절대 서명하지 않아요.</li>
 <li>빌드는 GitHub Actions에서 곧바로 SignPath에 파일들을 하나의 서명 요청으로 보내요.</li>
 <li>제가 요청을 확인해요. 릴리스 빌드에서 온 것인지, main 브랜치의 태그인지, 제가 아는 커밋인지를요. 그런 다음 승인하거나 거절해요. 모든 요청은 하나씩 직접 승인해요.</li>
-<li>SignPath가 SignPath Foundation의 인증서로 파일에 서명하고, 서명된 파일로 릴리스가 나가요. 각 파일에는 빌드 출처 증명도 그대로 있어서, 어떤 커밋이 빌드했는지 확인할 수 있어요. <a class="link" href="/help/check-your-download">다운로드 확인하기</a></li>
+<li>SignPath가 SignPath Foundation의 인증서로 파일에 서명하면, 서명된 파일로 릴리스를 내보내요. 각 파일에는 빌드 출처 증명도 그대로 있어서, 어떤 커밋이 빌드했는지 확인할 수 있어요. <a class="link" href="/help/check-your-download">다운로드 확인하기</a></li>
 </ol>
 
 <h2 id="team-roles">팀 역할</h2>
@@ -50,13 +50,13 @@ needs: signpath
 
 <h2 id="privacy">개인정보 보호</h2>
 <p>서명된 프로그램은 Portal이 작동하는 데 필요한 서비스와 통신해요. 로그인과 게임 다운로드에는 Microsoft와 Mojang, 모드에는 Modrinth와 CurseForge, Portal 자체 업데이트에는 GitHub, 버전 목록에는 Prism Launcher의 메타데이터 서버{{#accounts}}, Portal 계정을 쓰면 Portal 자체 계정 서비스{{/accounts}}예요. <a class="link" href="/help/what-is-sent">전체 목록과 각 서비스에 전달되는 내용</a></p>
-{{#accounts}}<p>Portal 계정이 있으면 런처가 끌 때까지 계정에 플레이 통계도 보관해요.{{#release.asksStatistics}} 설치 파일이 무엇이든 설치하기 전에 이를 알려 주고, 설치 파일의 옵션에 처음부터 통계를 끌 수 있는 <strong>플레이 통계</strong> 스위치가 있어요.{{/release.asksStatistics}} 런처의 설정과 계정 페이지에도 같은 스위치가 있어요.</p>{{/accounts}}
-{{^accounts}}<p>런처에는 원격 분석(텔레메트리)이 없어요. 사용자가 무엇을 하는지 보고하지 않아요.</p>{{/accounts}}
+{{#accounts}}<p>Portal 계정이 있으면 직접 끄기 전까지 플레이 통계도 계정에 보관돼요.{{#release.asksStatistics}} 설치 프로그램이 설치를 시작하기 전에 이를 알려 주고, 설치 프로그램의 옵션에 처음부터 통계를 끌 수 있는 <strong>플레이 통계</strong> 스위치가 있어요.{{/release.asksStatistics}} 런처의 설정과 계정 페이지에도 같은 스위치가 있어요.</p>{{/accounts}}
+{{^accounts}}<p>런처에는 원격 분석(텔레메트리)이 없어요. 사용자가 무엇을 하는지 전송하지 않아요.</p>{{/accounts}}
 <p>무엇이 왜 저장되는지, 그리고 지우는 방법은 모두 <a class="link" href="/privacy">개인정보 처리방침</a>에 있어요. 위 서비스들은 각자의 개인정보 처리방침이 있고, 그 페이지에서 링크해 두었어요.</p>
 
 <h2 id="removing-portal">Portal 제거하기</h2>
-<p>Portal은 다른 앱처럼 제거돼요. Windows에서 설정, 앱, 설치된 앱을 차례로 열고 Portal Launcher 옆의 제거를 고르세요. 설치 파일로도 제거할 수 있어요. 세계와 인스턴스는 직접 지우기 전까지 데이터 폴더에 남아 있어요. <a class="link" href="/help/update-or-remove">Portal 업데이트하기와 제거하기</a></p>
+<p>Portal은 다른 앱처럼 제거하면 돼요. Windows에서 설정, 앱, 설치된 앱을 차례로 열고 Portal Launcher 옆의 제거를 고르세요. 설치 프로그램으로도 제거할 수 있어요. 세계와 인스턴스는 직접 지우기 전까지 데이터 폴더에 남아 있어요. <a class="link" href="/help/update-or-remove">Portal 업데이트하기와 제거하기</a></p>
 
-<h2 id="report-a-problem">무언가 이상해 보이면</h2>
+<h2 id="report-a-problem">이상한 점을 발견했다면</h2>
 <p>이 사이트나 Portal의 <a class="link" href="https://github.com/{{config.repo}}/releases">GitHub 릴리스</a>에서 오지 않았는데 Portal 이름이 붙은 서명된 파일을 발견했거나, 서명된 Portal 프로그램이 이 페이지에 없는 일을 한다면 알려 주세요. <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>로 메일을 보내거나, GitHub의 비공개 <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> 페이지를 이용하세요. 인증서의 주인인 <a class="link" href="https://signpath.org">SignPath Foundation</a>에 알려도 돼요.</p>
 </div></div>

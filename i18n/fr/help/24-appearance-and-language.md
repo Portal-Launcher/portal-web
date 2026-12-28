@@ -23,14 +23,14 @@ La **Couleur d’accentuation** est celle du bouton principal, de ce qui est sé
 
 ## Taille
 
-**Taille de l’interface** agrandit ou réduit le texte et les contrôles, de 90 à 125 pour cent.
+**Taille de l’interface** agrandit ou réduit le texte et les éléments de l’interface, de 90 à 125 pour cent.
 
 ## Autres interrupteurs
 
 | Réglage | Ce qu’il fait |
 |---|---|
-| **Utiliser la barre de titre de Windows** | Désactivé, la barre du haut de Portal sert de barre de titre et a ses propres boutons de fenêtre. Activé, Windows dessine sa barre de titre habituelle au-dessus, ce qu’attendent certains outils de gestion de fenêtres et certains thèmes. |
-| **Réduire les animations** | Les éléments apparaissent sur place au lieu de glisser et de s’estomper. Plus reposant pour les yeux, et pour les puces graphiques lentes. |
+| **Utiliser la barre de titre de Windows** | Désactivé : la barre du haut de Portal sert de barre de titre et a ses propres boutons de fenêtre. Activé : Windows dessine sa barre de titre habituelle au-dessus, ce qu’attendent certains outils de gestion de fenêtres et certains thèmes. |
+| **Réduire les animations** | Les éléments apparaissent sur place au lieu de glisser et de s’estomper. Plus reposant pour les yeux, et pour les cartes graphiques lentes. |
 | **Afficher les instances en** | **Grille** affiche des cartes avec une illustration, **Compact** fait tenir une grande bibliothèque sur un seul écran, et **Liste** a une colonne par information. |
 | **Démarrer avec la barre latérale repliée** | La barre latérale n’affiche que des icônes jusqu’à ce que vous l’ouvriez. **Ctrl B** la replie à tout moment. |
 
@@ -47,7 +47,7 @@ La liste contient les langues dans lesquelles Portal est entièrement traduit :
 
 ## Dates et nombres
 
-**Dates et nombres au format de Windows** se trouve dans le même groupe. Désactivé, les dates et les nombres suivent la langue que vous avez choisie. Activé, ils suivent votre région dans Windows, par exemple une horloge sur 24 heures ou une virgule avant les décimales.
+**Dates et nombres au format de Windows** se trouve dans le même groupe. Désactivé : les dates et les nombres suivent la langue que vous avez choisie. Activé : ils suivent votre région dans Windows, par exemple une horloge sur 24 heures ou une virgule avant les décimales.
 
 ## L’apparence de votre joueur
 

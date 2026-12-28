@@ -2,7 +2,7 @@ source: abd603a6
 title: Minecraft-Konten
 seo: Minecraft-Konten und offline spielen in Portal Launcher
 section: Konten und Freunde
-description: Mit dem Microsoft-Konto anmelden, dem Minecraft gehört, ein zweites Konto hinzufügen, offline spielen, und was Portal ohne Konto kann und was nicht.
+description: Mit dem Microsoft-Konto anmelden, das Minecraft besitzt, ein zweites Konto hinzufügen, offline spielen, und was Portal ohne Konto kann und was nicht.
 keywords: Login, einloggen, anmelden, abmelden, Microsoft-Konto, Mojang, Passwort, Code, Konto wechseln, mehrere Konten, Zweitaccount, Alt, offline, Offline-Konto, gecrackt, cracked, kostenlos, Demo, LAN, kein Internet, Minecraft kaufen
 ---
 Zum Spielen braucht Portal ein Microsoft-Konto, dem Minecraft: Java Edition gehört. Ohne eins kannst du trotzdem Instanzen erstellen, Mods installieren und jede Einstellung ändern. Nur das Spielen und die Garderobe warten darauf.
@@ -26,7 +26,7 @@ Die Kontoschaltfläche unten in der Seitenleiste zeigt, wer angemeldet ist. Wenn
 |---|---|
 | **Zum Spielen anmelden** | Es ist noch kein Konto angemeldet. |
 | **Erneut anmelden** | Deine Anmeldung ist abgelaufen. Mach den Schritt mit dem Code noch einmal. |
-| **Kein Spiel auf diesem Konto** | Diesem Microsoft-Konto gehört Minecraft: Java Edition nicht. Nimm ein anderes Konto oder kauf das Spiel auf der offiziellen Website von Minecraft. |
+| **Kein Spiel auf diesem Konto** | Dieses Microsoft-Konto besitzt Minecraft: Java Edition nicht. Nimm ein anderes Konto oder kauf das Spiel auf der offiziellen Website von Minecraft. |
 
 ## Mehr als ein Konto
 
@@ -48,7 +48,7 @@ Ist Microsoft nicht erreichbar, wenn du auf **Spielen** drückst, startet das Sp
 
 Ein Offline-Konto ist ein Name ohne Anmeldung dahinter. Es ist zum Alleinspielen gedacht, für ein LAN oder für einen Testserver, der keine Konten prüft. Normalen Servern kann es nicht beitreten.
 
-Portal lässt dich erst eins hinzufügen, wenn ein Microsoft-Konto, dem Minecraft gehört, auf diesem PC ist. Um eins hinzuzufügen, schalte unten in der Liste der Einstellungen **Erweiterte Einstellungen** ein und nutze dann **Offline-Konto hinzufügen** in **Einstellungen** unter **Konto**. Der Name kann bis zu 16 Zeichen lang sein.
+Portal lässt dich erst eins hinzufügen, wenn ein Microsoft-Konto, das Minecraft besitzt, auf diesem PC ist. Um eins hinzuzufügen, schalte unten in der Liste der Einstellungen **Erweiterte Einstellungen** ein und nutze dann **Offline-Konto hinzufügen** in **Einstellungen** unter **Konto**. Der Name kann bis zu 16 Zeichen lang sein.
 
 ## Modrinth ist ein anderes Konto
 

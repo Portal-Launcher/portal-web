@@ -36,14 +36,14 @@ Une copie est un bon moyen d’essayer une modification risquée. Si la copie ne
 ## Changer la version de Minecraft ou le chargeur de mods
 
 1. Ouvrez l’instance et allez dans son onglet **Paramètres**.
-2. À côté de **Minecraft et chargeur**, appuyez sur **Changer**.
+2. À côté de **Minecraft et chargeur**, cliquez sur **Changer**.
 3. Choisissez la version de Minecraft, le chargeur de mods et la version du chargeur, puis confirmez.
 
 Vos mods ne sont pas modifiés par cette opération. Après un passage à une autre version, l’instance liste les mods qui ne conviennent plus, pour que vous puissiez les mettre à jour ou les supprimer.
 
 > Les mondes ouverts dans une version plus récente de Minecraft ne peuvent pas revenir à une plus ancienne. [Sauvegardez-les](/help/worlds-and-backups) avant de changer de version.
 
-Avec **Toujours passer au Minecraft le plus récent**, au même endroit, Portal cherche un Minecraft plus récent avant chaque lancement et y fait passer l’instance. Les mods ne sont pas mis à jour en même temps : c’est donc fait pour les instances sans mods.
+Avec **Toujours passer à la dernière version de Minecraft**, au même endroit, Portal cherche un Minecraft plus récent avant chaque lancement et y fait passer l’instance. Les mods ne sont pas mis à jour en même temps : c’est donc fait pour les instances sans mods.
 
 ## Supprimer
 

@@ -1,7 +1,7 @@
 source: a5acedf7
 title: Descubrir, creadores y reseñas
 section: Mods y packs
-description: Qué muestra la portada y por qué, cómo seguir a quienes hacen lo que te gusta y cómo funcionan las valoraciones.
+description: Qué muestra la portada y por qué, cómo seguir a quienes hacen lo que te gusta y cómo funcionan las calificaciones.
 keywords: descubrir, discover, portada, página principal, en alza, tendencias, populares, modpacks nuevos, recomendados, recomendaciones, colecciones, seguir, creador, autor, reseña, opinión, valoración, puntuación, valorar mods, estrellas, recomendar, pulgar arriba, denunciar una reseña, responder, a qué jugar, curador, curaduría, crear una colección, me gusta, mis reseñas
 needs: accounts
 ---
@@ -22,18 +22,18 @@ Presiona el nombre de quien hizo un pack o un mod para ver todo su trabajo, y **
 
 Nadie se entera de que lo sigues. Para esto no necesitas una cuenta. Con una [cuenta de Portal](/help/portal-account), la lista es la misma en todas tus PC.
 
-## Valoraciones y reseñas
+## Calificaciones y reseñas
 
 “8 de cada 10 lo recomiendan” significa que, de todos los que lo jugaron en Portal y respondieron, ocho de cada diez lo recomiendan. Aparece a partir de diez respuestas. Antes de eso, Portal dice que todavía son muy pocas y muestra las reseñas que haya.
 
-Para valorar algo, primero juégalo media hora. Hay dos respuestas, **Lo recomiendo** y **No lo recomiendo**, y puedes agregar hasta tres palabras y unas líneas. Puedes cambiar o eliminar tu respuesta cuando quieras. Puedes darla:
+Para calificar algo, primero juégalo media hora. Hay dos respuestas, **Lo recomiendo** y **No lo recomiendo**, y puedes agregar hasta tres palabras y unas líneas. Puedes cambiar o eliminar tu respuesta cuando quieras. Puedes darla:
 
 - en la página del pack o del mod en Descubrir, en **Reseñas**
 - junto a cada mod, en la lista de mods de una instancia
-- para toda una instancia a la vez: abre su lista de mods y presiona **Valorar mods**
-- en el **Resumen** de una instancia: después de jugar, te pregunta por dos cosas que aún no valoraste, como máximo una vez por semana
+- para toda una instancia a la vez: abre su lista de mods y presiona **Calificar mods**
+- en el **Resumen** de una instancia: después de jugar, te pregunta por dos cosas que aún no calificaste, como máximo una vez por semana
 
-**Tú decides quién la lee**: todos, tus amigos o nadie. Una respuesta que nadie puede leer también cuenta en la valoración. Tu tiempo jugado aparece al lado solo para quienes pueden ver tus horas en tu perfil.
+**Tú decides quién la lee**: todos, tus amigos o nadie. Una respuesta que nadie puede leer también cuenta en la calificación. Tu tiempo jugado aparece al lado solo para quienes pueden ver tus horas en tu perfil.
 
 Las reseñas de tus amigos y de las personas a las que sigues van primero. Cuando un amigo recomienda algo, ves su nombre al lado, en Descubrir y en tu lista de mods. Todo lo que recomiendas y otros pueden leer está en [tu perfil](/help/your-profile).
 
@@ -43,7 +43,7 @@ Debajo de una reseña hay un pulgar arriba y un pulgar abajo, para decir si te s
 
 Puedes responder una vez a cada reseña, y todos los que pueden leer la reseña ven tu respuesta. Portal sabe que un proyecto es tuyo cuando tu cuenta de Modrinth está conectada y forma parte del equipo del proyecto en Modrinth. Si un proyecto solo está en CurseForge, escribe a {{config.contact}}.
 
-No puedes valorar tu propio trabajo.
+No puedes calificar tu propio trabajo.
 
 ## Crear colecciones
 

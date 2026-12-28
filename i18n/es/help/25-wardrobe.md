@@ -2,7 +2,7 @@ source: fea98699
 title: El armario
 seo: El armario: skins, capas y atuendos - Portal Launcher
 section: Hazlo tuyo
-description: Usa el armario de Portal Launcher: agrega skins desde un archivo o un nombre, pruébatelas en 3D con capa o élitros, píntalas y guarda atuendos.
+description: Usa el armario de Portal Launcher: agrega skins desde un archivo o un nombre, pruébatelas en 3D con capa o elytra, píntalas y guarda atuendos.
 keywords: skin, skins, cambiar skin, aspecto, capa, capas, élitros, elytra, delgado, clásico, alex, steve, editor de skins, pintar, atuendo, historial de skins, png
 ---
 En el **Armario** están tus skins. Muestra a tu jugador en 3D: arrástralo para girarlo y elige una pose para ver cómo se mueve la skin.
@@ -17,9 +17,9 @@ Presiona **Agregar** y trae una skin: desde un archivo `.png`, un nombre de juga
 
 Elige brazos **Clásico** o **Delgado** según la skin y luego presiona **Usar esta skin**. La skin se envía a Mojang, así que se ve en todos los launchers y en todos los servidores.
 
-## Capas y élitros
+## Las capas y la elytra
 
-Aparecen todas las capas que tiene tu cuenta de Minecraft. Ponte una para verla en el modelo, y activa los élitros para ver cómo quedan las alas de la capa.
+Aparecen todas las capas que tiene tu cuenta de Minecraft. Ponte una para verla en el modelo, y activa la elytra para ver cómo quedan las alas de la capa.
 
 ## Pintar
 

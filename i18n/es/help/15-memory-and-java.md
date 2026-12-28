@@ -41,7 +41,7 @@ Al crear una instancia, **Avanzado**, en la ventana **Nueva instancia**, tiene *
 
 ## Java
 
-Deja activado **Dejar que Portal gestione Java**. Así Portal descarga el Java adecuado para cada versión de Minecraft y lo mantiene actualizado. Cada versión de Minecraft necesita una versión de Java distinta, y esto es lo que más suele salir mal cuando se configura a mano.
+Deja activado **Dejar que Portal administre Java**. Así Portal descarga el Java adecuado para cada versión de Minecraft y lo mantiene actualizado. Cada versión de Minecraft necesita una versión de Java distinta, y esto es lo que más suele salir mal cuando se configura a mano.
 
 Las demás opciones están en **Ajustes**, en **Minecraft**, en el grupo **Java**:
 
@@ -65,7 +65,7 @@ Las versiones de Java que descarga Portal se descomprimen en la **Carpeta de Jav
 
 ## Ajuste fino
 
-**Fotogramas más estables** y **Recolector de basura** cambian cómo limpia Java la memoria mientras el juego está abierto. [Mejora de rendimiento](/help/runtime-boost) los explica, junto con el interruptor que los configura por ti.
+**FPS más estables** y **Recolector de basura** cambian cómo limpia Java la memoria mientras el juego está abierto. [Mejora de rendimiento](/help/runtime-boost) los explica, junto con el interruptor que los configura por ti.
 
 ## Cuánta darle
 

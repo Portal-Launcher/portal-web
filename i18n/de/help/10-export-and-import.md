@@ -24,15 +24,15 @@ Für ein Modrinth- oder CurseForge-Pack kannst du **Packname**, **Version**, **Z
 
 ## Was hineinkommt
 
-Wenn du von der Seite der Instanz aus exportierst, gibt es unter **Was enthalten sein soll** drei Kästchen:
+Wenn du von der Seite der Instanz aus exportierst, gibt es unter **Was enthalten sein soll** diese Kästchen:
 
-- **Welten und ihre Sicherungen**
+- **Welten** und **Weltsicherungen**
 - **Screenshots**
 - **Deine Spieleinstellungen und Serverliste**
 
 Logs, Absturzberichte und Caches werden immer weggelassen.
 
-> Eine Packdatei mit deinen Welten darin kann groß sein, und jeder, dem du sie schickst, bekommt auch deine Welten. Lass das Kästchen **Welten und ihre Sicherungen** leer, wenn du nur die Mods weitergeben willst.
+> Eine Packdatei mit deinen Welten darin kann groß sein, und jeder, dem du sie schickst, bekommt auch deine Welten. Lass die Kästchen **Welten** und **Weltsicherungen** leer, wenn du nur die Mods weitergeben willst.
 
 ## Eine Packdatei importieren
 

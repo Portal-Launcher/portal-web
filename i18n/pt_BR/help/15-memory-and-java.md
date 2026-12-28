@@ -48,7 +48,7 @@ As outras opções ficam em **Configurações**, em **Minecraft**, no grupo **Ja
 | Configuração | O que faz |
 |---|---|
 | **Baixar o Java quando nenhum servir** | Deixa o Portal baixar um Java quando nenhum dos que estão no PC serve para a versão do Minecraft. |
-| **Usar este Java em vez disso** | Escolhe um único Java para todas as instâncias. O Portal pode procurar os que já estão neste PC, ou você pode usar **Navegar** para achar um. |
+| **Usar este Java em vez disso** | Escolhe um único Java para todas as instâncias. O Portal pode procurar os que já estão neste PC, ou você pode usar **Procurar** para achar um. |
 | **Obter outro Java** | Baixa um Java específico para a própria pasta do Portal, para um pack que pede uma versão ou um fornecedor que o Portal não escolheria. São oferecidos o Eclipse Temurin e o Azul Zulu. |
 | **Argumentos do Java** | Opções extras para o comando que abre o jogo. Não coloque `-Xmx` nem `-Xms`: as configurações de memória acima já cuidam deles. |
 | **Pular a verificação da versão do Java** | Deixa o jogo abrir com um Java incompatível com aquela versão do Minecraft. Normalmente ele fecha inesperadamente. Alguns modpacks antigos precisam disso. |
@@ -57,7 +57,7 @@ Algumas dessas linhas só aparecem quando **Configurações avançadas** está l
 
 ## Um Java diferente para uma instância
 
-Na aba **Configurações** da instância, em **Java e memória**, clique em **Usar outro** ao lado de **Java**, ou use **Navegar** para achar um. A partir daí a instância sempre abre com o Java que você escolheu, e o Portal não o atualiza nem o substitui.
+Na aba **Configurações** da instância, em **Java e memória**, clique em **Usar outro** ao lado de **Java**, ou use **Procurar** para achar um. A partir daí a instância sempre abre com o Java que você escolheu, e o Portal não o atualiza nem o substitui.
 
 ## Onde o Java fica guardado
 
@@ -65,7 +65,7 @@ As versões do Java que o Portal baixa são descompactadas na **Pasta do Java**.
 
 ## Ajuste fino
 
-**Quadros mais estáveis** e **Coletor de lixo** mudam como o Java limpa a memória enquanto o jogo roda. O [Turbo de execução](/help/runtime-boost) explica os dois, junto com o botão que configura tudo para você.
+**Quadros mais estáveis** e **Coletor de lixo** mudam como o Java limpa a memória enquanto o jogo roda. O [Turbo do jogo](/help/runtime-boost) explica os dois, junto com o botão que configura tudo para você.
 
 ## Quanto dar ao jogo
 

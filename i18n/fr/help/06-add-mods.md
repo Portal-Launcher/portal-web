@@ -7,7 +7,7 @@ keywords: installer des mods, ajouter des mods, modrinth, curseforge, découvrir
 ---
 ## Depuis une instance
 
-Ouvrez l’instance, allez dans **Contenu**, et appuyez sur **Ajouter du contenu**. La recherche ne montre que ce qui convient : la bonne version de Minecraft et le bon chargeur de mods. Tout ce dont un mod a besoin pour fonctionner est ajouté avec lui.
+Ouvrez l’instance, allez dans **Contenu**, et cliquez sur **Ajouter du contenu**. La recherche ne montre que ce qui convient : la bonne version de Minecraft et le bon chargeur de mods. Tout ce dont un mod a besoin pour fonctionner est ajouté avec lui.
 
 Une instance sans chargeur de mods ne peut pas recevoir de mods. Son onglet Contenu propose d’abord **Installer un chargeur de mods**.
 
@@ -17,7 +17,7 @@ Une instance sans chargeur de mods ne peut pas recevoir de mods. Son onglet Cont
 
 ![La page Découvrir sur son onglet Modpacks, avec des onglets pour les mods, les packs de ressources, les shaders, les packs de données et les favoris, un bouton Filtres, et un pack en grand avec son bouton Installer.](discover)
 
-Appuyez sur **Ajouter à l’instance** et choisissez l’instance. Pour un modpack, le bouton dit **Installer**, et crée une nouvelle instance. Les téléchargements passent dans une file d’attente : vous pouvez donc continuer à parcourir pendant ce temps.
+Cliquez sur **Ajouter à l’instance** et choisissez l’instance. Pour un modpack, le bouton dit **Installer**, et crée une nouvelle instance. Les téléchargements passent dans une file d’attente : vous pouvez donc continuer à parcourir pendant ce temps.
 
 Certains mods CurseForge doivent être récupérés dans votre navigateur. Portal vous guide : voir [Les mods à télécharger à la main](/help/download-by-hand).
 

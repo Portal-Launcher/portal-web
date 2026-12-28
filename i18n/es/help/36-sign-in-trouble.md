@@ -7,7 +7,7 @@ keywords: login, iniciar sesión, no puedo iniciar sesión, no me deja iniciar s
 ---
 En [Cuentas de Minecraft](/help/minecraft-accounts) se explica cómo funciona normalmente el inicio de sesión. Esta página es para cuando algo sale mal.
 
-Cuando un inicio de sesión falla, **Ajustes**, en **Cuenta**, dice **No se pudo iniciar sesión**, con el motivo debajo. En el primer inicio, el mismo motivo aparece bajo **El inicio de sesión no terminó**. **Reintentar** te da un código nuevo.
+Cuando un inicio de sesión falla, **Ajustes**, en **Cuenta**, dice **No se pudo iniciar sesión**, con el motivo debajo. En el primer inicio, el mismo motivo aparece bajo **No se completó el inicio de sesión**. **Reintentar** te da un código nuevo.
 
 ## La cuenta no tiene perfil de Xbox
 
@@ -17,7 +17,7 @@ El motivo empieza con **Esta cuenta de Microsoft no tiene un perfil de Xbox Live
 
 El motivo dice **Esta cuenta de Microsoft es de un menor de edad y no está vinculada a una familia.** Un adulto tiene que agregar la cuenta a un grupo familiar de Microsoft. El mensaje remite a la [página de ayuda de Minecraft](https://help.minecraft.net/hc/en-us/articles/4408968616077) para los pasos.
 
-Si dice que tu tutor **no ha permitido el juego multijugador**, el adulto lo cambia en [account.microsoft.com/family](https://account.microsoft.com/family/).
+Si dice que **tu tutor no te dio permiso para jugar en línea**, el adulto lo cambia en [account.microsoft.com/family](https://account.microsoft.com/family/).
 
 ## La cuenta no tiene el juego
 
@@ -42,7 +42,7 @@ Si tu navegador tenía iniciada la sesión de otra cuenta de Microsoft, Portal q
 
 ## No se puede conectar con Microsoft
 
-Mientras agregas una cuenta, el motivo nombra el paso que falló, como **Autorización del dispositivo fallida**. Comprueba tu conexión y presiona **Reintentar**.
+Mientras agregas una cuenta, el motivo nombra el paso que falló, como **Falló la autorización del dispositivo**. Revisa tu conexión y presiona **Reintentar**.
 
 Con una cuenta que ya está en esta PC, aún puedes jugar:
 

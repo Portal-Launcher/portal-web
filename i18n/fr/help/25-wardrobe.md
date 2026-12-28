@@ -13,9 +13,9 @@ La garde-robe a besoin d’un compte Minecraft connecté. Voir [Comptes Minecraf
 
 ## Porter un skin
 
-Appuyez sur **Ajouter** et importez un skin : depuis un fichier `.png`, le pseudo d’un joueur, un lien, le presse-papiers ou un autre launcher. Vous pouvez aussi enregistrer le skin que vous portez en ce moment.
+Cliquez sur **Ajouter** et importez un skin : depuis un fichier `.png`, le pseudo d’un joueur, un lien, le presse-papiers ou un autre launcher. Vous pouvez aussi enregistrer le skin que vous portez en ce moment.
 
-Choisissez les bras **Classique** ou **Fin** selon le skin, puis appuyez sur **Porter ce skin**. Le skin est envoyé à Mojang : il s’affiche donc dans tous les launchers et sur tous les serveurs.
+Choisissez les bras **Classique** ou **Fin** selon le skin, puis cliquez sur **Porter ce skin**. Le skin est envoyé à Mojang : il s’affiche donc dans tous les launchers et sur tous les serveurs.
 
 ## Capes et élytres
 

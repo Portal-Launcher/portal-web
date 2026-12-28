@@ -48,7 +48,7 @@ Nunca necesitas Google Drive para unirte a un mundo.
 - **Portal solo ve sus propios archivos.** Tiene su propia carpeta, y no puede ver nada más de tu Drive.
 - **Usa tu almacenamiento.** El primer guardado ocupa lo mismo que el mundo. Después, cada guardado agrega solo lo que cambió. Portal siempre deja 2 GB libres.
 - **Los mundos se cifran** antes de salir de tu PC. Solo pueden abrirlos los amigos que pueden ser anfitriones del mundo. Los servidores de Portal no pueden. Google sí podría, porque la clave también está en tu Drive.
-- **Qué pueden ver tus amigos.** Descargan el mundo de tu Drive, así que pueden ver el nombre, la foto y quizás el correo electrónico de tu cuenta de Google.
+- **Qué pueden ver tus amigos.** Descargan el mundo de tu Drive, así que pueden ver el nombre, la foto y quizá el correo electrónico de tu cuenta de Google.
 
 Si tu Drive está lleno o la conexión se corta, puedes seguir jugando. En ese caso, tus amigos solo pueden recibir tu último guardado con tu PC encendida, y Portal te avisa.
 

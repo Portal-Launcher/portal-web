@@ -11,13 +11,13 @@ Quando um login falha, **Configurações**, em **Conta**, mostra **O login não 
 
 ## A conta não tem perfil do Xbox
 
-O motivo começa com **Essa conta Microsoft não tem um perfil Xbox Live.** A conta nunca foi usada com o Xbox. Faça login uma vez em [minecraft.net](https://www.minecraft.net) com a mesma conta e conclua o que for pedido. Se a conta não comprou o jogo, compre lá primeiro. Depois clique em **Tentar de novo**.
+O motivo começa com **Esta conta Microsoft não tem um perfil do Xbox Live.** A conta nunca foi usada com o Xbox. Faça login uma vez em [minecraft.net](https://www.minecraft.net) com a mesma conta e conclua o que for pedido. Se a conta não comprou o jogo, compre lá primeiro. Depois clique em **Tentar de novo**.
 
 ## Uma conta infantil
 
-O motivo diz **Esta conta Microsoft foi registrada por um menor de idade e não está vinculada a um plano familiar.** Um adulto precisa adicionar a conta a um grupo familiar da Microsoft. A mensagem leva à [página de ajuda do Minecraft](https://help.minecraft.net/hc/en-us/articles/4408968616077), com o passo a passo.
+O motivo diz **Esta conta Microsoft é de um menor de idade e não está vinculada a uma família.** Um adulto precisa adicionar a conta a um grupo familiar da Microsoft. A mensagem leva à [página de ajuda do Minecraft](https://help.minecraft.net/hc/en-us/articles/4408968616077), com o passo a passo.
 
-Se disser **seu guardião não permitiu que participe online**, o adulto muda isso em [account.microsoft.com/family](https://account.microsoft.com/family/).
+Se disser **seu responsável não deu permissão para você jogar online**, o adulto muda isso em [account.microsoft.com/family](https://account.microsoft.com/family/).
 
 ## A conta não tem o jogo
 

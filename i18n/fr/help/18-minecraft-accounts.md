@@ -11,7 +11,7 @@ Le bouton **Jouer** ne lance pas le jeu sans un compte qui le possède, et il ne
 
 ## Se connecter
 
-1. Ouvrez **Paramètres**, puis **Compte**, et appuyez sur **Ajouter un compte**. Le premier démarrage propose la même chose avec **Se connecter avec Microsoft**.
+1. Ouvrez **Paramètres**, puis **Compte**, et cliquez sur **Ajouter un compte**. Le premier démarrage propose la même chose avec **Se connecter avec Microsoft**.
 2. Portal affiche un code court et ouvre la page de Microsoft elle-même dans votre navigateur.
 3. Saisissez-y le code et connectez-vous à votre compte Microsoft.
 4. Revenez dans Portal. Votre compte y est, avec votre pseudo.
@@ -42,13 +42,13 @@ Une instance peut toujours utiliser un compte précis. Ouvrez son onglet **Param
 
 Ouvrez la flèche à côté du bouton **Jouer** et choisissez **Jouer hors ligne**. Le jeu démarre sans vérification auprès de Microsoft, pour jouer seul quand vous n’avez pas Internet. Il vous faut quand même un compte qui possède le jeu, déjà connecté sur ce PC auparavant.
 
-Si Microsoft est injoignable quand vous appuyez sur **Jouer**, le jeu démarre tout seul hors ligne.
+Si Microsoft est injoignable quand vous cliquez sur **Jouer**, le jeu démarre tout seul hors ligne.
 
 ## Les comptes hors ligne
 
-Un compte hors ligne n’est qu’un nom, sans connexion. Il sert à jouer seul, en LAN, ou sur un serveur de test qui ne vérifie pas les comptes. Il ne peut pas rejoindre les serveurs ordinaires.
+Un compte hors ligne n’est qu’un pseudo, sans connexion. Il sert à jouer seul, en LAN, ou sur un serveur de test qui ne vérifie pas les comptes. Il ne peut pas rejoindre les serveurs ordinaires.
 
-Portal ne vous laisse en ajouter un qu’une fois qu’un compte Microsoft qui possède Minecraft est sur ce PC. Pour en ajouter un, activez **Paramètres avancés** en bas de la liste des paramètres, puis utilisez **Ajouter un compte hors ligne** dans **Paramètres**, sous **Compte**. Le nom peut faire jusqu’à 16 caractères.
+Portal ne vous laisse en ajouter un qu’une fois qu’un compte Microsoft qui possède Minecraft est sur ce PC. Pour en ajouter un, activez **Paramètres avancés** en bas de la liste des paramètres, puis utilisez **Ajouter un compte hors ligne** dans **Paramètres**, sous **Compte**. Le pseudo peut faire jusqu’à 16 caractères.
 
 ## Modrinth est un autre compte
 

@@ -21,7 +21,7 @@ Portal puede hacerlo por ti. Viene desactivado, y lo activas en cada instancia d
 
 1. Abre la instancia y ve a su pestaña **Ajustes**.
 2. En **Copias de seguridad de mundos**, activa **Hacer una copia de seguridad de los mundos antes de cada inicio**.
-3. Pon **Copias de seguridad que conservar** en 3, 5, 10 o 20.
+3. Pon **Cuántas copias de seguridad conservar** en 3, 5, 10 o 20.
 
 Solo se copian los mundos que cambiaron desde su última copia de seguridad. Ese número se aplica a cada mundo. Las copias más antiguas se eliminan para hacer lugar, salvo las que hiciste tú con **Hacer copia**.
 

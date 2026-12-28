@@ -13,15 +13,15 @@ Un lien `portal://` fonctionne de la même façon : cliquer dessus dans votre n
 
 ## Depuis une invitation
 
-Si le propriétaire a invité votre compte Modrinth, l’invitation vous attend sur la page **Amis**. Appuyez sur **Accepter et installer**.
+Si le propriétaire a invité votre compte Modrinth, l’invitation vous attend sur la page **Amis**. Cliquez sur **Accepter et installer**.
 
 Dans les deux cas, vous devez être connecté à Modrinth. Cela se fait aussi sur la page Amis.
 
 ## Ensuite
 
-Chaque fois que vous appuyez sur Jouer, Portal vérifie le pack. Si le propriétaire a publié une mise à jour, elle est appliquée avant le démarrage du jeu, et un message vous indique que votre pack est au même point que celui du propriétaire.
+Chaque fois que vous cliquez sur Jouer, Portal vérifie le pack. Si le propriétaire a publié une mise à jour, elle est appliquée avant le démarrage du jeu, et un message vous indique que votre pack est au même point que celui du propriétaire.
 
-Pour voir ce qu’elle contient avant de l’accepter, ouvrez le pack depuis la page Amis, ou appuyez sur **Récupérer la mise à jour** sur l’instance. Vous voyez quels mods sont nouveaux, lesquels ont été mis à jour et lesquels ont été retirés, avec la note du propriétaire s’il en a écrit une.
+Pour voir ce qu’elle contient avant de l’accepter, ouvrez le pack depuis la page Amis, ou cliquez sur **Récupérer la mise à jour** sur l’instance. Vous voyez quels mods sont nouveaux, lesquels ont été mis à jour et lesquels ont été retirés, avec la note du propriétaire s’il en a écrit une.
 
 ![La fenêtre d’une mise à jour de pack. Elle indique qui a publié quelle version, liste deux mods ajoutés et deux mis à jour, et a les boutons Pas maintenant et Mettre à jour maintenant.](p-update)
 
@@ -36,4 +36,4 @@ Si le propriétaire a marqué certains mods comme optionnels, vous pouvez les d�
 
 ## Quitter
 
-Ouvrez l’instance, appuyez sur **Partagé**, puis sur **Quitter le pack**. L’instance reste dans votre bibliothèque comme une instance ordinaire, et n’est plus mise à jour.
+Ouvrez l’instance, cliquez sur **Partagé**, puis sur **Quitter le pack**. L’instance reste dans votre bibliothèque comme une instance ordinaire, et n’est plus mise à jour.

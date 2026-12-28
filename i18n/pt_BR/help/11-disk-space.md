@@ -38,5 +38,5 @@ A página Armazenamento mostra as pastas em que isso acontece e diz por quê.
 A mesma página tem mais:
 
 - **Arquivar** empacota uma instância que você não está jogando num único arquivo e a tira da sua biblioteca. **Restaurar** traz de volta do jeito que estava.
-- **Liberar espaço** limpa o que o Portal pode baixar de novo: packs e imagens baixados, listas de versões e registros com mais de 30 dias.
+- **Liberar espaço** limpa o que o Portal pode baixar de novo: packs e imagens baixados, listas de versões e logs com mais de 30 dias.
 - **Verificar arquivos guardados** lê cada arquivo compartilhado e o compara com o que foi baixado. Um arquivo danificado é baixado de novo.

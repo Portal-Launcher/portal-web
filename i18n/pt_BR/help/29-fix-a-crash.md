@@ -2,7 +2,7 @@ source: 8948f9a7
 title: Resolver uma falha
 seo: Falhas no Portal Launcher: o que cada botão faz
 section: Ajuda e segurança
-description: O que o Portal faz quando o jogo fecha inesperadamente, e como encontrar o mod com problema quando o registro não diz.
+description: O que o Portal faz quando o jogo fecha inesperadamente, e como encontrar o mod com problema quando o log não diz.
 keywords: falha, crash, minecraft fechou, jogo não abre, minecraft fecha sozinho, código de saída, exit code, erro, mod quebrado, dependência faltando, sem memória, java errado, encontrar o mod com problema, relatório de falha, crash report, log
 ---
 Quando o Minecraft fechar inesperadamente, abra a instância. A **Visão geral** mostra **Fechou inesperadamente na última vez que você jogou**, com o que deu errado numa frase e a solução num botão.
@@ -23,7 +23,7 @@ Quando o Minecraft fechar inesperadamente, abra a instância. A **Visão geral**
 
 **Outras formas**, ao lado do botão principal, lista as outras soluções possíveis.
 
-## Quando o registro não diz
+## Quando o log não diz
 
 Clique em **Encontrar o mod com problema**. O Portal desativa metade dos seus mods e pede para você clicar em **Jogar**. Normalmente ele percebe sozinho se o jogo fechou. Quando não consegue, você diz: **Fechou inesperadamente** ou **Funcionou**. Aí ele divide pela metade de novo. Num pack de 200 mods, dá para chegar a um único nome em umas nove tentativas.
 
@@ -31,8 +31,8 @@ Quando termina, todos os mods voltam a ficar ativados, inclusive o que ele encon
 
 ## Ainda não resolveu
 
-Se a instância estiver com o [Turbo de execução](/help/runtime-boost) ligado, desligue e tente mais uma vez, para descartar essa causa.
+Se a instância estiver com o [Turbo do jogo](/help/runtime-boost) ligado, desligue e tente mais uma vez, para descartar essa causa.
 
-A aba **Logs** tem tudo o que o jogo escreveu. Se você [pedir ajuda](/help/get-help), é com esse registro que dá para resolver o problema.
+A aba **Logs** tem tudo o que o jogo escreveu. Se você [pedir ajuda](/help/get-help), é com esse log que dá para resolver o problema.
 
-Não usa o Portal, ou quer ler o registro você mesmo? [Cole-o no leitor de falhas](/fix-minecraft-modpack-crash#read).
+Não usa o Portal, ou quer ler o log você mesmo? [Cole-o no leitor de falhas](/fix-minecraft-modpack-crash#read).
