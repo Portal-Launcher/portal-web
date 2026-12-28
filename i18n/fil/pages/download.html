@@ -31,8 +31,8 @@ css: pages
 {{^config.signed}}<li class="on-win"><strong>Baka magbabala ang Windows.</strong> Pindutin ang <em>More info</em>, tapos <em>Run anyway</em>. Lumalabas ito dahil hindi pa code signed ang installer. <a class="link" href="/help/check-your-download">Ikaw mismo ang mag-check</a></li>{{/config.signed}}
 {{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Mga play statistic.</strong> Kapag may Portal account ka, nagse-save ang launcher ng mga play statistic para sa profile mo. Sinasabi ito ng installer, at nasa Mga opsyon ang switch para i-off ang mga ito. <a class="link" href="/privacy#statistics">Ano ang sine-save</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>Buksan ang disk image.</strong> I-drag ang <em>Portal Launcher</em> papunta sa <em>Applications</em>.</li>
-<li class="on-mac"><strong>Magtatanong ang macOS sa unang beses.</strong> Hindi pa notarized ng Apple ang Portal, kaya sasabihin ng macOS na hindi nito ito masuri. Pindutin ang <em>Done</em>, buksan ang <em>System Settings</em>, tapos ang <em>Privacy &amp; Security</em>, at pindutin ang <em>Open Anyway</em> sa tabi ng Portal Launcher. Sa macOS 13 at 14, mag-Control-click sa app at piliin ang <em>Open</em>. <a class="link" href="/help/install#on-a-mac">Ang bawat hakbang</a></li>{{/release.dmg}}
-{{#release.appimage}}<li class="on-linux"><strong>Hayaan itong tumakbo.</strong> Sa file manager mo, buksan ang <em>Properties</em> ng file at payagan itong tumakbo bilang program, o patakbuhin ang <code>chmod +x {{release.appimage.name}}</code>.</li>
+<li class="on-mac"><strong>Magtatanong ang macOS sa unang beses.</strong> Hindi pa notarized ng Apple ang Portal, kaya sasabihin ng macOS na hindi nito ma-check ang app. Pindutin ang <em>Done</em>, buksan ang <em>System Settings</em>, tapos ang <em>Privacy &amp; Security</em>, at pindutin ang <em>Open Anyway</em> sa tabi ng Portal Launcher. Sa macOS 13 at 14, mag-Control-click sa app at piliin ang <em>Open</em>. <a class="link" href="/help/install#on-a-mac">Ang bawat hakbang</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="on-linux"><strong>Payagan itong tumakbo.</strong> Sa file manager mo, buksan ang <em>Properties</em> ng file at payagan itong patakbuhin bilang program, o patakbuhin ang <code>chmod +x {{release.appimage.name}}</code>.</li>
 <li class="on-linux"><strong>Buksan ito.</strong> Walang kailangang i-install: kusang nagdadagdag ang Portal ng sarili nito sa menu ng mga application, at nag-a-update ito sa loob ng parehong file. <a class="link" href="/help/install#on-linux">Ang bawat hakbang</a></li>{{/release.appimage}}
 <li><strong>Mag-sign in sa Minecraft.</strong> Sa mismong page ito ng Microsoft. Pagkatapos, iaalok ng Portal na dalhin dito ang mga instance mo mula sa ibang launcher.</li>
 <li><strong>Sumali sa Discord.</strong> Sa <a class="link" href="{{config.discord}}" rel="noopener">Discord ng Portal</a> ka puwedeng magtanong at maghanap ng makakalaro.</li>
@@ -43,14 +43,14 @@ css: pages
 <section class="panel dl__card">
 <h2>Iba pang paraan para makuha ito</h2>
 <ul class="dl__files">
-<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Buong installer</strong><span>Nasa isang file na ang lahat, kaya wala nang kukuning Portal habang nag-i-install. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
+<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Buong installer</strong><span>Nasa isang file na ang lahat, kaya hindi na kailangang i-download ang Portal habang nag-i-install. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
 {{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Zip file</strong><span>I-unzip kahit saan at patakbuhin ang portallauncher.exe. Nasa user folder mo pa rin ang mga instance mo. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
 <li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Para sa Windows</strong><span>Ang installer, para sa Windows 10 at 11. Kinukuha nito ang pinakabagong Portal habang nag-i-install.</span></span>{{icon download}}</a></li>
 {{#release.dmg}}<li class="not-mac"><a href="{{release.dmg.url}}">{{icon apple}}<span><strong>Para sa Mac</strong><span>Disk image para sa macOS 13 o mas bago, Apple silicon at Intel. {{release.dmgSize}}.</span></span>{{icon download}}</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="not-linux"><a href="{{release.appimage.url}}">{{icon terminal}}<span><strong>Para sa Linux</strong><span>AppImage para sa mga 64-bit x86 PC at sa Steam Deck. {{release.appimageSize}}.</span></span>{{icon download}}</a></li>{{/release.appimage}}
 <li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>Mga lumang bersyon</strong><span>Bawat release, kasama ang notes nito.</span></span>{{icon arrow-right}}</a></li>
-<li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Source code</strong><span>GPL-3.0. I-build ito nang ikaw mismo, o i-star para mahanap ng iba ang Portal.</span></span>{{icon arrow-right}}</a></li>
-<li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>Magtanong, mag-share ng mga pack at makilala ang ibang player.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Source code</strong><span>GPL-3.0. Ikaw mismo ang mag-build nito, o i-star ito para mahanap ng iba ang Portal.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>Magtanong, mag-share ng mga pack at makipagkilala sa ibang player.</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>
 <div class="dl__stack"><section class="panel dl__card">
@@ -66,7 +66,7 @@ css: pages
 </section>
 {{#os.every}}<section class="panel dl__card">
 <h2>Windows, Mac at Linux</h2>
-<p class="muted">Pareho ang Portal sa tatlo, at puwedeng mag-share ng pack at sumali sa laro ng isa’t isa ang magkakaibigan kahit alin ang gamit nila. Nananatili ang mga instance mo sa computer kung nasaan ang mga ito: para dalhin ang isa, i-export ito at buksan sa kabila.</p>
+<p class="muted">Pare-pareho ang Portal sa tatlong ito, at puwedeng mag-share ng pack at sumali sa laro ng isa’t isa ang magkakaibigan kahit alin ang gamit nila. Nananatili ang mga instance mo sa computer kung nasaan ang mga ito: para dalhin ang isa, i-export ito at buksan sa kabilang computer.</p>
 <ul class="dl__files dl__files--after">
 <li><a href="/features">{{icon star}}<span><strong>Ano ang kaya ng Portal</strong><span>Lahat ng feature sa isang page, may mga larawan.</span></span>{{icon arrow-right}}</a></li>
 <li><a href="/requirements">{{icon hard-drive}}<span><strong>Ano ang kailangan</strong><span>Ang bawat system, Java at kung gaano kalaking space.</span></span>{{icon arrow-right}}</a></li>

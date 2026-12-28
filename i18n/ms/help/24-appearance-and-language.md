@@ -29,7 +29,7 @@ Rupa Portal diatur dalam **Tetapan**, di bawah **Penampilan**. Semuanya berubah 
 
 | Tetapan | Fungsinya |
 |---|---|
-| **Guna bar tajuk Windows** | Kalau mati, bar atas Portal menjadi bar tajuk dengan butang tetingkapnya sendiri. Kalau hidup, Windows memaparkan bar tajuk biasanya di atas bar itu, seperti yang diperlukan oleh sesetengah alat tetingkap dan tema. |
+| **Guna bar tajuk Windows** | Kalau mati, bar atas Portal menjadi bar tajuk dengan butang tetingkapnya sendiri. Kalau hidup, Windows memaparkan bar tajuknya yang biasa di atas bar itu, seperti yang diperlukan oleh sesetengah alat tetingkap dan tema. |
 | **Kurangkan animasi** | Semuanya terus muncul di tempatnya tanpa meluncur atau memudar. Lebih selesa untuk mata, dan lebih ringan untuk cip grafik yang perlahan. |
 | **Tunjukkan instance sebagai** | **Grid** memaparkan kad bergambar, **Padat** memuatkan pustaka yang besar dalam satu skrin, dan **Senarai** ada satu lajur untuk setiap maklumat. |
 | **Mula dengan bar sisi dikuncupkan** | Bar sisi hanya menunjukkan ikon sehingga anda membukanya. **Ctrl B** melipatnya pada bila-bila masa. |
@@ -43,7 +43,7 @@ Portal bertukar sebaik sahaja anda memilih. Skrin persediaan yang pertama juga a
 
 Ini hanya mengubah Portal. Minecraft ada tetapan bahasanya sendiri di dalam permainan.
 
-Senarai itu mengandungi bahasa yang sudah diterjemah sepenuhnya dalam Portal: Inggeris, Jerman, Sepanyol, Perancis, Jepun, Korea, Portugis Brazil, Rusia, Cina Ringkas, Melayu dan Filipino. **Sama seperti PC ini** mengikut bahasa komputer anda, atau menggunakan bahasa Inggeris kalau Portal tiada bahasa itu.
+Senarai itu mengandungi semua bahasa yang terjemahan Portalnya sudah lengkap: Inggeris, Jerman, Sepanyol, Perancis, Jepun, Korea, Portugis Brazil, Rusia, Cina Ringkas, Melayu dan Filipino. **Sama seperti PC ini** mengikut bahasa komputer anda, atau menggunakan bahasa Inggeris kalau Portal tiada bahasa itu.
 
 ## Tarikh dan nombor
 

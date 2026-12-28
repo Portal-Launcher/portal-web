@@ -30,7 +30,7 @@ Permintaan boleh dihantar kepada pemain yang belum ada Portal. Permintaan itu ak
 
 Apabila **Tunjukkan aktiviti saya kepada rakan** dihidupkan, rakan nampak salah satu daripada ini:
 
-- anda di luar talian,
+- anda luar talian,
 - launcher anda sedang dibuka,
 - anda sedang bermain dan sejak bila, bersama nama instance, versi Minecraft, mod loader dan versi loader itu,
 - tempat pack itu boleh dimuat turun, kalau ia datang dari laman pack seperti Modrinth, supaya rakan boleh mendapatkan pack yang sama,
@@ -62,7 +62,7 @@ Sesuatu dunia tertutup sehingga hosnya membukanya dalam launcher dan memilih unt
 
 - Tiada alamat dunia yang boleh disebarkan. Portal memastikan anda berdua memang rakan, kemudian memberikan pas sekali guna kepada kedua-dua launcher.
 - Kedua-dua launcher bersambung terus antara satu sama lain, dan sambungan itu disulitkan. Permainan itu sendiri tidak melalui Portal.
-- Oleh sebab sambungannya terus, anda berdua boleh melihat alamat IP masing-masing, sama seperti mana-mana permainan tanpa server di tengah. Launcher memberitahu anda tentang hal ini sebelum kali pertama.
+- Oleh sebab sambungannya terus, anda berdua boleh melihat alamat IP masing-masing, sama seperti mana-mana permainan tanpa server di tengah. Launcher memberitahu anda tentang hal ini sebelum anda bersambung kali pertama.
 - Akses rakan tamat serta-merta apabila anda menutup dunia atau permainan, atau membuang atau menyekat rakan itu.
 
 Sesetengah rangkaian tidak membenarkan sambungan terus. Dalam keadaan itu, launcher mungkin menggunakan server perantara yang dikendalikan oleh Cloudflare.{{#config.sharedWorlds}}

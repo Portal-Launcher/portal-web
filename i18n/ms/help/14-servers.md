@@ -35,7 +35,7 @@ Selepas itu, **Main** terus membawa anda ke situ. Anak panah di sebelah butang *
 
 ## Mod yang sama dengan server
 
-Server bermod biasanya memerlukan anda ada mod yang sama pada versi yang sama. Kalau orang yang menguruskannya menggunakan Portal, [pack dikongsi](/help/share-a-pack) memastikan semua orang sentiasa sama tanpa sesiapa perlu menghantar fail.
+Untuk masuk ke server bermod, anda biasanya perlu ada mod yang sama dengan versi yang sama. Kalau orang yang menguruskannya menggunakan Portal, [pack dikongsi](/help/share-a-pack) memastikan semua orang sentiasa sama tanpa sesiapa perlu menghantar fail.
 
 ## Senarai yang sama dalam setiap instance
 

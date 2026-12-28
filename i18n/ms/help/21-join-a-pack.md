@@ -19,7 +19,7 @@ Untuk kedua-dua cara ini, anda perlu log masuk ke Modrinth. Itu pun boleh dibuat
 
 ## Selepas itu
 
-Setiap kali anda menekan Main, Portal menyemak pack itu. Kalau pemiliknya sudah menerbitkan kemas kini, kemas kini itu dipasang sebelum permainan bermula, dan satu mesej memberitahu bahawa pack anda sudah sama dengan pack pemilik.
+Setiap kali anda menekan “Main”, Portal menyemak pack itu. Kalau pemiliknya sudah menerbitkan kemas kini, kemas kini itu dipasang sebelum permainan bermula, dan satu mesej memberitahu bahawa pack anda sudah sama dengan pack pemilik.
 
 Mahu lihat dahulu sebelum menerimanya? Buka pack itu dari halaman Rakan, atau tekan **Dapatkan kemas kini** pada instance. Anda akan nampak mod mana yang baharu, yang dikemas kini dan yang dibuang, bersama nota daripada pemilik kalau ada.
 

@@ -34,7 +34,7 @@ Kapag naka-on ang **Ipakita sa mga kaibigan ang ginagawa ko**, ito ang puwede ni
 - kung bukas ang launcher,
 - kung naglalaro ka at mula kailan, kasama ang pangalan ng instance, ang bersyon ng Minecraft, ang mod loader at ang bersyon nito,
 - kung saan mada-download ang pack, kung galing ito sa pack site gaya ng Modrinth, para makuha rin nila ito,
-- kung may world kang bukas sa mga kaibigan, at kung kailangan munang magtanong bago sumali.
+- kung may world kang bukas sa mga kaibigan, at kung kailangan munang magpaalam bago sumali.
 
 I-off ang switch sa account page mo, sa ilalim ng **Privacy**, at hindi na nila ito makikita.
 
@@ -44,7 +44,7 @@ Sa **Mga Kaibigan** sa Portal, makikita mo ang mga ginawa ng mga kaibigan mo kam
 
 ## Mag-alis ng kaibigan
 
-Buksan ang menu sa row niya at piliin ang **Alisin sa mga kaibigan**. Hindi na ninyo makikita kung online ang isa't isa, at made-delete ang mga comment na iniwan ninyo sa profile ng isa't isa. Puwede mo siyang idagdag ulit kahit kailan.
+Buksan ang menu sa row niya at piliin ang **Alisin sa mga kaibigan**. Hindi na ninyo makikita kung online ang isa’t isa, at made-delete ang mga comment na iniwan ninyo sa profile ng isa’t isa. Puwede mo siyang idagdag ulit kahit kailan.
 
 ## Mag-block
 
@@ -61,8 +61,8 @@ I-off ang **Mga friend request** sa ilalim ng **Privacy**. Habang naka-off ito, 
 Sarado ang isang world hanggang buksan ito ng nagho-host sa launcher niya at sabihin kung para kanino ito. Anuman ang piliin niya, mga kaibigan lang ang makakasali.
 
 - Walang address ang world na puwedeng ipasa-pasa. Tinitingnan ng Portal kung magkaibigan kayo, tapos binibigyan nito ang dalawang launcher ng pass na isang beses lang gumagana.
-- Direktang kumokonekta sa isa't isa ang dalawang launcher, at naka-encrypt ang koneksyon. Hindi dumadaan sa Portal ang laro mismo.
-- Dahil direkta ang koneksyon, makikita ninyo ang IP address ng isa't isa, gaya ng sa kahit anong larong walang server sa gitna. Sinasabi ito ng launcher bago ang unang beses.
+- Direktang kumokonekta sa isa’t isa ang dalawang launcher, at naka-encrypt ang koneksyon. Hindi dumadaan sa Portal ang laro mismo.
+- Dahil direkta ang koneksyon, makikita ninyo ang IP address ng isa’t isa, gaya ng sa kahit anong larong walang server sa gitna. Sinasabi ito ng launcher bago ang unang beses.
 - Kapag isinara ang world o ang laro, o kapag inalis o blinock mo ang kaibigan, mawawala agad ang access niya.
 
 May mga network na hindi pumapayag sa direktang koneksyon. Sa ganoong kaso, puwedeng gumamit ang launcher ng relay na pinapatakbo ng Cloudflare.{{#config.sharedWorlds}}

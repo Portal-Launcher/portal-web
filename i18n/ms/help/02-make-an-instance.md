@@ -16,7 +16,7 @@ Instance ialah satu salinan permainan yang berasingan: satu versi Minecraft, sat
 
 ![Tetingkap Instance baharu, dengan nama, versi Minecraft, kumpulan, sebaris mod loader yang bermula dengan Vanilla, grid ikon dan butang Buat.](create)
 
-Kali pertama anda menekan Main, Portal memuat turun permainan itu bersama Java yang betul untuk versinya.
+Kali pertama anda menekan “Main”, Portal memuat turun permainan itu bersama Java yang betul untuk versinya.
 
 ## Daripada modpack
 

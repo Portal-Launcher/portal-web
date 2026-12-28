@@ -27,11 +27,11 @@ Fail yang tidak lagi digunakan oleh mana-mana instance dipadam secara automatik.
 
 Pautan seperti ini hanya berfungsi dalam cakera yang sama, dan bukan di semua tempat. Instance menyimpan salinan penuh failnya, seperti dalam launcher lain, apabila foldernya berada:
 
-- pada cakera yang berlainan daripada yang lain,
+- pada cakera yang berlainan daripada instance lain,
 - di dalam OneDrive,
 - pada cakera yang tidak membenarkan satu fail ada dua nama, seperti FAT, exFAT dan cakera rangkaian.
 
-Halaman Storan menamakan setiap folder yang terlibat dan menerangkan sebabnya.
+Halaman Storan menyenaraikan setiap folder yang terlibat dan menerangkan sebabnya.
 
 ## Dapatkan lebih banyak ruang
 

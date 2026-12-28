@@ -15,7 +15,7 @@ Tatlo ang pagpipilian sa **Tema**:
 
 - **Dark**, ang tema ng Portal sa simula.
 - **Light**.
-- **Sundin ang system**, na sumusunod sa Windows kapag lumilipat ito sa pagitan ng araw at gabi.
+- **Sundin ang system**, na sumusunod sa Windows kapag nagpapalit ito ng tema sa araw at sa gabi.
 
 ## Accent color
 

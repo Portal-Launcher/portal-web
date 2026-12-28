@@ -16,7 +16,7 @@ Kung ang Portal mismo ang nag-crash o hindi maayos, may **I-save ang report** sa
 
 Basahin muna ang log bago i-post. Puwedeng nasa mga file path ang Windows user name mo.
 
-## Ayaw gumana ng mga kaibigan, pag-sign in o pag-share
+## Hindi gumagana ang Mga Kaibigan, pag-sign in o pag-share
 
 Makikita sa [status page ng Portal](/status) kung down para sa lahat ang account service ng Portal, ang pag-sign in sa Microsoft, ang Modrinth o ang mga download. Kung may down, wala kang kailangang ayusin: kusa itong babalik, at gumagana pa rin ang mga laro mo habang hinihintay ito.
 

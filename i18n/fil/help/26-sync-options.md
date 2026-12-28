@@ -23,7 +23,7 @@ Ikaw ang pipili kung alin. Marami ang nagsi-sync ng mga kontrol at tunog sa laha
 
 ## Paano ito gumagana
 
-Piliin ang instance na may mga opsyong gusto mo, at ang mga instance na dapat makakuha ng mga iyon. Ipapakita muna ng Portal kung ano ang magbabago sa bawat isa. Sa unang beses, walang babaguhin hangga't hindi ka pumapayag. Pagkatapos noon, kinokopya ng Portal ang mga binago mo tuwing isasara mo ang laro. I-off ang **Awtomatikong mag-sync** kung gusto mong mag-sync lang kapag pinindot mo ang **I-sync na**.
+Piliin ang instance na may mga opsyong gusto mo, at ang mga instance na dapat makakuha ng mga iyon. Ipapakita muna ng Portal kung ano ang magbabago sa bawat isa. Sa unang beses, walang babaguhin hangga’t hindi ka pumapayag. Pagkatapos noon, kinokopya ng Portal ang mga binago mo tuwing isasara mo ang laro. I-off ang **Awtomatikong mag-sync** kung gusto mong mag-sync lang kapag pinindot mo ang **I-sync na**.
 
 Kung hindi ito ang gusto mong resulta, i-undo ito. Babalik sa dati ang mga opsyon.
 

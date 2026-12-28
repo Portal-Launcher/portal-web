@@ -19,7 +19,7 @@ Resource pack dan shader pack ditambah dengan cara yang sama seperti mod, dalam 
 
 ## Shader memerlukan mod shader
 
-Minecraft tidak dapat memaparkan shader pack dengan sendirinya. Shader pack memerlukan Iris atau OptiFine, dipasang sebagai mod dalam instance yang sama.
+Minecraft sendiri tidak dapat memaparkan shader pack. Shader pack memerlukan Iris atau OptiFine, dipasang sebagai mod dalam instance yang sama.
 
 - **Iris** ada di Modrinth dan CurseForge. Tambah dari senarai **Mod** seperti mod lain.
 - **OptiFine** tidak diterbitkan di Modrinth atau CurseForge, jadi Portal tidak dapat mengambilnya untuk anda. Kalau anda menggunakannya, tambah fail `.jar` itu sendiri: lihat [Tambah mod](/help/add-mods#a-file-you-already-have).
@@ -30,7 +30,7 @@ Selepas itu, mulakan permainan dan pilih shader pack dalam tetapan mod shader it
 
 ## Resource pack
 
-Resource pack perlu dipilih dalam permainan sebelum apa-apa berubah. Anda boleh melakukannya dari Portal: buka menu pack pada barisnya dan pilih **Pilih dalam permainan**. **Nyahpilih dalam permainan** membatalkannya. Pilihan ini ditulis ke dalam tetapan permainan sendiri, jadi ia hanya muncul selepas instance dimainkan sekurang-kurangnya sekali.
+Resource pack perlu dipilih dalam permainan sebelum apa-apa berubah. Anda boleh melakukannya dari Portal: buka menu pack pada barisnya dan pilih **Pilih dalam permainan**. **Nyahpilih dalam permainan** membatalkannya. Pilihan ini ditulis ke dalam tetapan permainan itu sendiri, jadi ia hanya muncul selepas instance dimainkan sekurang-kurangnya sekali.
 
 Setiap baris juga ada suis, sama seperti mod. Pack yang dimatikan kekal dalam instance tetapi tidak dilihat oleh permainan.
 

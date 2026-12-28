@@ -2,11 +2,11 @@ source: 4ca98933
 title: Mag-share ng world
 seo: Mag-share ng World sa mga Kaibigan, Walang Server - Portal Launcher
 section: Mga account at kaibigan
-description: Mag-share ng isang world sa mga kaibigan para mabuksan ito ng kung sinong may oras, at makuha ng lahat ang mga naitayo. Walang server na kailangan.
+description: Mag-share ng isang world sa mga kaibigan para mabuksan ito ng kung sinong may oras, at makuha ng lahat ang mga naitayo. Hindi kailangan ng server.
 keywords: shared world, maglaro kahit wala ang host, host offline, salitan sa pagho-host, co-op world, world na walang server, minecraft kasama ang kaibigan walang server, google drive, nasaan ang world, mga lumang save, alternatibo sa realms, realms alternative
 needs: shared-worlds
 ---
-Karaniwan, nasa PC lang kung saan ito ginawa ang isang world: kapag wala ang player na iyon, walang makakapaglaro. Ang shared na world naman ay puwedeng i-host ng sinumang kaibigang papayagan mo. Sumasali ang iba, at nakukuha ng lahat ng puwedeng mag-host ang mga pagbabago.
+Karaniwan, nasa PC lang ng gumawa nito ang isang world: kapag wala siya, walang makakapaglaro. Ang shared na world naman ay puwedeng i-host ng sinumang kaibigang papayagan mo. Sumasali ang iba, at nakukuha ng lahat ng puwedeng mag-host ang mga pagbabago.
 
 Isa lang sa inyo ang puwedeng magbukas nito sa isang pagkakataon, kaya hindi kailanman nagkakaroon ng dalawang magkaibang bersyon.
 
@@ -19,7 +19,7 @@ Isa lang sa inyo ang puwedeng magbukas nito sa isang pagkakataon, kaya hindi kai
 | Pagpipilian | Ano ang puwede niyang gawin |
 |---|---|
 | **Walang access** | Hindi niya nakikita ang world. |
-| **Puwedeng sumali** | Makakasali siya habang may nakabukas nito. Walang nase-save sa PC niya. |
+| **Puwedeng sumali** | Makakasali siya habang may nagho-host nito. Walang nase-save sa PC niya. |
 | **Puwedeng mag-host** | May sarili siyang kopya, at mabubuksan niya ang world kahit wala ka. |
 
 Puwede mo lang itong i-share sa mga kaibigan mo sa [Portal account](/help/portal-friends). Tatanungin muna ang bawat isa, at puwede siyang tumanggi.

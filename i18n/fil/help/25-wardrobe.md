@@ -27,7 +27,7 @@ Sa skin editor, pixel por pixel mong mababago ang skin sa mismong model. Gamitin
 
 ## Mga outfit
 
-Ang outfit ay isang skin at cape na naka-save sa iisang pangalan. Puwede ring itali ang outfit sa isang instance, para kusa itong isuot kapag binuksan ang instance na iyon: armor para sa adventure pack, overalls para sa farm.
+Ang outfit ay isang skin at cape na naka-save sa iisang pangalan. Puwede ring i-link ang outfit sa isang instance, para kusa itong isuot kapag binuksan ang instance na iyon: armor para sa adventure pack, overalls para sa farm.
 
 ## History
 

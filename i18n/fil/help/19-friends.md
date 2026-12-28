@@ -11,13 +11,13 @@ keywords: friends list, listahan ng kaibigan, magdagdag ng kaibigan, add a frien
 
 ## I-on ito
 
-Nakatabi sa [Portal account](/help/portal-account) mo ang mga kaibigan mo, at iyon din ang Minecraft account mo. Walang hiwalay na sign-up at walang password. Sa unang beses, pindutin ang **I-on** sa page na Mga Kaibigan.
+Naka-save sa [Portal account](/help/portal-account) mo ang mga kaibigan mo, at iyon din ang Minecraft account mo. Walang hiwalay na sign-up at walang password. Sa unang beses, pindutin ang **I-on** sa page na Mga Kaibigan.
 
 Doon ka rin puwedeng mag-sign out, o sa **Mga Setting**, tapos **Account**.
 
 ## Magdagdag ng kaibigan
 
-Pindutin ang **Magdagdag ng kaibigan** at i-type ang Minecraft username niya. Kung hindi pa siya gumagamit ng Portal, hihintayin siya ng request. Nakalista sa ilalim ng **Mga nakalaro kamakailan** ang mga nakasama mo sa laro.
+Pindutin ang **Magdagdag ng kaibigan** at i-type ang Minecraft username niya. Kung hindi pa siya gumagamit ng Portal, maghihintay lang ang request hanggang gumamit na siya. Nakalista sa ilalim ng **Mga nakalaro kamakailan** ang mga nakasama mo sa laro.
 
 ## Sumali sa kaibigan
 
@@ -33,15 +33,15 @@ Nauuna sa listahan ang kaibigang naglalaro, kasama ang pack na nilalaro niya. Ku
 
 ## Mag-imbita
 
-Buksan ang menu sa row ng kaibigan mo. Sa **Imbitahan sa pack**, ishe-share mo sa kaniya ang isa sa mga pack mo, at sa **Imbitahan sa world mo**, aayain mo siya sa world na nilalaro mo.
+Buksan ang menu sa row ng kaibigan mo. Sa **Imbitahan sa pack**, ise-share mo sa kanya ang isa sa mga pack mo, at sa **Imbitahan sa world mo**, aayain mo siya sa world na nilalaro mo.
 
 ## Tingnan ang profile
 
-Piliin ang **Tingnan ang profile** para makita ang player ng kaibigan mo sa 3D, ang mga skin at cape na naisuot na niya, at ang mga pack na pinagsasaluhan ninyo.
+Piliin ang **Tingnan ang profile** para makita ang player ng kaibigan mo sa 3D, ang mga skin at cape na naisuot na niya, at ang mga shared na pack ninyo.
 
 ## Mga shared na pack
 
-Nasa page ding ito ang mga pack na shine-share mo at ang mga pack kung saan miyembro ka. Dumadaan ang mga ito sa Modrinth, kaya kailangan mo ng libreng Modrinth account para makapag-share. [Mag-share ng pack](/help/share-a-pack)
+Nasa page ding ito ang mga pack na sine-share mo at ang mga pack kung saan miyembro ka. Dumadaan ang mga ito sa Modrinth, kaya kailangan mo ng libreng Modrinth account para makapag-share. [Mag-share ng pack](/help/share-a-pack)
 
 ## Mga kaibigan mula sa Modrinth
 

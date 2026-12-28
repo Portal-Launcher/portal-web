@@ -2,7 +2,7 @@ source: cb7b5ed2
 title: Space sa disk
 seo: Paano nagtitipid ng disk space ang Portal Launcher
 section: Mga mod at pack
-description: Isang kopya lang ang itinatabi ng Portal para sa file na ginagamit ng ilang instance. Ganito iyon gumagana, gaano kalaki ang natipid, at paano magbakante pa.
+description: Isang kopya lang ang itinatabi ng Portal para sa file na ginagamit ng ilang instance. Ganito iyon gumagana, gaano kalaki ang natipid, at paano magbakante pa ng space.
 keywords: storage, space, disk space, hard drive, ssd, puno na ang disk, full disk, duplicate files, shared files, links, cache, i-clear ang cache, clear cache, archive, onedrive, ibang drive, another drive
 ---
 Kapag may parehong file ang dalawang instance, dalawang beses itong inilalagay sa disk ng karamihan ng launcher. Sa Portal, isang beses lang, at naka-link ito sa bawat instance na gumagamit.
@@ -13,7 +13,7 @@ Wala kang kailangang gawin. Tinitingnan ng Portal ang Library mo ilang sandali p
 
 ## Walang ibang nagbabago
 
-May sarili pa ring file ang bawat instance, may pangalan, sa sarili nitong `mods` folder. Kapag nag-on, nag-off, nag-update o nag-delete ka ng mod sa isang instance, hindi nagagalaw ang iba. Kapag nag-update ka ng mod sa isa, sa instance lang na iyon mapupunta ang bagong file, at mananatili sa iba ang luma.
+Nasa sariling `mods` folder pa rin ng bawat instance ang file nito, sa ganoon ding pangalan. Kapag nag-on, nag-off, nag-update o nag-delete ka ng mod sa isang instance, hindi nagagalaw ang iba. Kapag nag-update ka ng mod sa isa, sa instance lang na iyon mapupunta ang bagong file, at mananatili sa iba ang luma.
 
 Pinapalitan lang ng pinaghahatiang kopya ang isang file kapag naikumpara na ang laman nito byte por byte, at walang ginagalaw habang tumatakbo ang laro ng instance na iyon.
 
@@ -21,7 +21,7 @@ Pinapalitan lang ng pinaghahatiang kopya ang isang file kapag naikumpara na ang 
 
 Sa **Mga Setting**, sa **Storage**, makikita kung gaano kalaking space ang gamit ng Portal, gaano ang natitipid dahil sa mga pinaghahatiang kopya, at gaano kalaki ang bawat instance. Sa **Mag-check ulit**, susuriin na agad ang bawat instance sa halip na maghintay.
 
-Kusang dine-delete ang mga file na wala nang instance na gumagamit. Mas matagal itong itinatabi ng Portal kung baka kailanganin pa ng undo o ng Recycle Bin.
+Kusang dine-delete ang mga file na wala nang instance na gumagamit. Mas matagal itong itinatabi ng Portal kung posibleng kailanganin pa ito ng undo o ng Recycle Bin.
 
 ## Mga instance na may sariling kopya
 
@@ -31,7 +31,7 @@ Sa loob lang ng iisang drive gumagana ang ganitong mga link, at hindi sa lahat n
 - nasa loob ng OneDrive,
 - nasa drive na hindi kayang magbigay ng dalawang pangalan sa isang file, gaya ng FAT, exFAT at mga network drive.
 
-Pinapangalanan sa page na Storage ang bawat folder na ganito, at sinasabi kung bakit.
+Nakalista sa page na Storage ang bawat folder na ganito, kasama ang dahilan.
 
 ## Magbakante pa ng space
 

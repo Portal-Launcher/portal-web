@@ -57,9 +57,9 @@ Nasa **Mga Setting** din, sa ilalim ng **Account**, ang **Mag-sign in gamit ang 
 
 ## Ang Portal account mo
 
-Hindi mo kailangang mag-sign up para sa ikatlong account. Minecraft account mo rin ang Portal account mo, na ginagamit para itabi ang mga kaibigan at setting mo. Tingnan ang [Ang Portal account mo](/help/portal-account).
+Hindi mo kailangang mag-sign up para sa ikatlong account. Minecraft account mo rin ang Portal account mo, na ginagamit para i-save ang mga kaibigan at setting mo. Tingnan ang [Ang Portal account mo](/help/portal-account).
 {{/accounts}}
 
-## Kung saan nakatabi ang sign-in
+## Kung saan naka-save ang sign-in
 
 Sa PC mo, sa data folder ng Portal. Nasa [Ano ang ipinapadala ng Portal, at kanino](/help/what-is-sent) ang mga detalye.

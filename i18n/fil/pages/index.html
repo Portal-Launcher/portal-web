@@ -40,9 +40,9 @@ body: home
 <div class="tour__say" aria-live="polite">
 <p data-say="home" hidden><strong>Nasa unahan ang huli mong nilaro.</strong> Pindutin ang “Maglaro”, o dumiretso sa world o server na iniwan mo.</p>
 <p data-say="library"><strong>Lahat ng instance, nakaayos sa mga grupong ikaw ang gumawa.</strong> May sariling mga mod, world at setting ang bawat isa, kaya hindi masisira ng isa ang iba.</p>
-<p data-say="discover" hidden><strong>Magkatabi ang Modrinth at CurseForge.</strong> Mga mod, modpack, resource pack at shaders, naka-filter ayon sa tugma sa instance na nilalagyan mo.</p>
+<p data-say="discover" hidden><strong>Magkatabi ang Modrinth at CurseForge.</strong> Mga mod, modpack, resource pack at shaders, at ang mga tugma lang sa instance na nilalagyan mo ang lumalabas.</p>
 <p data-say="wardrobe" hidden><strong>Ang mga skin, cape at outfit mo.</strong> Isukat ang isa, iikot, pintahan, saka isuot.</p>
-<p data-say="friends" hidden><strong>Kung sino ang naglalaro ng ano.</strong> Kung pack na shared ninyo, isang pindot lang para makasali.</p>
+<p data-say="friends" hidden><strong>Makikita kung sino ang naglalaro ng ano.</strong> Kung pack na shared ninyo, isang pindot lang para makasali.</p>
 </div>
 <div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
 <div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Ang Library, may mga instance na nakaayos sa mga grupong Adventures at Building."}}</div>
@@ -58,7 +58,7 @@ body: home
 <div class="wrap mods__in">
 <div class="mods__copy">
 <h2 class="display display--m arrive">Mag-update ng mod nang ligtas</h2>
-<p class="lead arrive i1">Ipinapakita muna ng Portal kung ano ang magbabago bago nito galawin ang kahit ano. Kung mas pumangit sa bagong bersyon, ibalik ang luma.</p>
+<p class="lead arrive i1">Ipinapakita muna ng Portal kung ano ang magbabago bago nito galawin ang kahit ano. Kung may problema pala ang bagong bersyon, ibalik ang luma.</p>
 </div>
 <div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Listahan ng mga mod na may walong update na naghihintay, at mga button para tingnan ang mga ito o i-update lahat."}}</div>
 <dl class="trio">
@@ -104,7 +104,7 @@ body: home
 <h2 class="display display--s arrive">Ikaw mismo ang mag-check</h2>
 <dl class="trust__list">
 <div class="arrive"><dt>{{icon code}}Open source</dt><dd>GPL-3.0, gaya ng Prism Launcher na pinagbatayan nito. Bina-build sa publiko ang bawat release mula sa code na puwede mong basahin.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Source code</a></dd></div>
-<div class="arrive i1"><dt>{{icon eye-off}}Walang ads, walang tracker</dt><dd>Walang premium tier, walang kailangang bilhin. Mga serbisyong kailangan lang nito ang kinakausap ng Portal, at nakalista ang lahat ng iyon{{#accounts}}, pati kung ano ang sine-save ng mga play statistic mo at ang switch para i-off ang mga ito{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Ano ang ipinapadala ng Portal, at kanino</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}Walang ads, walang tracker</dt><dd>Walang premium tier, walang kailangang bilhin. Kinakausap lang ng Portal ang mga serbisyong kailangan nito, at nakalista ang lahat ng iyon{{#accounts}}, pati kung ano ang sine-save ng mga play statistic mo at ang switch para i-off ang mga ito{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Ano ang ipinapadala ng Portal, at kanino</a></dd></div>
 <div class="arrive i2"><dt>{{icon folder}}Sa iyo pa rin ang mga file mo</dt><dd>Mga karaniwang folder sa PC mo ang mga instance. Nasa inaasahan mong lugar ang mga world, mod at screenshot.</dd><dd><a class="link" href="/help/move-in">Dalhin dito ang mga instance mo</a></dd></div>
 {{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Ang babala ng Windows</dt><dd>Hindi pa code signed ang installer, kaya nagtatanong muna ang Windows bago ito patakbuhin. May checksum ang bawat release na puwede mong ikumpara{{#config.signPath}}, at nasa policy sa code signing kung paano gagana ang pag-sign{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">I-check ang download mo</a>{{#config.signPath}} · <a class="link" href="/code-signing">Policy sa code signing</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Signed at puwedeng i-check</dt><dd>{{#config.signPath}}Libreng code signing mula sa SignPath.io, certificate mula sa SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Signed ang mga file ng Portal para sa Windows.{{/config.signPath}} May checksum din ang bawat release na puwede mong ikumpara.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Policy sa code signing</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">I-check ang download mo</a></dd></div>{{/config.signed}}
 </dl>

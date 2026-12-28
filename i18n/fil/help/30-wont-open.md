@@ -3,7 +3,7 @@ title: Ayaw ma-install o bumukas ang Portal
 seo: Ayaw Ma-install o Bumukas ang Portal Launcher: Mga Solusyon
 section: Tulong at kaligtasan
 description: Ano ang gagawin kapag hinaharang ng Windows o ng antivirus mo ang installer, kapag walang nangyayari pagbukas mo ng Portal, o kapag hindi maayos ang window nito.
-keywords: virus, antivirus, defender, malware, trojan, false positive, smartscreen, hinarang, blocked, unknown publisher, ayaw bumukas, hindi nagbubukas, won't open, doesn't start, not launching, walang nangyayari, blangkong window, blank window, black screen, vcruntime140.dll, msvcp140.dll, kulang na dll, missing dll, classic na window, launcher log, white screen, wont start, nagka-crash pagbukas, nagsasara agad, closes right away
+keywords: virus, antivirus, defender, malware, trojan, false positive, smartscreen, hinarang, blocked, unknown publisher, ayaw bumukas, hindi nagbubukas, won’t open, doesn’t start, not launching, walang nangyayari, blangkong window, blank window, black screen, vcruntime140.dll, msvcp140.dll, kulang na dll, missing dll, classic na window, launcher log, white screen, wont start, nagka-crash pagbukas, nagsasara agad, closes right away
 ---
 Tungkol sa launcher mismo ang page na ito. Kung bumubukas ang Portal pero hindi ang laro, tingnan ang [Ayusin ang crash](/help/fix-a-crash).
 
@@ -15,10 +15,10 @@ Ipinapakita ito ng Windows sa bawat file na hindi code signed, at hindi pa signe
 
 ## Nagbababala ang antivirus mo
 
-Sa parehong dahilan, puwedeng magbabala ang antivirus tungkol sa installer o sa mga file ng Portal. Huwag mong basta paniwalaan ang page na ito na mali ang babala. I-check mo mismo ang file:
+Sa parehong dahilan, puwedeng magbabala ang antivirus tungkol sa installer o sa mga file ng Portal. Huwag mong basta paniwalaan ang page na ito kapag sinabi nitong mali ang babala. I-check mo mismo ang file:
 
 1. Siguraduhing dito sa site na ito o sa [GitHub releases](https://github.com/{{config.repo}}/releases) ng Portal mo ito na-download.
-2. Sundan ang [I-check ang download mo](/help/check-your-download). Pinapatunayan nito na ang file mo ang mismong na-build nang public mula sa source code ng Portal, at na walang nagbago nito pagkatapos.
+2. Sundan ang [I-check ang download mo](/help/check-your-download). Pinapatunayan nito na ang file mo ang mismong na-build nang public mula sa source code ng Portal, at na walang gumalaw nito pagkatapos.
 
 Kung pumasa sa check, iyon ang file na inilabas ng project, at puwede mo itong payagan sa antivirus mo. Kung hindi pumasa, i-delete ang file at i-download ito ulit mula rito.
 

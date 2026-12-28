@@ -5,13 +5,13 @@ section: Magsimula dito
 description: I-install ang Portal Launcher sa Windows, macOS o Linux: i-download, lampasan ang unang babala, mag-sign in sa Minecraft at simulan ang una mong pack.
 keywords: paano mag-install ng minecraft launcher, i-download, download, setup, installer, smartscreen, windows protected your pc, run anyway, administrator, admin rights, zip, unang bukas, nasaan ang mga file, appdata, play statistics, options, 2.0.1, mac, macos, dmg, open anyway, gatekeeper, not opened, ayaw bumukas, apple could not verify, linux, appimage, chmod, steam deck, fuse
 ---
-Libre ang Portal at gumagana ito sa Windows 10 at Windows 11{{#release.dmg}}, sa macOS 13 o mas bago{{/release.dmg}}{{#release.appimage}}, sa Linux{{/release.appimage}}. Sa Windows, tumatakbo ang installer gamit ang sarili mong user, walang kailangang administrator rights, at sa sarili mong user folder inilalagay ang Portal.{{#release.dmg}} Kung naka-Mac ka, tingnan ang [Sa Mac](#on-a-mac).{{/release.dmg}}{{#release.appimage}} Kung naka-Linux ka, tingnan ang [Sa Linux](#on-linux).{{/release.appimage}}
+Libre ang Portal at gumagana ito sa Windows 10 at Windows 11{{#release.dmg}}, sa macOS 13 o mas bago{{/release.dmg}}{{#release.appimage}}, pati sa Linux{{/release.appimage}}. Sa Windows, tumatakbo ang installer gamit ang sarili mong user, walang kailangang administrator rights, at sa sarili mong user folder inilalagay ang Portal.{{#release.dmg}} Kung naka-Mac ka, tingnan ang [Sa Mac](#on-a-mac).{{/release.dmg}}{{#release.appimage}} Kung naka-Linux ka, tingnan ang [Sa Linux](#on-linux).{{/release.appimage}}
 
 ## I-download at buksan
 
 1. [I-download ang installer]({{release.web}}). Maliit lang ito, at kinukuha nito ang pinakabagong Portal habang nag-i-install. Kung gusto mong nasa isang file na ang lahat, kunin ang [buong installer]({{release.setup.url}}) ({{release.setupSize}}).
 2. Buksan ang file.{{^config.signed}} Baka maglabas ang Windows ng asul na window na may nakasulat na **Windows protected your PC**. Pindutin ang **More info**, tapos **Run anyway**.{{/config.signed}}
-3. Pindutin ang **I-install ang Portal**, o buksan muna ang **Mga opsyon**. Doon ka makakapili ng ibang folder o bersyon{{^release.asksStatistics}} at makakapagdagdag ng shortcut sa desktop{{/release.asksStatistics}}{{#release.asksStatistics}}, makakapagdagdag ng shortcut sa desktop, at makakapag-off ng **Mga play statistic**, na sine-save ng Portal account para sa profile mo{{/release.asksStatistics}}. Alinman ang piliin mo, Portal na ang magiging app na nagbubukas ng mga link na `modrinth://` at `curseforge://`.
+3. Pindutin ang **I-install ang Portal**, o buksan muna ang **Mga opsyon**. Doon ka makakapili ng ibang folder o bersyon{{^release.asksStatistics}} at makakapagdagdag ng shortcut sa desktop{{/release.asksStatistics}}{{#release.asksStatistics}}, makakapagdagdag ng shortcut sa desktop at makakapag-off ng **Mga play statistic**, na sine-save ng Portal account para sa profile mo{{/release.asksStatistics}}. Alinman ang piliin mo, Portal na ang magiging app na nagbubukas ng mga link na `modrinth://` at `curseforge://`.
 4. Pagkatapos, nasa Start menu mo na ang Portal.
 
 {{^config.signed}}> **Bakit may babala?** Hindi pa code signed ang installer ng Portal, at nagbababala ang Windows sa bawat file na walang signature. Kung gusto mo munang makasiguro, tingnan ang [I-check ang download mo](/help/check-your-download).{{#config.signPath}} Nasa [Policy sa code signing](/code-signing) kung paano ito pipirmahan.{{/config.signPath}}
@@ -29,7 +29,7 @@ Gumagana ang Portal sa macOS 13 Ventura o mas bago, sa mga Mac na may Apple sili
 
 May mas mabilis na paraan sa macOS 13 at 14: mag-Control-click sa Portal Launcher sa **Applications**, piliin ang **Open**, tapos **Open** ulit.
 
-> **Bakit may babala?** Binubuksan lang ng Apple ang isang app nang walang ganito kapag napirmahan na ito gamit ang bayad na Apple developer account at naipadala sa Apple para suriin. Hindi pa ganoon ang Mac app ng Portal. Kung gusto mo munang makasiguro, tingnan ang [I-check ang download mo](/help/check-your-download).
+> **Bakit may babala?** Pinapayagan lang ng Apple na magbukas ang isang app nang walang ganitong babala kapag napirmahan na ito gamit ang bayad na Apple developer account at naipadala sa Apple para suriin. Hindi pa ganoon ang Mac app ng Portal. Kung gusto mo munang makasiguro, tingnan ang [I-check ang download mo](/help/check-your-download).
 
 {{/release.dmg}}{{#release.appimage}}## Sa Linux
 

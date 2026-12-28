@@ -9,7 +9,7 @@ Sa Java tumatakbo ang Minecraft, at sinasabihan ang Java kung gaano karaming mem
 
 ## Gaano karaming memory ang ibibigay
 
-Sa unang bukas ng Portal, itinatakda nito ang memory ayon sa mayroon ang PC mo. Hindi ito lumalampas sa tatlong-kapat ng memory ng PC at hindi bumababa sa 1 GB.
+Sa unang bukas ng Portal, itinatakda nito ang memory ayon sa mayroon ang PC mo. Hindi ito umaabot sa 75% ng memory ng PC at hindi bumababa sa 1 GB.
 
 Hindi laging mas mabuti ang mas marami. Ito mismo ang payo sa setting: kailangan ng malalaking modpack ng mas marami, pero hindi bibilis ang laro kapag sobra-sobra ang ibinigay mo sa kailangan nito.
 
@@ -37,7 +37,7 @@ Kapag gumagawa ka ng instance, nasa **Advanced** ng window na **Bagong instance*
 ## Kapag kulang
 
 - Kung nag-crash ang laro dahil naubusan ng memory, sasabihin iyon sa Overview ng instance at mag-aalok itong dagdagan. Tingnan ang [Ayusin ang crash](/help/fix-a-crash).
-- Kung walang ganoong karaming libreng memory ang PC kapag pinindot mo ang **Maglaro**, magtatanong muna ang Portal, at mag-aalok na magsimula nang mas kaunti.
+- Kung walang ganoong karaming libreng memory ang PC kapag pinindot mo ang **Maglaro**, magtatanong muna ang Portal, at mag-aalok na simulan ang laro nang mas kaunti ang memory.
 
 ## Java
 
@@ -47,7 +47,7 @@ Nasa **Mga Setting** ang iba pang pagpipilian, sa ilalim ng **Minecraft**, sa gr
 
 | Setting | Ano ang ginagawa nito |
 |---|---|
-| **Mag-download ng Java kapag walang bagay** | Pinapayagan ang Portal na kumuha ng Java kapag walang bagay sa bersyon ng Minecraft ang mga nasa PC. |
+| **Mag-download ng Java kapag walang tugma** | Pinapayagan ang Portal na kumuha ng Java kapag walang tugma sa bersyon ng Minecraft sa mga nasa PC. |
 | **Ito na lang ang gamiting Java** | Pumipili ng iisang Java para sa lahat ng instance. Puwedeng hanapin ng Portal ang mga nasa PC na, o gamitin mo ang **Mag-browse**. |
 | **Kumuha ng ibang Java** | Nagda-download ng isang partikular na Java sa sariling folder ng Portal, para sa pack na nangangailangan ng bersyon o brand na hindi pipiliin ng Portal. Eclipse Temurin at Azul Zulu ang puwedeng pagpilian. |
 | **Mga Java argument** | Mga dagdag na opsyon sa command na nagsisimula ng laro. Huwag isama ang `-Xmx` at `-Xms`: ang mga setting ng memory sa itaas ang nagsusulat ng mga iyon. |
@@ -61,7 +61,7 @@ Sa tab na **Mga Setting** ng instance, sa ilalim ng **Java at memory**, pindutin
 
 ## Kung saan nakalagay ang Java
 
-Sa **Folder ng Java** ine-extract ang mga bersyon ng Java na dina-download ng Portal. Nasa **Mga Setting** ito, sa ilalim ng **Mga folder**, at sa simula ay ang `java` folder ito sa loob ng data folder ng Portal.
+Sa **Folder ng Java** ine-extract ang mga bersyon ng Java na dina-download ng Portal. Nasa **Mga Setting** ito, sa ilalim ng **Mga folder**, at sa simula, ito ang `java` folder sa loob ng data folder ng Portal.
 
 ## Pag-tune
 
@@ -69,4 +69,4 @@ Binabago ng **Mas steady na frames** at **Garbage collector** kung paano nililin
 
 ## Gaano karami ang ibibigay
 
-Sapat na ang 2 hanggang 4 GB sa plain na Minecraft, at 6 hanggang 8 GB naman ang gusto ng malalaking pack. [Gaano karaming RAM ang kailangan ng Minecraft](/allocate-more-ram-to-minecraft)
+Sapat na ang 2 hanggang 4 GB sa plain na Minecraft, at 6 hanggang 8 GB naman ang kailangan ng malalaking pack. [Gaano karaming RAM ang kailangan ng Minecraft](/allocate-more-ram-to-minecraft)

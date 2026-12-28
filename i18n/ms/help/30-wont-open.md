@@ -43,7 +43,7 @@ Pastikan ia dibenarkan berjalan sebagai program (`chmod +x`), kemudian jalankann
 
 {{/release.appimage}}## Tetingkap kosong, atau rupanya tidak kena
 
-Portal ada dua tetingkap: yang digunakan sejak 2.0, dan tetingkap klasik dari sebelum itu. Kalau tetingkap baharu tidak dapat dipaparkan pada PC anda, Portal membuka tetingkap klasik dengan sendirinya.
+Portal ada dua tetingkap: yang digunakan sejak 2.0, dan tetingkap klasik dari sebelum itu. Kalau tetingkap baharu tidak dapat dipaparkan pada PC anda, Portal membuka tetingkap klasik secara automatik.
 
 Untuk membuka tetingkap klasik sendiri, tekan **Windows R**, tampal baris ini, dan tekan Enter:
 
@@ -55,7 +55,7 @@ Untuk membuka tetingkap klasik sendiri, tekan **Windows R**, tampal baris ini, d
 
 ## Folder data tidak dapat dibuat
 
-Portal menyimpan instance dan tetapan anda dalam `%APPDATA%\PortalLauncher`, dan tidak dapat berjalan kalau folder itu tidak dapat dibuat. Mesej itu menamakan folder yang dicuba. Pastikan akaun pengguna anda dibenarkan menulis di situ.{{#release.dmg}} Di Mac, foldernya ialah `~/Library/Application Support/PortalLauncher`.{{/release.dmg}}{{#release.appimage}} Di Linux, `~/.local/share/PortalLauncher`.{{/release.appimage}}
+Portal menyimpan instance dan tetapan anda dalam `%APPDATA%\PortalLauncher`, dan tidak dapat berjalan kalau folder itu tidak dapat dibuat. Mesej itu menyebut folder yang dicuba. Pastikan akaun pengguna anda dibenarkan menulis di situ.{{#release.dmg}} Di Mac, foldernya ialah `~/Library/Application Support/PortalLauncher`.{{/release.dmg}}{{#release.appimage}} Di Linux, `~/.local/share/PortalLauncher`.{{/release.appimage}}
 
 ## Anda menggunakan 2.0.1 atau lebih awal dan kemas kini gagal
 

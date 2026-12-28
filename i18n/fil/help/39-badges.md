@@ -7,12 +7,12 @@ needs: accounts
 ---
 Ipinapakita ng mga badge kung ano ang nagawa ng isang tao. Hindi ito nabibili, at hindi rin nakukuha sa dami ng oras ng paglalaro. Nakasulat sa bawat isa kung anong araw mo ito na-unlock.
 
-## Ang mga ito, ikaw mismo ang makakakuha
+## Mga badge na puwede mong makuha
 
 | Badge | Pangalan | Para saan ito | Paano ito makuha |
 | --- | --- | --- | --- |
 | ![Iikot ang Early supporter badge](badge:early) | Early supporter | Isa sa mga unang player sa Portal. | Sumali habang bago pa ang Portal. Kapag tapos na ang panahong iyon, wala nang bagong makakakuha nito, at sasabihin iyon ng page na ito. |
-| ![Iikot ang Creator badge](badge:creator) | Creator | Gumagawa ng mga mod o pack na nilalaro ng iba. | Magkaroon ng mod o pack sa Modrinth na may higit sa 10,000 download, at i-connect ang Modrinth account na iyon sa Portal. Pagkatapos, buksan ang mga badge mo at pindutin ang button sa tabi ng Creator. |
+| ![Iikot ang Creator badge](badge:creator) | Creator | Gumagawa ng mga mod o pack na nilalaro ng iba. | Magkaroon ng mod o pack sa Modrinth na may mahigit 10,000 download, at i-connect ang Modrinth account na iyon sa Portal. Pagkatapos, buksan ang mga badge mo at pindutin ang button sa tabi ng Creator. |
 | ![Iikot ang badge na Pasko](badge:christmas) | Pasko | Nagbukas ng Portal sa araw ng Pasko. | Buksan ang Portal sa Disyembre 25, ayon sa oras sa New York. Puwede mo itong makuha taon-taon. |
 
 ## Bigay ng team ng Portal

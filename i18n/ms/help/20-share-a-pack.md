@@ -5,14 +5,14 @@ section: Akaun dan rakan
 description: Kongsi instance dengan rakan dan terbitkan kemas kini kepada mereka, supaya semua orang sentiasa ada mod yang sama.
 keywords: shared instances, kongsi modpack, modrinth, jemput, pautan jemputan, invite link, terbitkan kemas kini, ahli, mod yang sama, main bersama, main dengan kawan, pack multipemain, mod pilihan, fail konfigurasi, config, berhenti berkongsi
 ---
-Kongsi instance sekali sahaja. Selepas itu, apabila anda mengubahnya, rakan anda mendapat perubahan itu apabila mereka menekan Main nanti. Tiada siapa perlu menghantar zip.
+Kongsi instance sekali sahaja. Selepas itu, setiap perubahan yang anda buat sampai kepada rakan anda kali seterusnya mereka menekan “Main”. Tiada siapa perlu menghantar zip.
 
-Perkongsian menggunakan perkhidmatan Shared Instances di Modrinth, jadi anda memerlukan akaun Modrinth percuma. Log masuk di halaman **Rakan**: log masuknya berlaku di halaman Modrinth sendiri dalam pelayar anda.
+Perkongsian menggunakan perkhidmatan Shared Instances di Modrinth, jadi anda memerlukan akaun Modrinth percuma. Log masuk dari halaman **Rakan**: anda dibawa ke halaman Modrinth sendiri dalam pelayar.
 
 ## Kongsi
 
 1. Buka instance dan tekan **Kongsi**.
-2. Portal memuat naik keterangan tentang pack itu. Mod dari Modrinth hanya dinamakan, tidak dimuat naik. Yang lain, seperti jar yang anda tambah sendiri, dimuat naik sekali.
+2. Portal memuat naik keterangan tentang pack itu. Mod dari Modrinth hanya disenaraikan namanya, tidak dimuat naik. Yang lain, seperti jar yang anda tambah sendiri, dimuat naik sekali sahaja.
 3. Jemput orang dengan nama Modrinthnya, atau salin pautan jemputan dan hantar dengan apa cara pun yang anda suka.
 
 ## Ubah pack

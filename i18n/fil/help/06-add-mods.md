@@ -7,7 +7,7 @@ keywords: paano mag-install ng mods, install mods, minecraft mods download, modr
 ---
 ## Mula sa loob ng instance
 
-Buksan ang instance, pumunta sa **Content**, at pindutin ang **Magdagdag ng content**. Ang bagay lang sa instance ang lalabas sa paghahanap: tama ang bersyon ng Minecraft at tama ang mod loader. Kapag may kailangan ang isang mod para gumana, kusa iyong isinasama.
+Buksan ang instance, pumunta sa **Content**, at pindutin ang **Magdagdag ng content**. Mga tugma lang sa instance ang lalabas sa paghahanap: tama ang bersyon ng Minecraft at tama ang mod loader. Kapag may kailangan ang isang mod para gumana, kusa iyong isinasama.
 
 Hindi malalagyan ng mod ang instance na walang mod loader. Sa Content tab nito, **Mag-install ng mod loader** muna ang iaalok sa iyo.
 
@@ -39,4 +39,4 @@ May switch ang bawat row. Nananatili sa instance ang mod na naka-off pero hindi 
 
 Sa malaking pack, lagyan ang mga mod ng sarili mong tag, gaya ng Performance o Library. Pagkatapos, puwede kang maghanap gamit ang tag, mag-ayos ayon sa tag, o hatiin ang listahan sa mga heading ayon sa tag. Nananatili ang tag sa mod kahit ma-update ito.
 
-Bago ka ba sa mods? Ipinapaliwanag sa [Paano mag-install ng mga mod sa Minecraft Java](/install-minecraft-mods) ang mga loader at bersyon.
+Bago ka ba sa mga mod? Ipinapaliwanag sa [Paano mag-install ng mod sa Minecraft Java](/install-minecraft-mods) ang mga loader at bersyon.

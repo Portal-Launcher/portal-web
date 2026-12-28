@@ -9,7 +9,7 @@ Semua skin anda disimpan dalam **Almari**. Pemain anda dipaparkan dalam 3D: sere
 
 ![Almari, dengan model pemain di sebelah kiri dan pilihan lengan serta cape di atas grid skin yang disimpan di sebelah kanan.](wardrobe)
 
-Almari memerlukan akaun Minecraft yang sudah dilog masuk. Lihat [Akaun Minecraft](/help/minecraft-accounts).
+Untuk menggunakan Almari, anda perlu log masuk dengan akaun Minecraft. Lihat [Akaun Minecraft](/help/minecraft-accounts).
 
 ## Pakai skin
 
@@ -27,7 +27,7 @@ Anda boleh mengedit skin piksel demi piksel, terus pada modelnya. Sesuai untuk m
 
 ## Gaya pakaian
 
-Satu gaya pakaian ialah skin dan cape yang disimpan bersama dengan satu nama. Gaya itu juga boleh dipadankan dengan instance, supaya ia dipakai dengan sendirinya apabila instance itu dimulakan: baju perisai untuk pack pengembaraan, baju peladang untuk pack pertanian.
+Satu gaya pakaian ialah skin dan cape yang disimpan bersama dengan satu nama. Gaya itu juga boleh dipadankan dengan instance, supaya ia dipakai secara automatik apabila instance itu dimulakan: baju perisai untuk pack pengembaraan, baju peladang untuk pack pertanian.
 
 ## Sejarah
 

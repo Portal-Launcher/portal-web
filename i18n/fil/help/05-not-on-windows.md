@@ -15,7 +15,7 @@ Walang Portal para sa ChromeOS, at wala rin para sa Windows o Linux sa mga ARM n
 
 ## Mac at Linux, habang wala pa
 
-Batay ang Portal sa [Prism Launcher](https://prismlauncher.org), na may mga bersyon para sa Mac at Linux. Hiwalay na project iyon na may sariling tulong, at kaya nitong buksan ang instance na in-export mo mula sa Portal.
+Batay ang Portal sa [Prism Launcher](https://prismlauncher.org), na may mga bersyon para sa Mac at Linux. Hiwalay na project iyon na may sariling mga help page, at kaya nitong buksan ang instance na in-export mo mula sa Portal.
 
 {{/os.every}}## Bedrock, mga console at phone
 
@@ -25,11 +25,11 @@ Kailangang may Java Edition ang Microsoft account mo. Tingnan ang [Mga Minecraft
 
 ## Kapag nasa ibang launcher ang mga kaibigan mo
 
-{{#os.every}}Puwede ring mag-Portal ang kaibigan mo, kahit anong system ang gamit niya. Kung ibang launcher naman ang gamit niya, makukuha pa rin niya ang pack mo basta Java Edition ang nilalaro niya.{{/os.every}}{{^os.every}}Makukuha pa rin ng kaibigang naka-Mac o naka-Linux ang pack mo, basta Java Edition ang nilalaro niya.{{/os.every}}
+{{#os.every}}Puwede ring gumamit ng Portal ang kaibigan mo, kahit ano ang system niya. Kung ibang launcher naman ang gamit niya, makukuha pa rin niya ang pack mo basta Java Edition ang nilalaro niya.{{/os.every}}{{^os.every}}Makukuha pa rin ng kaibigang naka-Mac o naka-Linux ang pack mo, basta Java Edition ang nilalaro niya.{{/os.every}}
 
-- **I-share ito.** Dumadaan sa Shared Instances ng Modrinth ang mga pack na shine-share mo mula sa Portal, at bumubukas din sa Modrinth App ang parehong invite link. Tingnan ang [Mag-share ng pack](/help/share-a-pack).
+- **I-share ito.** Dumadaan sa Shared Instances ng Modrinth ang mga pack na sine-share mo mula sa Portal, at bumubukas din sa Modrinth App ang parehong invite link. Tingnan ang [Mag-share ng pack](/help/share-a-pack).
 - **Magpadala ng file.** I-export ang instance bilang **Modrinth pack**, isang `.mrpack` file na nabubuksan ng Modrinth at ng ibang launcher, o bilang **Buong instance**, na puwedeng i-import ng Prism Launcher at MultiMC. Tingnan ang [Mag-export at mag-import ng pack](/help/export-and-import).
 
 Walang pakialam ang Minecraft kung aling launcher ang nagbukas dito. Magkakasama pa rin kayo sa iisang server kahit iba-iba ang launcher ninyo, basta pareho ang bersyon ng Minecraft at ang mga mod.
 
-Naka-Steam Deck ka ba? [I-set up doon ang modded Minecraft](/minecraft-steam-deck-controller), gamit ang controller at mula sa Steam.
+Naka-Steam Deck ka ba? [I-set up doon ang modded Minecraft](/minecraft-steam-deck-controller) para malaro mo ito gamit ang controller at mabuksan mula sa Steam.

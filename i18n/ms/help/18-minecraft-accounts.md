@@ -5,7 +5,7 @@ section: Akaun dan rakan
 description: Log masuk dengan akaun Microsoft yang memiliki Minecraft, tambah akaun kedua, main luar talian, dan apa yang Portal boleh buat tanpa akaun.
 keywords: log masuk, login, sign in, log keluar, akaun microsoft, mojang, kata laluan, kod, tukar akaun, banyak akaun, akaun kedua, alt, luar talian, offline, akaun offline, cracked, percuma, demo, lan, tiada internet, beli minecraft
 ---
-Untuk bermain, Portal memerlukan akaun Microsoft yang memiliki Minecraft: Java Edition. Tanpanya, anda masih boleh membuat instance, memasang mod dan mengubah setiap tetapan. Hanya bermain dan Almari yang perlu menunggu akaun itu.
+Untuk bermain, Portal memerlukan akaun Microsoft yang memiliki Minecraft: Java Edition. Tanpanya, anda masih boleh membuat instance, memasang mod dan mengubah setiap tetapan. Yang belum boleh hanyalah bermain dan menggunakan Almari.
 
 Butang **Main** tidak memulakan permainan tanpa akaun yang memilikinya, dan tidak menawarkan demo Minecraft.
 
@@ -42,13 +42,13 @@ Satu instance boleh sentiasa menggunakan akaun tertentu. Buka tab **Tetapan** in
 
 Buka anak panah di sebelah butang **Main** dan pilih **Main luar talian**. Permainan bermula tanpa menghubungi Microsoft, untuk bermain seorang diri semasa tiada internet. Anda masih memerlukan akaun yang memiliki permainan ini, yang sudah log masuk pada PC ini sebelumnya.
 
-Kalau Microsoft tidak dapat dihubungi apabila anda menekan **Main**, permainan bermula secara luar talian dengan sendirinya.
+Kalau Microsoft tidak dapat dihubungi apabila anda menekan **Main**, permainan bermula di luar talian secara automatik.
 
 ## Akaun luar talian
 
 Akaun luar talian hanyalah sebuah nama tanpa log masuk. Ia untuk bermain seorang diri, melalui LAN, atau di server ujian yang tidak menyemak akaun. Ia tidak boleh menyertai server biasa.
 
-Portal hanya membenarkan anda menambahnya selepas ada akaun Microsoft yang memiliki Minecraft pada PC ini. Untuk menambahnya, hidupkan **Tetapan lanjutan** di bahagian bawah senarai Tetapan, kemudian gunakan **Tambah akaun luar talian** dalam **Tetapan**, di bawah **Akaun**. Namanya boleh sehingga 16 aksara.
+Portal hanya membenarkan anda menambahnya selepas ada akaun Microsoft yang memiliki Minecraft pada PC ini. Untuk menambahnya, hidupkan **Tetapan lanjutan** di bahagian bawah senarai Tetapan, kemudian gunakan **Tambah akaun luar talian** dalam **Tetapan**, di bawah **Akaun**. Panjang namanya tidak boleh melebihi 16 aksara.
 
 ## Modrinth ialah akaun yang berlainan
 

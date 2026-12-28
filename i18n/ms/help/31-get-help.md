@@ -22,7 +22,7 @@ Baca log sebelum menyiarkannya. Nama pengguna Windows anda mungkin ada dalam lal
 
 ## Permainan ranap
 
-Cuba [Baiki permainan yang ranap](/help/fix-a-crash) dahulu. Selalunya Portal sendiri boleh menamakan puncanya.
+Cuba [Baiki permainan yang ranap](/help/fix-a-crash) dahulu. Selalunya Portal sendiri boleh memberitahu puncanya.
 
 ## Portal sendiri tidak dapat dibuka
 
@@ -42,7 +42,7 @@ Portal dibina daripada Prism Launcher, tetapi ia projek yang berasingan. Kalau a
 
 ## Perkara peribadi
 
-Isu di GitHub boleh dibaca oleh semua orang. Untuk apa-apa yang anda tidak mahu siarkan di situ, seperti soalan tentang akaun atau data anda, tulis kepada [{{config.contact}}](mailto:{{config.contact}}).
+Isu di GitHub boleh dibaca oleh semua orang. Untuk apa-apa yang anda tidak mahu siarkan di situ, seperti soalan tentang akaun atau data anda, hantar e-mel kepada [{{config.contact}}](mailto:{{config.contact}}).
 
 ## Idea
 

@@ -37,6 +37,6 @@ Kapag natapos ang isang test, kusang darating sa iyo ang tapos na bersyon nito.
 
 ## Gaano kadalas tumingin ang Portal
 
-Tumitingin ang Portal ng bagong bersyon tuwing bubukas ito, at paminsan-minsan habang bukas. Pindutin ang **Tingnan ngayon** para tumingin agad. Kapag naka-on ang **Awtomatikong mag-update**, inilalagay ang bagong bersyon pagsara mo ng Portal. Kapag naka-off, sasabihan ka ng Portal at maghihintay ito.
+Tumitingin ang Portal kung may bagong bersyon tuwing bubukas ito, at paminsan-minsan habang bukas. Pindutin ang **Tingnan ngayon** para tumingin agad. Kapag naka-on ang **Awtomatikong mag-update**, inilalagay ang bagong bersyon pagsara mo ng Portal. Kapag naka-off, sasabihan ka ng Portal at maghihintay ito.
 
 Nasa [I-update o alisin ang Portal](/help/update-or-remove) ang iba pa.

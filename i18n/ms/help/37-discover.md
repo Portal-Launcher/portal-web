@@ -11,7 +11,7 @@ Buka **Terokai**. Carian dan tapisan ada di atas dan berfungsi seperti biasa. Di
 
 - **Sedang naik minggu ini** ialah projek yang berkembang jauh lebih cepat daripada projek lain yang sama besar. Pack kecil yang menjadi dua kali ganda ada di sini, tetapi pack yang memang sudah besar tidak. Portal mengiranya setiap malam daripada angka yang Modrinth tunjukkan kepada semua orang.
 - **Kerana anda bermain** bermula daripada satu pack dalam pustaka anda, dan menunjukkan pack lain yang berkongsi mod yang menjadi ciri khasnya. Untuk mod, ia menunjukkan apa yang sesuai dengan mod yang sudah anda ada. Semua ini dikira pada PC anda.
-- **Koleksi** disusun sendiri oleh Portal dan kurator, bukan oleh komputer, dengan sebaris sebab setiap satu dipilih. Koleksi baharu muncul setiap Isnin, dipilih secara rawak. Tekan nama pembuatnya untuk membuka profilnya.
+- **Koleksi** disusun satu demi satu oleh Portal dan kurator, dengan sebaris sebab setiap isinya dipilih. Koleksi baharu muncul setiap Isnin, dipilih secara rawak. Tekan nama pembuatnya untuk membuka profilnya.
 - **Baharu dan popular** menunjukkan projek baharu yang disukai ramai. **Permata tersembunyi** menunjukkan projek yang kurang dikenali tetapi kekal dipasang oleh kebanyakan orang yang mencubanya.
 
 Bahagian yang tiada apa-apa menarik untuk ditunjukkan tidak dipaparkan hari itu. Apa yang sudah anda ada ditandakan **Dipasang**, **Ada kemas kini** atau **Dalam giliran**.
@@ -24,7 +24,7 @@ Tiada sesiapa diberitahu bahawa anda mengikutinya. Anda tidak memerlukan akaun u
 
 ## Penilaian dan ulasan
 
-“8 daripada 10 mengesyorkannya” bermaksud lapan daripada sepuluh orang di Portal yang sudah memainkannya dan memberikan jawapan mengesyorkannya. Angka ini dipaparkan selepas sepuluh pemain menjawab. Sebelum itu, Portal memberitahu bahawa jawapannya masih terlalu sedikit, dan memaparkan apa yang ada untuk dibaca.
+“8 daripada 10 mengesyorkannya” bermaksud, daripada semua orang di Portal yang sudah memainkannya dan menjawab, lapan daripada sepuluh mengesyorkannya. Angka ini dipaparkan selepas sepuluh pemain menjawab. Sebelum itu, Portal memberitahu bahawa jawapannya masih terlalu sedikit, dan memaparkan apa yang ada untuk dibaca.
 
 Untuk menilai sesuatu, main selama setengah jam dahulu. Ada dua jawapan, **Syorkan** dan **Tidak syorkan**, dan anda boleh menambah hingga tiga tag dan beberapa baris ayat. Jawapan boleh diubah atau dipadam pada bila-bila masa. Anda boleh memberikannya:
 
@@ -41,7 +41,7 @@ Di bawah setiap ulasan ada ibu jari ke atas dan ibu jari ke bawah, untuk menyata
 
 ## Kalau anda membuat pack atau mod
 
-Anda boleh membalas setiap ulasan sekali, dan semua orang yang boleh membaca ulasan itu nampak balasan anda. Portal tahu sesuatu projek milik anda apabila akaun Modrinth anda disambungkan dan berada dalam pasukan projek itu di sana. Untuk projek yang hanya ada di CurseForge, tulis kepada {{config.contact}}.
+Anda boleh membalas setiap ulasan sekali, dan semua orang yang boleh membaca ulasan itu nampak balasan anda. Portal tahu sesuatu projek milik anda apabila akaun Modrinth anda disambungkan dan berada dalam pasukan projek itu di sana. Untuk projek yang hanya ada di CurseForge, hantar e-mel kepada {{config.contact}}.
 
 Anda tidak boleh menilai karya anda sendiri.
 

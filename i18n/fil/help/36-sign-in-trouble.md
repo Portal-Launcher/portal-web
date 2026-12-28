@@ -3,7 +3,7 @@ title: Problema sa pag-sign in
 seo: Hindi Makapag-sign In sa Minecraft sa Portal Launcher: Mga Solusyon
 section: Tulong at kaligtasan
 description: Ano ang gagawin kapag hindi makapag-sign in ang Portal sa Microsoft account mo, sinasabing walang laro ang account, o pinapa-sign in ka ulit.
-keywords: login, mag-login, hindi maka-login, hindi makapag-sign in, log in, sign in, cant sign in, can't sign in, hindi gumana ang pag-sign in, microsoft account, xbox, xbox live profile, xsts, 2148916233, 2148916238, 2148916229, account ng bata, child account, menor de edad, underage, family, guardian, game pass, bedrock, does not own, walang laro ang account, profile name, no minecraft profile, expired na code, code expired, maling account, microsoft.com/link, offline, maglaro offline, play offline, refresh, i-check ang sign-in, sign-in expired, mag-sign in ulit, sign in again
+keywords: login, mag-login, hindi maka-login, hindi makapag-sign in, log in, sign in, cant sign in, can’t sign in, hindi gumana ang pag-sign in, microsoft account, xbox, xbox live profile, xsts, 2148916233, 2148916238, 2148916229, account ng bata, child account, menor de edad, underage, family, guardian, game pass, bedrock, does not own, walang laro ang account, profile name, no minecraft profile, expired na code, code expired, maling account, microsoft.com/link, offline, maglaro offline, play offline, refresh, i-check ang sign-in, sign-in expired, mag-sign in ulit, sign in again
 ---
 Nasa [Mga Minecraft account](/help/minecraft-accounts) kung paano ang karaniwang pag-sign in. Ang page na ito ay para kapag nagkaproblema.
 

@@ -27,7 +27,7 @@ Tekan bintang pada apa-apa yang anda mahu simpan. Susun kegemaran ke dalam senar
 
 Senarai boleh disimpan sebagai fail untuk dibuka pada PC lain, atau dihantar kepada rakan.
 
-## Fail yang anda sudah ada
+## Fail yang sudah anda ada
 
 Seret fail `.jar` ke senarai Mod dalam tab Kandungan instance. Untuk resource pack, shader dan data pack, seret fail `.zip` dengan cara yang sama.
 

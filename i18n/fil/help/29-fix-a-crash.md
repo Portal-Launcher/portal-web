@@ -1,6 +1,6 @@
 source: 8948f9a7
 title: Ayusin ang crash
-seo: Nagka-crash ang Minecraft? Ano ang Ginagawa ng Bawat Button sa Portal
+seo: Nag-crash ang Minecraft? Ang Gawa ng Bawat Button sa Portal
 section: Tulong at kaligtasan
 description: Ano ang ginagawa ng Portal kapag nag-crash ang laro, at paano hanapin ang mod na sumisira rito kapag hindi ito nakasulat sa log.
 keywords: crash, nag-crash, nagka-crash ang minecraft, minecraft crash, ayaw bumukas ng minecraft, nagsasara ang minecraft, exit code, error, sirang mod, kulang na dependency, missing dependency, out of memory, maling java, wrong java, bisect, hanapin ang sirang mod, crash report, log

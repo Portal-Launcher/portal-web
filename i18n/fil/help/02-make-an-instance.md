@@ -30,7 +30,7 @@ Magbukas ng instance para makita ang page nito. May kanya-kanyang laman ang bawa
 
 | Tab | Ano ang naroon |
 |---|---|
-| Overview | Ang Maglaro, ang nangyari noong huling laro, at anumang kailangan mong asikasuhin. |
+| Overview | Ang button na Maglaro, ang nangyari noong huling laro, at anumang kailangan mong asikasuhin. |
 | Content | Mga mod, resource pack, shaders at data pack. Pati ang mga update at ang history ng mga ito. |
 | Mga world | Ang mga world mo, may kasamang mga backup. |
 | Mga server | Ang listahan ng server, kung alin ang online at ilan ang naglalaro. |

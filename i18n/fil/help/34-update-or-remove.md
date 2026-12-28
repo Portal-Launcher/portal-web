@@ -11,7 +11,7 @@ Isang beses sa isang araw, tumitingin ang Portal kung may bagong bersyon, at sas
 
 Para ikaw mismo ang mag-check, pindutin ang **Ctrl K**, i-type ang **update**, at piliin ang **Tingnan kung may mas bagong Portal**. Bubuksan nito ang Mga Setting, kung saan mo pipindutin ang **Tingnan ngayon**.
 
-Nasa **Mga Setting**, sa ilalim ng **General**, kung gaano kadalas tumingin ang Portal, at kung mga tapos na bersyon o mga maaga ang makukuha nito. Tingnan ang [Mauna sa mga bagong bersyon](/help/beta-channel).
+Nasa **Mga Setting**, sa ilalim ng **General**, kung gaano kadalas tumingin ang Portal, at kung mga tapos na bersyon o mga maagang bersyon ang makukuha nito. Tingnan ang [Mauna sa mga bagong bersyon](/help/beta-channel).
 
 {{#release.dmg}}**Sa Mac,** sasabihan ka ng Portal kapag may bagong bersyon, at ida-download ng **Mag-check ng update** sa **Mga Setting**, sa ilalim ng **General**, ang disk image nito. Buksan ito at i-drag ulit ang Portal Launcher sa **Applications**, tapos piliin ang **Replace**. Mananatili sa lugar nila ang mga instance mo.
 
@@ -29,7 +29,7 @@ Hindi ginagalaw ng pag-uninstall ang data mo. Mananatili sa `%APPDATA%\PortalLau
 {{/release.dmg}}{{#release.appimage}}
 **Sa Linux,** i-delete ang AppImage, pati ang menu entry nito, ang `~/.local/share/applications/io.github.portal_launcher.PortalLauncher.desktop`. Mananatili ang data mo sa `~/.local/share/PortalLauncher` hanggang i-delete mo ang folder na iyon.
 {{/release.appimage}}
-## Huwag mawala ang mga world mo
+## Para hindi mawala ang mga world mo
 
 Nasa `%APPDATA%\PortalLauncher` ang mga instance mo, kasama ang mga world. Bago mo i-delete ang folder na iyon, kopyahin muna ang lahat ng gusto mong itabi. Nasa folder na `saves` ng instance ang mga world nito. Kung may mga instance ka rin sa ibang folder, nakalista ang mga iyon sa **Mga Setting**, sa ilalim ng **Mga folder**: tingnan ang [Ilipat ang mga instance at data mo](/help/folders).
 

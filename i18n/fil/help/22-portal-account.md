@@ -14,7 +14,7 @@ Hindi kailanman napupunta sa Portal ang sign-in mo sa Microsoft at Minecraft. Sa
 
 Dumadaan sa launcher sa PC mo ang pag-sign in sa website na ito, dahil doon ka na naka-sign in sa Minecraft. May dalawang paraan.
 
-**Mula sa launcher.** Binubuksan ng launcher ang site na ito sa browser mo gamit ang isang sign-in link. Itatanong ng page: **Mag-sign in sa Portal sa browser na ito?** Pindutin ang **Mag-sign in**. Gawin lang ito kung ikaw mismo ang pumindot ng button sa Portal ngayon-ngayon lang. Kung hindi, pindutin ang **Huwag muna**.
+**Mula sa launcher.** Binubuksan ng launcher ang site na ito sa browser mo gamit ang isang sign-in link. Itatanong ng page: **Mag-sign in sa Portal sa browser na ito?** Pindutin ang **Mag-sign in**. Gawin lang ito kung ikaw mismo ang pumindot ng button sa Portal ngayon-ngayon lang. Kung hindi, pindutin ang **Hindi muna**.
 
 **Gamit ang code.** Buksan ang [sign-in page](/signin) sa kahit anong browser. May ipapakita itong code. Buksan ang Portal Launcher sa PC mo at i-type ang code kapag hiningi ng launcher. Kusang magsa-sign in ang page kapag sumagot na ang launcher.
 
@@ -44,7 +44,7 @@ Nasa [account mo](/account) ang lahat.
 | **Mga friend request** | Puwede kang padalhan ng friend request ng sinumang may alam ng pangalan mo. | Nakatago ang mga request, at hindi ito ipinapaalam sa nagpadala. Makikita mo ang mga ito kapag in-on mo ulit. |
 | **Ipakita sa mga kaibigan ang ginagawa ko** | Nakikita ng mga kaibigan mo kung kailan ka online at kung ano ang nilalaro mo. | Hindi nila ito nakikita. |
 | **Mga play statistic** | Itinatala ng Portal kung kailan at ano ang nilalaro mo. Dito galing ang mga oras at numero sa profile mo. Naka-on ito sa bagong account. | Walang itinatala. |
-{{#release.asksHelp}}| **Tumulong na pagandahin ang Portal** | Ipinapadala ng Portal kung aling mga feature ang ginagamit mo, anong klaseng PC ang mayroon ka, at kung paano nagsisimula at nagka-crash ang mga laro.{{#release.helpsFromStart}} Naka-on ito maliban kung i-off mo, sa setup man o pagkatapos.{{/release.helpsFromStart}} | Walang ipinapadala sa mga iyon, at dine-delete ang mga naipadala na.{{^release.helpsFromStart}} Ganito ito hangga't hindi ka pumapayag.{{/release.helpsFromStart}} |
+{{#release.asksHelp}}| **Tumulong na pagandahin ang Portal** | Ipinapadala ng Portal kung aling mga feature ang ginagamit mo, anong klaseng PC ang mayroon ka, at kung paano nagsisimula at nagka-crash ang mga laro.{{#release.helpsFromStart}} Naka-on ito maliban kung i-off mo, sa setup man o pagkatapos.{{/release.helpsFromStart}} | Walang ipinapadala sa mga iyon, at dine-delete ang mga naipadala na.{{^release.helpsFromStart}} Ganito ito hangga’t hindi ka pumapayag.{{/release.helpsFromStart}} |
 | **Isama ang pangalan ng processor at graphics card ko** | Kasama sa detalye ng PC mo ang mga pangalang iyon, gaya ng AMD Ryzen 7 5800X. | Hindi ipinapadala ang mga pangalan, at dine-delete ang mga naipadala na. |
 {{/release.asksHelp}}
 Kapag in-off mo ang **Mga play statistic**, titigil ang pagtatala. Mananatili ang mga naipon na hanggang i-delete mo ang mga ito. Tingnan ang [Mga play statistic](/help/play-statistics).
@@ -57,7 +57,7 @@ Kapag may naka-connect, makikita sa account page ang pangalan nito at may button
 
 ## Kung saan ka naka-sign in
 
-Nakalagay sa listahan kung **Website** o **Launcher** ang bawat sign-in, at kung kailan ito huling ginamit. May tatak na **Dito** ang gamit mo ngayon.
+Nakalagay sa listahan kung **Website** o **Launcher** ang bawat sign-in, at kung kailan ito huling ginamit. **Dito** ang nakasulat sa gamit mo ngayon.
 
 - **Mag-sign out** sa tabi ng isa: iyon lang ang masa-sign out.
 - **Mag-sign out sa lahat ng iba pa**: masa-sign out ang lahat maliban sa browser na ito.

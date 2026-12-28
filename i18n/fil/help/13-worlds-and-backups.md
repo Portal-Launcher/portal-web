@@ -51,7 +51,7 @@ Buksan ang menu ng world at piliin ang **Kopyahin sa ibang instance**. Mananatil
 
 ## Mag-delete ng world
 
-Piliin ang **I-delete** sa menu ng world. Hindi ito basta itinatapon: inililipat ito sa mga backup ng instance, at mag-aalok ang Portal ng **I-undo**. Kung mamaya mo pa maisipan, inililista ng button na **Na-delete** sa tab na Mga world ang mga na-delete mo, at may **I-restore** ang bawat isa.
+Piliin ang **I-delete** sa menu ng world. Hindi ito basta itinatapon: inililipat ito sa mga backup ng instance, at mag-aalok ang Portal ng **I-undo**. Kahit mamaya pa, makikita mo ang mga na-delete mong world sa button na **Na-delete** sa tab na Mga world, at may **I-restore** ang bawat isa.
 
 Hindi puwedeng i-delete ang world habang bukas ito sa laro.
 
@@ -62,7 +62,7 @@ Hindi puwedeng i-delete ang world habang bukas ito sa laro.
 | Mga world | Sa `saves` folder sa loob ng `minecraft` folder ng instance, na `.minecraft` ang pangalan sa ilang instance |
 | Mga backup | Sa `backups\worlds` folder sa loob ng folder ng instance, isang folder para sa bawat world |
 
-Diretso roon ang **Buksan ang folder** sa menu ng world. Dahil nasa loob ng instance ang mga backup, kasama silang nawawala kapag nag-delete ka ng instance. Kung gusto mo ng kopyang ligtas kahit ganoon, [i-export ang instance](/help/export-and-import) kasama ang mga world nito, o kopyahin sa ibang lugar ang mga zip ng backup.
+Diretso roon ang **Buksan ang folder** sa menu ng world. Dahil nasa loob ng instance ang mga backup, nawawala rin ang mga ito kapag na-delete ang instance. Kung gusto mo ng kopyang ligtas kahit ganoon, [i-export ang instance](/help/export-and-import) kasama ang mga world nito, o kopyahin sa ibang lugar ang mga zip ng backup.
 
 Sa **Mga Setting**, sa **Storage**, makikita kung gaano kalaking space ang gamit ng lahat ng backup mo.
 {{#config.accounts}}{{#config.sharedWorlds}}

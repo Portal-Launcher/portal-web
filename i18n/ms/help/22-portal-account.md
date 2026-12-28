@@ -16,7 +16,7 @@ Anda log masuk ke laman web ini melalui launcher pada PC anda, kerana di situlah
 
 **Dari launcher.** Launcher membuka laman ini dalam pelayar anda dengan pautan log masuk. Halaman itu bertanya **Log masuk ke Portal dalam pelayar ini?** Tekan **Log masuk**. Teruskan hanya kalau anda sendiri yang baru sahaja menekan butang dalam Portal. Kalau bukan anda, tekan **Bukan sekarang**.
 
-**Dengan kod.** Buka [halaman log masuk](/signin) dalam mana-mana pelayar. Satu kod akan dipaparkan. Buka Portal Launcher pada PC anda dan taip kod itu apabila launcher memintanya. Sebaik sahaja launcher menjawab, halaman itu log masuk dengan sendirinya.
+**Dengan kod.** Buka [halaman log masuk](/signin) dalam mana-mana pelayar. Satu kod akan dipaparkan. Buka Portal Launcher pada PC anda dan taip kod itu apabila launcher memintanya. Sebaik sahaja launcher menjawab, halaman itu log masuk secara automatik.
 
 | | Berapa lama boleh digunakan |
 |---|---|
@@ -45,7 +45,7 @@ Semuanya ada di satu tempat, iaitu di [akaun anda](/account).
 | **Tunjukkan aktiviti saya kepada rakan** | Rakan nampak bila anda dalam talian dan apa yang anda main. | Rakan tidak nampak semua itu. |
 | **Statistik permainan** | Portal merekodkan bila dan apa yang anda main. Jam bermain dan angka pada profil anda datang daripada rekod ini. Akaun baharu bermula dengan suis ini hidup. | Tiada apa-apa direkodkan. |
 {{#release.asksHelp}}| **Bantu menambah baik Portal** | Portal menghantar maklumat tentang ciri yang anda guna, jenis PC anda, dan cara permainan bermula dan ranap.{{#release.helpsFromStart}} Suis ini hidup melainkan anda mematikannya, semasa persediaan atau selepas itu.{{/release.helpsFromStart}} | Semua itu tidak dihantar, dan apa yang sudah dihantar dipadam.{{^release.helpsFromStart}} Suis ini kekal mati sehingga anda bersetuju.{{/release.helpsFromStart}} |
-| **Namakan pemproses dan kad grafik saya** | Butiran PC anda menyertakan nama itu, contohnya AMD Ryzen 7 5800X. | Nama itu tidak dihantar, dan yang sudah dihantar dipadam. |
+| **Kongsi nama pemproses dan kad grafik saya** | Butiran PC anda menyertakan nama itu, contohnya AMD Ryzen 7 5800X. | Nama itu tidak dihantar, dan yang sudah dihantar dipadam. |
 {{/release.asksHelp}}
 Apabila **Statistik permainan** dimatikan, tiada lagi yang direkodkan. Apa yang sudah terkumpul kekal disimpan sehingga anda memadamnya. Lihat [Statistik permainan](/help/play-statistics).
 
@@ -57,7 +57,7 @@ Apabila disambungkan, halaman akaun memaparkan nama akaun Modrinth itu dan butan
 
 ## Tempat anda log masuk
 
-Senarai ini menunjukkan setiap log masuk sebagai **Laman web** atau **Launcher**, bersama masa ia kali terakhir digunakan. Yang sedang anda gunakan ditandakan **Di sini**.
+Senarai ini menunjukkan setiap log masuk sebagai **Laman web** atau **Launcher**, bersama kali terakhir ia digunakan. Yang sedang anda gunakan ditandakan **Di sini**.
 
 - **Log keluar** di sebelahnya menamatkan log masuk yang itu sahaja.
 - **Log keluar di tempat lain** menamatkan semuanya kecuali pelayar ini.

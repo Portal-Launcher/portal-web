@@ -28,7 +28,7 @@ Pagkatapos ng crash, iaalok din ng Overview ang dalawang undo na malamang na kai
 
 ## Mga modpack
 
-Kung galing sa Modrinth o CurseForge ang modpack, sasabihan ka nito kapag naglabas ang gumawa ng bagong bersyon, at isang bagsakan nitong ina-update ang buong pack.
+Kung galing sa Modrinth o CurseForge ang modpack, sasabihan ka nito kapag may inilabas na bagong bersyon ang gumawa nito, at isang bagsakan lang ang pag-update sa buong pack.
 
 ## Mga shared na pack
 

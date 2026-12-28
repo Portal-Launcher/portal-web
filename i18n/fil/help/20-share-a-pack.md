@@ -5,7 +5,7 @@ section: Mga account at kaibigan
 description: I-share ang isang instance sa mga kaibigan at mag-publish ng mga update sa kanila, para laging pareho ang mga mod ng lahat.
 keywords: shared instances, mag-share ng modpack, i-share, modrinth, imbitahan, invite, invite link, push update, mag-publish ng update, miyembro, members, same mods, parehong mods, maglaro kasama ang mga kaibigan, play together, multiplayer pack, optional mods, config files, itigil ang pag-share, stop sharing
 ---
-Isang beses mo lang ishe-share ang instance. Mula noon, kapag may binago ka, makukuha iyon ng mga kaibigan mo sa susunod na pindutin nila ang Maglaro. Walang nagpapadala ng zip.
+Isang beses mo lang ise-share ang instance. Mula noon, kapag may binago ka, makukuha iyon ng mga kaibigan mo sa susunod na pindutin nila ang Maglaro. Hindi na kailangang magpadala ng zip.
 
 Gumagamit ang pag-share ng Shared Instances ng Modrinth, kaya kailangan mo ng libreng Modrinth account. Mag-sign in sa page na **Mga Kaibigan**: sa sariling page ng Modrinth ito nangyayari, sa browser mo.
 
@@ -43,6 +43,6 @@ Makikita sa tab na **Mga miyembro** kung sino ang may pack. Buksan doon ang menu
 
 ## Mga kaibigang nasa Modrinth App
 
-Gumagana rin doon ang parehong link. Bumubukas sa Modrinth App ang pack na shinare mula sa Portal, at ganoon din pabaligtad, dahil iisang serbisyo ang gamit ng dalawa.
+Gumagana rin doon ang parehong link. Bumubukas sa Modrinth App ang pack na shinare mula sa Portal, at ganoon din pabaligtad, dahil iisang service ang gamit ng dalawa.
 
-Bago ka ba rito? Nasa iisang page ang buong ideya sa [Maglaro ng mga modpack kasama ang mga kaibigan](/play-modpacks-with-friends).
+Bago ka ba rito? Nasa iisang page ang buong paliwanag: [Maglaro ng mga modpack kasama ang mga kaibigan](/play-modpacks-with-friends).

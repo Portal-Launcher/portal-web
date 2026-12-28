@@ -7,7 +7,7 @@ needs: accounts
 ---
 Klik muka anda di bahagian bawah bar sisi, kemudian klik nama anda, untuk melihat profil anda. Klik muka atau nama orang lain di mana-mana dalam Portal untuk melihat profilnya.
 
-Untuk mencari seseorang, buka carian dan taip nama Minecraftnya. Semua orang yang ada akaun Minecraft boleh dijumpai, walaupun tidak pernah menggunakan Portal: anda nampak skin dan capenya, dan boleh menghantar permintaan rakan atau mengikutinya. Anda juga nampak nama, skin dan cape yang pernah digunakannya, setakat yang Portal tahu. Sejak kali pertama seseorang mencari pemain itu, Portal menyemaknya semula dengan sendirinya, hingga dua kali sehari, dan menyimpan setiap perubahan. Semua orang boleh melihatnya, tetapi mereka yang ada di Portal boleh menyembunyikan mana-mana nama atau skin mereka sendiri. Di laman web ini, profil anda ada di [halaman akaun anda](/account).
+Untuk mencari seseorang, buka carian dan taip nama Minecraftnya. Semua orang yang ada akaun Minecraft boleh dijumpai, walaupun tidak pernah menggunakan Portal: anda nampak skin dan capenya, dan boleh menghantar permintaan rakan atau mengikutinya. Anda juga nampak nama, skin dan cape yang pernah digunakannya, setakat yang Portal tahu. Sejak kali pertama seseorang mencari pemain itu, Portal menyemaknya semula secara automatik, hingga dua kali sehari, dan menyimpan setiap perubahan. Semua orang boleh melihatnya, tetapi mereka yang ada di Portal boleh menyembunyikan mana-mana nama atau skin mereka sendiri. Di laman web ini, profil anda ada di [halaman akaun anda](/account).
 
 Sesuatu profil ada hingga empat tab: **Ringkasan**, **Almari** dengan skin dan cape, **Dimainkan** dengan pack dan detik pertama, dan **Ulasan**. Tab yang kosong tidak dipaparkan. Di laman web ini, jam bermain dan detik pertama ada tabnya sendiri, **Statistik**.
 
@@ -39,7 +39,7 @@ Portal menyimpan nama dan nombor akaun itu, tetapi tiada cara untuk log masuk ke
 
 ## Siapa yang boleh melihatnya
 
-Dari awal, rakan anda boleh melihat profil anda: semua yang ada padanya bermula sebagai **Rakan sahaja**. Untuk mengubahnya, buka Tetapan, dalam Portal atau [di laman web ini](/account#visibility), dan cari **Siapa yang boleh melihat profil anda**: semua orang, rakan sahaja, atau anda sahaja, untuk semuanya sekali atau untuk setiap bahagian. Orang yang tidak anda kenal hanya nampak apa yang anda tetapkan kepada semua orang. Nama terdahulu, skin dan cape anda sentiasa boleh dilihat oleh semua orang, apa pun pilihan anda di situ, begitu juga [lencana](/help/badges) yang anda paparkan, latar belakang anda, hari anda menyertai Portal dan bilangan pengikut anda. Anda boleh menyembunyikan mana-mana nama atau skin, tetapi tidak cape.
+Dari awal, rakan anda boleh melihat profil anda: semua yang ada padanya bermula sebagai **Rakan sahaja**. Untuk mengubahnya, buka Tetapan, dalam Portal atau [di laman web ini](/account#visibility), dan cari **Siapa yang boleh melihat profil anda**: semua orang, rakan sahaja, atau anda sahaja, untuk semuanya sekali atau untuk setiap bahagian. Orang yang tidak anda kenal hanya nampak apa yang anda tetapkan kepada semua orang. Nama terdahulu, skin dan cape anda sentiasa boleh dilihat oleh semua orang, apa pun pilihan anda di situ, begitu juga [lencana](/help/badges) yang anda paparkan, latar belakang anda, tarikh anda menyertai Portal dan bilangan pengikut anda. Anda boleh menyembunyikan mana-mana nama atau skin, tetapi tidak cape.
 
 Apa yang anda sembunyikan tersembunyi di semua tempat: rakan tidak boleh mengagaknya daripada perbandingan, jumlah atau senarai rakan bersama. Kalau anda memadam akaun Portal anda dan kembali kemudian, Portal akan bertanya semula.
 
@@ -47,18 +47,18 @@ Orang yang bukan rakan anda nampak angka yang anda buka kepada semua orang seper
 
 ## Jam bermain anda
 
-Angka besar itu ialah semua masa Minecraft yang Portal boleh temui: setiap sesi yang direkodnya, apa yang sudah dikira oleh instance anda sebelum itu, dan dunia yang anda bawa bersama. **Dari mana masa ini datang** menunjukkan pecahannya.
+Angka besar itu ialah semua masa bermain Minecraft yang dapat ditemui oleh Portal: setiap sesi yang direkodnya, apa yang sudah dikira oleh instance anda sebelum itu, dan dunia yang anda bawa bersama. **Dari mana masa ini datang** menunjukkan pecahannya.
 
 - Satu jam dikira sekali sahaja. Menyalin instance, memulihkannya atau bermain pada dua PC tidak mengiranya sekali lagi.
 - Memadam instance tidak menghilangkan jamnya.
 - Apabila Portal tidak pasti sama ada sesuatu jam itu milik anda, ia bertanya kepada anda dan tidak mengiranya sehingga anda menjawab.
-- Masa yang anda main dalam launcher Minecraft sendiri hanya dikira kalau anda membenarkan Portal membaca folder itu. Portal hanya membaca dan tidak mengubah apa-apa.
+- Masa bermain dalam launcher Minecraft sendiri hanya dikira kalau anda membenarkan Portal membaca folder itu. Portal hanya membaca dan tidak mengubah apa-apa.
 
-Portal tidak boleh menemui apa yang dimainkan pada PC lain tanpa Portal, atau dalam dunia yang sudah tiada.
+Portal tidak dapat menemui apa yang dimainkan pada PC lain tanpa Portal, atau dalam dunia yang sudah tiada.
 
 **Aktif** dan **Tidak aktif** menunjukkan berapa lama anda benar-benar ada di situ. Anda dikira tidak aktif lima minit selepas kekunci, klik atau gerakan joystick yang terakhir, atau selagi tetingkap lain berada di hadapan. Kedua-duanya dikira sebagai masa bermain, dan pemain lain tidak nampak bezanya.
 
-Kalau Portal tidak dapat membaca alat kawalan anda, tempoh senyap yang panjang tidak dikira sebagai aktif atau tidak aktif: di Windows, ini berlaku pada alat kawalan yang dibaca oleh permainan sendiri, seperti sesetengah alat kawalan PlayStation, dan di Mac pada semua alat kawalan. Di Linux, Portal langsung tidak dapat mengetahuinya dan tidak memaparkan kedua-duanya.
+Kalau Portal tidak dapat membaca alat kawalan anda, masa yang lama tanpa sebarang tekanan butang tidak dikira sebagai aktif atau tidak aktif: di Windows, ini berlaku pada alat kawalan yang dibaca oleh permainan sendiri, seperti sesetengah alat kawalan PlayStation, dan di Mac pada semua alat kawalan. Di Linux, Portal langsung tidak dapat mengetahuinya dan tidak memaparkan kedua-duanya.
 
 ## Lencana
 
@@ -81,7 +81,7 @@ Portal menyimpan setiap skin baharu yang anda pakai, jadi skin dari sebelum anda
 
 Cape anda datang daripada Minecraft sendiri. Pakai sekali semasa bermain dengan Portal, dan cape itu ditambah pada profil anda. Setiap cape menunjukkan namanya dan sebab ia diberikan. Untuk pemain yang tidak menggunakan Portal, yang dipaparkan ialah cape yang pernah dilihat pada mereka. Tekan sesuatu cape untuk melihat pada berapa ramai pemain Portal pernah melihatnya. Itu jumlah pemain yang Portal kenal, bukan semua orang yang bermain Minecraft.
 
-Mojang tidak lagi berkongsi nama lama, jadi Portal menyimpan senarainya sendiri: ia menambah satu nama apabila melihat pemain menukarnya. Nama yang lebih lama mungkin tiada. Setiap nama disertakan hari pemain itu menukarnya, kalau Portal tahu. Tarikh itu juga boleh jadi lebih lewat daripada pertukaran sebenar. Nama dari sebelum itu datang daripada [Crafty](https://crafty.gg). Untuk menyembunyikan nama anda sendiri, tekan **Sembunyikan** di sebelahnya dalam **Almari** anda. **Cari di NameMC** membuka satu halaman dalam pelayar anda, dan NameMC kemudian tahu pemain mana yang anda cari. Portal sendiri tidak bertanya apa-apa kepada NameMC.
+Mojang tidak lagi berkongsi nama lama, jadi Portal menyimpan senarainya sendiri: ia menambah satu nama apabila melihat pemain menukarnya. Nama yang lebih lama mungkin tiada. Setiap nama disertai tarikh pemain itu menukarnya, kalau Portal tahu. Tarikh itu juga boleh jadi lebih lewat daripada pertukaran sebenar. Nama dari sebelum itu datang daripada [Crafty](https://crafty.gg). Untuk menyembunyikan nama anda sendiri, tekan **Sembunyikan** di sebelahnya dalam **Almari** anda. **Cari di NameMC** membuka satu halaman dalam pelayar anda, dan NameMC kemudian tahu pemain mana yang anda cari. Portal sendiri tidak bertanya apa-apa kepada NameMC.
 
 ## Komen
 
@@ -91,7 +91,7 @@ Anda boleh memadam mana-mana komen pada profil anda sendiri, dan mana-mana komen
 
 ## Bila anda mula
 
-Profil anda menunjukkan hari anda menyertai Portal, dan semua orang boleh melihatnya. Ia juga boleh menunjukkan sejak bila anda bermain Minecraft. Mojang hanya memberitahu Portal tarikh itu untuk akaun yang sedang log masuk, jadi ia hanya ada pada profil orang yang menggunakan Portal. Anda memilih siapa yang boleh melihatnya di bawah **Siapa yang boleh melihat profil anda** dalam Tetapan. Untuk yang ini, orang yang bukan rakan anda nampak bulannya sahaja, bukan harinya.
+Profil anda menunjukkan tarikh anda menyertai Portal, dan semua orang boleh melihatnya. Ia juga boleh menunjukkan sejak bila anda bermain Minecraft. Mojang hanya memberitahu Portal tarikh itu untuk akaun yang sedang log masuk, jadi ia hanya ada pada profil orang yang menggunakan Portal. Anda memilih siapa yang boleh melihatnya di bawah **Siapa yang boleh melihat profil anda** dalam Tetapan. Untuk yang ini, orang yang bukan rakan anda nampak bulannya sahaja, bukan harinya.
 
 ## ID Portal anda
 
@@ -101,7 +101,7 @@ ID Portal anda ialah nombor dalam alamat profil anda, contohnya `portallauncher.
 
 **Ikuti** ialah untuk orang yang bukan rakan anda. Anda nampak apa yang dibukanya kepada semua orang, seperti ulasannya, dan tidak lebih daripada itu. Anda boleh mengikuti sesiapa sahaja; kalau dia tidak memaparkan apa-apa, tiada apa-apa untuk dilihat sehingga dia memaparkannya. Setiap pemain boleh melihat siapa yang mengikutinya dan boleh membuang sesiapa sahaja daripada senarai itu.
 
-Setiap profil menunjukkan bilangan pengikut, termasuk profil yang tidak boleh anda lihat. Siapa yang diikutinya tidak disebut. Tekan angka itu untuk melihat siapa mereka, kalau pemain itu membenarkannya. **Pengikut**, di bawah **Siapa yang boleh melihat profil anda** dalam Tetapan, menentukan siapa yang boleh melihat pengikut anda. **Mengikuti** menentukan sama ada orang yang anda ikuti menunjukkan anda dalam senarai mereka. **Rakan** menentukan kedua-duanya: siapa rakan anda dan berapa ramai. Seseorang yang merahsiakan senarainya juga tidak dinamakan dalam senarai orang lain.
+Setiap profil menunjukkan bilangan pengikut, termasuk profil yang tidak boleh anda lihat. Siapa yang diikutinya tidak disebut. Tekan angka itu untuk melihat siapa mereka, kalau pemain itu membenarkannya. **Pengikut**, di bawah **Siapa yang boleh melihat profil anda** dalam Tetapan, menentukan siapa yang boleh melihat pengikut anda. **Mengikuti** menentukan sama ada orang yang anda ikuti menunjukkan anda dalam senarai mereka. **Rakan** menentukan kedua-duanya: siapa rakan anda dan berapa ramai. Seseorang yang merahsiakan senarainya juga tidak disebut dalam senarai orang lain.
 
 ## Bandingkan
 

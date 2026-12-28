@@ -13,7 +13,7 @@ Setiap instance ada tetapan permainannya sendiri. Maksudnya, kekunci perlu diatu
 - Video
 - Audio
 - Kebolehcapaian dan bahasa
-- Sembang dan multipemain
+- Chat dan multipemain
 - Lapisan skin dan tangan utama
 - Susunan resource pack
 - Tetapan shader dan mod prestasi

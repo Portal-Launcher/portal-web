@@ -11,7 +11,7 @@ Instance boleh disimpan sebagai satu fail, dan fail pack boleh dijadikan instanc
 
 1. Buka instance, buka menu tiga titik berdekatan butang **Main**, dan pilih **Eksport**. Atau klik kanan instance dalam Pustaka dan pilih **Eksport**.
 2. Pilih jenis fail.
-3. Tekan **Pilih tempat simpan**.
+3. Tekan **Pilih tempat untuk menyimpan**.
 4. Apabila siap, **Tunjukkan dalam folder** membuka folder tempat fail itu disimpan.
 
 | Jenis | Apa itu |

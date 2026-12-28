@@ -19,13 +19,13 @@ Apabila Minecraft ranap, buka instance itu. Ringkasan menunjukkan **Ranap kali t
 | Sesuatu mod sudah lapuk | Kemas kini mod itu. |
 | Elok sahaja sebelum kemas kini terakhir | Buat asal kemas kini itu. |
 | Elok sahaja sebelum anda mengubah beberapa perkara | Kembali kepada mod terakhir yang berfungsi. |
-| Satu mod dinamakan dalam laporan ranap | Matikan mod itu. |
+| Satu mod disebut dalam laporan ranap | Matikan mod itu. |
 
 **Cara lain** di sebelah butang utama menyenaraikan penyelesaian lain yang mungkin sesuai.
 
 ## Apabila log tidak memberitahu puncanya
 
-Tekan **Cari mod yang bermasalah**. Portal mematikan separuh daripada mod anda dan meminta anda menekan Main. Biasanya Portal sendiri tahu sama ada permainan ranap atau tidak. Kalau tidak, anda yang memberitahunya: **Ranap** atau **Berfungsi**. Kemudian yang tinggal dibahagi dua lagi. Daripada 200 mod, tinggal satu nama selepas lebih kurang sembilan cubaan.
+Tekan **Cari mod yang bermasalah**. Portal mematikan separuh daripada mod anda dan meminta anda menekan “Main”. Biasanya Portal sendiri tahu sama ada permainan ranap atau tidak. Kalau tidak, anda yang memberitahunya: **Ranap** atau **Berfungsi**. Kemudian yang tinggal dibahagi dua lagi. Daripada 200 mod, tinggal satu nama selepas lebih kurang sembilan cubaan.
 
 Selepas selesai, semua mod dihidupkan semula, termasuk yang bermasalah itu. Terpulang kepada anda untuk mematikannya, mengemas kininya kalau ada versi lebih baharu, atau membiarkannya.
 

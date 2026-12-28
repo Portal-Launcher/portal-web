@@ -33,7 +33,7 @@ Kalau anda menemui masalah, [beritahu kami](/help/get-help), dan sertakan nombor
 
 Matikan semua suis di bawah **Versi awal**. Anda kekal pada versi sekarang sehingga versi siap yang lebih baharu dikeluarkan, kemudian anda mendapat versi itu. Untuk bertukar serta-merta, buka **Pilih versi lain** di bawah **Kemas kini** dan pilih versi yang sudah siap.
 
-Apabila sesuatu ujian tamat, versi siapnya sampai kepada anda dengan sendirinya.
+Apabila sesuatu ujian tamat, anda mendapat versi siapnya secara automatik.
 
 ## Berapa kerap Portal menyemak
 

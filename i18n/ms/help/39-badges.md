@@ -5,14 +5,14 @@ description: Semua lencana di Portal, maksud setiap satu, yang mana boleh anda d
 keywords: lencana, badge, badges, panduan lencana, senarai lencana, cara dapat lencana, dapatkan badge, buka kunci, penyokong awal, early supporter, pasukan portal, staff, pencipta, creator, penyumbang, penterjemah, translator, pemburu pepijat, bug hunter, tukang kunci, penguji, tester, papar lencana, sembunyikan lencana, pilih lencana, kurator, curator
 needs: accounts
 ---
-Lencana menunjukkan apa yang sudah dilakukan oleh seseorang. Lencana tidak boleh dibeli, dan tidak diberikan kerana jumlah jam bermain. Setiap satu menunjukkan hari anda memperolehnya.
+Lencana menunjukkan apa yang sudah dilakukan oleh seseorang. Lencana tidak boleh dibeli, dan tidak diberikan kerana jumlah jam bermain. Setiap satu menunjukkan tarikh anda memperolehnya.
 
 ## Yang boleh anda dapatkan sendiri
 
 | Lencana | Nama | Untuk apa | Cara mendapatkannya |
 | --- | --- | --- | --- |
 | ![Pusingkan lencana Penyokong awal](badge:early) | Penyokong awal | Antara pemain terawal di Portal. | Sertai semasa Portal masih baharu. Selepas tempoh itu tamat, tiada orang baharu boleh mendapatnya, dan halaman ini akan menyatakannya. |
-| ![Pusingkan lencana Pencipta](badge:creator) | Pencipta | Membuat mod atau pack yang dimainkan orang lain. | Ada mod atau pack di Modrinth dengan lebih daripada 10,000 muat turun, dan sambungkan akaun Modrinth itu ke Portal. Kemudian buka lencana anda dan tekan butang di sebelah Pencipta. |
+| ![Pusingkan lencana Pencipta](badge:creator) | Pencipta | Membuat mod atau pack yang dimainkan orang lain. | Anda perlu ada mod atau pack di Modrinth dengan lebih daripada 10,000 muat turun. Sambungkan akaun Modrinth itu ke Portal. Kemudian buka lencana anda dan tekan butang di sebelah Pencipta. |
 | ![Pusingkan lencana Krismas](badge:christmas) | Krismas | Membuka Portal pada Hari Krismas. | Buka Portal pada 25 Disember, mengikut waktu New York. Anda boleh mendapatnya setiap tahun. |
 
 ## Diberikan oleh pasukan Portal

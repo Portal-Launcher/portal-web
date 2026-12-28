@@ -24,7 +24,7 @@ css: pages
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.appimage.url}}">{{icon download}}Muat turun untuk Linux</a></div>
 <p class="dl__meta">Versi {{release.version}} · {{release.day}} · AppImage, {{release.appimageSize}} · <a class="link" href="/changelog">Apa yang baharu</a></p>
 </div>{{/release.appimage}}
-<p class="dl__meta">Ada soalan, atau mencari kawan untuk bermain? <a class="link" href="{{config.discord}}" rel="noopener">Sertai Discord Portal</a></p>
+<p class="dl__meta">Ada soalan, atau mencari rakan untuk bermain? <a class="link" href="{{config.discord}}" rel="noopener">Sertai Discord Portal</a></p>
 </div>
 <ol class="dl__steps">
 <li class="on-win"><strong>Buka fail itu.</strong> Portal dipasang untuk anda seorang sahaja. Jika PC anda tiada runtime Visual C++ Microsoft, pemasang akan memuat turunnya, dan bahagian itu mungkin meminta kebenaran pentadbir.</li>
@@ -35,7 +35,7 @@ css: pages
 {{#release.appimage}}<li class="on-linux"><strong>Benarkan fail itu dijalankan.</strong> Dalam pengurus fail, buka <em>Properties</em> fail itu dan benarkan ia dijalankan sebagai program, atau jalankan <code>chmod +x {{release.appimage.name}}</code>.</li>
 <li class="on-linux"><strong>Buka.</strong> Tiada apa-apa untuk dipasang: Portal menambah dirinya ke dalam menu aplikasi, dan mengemas kini dirinya dalam fail yang sama. <a class="link" href="/help/install#on-linux">Langkah demi langkah</a></li>{{/release.appimage}}
 <li><strong>Log masuk ke Minecraft.</strong> Di halaman Microsoft sendiri. Selepas itu, Portal menawarkan untuk membawa masuk instance anda dari launcher lain.</li>
-<li><strong>Sertai Discord.</strong> <a class="link" href="{{config.discord}}" rel="noopener">Discord Portal</a> ialah tempat untuk bertanya dan mencari kawan bermain.</li>
+<li><strong>Sertai Discord.</strong> <a class="link" href="{{config.discord}}" rel="noopener">Discord Portal</a> ialah tempat untuk bertanya dan mencari rakan bermain.</li>
 </ol>
 </div>
 <div class="wrap dl__shot"><div class="shot dl__close">{{img c-play sizes="92vw" alt="Cherry Valley SMP dalam Portal, sedia untuk dimainkan."}}</div><div class="shot dl__wide">{{img home sizes="(max-width: 1300px) 92vw, 1234px" alt="Halaman Utama Portal Launcher: Cherry Valley SMP sedia untuk dimainkan, dengan pack lain di bawahnya."}}</div></div>
@@ -44,7 +44,7 @@ css: pages
 <h2>Cara lain untuk mendapatkannya</h2>
 <ul class="dl__files">
 <li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Pemasang penuh</strong><span>Semuanya dalam satu fail, jadi Portal tidak perlu dimuat turun lagi semasa pemasangan. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
-{{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Fail zip</strong><span>Unzip di mana-mana dan jalankan portallauncher.exe. Instance anda tetap disimpan dalam folder pengguna anda. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
+{{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Fail zip</strong><span>Ekstrak di mana-mana dan jalankan portallauncher.exe. Instance anda tetap disimpan dalam folder pengguna anda. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
 <li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Untuk Windows</strong><span>Pemasang untuk Windows 10 dan 11. Portal terbaharu dimuat turun semasa pemasangan.</span></span>{{icon download}}</a></li>
 {{#release.dmg}}<li class="not-mac"><a href="{{release.dmg.url}}">{{icon apple}}<span><strong>Untuk Mac</strong><span>Imej cakera untuk macOS 13 atau lebih baharu, Apple silicon dan Intel. {{release.dmgSize}}.</span></span>{{icon download}}</a></li>{{/release.dmg}}
 {{#release.appimage}}<li class="not-linux"><a href="{{release.appimage.url}}">{{icon terminal}}<span><strong>Untuk Linux</strong><span>AppImage untuk PC x86 64-bit dan Steam Deck. {{release.appimageSize}}.</span></span>{{icon download}}</a></li>{{/release.appimage}}

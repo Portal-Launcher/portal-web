@@ -11,7 +11,7 @@ Minecraft berjalan dengan Java, dan Java diberitahu berapa banyak memori yang bo
 
 Kali pertama dibuka, Portal menetapkan memori berdasarkan PC anda. Jumlahnya kurang daripada tiga suku memori PC dan tidak pernah di bawah 1 GB.
 
-Lebih banyak tidak semestinya lebih baik. Nasihat pada tetapan itu sendiri: modpack besar memerlukan lebih memori, tetapi memberi jauh lebih banyak daripada yang diperlukan tidak menjadikan permainan lebih pantas.
+Lebih banyak tidak semestinya lebih baik. Seperti yang tertulis pada tetapan itu, modpack besar memerlukan lebih memori, tetapi memberi jauh lebih banyak daripada yang diperlukan tidak menjadikan permainan lebih pantas.
 
 ## Ubah untuk setiap instance
 
@@ -53,7 +53,7 @@ Pilihan lain ada dalam **Tetapan**, di bawah **Minecraft**, dalam kumpulan **Jav
 | **Argumen Java** | Pilihan tambahan untuk arahan yang memulakan permainan. Jangan masukkan `-Xmx` dan `-Xms`: tetapan memori di atas yang menulisnya. |
 | **Langkau semakan versi Java** | Membenarkan permainan bermula dengan Java yang tidak disokong oleh versi Minecraftnya. Biasanya permainan akan ranap. Sesetengah pack lama memerlukannya. |
 
-Sesetengah baris ini hanya kelihatan apabila **Tetapan lanjutan** dihidupkan, di bahagian bawah senarai Tetapan.
+Sesetengah baris ini hanya kelihatan apabila **Tetapan lanjutan**, di bahagian bawah senarai Tetapan, dihidupkan.
 
 ## Java lain untuk satu instance
 

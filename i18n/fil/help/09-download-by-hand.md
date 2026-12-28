@@ -2,7 +2,7 @@ source: a34fee90
 title: Mga mod na ikaw ang nagda-download
 seo: Mga CurseForge mod na ida-download mo - Portal Launcher
 section: Mga mod at pack
-description: May mga CurseForge mod na hindi puwedeng i-download ng launcher. Ipapakuha ang mga ito ng Portal sa browser mo at ito na ang bahala sa iba.
+description: May mga CurseForge mod na hindi puwedeng i-download ng launcher. Ipapakuha ng Portal sa iyo ang mga ito sa browser, at ito na ang bahala pagkatapos.
 keywords: curseforge, blocked mods, naka-block na mods, third party downloads disabled, manual download, mano-manong download, download by hand, browser, downloads folder, ayaw matapos ang modpack, modpack stuck, waiting for the download
 ---
 May mga gumagawa ng mod sa CurseForge na hindi pumapayag na ma-download ng ibang launcher ang mga mod nila. Desisyon nila iyon at walang magagawa roon ang Portal. Kapag kailangan ng mod o modpack ang ganoong file, magbubukas ang Portal ng window na may nakasulat na **I-download ang 3 file nang mano-mano**, o kung ilan man ang kailangan, at maghihintay ito habang kinukuha mo ang mga iyon sa browser.
@@ -18,7 +18,7 @@ Binabantayan ng Portal ang Downloads folder mo sa buong oras na iyon, kaya wala 
 
 ## Kailangan at opsyonal
 
-May tatak na **Kailangan** o **Opsyonal** ang bawat file. May button na **Laktawan** ang opsyonal, at hindi ito hihintayin ng pag-install.
+May nakasulat na **Kailangan** o **Opsyonal** sa bawat file. May button na **Laktawan** ang opsyonal, at hindi ito hihintayin ng pag-install.
 
 ## Kung mamaya mo na lang gagawin
 

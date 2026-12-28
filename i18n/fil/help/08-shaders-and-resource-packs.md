@@ -26,7 +26,7 @@ Hindi kayang magpakita ng shaders ang Minecraft nang mag-isa. Kailangang naka-in
 
 Kung walang mod loader ang instance, kailangan muna nito ng isa. Nasa Content tab nito ang **Mag-install ng mod loader**.
 
-Pagkatapos, simulan ang laro at piliin ang shader pack sa sariling settings ng shader mod.
+Pagkatapos, simulan ang laro at piliin ang shader pack sa mga setting ng shader mod mismo.
 
 ## Mga resource pack
 

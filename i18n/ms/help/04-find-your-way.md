@@ -35,11 +35,11 @@ Senarai penuhnya ada dalam **Tetapan**, di bawah **Pintasan**.
 
 ## Pautan
 
-Tampal pautan `modrinth.com/share` di mana-mana dalam Portal dan Portal terus membukanya. Pautan `portal://` dalam pelayar anda membuka launcher di pack yang ditunjukkannya.
+Tampal pautan `modrinth.com/share` di mana-mana dalam Portal dan Portal terus membukanya. Pautan `portal://` dalam pelayar anda membuka launcher terus pada pack yang berkenaan.
 
 ## Tetingkap klasik
 
-Portal masih ada tetingkap lama dari zaman sebelum 2.0. Buka dengan `--classic`:
+Portal masih ada tetingkap lama yang digunakan sebelum versi 2.0. Buka dengan `--classic`:
 
 ```
 portallauncher.exe --classic

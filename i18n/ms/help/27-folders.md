@@ -2,7 +2,7 @@ source: 8b48eaee
 title: Alihkan instance dan data anda
 seo: Alihkan Data Portal Launcher ke Cakera Lain
 section: Ikut cita rasa anda
-description: Simpan instance pada cakera lain, cari tempat Portal menyimpan semuanya, dan jalankan Portal dengan datanya di sebelahnya.
+description: Simpan instance pada cakera lain, cari tempat Portal menyimpan semuanya, dan jalankan Portal dengan data dalam folder yang sama.
 keywords: alihkan instance, pindah instance, cakera lain, drive lain, drive d, pemacu luaran, external drive, usb, pendrive, folder instance, folder data, appdata, di mana fail saya, portable, portable.txt, tukar lokasi, drive c penuh, c drive full, onedrive
 ---
 Ada dua perkara yang perlu dibezakan: launcher itu sendiri, dan data anda. Data anda ialah instance bersama dunia dan modnya, serta tetapan dan akaun anda.
@@ -39,7 +39,7 @@ Portal tiada butang untuk ini. Satu instance ialah satu folder yang mengandungi 
 
 Kedua-dua folder mesti ada dalam senarai **Folder instance**. Kalau anda tidak mahu mengalihkan folder sendiri, [eksport instance itu](/help/export-and-import) sebagai **Seluruh instance** dan import semula selepas folder baharu dijadikan lalai.
 
-> Instance pada cakera yang berlainan daripada yang lain menyimpan salinan penuh modnya dan tidak berkongsi, jadi ia mengambil lebih banyak ruang. Begitu juga dengan folder di dalam OneDrive. Lihat [Ruang cakera](/help/disk-space).
+> Instance pada cakera yang berlainan menyimpan salinan penuh modnya dan tidak berkongsi dengan instance lain, jadi ia mengambil lebih banyak ruang. Begitu juga dengan folder di dalam OneDrive. Lihat [Ruang cakera](/help/disk-space).
 
 ## Cakera yang tidak disambungkan
 
@@ -55,7 +55,7 @@ Halaman yang sama juga menetapkan tempat untuk beberapa perkara lain:
 
 | Folder | Isinya |
 |---|---|
-| **Folder mod** | Tempat berkongsi fail mod. Portal mencari di sini apabila sesuatu mod [perlu dimuat turun sendiri](/help/download-by-hand). |
+| **Folder mod** | Tempat simpanan bersama untuk fail mod. Portal mencari di sini apabila sesuatu mod [perlu dimuat turun sendiri](/help/download-by-hand). |
 | **Folder ikon** | Ikon instance yang anda tambah sendiri. |
 | **Folder Java** | Versi Java yang dimuat turun oleh Portal. |
 | **Folder skin** | Skin dalam almari anda. |
@@ -64,10 +64,10 @@ Laluan yang tidak bermula dengan huruf cakera (atau dengan `/` di Mac atau Linux
 
 ## Alihkan semuanya, atau letakkan Portal pada cakera luaran
 
-Setiap kali dibuka, Portal menentukan tempat datanya. Portal menyemak senarai ini dari atas dan menggunakan yang pertama terpakai:
+Setiap kali dibuka, Portal menentukan tempat datanya. Portal menyemak senarai ini dari atas dan menggunakan tempat pertama yang berkenaan:
 
 1. Folder yang diberikan pada baris arahan: `portallauncher.exe --dir D:\PortalData`
-2. Folder yang dinamakan dalam pemboleh ubah persekitaran `PORTALLAUNCHER_DATA_DIR`.
+2. Folder yang ditetapkan dalam pemboleh ubah persekitaran `PORTALLAUNCHER_DATA_DIR`.
 3. Folder bernama `UserData` di sebelah `portallauncher.exe`.
 4. Folder launcher itu sendiri, kalau ada fail bernama `portable.txt` di sebelah `portallauncher.exe`.
 5. `%APPDATA%\PortalLauncher`{{#release.dmg}}, `~/Library/Application Support/PortalLauncher` di Mac{{/release.dmg}}{{#release.appimage}}, `~/.local/share/PortalLauncher` di Linux{{/release.appimage}}.

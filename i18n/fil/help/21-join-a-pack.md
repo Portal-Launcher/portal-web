@@ -23,10 +23,10 @@ Tuwing pipindutin mo ang Maglaro, tinitingnan ng Portal ang pack. Kung may bagon
 
 Kung gusto mo munang tingnan ang update, buksan ang pack mula sa page na Mga Kaibigan, o pindutin ang **Kunin ang update** sa instance. Makikita mo kung aling mga mod ang bago, alin ang na-update at alin ang inalis, kasama ang note ng may-ari kung may isinulat siya.
 
-![Ang window para sa update ng pack. Nakasulat kung sino ang nag-publish at anong bersyon, nakalista ang dalawang idinagdag at dalawang na-update na mod, at may mga button na Huwag muna at Mag-update ngayon.](p-update)
+![Ang window para sa update ng pack. Nakasulat kung sino ang nag-publish at anong bersyon, nakalista ang dalawang idinagdag at dalawang na-update na mod, at may mga button na Hindi muna at Mag-update ngayon.](p-update)
 
 - **Mag-update ngayon**: ilalagay na ang update.
-- **Huwag muna**: isasara ang window. Papasok ang update sa susunod mong paglalaro.
+- **Hindi muna**: isasara ang window. Papasok ang update sa susunod mong paglalaro.
 
 Kung may mga file sa update na hindi galing sa Modrinth, magtatanong muna ang Portal bago idagdag ang mga ito, dahil walang ibang nag-check sa mga iyon. Puwede ka ring maglaro nang wala ang update.
 

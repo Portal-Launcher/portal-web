@@ -14,7 +14,7 @@ Portal berjalan pada Windows 10 dan Windows 11{{#release.dmg}}, pada macOS 13 at
 3. Tekan **Pasang Portal**, atau **Pilihan** dahulu. Di situ anda boleh memilih folder atau versi lain{{^release.asksStatistics}} dan menambah pintasan desktop{{/release.asksStatistics}}{{#release.asksStatistics}}, menambah pintasan desktop, dan mematikan **Statistik permainan**, yang disimpan oleh akaun Portal untuk profil anda{{/release.asksStatistics}}. Apa pun pilihan anda, selepas ini pautan `modrinth://` dan `curseforge://` akan dibuka dengan Portal.
 4. Apabila siap, Portal ada dalam menu Mula anda.
 
-{{^config.signed}}> **Kenapa ada amaran?** Pemasang Portal belum ada tandatangan kod, dan Windows memberi amaran untuk setiap fail yang tidak ditandatangani. Kalau anda lebih suka menyemak daripada percaya sahaja, lihat [Semak muat turun anda](/help/check-your-download).{{#config.signPath}} Cara penandatanganan akan dibuat diterangkan dalam [Dasar penandatanganan kod](/code-signing).{{/config.signPath}}
+{{^config.signed}}> **Kenapa ada amaran?** Pemasang Portal belum ada tandatangan kod, dan Windows memberi amaran untuk setiap fail yang tidak ditandatangani. Kalau anda lebih suka menyemak daripada percaya sahaja, lihat [Semak muat turun anda](/help/check-your-download).{{#config.signPath}} Cara Portal akan ditandatangani diterangkan dalam [Dasar penandatanganan kod](/code-signing).{{/config.signPath}}
 
 {{/config.signed}}> **Pemasang penuh bertanya perkara yang sama, di halaman Komponen.** **Visual Studio Runtime** dan **Start Menu Shortcut** sudah siap dipilih{{#release.asksStatistics}}, begitu juga **Play statistics**{{/release.asksStatistics}}. **Shell Association**, yang tidak dipilih, menambah Portal ke **Open with** untuk fail pack. Bahagian **Visual Studio Runtime** memuat turun Visual C++ runtime daripada Microsoft dan menjalankan pemasang Microsoft sendiri, yang mungkin meminta kebenaran pentadbir. Bahagian lain dalam pemasang penuh tidak memintanya.
 
@@ -50,7 +50,7 @@ Kalau Portal tidak terbuka, jalankan dari terminal untuk melihat sebabnya. Pada 
 Kali pertama dibuka, Portal bertanya beberapa perkara:
 
 - **Akaun Minecraft anda.** Anda log masuk di halaman Microsoft sendiri dalam pelayar, dengan kod pendek yang ditunjukkan oleh Portal. Portal tidak pernah melihat kata laluan anda. Langkah ini boleh ditangguhkan, tetapi permainan tidak akan bermula selagi anda belum log masuk dengan akaun yang memiliki Minecraft: Java Edition. Lihat [Akaun Minecraft](/help/minecraft-accounts).
-- **Instance yang anda sudah ada.** Kalau ada launcher lain pada PC anda, Portal menawarkan untuk menyalin instance daripadanya. Lihat [Pindah dari launcher lain](/help/move-in).
+- **Instance yang sudah anda ada.** Kalau ada launcher lain pada PC anda, Portal menawarkan untuk menyalin instance daripadanya. Lihat [Pindah dari launcher lain](/help/move-in).
 - **Rupa Portal.** Gelap, cerah atau ikut Windows, bersama warna aksen. Kedua-duanya boleh ditukar kemudian dalam Tetapan.
 - **Prestasi.** Portal menetapkan memori dan Java berdasarkan PC anda. Ubah apa-apa yang nampak tidak kena.
 - **Instance pertama anda.** Pilih Minecraft tanpa mod atau modpack popular, atau langkau sahaja.
@@ -70,6 +70,6 @@ Di Windows, tampal salah satu alamat di atas ke dalam bar alamat File Explorer u
 
 [Muat turun fail zip]({{release.zip.url}}), ekstrak di mana-mana, dan jalankan `portallauncher.exe`. Tiada apa-apa ditambah ke menu Mula. Instance dan tetapan anda tetap disimpan dalam `%APPDATA%\PortalLauncher`, sama seperti dengan pemasang.
 
-## Daripada versi 2.0.1 atau lebih lama
+## Kalau anda masih guna 2.0.1 atau lebih awal
 
 Fungsi kemas kini dalam versi itu tidak dapat memasang 2.0.2 atau lebih baharu, kerana nama fail launcher sudah berubah. Muat turun pemasang di atas dan jalankan sekali. Pemasangan lama akan diganti, dan apabila Portal dibuka buat kali pertama, ia menawarkan untuk membawa instance dan akaun anda dari folder lama. Folder lama dibiarkan seperti asal.

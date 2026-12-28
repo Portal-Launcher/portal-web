@@ -1,11 +1,11 @@
 source: c53a2217
 title: Pecutan prestasi
-seo: Pecutan Prestasi: Minecraft Lebih Laju di Portal Launcher
+seo: Pecutan Prestasi: Minecraft Dibuka Lebih Cepat - Portal Launcher
 section: Permainan anda
-description: Satu suis pada setiap instance yang menala Java, pilihan kad grafik dan proses permainan, serta mengukur berapa lama Minecraft bermula.
+description: Satu suis pada setiap instance yang menala Java, pilihan kad grafik dan proses permainan, serta mengukur masa yang diambil oleh Minecraft untuk bermula.
 keywords: runtime boost, fps, lag, perlahan, tersekat-sekat, stutter, prestasi, optimize, lajukan minecraft, sodium, lithium, mod prestasi, kad grafik, gpu, laptop, masa mula, garbage collector, bingkai lebih stabil, portal runtime, fps rendah, naikkan fps
 ---
-**Pecutan prestasi** ialah suis yang dimatikan sehingga anda menghidupkannya. Apabila hidup, Portal menyediakan beberapa perkara setiap kali permainan bermula, dan mengukur berapa lama permulaannya. Dalam log, namanya Portal Runtime.
+**Pecutan prestasi** ialah suis yang dimatikan sehingga anda menghidupkannya. Apabila hidup, Portal menyediakan beberapa perkara setiap kali permainan bermula, dan mengukur masa yang diambil untuk bermula. Dalam log, namanya Portal Runtime.
 
 Portal tidak menjanjikan apa-apa angka. Kesannya bergantung pada PC dan pack anda, jadi cuba pada satu instance dan nilai sendiri.
 
@@ -23,11 +23,11 @@ Apabila suis hidup, setiap pelancaran instance itu mendapat yang berikut.
 
 | Apa | Butirannya |
 |---|---|
-| Tetapan Java | Portal memilih memori dan garbage collector berdasarkan bilangan mod dalam instance dan jumlah memori PC. Memori yang secukupnya ditinggalkan untuk Windows. Apa-apa yang anda tetapkan sendiri untuk instance itu, seperti memorinya atau argumen Java anda untuk collector, tidak diusik. |
-| Kad grafik yang lebih berkuasa | Pada PC dengan dua kad grafik, seperti kebanyakan laptop, Portal menetapkan keutamaan Windows supaya Java menggunakan kad berprestasi tinggi. Ini tetapan yang sama untuk setiap apl di bahagian Graphics dalam Windows, dan hanya ditulis untuk pengguna anda. |
+| Tetapan Java | Portal memilih memori dan garbage collector berdasarkan bilangan mod dalam instance dan jumlah memori PC. Memori yang secukupnya dibiarkan untuk Windows. Apa-apa yang anda tetapkan sendiri untuk instance itu, seperti memorinya atau argumen Java anda untuk collector, tidak diusik. |
+| Kad grafik yang lebih berkuasa | Pada PC dengan dua kad grafik, seperti kebanyakan laptop, Portal menetapkan pilihan Windows supaya Java menggunakan kad berprestasi tinggi. Ini tetapan yang sama untuk setiap apl di bahagian Graphics dalam Windows, dan hanya ditulis untuk pengguna anda. |
 | Proses permainan | Minecraft berjalan dengan keutamaan yang sedikit lebih tinggi, tidak terkena penjimatan kuasa Windows untuk apl di latar belakang, dan mengutamakan teras yang lebih laju pada pemproses yang ada dua jenis teras. |
 | Mod prestasi | Portal bertanya kepada Modrinth mod mana daripada satu senarai pendek yang sesuai dengan versi Minecraft dan loader instance, dan memuat turunnya. Senarai itu mengandungi mod terkenal seperti Sodium, Lithium, FerriteCore, Entity Culling, ImmediatelyFast dan ModernFix, serta padanannya untuk Forge dan NeoForge. |
-| Masa pelancaran | Portal mengukur masa permulaan. Selepas pelancaran yang diukur, Ringkasan menunjukkan baris **Masa mula**, contohnya “12 s ke skrin utama”, dan sama ada itu lebih cepat atau lebih lambat daripada biasa. |
+| Masa pelancaran | Portal mengukur masa permulaan. Selepas pelancaran yang diukur, Ringkasan menunjukkan baris **Masa pelancaran**, contohnya “12 s ke skrin utama”, dan sama ada itu lebih cepat atau lebih lambat daripada biasa. |
 
 ## Tentang mod yang ditambahnya
 

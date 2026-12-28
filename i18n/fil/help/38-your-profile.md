@@ -27,7 +27,7 @@ Ikaw ang bahala sa lahat ng ito, at hindi lalabas sa page mo ang mga iniwan mong
 
 ## Ang iba mong account
 
-Bawat link sa profile ay account na na-sign in mismo ng may-ari, kaya walang makakaangkin sa channel ng iba. Wala kang kailangang i-type.
+Bawat link sa profile ay account kung saan mismong may-ari ang nag-sign in, kaya walang makakaangkin sa channel ng iba. Wala kang kailangang i-type.
 
 Sa **I-edit ang profile**, pindutin ang **I-connect** sa tabi ng isang site. Bubukas ito sa browser mo. Mag-sign in doon, tingnan kung tama ang account, at nasa profile mo na ito. Puwedeng may isama pa ang Discord: ang YouTube, Twitch, TikTok, X at iba pang account na naka-connect doon at na-verify na ng Discord. Sa website na ito, sa **Mga Setting** ka nagko-connect, sa ilalim ng **Mga naka-connect na account**.
 
@@ -51,7 +51,7 @@ Ang malaking numero ay ang lahat ng paglalaro mo ng Minecraft na mahahanap ng Po
 
 - Isang beses lang binibilang ang isang oras. Hindi ito nadodoble kahit kopyahin mo ang instance, i-restore ito o maglaro ka sa dalawang PC.
 - Kapag nag-delete ka ng instance, hindi nababawas ang mga oras nito.
-- Kapag hindi sigurado ang Portal kung sa iyo ang isang oras, tatanungin ka nito at hindi muna ito isasama hangga't hindi ka sumasagot.
+- Kapag hindi sigurado ang Portal kung sa iyo ang isang oras, tatanungin ka nito at hindi muna ito isasama hangga’t hindi ka sumasagot.
 - Binibilang lang ang nilaro mo sa sariling launcher ng Minecraft kung papayagan mo ang Portal na basahin ang folder na iyon. Nagbabasa lang ito at walang binabago.
 
 Hindi nito mahahanap ang mga nilaro sa ibang PC na walang Portal, o sa mga world na wala na.
@@ -75,7 +75,7 @@ Nasa **Wardrobe** ng isang profile ang mga skin na nakitang suot ng player, kasa
 - **Isuot**, na magpapalit ng skin sa Minecraft account mo. Mananatili sa Wardrobe mo ang dati mong skin
 - **I-save** bilang kopya sa [sarili mong Wardrobe](/help/wardrobe)
 
-Sine-save ng Portal ang bawat bagong skin na isinusuot mo, kaya puwedeng wala roon ang mga skin mo bago ka gumamit nito. Nililista ng **Magdagdag ng mga lumang skin** ang mga natatandaan ng PC mo, at ikaw ang pipili kung alin ang ilalagay sa profile mo. Nakikita ng lahat ang mga ito. Para itago ang isang luma, pindutin ito at piliin ang **Itago**: mula noon, ikaw na lang ang makakakita nito. **Ipakita** ang magbabalik dito.
+Sine-save ng Portal ang bawat bagong skin na isinusuot mo, kaya puwedeng wala roon ang mga skin mo bago ka gumamit nito. Inililista ng **Magdagdag ng mga lumang skin** ang mga natatandaan ng PC mo, at ikaw ang pipili kung alin ang ilalagay sa profile mo. Nakikita ng lahat ang mga ito. Para itago ang isang luma, pindutin ito at piliin ang **Itago**: mula noon, ikaw na lang ang makakakita nito. **Ipakita** ang magbabalik dito.
 
 ## Mga cape at pangalan
 
@@ -87,7 +87,7 @@ Hindi na ibinibigay ng Mojang ang mga lumang pangalan, kaya may sariling listaha
 
 Puwedeng mag-comment sa profile mo ang mga kaibigan: hanggang 200 letra, walang link. Sa Portal ka nagsusulat ng comment, sa ibaba ng **Overview** ng kaibigan. Ang pinakabagong isandaan ang mananatili.
 
-Puwede mong i-delete ang anumang comment sa sarili mong profile, at ang anumang isinulat mo. Kapag hindi na kayo magkaibigan, made-delete din ang mga comment na iniwan ninyo sa profile ng isa't isa. Para i-off ang mga comment, i-set ang **Mga comment** sa **Ikaw lang** sa Mga Setting.
+Puwede mong i-delete ang anumang comment sa sarili mong profile, at ang anumang isinulat mo. Kapag hindi na kayo magkaibigan, made-delete din ang mga comment na iniwan ninyo sa profile ng isa’t isa. Para i-off ang mga comment, i-set ang **Mga comment** sa **Ikaw lang** sa Mga Setting.
 
 ## Kailan ka sumali
 
@@ -115,5 +115,5 @@ Para hindi isama ang mga numero mo, i-set ang mga ito sa **Ikaw lang** sa Mga Se
 
 ## Kung may nanggugulo sa iyo
 
-- **I-block**: mawawala ang pagiging magkaibigan ninyo, pati ang pag-follow at pagkukumpara. Hindi na ninyo makikita ang profile o mga review ng isa't isa. Hindi ito ipapaalam sa kanya.
+- **I-block**: mawawala ang pagiging magkaibigan ninyo, pati ang pag-follow at pagkukumpara. Hindi na ninyo makikita ang profile o mga review ng isa’t isa. Hindi ito ipapaalam sa kanya.
 - **I-report**: para ito sa isinulat ng isang tao sa profile niya o sa comment, at para sa skin. Binabasa ng staff ng Portal ang bawat report, at hindi ipinapaalam sa taong iyon kung sino ang nag-report. Kapag tatlong tao ang nag-report ng text o skin, itatago muna ito sa profile na iyon hanggang matingnan ng staff. Ang comment naman sa sarili mong profile, itatago agad pagka-report mo. Inaalis sa lahat ng profile ang skin na sumosobra na.

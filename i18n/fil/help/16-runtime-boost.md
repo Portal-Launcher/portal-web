@@ -2,7 +2,7 @@ source: c53a2217
 title: Runtime boost
 seo: Runtime boost: mas mabilis na simula sa Portal Launcher
 section: Ang laro mo
-description: Isang switch sa bawat instance ang nag-aayos ng Java, ng graphics card at ng process ng laro, at umooras kung gaano katagal magsimula ang Minecraft.
+description: Inaayos ng isang switch sa bawat instance ang Java, ang graphics card at ang process ng laro, at inoorasan nito kung gaano katagal magsimula ang Minecraft.
 keywords: fps, lag, malag ang minecraft, bawasan ang lag, mabagal, slow, stutter, performance, optimize, pabilisin ang minecraft, faster, sodium, lithium, performance mods, graphics card, gpu, laptop, startup time, garbage collector, steadier frames, portal runtime, mababang fps, low fps, pataasin ang fps, more fps
 ---
 Isang switch ang **Runtime boost**, at naka-off ito hanggang i-on mo. Kapag naka-on, may ilang bagay na inihahanda ang Portal tuwing magsisimula ang laro, at sinusukat nito kung gaano katagal ang pagsisimula. Portal Runtime ang tawag dito ng log.
@@ -26,7 +26,7 @@ Kapag naka-on ang switch, ito ang nangyayari sa bawat launch ng instance.
 | Mga setting ng Java | Pinipili ng Portal ang memory at garbage collector ayon sa dami ng mod ng instance at sa laki ng memory ng PC. Nagtitira ito ng sapat na memory para sa Windows. Hindi nito gagalawin ang anumang ikaw ang nagtakda para sa instance, gaya ng memory nito o ng sarili mong mga Java argument para sa collector. |
 | Ang mas malakas na graphics card | Sa PC na may dalawang graphics card, gaya ng maraming laptop, itinatakda ng Portal ang setting ng Windows na nagdadala sa Java sa high performance na card. Ito rin ang per-app na setting sa ilalim ng Graphics sa Windows, at para sa user mo lang ito itinatakda. |
 | Ang process ng laro | Mas mataas nang kaunti ang priority ng Minecraft, hindi ito isinasama sa pagtitipid ng kuryente ng Windows para sa mga app sa background, at inuuna nito ang mas mabibilis na core sa mga processor na may dalawang uri. |
-| Mga performance mod | Tinatanong ng Portal ang Modrinth kung aling mga mod sa isang maikling listahan ang bagay sa bersyon ng Minecraft at loader ng instance, at dina-download ang mga iyon. Nasa listahan ang mga kilalang mod gaya ng Sodium, Lithium, FerriteCore, Entity Culling, ImmediatelyFast at ModernFix, at ang mga katumbas ng mga ito sa Forge at NeoForge. |
+| Mga performance mod | Tinatanong ng Portal ang Modrinth kung aling mga mod sa isang maikling listahan ang tugma sa bersyon ng Minecraft at loader ng instance, at dina-download ang mga iyon. Nasa listahan ang mga kilalang mod gaya ng Sodium, Lithium, FerriteCore, Entity Culling, ImmediatelyFast at ModernFix, at ang mga katumbas ng mga ito sa Forge at NeoForge. |
 | Oras ng launch | Inoorasan ng Portal ang pagsisimula. Pagkatapos nito, may row na **Pag-start** sa Overview, gaya ng “12 s hanggang sa title screen”, at kung paano iyon kumpara sa karaniwan. |
 
 ## Tungkol sa mga mod na idinadagdag nito

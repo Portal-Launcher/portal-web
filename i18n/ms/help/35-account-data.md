@@ -10,7 +10,7 @@ Semua ini ada di [halaman akaun anda](/account#data), di bawah **Data anda** dan
 
 ## Lihat apa yang disimpan
 
-[Halaman privasi](/privacy) menyenaraikan apa yang disimpan oleh perkhidmatan akaun, dan [Apa yang Portal hantar, dan kepada siapa](/help/what-is-sent#the-portal-account-service) ada senarai yang sama bersama semua yang lain yang dihubungi oleh launcher.
+[Halaman privasi](/privacy) menyenaraikan apa yang disimpan oleh perkhidmatan akaun, dan [Apa yang Portal hantar, dan kepada siapa](/help/what-is-sent#the-portal-account-service) ada senarai yang sama, bersama semua tempat lain yang dihubungi oleh launcher.
 
 ## Muat turun data anda
 

@@ -35,7 +35,7 @@ Mula noon, diretso na roon ang **Maglaro**. Nasa arrow sa tabi ng button na **Ma
 
 ## Parehong mga mod gaya ng sa server
 
-Para makasali sa modded na server, kadalasang kailangang kapareho ng sa server ang mga mod mo at ang bersyon ng mga ito. Kung Portal ang gamit ng mga nagpapatakbo nito, pinapanatiling pareho ang lahat ng isang [shared na pack](/help/share-a-pack) nang walang nagpapadala ng file.
+Para makasali sa modded na server, kadalasang kailangang kapareho ng sa server ang mga mod mo at ang bersyon ng mga ito. Kung Portal ang gamit ng mga nagpapatakbo nito, isang [shared na pack](/help/share-a-pack) lang ang kailangan para pareho ang mga mod ng lahat, nang walang nagpapadala ng file.
 
 ## Iisang listahan sa lahat ng instance
 
@@ -43,4 +43,4 @@ Kayang kopyahin ng [Sync](/help/sync-options) ang listahan ng server sa iba mong
 
 ## Mga account
 
-Tinitingnan ng mga ordinaryong server kung sa iyo ang laro, kaya kailangan mong mag-sign in gamit ang Microsoft account mo. Hindi makakasali roon ang isang offline account. Tingnan ang [Mga Minecraft account](/help/minecraft-accounts).
+Tinitingnan ng mga ordinaryong server kung may Minecraft ang account mo, kaya kailangan mong mag-sign in gamit ang Microsoft account mo. Hindi makakasali roon ang isang offline account. Tingnan ang [Mga Minecraft account](/help/minecraft-accounts).

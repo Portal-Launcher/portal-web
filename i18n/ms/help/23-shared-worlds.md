@@ -30,12 +30,12 @@ Rakan yang boleh jadi hos mempunyai salinan dunia itu pada PC mereka, dan boleh 
 
 Kad dunia menunjukkan siapa yang sedang bermain, siapa yang bermain kali terakhir, dan sama ada PC anda sudah ada simpanan terkini. **Main** membukanya apabila tiada orang sedang menggunakannya. **Sertai** membawa anda kepada rakan yang sedang membukanya.
 
-Apabila anda menutup permainan, Portal menyimpan dunia itu dan menyemaknya. Rakan anda kemudian mendapatnya secara automatik semasa PC anda semua hidup pada masa yang sama.{{#config.googleDrive}} Kalau Google Drive disambungkan, PC tidak perlu hidup serentak: lihat [Main semasa semua orang di luar talian](#play-while-everybody-else-is-offline).{{/config.googleDrive}}
+Apabila anda menutup permainan, Portal menyimpan dunia itu dan menyemaknya. Rakan anda kemudian mendapatnya secara automatik semasa PC anda dan PC mereka sama-sama hidup.{{#config.googleDrive}} Kalau Google Drive disambungkan, PC tidak perlu hidup serentak: lihat [Main semasa orang lain luar talian](#play-while-everybody-else-is-offline).{{/config.googleDrive}}
 
 Semua orang memerlukan pack yang sama. Kalau pack anda lain, Portal memberitahu anda sebelum dunia dibuka.
 {{#config.googleDrive}}
 
-## Main semasa semua orang di luar talian
+## Main semasa orang lain luar talian
 
 Rakan yang boleh jadi hos boleh menyambungkan Google Drive masing-masing. Simpanan terkini diletakkan di situ, jadi pemain seterusnya boleh mendapatkannya walaupun tiada orang lain dalam talian.
 
@@ -46,7 +46,7 @@ Rakan yang boleh jadi hos boleh menyambungkan Google Drive masing-masing. Simpan
 Untuk menyertai dunia sahaja, anda tidak memerlukan Google Drive.
 
 - **Portal hanya melihat failnya sendiri.** Portal mendapat foldernya sendiri, dan selebihnya dalam Drive anda tidak boleh dilihatnya.
-- **Ia menggunakan storan anda.** Dunia itu mengambil ruang mengikut saiznya sekali. Selepas itu, setiap simpanan hanya menambah apa yang berubah. Portal sentiasa meninggalkan 2 GB kosong.
+- **Ia menggunakan storan anda.** Pada mulanya, dunia itu mengambil ruang sebesar saiznya. Selepas itu, setiap simpanan hanya menambah apa yang berubah. Portal sentiasa meninggalkan 2 GB kosong.
 - **Dunia disulitkan** sebelum meninggalkan PC anda. Hanya rakan yang boleh jadi hos dunia itu dapat membukanya. Server Portal tidak boleh. Google boleh, kerana kuncinya juga ada dalam Drive anda.
 - **Apa yang rakan mungkin nampak.** Rakan mengambil dunia itu dari Drive anda, jadi mereka mungkin nampak nama, gambar dan barangkali alamat e-mel akaun Google anda.
 

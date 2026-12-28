@@ -11,13 +11,13 @@ keywords: senarai rakan, tambah rakan, add friend, kawan, permintaan rakan, dala
 
 ## Hidupkan
 
-Rakan datang bersama [akaun Portal](/help/portal-account) anda, iaitu akaun Minecraft anda sendiri. Tiada pendaftaran kedua dan tiada kata laluan. Kali pertama, tekan **Hidupkan** di halaman Rakan.
+Senarai rakan ialah sebahagian daripada [akaun Portal](/help/portal-account) anda, iaitu akaun Minecraft anda sendiri. Tiada pendaftaran kedua dan tiada kata laluan. Kali pertama, tekan **Hidupkan** di halaman Rakan.
 
 Log keluar dari halaman yang sama, atau dari **Tetapan**, kemudian **Akaun**.
 
 ## Tambah seseorang
 
-Tekan **Tambah rakan** dan taip nama Minecraftnya. Kalau orang itu belum menggunakan Portal, permintaan anda menunggunya. Orang yang pernah anda jumpa dalam permainan disenaraikan di bawah **Baru-baru ini bermain dengan**.
+Tekan **Tambah rakan** dan taip nama Minecraftnya. Kalau orang itu belum menggunakan Portal, permintaan anda menunggunya. Orang yang pernah anda jumpa dalam permainan disenaraikan di bawah **Baru-baru ini bermain bersama**.
 
 ## Sertai rakan
 
@@ -45,7 +45,7 @@ Pack yang anda kongsi, dan pack yang anda sertai sebagai ahli, ada di halaman ya
 
 ## Rakan dari Modrinth
 
-Sambungkan Modrinth, dan rakan anda di sana disenaraikan di bawah **Daripada Modrinth**. Mereka menjadi rakan anda di sini dengan sendirinya sebaik sahaja mereka log masuk ke Portal. Rakan Modrinth anda boleh melihat bila Portal dibuka dan nama instance yang sedang anda mainkan. Untuk menyembunyikan namanya, matikan **Apa yang saya main** dalam **Tetapan**, di bawah **Perkongsian dan privasi**. Kalau anda tidak mahu kelihatan langsung di sana, log keluar dari Modrinth.
+Sambungkan Modrinth, dan rakan anda di sana disenaraikan di bawah **Daripada Modrinth**. Mereka menjadi rakan anda di sini secara automatik sebaik sahaja mereka log masuk ke Portal. Rakan Modrinth anda boleh melihat bila Portal dibuka dan nama instance yang sedang anda mainkan. Untuk menyembunyikan namanya, matikan **Apa yang saya main** dalam **Tetapan**, di bawah **Perkongsian dan privasi**. Kalau anda tidak mahu kelihatan langsung di sana, log keluar dari Modrinth.
 {{/accounts}}{{^accounts}}Halaman **Rakan** menunjukkan rakan anda di Modrinth, pack yang anda kongsi, dan jemputan yang sedang menunggu anda.
 
 Tekan **Log masuk dengan Modrinth** di halaman Rakan. Halaman log masuk dibuka dalam pelayar anda. Kemudian tekan **Tambah rakan** dan tambah seseorang dengan nama Modrinthnya.

@@ -33,7 +33,7 @@ Hanya dunia yang berubah sejak sandaran terakhir disalin. Bilangan itu dikira ba
 
 Dunia anda yang sekarang disimpan dahulu sebagai sandaran baharu, jadi pemulihan ini pun boleh dibuat asal.
 
-## Terus bermain satu dunia
+## Terus masuk ke dunia
 
 **Main** pada kad dunia memulakan permainan dan terus membuka dunia itu, tanpa melalui skrin utama. Versi Minecraft anda perlu cukup baharu untuk menyokongnya. Pada versi yang lebih lama, buka dunia itu dari menu permainan sendiri.
 
@@ -62,7 +62,7 @@ Dunia tidak boleh dipadam semasa ia dibuka dalam permainan.
 | Dunia | Folder `saves` di dalam folder `minecraft` instance, yang bernama `.minecraft` dalam sesetengah instance |
 | Sandaran | Folder `backups\worlds` di dalam folder instance, satu folder untuk setiap dunia |
 
-**Buka folder** dalam menu dunia terus membuka folder itu. Oleh sebab sandaran berada di dalam instance, memadam instance memadam sandarannya juga. Kalau anda mahu salinan yang selamat daripada itu, [eksport instance](/help/export-and-import) bersama dunianya, atau salin fail zip sandaran ke tempat lain.
+**Buka folder** dalam menu dunia terus membuka folder itu. Sandaran berada di dalam folder instance, jadi sandaran turut hilang apabila instance dipadam. Kalau anda mahu salinan yang tidak terjejas, [eksport instance](/help/export-and-import) bersama dunianya, atau salin fail zip sandaran ke tempat lain.
 
 **Tetapan**, kemudian **Storan**, menunjukkan berapa banyak ruang yang digunakan oleh semua sandaran anda.
 {{#config.accounts}}{{#config.sharedWorlds}}

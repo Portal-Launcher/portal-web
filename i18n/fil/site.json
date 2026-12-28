@@ -123,7 +123,7 @@
   "accent.diamond": "Diamond",
   "accent.lapis": "Lapis",
   "ld.app": "Libre at open source na launcher ng Minecraft: Java Edition para sa %1, ginawa para sa paglalaro ng mga modpack kasama ang mga kaibigan.",
-  "ld.requirements": "Minecraft: Java Edition, sa Microsoft account na nagmamay-ari nito",
+  "ld.requirements": "Minecraft: Java Edition, sa Microsoft account na mayroon nito",
   "ld.feature.1": "Mga shared na modpack na laging pareho para sa buong grupo ng magkakaibigan, gamit ang Shared Instances ng Modrinth",
   "ld.feature.2": "Mga mod at modpack mula sa Modrinth at CurseForge sa iisang paghahanap",
   "ld.feature.3": "Fabric, Forge, NeoForge at Quilt",
@@ -135,6 +135,6 @@
   "ld.feature.9": "3D wardrobe para sa mga skin, cape at outfit",
   "ld.feature.10": "Gumagana sa controller, sa Steam Deck at mula sa Steam Big Picture",
   "ld.feature.11": "Nag-i-import ng mga instance mula sa Prism Launcher, MultiMC, Modrinth App, CurseForge, GDLauncher, ATLauncher at iba pa",
-  "ld.feature.12": "Walang ads, walang bayad na tier",
+  "ld.feature.12": "Walang ads, walang premium tier",
   "ld.keywords": "Minecraft launcher, Minecraft: Java Edition, modpack, maglaro ng modpack kasama ang mga kaibigan, shared na modpack, libreng Minecraft launcher, Modrinth, CurseForge, Fabric, Forge, NeoForge, Quilt, Prism Launcher"
 }

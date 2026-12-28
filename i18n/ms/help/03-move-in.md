@@ -20,7 +20,7 @@ Kali pertama dibuka, Portal mencari launcher yang sudah ada pada PC anda dan men
 
 Mod, dunia, resource pack, shader pack, tangkapan skrin dan tetapan permainan dibawa bersama setiap instance.
 
-## Kemudian hari
+## Import kemudian
 
 Anda boleh mengimport lagi pada bila-bila masa. Tekan **Ctrl K**, taip **import**, dan pilih **Import daripada launcher lain**. Pilihan yang sama ada di bawah **Instance baharu** dalam Pustaka.
 
@@ -32,4 +32,4 @@ Contohnya, MultiMC mudah alih pada cakera lain. Di skrin import, tekan **Cari da
 
 Apabila Portal menjumpai Prism Launcher, ia menawarkan untuk menyalin akaun anda sekali, jadi anda tidak perlu log masuk semula. Akaun dalam Prism kekal di situ.
 
-Datang dari Prism Launcher atau MultiMC? [Apa yang sama dan apa yang baharu](/move-from-prism-launcher).
+Pindah dari Prism Launcher atau MultiMC? [Apa yang sama dan apa yang baharu](/move-from-prism-launcher).

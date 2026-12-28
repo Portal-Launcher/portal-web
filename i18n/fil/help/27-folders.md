@@ -2,7 +2,7 @@ source: 8b48eaee
 title: Ilipat ang mga instance at data mo
 seo: Paano Ilipat ang Data ng Portal Launcher sa Ibang Drive
 section: Ayon sa gusto mo
-description: Ilagay ang mga instance sa ibang drive, alamin kung saan nilalagay ng Portal ang lahat, at gamitin ang Portal nang katabi ang data nito.
+description: Ilagay ang mga instance sa ibang drive, alamin kung saan inilalagay ng Portal ang lahat, at gamitin ang Portal nang katabi ang data nito.
 keywords: ilipat ang mga instance, ibang drive, drive d, d drive, second drive, external drive, usb, instance folder, data folder, appdata, nasaan ang mga file ko, portable, portable.txt, palitan ang location, puno na ang drive c, c drive full, onedrive
 ---
 Dalawang bagay ang inilalagay ng Portal sa PC mo: ang launcher mismo, at ang data mo. Ang data mo ay ang mga instance, kasama ang mga world at mod nila, at ang mga setting at account mo.
@@ -37,7 +37,7 @@ Walang button ang Portal para dito. Isang folder na may kopya ng Minecraft ang b
 2. Sa File Explorer, ilipat ang folder ng instance mula sa lumang folder ng instance papunta sa bago.
 3. Buksan ang Portal. Nasa Library mo ang instance gaya ng dati.
 
-Dapat nasa listahan ng **Mga folder ng instance** ang dalawang folder. Kung ayaw mong ikaw mismo ang maglipat ng mga folder, [i-export ang instance](/help/export-and-import) bilang **Portal zip** at i-import ito ulit pagkatapos mong gawing default ang bagong folder.
+Dapat nasa listahan ng **Mga folder ng instance** ang dalawang folder. Kung ayaw mong ikaw mismo ang maglipat ng mga folder, [i-export ang instance](/help/export-and-import) bilang **Buong instance** at i-import ito ulit pagkatapos mong gawing default ang bagong folder.
 
 > Kapag nasa ibang drive ang isang instance, buong kopya ng mga mod ang nakalagay doon at hindi ito nakikihati sa iba, kaya mas malaking space ang kinukuha nito. Ganoon din kapag nasa loob ng OneDrive ang folder. Tingnan ang [Space sa disk](/help/disk-space).
 
@@ -76,7 +76,7 @@ Tuwing bubukas ang Portal, inaalam nito kung nasaan ang data nito. Ginagamit nit
 
 Para magamit ang Portal mula sa isang drive, [i-download ang zip](/download), i-extract ito sa drive, at gumawa ng blangkong file na `portable.txt` ang pangalan sa tabi ng `portallauncher.exe` bago ito unang buksan. Mananatili sa folder na iyon ang lahat ng isusulat ng Portal.
 
-Para ilipat ang data na mayroon ka na, isara ang Portal, kopyahin ang laman ng `%APPDATA%\PortalLauncher` sa bagong lugar, at buksan ang Portal sa isa sa mga paraang nasa itaas. Huwag munang burahin ang lumang folder hangga't hindi mo nakikita ang mga instance mo sa bago.
+Para ilipat ang data na mayroon ka na, isara ang Portal, kopyahin ang laman ng `%APPDATA%\PortalLauncher` sa bagong lugar, at buksan ang Portal sa isa sa mga paraang nasa itaas. Huwag munang burahin ang lumang folder hangga’t hindi mo nakikita ang mga instance mo sa bago.
 
 ## Bago ka mag-delete ng kahit ano
 

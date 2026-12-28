@@ -5,7 +5,7 @@ section: Bantuan dan keselamatan
 description: Pastikan fail yang anda muat turun dibina daripada kod sumber Portal yang terbuka, dan tidak diubah sejak itu.
 keywords: selamat ke, adakah portal launcher selamat, is portal safe, virus, malware, antivirus, smartscreen, checksum, sha256, hash, sahkan fail, verify, attestation, provenance, tandatangan digital, unsigned, code signing, fail palsu, muat turun palsu, boleh percaya
 ---
-Anda tidak perlu percaya bulat-bulat tentang apa yang ada dalam pemasang Portal. Setiap keluaran dibina secara terbuka oleh GitHub Actions daripada commit yang boleh anda baca, dan setiap failnya disertakan rekod bertandatangan tentang hal itu, yang dipanggil build provenance attestation.
+Anda tidak perlu percaya bulat-bulat kata sesiapa tentang apa yang ada dalam pemasang Portal. Setiap keluaran dibina secara terbuka oleh GitHub Actions daripada commit yang boleh anda baca, dan setiap failnya disertakan rekod bertandatangan tentang hal itu, yang dipanggil build provenance attestation.
 
 Pemasang kecil di sebalik butang Muat turun, `{{config.installer.name}}`, belum ada rekod seperti itu. Checksumnya ada di [halaman muat turun](/download), dan ia menyemak semua yang diambilnya sebelum memasangnya. Kalau anda mahukan rekod itu untuk fail yang anda jalankan, ambil pemasang penuh.
 

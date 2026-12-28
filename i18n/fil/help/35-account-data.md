@@ -14,7 +14,7 @@ Nakalista sa [privacy page](/privacy) kung ano ang hawak ng account service, at 
 
 ## I-download ang data mo
 
-Pindutin ang **I-download ang data ko**. Mase-save ng browser mo ang isang file na laman ang lahat ng naka-store sa Portal tungkol sa iyo.
+Pindutin ang **I-download ang data ko**. Magse-save ang browser mo ng isang file na naglalaman ng lahat ng naka-store sa Portal tungkol sa iyo.
 
 Walang magbabago kapag ginawa mo ito. Puwede mo itong i-download kahit ilang beses.
 
@@ -25,7 +25,7 @@ Puwede mong i-delete ang mga statistic mo nang hindi dine-delete ang account mo.
 1. Buksan ang [account page mo](/account) at pumunta sa **Ang data mo**.
 2. Pindutin ang **I-delete ang mga statistic ko**.
 
-Maaalis ang lahat ng taong naipon na, pati ang mga araw na naglaro ka at ang mga bilang na pinagkunan ng mga kabuuan, at hindi na ito maa-undo. Para tumigil din ang pagtatala ng mga bago, i-off ang **Mga play statistic** sa ilalim ng **Privacy**. Tingnan ang [Mga play statistic](/help/play-statistics).{{#release.asksHelp}}
+Aalisin ang mga naipong statistic sa lahat ng taon, pati ang mga araw na naglaro ka at ang mga bilang na pinagkunan ng mga kabuuan, at hindi na ito maa-undo. Para tumigil din ang pagtatala ng mga bago, i-off ang **Mga play statistic** sa ilalim ng **Privacy**. Tingnan ang [Mga play statistic](/help/play-statistics).{{#release.asksHelp}}
 
 Kasama ring made-delete ang mga ipinadala mo para pagandahin ang Portal. Habang naka-on pa iyon, ipapadala ulit ng launcher mo hindi magtatagal kung anong klaseng PC ang mayroon ka. Kung iyon lang ang gusto mong alisin, i-off ang **Tumulong na pagandahin ang Portal** sa account page mo: made-delete agad ang mga naipadala na.{{/release.asksHelp}}
 

@@ -2,7 +2,7 @@ source: 3beee478
 title: I-manage ang mga instance mo
 seo: I-rename, kopyahin at baguhin ang instance - Portal Launcher
 section: Ang laro mo
-description: Palitan ang pangalan, kopyahin, i-grupo, i-pin at i-delete ang mga instance, at palitan ang bersyon ng Minecraft o mod loader ng isang nagawa mo na.
+description: Palitan ang pangalan, kopyahin, igrupo, i-pin at i-delete ang mga instance, at palitan ang bersyon ng Minecraft o mod loader ng isang nagawa mo na.
 keywords: palitan ang pangalan, rename, duplicate, kopyahin, copy, clone, i-delete, delete, remove, recycle bin, undo, grupo, groups, pin, icon, cover, palitan ang bersyon ng minecraft, change minecraft version, change mod loader, fabric, forge, neoforge, quilt, upgrade, archive
 ---
 Sa **Library** nagsisimula ang lahat ng nandito. I-right-click ang isang instance para buksan ang menu nito.
@@ -11,7 +11,7 @@ Sa **Library** nagsisimula ang lahat ng nandito. I-right-click ang isang instanc
 
 ## Palitan ang pangalan at larawan
 
-Piliin ang **Palitan ang pangalan** o **Palitan ang icon at cover**. Parehong window ang bubuksan ng dalawa: **Pangalan, icon, at cover**. Puwedeng isa sa mga icon ng Portal o sarili mong larawan ang icon, gamit ang **Gumamit ng larawan**. Ang cover naman ay puwedeng **Mula sa screenshot** na kinuha sa instance na iyon, o mula sa isang larawan.
+Piliin ang **Palitan ang pangalan** o **Palitan ang icon at cover**. Parehong window ang bubuksan ng dalawa: **Pangalan, icon at cover**. Puwedeng isa sa mga icon ng Portal o sarili mong larawan ang icon, gamit ang **Gumamit ng larawan**. Ang cover naman ay puwedeng **Mula sa screenshot** na kinuha sa instance na iyon, o mula sa isang larawan.
 
 ## Mga grupo at pin
 
@@ -39,11 +39,11 @@ Magandang gumawa muna ng kopya kapag may susubukan kang hindi ka sigurado. Kung 
 2. Sa tabi ng **Minecraft at loader**, pindutin ang **Baguhin**.
 3. Piliin ang bersyon ng Minecraft, ang mod loader at ang bersyon ng loader, tapos kumpirmahin.
 
-Hindi nito ginagalaw ang mga mod mo. Pagkalipat sa ibang bersyon, ililista ng instance ang mga mod na hindi na bagay, para ma-update o maalis mo ang mga ito.
+Hindi nito ginagalaw ang mga mod mo. Pagkalipat sa ibang bersyon, ililista ng instance ang mga mod na hindi na tugma, para ma-update o maalis mo ang mga ito.
 
 > Hindi na maibabalik sa mas lumang Minecraft ang world na nabuksan na sa mas bago. [I-back up ang mga ito](/help/worlds-and-backups) bago mo palitan ang bersyon.
 
-Kapag naka-on ang **Laging i-update sa pinakabagong Minecraft**, na nandoon din, titingin ang Portal ng mas bagong Minecraft bago ang bawat launch at ililipat doon ang instance. Hindi kasamang ina-update ang mga mod, kaya bagay ito sa mga instance na walang mod.
+Kapag naka-on ang **Laging i-update sa pinakabagong Minecraft**, na nandoon din, titingnan ng Portal bago ang bawat launch kung may mas bagong Minecraft, at ililipat doon ang instance. Hindi kasamang ina-update ang mga mod, kaya bagay ito sa mga instance na walang mod.
 
 ## Mag-delete
 

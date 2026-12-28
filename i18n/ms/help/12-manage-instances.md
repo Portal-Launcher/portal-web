@@ -15,8 +15,8 @@ Pilih **Namakan semula**, atau **Tukar ikon dan gambar muka**. Kedua-duanya memb
 
 ## Kumpulan dan sematan
 
-- **Alih ke kumpulan** meletakkan instance di bawah satu tajuk dalam Pustaka. **Kumpulan baharu** dalam menu yang sama membuatnya. Setiap kumpulan ada nama, penanda dan warna.
-- **Semat ke bar sisi** menjadikan instance hanya sejauh satu klik, di halaman mana pun anda berada. **Nyahsemat dari bar sisi** membuangnya dari situ.
+- **Alih ke kumpulan** meletakkan instance di bawah satu tajuk dalam Pustaka. Tekan **Kumpulan baharu** dalam menu yang sama untuk membuatnya. Setiap kumpulan ada nama, penanda dan warna.
+- **Semat ke bar sisi** membolehkan anda membuka instance itu dengan satu klik, di halaman mana pun anda berada. **Nyahsemat dari bar sisi** membuangnya dari situ.
 
 Memadam kumpulan tidak memadam isinya. Instance di dalamnya kekal dalam pustaka anda, tanpa kumpulan.
 
@@ -43,7 +43,7 @@ Mod anda tidak diubah. Selepas bertukar versi, instance menyenaraikan mod yang t
 
 > Dunia yang sudah dibuka dalam Minecraft yang lebih baharu tidak boleh kembali ke versi lama. [Sandarkan dahulu](/help/worlds-and-backups) sebelum menukar versi.
 
-**Sentiasa kemas kini ke Minecraft terbaharu**, di tempat yang sama, membuatkan Portal mencari Minecraft yang lebih baharu sebelum setiap pelancaran dan menukar instance kepadanya. Mod tidak dikemas kini bersamanya, jadi pilihan ini sesuai untuk instance tanpa mod.
+**Sentiasa kemas kini kepada Minecraft terbaharu**, di tempat yang sama, membuatkan Portal mencari Minecraft yang lebih baharu sebelum setiap pelancaran dan menukar instance kepadanya. Mod tidak dikemas kini bersamanya, jadi pilihan ini sesuai untuk instance tanpa mod.
 
 ## Padam
 
@@ -62,4 +62,4 @@ Dalam **Tetapan**, kemudian **Storan**, ada pilihan **Arkib** untuk setiap insta
 | **Buka folder** | Membuka folder instance dalam File Explorer, Finder atau pengurus fail anda. |
 | **Eksport** | Menyimpan instance sebagai satu fail. Lihat [Eksport dan import pack](/help/export-and-import). |
 | **Kongsi dengan rakan** | Memulakan pack dikongsi. Lihat [Kongsi pack](/help/share-a-pack). |
-| **Muat turun semua fail permainan sekarang** | Mengambil fail Minecraft sekarang, bukan kali pertama anda menekan Main. |
+| **Muat turun semua fail permainan sekarang** | Mengambil fail Minecraft sekarang, bukan kali pertama anda menekan “Main”. |

@@ -32,4 +32,4 @@ Akaun Microsoft anda mesti memiliki Java Edition. Lihat [Akaun Minecraft](/help/
 
 Minecraft sendiri tidak kisah launcher mana yang membukanya. Rakan dengan launcher apa pun boleh menyertai server yang sama, asalkan versi Minecraft dan modnya sama.
 
-Guna Steam Deck? [Sediakan Minecraft bermod padanya](/minecraft-steam-deck-controller), dengan alat kawalan dan dari Steam.
+Guna Steam Deck? [Sediakan Minecraft bermod di Steam Deck](/minecraft-steam-deck-controller), dengan alat kawalan dan terus dari Steam.

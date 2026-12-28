@@ -17,7 +17,7 @@ Berapa kerap Portal menyemak, dan sama ada anda mendapat keluaran yang sudah sia
 
 {{/release.dmg}}{{#release.appimage}}**Di Linux,** AppImage mengemas kini dirinya sendiri: Portal hanya mengambil bahagian versi baharu yang berubah, terus ke dalam fail yang sama.
 
-{{/release.appimage}}> **Daripada 2.0.1 atau lebih awal,** program kemas kini terbina dalam tidak dapat memasang 2.0.2 atau lebih baharu. [Muat turun pemasang]({{release.setup.url}}) dan jalankannya sekali. Lihat [Pasang Portal](/help/install).
+{{/release.appimage}}> **Kalau anda guna 2.0.1 atau lebih awal,** program kemas kini terbina dalam tidak dapat memasang 2.0.2 atau lebih baharu. [Muat turun pemasang]({{release.setup.url}}) dan jalankannya sekali. Lihat [Pasang Portal](/help/install).
 
 ## Membuang
 

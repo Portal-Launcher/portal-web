@@ -124,7 +124,7 @@
   "ld.app": "Launcher Minecraft: Java Edition yang percuma dan sumber terbuka untuk %1, dibina untuk bermain modpack bersama rakan.",
   "ld.requirements": "Minecraft: Java Edition, pada akaun Microsoft yang memilikinya",
   "ld.feature.1": "Modpack dikongsi yang sentiasa sama untuk sekumpulan rakan, melalui Shared Instances di Modrinth",
-  "ld.feature.2": "Mod dan modpack daripada Modrinth dan CurseForge dalam satu carian",
+  "ld.feature.2": "Mod dan modpack dari Modrinth dan CurseForge dalam satu carian",
   "ld.feature.3": "Fabric, Forge, NeoForge dan Quilt",
   "ld.feature.4": "Memuat turun Java yang betul untuk setiap versi Minecraft",
   "ld.feature.5": "Senarai rakan yang menunjukkan siapa sedang bermain pack apa, dan cara menyertai dunia rakan tanpa server",
@@ -133,7 +133,7 @@
   "ld.feature.8": "Sandaran dunia setiap kali sebelum permainan dilancarkan, dan senarai server dengan ping",
   "ld.feature.9": "Almari 3D untuk skin, cape dan gaya pakaian",
   "ld.feature.10": "Boleh digunakan dengan alat kawalan, pada Steam Deck dan dari Steam Big Picture",
-  "ld.feature.11": "Mengimport instance daripada Prism Launcher, MultiMC, Modrinth App, CurseForge, GDLauncher, ATLauncher dan banyak lagi",
+  "ld.feature.11": "Mengimport instance dari Prism Launcher, MultiMC, Modrinth App, CurseForge, GDLauncher, ATLauncher dan banyak lagi",
   "ld.feature.12": "Tiada iklan, tiada versi berbayar",
   "ld.keywords": "launcher Minecraft, Minecraft: Java Edition, modpack, main modpack bersama rakan, modpack dikongsi, Modrinth, CurseForge, Fabric, Forge, NeoForge, Quilt, Prism Launcher"
 }

@@ -22,7 +22,7 @@ Kedua-duanya ada dalam menu mod pada barisnya di tab Kandungan, sebagai **Semat*
 
 ## Buat asal
 
-Tab Kandungan ada **Sejarah**. Setiap penambahan, kemas kini dan pembuangan dicatat di situ. Pilih satu dan buat asal: mod itu kembali kepada fail yang sebelumnya.
+Tab Kandungan ada **Sejarah**. Setiap penambahan, kemas kini dan pembuangan dicatat di situ. Pilih satu dan buat asal: mod itu kembali kepada fail sebelumnya.
 
 Selepas permainan ranap, Ringkasan juga menawarkan dua tindakan yang paling mungkin anda perlukan: membuat asal kemas kini terakhir, dan **Kembali kepada mod terakhir yang berfungsi**.
 
