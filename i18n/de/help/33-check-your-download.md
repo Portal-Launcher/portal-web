@@ -11,7 +11,7 @@ Der kleine Installer hinter der Download-Schaltfläche, `{{config.installer.name
 
 ## Mit der GitHub CLI
 
-Installiere die [GitHub CLI](https://cli.github.com) und führ dann in dem Ordner, in dem der Download liegt, Folgendes aus:
+Installiere die [GitHub CLI](https://cli.github.com) und führe dann in dem Ordner, in dem der Download liegt, Folgendes aus:
 
 ```
 gh attestation verify {{release.setup.name}} --repo {{config.repo}}
@@ -31,10 +31,10 @@ Get-FileHash {{config.installer.name}}
 
 ## Die Warnung von Windows
 
-{{^config.signed}}SmartScreen warnt vor Portals Installer, weil er noch nicht codesigniert ist. Diese Warnung betrifft das fehlende Zertifikat, nicht den Inhalt. Mit den Prüfungen auf dieser Seite weißt du, was drin ist.{{/config.signed}}{{#config.signed}}Portals Windows-Dateien sind signiert. Klick im Datei-Explorer mit der rechten Maustaste auf die Datei, wähle **Eigenschaften** und dann **Digitale Signaturen**, um die Signatur zu sehen.{{/config.signed}}{{#config.signPath}}
+{{^config.signed}}SmartScreen warnt vor Portals Installer, weil er noch nicht codesigniert ist. Diese Warnung betrifft das fehlende Zertifikat, nicht den Inhalt. Mit den Prüfungen auf dieser Seite weißt du, was drin ist.{{/config.signed}}{{#config.signed}}Portals Windows-Dateien sind signiert. Klicke im Datei-Explorer mit der rechten Maustaste auf die Datei, wähle **Eigenschaften** und dann **Digitale Signaturen**, um die Signatur zu sehen.{{/config.signed}}{{#config.signPath}}
 
 Kostenlose Codesignierung bereitgestellt von [SignPath.io](https://about.signpath.io), Zertifikat von der [SignPath Foundation](https://signpath.org). Welche Dateien signiert werden und wie jede Version freigegeben wird, steht in der [Richtlinie zur Codesignierung](/code-signing).{{/config.signPath}}
 
 ## Nur von hier
 
-Lade Portal von dieser Website oder von seinen [GitHub-Releases](https://github.com/{{config.repo}}/releases) herunter. Eine Kopie von irgendwo anders lässt sich so nicht prüfen.
+Lade Portal von dieser Website oder von seinen [GitHub-Releases](https://github.com/{{config.repo}}/releases) herunter. Eine Kopie von woanders lässt sich so nicht prüfen.

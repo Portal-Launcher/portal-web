@@ -12,7 +12,7 @@ Abzeichen zeigen, was jemand gemacht hat. Man kann sie nicht kaufen und bekommt 
 | Abzeichen | Name | Wofür es ist | Wie du es bekommst |
 | --- | --- | --- | --- |
 | ![Das Abzeichen „Früher Unterstützer“ umdrehen](badge:early) | Früher Unterstützer | Gehört zu den ersten Spielern auf Portal. | Komm dazu, solange Portal neu ist. Ist diese Zeit vorbei, kann es niemand Neues mehr bekommen, und diese Seite sagt es dann. |
-| ![Das Abzeichen „Ersteller“ umdrehen](badge:creator) | Ersteller | Macht Mods oder Packs, die andere spielen. | Hab eine Mod oder ein Pack mit mehr als 10.000 Downloads auf Modrinth und verbinde dieses Modrinth-Konto mit Portal. Öffne dann deine Abzeichen und drück auf die Schaltfläche neben „Ersteller“. |
+| ![Das Abzeichen „Ersteller“ umdrehen](badge:creator) | Ersteller | Macht Mods oder Packs, die andere spielen. | Du brauchst eine Mod oder ein Pack mit mehr als 10.000 Downloads auf Modrinth. Verbinde dieses Modrinth-Konto mit Portal, öffne dann deine Abzeichen und drücke auf die Schaltfläche neben „Ersteller“. |
 | ![Das Abzeichen „Weihnachten“ umdrehen](badge:christmas) | Weihnachten | Hat Portal am 25. Dezember geöffnet. | Öffne Portal am 25. Dezember nach New Yorker Zeit. Das geht jedes Jahr. |
 
 ## Vom Portal-Team vergeben
@@ -32,13 +32,13 @@ Du musst dich dafür nicht bewerben. Das Portal-Team vergibt sie.
 
 | Abzeichen | Name | Wofür es ist | Wie du es bekommst |
 | --- | --- | --- | --- |
-| ![Das Abzeichen „Portal-Team“ umdrehen](badge:staff) | Portal-Team | Arbeitet an Portal. | Danach kannst du nicht fragen. Alle können es in einem Profil sehen, und wer es hat, kann es nicht verbergen, also kannst du es prüfen. |
+| ![Das Abzeichen „Portal-Team“ umdrehen](badge:staff) | Portal-Team | Arbeitet an Portal. | Darum kannst du nicht bitten. Alle können es in einem Profil sehen, und wer es hat, kann es nicht verbergen, also kannst du es prüfen. |
 
 Wenn jemand sagt, er sei von Portal, und das Abzeichen „Portal-Team“ nicht hat, glaub ihm nicht. Niemand von Portal wird dich je nach einem Passwort oder einem Code fragen.
 
 ## Auswählen, welche zu sehen sind
 
-Öffne dein Profil und drück auf **Abzeichen**. Du kannst fünf zeigen, in der Reihenfolge, die dir gefällt, und sie zum Ändern verschieben. Das Abzeichen „Portal-Team“ kommt zu diesen fünf noch dazu.
+Öffne dein Profil und drücke auf **Abzeichen**. Du kannst fünf zeigen, in der Reihenfolge, die dir gefällt, und sie zum Ändern verschieben. Das Abzeichen „Portal-Team“ kommt zu diesen fünf noch dazu.
 
 Dasselbe Fenster zeigt alle Abzeichen, die es gibt, und wie du sie bekommst. Wenn du ein neues bekommst, sagt Portal es dir und niemandem sonst. In deinem Profil ist es zu sehen, sobald du es dort hinsetzt.
 

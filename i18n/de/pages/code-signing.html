@@ -14,7 +14,7 @@ needs: signpath
 </div>
 <div class="wrap"><div class="legal">
 <p>Eine Signatur sagt Windows, und dir, wer eine Datei gemacht hat und dass sie seitdem niemand verändert hat. Die SignPath Foundation gibt Open-Source-Projekten kostenlos ein Zertifikat, und diese Seite ist das Versprechen, das dazugehört: was Portal signiert, wie, und wer entscheidet.</p>
-{{^config.signed}}<p>Die Dateien von Portal sind noch nicht signiert. Bis eine Version signiert ist, warnt Windows, bevor es den Installer ausführt, und wie du bei einem Download sicher sein kannst: <a class="link" href="/help/check-your-download">Prüf ihn selbst</a>.</p>{{/config.signed}}
+{{^config.signed}}<p>Die Dateien von Portal sind noch nicht signiert. Bis eine Version signiert ist, warnt Windows, bevor es den Installer ausführt. Wenn du bei einem Download sichergehen willst, <a class="link" href="/help/check-your-download">prüf ihn selbst</a>.</p>{{/config.signed}}
 
 <h2 id="what-is-signed">Was signiert wird</h2>
 <p>Nur die Windows-Programme, die Portal selbst baut, aus dem Quellcode in seinem <a class="link" href="https://github.com/{{config.repo}}">öffentlichen Repository</a>:</p>
@@ -24,8 +24,8 @@ needs: signpath
 <li><code>portallauncher.exe</code>, der Launcher selbst.</li>
 <li><code>PortalUpdate.exe</code>, <code>portallauncher_updater.exe</code> und <code>portallauncher_filelink.exe</code>, die Helfer daneben, die Updates einspielen und Dateiverknüpfungen einrichten.</li>
 </ul>
-{{^os.windowsOnly}}<p>Die Dateien für Mac und Linux gehören nicht dazu. Die Mac-App wird vom Build selbst signiert, nicht mit einem Zertifikat, und ist nicht von Apple notarisiert, deshalb fragt macOS einmal nach, bevor es sie öffnet. Das Linux-AppImage ist nicht signiert. Für beide sagen die Build-Provenance-Attestierung und die Prüfsummen an der Version, welcher Commit sie gebaut hat. <a class="link" href="/help/check-your-download">Deinen Download prüfen</a></p>
-{{/os.windowsOnly}}<p>Jede davon nennt Portal Launcher als Produkt und dieselbe Version wie die Version, mit der sie kommt. Der Build prüft beides, bevor irgendetwas zum Signieren geschickt wird, und bricht ab, wenn eine Datei etwas anderes sagt.</p>
+{{^os.windowsOnly}}<p>Die Dateien für Mac und Linux gehören nicht dazu. Die Mac-App wird vom Build selbst signiert, nicht mit einem Zertifikat, und ist nicht von Apple notarisiert, deshalb fragt macOS einmal nach, bevor es sie öffnet. Das Linux-AppImage ist nicht signiert. Für beide sagen die Build-Provenance-Attestierung und die Prüfsummen bei der Version, welcher Commit sie gebaut hat. <a class="link" href="/help/check-your-download">Deinen Download prüfen</a></p>
+{{/os.windowsOnly}}<p>Jedes dieser Programme nennt Portal Launcher als Produkt und dieselbe Versionsnummer wie die Version, zu der es gehört. Der Build prüft beides, bevor irgendetwas zum Signieren geschickt wird, und bricht ab, wenn eine Datei etwas anderes angibt.</p>
 <p>Was Portal nicht selbst gemacht hat, behält die Signatur seines Herstellers oder bleibt unsigniert. Das betrifft Qt und die anderen Bibliotheken, die neben dem Launcher ausgeliefert werden, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, das Java, das Portal für jede Minecraft-Version herunterlädt, und die Visual-C++-Laufzeit von Microsoft, die Microsoft selbst signiert. Portal signiert nie Mods, Modpacks oder Minecraft. <a class="link" href="/credits">Alles, was mit Portal ausgeliefert wird</a></p>
 
 <h2 id="how-a-release-is-signed">Wie eine Version signiert wird</h2>
@@ -49,7 +49,7 @@ needs: signpath
 <p>Änderungen von allen anderen kommen als Pull Requests, und ich lese jeden vollständig, bevor er übernommen wird. Niemand sonst kann eine Signieranfrage genehmigen. <a class="link" href="/about">Über die Person, die Portal macht</a></p>
 
 <h2 id="privacy">Datenschutz</h2>
-<p>Die signierten Programme sprechen mit den Diensten, die Portal zum Funktionieren braucht: Microsoft und Mojang, um dich anzumelden und das Spiel herunterzuladen, Modrinth und CurseForge für Mods, GitHub für die eigenen Updates von Portal und der Metadatenserver von Prism Launcher für Versionslisten{{#accounts}}, dazu der eigene Kontodienst von Portal, sobald du ein Portal-Konto nutzt{{/accounts}}. <a class="link" href="/help/what-is-sent">Die vollständige Liste, und was jeder erfährt</a></p>
+<p>Die signierten Programme sprechen mit den Diensten, die Portal zum Funktionieren braucht: Microsoft und Mojang, um dich anzumelden und das Spiel herunterzuladen, Modrinth und CurseForge für Mods, GitHub für die eigenen Updates von Portal und mit dem Metadatenserver von Prism Launcher für Versionslisten{{#accounts}}, dazu der eigene Kontodienst von Portal, sobald du ein Portal-Konto nutzt{{/accounts}}. <a class="link" href="/help/what-is-sent">Die vollständige Liste, und was jeder erfährt</a></p>
 {{#accounts}}<p>Mit einem Portal-Konto speichert der Launcher außerdem Spielstatistiken mit dem Konto, bis du sie ausschaltest.{{#release.asksStatistics}} Der Installer sagt das, bevor er irgendetwas installiert, und in seinen Optionen gibt es einen Schalter <strong>Spielstatistiken</strong>, um sie von Anfang an auszuschalten.{{/release.asksStatistics}} Die Einstellungen des Launchers und deine Kontoseite haben denselben Schalter.</p>{{/accounts}}
 {{^accounts}}<p>Der Launcher hat keine Telemetrie. Er meldet nicht, was du tust.</p>{{/accounts}}
 <p>Alles, was gespeichert wird, warum, und wie du es entfernst, steht in der <a class="link" href="/privacy">Datenschutzerklärung</a>. Die Dienste oben haben eigene Datenschutzerklärungen, auf die diese Seite verlinkt.</p>

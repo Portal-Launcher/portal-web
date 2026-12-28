@@ -2,7 +2,7 @@ source: 4ca98933
 title: Eine Welt teilen
 seo: Welt mit Freunden teilen, ohne Server - Portal Launcher
 section: Konten und Freunde
-description: Teil eine Welt mit Freunden: Wer gerade Zeit hat, öffnet sie, und alle bekommen, was gebaut wurde. Ganz ohne Server.
+description: Teile eine Welt mit Freunden: Wer gerade Zeit hat, öffnet sie, und alle bekommen, was gebaut wurde. Ganz ohne Server.
 keywords: geteilte Welt, gemeinsame Welt, Welt teilen, Welt mit Freunden teilen, ohne Host spielen, Host offline, Welt weitergeben, abwechselnd spielen, Koop-Welt, Welt ohne Server, Google Drive, wer hat die Welt, frühere Spielstände, Realms Alternative, shared world
 needs: shared-worlds
 ---
@@ -13,8 +13,8 @@ Immer nur einer von euch kann sie offen haben, daher gibt es nie zwei verschiede
 ## Eine Welt teilen
 
 1. Öffne die Instanz und geh zu ihrem Tab **Welten**.
-2. Öffne das Menü der Welt und wähl **Welt teilen**.
-3. Wähl für jeden Freund, was er darf, und drück dann auf **Welt teilen**.
+2. Öffne das Menü der Welt und wähle **Welt teilen**.
+3. Wähle für jeden Freund, was er darf, und drücke dann auf **Welt teilen**.
 
 | Auswahl | Was damit geht |
 |---|---|
@@ -40,8 +40,8 @@ Alle brauchen dasselbe Pack. Ist deins anders, sagt Portal es dir, bevor die Wel
 Freunde, die hosten dürfen, können ihr eigenes Google Drive verbinden. Der neueste Spielstand wird dort gespeichert, und wer als Nächstes spielt, bekommt ihn auch dann, wenn sonst niemand online ist.
 
 1. Öffne die **Einstellungen** und geh zu **Konto**. Dort findest du **Verbindungen**.
-2. Drück neben **Google Drive** auf **Verbinden**.
-3. Lies, was dort steht, drück auf **Verbinden** und mach den Rest in deinem Browser.
+2. Drücke neben **Google Drive** auf **Verbinden**.
+3. Lies, was dort steht, drücke auf **Verbinden** und mach den Rest in deinem Browser.
 
 Um einer Welt beizutreten, brauchst du nie Google Drive.
 
@@ -52,7 +52,7 @@ Um einer Welt beizutreten, brauchst du nie Google Drive.
 
 Ist dein Drive voll oder endet die Verbindung, kannst du weiterspielen. Deine Freunde bekommen deinen neuesten Spielstand dann nur, während dein PC an ist, und Portal sagt dir das.
 
-Um damit aufzuhören, drück an derselben Stelle auf **Trennen**. Du entscheidest, ob die Welten in deinem Drive auch gelöscht werden. Die Welten auf deinem PC bleiben.
+Um damit aufzuhören, drücke an derselben Stelle auf **Trennen**. Du entscheidest, ob die Welten in deinem Drive auch gelöscht werden. Die Welten auf deinem PC bleiben.
 {{/config.googleDrive}}
 
 ## Wenn ein PC die Verbindung verliert
@@ -63,12 +63,12 @@ Ihr könnt auch ohne ihn weitermachen. Der Besitzer der Welt kann das nach zwei 
 
 ## Zu einem früheren Spielstand zurückgehen
 
-Öffne die Einstellungen der Welt über ihre Karte. Drück unter **Frühere Spielstände** neben dem Spielstand, den du willst, auf **Wiederherstellen**. Die Welt geht für alle zurück. Die Spielstände danach bleiben vorerst auf dem PC, an dem du das machst, falls du es dir anders überlegst.
+Öffne die Einstellungen der Welt über ihre Karte. Drücke unter **Frühere Spielstände** neben dem Spielstand, den du willst, auf **Wiederherstellen**. Die Welt geht für alle zurück. Die Spielstände danach bleiben vorerst auf dem PC, an dem du das machst, falls du es dir anders überlegst.
 
 ## Jemanden entfernen oder das Teilen beenden
 
-- Um jemanden zu entfernen, stell ihn auf **Kein Zugriff**. Das gilt sofort, auch während er spielt. Einen Freund zu entfernen oder zu blockieren bewirkt dasselbe.
-- **Teilen beenden** beendet es für alle. Die Welt bleibt als deine eigene bei dir.
+- Um jemanden zu entfernen, stelle ihn auf **Kein Zugriff**. Das gilt sofort, auch während er spielt. Einen Freund zu entfernen oder zu blockieren bewirkt dasselbe.
+- **Teilen beenden** gilt für alle. Die Welt bleibt als deine eigene bei dir.
 - **Diese Welt verlassen** entfernt dich aus der Welt von jemand anderem.
 
 Eine Kopie, die schon auf dem PC eines Freundes ist, bleibt dort. Portal kann sie nicht löschen.

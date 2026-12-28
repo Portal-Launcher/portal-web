@@ -19,7 +19,7 @@ Para cualquiera de las dos cosas tienes que haber iniciado sesión en Modrinth. 
 
 ## Después
 
-Cada vez que presionas Jugar, Portal comprueba el pack. Si el propietario publicó una actualización, se aplica antes de que empiece el juego, y un mensaje te dice que el pack está al día con el del propietario.
+Cada vez que presionas Jugar, Portal revisa el pack. Si el propietario publicó una actualización, se aplica antes de que empiece el juego, y un mensaje te dice que el pack está igual que el del propietario.
 
 Para mirarla antes de aceptarla, abre el pack desde la página Amigos, o presiona **Obtener actualización** en la instancia. Verás qué mods son nuevos, cuáles se actualizaron y cuáles se quitaron, con la nota del propietario si escribió una.
 
@@ -28,11 +28,11 @@ Para mirarla antes de aceptarla, abre el pack desde la página Amigos, o presion
 - **Actualizar ahora** la aplica.
 - **Ahora no** cierra la ventana. La actualización llega la próxima vez que juegues.
 
-Si una actualización trae archivos que no vienen de Modrinth, Portal te pregunta antes de agregarlos, porque nadie más los ha revisado. En su lugar, puedes jugar sin la actualización.
+Si una actualización trae archivos que no vienen de Modrinth, Portal te pregunta antes de agregarlos, porque nadie más los revisó. Si no quieres, puedes jugar sin la actualización.
 
 ## Mods opcionales
 
-Si el propietario marcó algunos mods como opcionales, puedes desactivarlos en la pestaña Contenido de la instancia. Siguen desactivados aunque lleguen actualizaciones.
+Si el propietario marcó algunos mods como opcionales, puedes desactivarlos en la pestaña Contenido de la instancia. Siguen desactivados aunque el pack se actualice.
 
 ## Salir
 

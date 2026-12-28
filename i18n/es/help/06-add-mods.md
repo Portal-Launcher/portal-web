@@ -7,13 +7,13 @@ keywords: instalar mods, modrinth, curseforge, descubrir, explorar, jar, favorit
 ---
 ## Desde dentro de una instancia
 
-Abre la instancia, ve a **Contenido** y presiona **Agregar contenido**. La búsqueda solo muestra lo que encaja: la versión de Minecraft y el loader de mods correctos. Lo que un mod necesita para funcionar se agrega con él.
+Abre la instancia, ve a **Contenido** y presiona **Agregar contenido**. La búsqueda solo muestra lo que es compatible con tu versión de Minecraft y tu loader de mods. Si un mod necesita otros para funcionar, se agregan con él.
 
-Una instancia sin loader de mods no admite mods. Su pestaña Contenido te ofrece antes **Instalar un loader de mods**.
+Una instancia sin loader de mods no admite mods. Su pestaña Contenido te ofrece primero **Instalar un loader de mods**.
 
 ## Desde Descubrir
 
-**Descubrir** tiene Modrinth y CurseForge uno al lado del otro, para modpacks, mods, paquetes de recursos, shaders y paquetes de datos. Cada proyecto tiene una página completa: descripción, imágenes, versiones, registro de cambios y, en un modpack, lo que lleva dentro.
+**Descubrir** tiene Modrinth y CurseForge uno al lado del otro, para modpacks, mods, paquetes de recursos, shaders y paquetes de datos. Cada proyecto tiene una página completa: descripción, imágenes, versiones, registro de cambios y, en un modpack, lo que incluye.
 
 ![La página Descubrir en su pestaña Modpacks, con pestañas para mods, paquetes de recursos, shaders, paquetes de datos y favoritos, un botón Filtros y un pack en grande con su botón Instalar.](discover)
 
@@ -23,7 +23,7 @@ Algunos mods de CurseForge hay que descargarlos en tu navegador. Portal te guía
 
 ## Favoritos y listas
 
-Marca con una estrella lo que quieras guardar. Ordena tus favoritos en listas, como “Esto va en todos los packs”, y agrega una lista entera a una instancia de una vez.
+Marca con una estrella lo que quieras guardar. Ordena tus favoritos en listas, como “Va en todos los packs”, y agrega una lista entera de una sola vez a una instancia.
 
 Una lista se puede guardar como archivo y abrirse en otra PC, o enviarse a un amigo.
 
@@ -33,7 +33,7 @@ Arrastra un `.jar` a la lista de mods de la pestaña Contenido de la instancia. 
 
 ## Desactivar uno
 
-Cada fila tiene un interruptor. Un mod desactivado se queda en la instancia pero no se carga, que es la forma más rápida de comprobar si es el que da problemas.
+Cada fila tiene un interruptor. Un mod desactivado se queda en la instancia pero no se carga, y esa es la forma más rápida de comprobar si es el que da problemas.
 
 ## Etiquetas
 

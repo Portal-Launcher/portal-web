@@ -2,19 +2,19 @@ source: a34fee90
 title: Mods, die du von Hand herunterladen musst
 seo: CurseForge-Mods von Hand herunterladen - Portal Launcher
 section: Mods und Packs
-description: Manche CurseForge-Mods kann ein Launcher nicht herunterladen. Portal bittet dich, sie in deinem Browser zu holen, und nimmt sie von dort auf.
-keywords: CurseForge, blockierte Mods, Downloads durch Dritte deaktiviert, third party downloads disabled, manueller Download, von Hand herunterladen, Browser, Downloads-Ordner, Modpack hängt, Modpaket hängt, wartet auf den Download
+description: Manche CurseForge-Mods kann ein Launcher nicht herunterladen. Portal bittet dich, sie in deinem Browser zu holen, und übernimmt sie von dort.
+keywords: CurseForge, blockierte Mods, Downloads durch Dritte deaktiviert, third party downloads disabled, manueller Download, von Hand herunterladen, Browser, Downloads-Ordner, Modpack hängt, wartet auf den Download
 ---
 Manche Autoren auf CurseForge erlauben anderen Launchern nicht, ihre Mods herunterzuladen. Das entscheidet der Autor, und Portal kann es nicht umgehen. Wenn eine Mod oder ein Modpack eine dieser Dateien braucht, öffnet Portal ein Fenster mit der Überschrift **3 Dateien von Hand herunterladen**, mit der jeweils passenden Zahl, und wartet, während du sie in deinem Browser holst.
 
-## Was du tust
+## Was du tun musst
 
-1. Drück für jede Datei in der Liste auf **Downloadseite öffnen**. Die Seite des Mods öffnet sich in deinem Browser.
+1. Drücke für jede Datei in der Liste auf **Downloadseite öffnen**. Die Seite der Mod öffnet sich in deinem Browser.
 2. Lade die Datei dort herunter. Lass sie da, wo dein Browser sie ablegt.
 3. Komm zu Portal zurück. Die Beschriftung der Datei wechselt von **Wartet auf den Download** zu **In Downloads gefunden**.
 4. Sobald jede erforderliche Datei gefunden ist, geht die Installation automatisch weiter.
 
-Portal beobachtet die ganze Zeit deinen Downloads-Ordner, du musst also nichts verschieben oder umbenennen. Taucht eine Datei nicht auf, drück auf **Jetzt prüfen**.
+Portal beobachtet die ganze Zeit deinen Downloads-Ordner, du musst also nichts verschieben oder umbenennen. Taucht eine Datei nicht auf, drücke auf **Jetzt prüfen**.
 
 ## Erforderlich und optional
 

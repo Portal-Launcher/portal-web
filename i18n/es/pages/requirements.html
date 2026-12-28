@@ -10,7 +10,7 @@ css: pages
 <p class="lead">Portal Launcher funciona en {{os.names}}, en cualquier equipo de 64 bits que pueda con Minecraft: Java Edition. Necesitas conexión a internet y una cuenta de Microsoft que tenga el juego. Portal descarga Java por ti.</p>
 </div>
 <div class="wrap"><div class="legal">
-<h2>La lista corta</h2>
+<h2>En resumen</h2>
 <div class="table"><table>
 <thead><tr><th>Qué</th><th>Qué necesita Portal</th></tr></thead>
 <tbody>
@@ -28,15 +28,15 @@ css: pages
 
 <h2 id="windows">Windows</h2>
 <p>Portal está hecho para Windows 10 y Windows 11 en procesadores Intel y AMD de 64 bits. Las versiones anteriores de Windows no son compatibles.{{#os.windowsOnly}} Todavía no hay Portal para Mac ni para Linux: los dos volverán. <a class="link" href="/faq#mac-linux">Qué usar mientras tanto</a>{{/os.windowsOnly}}</p>
-<p>El instalador pone Portal en tu propia carpeta de usuario, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, así que Portal en sí no necesita un administrador. <a class="link" href="/help/install">Instala Portal</a></p>
-<p>Portal también necesita el runtime de Visual C++ de Microsoft, que comparten muchos programas de Windows. El instalador lo descarga de Microsoft y lo ejecuta, salvo que desmarques <strong>Visual Studio Runtime</strong>. Esa parte es el propio instalador de Microsoft, y puede pedir un administrador. El zip no lo descarga: si Windows dice que falta un archivo como <code>vcruntime140.dll</code> cuando inicias Portal desde el zip, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">consigue el runtime en el sitio de Microsoft</a>.</p>
+<p>El instalador pone Portal en tu propia carpeta de usuario, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, así que Portal en sí no necesita permisos de administrador. <a class="link" href="/help/install">Instala Portal</a></p>
+<p>Portal también necesita el runtime de Visual C++ de Microsoft, que comparten muchos programas de Windows. El instalador lo descarga de Microsoft y lo ejecuta, salvo que desmarques <strong>Visual Studio Runtime</strong>. Esa parte es el propio instalador de Microsoft, y puede pedir permisos de administrador. El zip no lo descarga: si Windows dice que falta un archivo como <code>vcruntime140.dll</code> cuando inicias Portal desde el zip, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">consigue el runtime en el sitio de Microsoft</a>.</p>
 
 {{#release.dmg}}<h2 id="mac">Mac</h2>
-<p>Portal funciona en macOS 13 Ventura y posteriores. La misma app funciona de forma nativa en los Mac con Apple silicon y en los Mac con Intel. Todavía no está notarizada por Apple, así que la primera vez que se abre, macOS te pide que la permitas en Ajustes del Sistema. <a class="link" href="/help/install#on-a-mac">Instalar Portal en un Mac</a></p>
+<p>Portal funciona en macOS 13 Ventura y posteriores. La misma app funciona de forma nativa en los Mac con Apple silicon y en los Mac con Intel. Todavía no está notarizada por Apple, así que la primera vez que se abre, macOS te pide que la permitas en Configuración del Sistema. <a class="link" href="/help/install#on-a-mac">Instalar Portal en un Mac</a></p>
 <p>Tus instancias y mundos se guardan en <code>~/Library/Application Support/PortalLauncher</code>.</p>
 
 {{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
-<p>Portal para Linux es un AppImage para PCs x86 de 64 bits. Lleva sus propias bibliotecas, así que funciona en la mayoría de las distribuciones, y en la Steam Deck en modo escritorio. Necesita un escritorio X11 o Wayland. <a class="link" href="/help/install#on-linux">Instalar Portal en Linux</a></p>
+<p>Portal para Linux es un AppImage para PC x86 de 64 bits. Lleva sus propias bibliotecas, así que funciona en la mayoría de las distribuciones, y en la Steam Deck en modo escritorio. Necesita un escritorio X11 o Wayland. <a class="link" href="/help/install#on-linux">Instalar Portal en Linux</a></p>
 <p>Tus instancias y mundos se guardan en <code>~/.local/share/PortalLauncher</code>.</p>
 
 {{/release.appimage}}<h2 id="disk">Espacio en disco</h2>
@@ -44,7 +44,7 @@ css: pages
 <p>Portal guarda una sola copia de cada archivo de mod, la usen las instancias que la usen, así que diez packs con el mismo mod ocupan lo que ocupa uno. <a class="link" href="/help/disk-space">Espacio en disco</a></p>
 
 <h2 id="java">Java</h2>
-<p>Java no lo instalas tú. Cada versión de Minecraft necesita una versión de Java distinta, y Portal descarga la adecuada la primera vez que juegas a una instancia que la necesita. Si prefieres encargarte tú de Java, el primer inicio te lo pregunta, y puedes cambiarlo más tarde en Ajustes.</p>
+<p>Java no lo instalas tú. Cada versión de Minecraft necesita una versión de Java distinta, y Portal descarga la adecuada la primera vez que juegas a una instancia que la necesita. Si prefieres encargarte tú de Java, Portal te lo pregunta en el primer inicio, y puedes cambiarlo más tarde en Ajustes.</p>
 
 <h2 id="memory">Memoria</h2>
 <p>En su primer inicio, Portal mira cuánta memoria tiene tu PC y decide cuánta puede usar el juego: 3 GB en una PC con 8 GB o 16 GB, y 6 GB en una PC con 32 GB. Nunca elige más de tres cuartas partes de lo que tiene la PC, y te muestra la cifra para que puedas cambiarla. Los packs grandes piden más que eso: súbela a 6 u 8 GB, hasta más o menos la mitad de lo que tiene la PC. <a class="link" href="/allocate-more-ram-to-minecraft">Cuánta darle</a></p>
@@ -55,7 +55,7 @@ css: pages
 <p>Lo que el juego necesite de tu tarjeta gráfica depende de Minecraft y de los mods que agregues, no de Portal.</p>
 
 <h2 id="internet">Internet</h2>
-<p>Necesitas conexión para iniciar sesión y para descargar el juego, Java, los mods y las actualizaciones. Una vez que has iniciado sesión y una instancia está descargada, esta sigue iniciándose cuando no se puede conectar con Microsoft, en modo sin conexión. <a class="link" href="/help/what-is-sent">Qué envía Portal, y a quién</a></p>
+<p>Necesitas conexión para iniciar sesión y para descargar el juego, Java, los mods y las actualizaciones. Una vez que iniciaste sesión y descargaste una instancia, puedes seguir jugándola en modo sin conexión aunque no se pueda contactar con Microsoft. <a class="link" href="/help/what-is-sent">Qué envía Portal, y a quién</a></p>
 
 <h2 id="account">Una cuenta de Minecraft</h2>
 <p>Necesitas una cuenta de Microsoft que tenga Minecraft: Java Edition. Inicias sesión en la propia página de Microsoft, en tu navegador, y Portal nunca ve tu contraseña. Portal no vende el juego, y no inicia el juego completo con una cuenta que no lo tenga. <a class="link" href="/faq#own-minecraft">Más sobre las cuentas</a></p>

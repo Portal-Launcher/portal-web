@@ -2,7 +2,7 @@ source: 5dc5b1f9
 title: Shaders y paquetes de recursos
 seo: Agregar shaders y paquetes de recursos en Portal Launcher
 section: Mods y packs
-description: Agrega paquetes de shaders y paquetes de recursos a una instancia, y qué necesita un paquete de shaders para aparecer en el juego.
+description: Cómo agregar paquetes de shaders y paquetes de recursos a una instancia, y qué necesita un paquete de shaders para aparecer en el juego.
 keywords: shaders, paquetes de shaders, shader packs, iris, optifine, texturas, paquetes de texturas, texture packs, paquetes de recursos, resource packs, resourcepacks, shaderpacks, paquetes de datos, data packs, zip, cómo poner shaders en minecraft
 ---
 Los paquetes de recursos y los paquetes de shaders se agregan igual que los mods, en la pestaña **Contenido** de la instancia. La pestaña tiene cuatro listas: **Mods**, **Paquetes de recursos**, **Shaders** y **Paquetes de datos**.
@@ -21,25 +21,25 @@ Los paquetes de recursos y los paquetes de shaders se agregan igual que los mods
 
 Minecraft no puede mostrar paquetes de shaders por sí solo. Un paquete de shaders necesita Iris u OptiFine instalado como mod en la misma instancia.
 
-- **Iris** está en Modrinth y CurseForge. Agrégelo desde la lista **Mods** como cualquier otro mod.
+- **Iris** está en Modrinth y CurseForge. Agrégalo desde la lista **Mods** como cualquier otro mod.
 - **OptiFine** no se publica en Modrinth ni en CurseForge, así que Portal no puede descargarlo por ti. Si lo usas, agrega su `.jar` a mano: consulta [Agregar mods](/help/add-mods#a-file-you-already-have).
 
-Una instancia sin loader de mods tiene que tener uno primero. Su pestaña Contenido ofrece **Instalar un loader de mods**.
+Si la instancia no tiene loader de mods, primero hay que instalar uno. Su pestaña Contenido ofrece **Instalar un loader de mods**.
 
 Después, inicia el juego y elige el paquete de shaders en los ajustes del propio mod de shaders.
 
 ## Paquetes de recursos
 
-Un paquete de recursos tiene que estar seleccionado en el juego para cambiar algo. Puedes hacerlo desde Portal: abre el menú del paquete en su fila y elige **Seleccionar en el juego**. **Quitar la selección en el juego** lo deshace. La elección se escribe en las opciones del propio juego, así que aparece cuando la instancia se ha jugado al menos una vez.
+Un paquete de recursos tiene que estar seleccionado en el juego para cambiar algo. Puedes hacerlo desde Portal: abre el menú del paquete en su fila y elige **Seleccionar en el juego**. **Quitar la selección en el juego** lo deshace. La elección se escribe en las opciones del propio juego, así que esta opción aparece cuando ya jugaste la instancia al menos una vez.
 
 Cada fila tiene además un interruptor, igual que los mods. Un paquete desactivado se queda en la instancia, pero el juego no lo ve.
 
 ## Dónde están los archivos
 
-Los paquetes de recursos están en la carpeta `resourcepacks` de la instancia y los paquetes de shaders, en su carpeta `shaderpacks`. **Mostrar archivo en la carpeta**, en el menú de una fila, abre la correcta.
+Los paquetes de recursos están en la carpeta `resourcepacks` de la instancia y los paquetes de shaders, en su carpeta `shaderpacks`. **Mostrar archivo en la carpeta**, en el menú de una fila, abre la que corresponde.
 
 Portal guarda en el disco una sola copia de cada paquete, aunque lo usen muchas instancias. Consulta [Espacio en disco](/help/disk-space).
 
 ## Los mismos paquetes en todas partes
 
-La [sincronización](/help/sync-options) puede copiar entre instancias el orden de los paquetes de recursos y tus ajustes de shaders. Un [pack compartido](/help/share-a-pack) lleva sus paquetes de recursos a todos los que están en él.
+La [sincronización](/help/sync-options) puede copiar entre instancias el orden de los paquetes de recursos y tus ajustes de shaders. Un [pack compartido](/help/share-a-pack) lleva sus paquetes de recursos a todos sus miembros.
