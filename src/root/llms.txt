@@ -66,6 +66,7 @@ The text of every page on this site, in one file: https://portallauncher.com/llm
 {{/config.sharedWorlds}}{{/accounts}}- [Play Minecraft modpacks with friends](https://portallauncher.com/play-modpacks-with-friends)
 - [Every feature](https://portallauncher.com/features)
 - [How to install Minecraft modpacks](https://portallauncher.com/install-minecraft-modpacks)
+- [Ten popular modpacks and how to install each: All the Mods 10, Cobblemon, Fabulously Optimized, Better MC, Prominence II, RLCraft, Vault Hunters, DawnCraft, SkyFactory 4 and The Pixelmon Modpack](https://portallauncher.com/minecraft-modpacks)
 - [How to install mods in Minecraft Java](https://portallauncher.com/install-minecraft-mods)
 - [How to update Minecraft mods without breaking a pack](https://portallauncher.com/update-minecraft-mods)
 - [Which mod is crashing Minecraft, with a crash log reader that runs in the browser](https://portallauncher.com/fix-minecraft-modpack-crash)

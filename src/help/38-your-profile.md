@@ -8,7 +8,7 @@ Click your face at the bottom of the sidebar, then your name, to see your profil
 
 To look somebody up, open the search and type their Minecraft name. Everybody with a Minecraft account can be found, also when they never used Portal: you see their skin and cape, and can ask to be friends or follow them. You also see the names, skins and capes they had before, as far as Portal knows them. From the first time somebody looks a player up, Portal checks that player again by itself, up to twice a day, and saves each change. Everyone can see them, but people on Portal can hide any name or skin of their own. On this website, your own profile is on [your account page](/account).
 
-A profile has up to four tabs: **Overview**, **Wardrobe** with their skins and capes, **Played** with their packs and first times, and **Reviews**. Empty tabs aren't shown. On this website, the hours and first times have a tab of their own, **Statistics**.
+A profile has up to four tabs: **Overview**, **Wardrobe** with their skins and capes, **Played** with their packs, and **Reviews**. Empty tabs aren't shown. On this website, the hours have a tab of their own, **Statistics**.
 
 To send somebody your profile, open the menu beside its buttons and copy the link. Whoever opens it signs in first, and sees only what you show them. On this website, press **Share**.
 
@@ -104,7 +104,7 @@ Every profile shows how many followers somebody has, even one you can't see. It 
 
 ## Compare
 
-Press **Compare** on a friend's profile. You see the statistics you both show side by side: hours, blocks, distances, monsters, first times and more. Point at one to see it larger.
+Press **Compare** on a friend's profile. You see the statistics you both show side by side: hours, blocks, distances, monsters and more. Point at one to see it larger.
 
 - **For every hour** makes it fair when one of you has played much longer. It goes by the hours in your own worlds, because servers keep their numbers to themselves.
 - If you both play the same pack, pick it at the top to compare only that pack.

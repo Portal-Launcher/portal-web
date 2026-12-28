@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { key, payload } from "../tools/indexnow.mjs";
+import { days, fresh, key, payload } from "../tools/indexnow.mjs";
 
 const source = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8").replace(/\r/g, "");
 
@@ -53,6 +53,27 @@ test("IndexNow is sent the host, the key, where the key is, and the pages", () =
   });
   const recent = payload(xml, { origin: "https://portallauncher.com", key: "k", since: "2026-12-01" });
   assert.deepEqual(recent.urlList, ["https://portallauncher.com/"]);
+});
+
+test("after a deploy, IndexNow is told only about pages whose day of last change is new to it", () => {
+  const xml = `<urlset>
+  <url><loc>https://portallauncher.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://portallauncher.com/faq</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://portallauncher.com/install-rlcraft</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://portallauncher.com/help</loc></url>
+</urlset>`;
+  // what was sent is kept, so the same page on the same day is not sent twice
+  const sent = days(xml);
+  assert.deepEqual(sent["https://portallauncher.com/faq"], "2026-12-20");
+  assert.deepEqual(fresh(xml, sent), []);
+  // a page that changed again, or a new one, is sent; the rest are not
+  const later = xml
+    .replace("faq</loc><lastmod>2026-12-20", "faq</loc><lastmod>2026-12-29")
+    .replace("</urlset>", "<url><loc>https://portallauncher.com/install-dawncraft</loc><lastmod>2026-12-29</lastmod></url></urlset>");
+  assert.deepEqual(fresh(later, sent), ["https://portallauncher.com/faq", "https://portallauncher.com/install-dawncraft"]);
+  // and only those go in what is sent
+  const body = payload(later, { origin: "https://portallauncher.com", key: "k", only: fresh(later, sent) });
+  assert.deepEqual(body.urlList, ["https://portallauncher.com/faq", "https://portallauncher.com/install-dawncraft"]);
 });
 
 const dist = new URL("../dist/", import.meta.url),

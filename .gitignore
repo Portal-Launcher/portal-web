@@ -19,3 +19,5 @@ desktop.ini
 
 # the pictures being taken (tools/capture)
 .capture/
+# what IndexNow was last told (tools/indexnow.mjs --live)
+.indexnow

@@ -1,4 +1,5 @@
-// Badges, for the admin page: who has which, and giving one or removing it. Used by Profiles and by one person's page.
+// Badges, for the admin page: who has which, which of them show, and giving one or removing it. Used by Profiles, by the lists
+// of People and by one person's page.
 // The staff badge comes with being on the team, and only an owner gives it to anybody else.
 // The service says of each how it is had: "hand", from here alone; "rule", also with an account from before a day;
 // "checked", when they ask and Modrinth says they made something; "day", for opening Portal on one day.
@@ -13,7 +14,7 @@ export const nameOf = (id) => (badgeOf(id).known ? badgeOf(id).name : id);
 
 const howOf = (all, id) => all.badges.find((b) => b.id === id)?.how ?? "hand";
 
-export function badges({ call, changed }) {
+export function badges({ call, changed, known }) {
   let got = null;
   // null when the service has no badges yet
   const read = () =>
@@ -39,9 +40,21 @@ export function badges({ call, changed }) {
       : { has: false, how: "" };
   };
   const of = (all, u) => (all ? all.badges.filter((b) => standing(all, b.id, u).has).map((b) => ({ id: b.id })) : []);
+  /**
+   * What shows beside a name: the badges they chose to show, and the staff one, as players see them. Which those are is the
+   * service's to say; one that doesn't say it yet leaves all they have.
+   */
+  const shown = (all, u) => u.badges ?? of(all, u);
 
   async function put(method, id, u) {
     await call(`/admin/badges/${id}/people/${u.id}`, { method });
+    // one that is removed no longer shows, and the staff one shows at once; any other waits until they put it on
+    const p = known.get(u.id);
+    if (p?.badges) {
+      const rest = p.badges.filter((b) => b.id !== id);
+      if (method === "DELETE") p.badges = rest;
+      else if (id === "staff") p.badges = [{ id }, ...rest];
+    }
     changed("log");
     await read();
   }
@@ -92,5 +105,5 @@ export function badges({ call, changed }) {
     await put("DELETE", badge.id, u);
     return true;
   }
-  return { book, of, standing, give, take };
+  return { book, shown, standing, give, take };
 }

@@ -1,0 +1,42 @@
+name: IndexNow
+
+# For each commit to main: once Vercel has put it on the live site, tell Bing and the other IndexNow engines which
+# pages changed. Only pages whose day of last change is new since IndexNow last took them are sent, never the whole
+# sitemap. A refusal is a warning in this log, and those pages are sent again after the next deploy. The deploy
+# itself never waits for this.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # what IndexNow was told last time
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - id: send
+        run: node tools/indexnow.mjs --live
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.send.outputs.saved == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
