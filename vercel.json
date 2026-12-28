@@ -137,7 +137,7 @@
       "permanent": false
     },
     {
-      "source": "/es/:page(fix-minecraft-modpack-crash|status)",
+      "source": "/es/:page(fix-minecraft-modpack-crash|install-all-the-mods-10|install-better-mc|install-cobblemon-modpack|install-dawncraft|install-fabulously-optimized|install-pixelmon-modpack|install-prominence-2|install-rlcraft|install-skyfactory-4|install-vault-hunters|minecraft-modpacks|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -222,7 +222,7 @@
       "permanent": false
     },
     {
-      "source": "/pt-br/:page(fix-minecraft-modpack-crash|status)",
+      "source": "/pt-br/:page(fix-minecraft-modpack-crash|install-all-the-mods-10|install-better-mc|install-cobblemon-modpack|install-dawncraft|install-fabulously-optimized|install-pixelmon-modpack|install-prominence-2|install-rlcraft|install-skyfactory-4|install-vault-hunters|minecraft-modpacks|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -307,7 +307,7 @@
       "permanent": false
     },
     {
-      "source": "/fr/:page(fix-minecraft-modpack-crash|status)",
+      "source": "/fr/:page(fix-minecraft-modpack-crash|install-all-the-mods-10|install-better-mc|install-cobblemon-modpack|install-dawncraft|install-fabulously-optimized|install-pixelmon-modpack|install-prominence-2|install-rlcraft|install-skyfactory-4|install-vault-hunters|minecraft-modpacks|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -392,7 +392,7 @@
       "permanent": false
     },
     {
-      "source": "/de/:page(fix-minecraft-modpack-crash|status)",
+      "source": "/de/:page(fix-minecraft-modpack-crash|install-all-the-mods-10|install-better-mc|install-cobblemon-modpack|install-dawncraft|install-fabulously-optimized|install-pixelmon-modpack|install-prominence-2|install-rlcraft|install-skyfactory-4|install-vault-hunters|minecraft-modpacks|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -477,7 +477,7 @@
       "permanent": false
     },
     {
-      "source": "/ru/:page(fix-minecraft-modpack-crash|status)",
+      "source": "/ru/:page(fix-minecraft-modpack-crash|install-all-the-mods-10|install-better-mc|install-cobblemon-modpack|install-dawncraft|install-fabulously-optimized|install-pixelmon-modpack|install-prominence-2|install-rlcraft|install-skyfactory-4|install-vault-hunters|minecraft-modpacks|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -562,7 +562,7 @@
       "permanent": false
     },
     {
-      "source": "/zh-cn/:page(fix-minecraft-modpack-crash|status)",
+      "source": "/zh-cn/:page(fix-minecraft-modpack-crash|install-all-the-mods-10|install-better-mc|install-cobblemon-modpack|install-dawncraft|install-fabulously-optimized|install-pixelmon-modpack|install-prominence-2|install-rlcraft|install-skyfactory-4|install-vault-hunters|minecraft-modpacks|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -647,7 +647,7 @@
       "permanent": false
     },
     {
-      "source": "/ja/:page(fix-minecraft-modpack-crash|status)",
+      "source": "/ja/:page(fix-minecraft-modpack-crash|install-all-the-mods-10|install-better-mc|install-cobblemon-modpack|install-dawncraft|install-fabulously-optimized|install-pixelmon-modpack|install-prominence-2|install-rlcraft|install-skyfactory-4|install-vault-hunters|minecraft-modpacks|status)",
       "destination": "/:page",
       "permanent": false
     },
@@ -732,7 +732,7 @@
       "permanent": false
     },
     {
-      "source": "/ko/:page(fix-minecraft-modpack-crash|status)",
+      "source": "/ko/:page(fix-minecraft-modpack-crash|install-all-the-mods-10|install-better-mc|install-cobblemon-modpack|install-dawncraft|install-fabulously-optimized|install-pixelmon-modpack|install-prominence-2|install-rlcraft|install-skyfactory-4|install-vault-hunters|minecraft-modpacks|status)",
       "destination": "/:page",
       "permanent": false
     }

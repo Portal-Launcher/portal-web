@@ -1340,7 +1340,10 @@ export async function run() {
         .filter((s) => guides[s].group === name)
         .sort((a, b) => (guides[a].order ?? 50) - (guides[b].order ?? 50))
         .map((s, i) =>
-          guideCard(s, name === "choose" || name === "versus" ? "grow" : name === "together" && i === 0 ? "gcard gcard--lead" : "gcard"),
+          guideCard(
+            s,
+            ["choose", "versus", "packs"].includes(name) ? "grow" : name === "together" && i === 0 ? "gcard gcard--lead" : "gcard",
+          ),
         )
         .join("");
     bases[L.code].guides = Object.fromEntries(
