@@ -17,7 +17,7 @@ Une sauvegarde est un simple zip du monde : elle peut donc être importée part
 
 ## Sauvegarder avant chaque lancement
 
-Portal peut le faire pour vous. C’est désactivé tant que vous ne l’activez pas, pour chaque instance qui doit en profiter.
+Portal peut le faire pour vous. C’est désactivé par défaut : activez-le dans chaque instance qui doit en profiter.
 
 1. Ouvrez l’instance et allez dans son onglet **Paramètres**.
 2. Sous **Sauvegardes des mondes**, activez **Sauvegarder les mondes avant chaque lancement**.
@@ -28,18 +28,18 @@ Seuls les mondes qui ont changé depuis leur dernière sauvegarde sont copiés. 
 ## Revenir à une sauvegarde
 
 1. Ouvrez le menu du monde sur sa carte et choisissez **Restaurer une sauvegarde**.
-2. Choisissez le moment où revenir.
+2. Choisissez le moment auquel revenir.
 3. Appuyez sur **Restaurer**.
 
 Le monde tel qu’il est maintenant est d’abord enregistré comme une nouvelle sauvegarde : la restauration peut donc elle-même être annulée.
 
 ## Jouer à un monde tout de suite
 
-**Jouer** sur la carte d’un monde lance le jeu et ouvre ce monde, sans passer par l’écran titre. Entrer directement dans un monde demande une version de Minecraft assez récente pour accepter la demande. Dans une version plus ancienne, ouvrez le monde depuis le menu du jeu.
+**Jouer** sur la carte d’un monde lance le jeu et ouvre ce monde, sans passer par l’écran titre. Entrer directement dans un monde demande une version de Minecraft assez récente pour le permettre. Dans une version plus ancienne, ouvrez le monde depuis le menu du jeu.
 
 Pour qu’une instance ouvre toujours le même monde, allez dans son onglet **Paramètres** et réglez **Au démarrage du jeu** sur **Un monde**. Ce choix n’est proposé que si le Minecraft de l’instance le permet.
 
-## Faire entrer un monde
+## Importer un monde
 
 Appuyez sur **Importer un monde** et choisissez un `.zip`, ou déposez un dossier de monde ou un `.zip` n’importe où dans l’onglet Mondes.
 
@@ -53,7 +53,7 @@ Ouvrez le menu du monde et choisissez **Copier vers une autre instance**. L’or
 
 Choisissez **Supprimer** dans le menu du monde. Le monde n’est pas jeté : il est déplacé dans les sauvegardes de l’instance, et Portal propose **Annuler**. Plus tard, le bouton **Supprimés** de l’onglet Mondes liste les mondes que vous avez supprimés, avec un **Restaurer** pour chacun.
 
-Un monde ne peut pas être supprimé tant que le jeu l’a ouvert.
+Un monde ne peut pas être supprimé tant qu’il est ouvert dans le jeu.
 
 ## Où sont les fichiers
 

@@ -2,12 +2,12 @@ source: 8b48eaee
 title: Mover suas instâncias e dados
 seo: Mover os dados do Portal Launcher para outro disco
 section: Do seu jeito
-description: Guarde instâncias em outro disco, descubra onde o Portal guarda tudo e rode o Portal com os dados ao lado dele.
+description: Guarde instâncias em outro disco, descubra onde o Portal guarda tudo e use o Portal com os dados na mesma pasta que ele.
 keywords: mover instâncias, outro disco, outro hd, disco d, segundo disco, hd externo, pendrive, usb, pasta de instâncias, pasta de dados, appdata, onde ficam meus arquivos, portátil, portable, portable.txt, mudar local, disco c cheio, onedrive
 ---
 O Portal guarda dois tipos de coisa: o launcher em si e os seus dados. Os seus dados são as suas instâncias, com os mundos e mods delas, e as suas configurações e contas.
 
-| O quê | Onde fica no começo |
+| O quê | Onde fica por padrão |
 |---|---|
 | O launcher | `%LOCALAPPDATA%\Programs\PortalLauncher` |
 | Seus dados | `%APPDATA%\PortalLauncher` |
@@ -21,10 +21,10 @@ No Windows, cole um caminho na barra de endereço do Explorador de Arquivos para
 
 ## Guardar instâncias em outro disco
 
-As instâncias são a parte grande, e o Portal consegue lê-las de mais de um lugar.
+As instâncias são o que mais ocupa espaço, e o Portal consegue lê-las de mais de um lugar.
 
 1. Abra **Configurações**, depois **Pastas**.
-2. Ao lado de **Pastas de instâncias**, aperte **Adicionar pasta** e escolha uma pasta no outro disco.
+2. Ao lado de **Pastas de instâncias**, clique em **Adicionar pasta** e escolha uma pasta no outro disco.
 3. Na pasta nova, escolha **Tornar padrão**. A partir daí, as instâncias novas vão para lá.
 
 As instâncias que já estão numa pasta que você adiciona aparecem na sua biblioteca.
@@ -55,14 +55,14 @@ A mesma página define onde ficam mais algumas coisas:
 
 | Pasta | O que tem nela |
 |---|---|
-| **Pasta de mods** | Um lugar compartilhado para arquivos de mods. O Portal procura aqui quando um mod [precisa ser baixado à mão](/help/download-by-hand). |
+| **Pasta de mods** | Um lugar compartilhado para arquivos de mods. O Portal procura aqui quando um mod [precisa ser baixado manualmente](/help/download-by-hand). |
 | **Pasta de ícones** | Ícones de instâncias que você mesmo adiciona. |
 | **Pasta do Java** | As versões do Java que o Portal baixa. |
 | **Pasta de skins** | As skins do seu guarda-roupa. |
 
 Um caminho que não começa com uma letra de unidade (ou com `/` no Mac ou no Linux) fica dentro da pasta de dados do Portal.
 
-## Mover tudo, ou colocar o Portal num disco
+## Mover tudo ou levar o Portal num pendrive
 
 O Portal decide onde ficam os dados dele toda vez que abre. Ele usa a primeira destas opções que se aplica:
 
@@ -74,10 +74,10 @@ O Portal decide onde ficam os dados dele toda vez que abre. Ele usa a primeira d
 
 {{#release.dmg}}No Mac, só as duas primeiras valem. {{/release.dmg}}{{#release.appimage}}No Linux, o AppImage aceita `--dir` e a variável de ambiente do mesmo jeito: `PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`.{{/release.appimage}}
 
-Para usar o Portal a partir de um disco, [baixe o zip](/download), descompacte no disco e crie um arquivo vazio chamado `portable.txt` ao lado de `portallauncher.exe` antes da primeira abertura. Tudo o que o Portal gravar fica então nessa pasta.
+Para usar o Portal a partir de um pendrive ou disco externo, [baixe o zip](/download), descompacte nele e crie um arquivo vazio chamado `portable.txt` ao lado de `portallauncher.exe` antes da primeira abertura. A partir daí, tudo o que o Portal gravar fica nessa pasta.
 
 Para mover dados que você já tem, feche o Portal, copie o conteúdo de `%APPDATA%\PortalLauncher` para o lugar novo e abra o Portal de um dos jeitos acima. Guarde a pasta antiga até ver suas instâncias na nova.
 
 ## Antes de excluir qualquer coisa
 
-Seus mundos ficam dentro das suas instâncias. [Mundos e backups](/help/worlds-and-backups) diz onde, e [Atualizar ou remover o Portal](/help/update-or-remove) diz o que a desinstalação deixa para trás.
+Seus mundos ficam dentro das suas instâncias. [Mundos e backups](/help/worlds-and-backups) diz onde, e [Atualizar ou remover o Portal](/help/update-or-remove) diz o que continua no PC depois de desinstalar.

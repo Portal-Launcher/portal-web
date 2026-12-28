@@ -15,17 +15,17 @@ Um servidor que não responde aparece como **Offline**. Isso pode querer dizer q
 
 ## Adicionar um servidor
 
-Aperte **Adicionar servidor** e digite o **Endereço**. O **Nome** é opcional. Cada linha tem botões para editar ou remover o servidor depois.
+Clique em **Adicionar servidor** e digite o **Endereço**. O **Nome** é opcional. Cada linha tem botões para editar ou remover o servidor depois.
 
 ## Entrar
 
-Aperte **Entrar** na linha de um servidor. O jogo abre e se conecta, sem parar na tela de título.
+Clique em **Entrar** na linha de um servidor. O jogo abre e se conecta, sem parar na tela de título.
 
 **Entrar pelo endereço** faz o mesmo para um servidor que não está na sua lista, sem salvá-lo.
 
 ## Entrar sempre no mesmo servidor
 
-Para uma instância que existe por causa de um servidor só:
+Para uma instância feita só para um servidor:
 
 1. Abra a instância e vá até a aba **Configurações** dela.
 2. Em **Jogando**, defina **Quando o jogo inicia** como **Um servidor**.
@@ -35,7 +35,7 @@ A partir daí, **Jogar** vai direto para lá. A seta ao lado do botão **Jogar**
 
 ## Os mesmos mods do servidor
 
-Um servidor com mods normalmente exige que você tenha os mesmos mods, nas mesmas versões. Se quem cuida dele usa o Portal, um [pack compartilhado](/help/share-a-pack) deixa todo mundo igual sem ninguém precisar mandar arquivos.
+Um servidor com mods normalmente exige que você tenha os mesmos mods, nas mesmas versões. Se quem cuida dele usa o Portal, um [pack compartilhado](/help/share-a-pack) deixa todo mundo com os mesmos mods, sem ninguém precisar mandar arquivos.
 
 ## A mesma lista em todas as instâncias
 
@@ -43,4 +43,4 @@ A [sincronização](/help/sync-options) pode copiar a lista de servidores entre 
 
 ## Contas
 
-Os servidores comuns conferem se você tem o jogo, então você precisa estar com login na sua conta Microsoft. Uma conta offline não consegue entrar neles. Veja [Contas do Minecraft](/help/minecraft-accounts).
+Os servidores comuns conferem se você tem o jogo, então você precisa ter feito login com a sua conta Microsoft. Uma conta offline não consegue entrar neles. Veja [Contas do Minecraft](/help/minecraft-accounts).

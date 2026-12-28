@@ -25,14 +25,14 @@ Vous pouvez supprimer vos statistiques sans supprimer votre compte.
 1. Ouvrez [la page de votre compte](/account) et allez à **Vos données**.
 2. Appuyez sur **Supprimer mes statistiques**.
 
-Toutes les années recueillies jusqu’ici sont supprimées, avec les jours où vous avez joué et les sommes à partir desquelles les totaux ont été calculés, et c’est définitif. Pour que les nouvelles ne soient plus enregistrées non plus, désactivez **Statistiques de jeu** sous **Confidentialité**. Voir [Statistiques de jeu](/help/play-statistics).{{#release.asksHelp}}
+Toutes les années enregistrées jusqu’ici sont supprimées, avec les jours où vous avez joué et les sommes à partir desquelles les totaux ont été calculés, et c’est définitif. Pour que les nouvelles ne soient plus enregistrées non plus, désactivez **Statistiques de jeu** sous **Confidentialité**. Voir [Statistiques de jeu](/help/play-statistics).{{#release.asksHelp}}
 
 La suppression efface aussi ce que vous avez envoyé pour aider à améliorer Portal. Tant que cette option est encore activée, votre launcher renvoie peu après le type de PC que vous avez. Pour n’effacer que cela, désactivez **Aider à améliorer Portal** sur la page de votre compte : ce qui a été envoyé est supprimé immédiatement.{{/release.asksHelp}}
 
 ## Supprimer votre compte
 
 1. Sur la page de votre compte, sous **Supprimer le compte**, appuyez sur **Supprimer mon compte**.
-2. Lisez ce qui est indiqué. Saisissez votre nom Minecraft pour confirmer.
+2. Lisez ce qui est indiqué. Saisissez votre pseudo Minecraft pour confirmer.
 3. Appuyez encore une fois sur **Supprimer mon compte**.
 
 Cela supprime vos amis, votre profil, vos avis, vos collections, vos paramètres synchronisés et vos statistiques, partout, immédiatement. C’est définitif.
@@ -45,7 +45,7 @@ Cela supprime vos amis, votre profil, vos avis, vos collections, vos paramètres
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Les mondes dans votre Google Drive.** Ils y restent jusqu’à ce que vous les supprimiez. Avant de supprimer le compte, déconnectez Google Drive dans le launcher avec **Les supprimer et déconnecter**, sur chaque PC que vous avez connecté. Ou supprimez vous-même le dossier « Portal shared worlds » dans Google Drive, ce qui reste possible après.
 {{/config.googleDrive}}- **Votre compte Modrinth.** Les amis et les packs partagés sur Modrinth sont gardés par Modrinth. Dissocier Modrinth sur la page de votre compte fait oublier à Portal votre ID et votre nom Modrinth, et ne change rien sur Modrinth lui-même.
 
-## Des mesures plus légères
+## Des solutions moins radicales
 
 Vous n’avez peut-être rien à supprimer :
 

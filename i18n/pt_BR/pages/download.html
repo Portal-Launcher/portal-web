@@ -28,13 +28,13 @@ css: pages
 </div>
 <ol class="dl__steps">
 <li class="on-win"><strong>Abra o arquivo.</strong> O Portal é instalado só para você. Se faltar no seu PC o runtime do Visual C++ da Microsoft, o instalador o baixa, e essa parte pode pedir permissão de administrador.</li>
-{{^config.signed}}<li class="on-win"><strong>O Windows pode avisar você.</strong> Aperte <em>Mais informações</em>, depois <em>Executar assim mesmo</em>. Isso acontece porque o instalador ainda não tem assinatura de código. <a class="link" href="/help/check-your-download">Confira você mesmo</a></li>{{/config.signed}}
-{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Estatísticas de jogo.</strong> Com uma conta do Portal, o launcher guarda estatísticas de jogo para o seu perfil. O instalador avisa isso, e em Opções está a chave para desligá-las. <a class="link" href="/privacy#statistics">O que fica guardado</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{^config.signed}}<li class="on-win"><strong>O Windows pode avisar você.</strong> Clique em <em>Mais informações</em>, depois <em>Executar assim mesmo</em>. Isso acontece porque o instalador ainda não tem assinatura de código. <a class="link" href="/help/check-your-download">Confira você mesmo</a></li>{{/config.signed}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Estatísticas de jogo.</strong> Com uma conta do Portal, o launcher guarda estatísticas de jogo para o seu perfil. O instalador avisa isso, e você pode desligá-las em Opções. <a class="link" href="/privacy#statistics">O que fica guardado</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>Abra a imagem de disco.</strong> Arraste o <em>Portal Launcher</em> para <em>Aplicativos</em>.</li>
-<li class="on-mac"><strong>O macOS pergunta na primeira vez.</strong> O Portal ainda não é notarizado pela Apple, então o macOS diz que não consegue verificá-lo. Aperte <em>Concluído</em>, abra os <em>Ajustes do Sistema</em>, depois <em>Privacidade e Segurança</em>, e aperte <em>Abrir Mesmo Assim</em> ao lado do Portal Launcher. No macOS 13 e 14, em vez disso, clique no app com a tecla Control apertada e escolha <em>Abrir</em>. <a class="link" href="/help/install#on-a-mac">Passo a passo</a></li>{{/release.dmg}}
-{{#release.appimage}}<li class="on-linux"><strong>Deixe ele rodar.</strong> No seu gerenciador de arquivos, abra as <em>Propriedades</em> do arquivo e permita que ele seja executado como programa, ou rode <code>chmod +x {{release.appimage.name}}</code>.</li>
+<li class="on-mac"><strong>O macOS pergunta na primeira vez.</strong> O Portal ainda não é notarizado pela Apple, então o macOS diz que não consegue verificá-lo. Clique em <em>Concluído</em>, abra os <em>Ajustes do Sistema</em>, depois <em>Privacidade e Segurança</em>, e clique em <em>Abrir Mesmo Assim</em> ao lado do Portal Launcher. No macOS 13 e 14, em vez disso, clique no app com a tecla Control apertada e escolha <em>Abrir</em>. <a class="link" href="/help/install#on-a-mac">Passo a passo</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="on-linux"><strong>Permita que ele rode.</strong> No seu gerenciador de arquivos, abra as <em>Propriedades</em> do arquivo e permita que ele seja executado como programa, ou rode <code>chmod +x {{release.appimage.name}}</code>.</li>
 <li class="on-linux"><strong>Abra.</strong> Não há nada para instalar: o Portal se adiciona ao seu menu de aplicativos e se mantém atualizado no mesmo arquivo. <a class="link" href="/help/install#on-linux">Passo a passo</a></li>{{/release.appimage}}
-<li><strong>Faça login no Minecraft.</strong> Na própria página da Microsoft. Depois, o Portal oferece trazer suas instâncias de outros launchers.</li>
+<li><strong>Faça login no Minecraft.</strong> Na própria página da Microsoft. Depois, o Portal se oferece para trazer suas instâncias de outros launchers.</li>
 <li><strong>Entre no Discord.</strong> O <a class="link" href="{{config.discord}}" rel="noopener">Discord do Portal</a> é onde tirar dúvidas e encontrar gente para jogar.</li>
 </ol>
 </div>
@@ -43,7 +43,7 @@ css: pages
 <section class="panel dl__card">
 <h2>Outras formas de baixar</h2>
 <ul class="dl__files">
-<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Instalador completo</strong><span>Tudo num só arquivo, então ele instala sem precisar baixar o Portal no caminho. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
+<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Instalador completo</strong><span>Tudo num só arquivo, sem precisar baixar o Portal durante a instalação. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
 {{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Arquivo zip</strong><span>Descompacte em qualquer lugar e rode o portallauncher.exe. Suas instâncias continuam na sua pasta de usuário. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
 <li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Para Windows</strong><span>O instalador, para Windows 10 e 11. Ele baixa o Portal mais recente durante a instalação.</span></span>{{icon download}}</a></li>
 {{#release.dmg}}<li class="not-mac"><a href="{{release.dmg.url}}">{{icon apple}}<span><strong>Para Mac</strong><span>Uma imagem de disco para macOS 13 ou mais novo, Apple silicon e Intel. {{release.dmgSize}}.</span></span>{{icon download}}</a></li>{{/release.dmg}}
@@ -56,28 +56,28 @@ css: pages
 <div class="dl__stack"><section class="panel dl__card">
 <h2>Confira o arquivo</h2>
 <p class="muted">Cada versão é gerada em público, a partir de um código que você pode ler. <a class="link" href="/help/check-your-download">Confira seu download, passo a passo</a></p>
-<details class="dl__sums"><summary>Somas SHA-256{{icon chevron-down}}</summary>
+<details class="dl__sums"><summary>Checksums SHA-256{{icon chevron-down}}</summary>
 <p><code>{{config.installer.name}}</code></p><p class="dl__hash"><code>{{release.webSum}}</code></p>
 <p><code>{{release.setup.name}}</code></p><p class="dl__hash"><code>{{release.sum}}</code></p>
 {{#release.dmg}}<p><code>{{release.dmg.name}}</code></p><p class="dl__hash"><code>{{release.dmgSum}}</code></p>
 {{/release.dmg}}{{#release.appimage}}<p><code>{{release.appimage.name}}</code></p><p class="dl__hash"><code>{{release.appimageSum}}</code></p>
 {{/release.appimage}}</details>
-{{#config.signPath}}<p class="muted">Assinatura de código gratuita fornecida pela <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado da <a class="link" href="https://signpath.org">SignPath Foundation</a>. Quais arquivos são assinados, e quem aprova cada versão, está na <a class="link" href="/code-signing">Política de assinatura de código</a>.</p>{{/config.signPath}}
+{{#config.signPath}}<p class="muted">Assinatura de código gratuita fornecida pela <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado da <a class="link" href="https://signpath.org">SignPath Foundation</a>. Quais arquivos são assinados e quem aprova cada versão: está tudo na <a class="link" href="/code-signing">Política de assinatura de código</a>.</p>{{/config.signPath}}
 </section>
 {{#os.every}}<section class="panel dl__card">
 <h2>Windows, Mac e Linux</h2>
 <p class="muted">O Portal é o mesmo nos três, e amigos em qualquer um deles podem compartilhar um pack e entrar no jogo uns dos outros. Suas instâncias ficam no computador onde estão: para levar uma junto, exporte e abra no outro.</p>
 <ul class="dl__files dl__files--after">
 <li><a href="/features">{{icon star}}<span><strong>O que o Portal faz</strong><span>Todos os recursos numa só página, com imagens.</span></span>{{icon arrow-right}}</a></li>
-<li><a href="/requirements">{{icon hard-drive}}<span><strong>Do que você precisa</strong><span>Cada sistema, o Java e quanto espaço.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>Do que você precisa</strong><span>Cada sistema, o Java e o espaço em disco.</span></span>{{icon arrow-right}}</a></li>
 <li><a href="/help/update-or-remove">{{icon refresh-cw}}<span><strong>Atualizações</strong><span>Como o Portal se mantém atualizado em cada sistema.</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>{{/os.every}}{{^os.every}}<section class="panel dl__card">
 <h2>Mac e Linux</h2>
-<p class="muted">{{#os.windowsOnly}}O Portal é só para Windows por enquanto, e o macOS e o Linux vão voltar.{{/os.windowsOnly}}{{#os.mac}}O Portal já saiu para Windows e macOS, e o Linux vai voltar.{{/os.mac}}{{#os.linux}}O Portal já saiu para Windows e Linux, e o macOS vai voltar.{{/os.linux}} Até lá, o <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, a partir do qual o Portal foi feito, roda nos dois, e os packs compartilhados pelo Portal abrem no <a class="link" href="https://modrinth.com/app">Modrinth App</a>, então amigos em outros sistemas ainda podem jogar com você.</p>
+<p class="muted">{{#os.windowsOnly}}O Portal é só para Windows por enquanto, e o macOS e o Linux vão voltar.{{/os.windowsOnly}}{{#os.mac}}O Portal já saiu para Windows e macOS, e o Linux vai voltar.{{/os.mac}}{{#os.linux}}O Portal já saiu para Windows e Linux, e o macOS vai voltar.{{/os.linux}} Até lá, o <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, em que o Portal se baseia, roda nos dois, e os packs compartilhados pelo Portal abrem no <a class="link" href="https://modrinth.com/app">Modrinth App</a>, então amigos em outros sistemas ainda podem jogar com você.</p>
 <ul class="dl__files dl__files--after">
 <li><a href="/help/not-on-windows">{{icon laptop}}<span><strong>Sem Windows</strong><span>O que funciona hoje, e como jogar junto.</span></span>{{icon arrow-right}}</a></li>
-<li><a href="/requirements">{{icon hard-drive}}<span><strong>Do que você precisa</strong><span>Windows, Java e quanto espaço.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>Do que você precisa</strong><span>Windows, Java e espaço em disco.</span></span>{{icon arrow-right}}</a></li>
 </ul>
 </section>{{/os.every}}
 </div></div>

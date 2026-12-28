@@ -21,7 +21,7 @@ Vous n’avez pas besoin de les demander. C’est l’équipe de Portal qui les 
 
 | Badge | Nom | À quoi il correspond | Comment l’obtenir |
 | --- | --- | --- | --- |
-| ![Faire tourner le badge Contributeur](badge:maker) | Contributeur | A apporté du code, des visuels ou des textes à Portal. | Créez quelque chose qui devient une partie de Portal. Son code est [ouvert à tout le monde](https://github.com/Portal-Launcher/PortalLauncher). |
+| ![Faire tourner le badge Contributeur](badge:maker) | Contributeur | A apporté du code, des visuels ou des textes à Portal. | Créez quelque chose qui est intégré à Portal. Son code est [ouvert à tout le monde](https://github.com/Portal-Launcher/PortalLauncher). |
 | ![Faire tourner le badge Chasseur de bugs](badge:bugs) | Chasseur de bugs | A trouvé un bug et aidé à le corriger. | Signalez un bug et aidez à le corriger. [En signaler un](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![Faire tourner le badge Testeur](badge:tester) | Testeur | Teste les versions anticipées de Portal. | Aidez à tester Portal. Avec ce badge, vous pouvez choisir des [versions anticipées](/help/beta-channel) dans les Paramètres. |
 | ![Faire tourner le badge Curateur](badge:guide) | Curateur | Crée des collections pour Découvrir. | L’équipe de Portal choisit qui le reçoit. Avec ce badge, vous pouvez [créer des collections](/help/discover#make-collections). |
@@ -40,10 +40,10 @@ Si quelqu’un dit faire partie de l’équipe de Portal et n’a pas ce badge, 
 
 Ouvrez votre profil et appuyez sur **Badges**. Vous pouvez en afficher cinq, dans l’ordre qui vous plaît, et les faire glisser pour le changer. Le badge de l’équipe s’ajoute à ces cinq.
 
-La même fenêtre liste tous les badges qui existent, avec la façon de les obtenir. Quand vous en recevez un nouveau, Portal vous le dit à vous et à personne d’autre. Il apparaît sur votre profil une fois que vous l’y avez mis.
+La même fenêtre liste tous les badges qui existent, avec la façon de les obtenir. Quand vous en recevez un nouveau, Portal ne le dit qu’à vous. Il apparaît sur votre profil une fois que vous l’y avez mis.
 
 Tout le monde peut voir les badges que vous choisissez d’afficher, même si le reste de votre profil est privé. Si vous ne voulez pas qu’un badge soit vu, retirez-le de votre profil.
 
 ## Perdre un badge
 
-Un badge donné par erreur est retiré. Si vous supprimez votre compte Portal, vos badges disparaissent avec lui. **Soutien de la première heure** dépend de la date de création de votre compte : un nouveau compte ne le recevra peut-être plus.
+Un badge donné par erreur est retiré. Si vous supprimez votre compte Portal, vos badges disparaissent avec lui. **Soutien de la première heure** dépend de la date de création de votre compte : un nouveau compte ne le recevra peut-être plus.

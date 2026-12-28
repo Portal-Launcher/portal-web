@@ -11,25 +11,25 @@ keywords: lista de amigos, adicionar amigo, solicitação de amizade, online, pr
 
 ## Ligar
 
-Os amigos vêm com a sua [conta do Portal](/help/portal-account), que é a sua conta do Minecraft. Não há um segundo cadastro nem senha. Na primeira vez, aperte **Ligar** na página Amigos.
+Os amigos vêm com a sua [conta do Portal](/help/portal-account), que é a sua conta do Minecraft. Não há um segundo cadastro nem senha. Na primeira vez, clique em **Ligar** na página Amigos.
 
 Para sair da conta, use a mesma página, ou **Configurações**, depois **Conta**.
 
 ## Adicionar alguém
 
-Aperte **Adicionar amigo** e digite o nome da pessoa no Minecraft. Se ela ainda não usa o Portal, a solicitação fica esperando por ela. As pessoas que você encontrou no seu jogo aparecem em **Jogaram com você recentemente**.
+Clique em **Adicionar amigo** e digite o nome da pessoa no Minecraft. Se ela ainda não usa o Portal, a solicitação fica esperando por ela. As pessoas que você encontrou no seu jogo aparecem em **Jogaram com você recentemente**.
 
-## Entrar com um amigo
+## Entrar no mundo de um amigo
 
-Um amigo que está jogando vem primeiro na lista, com o pack em que ele está. Se ele abriu o mundo dele para amigos, o botão ao lado diz uma destas coisas:
+Quem está jogando vem primeiro na lista, com o pack em que está. Se o seu amigo abriu o mundo dele para amigos, o botão ao lado diz uma destas coisas:
 
 | Botão | O que acontece |
 |---|---|
 | **Entrar** | O Portal abre o pack e leva você para o mundo dele. |
 | **Pedir para entrar** | Seu amigo recebe um pedido, e você entra quando ele disser sim. |
-| **Instalar e entrar** | Você ainda não tem o pack. O Portal primeiro o baixa do site de onde ele veio. |
+| **Instalar e entrar** | Você ainda não tem o pack. Antes, o Portal o baixa do site de onde ele veio. |
 
-[Como funciona entrar, e quem pode entrar](/help/portal-friends)
+[Como isso funciona e quem pode entrar](/help/portal-friends)
 
 ## Convidar alguém
 
@@ -45,8 +45,8 @@ Os packs que você compartilha, e aqueles de que você é membro, ficam na mesma
 
 ## Amigos do Modrinth
 
-Conecte o Modrinth e os seus amigos de lá aparecem em **Do Modrinth**. Eles entram sozinhos para os seus amigos daqui assim que fizerem login no Portal. Seus amigos do Modrinth podem ver quando o Portal está aberto e o nome da instância que você está jogando. Para esconder o nome, desligue **O que estou jogando** em **Configurações**, em **Compartilhamento e privacidade**. Para não ser visto lá de jeito nenhum, saia da conta do Modrinth.
+Conecte o Modrinth e os seus amigos de lá aparecem em **Do Modrinth**. Eles viram seus amigos aqui automaticamente assim que fizerem login no Portal. Seus amigos do Modrinth podem ver quando o Portal está aberto e o nome da instância que você está jogando. Para esconder o nome, desligue **O que estou jogando** em **Configurações**, em **Compartilhamento e privacidade**. Para não ser visto lá de jeito nenhum, saia da conta do Modrinth.
 {{/accounts}}{{^accounts}}A página **Amigos** mostra as pessoas de quem você é amigo no Modrinth, seus packs compartilhados e os convites esperando por você.
 
-Aperte **Fazer login com o Modrinth** na página Amigos. A página de login abre no seu navegador. Depois aperte **Adicionar amigo** e adicione alguém pelo nome no Modrinth.
+Clique em **Fazer login com o Modrinth** na página Amigos. A página de login abre no seu navegador. Depois clique em **Adicionar amigo** e adicione alguém pelo nome no Modrinth.
 {{/accounts}}

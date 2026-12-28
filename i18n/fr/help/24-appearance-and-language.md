@@ -19,7 +19,7 @@ L’apparence de Portal se règle dans **Paramètres**, sous **Apparence**. Tout
 
 ## Couleur d’accentuation
 
-La **Couleur d’accentuation** est celle du bouton principal, de ce qui est sélectionné et du contour de focus. Vous avez le choix entre sept : Violet Portal, Cerisier, Cuivre, Pierre lumineuse, Prismarine, Diamant et Lapis-lazuli. Le bouton au bout de la rangée permet de prendre une couleur à vous.
+La **Couleur d’accentuation** est celle du bouton principal, de ce qui est sélectionné et du contour de focus. Sept sont proposées : Violet Portal, Cerisier, Cuivre, Pierre lumineuse, Prismarine, Diamant et Lapis-lazuli. Le bouton au bout de la rangée permet de prendre une couleur à vous.
 
 ## Taille
 
@@ -29,7 +29,7 @@ La **Couleur d’accentuation** est celle du bouton principal, de ce qui est sé
 
 | Réglage | Ce qu’il fait |
 |---|---|
-| **Utiliser la barre de titre de Windows** | Désactivé, la barre du haut de Portal sert de barre de titre et a ses propres boutons de fenêtre. Activé, Windows dessine sa barre de titre habituelle au-dessus, ce qu’attendent certains outils de fenêtres et certains thèmes. |
+| **Utiliser la barre de titre de Windows** | Désactivé, la barre du haut de Portal sert de barre de titre et a ses propres boutons de fenêtre. Activé, Windows dessine sa barre de titre habituelle au-dessus, ce qu’attendent certains outils de gestion de fenêtres et certains thèmes. |
 | **Réduire les animations** | Les éléments apparaissent sur place au lieu de glisser et de s’estomper. Plus reposant pour les yeux, et pour les puces graphiques lentes. |
 | **Afficher les instances en** | **Grille** affiche des cartes avec une illustration, **Compact** fait tenir une grande bibliothèque sur un seul écran, et **Liste** a une colonne par information. |
 | **Démarrer avec la barre latérale repliée** | La barre latérale n’affiche que des icônes jusqu’à ce que vous l’ouvriez. **Ctrl B** la replie à tout moment. |

@@ -9,9 +9,9 @@ Minecraft tourne sur Java, et on indique à Java combien de mémoire le jeu peut
 
 ## Combien de mémoire donner
 
-Au premier démarrage, Portal règle la mémoire selon ce que votre PC possède. Il reste sous les trois quarts de la mémoire du PC et ne descend jamais sous 1 Go.
+Au premier démarrage, Portal règle la mémoire en fonction de votre PC. Il reste sous les trois quarts de la mémoire du PC et ne descend jamais sous 1 Go.
 
-Plus n’est pas toujours mieux. Le réglage lui-même le dit : les gros modpacks ont besoin de plus, et donner au jeu bien plus que ce dont il a besoin ne le rend pas plus rapide.
+En donner plus n’est pas toujours mieux. Le réglage lui-même le dit : les gros modpacks ont besoin de plus, et donner au jeu bien plus que ce dont il a besoin ne le rend pas plus rapide.
 
 ## La changer pour toutes les instances
 
@@ -20,12 +20,12 @@ Ouvrez **Paramètres**, puis **Minecraft**. Le groupe **Mémoire** contient :
 | Réglage | Ce que c’est |
 |---|---|
 | **Mémoire pour le jeu** | Le maximum de mémoire que Minecraft peut utiliser. C’est celui-ci qu’il faut changer. |
-| **Mémoire de départ** | Ce que Java prend dès le démarrage du jeu, avant de grandir vers la quantité ci-dessus. |
+| **Mémoire de départ** | Ce que Java prend dès le démarrage du jeu, avant de monter vers la quantité ci-dessus. |
 | **Avertir quand le PC manque de mémoire** | Avant un lancement, Portal vérifie que le PC a autant de mémoire libre que celle donnée au jeu, et vous prévient si ce n’est pas le cas. |
 
 ## La changer pour une seule instance
 
-Un modpack lourd peut avoir plus que les autres.
+Un gros modpack peut en avoir plus que les autres instances.
 
 1. Ouvrez l’instance et allez dans son onglet **Paramètres**.
 2. Sous **Java et mémoire**, changez **Mémoire**. Portal affiche une quantité recommandée à côté.
@@ -41,7 +41,7 @@ Quand vous créez une instance, **Avancé** dans la fenêtre **Nouvelle instance
 
 ## Java
 
-Laissez **Laisser Portal gérer Java** activé. Portal télécharge alors le bon Java pour chaque version de Minecraft et le tient à jour. Les différentes versions de Minecraft ont besoin de différentes versions de Java, et c’est ce qui se passe le plus souvent mal quand on le règle à la main.
+Laissez **Laisser Portal gérer Java** activé. Portal télécharge alors le bon Java pour chaque version de Minecraft et le tient à jour. Toutes les versions de Minecraft n’ont pas besoin du même Java, et c’est là que se produisent la plupart des erreurs quand on le règle à la main.
 
 Les autres choix sont dans **Paramètres**, sous **Minecraft**, dans le groupe **Java** :
 
@@ -50,8 +50,8 @@ Les autres choix sont dans **Paramètres**, sous **Minecraft**, dans le groupe *
 | **Télécharger Java si aucun ne convient** | Permet à Portal de récupérer un Java quand aucun de ceux présents sur le PC ne convient à la version de Minecraft. |
 | **Utiliser plutôt ce Java** | Choisit un seul Java pour toutes les instances. Portal peut chercher ceux déjà présents sur ce PC, ou vous pouvez en choisir un avec **Parcourir**. |
 | **Obtenir un autre Java** | Télécharge un Java précis dans le dossier de Portal, pour un pack qui demande une version ou un éditeur que Portal ne choisirait pas. Eclipse Temurin et Azul Zulu sont proposés. |
-| **Arguments Java** | Des options en plus pour la commande qui lance le jeu. N’y mettez pas `-Xmx` ni `-Xms` : les réglages de mémoire ci-dessus les écrivent. |
-| **Ignorer la vérification de la version de Java** | Permet de lancer un jeu sur un Java que sa version de Minecraft ne prend pas en charge. En général, il plante. Certains vieux modpacks en ont besoin. |
+| **Arguments Java** | Des options en plus pour la commande qui lance le jeu. N’y mettez pas `-Xmx` ni `-Xms` : les réglages de mémoire ci-dessus s’en chargent. |
+| **Ignorer la vérification de la version de Java** | Permet de lancer le jeu avec un Java que sa version de Minecraft ne prend pas en charge. En général, le jeu plante. Certains vieux modpacks en ont besoin. |
 
 Certaines de ces lignes n’apparaissent que si **Paramètres avancés** est activé, en bas de la liste des paramètres.
 

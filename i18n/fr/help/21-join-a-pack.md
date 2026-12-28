@@ -19,16 +19,16 @@ Dans les deux cas, vous devez être connecté à Modrinth. Cela se fait aussi su
 
 ## Ensuite
 
-Chaque fois que vous appuyez sur Jouer, Portal vérifie le pack. Si le propriétaire a publié une mise à jour, elle est appliquée avant le démarrage du jeu, et un message vous indique que le pack est à jour avec celui du propriétaire.
+Chaque fois que vous appuyez sur Jouer, Portal vérifie le pack. Si le propriétaire a publié une mise à jour, elle est appliquée avant le démarrage du jeu, et un message vous indique que votre pack est au même point que celui du propriétaire.
 
-Pour regarder avant de l’accepter, ouvrez le pack depuis la page Amis, ou appuyez sur **Récupérer la mise à jour** sur l’instance. Vous voyez quels mods sont nouveaux, lesquels ont été mis à jour et lesquels ont été retirés, avec la note du propriétaire s’il en a écrit une.
+Pour voir ce qu’elle contient avant de l’accepter, ouvrez le pack depuis la page Amis, ou appuyez sur **Récupérer la mise à jour** sur l’instance. Vous voyez quels mods sont nouveaux, lesquels ont été mis à jour et lesquels ont été retirés, avec la note du propriétaire s’il en a écrit une.
 
 ![La fenêtre d’une mise à jour de pack. Elle indique qui a publié quelle version, liste deux mods ajoutés et deux mis à jour, et a les boutons Pas maintenant et Mettre à jour maintenant.](p-update)
 
 - **Mettre à jour maintenant** l’applique.
 - **Pas maintenant** ferme la fenêtre. La mise à jour arrivera la prochaine fois que vous jouerez.
 
-Si une mise à jour apporte des fichiers qui ne viennent pas de Modrinth, Portal vous demande avant de les ajouter, parce que personne d’autre ne les a vérifiés. Vous pouvez jouer sans la mise à jour à la place.
+Si une mise à jour apporte des fichiers qui ne viennent pas de Modrinth, Portal vous demande avant de les ajouter, parce que personne d’autre ne les a vérifiés. Vous pouvez aussi jouer sans la mise à jour.
 
 ## Les mods optionnels
 

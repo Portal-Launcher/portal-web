@@ -23,7 +23,7 @@ Certains mods CurseForge doivent être récupérés dans votre navigateur. Porta
 
 ## Favoris et listes
 
-Mettez une étoile sur n’importe quoi pour le garder. Rangez vos favoris dans des listes, comme « Dans tous mes packs », et ajoutez une liste entière à une instance d’un seul coup.
+Mettez une étoile à tout ce que vous voulez garder. Rangez vos favoris dans des listes, comme « Dans tous mes packs », et ajoutez une liste entière à une instance d’un seul coup.
 
 Une liste peut être enregistrée dans un fichier et ouverte sur un autre PC, ou envoyée à un ami.
 

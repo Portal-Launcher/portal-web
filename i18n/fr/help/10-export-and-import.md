@@ -16,23 +16,23 @@ Une instance peut être enregistrée en un seul fichier, et un fichier de pack p
 
 | Type | Ce que c’est |
 |---|---|
-| **Zip Portal** | Une copie de toute l’instance en un seul fichier. Portal, Prism Launcher et MultiMC peuvent l’importer. Choisissez-le pour passer à un autre PC ou pour garder une sauvegarde. |
-| **Modpack de Modrinth** | Un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir. Les mods de Modrinth sont listés selon leur provenance, et tout le reste est inclus dans le fichier. |
-| **Modpack de CurseForge** | Un zip au format de pack de CurseForge. Les mods de CurseForge sont listés selon leur provenance, et tout le reste est inclus dans le fichier. |
+| **Instance complète** | Une copie de toute l’instance en un seul fichier. Portal, Prism Launcher et MultiMC peuvent l’importer. Choisissez-la pour passer à un autre PC ou pour garder une sauvegarde. |
+| **Modpack de Modrinth** | Un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir. Les mods de Modrinth y sont listés sous forme de liens, et tout le reste est inclus dans le fichier. |
+| **Modpack de CurseForge** | Un zip au format de pack de CurseForge. Les mods de CurseForge y sont listés sous forme de liens, et tout le reste est inclus dans le fichier. |
 
 Pour un pack Modrinth ou CurseForge, vous pouvez remplir un **Nom du pack**, une **Version**, un **Résumé** et un **Auteur**.
 
 ## Ce qui est inclus
 
-Depuis la page de l’instance elle-même, **Inclure aussi** propose trois cases :
+Depuis la page de l’instance elle-même, **Contenu à inclure** propose ces cases :
 
-- **Mondes et leurs sauvegardes**
+- **Mondes** et **Sauvegardes des mondes**
 - **Captures d’écran**
 - **Vos options du jeu et votre liste de serveurs**
 
 Les journaux, les rapports de plantage et les caches sont toujours laissés de côté.
 
-> Un fichier de pack qui contient vos mondes peut être lourd, et toute personne à qui vous l’envoyez reçoit aussi vos mondes. Laissez **Mondes et leurs sauvegardes** décoché quand vous voulez seulement transmettre les mods.
+> Un fichier de pack qui contient vos mondes peut être lourd, et toute personne à qui vous l’envoyez reçoit aussi vos mondes. Laissez **Mondes** et **Sauvegardes des mondes** décochés quand vous voulez seulement transmettre les mods.
 
 ## Importer un fichier de pack
 

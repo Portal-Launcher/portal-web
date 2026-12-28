@@ -5,22 +5,22 @@ section: Mods e packs
 description: Salve uma instância do Minecraft com os mundos num só arquivo, leve para outro PC e abra no Portal um .mrpack, zip do CurseForge, link ou código.
 keywords: exportar, importar, mrpack, pack do modrinth, zip do curseforge, código de compartilhamento, arquivo de pack, backup de instância, passar para outro pc, computador novo, mandar um modpack, link, exportar modpack, importar modpack
 ---
-Uma instância pode ser salva como um único arquivo, e um arquivo de pack pode virar uma instância de novo. Use isso para passar para um PC novo, para guardar uma cópia ou para dar um pack a alguém que não está no seu [pack compartilhado](/help/share-a-pack).
+Uma instância pode ser salva como um único arquivo, e um arquivo de pack pode virar uma instância de novo. Use isso para mudar de PC, para guardar uma cópia ou para passar um pack a alguém que não está no seu [pack compartilhado](/help/share-a-pack).
 
 ## Exportar uma instância
 
 1. Abra a instância, abra o menu de três pontos perto do botão **Jogar** e escolha **Exportar**. Ou clique com o botão direito na instância na Biblioteca e escolha **Exportar**.
 2. Escolha o tipo de arquivo.
-3. Aperte **Escolher onde salvar**.
+3. Clique em **Escolher onde salvar**.
 4. Quando terminar, **Mostrar na pasta** abre a pasta em que o arquivo está.
 
 | Tipo | O que é |
 |---|---|
-| **Zip do Portal** | Uma cópia da instância inteira num só arquivo. O Portal, o Prism Launcher e o MultiMC conseguem importar. Escolha este para passar para outro PC ou para guardar um backup. |
-| **Pacote do Modrinth** | Um arquivo `.mrpack` que o Modrinth e outros launchers conseguem abrir. Os mods do Modrinth entram na lista pelo lugar de onde vêm, e todo o resto vai empacotado dentro. |
-| **Pacote do CurseForge** | Um zip no formato de pack do CurseForge. Os mods do CurseForge entram na lista pelo lugar de onde vêm, e todo o resto vai empacotado dentro. |
+| **Zip do Portal** | Uma cópia da instância inteira num só arquivo. O Portal, o Prism Launcher e o MultiMC conseguem importar. Escolha este para mudar de PC ou para guardar um backup. |
+| **Pack do Modrinth** | Um arquivo `.mrpack` que o Modrinth e outros launchers conseguem abrir. Os mods do Modrinth entram como links, e todo o resto vai dentro do arquivo. |
+| **Pack do CurseForge** | Um zip no formato de pack do CurseForge. Os mods do CurseForge entram como links, e todo o resto vai dentro do arquivo. |
 
-Para um pacote do Modrinth ou do CurseForge, você pode preencher **Nome do pack**, **Versão**, **Sumário** e **Autor**.
+Num pack do Modrinth ou do CurseForge, você pode preencher **Nome do pack**, **Versão**, **Sumário** e **Autor**.
 
 ## O que vai junto
 
@@ -32,14 +32,14 @@ Na própria página da instância, **Incluir também** tem três caixas:
 
 Registros, relatórios de falha e caches ficam sempre de fora.
 
-> Um arquivo de pack com os seus mundos dentro pode ficar grande, e quem receber o arquivo leva os seus mundos também. Deixe **Mundos e os backups deles** desmarcado quando só quiser passar os mods adiante.
+> Um arquivo de pack com os seus mundos dentro pode ficar grande, e quem receber o arquivo leva os seus mundos também. Deixe **Mundos e os backups deles** desmarcado quando só quiser enviar os mods.
 
 ## Importar um arquivo de pack
 
-1. Aperte **Nova instância** na Biblioteca, ou **Ctrl N**.
+1. Clique em **Nova instância** na Biblioteca, ou **Ctrl N**.
 2. Abra **Avançado**.
 3. Em **Começar de**, escolha **Um arquivo**.
-4. Aperte **Escolher arquivo** e escolha o arquivo. O Portal aceita um `.mrpack`, um zip do CurseForge ou uma instância exportada.
+4. Clique em **Escolher arquivo** e escolha o arquivo. O Portal aceita um `.mrpack`, um zip do CurseForge ou uma instância exportada.
 
 Você também pode soltar o arquivo em qualquer lugar da janela do Portal.
 
@@ -49,7 +49,7 @@ No mesmo lugar, a caixa embaixo do botão de arquivo diz **Ou cole um link ou um
 
 - um link para um arquivo `.mrpack` ou `.zip`,
 - o endereço da página de um pack no Modrinth ou no CurseForge,
-- um código de compartilhamento do CurseForge app.
+- um código de compartilhamento do app do CurseForge.
 
 Colar um desses em qualquer lugar do Portal também funciona.
 

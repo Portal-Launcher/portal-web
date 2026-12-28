@@ -18,7 +18,7 @@ Au premier démarrage, Portal cherche les launchers que vous avez déjà et list
 | GDLauncher, ATLauncher, XMCL | Les instances du dossier de données de chaque app, avec leur version de Minecraft et leur chargeur de mods. |
 | Technic | Les packs installés. Le fichier de version du pack lui-même configure le chargeur de mods. |
 
-Les mods, les mondes, les packs de ressources, les packs de shaders, les captures d’écran et les options du jeu viennent avec chaque instance.
+Les mods, les mondes, les packs de ressources, les packs de shaders, les captures d’écran et les options du jeu sont copiés avec chaque instance.
 
 ## Plus tard
 

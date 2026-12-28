@@ -5,16 +5,16 @@ section: Pour commencer
 description: Une instance est une copie de Minecraft avec ses propres mods, mondes et paramètres. Voici comment en créer une.
 keywords: nouvelle instance, créer, profil, version de minecraft, snapshot, anciennes versions, chargeur de mods, fabric, forge, neoforge, quilt, vanilla, vanille, pack de mods, modpack, onglets
 ---
-Une instance est une copie séparée du jeu : une version de Minecraft, un chargeur de mods, ses propres mods, mondes et paramètres. Un mod cassé dans l’une ne peut pas toucher les autres : créez-en donc autant que vous voulez.
+Une instance est une copie séparée du jeu : une version de Minecraft, un chargeur de mods, ses propres mods, mondes et paramètres. Un mod cassé dans l’une n’a aucun effet sur les autres : créez-en donc autant que vous voulez.
 
 ## À partir de zéro
 
 1. Appuyez sur **Nouvelle instance** dans la Bibliothèque et choisissez **Créer de zéro**, ou appuyez sur **Ctrl N** n’importe où.
 2. Donnez-lui un nom et choisissez une version de Minecraft. Cochez **Afficher les snapshots et les anciennes versions** pour voir plus que les versions stables.
-3. Choisissez un chargeur de mods : Fabric, NeoForge, Forge ou Quilt. Laissez **Vanille** pour un Minecraft sans mods.
+3. Choisissez un chargeur de mods : Fabric, NeoForge, Forge ou Quilt. Laissez **Vanilla** pour un Minecraft sans mods.
 4. Appuyez sur **Créer**.
 
-![La fenêtre Nouvelle instance, avec un nom, une version de Minecraft, un groupe, une rangée de chargeurs de mods qui commence par Vanille, une grille d’icônes et un bouton Créer.](create)
+![La fenêtre Nouvelle instance, avec un nom, une version de Minecraft, un groupe, une rangée de chargeurs de mods qui commence par Vanilla, une grille d’icônes et un bouton Créer.](create)
 
 Portal télécharge le jeu, et le bon Java pour cette version, la première fois que vous appuyez sur Jouer.
 
@@ -35,11 +35,11 @@ Ouvrez une instance pour voir sa page. Chaque onglet a son rôle :
 | Mondes | Vos mondes, avec leurs sauvegardes. |
 | Serveurs | La liste des serveurs, avec ceux qui sont en ligne et le nombre de joueurs connectés. |
 | Captures d’écran | Toutes les captures d’écran prises dans cette instance. |
-| Journaux | Ce que le jeu a affiché, pour quand quelque chose ne va pas. |
+| Journaux | Ce que le jeu a affiché, utile quand quelque chose ne va pas. |
 | Paramètres | La mémoire, Java et tout ce qui doit être différent pour cette instance. |
 
 ## Les garder en ordre
 
-Dans la Bibliothèque, faites glisser les instances dans des groupes, épinglez sur le côté celles auxquelles vous jouez le plus, et sélectionnez-en plusieurs à la fois pour les déplacer ou les supprimer ensemble. [Gérer vos instances](/help/manage-instances) explique le reste : renommer, copier, changer la version de Minecraft et supprimer.
+Dans la Bibliothèque, faites glisser les instances dans des groupes, épinglez dans la barre latérale celles auxquelles vous jouez le plus, et sélectionnez-en plusieurs à la fois pour les déplacer ou les supprimer ensemble. [Gérer vos instances](/help/manage-instances) explique le reste : renommer, copier, changer la version de Minecraft et supprimer.
 
 Vous ne savez pas quel chargeur de mods choisir ? [Comment installer des mods](/install-minecraft-mods) les compare.

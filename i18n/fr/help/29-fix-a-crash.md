@@ -31,7 +31,7 @@ Quand c’est fini, tous les mods sont réactivés, y compris celui qu’il a tr
 
 ## Toujours bloqué
 
-Si l’instance a le [Boost d’exécution](/help/runtime-boost) activé, désactivez-le et réessayez une fois, pour l’écarter.
+Si l’instance a le [Boost d’exécution](/help/runtime-boost) activé, désactivez-le et réessayez une fois, pour écarter cette piste.
 
 L’onglet **Journaux** contient tout ce que le jeu a affiché. Si vous [demandez de l’aide](/help/get-help), c’est ce journal qui permet de résoudre le problème.
 

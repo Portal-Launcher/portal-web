@@ -9,7 +9,7 @@ Quand des mises à jour attendent, l’instance indique combien, dans son Aperç
 
 ![Le haut d’un onglet Contenu qui indique que 8 mises à jour attendent, avec les boutons Examiner et Tout mettre à jour (8) au-dessus de la liste des mods.](p-mods)
 
-## Regarder d’abord
+## Voir d’abord ce qui change
 
 Appuyez sur **Examiner**. Portal liste chaque mise à jour avec la version que vous avez, celle que vous auriez, et ce que son auteur dit avoir changé. Décochez ce que vous ne voulez pas encore, puis mettez à jour le reste. Ou appuyez sur **Tout mettre à jour** pour tout installer.
 

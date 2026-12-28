@@ -5,9 +5,9 @@ section: Aide et sécurité
 description: Que faire quand Portal n’arrive pas à se connecter à votre compte Microsoft, dit que le compte n’a pas le jeu, ou vous demande de vous reconnecter.
 keywords: connexion, se connecter, login, impossible de se connecter, je n’arrive pas à me connecter, la connexion n’a pas abouti, compte microsoft, xbox, profil xbox live, xsts, 2148916233, 2148916238, 2148916229, compte enfant, mineur, famille, tuteur, parent, game pass, bedrock, ne possède pas minecraft, pas de jeu sur ce compte, nom de profil, pas de profil minecraft, code expiré, mauvais compte, microsoft.com/link, hors ligne, jouer hors ligne, actualiser, vérifier la connexion, connexion expirée, se reconnecter
 ---
-Le fonctionnement normal de la connexion est décrit dans [Comptes Minecraft](/help/minecraft-accounts). Cette page est pour quand ça se passe mal.
+Le fonctionnement normal de la connexion est décrit dans [Comptes Minecraft](/help/minecraft-accounts). Cette page explique quoi faire quand ça se passe mal.
 
-Quand une connexion échoue, **Paramètres**, sous **Compte**, affiche **La connexion n’a pas abouti**, avec la raison en dessous. Au premier démarrage, la même raison apparaît sous **La connexion n’a pas abouti**. **Réessayer** obtient un nouveau code.
+Quand une connexion échoue, **Paramètres**, sous **Compte**, affiche **La connexion n’a pas abouti**, avec la raison en dessous. Au premier démarrage, le même message s’affiche. **Réessayer** obtient un nouveau code.
 
 ## Le compte n’a pas de profil Xbox
 
@@ -15,15 +15,15 @@ La raison commence par **Ce compte Microsoft n’a pas de profil Xbox Live.** Le
 
 ## Un compte enfant
 
-La raison dit **Ce compte Microsoft est mineur et n’est pas lié à une famille.** Un adulte doit ajouter le compte à un groupe familial Microsoft. Le message renvoie vers [la page d’aide de Minecraft](https://help.minecraft.net/hc/en-us/articles/4408968616077) pour les étapes.
+La raison dit **Ce compte Microsoft appartient à un mineur et n’est pas lié à une famille.** Un adulte doit ajouter le compte à un groupe familial Microsoft. Le message renvoie vers [la page d’aide de Minecraft](https://help.minecraft.net/hc/en-us/articles/4408968616077) pour les étapes.
 
-S’il dit **votre tuteur ne vous a pas donné la permission de jouer en ligne**, l’adulte change cela sur [account.microsoft.com/family](https://account.microsoft.com/family/).
+Si le message dit **votre tuteur ne vous a pas donné la permission de jouer en ligne**, l’adulte change cela sur [account.microsoft.com/family](https://account.microsoft.com/family/).
 
 ## Le compte ne possède pas le jeu
 
 La connexion fonctionne, mais le bouton **Jouer** affiche **Pas de jeu sur ce compte**, et appuyer dessus affiche **Ce compte ne possède pas Minecraft**.
 
-Portal demande au service de Minecraft lui-même si le compte a Minecraft: Java Edition, et suit sa réponse. C’est pareil pour un jeu inclus dans le Game Pass.
+Portal demande au service de Minecraft lui-même si le compte a Minecraft: Java Edition, et s’en tient à sa réponse. C’est pareil pour un jeu inclus dans le Game Pass.
 
 - Le jeu est sur un autre compte Microsoft. Appuyez sur **Utiliser un autre compte** et connectez-vous avec celui-là.
 - Le compte a une autre édition, comme Bedrock sur une console ou un téléphone. Portal ne fait tourner que la Java Edition.
@@ -38,11 +38,11 @@ Choisissez votre nom de joueur sur [minecraft.net](https://www.minecraft.net). O
 
 Un code ne fonctionne que pendant un certain temps. Quand il est sur le point d’expirer, Portal en obtient un nouveau, l’affiche, et rouvre la page de Microsoft. Saisissez le code affiché à l’écran à ce moment-là. Si Microsoft refuse un code, appuyez sur **Réessayer**.
 
-Si votre navigateur était connecté à un autre compte Microsoft, c’est ce compte que Portal a maintenant. Appuyez sur **Se déconnecter** sur sa ligne, appuyez sur **Ajouter un compte**, et choisissez le bon compte sur la page de Microsoft.
+Si votre navigateur était connecté à un autre compte Microsoft, c’est ce compte qui a été ajouté à Portal. Appuyez sur **Se déconnecter** sur sa ligne, appuyez sur **Ajouter un compte**, et choisissez le bon compte sur la page de Microsoft.
 
 ## Microsoft est injoignable
 
-Pendant que vous ajoutez un compte, la raison nomme l’étape qui a échoué, comme **L’autorisation de l’appareil a échouée**. Vérifiez votre connexion et appuyez sur **Réessayer**.
+Pendant que vous ajoutez un compte, la raison nomme l’étape qui a échoué, comme **L’autorisation de l’appareil a échoué**. Vérifiez votre connexion et appuyez sur **Réessayer**.
 
 Avec un compte déjà présent sur ce PC, vous pouvez quand même jouer :
 

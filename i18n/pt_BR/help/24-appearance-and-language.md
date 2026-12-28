@@ -2,7 +2,7 @@ source: 7852f2b9
 title: Aparência e idioma
 seo: Temas, cores e idiomas no Portal Launcher
 section: Do seu jeito
-description: Alterne entre escuro e claro, escolha uma cor de destaque, deixe tudo maior ou menor e mude o idioma do Portal.
+description: Alterne entre os modos escuro e claro, escolha uma cor de destaque, deixe tudo maior ou menor e mude o idioma do Portal.
 keywords: tema, modo escuro, modo claro, dark mode, cores, cor de destaque, tamanho da fonte, tamanho do texto, zoom, escala, muito pequeno, barra de título, animações, reduzir movimento, idioma, tradução, português, inglês, grade, lista, barra lateral, traduzir, traduções, outros idiomas
 ---
 A aparência do Portal fica em **Configurações**, em **Aparência**. Tudo lá muda na hora em que você clica, então experimente.
@@ -29,9 +29,9 @@ A aparência do Portal fica em **Configurações**, em **Aparência**. Tudo lá 
 
 | Configuração | O que faz |
 |---|---|
-| **Usar a barra de título do Windows** | Desligada, a barra de cima do Portal é a barra de título e tem os próprios botões de janela. Ligada, o Windows desenha a barra de título de sempre acima dela, que algumas ferramentas de janela e temas esperam. |
-| **Reduzir movimento** | As coisas aparecem no lugar em vez de deslizar e esmaecer. Mais leve para os olhos, e para chips gráficos lentos. |
-| **Mostrar instâncias como** | **Grade** mostra cartões com capa, **Compacto** cabe uma biblioteca grande numa tela só, e **Lista** tem uma coluna para cada informação. |
+| **Usar a barra de título do Windows** | Desligada: a barra de cima do Portal é a barra de título e tem os próprios botões de janela. Ligada: o Windows coloca acima dela a barra de título de sempre, de que algumas ferramentas de janela e temas precisam. |
+| **Reduzir movimento** | Tudo aparece direto no lugar, sem deslizar nem esmaecer. Cansa menos a vista e pesa menos em placas de vídeo lentas. |
+| **Mostrar instâncias como** | **Grade** mostra cartões com capa, **Compacto** faz uma biblioteca grande caber numa tela só, e **Lista** tem uma coluna para cada informação. |
 | **Iniciar com a barra lateral recolhida** | A barra lateral mostra só ícones até você abri-la. **Ctrl B** recolhe a qualquer momento. |
 
 ## Idioma
@@ -39,7 +39,7 @@ A aparência do Portal fica em **Configurações**, em **Aparência**. Tudo lá 
 1. Abra **Configurações**, depois **Geral**.
 2. Em **Idioma e região**, escolha um **Idioma**. Dá para pesquisar na lista.
 
-O Portal muda assim que você escolhe. A primeiríssima tela da configuração inicial tem o mesmo seletor no canto.
+O Portal muda assim que você escolhe. A primeira tela da configuração inicial tem o mesmo seletor no canto.
 
 Isso muda só o Portal. O Minecraft tem a própria configuração de idioma, dentro do jogo.
 
@@ -47,7 +47,7 @@ A lista tem os idiomas para os quais o Portal está totalmente traduzido: inglê
 
 ## Datas e números
 
-**Datas e números como o Windows escreve** fica no mesmo grupo. Desligada, datas e números seguem o idioma que você escolheu. Ligada, seguem a sua região no Windows, como o relógio de 24 horas ou a vírgula antes dos decimais.
+**Datas e números como o Windows escreve** fica no mesmo grupo. Com a opção desligada, datas e números seguem o idioma que você escolheu. Com ela ligada, seguem a sua região no Windows, por exemplo com relógio de 24 horas ou vírgula nos decimais.
 
 ## A aparência do seu jogador
 

@@ -15,7 +15,7 @@ Ouvrez l’instance. Le **Boost d’exécution** se trouve dans le panneau à dr
 
 ![L’Aperçu d’une instance. Le panneau de droite liste Contenu, Partage, Mémoire et Boost d’exécution, qui est désactivé.](crash)
 
-Les **Paramètres** de Portal, sous **Performance**, ont l’interrupteur pour toutes les instances à la fois. Une instance peut avoir son propre réglage dans son onglet **Paramètres**, sous **Performance**.
+L’interrupteur pour toutes les instances à la fois est dans les **Paramètres** de Portal, sous **Performance**. Une instance peut avoir son propre réglage dans son onglet **Paramètres**, sous **Performance**.
 
 ## Ce qu’il fait
 
@@ -27,7 +27,7 @@ Avec l’interrupteur activé, chaque lancement de cette instance bénéficie de
 | La meilleure carte graphique | Sur un PC avec deux cartes graphiques, comme beaucoup de PC portables, Portal règle la préférence Windows qui envoie Java vers la carte hautes performances. C’est le même réglage par application que Windows propose sous Graphiques, écrit pour votre utilisateur seulement. |
 | Le processus du jeu | Minecraft tourne avec une priorité légèrement plus élevée, est tenu à l’écart de l’économie d’énergie de Windows pour les applications en arrière-plan, et préfère les cœurs les plus rapides sur les processeurs qui en ont de deux sortes. |
 | Mods de performance | Portal demande à Modrinth quels mods d’une courte liste conviennent à la version de Minecraft et au chargeur de l’instance, et les télécharge. La liste contient des mods connus comme Sodium, Lithium, FerriteCore, Entity Culling, ImmediatelyFast et ModernFix, et leurs équivalents pour Forge et NeoForge. |
-| Durée du lancement | Portal chronomètre le démarrage. Après un lancement chronométré, l’Aperçu affiche une ligne **Démarrage**, comme « 12 s jusqu’à l’écran titre », et la compare à l’habitude. |
+| Durée du lancement | Portal chronomètre le démarrage. Après un lancement chronométré, l’Aperçu affiche une ligne **Démarrage**, comme « 12 s jusqu’à l’écran titre », et la compare à la durée habituelle. |
 
 ## À propos des mods qu’il ajoute
 
@@ -48,10 +48,10 @@ Désactivez l’interrupteur et relancez le jeu. Si le problème a disparu, le b
 
 ## Images plus régulières
 
-Sous le même titre **Performance**, **Images plus régulières** règle le ramasse-miettes de Java pour des pauses courtes : le jeu saccade moins pendant qu’il range la mémoire. **Ramasse-miettes** permet ensuite de choisir entre deux :
+Sous le même titre **Performance**, **Images plus régulières** règle le ramasse-miettes de Java pour des pauses courtes : le jeu saccade moins pendant qu’il libère de la mémoire. **Ramasse-miettes** permet ensuite de choisir entre deux :
 
 - **G1**, avec des réglages adaptés à Minecraft. Il fonctionne avec toutes les versions de Java.
-- **Shenandoah**, qui garde les pauses les plus courtes. Il demande Java 11 ou plus récent.
+- **Shenandoah**, qui fait les pauses les plus courtes. Il demande Java 11 ou plus récent.
 
 Tant que le Boost d’exécution est activé, c’est lui qui choisit le ramasse-miettes, et ces deux réglages ne sont pas utilisés. Ils peuvent aussi être définis pour toutes les instances à la fois, dans **Paramètres**, sous **Minecraft**.
 

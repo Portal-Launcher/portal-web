@@ -18,7 +18,7 @@ body: home
 <p class="lead">Portal Launcher 是一款免费、开源的 Minecraft: Java Edition 启动器，支持 {{os.names}}，专为和好友一起玩整合包而做。从 Modrinth 和 CurseForge 安装整合包，谁分享了整合包，就由谁为所有人更新。</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>下载 Windows 版</span></a><a class="btn btn--lg" href="/download">其他下载</a></div>
 <p class="step__meta">免费开源，基于 Prism Launcher 打造。<span class="wide">{{#os.windowsOnly}}支持 Windows 10 和 11，macOS 和 Linux 版即将回归{{/os.windowsOnly}}{{^os.windowsOnly}}支持 {{os.names}}{{/os.windowsOnly}}。版本 {{release.version}}。<a class="link" href="{{release.setup.url}}" data-download>完整安装程序</a>，{{release.setupSize}}。</span></p>
-{{^config.signed}}<p class="step__meta step__warn">第一次运行安装程序时，Windows 可能会发出警告。<a class="link" href="/help/check-your-download">为什么会这样，以及如何检查</a></p>{{/config.signed}}
+{{^config.signed}}<p class="step__meta step__warn">第一次运行安装程序时，Windows 可能会发出警告。<a class="link" href="/help/check-your-download">原因和检查方法</a></p>{{/config.signed}}
 </div>
 <p class="step__line display display--m" data-line aria-hidden="true">你的世界<br>就在眼前。</p>
 </div>
@@ -28,7 +28,7 @@ body: home
 <div class="wrap">
 <div class="tour__head">
 <h2 class="display display--m arrive">看看<br>里面的样子</h2>
-<p class="lead arrive i1">点一个页面，就能看到它。</p>
+<p class="lead arrive i1">点一个页面看看。</p>
 </div>
 <div class="tour__tabs" role="tablist" aria-label="启动器的各个部分">
 <button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}首页</button>
@@ -38,10 +38,10 @@ body: home
 <button type="button" role="tab" id="t-friends" aria-controls="tour-view" aria-selected="false" data-tour="friends">{{icon users}}好友</button>
 </div>
 <div class="tour__say" aria-live="polite">
-<p data-say="home" hidden><strong>上次玩的排在最前面。</strong>点“开始游戏”，或者直接回到你离开时的世界或服务器。</p>
+<p data-say="home" hidden><strong>上次玩的排在最前面。</strong>点“开始游戏”，或者直接回到上次的世界或服务器。</p>
 <p data-say="library"><strong>所有实例，按你建的分组排好。</strong>每个实例都有自己的 Mod、世界和设置，互不影响。</p>
-<p data-say="discover" hidden><strong>Modrinth 和 CurseForge 并排呈现。</strong>Mod、整合包、资源包和光影，只显示与你当前实例兼容的内容。</p>
-<p data-say="wardrobe" hidden><strong>你的皮肤、披风和装扮。</strong>穿上试试，转一圈看看，在上面画几笔，然后穿上它。</p>
+<p data-say="discover" hidden><strong>Modrinth 和 CurseForge 一起看。</strong>Mod、整合包、资源包和光影，只显示与你当前实例兼容的内容。</p>
+<p data-say="wardrobe" hidden><strong>你的皮肤、披风和装扮。</strong>先试穿，转一圈看看，画上几笔，再正式换上。</p>
 <p data-say="friends" hidden><strong>谁在玩什么。</strong>如果是你们共享的整合包，点一下就能加入。</p>
 </div>
 <div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
@@ -57,14 +57,14 @@ body: home
 <section class="mods" data-bed="still">
 <div class="wrap mods__in">
 <div class="mods__copy">
-<h2 class="display display--m arrive">安全地更新你的 Mod</h2>
+<h2 class="display display--m arrive">安全地更新 Mod</h2>
 <p class="lead arrive i1">更新之前，Portal 会先告诉你哪些内容会变。如果新版本反而更糟，就换回旧的。</p>
 </div>
 <div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="一个 Mod 列表，有八个可用更新，还有逐个查看或全部更新的按钮。"}}</div>
 <dl class="trio">
-<div class="arrive"><dt>把某个 Mod 固定在当前版本</dt><dd>或者只跳过那一个有问题的版本。Portal 不会再为它提醒你。</dd></div>
+<div class="arrive"><dt>把某个 Mod 固定在当前版本</dt><dd>或者只跳过那一个有问题的版本，Portal 就不会再提醒你。</dd></div>
 <div class="arrive i1"><dt>从历史记录里撤销</dt><dd>任何添加、更新或移除都可以撤销。</dd></div>
-<div class="arrive i2"><dt>每个文件只存一份</dt><dd>用到同一个 Mod 文件的整合包，共用同一份副本。</dd></div>
+<div class="arrive i2"><dt>每个文件只存一份</dt><dd>用到同一个 Mod 文件的整合包，只共用一份。</dd></div>
 </dl>
 </div>
 </section>
@@ -85,16 +85,16 @@ body: home
 
 <section class="rest" data-bed="still">
 <div class="wrap rest__in">
-<h2 class="display display--s arrive">它还能做的事</h2>
+<h2 class="display display--s arrive">更多功能</h2>
 <dl class="rest__list">
 <div><dt>设置同步</dt><dd>改一次按键绑定，所有实例都会用上。</dd></div>
 <div><dt>世界备份</dt><dd>点一下就能备份世界，以后可以还原。</dd></div>
 <div><dt>服务器列表</dt><dd>开始游戏前，就能看到哪些服务器在线、人有多少。</dd></div>
 <div><dt>Mod 列表</dt><dd>把每次都会加的那些存下来，之后一次全部加上。</dd></div>
-<div><dt>运行加速</dt><dd>为实例挑选 Java 设置和更快的显卡，并记录每次启动的用时。在你打开之前，它是关闭的。</dd></div>
-<div><dt>搜索</dt><dd>一次搜索就能覆盖你的实例、世界、服务器、Mod、设置，以及 Portal 能做的一切。</dd></div>
-<div><dt>Discord 状态</dt><dd>向 Discord 上的好友显示你在玩什么。要打开它，你需要一个 Discord 应用 ID。</dd></div>
-<div><dt>还在挑？</dt><dd><a class="link" href="/best-minecraft-launcher">2026 年最好的 Minecraft 启动器</a>把六款启动器放在一起对比，你可以按自己的玩法来选。也可以看看 <a class="link" href="/features">Portal 能做的一切</a>。</dd></div>
+<div><dt>运行加速</dt><dd>为实例挑选 Java 设置和更快的显卡，并记录每次启动的用时。默认关闭。</dd></div>
+<div><dt>搜索</dt><dd>一次搜索就能找到你的实例、世界、服务器、Mod、设置，以及 Portal 的所有功能。</dd></div>
+<div><dt>Discord 状态</dt><dd>向 Discord 上的好友显示你在玩什么。需要填写 Discord 应用 ID 才能打开。</dd></div>
+<div><dt>还在挑？</dt><dd><a class="link" href="/best-minecraft-launcher">2026 年最好的 Minecraft 启动器</a>把六款启动器放在一起对比，你可以按自己的玩法来选。也可以看看 <a class="link" href="/features">Portal 的全部功能</a>。</dd></div>
 </dl>
 </div>
 </section>
@@ -103,15 +103,15 @@ body: home
 <div class="wrap trust__in">
 <h2 class="display display--s arrive">你可以自己查证</h2>
 <dl class="trust__list">
-<div class="arrive"><dt>{{icon code}}开源</dt><dd>GPL-3.0 许可，和它所基于的 Prism Launcher 一样。每个版本都用你能读到的代码公开构建。</dd><dd><a class="link" href="https://github.com/{{config.repo}}">源代码</a></dd></div>
-<div class="arrive i1"><dt>{{icon eye-off}}没有广告，没有追踪器</dt><dd>没有付费版，也没有内购。Portal 只和它需要的服务通信，这些服务全都列了出来{{#accounts}}，还写明了你的游戏统计会保存什么，以及关掉它的开关{{/accounts}}。</dd><dd><a class="link" href="/help/what-is-sent">Portal 发送什么，发给谁</a></dd></div>
+<div class="arrive"><dt>{{icon code}}开源</dt><dd>采用 GPL-3.0，和它所基于的 Prism Launcher 一样。每个版本都公开构建，代码人人可看。</dd><dd><a class="link" href="https://github.com/{{config.repo}}">源代码</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}没有广告，没有追踪器</dt><dd>没有付费版，也没有内购。Portal 只连接它需要的服务，这些服务全都列了出来{{#accounts}}，还写明了游戏统计会保存什么、在哪里关掉{{/accounts}}。</dd><dd><a class="link" href="/help/what-is-sent">Portal 会发送什么，发给谁</a></dd></div>
 <div class="arrive i2"><dt>{{icon folder}}你的文件始终是你的</dt><dd>实例就是你电脑上的普通文件夹。世界、Mod 和截图都放在容易找到的位置。</dd><dd><a class="link" href="/help/move-in">把你的实例搬过来</a></dd></div>
-{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Windows 的警告</dt><dd>安装程序还没有代码签名，所以 Windows 会在运行前先问你。每个版本都附有校验和，可以拿来比对{{#config.signPath}}，代码签名政策也说明了签名将如何进行{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">检查你的下载</a>{{#config.signPath}} · <a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}已签名，可查验</dt><dd>{{#config.signPath}}免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 颁发。{{/config.signPath}}{{^config.signPath}}Portal 的 Windows 文件已签名。{{/config.signPath}}每个版本也都附有校验和，可以拿来比对。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">代码签名政策</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">检查你的下载</a></dd></div>{{/config.signed}}
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Windows 的警告</dt><dd>安装程序还没有代码签名，所以 Windows 会在运行前先问你。每个版本都附有校验和，可以拿来比对{{#config.signPath}}，代码签名政策里写明了以后怎么签名{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">检查你的下载</a>{{#config.signPath}} · <a class="link" href="/code-signing">代码签名政策</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}已签名，可查验</dt><dd>{{#config.signPath}}免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 颁发。{{/config.signPath}}{{^config.signPath}}Portal 的 Windows 文件已签名。{{/config.signPath}}每个版本也都附有校验和，可以拿来比对。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">代码签名政策</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">检查你的下载</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
-{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> 次下载</span>{{#github.starry}}<span>GitHub 上 <strong data-gh="stars">{{github.starsText}}</strong> 颗星</span>{{/github.starry}}</p>{{/github}}
-<p class="proof__ask">喜欢吗？在 GitHub 上点一颗星，能帮其他玩家找到 Portal。想提问、分享整合包，或者说说接下来该做什么，就来 Discord。</p>
-<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}在 GitHub 上点星</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}加入 Discord</a></div>
+{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> 次下载</span>{{#github.starry}}<span>GitHub 上 <strong data-gh="stars">{{github.starsText}}</strong> 个星标</span>{{/github.starry}}</p>{{/github}}
+<p class="proof__ask">喜欢的话，在 GitHub 上加个星标，能让更多玩家发现 Portal。想提问、分享整合包，或者提议接下来做什么功能，就来 Discord。</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}在 GitHub 上加星标</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}加入 Discord</a></div>
 </div>
 </div>
 </section>

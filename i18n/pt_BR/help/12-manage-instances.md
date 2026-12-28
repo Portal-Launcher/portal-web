@@ -36,20 +36,20 @@ Uma cópia é um bom jeito de testar uma mudança arriscada. Se a cópia quebrar
 ## Mudar a versão do Minecraft ou o carregador de mods
 
 1. Abra a instância e vá na aba **Configurações** dela.
-2. Ao lado de **Minecraft e carregador**, aperte **Alterar**.
+2. Ao lado de **Minecraft e carregador**, clique em **Alterar**.
 3. Escolha a versão do Minecraft, o carregador de mods e a versão do carregador, e confirme.
 
 Isso não altera seus mods. Depois de passar para outra versão, a instância lista os mods que não servem mais, para você atualizar ou remover.
 
 > Mundos abertos num Minecraft mais novo não podem voltar para um mais antigo. [Faça backup deles](/help/worlds-and-backups) antes de mudar a versão.
 
-**Sempre atualizar para o Minecraft mais novo**, no mesmo lugar, faz o Portal procurar um Minecraft mais novo antes de cada inicialização e passar a instância para ele. Os mods não são atualizados junto, então isso serve para instâncias sem mods.
+**Sempre atualizar para o Minecraft mais novo**, no mesmo lugar, faz o Portal procurar um Minecraft mais novo antes de cada inicialização e passar a instância para ele. Os mods não são atualizados junto, então isso é mais indicado para instâncias sem mods.
 
 ## Excluir
 
 Escolha **Excluir**. A instância vai para a Lixeira do Windows, e o Portal oferece **Desfazer** na hora. Quando você exclui várias, um só Desfazer traz todas de volta.
 
-Se a Lixeira não puder recebê-la, o Portal pergunta antes de excluí-la permanentemente. **Cancelar** mantém a instância.
+Se não der para mandá-la para a Lixeira, o Portal pergunta antes de excluí-la permanentemente. **Cancelar** mantém a instância.
 
 ## Arquivar uma instância
 
@@ -61,5 +61,5 @@ Em **Configurações**, depois **Armazenamento**, dá para **Arquivar** uma inst
 |---|---|
 | **Abrir pasta** | Abre a pasta da instância no Explorador de Arquivos, no Finder ou no seu gerenciador de arquivos. |
 | **Exportar** | Salva a instância num único arquivo. Veja [Exportar e importar um pack](/help/export-and-import). |
-| **Compartilhar com amigos** | Começa um pack compartilhado. Veja [Compartilhar um pack](/help/share-a-pack). |
-| **Baixar todos os arquivos do jogo agora** | Baixa os arquivos do Minecraft agora, em vez de na primeira vez que você apertar Jogar. |
+| **Compartilhar com amigos** | Cria um pack compartilhado. Veja [Compartilhar um pack](/help/share-a-pack). |
+| **Baixar todos os arquivos do jogo agora** | Baixa os arquivos do Minecraft agora, sem esperar a primeira vez que você clicar em Jogar. |

@@ -11,13 +11,13 @@ Cada instância tem os seus próprios mundos. Eles ficam na aba **Mundos** da in
 
 ## Fazer backup de um mundo
 
-Aperte **Fazer backup** no cartão do mundo. O Portal faz uma cópia do mundo como ele está agora e a guarda com a instância.
+Clique em **Fazer backup** no cartão do mundo. O Portal faz uma cópia do mundo como ele está agora e a guarda com a instância.
 
 Um backup é um zip comum do mundo, então pode ser importado em qualquer lugar que aceite o zip de um mundo. Se o mundo não mudou desde o último backup, nenhuma cópia nova é feita.
 
 ## Fazer backup antes de cada início
 
-O Portal pode fazer isso por você. Fica desligado até você ligar, em cada instância que deve ter isso.
+O Portal pode fazer isso por você. Vem desligado, e você liga em cada instância que quiser.
 
 1. Abra a instância e vá na aba **Configurações** dela.
 2. Em **Backups de mundos**, ligue **Fazer backup dos mundos antes de cada início**.
@@ -28,26 +28,26 @@ Só os mundos que mudaram desde o último backup são copiados. O número vale p
 ## Voltar para um backup
 
 1. Abra o menu do mundo no cartão dele e escolha **Restaurar um backup**.
-2. Escolha o momento para onde voltar.
-3. Aperte **Restaurar**.
+2. Escolha para qual momento voltar.
+3. Clique em **Restaurar**.
 
 Antes, o mundo como está agora é salvo como um backup novo, então a própria restauração pode ser desfeita.
 
-## Jogar num mundo na hora
+## Ir direto para um mundo
 
-**Jogar** no cartão de um mundo inicia o jogo e abre esse mundo, sem passar pela tela de título. Entrar direto num mundo precisa de uma versão do Minecraft nova o bastante para aceitar o pedido. Numa versão mais antiga, abra o mundo pelo menu do próprio jogo.
+**Jogar** no cartão de um mundo inicia o jogo e abre esse mundo, sem passar pela tela de título. Para entrar direto num mundo, a versão do Minecraft precisa ser nova o bastante para ter esse recurso. Numa versão mais antiga, abra o mundo pelo menu do próprio jogo.
 
-Para uma instância sempre abrir o mesmo mundo, vá na aba **Configurações** dela e ajuste **Quando o jogo inicia** para **Um mundo**. Essa escolha só aparece quando o Minecraft da instância aceita isso.
+Para uma instância sempre abrir o mesmo mundo, vá na aba **Configurações** dela e ajuste **Quando o jogo inicia** para **Um mundo**. Essa opção só aparece quando o Minecraft da instância tem esse recurso.
 
 ## Trazer um mundo
 
-Aperte **Importar um mundo** e escolha um `.zip`, ou solte a pasta de um mundo ou um `.zip` em qualquer lugar da aba Mundos.
+Clique em **Importar um mundo** e escolha um `.zip`, ou solte a pasta de um mundo ou um `.zip` em qualquer lugar da aba Mundos.
 
 ## Copiar um mundo para outra instância
 
 Abra o menu do mundo e escolha **Copiar para outra instância**. O original fica onde está.
 
-> Mundos abertos num Minecraft mais novo não podem voltar para um mais antigo. Copie o mundo, e guarde o original, antes de testá-lo numa versão mais nova.
+> Mundos abertos num Minecraft mais novo não podem voltar para um mais antigo. Antes de testar um mundo numa versão mais nova, faça uma cópia e guarde o original.
 
 ## Excluir um mundo
 

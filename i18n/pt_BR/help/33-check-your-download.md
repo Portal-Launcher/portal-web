@@ -27,14 +27,14 @@ O GitHub lista um SHA-256 para cada arquivo na [página da versão]({{release.ur
 Get-FileHash {{config.installer.name}}
 ```
 
-{{#release.dmg}}No Mac, no Terminal: `shasum -a 256 {{release.dmg.name}}`. {{/release.dmg}}{{#release.appimage}}No Linux: `sha256sum {{release.appimage.name}}`. {{/release.appimage}}A resposta deve ter as mesmas letras e números. Maiúsculas e minúsculas não importam. Um checksum mostra que o arquivo chegou inteiro. O atestado lá de cima é a verificação mais forte para um arquivo que o tem, porque também mostra de onde o arquivo veio.
+{{#release.dmg}}No Mac, no Terminal: `shasum -a 256 {{release.dmg.name}}`. {{/release.dmg}}{{#release.appimage}}No Linux: `sha256sum {{release.appimage.name}}`. {{/release.appimage}}A resposta deve ter as mesmas letras e números. Maiúsculas e minúsculas não importam. Um checksum mostra que o arquivo chegou inteiro. Quando o arquivo tem o atestado descrito acima, essa é a verificação mais forte, porque também mostra de onde ele veio.
 
 ## O aviso do Windows
 
-{{^config.signed}}O SmartScreen avisa sobre o instalador do Portal porque ele ainda não tem assinatura de código. Esse aviso é sobre o certificado que falta, não sobre o conteúdo. As verificações desta página são o jeito de conhecer o conteúdo.{{/config.signed}}{{#config.signed}}Os arquivos do Portal para Windows são assinados. No Explorador de Arquivos, clique com o botão direito no arquivo, escolha **Propriedades** e depois **Assinaturas Digitais** para ver a assinatura.{{/config.signed}}{{#config.signPath}}
+{{^config.signed}}O SmartScreen avisa sobre o instalador do Portal porque ele ainda não tem assinatura de código. Esse aviso é sobre o certificado que falta, não sobre o conteúdo. Para ter certeza sobre o conteúdo, use as verificações desta página.{{/config.signed}}{{#config.signed}}Os arquivos do Portal para Windows são assinados. No Explorador de Arquivos, clique com o botão direito no arquivo, escolha **Propriedades** e depois **Assinaturas Digitais** para ver a assinatura.{{/config.signed}}{{#config.signPath}}
 
 Assinatura de código gratuita fornecida pela [SignPath.io](https://about.signpath.io), certificado da [SignPath Foundation](https://signpath.org). Quais arquivos são assinados, e como cada versão é aprovada, está na [Política de assinatura de código](/code-signing).{{/config.signPath}}
 
 ## Só daqui
 
-Baixe o Portal deste site ou das [versões no GitHub](https://github.com/{{config.repo}}/releases). Uma cópia de qualquer outro lugar não pode ser conferida desse jeito.
+Baixe o Portal deste site ou das [versões no GitHub](https://github.com/{{config.repo}}/releases). Uma cópia de outro lugar não tem como ser conferida desse jeito.

@@ -14,7 +14,7 @@ Seu login da Microsoft e do Minecraft nunca vai para o Portal. Ele fica entre o 
 
 Você faz login neste site pelo launcher no seu PC, porque é no launcher que você já está logado no Minecraft. Há dois jeitos.
 
-**Pelo launcher.** O launcher abre este site no seu navegador com um link de login. A página pergunta **Fazer login no Portal neste navegador?** Aperte **Fazer login**. Só diga sim se você mesmo apertou o botão no Portal agora há pouco. Se não foi você, aperte **Agora não**.
+**Pelo launcher.** O launcher abre este site no seu navegador com um link de login. A página pergunta **Fazer login no Portal neste navegador?** Clique em **Fazer login**. Só diga sim se você mesmo clicou no botão no Portal agora há pouco. Se não foi você, clique em **Agora não**.
 
 **Com um código.** Abra a [página de login](/signin) em qualquer navegador. Ela mostra um código. Abra o Portal Launcher no seu PC e digite o código quando o launcher pedir. A página faz o login sozinha quando o launcher responder.
 
@@ -23,7 +23,7 @@ Você faz login neste site pelo launcher no seu PC, porque é no launcher que vo
 | Um link de login | Uma vez, e por um minuto |
 | Um código | Cinco minutos |
 
-Se um link expirou, a página oferece **Gerar um novo código** no lugar.
+Se um link expirou, a página oferece a opção **Gerar um novo código**.
 
 ## A página da sua conta
 
@@ -41,13 +41,13 @@ A [sua conta](/account) tem tudo num só lugar.
 
 | Opção | Ligada | Desligada |
 |---|---|---|
-| **Solicitações de amizade** | Qualquer pessoa que saiba o seu nome pode enviar uma solicitação de amizade para você. | As solicitações ficam escondidas, e quem enviou não é avisado. Você as vê se ligar isto de novo. |
+| **Solicitações de amizade** | Qualquer pessoa que saiba o seu nome pode enviar uma solicitação de amizade para você. | As solicitações ficam escondidas, e quem enviou não é avisado. Elas aparecem se você ligar isto de novo. |
 | **Mostrar aos amigos o que estou fazendo** | Os amigos veem quando você está online e o que está jogando. | Os amigos não veem isso. |
 | **Estatísticas de jogo** | O Portal guarda um registro de quando e do que você joga. As horas e os números do seu perfil vêm daí. É assim que uma conta nova começa. | Nada é registrado. |
 {{#release.asksHelp}}| **Ajudar a melhorar o Portal** | O Portal envia quais recursos você usa, que tipo de PC você tem e como os jogos iniciam e falham.{{#release.helpsFromStart}} Fica ligado até você desligar, na configuração inicial ou depois.{{/release.helpsFromStart}} | Nada disso é enviado, e o que já foi enviado é excluído.{{^release.helpsFromStart}} Fica assim até você dizer sim.{{/release.helpsFromStart}} |
 | **Informar meu processador e minha placa de vídeo** | Os dados do seu PC incluem esses nomes, como AMD Ryzen 7 5800X. | Os nomes não são enviados, e os que já foram enviados são excluídos. |
 {{/release.asksHelp}}
-Desligar **Estatísticas de jogo** para o registro. O que foi coletado até ali fica guardado até você excluir. Veja [Estatísticas de jogo](/help/play-statistics).
+Com **Estatísticas de jogo** desligado, nada mais é registrado. O que foi coletado até ali fica guardado até você excluir. Veja [Estatísticas de jogo](/help/play-statistics).
 
 ## Modrinth
 
@@ -57,7 +57,7 @@ Quando há uma conta conectada, a página da conta mostra o nome dela e tem um b
 
 ## Onde você está logado
 
-A lista mostra cada login como **Site** ou **Launcher**, com quando foi usado pela última vez. O que você está olhando está marcado como **Aqui**.
+A lista mostra cada login como **Site** ou **Launcher**, com a data do último uso. O que você está usando agora aparece como **Aqui**.
 
 - **Sair da conta**, ao lado de um deles, encerra esse login.
 - **Sair de todos os outros lugares** encerra todos, menos o deste navegador.
@@ -66,7 +66,7 @@ Use isso quando você fez login num PC que não usa mais.
 
 ## Sair da conta
 
-Aperte **Sair da conta** no alto da página da sua conta. Isso tira este navegador da conta. O launcher continua logado.
+Clique em **Sair da conta** no alto da página da sua conta. Isso tira este navegador da conta. O launcher continua logado.
 
 ## O que o Portal guarda
 

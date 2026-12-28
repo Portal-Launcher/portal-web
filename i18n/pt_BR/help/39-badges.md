@@ -12,7 +12,7 @@ As insígnias mostram o que alguém fez. Não dá para comprá-las nem ganhá-la
 | Insígnia | Nome | O que significa | Como ganhar |
 | --- | --- | --- | --- |
 | ![Girar a insígnia Apoio desde o início](badge:early) | Apoio desde o início | Uma das primeiras pessoas a usar o Portal. | Entre enquanto o Portal é novo. Quando esse período acabar, ninguém mais poderá ganhar, e esta página vai dizer isso. |
-| ![Girar a insígnia Criação](badge:creator) | Criação | Cria mods ou packs que outras pessoas jogam. | Tenha um mod ou um pack no Modrinth com mais de 10.000 downloads, e conecte essa conta do Modrinth ao Portal. Depois abra as suas insígnias e aperte o botão ao lado de Criação. |
+| ![Girar a insígnia Criação](badge:creator) | Criação | Cria mods ou packs que outras pessoas jogam. | Tenha um mod ou um pack no Modrinth com mais de 10.000 downloads, e conecte essa conta do Modrinth ao Portal. Depois abra as suas insígnias e clique no botão ao lado de Criação. |
 | ![Girar a insígnia Natal](badge:christmas) | Natal | Abriu o Portal no dia de Natal. | Abra o Portal em 25 de dezembro, no horário de Nova York. Dá para ganhar todo ano. |
 
 ## Dadas pela equipe do Portal
@@ -24,9 +24,9 @@ Você não precisa se candidatar a estas. É a equipe do Portal que as dá.
 | ![Girar a insígnia Colaboração](badge:maker) | Colaboração | Contribuiu com código, arte ou textos para o Portal. | Faça algo que passe a ser parte do Portal. O código dele é [aberto a todos](https://github.com/Portal-Launcher/PortalLauncher). |
 | ![Girar a insígnia Caça-bugs](badge:bugs) | Caça-bugs | Encontrou um bug e ajudou a corrigir. | Relate um bug e ajude a corrigi-lo. [Relatar um bug](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![Girar a insígnia Testes](badge:tester) | Testes | Testa versões antecipadas do Portal. | Ajude a testar o Portal. Com esta insígnia, você pode escolher [versões antecipadas](/help/beta-channel) nas Configurações. |
-| ![Girar a insígnia Curadoria](badge:guide) | Curadoria | Cria coleções para Descobrir. | A equipe do Portal escolhe quem recebe. Com esta insígnia, você pode [criar coleções](/help/discover#make-collections). |
+| ![Girar a insígnia Curadoria](badge:guide) | Curadoria | Cria coleções para o Descobrir. | A equipe do Portal escolhe quem recebe. Com esta insígnia, você pode [criar coleções](/help/discover#make-collections). |
 | ![Girar a insígnia Tradução](badge:words) | Tradução | Ajudou a traduzir o Portal. | Traduza o Portal ou melhore uma tradução. |
-| ![Girar a insígnia Chave-mestra](badge:lock) | Chave-mestra | Encontrou um problema de segurança e o relatou em particular. | Encontre um problema de segurança no Portal e [relate-o só à equipe do Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
+| ![Girar a insígnia Chave-mestra](badge:lock) | Chave-mestra | Encontrou um problema de segurança e o relatou de forma privada. | Encontre um problema de segurança no Portal e [relate-o só à equipe do Portal](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new). |
 
 ## Só para a equipe do Portal
 
@@ -38,7 +38,7 @@ Se alguém disser que é do Portal e não tiver a insígnia da equipe, não acre
 
 ## Escolher quais aparecem
 
-Abra o seu perfil e aperte **Insígnias**. Você pode mostrar cinco, na ordem que quiser, e arrastá-las para mudar a ordem. A insígnia da equipe não conta entre essas cinco.
+Abra o seu perfil e clique em **Insígnias**. Você pode mostrar cinco, na ordem que quiser, e arrastá-las para mudar a ordem. A insígnia da equipe não conta entre essas cinco.
 
 A mesma janela lista todas as insígnias que existem, e como ganhar cada uma. Quando você ganha uma nova, o Portal avisa você e mais ninguém. Ela aparece no seu perfil quando você a coloca lá.
 
