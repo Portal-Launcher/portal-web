@@ -31,12 +31,12 @@ Ce genre de liens ne fonctionne qu’à l’intérieur d’un même disque, et p
 - dans OneDrive,
 - sur un disque qui ne peut pas donner deux noms à un fichier, comme les disques FAT, exFAT et réseau.
 
-La page Stockage nomme chaque dossier concerné, et dit pourquoi.
+La page Stockage indique chaque dossier concerné, et pourquoi.
 
 ## Récupérer plus de place
 
 La même page propose encore :
 
-- **Archiver** réunit une instance à laquelle vous ne jouez pas dans un seul fichier et la retire de votre bibliothèque. **Restaurer** la ramène telle qu’elle était.
+- **Archiver** range dans un seul fichier une instance à laquelle vous ne jouez pas, et la retire de votre bibliothèque. **Restaurer** la ramène telle qu’elle était.
 - **Libérer de l’espace** efface ce que Portal peut retélécharger : les packs et les images téléchargés, les listes de versions, et les journaux de plus de 30 jours.
-- **Vérifier les fichiers stockés** lit chaque fichier partagé et le compare à ce qui a été téléchargé. Un fichier abîmé est téléchargé de nouveau.
+- **Vérifier les fichiers stockés** lit chaque fichier partagé et le compare à ce qui a été téléchargé. Un fichier endommagé est téléchargé de nouveau.

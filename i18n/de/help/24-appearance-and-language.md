@@ -1,11 +1,11 @@
-source: 7852f2b9
+source: 443cdd1d
 title: Darstellung und Sprache
 seo: Designs, Farben und Sprachen in Portal Launcher
 section: Mach es zu deinem
 description: Zwischen dunkel und hell wechseln, eine Akzentfarbe wählen, alles größer oder kleiner machen und die Sprache ändern, die Portal spricht.
 keywords: Design, Dark Mode, dunkler Modus, Light Mode, heller Modus, Farben, Akzentfarbe, Schriftgröße, Textgröße, Zoom, Skalierung, zu klein, Titelleiste, Animationen, Bewegung reduzieren, Sprache, Übersetzung, Deutsch, Englisch, Raster, Listenansicht, Seitenleiste, übersetzen, andere Sprachen, theme, language
 ---
-Wie Portal aussieht, findest du in **Einstellungen** unter **Darstellung**. Alles dort ändert sich, sobald du klickst, also probier ruhig herum.
+Wie Portal aussieht, findest du in **Einstellungen** unter **Darstellung**. Alles dort ändert sich, sobald du klickst, also probiere ruhig herum.
 
 ![Die Seite „Darstellung“ in den Einstellungen, mit den Designs „Dunkel“, „Hell“ und „Wie System“, einer Reihe von Akzentfarben und einem Schieberegler für die Größe der Oberfläche.](settings)
 
@@ -15,7 +15,7 @@ Wie Portal aussieht, findest du in **Einstellungen** unter **Darstellung**. Alle
 
 - **Dunkel**, so startet Portal.
 - **Hell**.
-- **Wie System**, das Windows folgt, wenn es zwischen Tag und Nacht wechselt.
+- **Wie System**, das sich nach Windows richtet, wenn es zwischen Tag und Nacht wechselt.
 
 ## Akzentfarbe
 
@@ -30,20 +30,20 @@ Wie Portal aussieht, findest du in **Einstellungen** unter **Darstellung**. Alle
 | Einstellung | Was sie tut |
 |---|---|
 | **Titelleiste von Windows verwenden** | Aus: Die obere Leiste von Portal ist die Titelleiste und hat ihre eigenen Fensterschaltflächen. An: Windows zeichnet darüber seine übliche Titelleiste, die manche Fenster-Tools und Designs erwarten. |
-| **Bewegung reduzieren** | Dinge erscheinen an Ort und Stelle, statt zu gleiten und einzublenden. Schonender für die Augen und für schwache Grafikchips. |
+| **Animationen reduzieren** | Dinge erscheinen an Ort und Stelle, statt hereinzugleiten und sich einzublenden. Schonender für die Augen und für schwache Grafikchips. |
 | **Instanzen anzeigen als** | **Raster** zeigt Karten mit Titelbildern, **Kompakt** bringt eine große Bibliothek auf einen Bildschirm, und **Liste** hat eine Spalte für jede Angabe. |
 | **Mit eingeklappter Seitenleiste starten** | Die Seitenleiste zeigt nur Symbole, bis du sie öffnest. **Strg B** klappt sie jederzeit ein. |
 
 ## Sprache
 
 1. Öffne **Einstellungen**, dann **Allgemein**.
-2. Wähl unter **Sprache und Region** eine **Sprache**. Die Liste lässt sich durchsuchen.
+2. Wähle unter **Sprache und Region** eine **Sprache**. Die Liste lässt sich durchsuchen.
 
 Portal wechselt, sobald du eine wählst. Der allererste Bildschirm der Einrichtung hat dieselbe Auswahl in seiner Ecke.
 
 Das ändert nur Portal. Minecraft behält seine eigene Spracheinstellung, im Spiel selbst.
 
-In der Liste stehen die Sprachen, in die Portal vollständig übersetzt ist: Englisch, Deutsch, Spanisch, Französisch, Japanisch, Koreanisch, brasilianisches Portugiesisch, Russisch und vereinfachtes Chinesisch. **Wie dieser PC** richtet sich nach der Sprache deines Computers oder nimmt Englisch, wenn Portal sie nicht hat.
+In der Liste stehen die Sprachen, in die Portal vollständig übersetzt ist: Englisch, Deutsch, Spanisch, Französisch, Japanisch, Koreanisch, brasilianisches Portugiesisch, Russisch, vereinfachtes Chinesisch, Malaiisch und Filipino. **Wie dieser PC** richtet sich nach der Sprache deines Computers oder nimmt Englisch, wenn Portal sie nicht hat.
 
 ## Datum und Zahlen
 
@@ -51,4 +51,4 @@ In der Liste stehen die Sprachen, in die Portal vollständig übersetzt ist: Eng
 
 ## Das Aussehen deines Spielers
 
-Skins und Umhänge sind an einem anderen Ort: Siehe [Die Garderobe](/help/wardrobe).
+Skins und Umhänge findest du woanders: siehe [Die Garderobe](/help/wardrobe).

@@ -7,11 +7,11 @@ keywords: mise à jour, mettre à jour, nouvelle version, rechercher des mises �
 ---
 ## Mettre à jour
 
-Portal vérifie une fois par jour s’il existe une nouvelle version, et vous prévient quand il y en a une. Rien n’est installé sans vous demander. La mise à jour remplace le launcher et ne touche pas à vos instances, vos paramètres ni vos comptes.
+Portal vérifie une fois par jour s’il existe une nouvelle version, et vous prévient quand il y en a une. Rien n’est installé sans votre accord. La mise à jour remplace le launcher et ne touche pas à vos instances, vos paramètres ni vos comptes.
 
-Pour vérifier à la main, appuyez sur **Ctrl K**, tapez **nouvelle version**, et choisissez **Rechercher une nouvelle version de Portal**. Cela ouvre les Paramètres, où vous appuyez sur **Vérifier maintenant**.
+Pour vérifier à la main, appuyez sur **Ctrl K**, tapez **nouvelle version**, et choisissez **Rechercher une nouvelle version de Portal**. Cela ouvre les Paramètres, où vous cliquez sur **Vérifier maintenant**.
 
-La fréquence à laquelle Portal vérifie, et s’il reçoit les versions finales ou les versions anticipées, se règlent dans **Paramètres**, sous **Général**. Voir [Recevoir les nouvelles versions anticipées](/help/beta-channel).
+La fréquence à laquelle Portal vérifie, et s’il reçoit les versions finales ou les versions de test, se règlent dans **Paramètres**, sous **Général**. Voir [Recevoir les nouvelles versions en avance](/help/beta-channel).
 
 {{#release.dmg}}**Sur Mac,** Portal vous prévient quand une nouvelle version sort, et **Rechercher des mises à jour** dans **Paramètres**, sous **Général**, télécharge son image disque. Ouvrez-la, faites de nouveau glisser Portal Launcher dans **Applications**, et choisissez **Remplacer**. Vos instances restent où elles sont.
 

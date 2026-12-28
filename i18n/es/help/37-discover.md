@@ -1,7 +1,7 @@
 source: a5acedf7
 title: Descubrir, creadores y reseñas
 section: Mods y packs
-description: Qué muestra la portada y por qué, cómo seguir a quienes hacen lo que te gusta y cómo funcionan las valoraciones.
+description: Qué muestra la portada y por qué, cómo seguir a quienes hacen lo que te gusta y cómo funcionan las calificaciones.
 keywords: descubrir, discover, portada, página principal, en alza, tendencias, populares, modpacks nuevos, recomendados, recomendaciones, colecciones, seguir, creador, autor, reseña, opinión, valoración, puntuación, valorar mods, estrellas, recomendar, pulgar arriba, denunciar una reseña, responder, a qué jugar, curador, curaduría, crear una colección, me gusta, mis reseñas
 needs: accounts
 ---
@@ -9,46 +9,46 @@ Abre **Descubrir**. La búsqueda y los filtros están arriba y funcionan como si
 
 ## Qué hay en la portada
 
-- **En alza esta semana** es lo que ha crecido mucho más rápido que otros de su tamaño. Un pack pequeño que se ha duplicado está aquí, y uno que siempre fue grande no. Portal lo calcula cada noche a partir de los números que Modrinth muestra a todo el mundo.
-- **Porque juegas a…** parte de un pack de tu biblioteca y muestra otros que comparten los mods que lo hacen ser lo que es. En los mods, es lo que combina con los que ya tienes. Esto se calcula en tu PC.
-- Las **Colecciones** se preparan a mano, por Portal y por curadores, con una línea que dice por qué está ahí cada cosa. Cada lunes llegan otras, elegidas al azar. Pulsa el nombre de quien hizo una para abrir su perfil.
-- **Nuevos y populares** muestra proyectos nuevos que gustan a la gente. **Joyas ocultas** muestra otros menos conocidos que la mayoría conserva.
+- **En alza esta semana** es lo que creció mucho más rápido que otros de su tamaño. Ahí aparece un pack pequeño que se duplicó, y no uno que siempre fue grande. Portal lo calcula cada noche a partir de los números que Modrinth muestra a todo el mundo.
+- **Porque juegas a…** parte de un pack de tu biblioteca y muestra otros que comparten sus mods más característicos. En los mods, es lo que combina con los que ya tienes. Esto se calcula en tu PC.
+- Las **Colecciones** se preparan a mano, por Portal y por curadores, con una línea que dice por qué está ahí cada cosa. Cada lunes llegan otras, elegidas al azar. Presiona el nombre de quien hizo una para abrir su perfil.
+- **Nuevos y populares** muestra proyectos nuevos que le gustan a la gente. **Joyas ocultas** muestra otros menos conocidos que casi todos conservan.
 
-Si una parte no tiene nada que merezca la pena mostrar, ese día no aparece. Lo que ya tienes lo dice: **Instalado**, **Actualización pendiente** o **En cola**.
+Si una parte no tiene nada que valga la pena mostrar, ese día no aparece. Lo que ya tienes lo dice: **Instalado**, **Actualización pendiente** o **En cola**.
 
 ## Seguir a un creador
 
-Pulsa el nombre de quien hizo un pack o un mod para ver todo su trabajo, y **Seguir** para enterarte de lo próximo que saque. Lo que publica aparece en la portada y en tus notificaciones.
+Presiona el nombre de quien hizo un pack o un mod para ver todo su trabajo, y **Seguir** para enterarte de lo próximo que saque. Lo que publica aparece en la portada y en tus notificaciones.
 
-A nadie se le dice que lo sigues. Para esto no necesitas una cuenta. Con una [cuenta de Portal](/help/portal-account), la lista es la misma en todos tus PC.
+Nadie se entera de que lo sigues. Para esto no necesitas una cuenta. Con una [cuenta de Portal](/help/portal-account), la lista es la misma en todas tus PC.
 
-## Valoraciones y reseñas
+## Calificaciones y reseñas
 
-“8 de cada 10 lo recomiendan” significa que, de todos los que lo jugaron en Portal y respondieron, ocho de cada diez lo recomiendan. Aparece cuando han respondido diez jugadores. Antes de eso, Portal dice que todavía son muy pocos y muestra lo que hay para leer.
+“8 de cada 10 lo recomiendan” significa que, de todos los que lo jugaron en Portal y respondieron, ocho de cada diez lo recomiendan. Aparece a partir de diez respuestas. Antes de eso, Portal dice que todavía son muy pocas y muestra las reseñas que haya.
 
-Para valorar algo, primero juégalo media hora. Hay dos respuestas, **Lo recomiendo** y **No lo recomiendo**, y puedes añadir hasta tres palabras y unas líneas. Puedes cambiar o eliminar tu respuesta cuando quieras. Puedes darla:
+Para calificar algo, primero juégalo media hora. Hay dos respuestas, **Lo recomiendo** y **No lo recomiendo**, y puedes agregar hasta tres palabras y unas líneas. Puedes cambiar o eliminar tu respuesta cuando quieras. Puedes darla:
 
 - en la página del pack o del mod en Descubrir, en **Reseñas**
 - junto a cada mod, en la lista de mods de una instancia
-- para toda una instancia a la vez: abre su lista de mods y pulsa **Valorar mods**
-- en el **Resumen** de una instancia: después de jugar, te pregunta por dos cosas que aún no has valorado, como mucho una vez por semana
+- para toda una instancia a la vez: abre su lista de mods y presiona **Calificar mods**
+- en el **Resumen** de una instancia: después de jugar, te pregunta por dos cosas que aún no calificaste, como máximo una vez por semana
 
-**Tú decides quién la lee**: todos, tus amigos o nadie. Una respuesta que nadie puede leer cuenta igualmente en la valoración. Cuánto tiempo has jugado aparece al lado solo para quienes pueden ver tus horas en tu perfil.
+**Tú decides quién la lee**: todos, tus amigos o nadie. Una respuesta que nadie puede leer también cuenta en la calificación. Tu tiempo jugado aparece al lado solo para quienes pueden ver tus horas en tu perfil.
 
 Las reseñas de tus amigos y de las personas a las que sigues van primero. Cuando un amigo recomienda algo, ves su nombre al lado, en Descubrir y en tu lista de mods. Todo lo que recomiendas y otros pueden leer está en [tu perfil](/help/your-profile).
 
-Debajo de una reseña hay un pulgar arriba y un pulgar abajo, para decir si te sirvió. [Tus reseñas](/account#reviews) están juntas en este sitio web: allí puedes cambiarlas o eliminarlas, y ver cuánta gente vio cada una y qué le pareció. Portal cuenta las visitas sin guardar quién miró.
+Debajo de una reseña hay un pulgar arriba y un pulgar abajo, para decir si te sirvió. [Tus reseñas](/account#reviews) están juntas en este sitio web: ahí puedes cambiarlas o eliminarlas, y ver cuánta gente vio cada una y qué le pareció. Portal cuenta cuántos la vieron, pero no guarda quiénes.
 
 ## Si haces packs o mods
 
-Puedes responder una vez a cada reseña, y todos los que pueden leer la reseña ven tu respuesta. Portal sabe que un proyecto es tuyo cuando tu cuenta de Modrinth está conectada y forma parte del equipo del proyecto allí. Si un proyecto solo está en CurseForge, escribe a {{config.contact}}.
+Puedes responder una vez a cada reseña, y todos los que pueden leer la reseña ven tu respuesta. Portal sabe que un proyecto es tuyo cuando tu cuenta de Modrinth está conectada y forma parte del equipo del proyecto en Modrinth. Si un proyecto solo está en CurseForge, escribe a {{config.contact}}.
 
-No puedes valorar tu propio trabajo.
+No puedes calificar tu propio trabajo.
 
 ## Crear colecciones
 
-El equipo de Portal da a algunos jugadores la [insignia Curaduría](/help/badges). Crean colecciones en [la página de su cuenta](/account#collections): buscan mods, packs y shaders, dicen por qué está ahí cada uno y eligen una portada. Una colección publicada espera su semana en Descubrir y, mientras tanto, está en el perfil de quien la hizo, en este sitio web.
+El equipo de Portal les da a algunos jugadores la [insignia Curaduría](/help/badges). Crean colecciones en [la página de su cuenta](/account#collections): buscan mods, packs y shaders, dicen por qué está ahí cada uno y eligen una portada. Una colección publicada espera su semana en Descubrir y, mientras tanto, aparece en el perfil de quien la hizo, en este sitio web.
 
 ## Denunciar una reseña
 
-Abre el menú de una reseña y elige **Denunciar esta reseña**. Una reseña trata sobre el pack, no sobre la persona que lo hizo. El equipo de Portal revisa todas las denuncias, y a quien escribió la reseña no se le dice quién la envió. Una colección se puede denunciar de la misma forma.
+Abre el menú de una reseña y elige **Denunciar esta reseña**. Una reseña trata sobre el pack, no sobre la persona que lo hizo. El equipo de Portal revisa todas las denuncias, y quien escribió la reseña no se entera de quién la denunció. Una colección se puede denunciar de la misma forma.

@@ -1,0 +1,50 @@
+source: 8b013fdb
+title: RLCraft 설치하는 방법
+seo: RLCraft 설치 방법과 꼭 필요한 설정
+crumb: guides
+published: 2026-12-28
+ld: faq app
+keywords: rlcraft, 알엘크래프트, rl크래프트, rlcraft 설치, rlcraft 모드팩, rlcraft 램, rlcraft 옵티파인, rlcraft 검은 화면, rlcraft 튕김, rlcraft 1.12.2, rlcraft 서버, 하드코어 모드팩, 마인크래프트 생존 모드팩
+description: Minecraft 1.12.2 Forge용 하드코어 생존 팩 RLCraft를 설치하세요. 필요한 메모리, 검은 화면을 막는 OptiFine 설정 등을 알려 드려요.
+lead: RLCraft는 Minecraft 1.12.2와 Forge에서 돌아가는 아주 어려운 생존 팩이에요. 갈증과 체온이 있고, 레벨을 올리며 스킬을 해금하고, 전용 몹과 던전도 나와요. 오래된 Minecraft에서 돌아가기 때문에 옛 버전 Java가 필요하고, 메모리도 게임 기본값보다 많이 줘야 해요. 둘 다 준비해 주는 런처를 쓰면 클릭 몇 번으로 설치할 수 있어요.
+group: packs
+order: 6
+card: RLCraft
+say: Forge 1.12.2용 하드코어 생존 팩과 필요한 설정.
+go: #settings|필요한 설정
+end: 탐색에서 RLCraft를 찾아 설치를 누르세요.
+next: install-dawncraft fix-minecraft-modpack-crash allocate-more-ram-to-minecraft
+---
+<div class="gd">
+<h2>Portal Launcher에서 RLCraft 설치하기</h2>
+<ol class="steps">
+<li><strong>Portal Launcher 받기</strong><a class="link" href="/download">다운로드</a>해서 열고, Minecraft: Java Edition을 소유한 Microsoft 계정으로 로그인하세요.</li>
+<li><strong>팩 검색하기</strong>탐색을 열고 RLCraft를 검색하세요. CurseForge에 있는 Shivaxi의 팩이에요.</li>
+<li><strong>설치 누르기</strong>Portal이 Minecraft 1.12.2와 팩에 맞는 Forge 버전을 준비해요. 'Portal이 Java 관리'가 켜져 있으면 1.12.2에 필요한 옛 버전 Java도 알아서 받아 와요.</li>
+<li><strong>4GB를 주고 플레이 누르기</strong>인스턴스의 설정 탭을 열고 Java와 메모리에서 메모리 양을 정하세요. 자세한 내용은 아래에서 알려 드려요.</li>
+</ol>
+<p>일부 CurseForge 제작자는 다른 런처가 자기 파일을 받지 못하게 해요. 팩에 그런 파일이 있으면 Portal이 필요한 파일과 각 페이지로 가는 버튼이 있는 창을 열어요. 브라우저에서 다운로드하면 Portal이 다운로드 폴더에서 파일을 가져와 계속 진행해요. <a class="link" href="/help/download-by-hand">더 알아보기</a></p>
+
+<h2>RLCraft에 필요한 메모리</h2>
+<p>RLCraft 페이지에는 1GB로는 부족하고 3~4GB가 필요하다고 나와 있어요. 인스턴스의 설정 탭에서 메모리를 4GB로 정하세요. 이 인스턴스만 바뀌고, 다른 팩은 원래 값을 그대로 써요. <a class="link" href="/allocate-more-ram-to-minecraft">Minecraft에 필요한 RAM</a></p>
+
+<h2 id="settings">RLCraft에 필요한 설정</h2>
+<p>팩 페이지에 나온 내용이고, 대부분 OptiFine 이야기예요. OptiFine은 RLCraft에 들어 있지 않으니, 직접 넣지 않았다면 OptiFine 설정은 신경 쓰지 않아도 돼요.</p>
+<dl class="points">
+<div><dt>1.12.2용 최신 OptiFine 쓰기</dt><dd>예전 E3 빌드를 쓰면 튕긴다고 해요.</dd></div>
+<div><dt>빠른 렌더(Fast Render) 끄기</dt><dd>OptiFine 설정에 있어요. 켜 두면 화면이 검게 나와요.</dd></div>
+<div><dt>셰이더를 쓴다면 내부 셰이더 유지하기</dt><dd>셰이더를 꺼짐으로 두지 말고, 적어도 (내부)로 두세요.</dd></div>
+<div><dt>VanillaFix나 BetterFPS 넣지 않기</dt><dd>둘 다 RLCraft에서 작동하지 않는다고 해요.</dd></div>
+</dl>
+
+<h2>친구와 RLCraft 플레이하기</h2>
+<p>RLCraft 페이지에 서버 팩이 있고, 서버 설정에 <code>enable-command-block=true</code>가 필요하다고 나와 있어요. 팩의 최신 버전은 2023년 6월에 나온 v2.9.3이에요. 버전이 거의 바뀌지 않아서, 지금 설치하는 친구는 모두 같은 버전을 받아요. 팩을 조금이라도 바꿀 때 모두의 팩을 똑같이 맞추려면 Portal에서 인스턴스를 공유하세요. <a class="link" href="/play-modpacks-with-friends">친구와 모드팩 플레이하는 방법</a></p>
+
+<h2>자주 묻는 질문</h2>
+<h3>RLCraft에서 검은 화면만 나와요. 왜 그런가요?</h3>
+<p>팩 페이지에서는 OptiFine의 빠른 렌더(Fast Render)를 원인으로 꼽아요. 이 옵션을 끄세요. OptiFine을 쓰지 않는다면 <a class="link" href="/fix-minecraft-modpack-crash#read">크래시 분석기</a>에 로그를 붙여 넣어 무엇 때문에 멈추는지 확인하세요.</p>
+<h3>RLCraft에는 어떤 Java가 필요한가요?</h3>
+<p>Minecraft 1.12.2는 Java 8로 돌아가요. Portal이 이 인스턴스에 쓸 Java 8을 다운로드하고, 최신 팩이 쓰는 Java와 따로 보관해요. 직접 설치할 건 없어요.</p>
+<h3>RLCraft는 아직 업데이트되나요?</h3>
+<p>CurseForge에 올라온 최신 버전은 2023년 6월에 나온 v2.9.3이에요. 지금도 그때처럼 설치하고 플레이할 수 있어요.</p>
+</div>

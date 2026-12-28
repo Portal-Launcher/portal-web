@@ -25,7 +25,7 @@ next: best-minecraft-launcher-for-friends portal-vs-prism-launcher move-from-pri
 <div><dt>Modrinth 和 CurseForge 都要，没有广告</dt><dd>Portal Launcher 或 Prism Launcher</dd></div>
 <div><dt>整合包老是崩溃</dt><dd>Portal Launcher</dd></div>
 <div><dt>只用 Modrinth 上的内容</dt><dd>Modrinth App</dd></div>
-<div><dt>在启动器里运行服务器</dt><dd>GDLauncher</dd></div>
+<div><dt>在启动器里开服务器</dt><dd>GDLauncher</dd></div>
 <div><dt>基岩版，或者不用 Mod</dt><dd>Minecraft Launcher</dd></div>
 </dl>
 </aside>
@@ -44,24 +44,24 @@ next: best-minecraft-launcher-for-friends portal-vs-prism-launcher move-from-pri
 <tr><th scope="row">支持系统</th><td>{{os.names}}</td><td>Windows、macOS、Linux（部分系统上有已知问题）</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td><td>Windows、macOS、Linux</td></tr>
 </tbody>
 </table></div>
-<p class="compare__note">2026 年 12 月对照各启动器自己的网站或源代码核实，来源列在文末。“副本”可以发给好友，但之后的改动必须重新发送。<a class="link" href="/compare">所有项目，还包括 Minecraft Launcher</a></p>
+<p class="compare__note">2026 年 12 月依据各启动器官网或源代码核实，来源列在文末。“副本”可以发给好友，但之后的改动必须重新发送。<a class="link" href="/compare">所有项目，还包括 Minecraft Launcher</a></p>
 
 <h2>挑 Minecraft 启动器时看什么</h2>
 <dl class="points">
-<div><dt>两个目录都有</dt><dd>很多 Mod 只在 Modrinth 上有，或者只在 CurseForge 上有。能同时搜索两边的启动器，省得你装两个。</dd></div>
+<div><dt>两大平台都支持</dt><dd>很多 Mod 只在 Modrinth 上有，或者只在 CurseForge 上有。能同时搜索两边的启动器，省得你装两个。</dd></div>
 <div><dt>支持所有 Mod 加载器</dt><dd>Fabric、Forge、NeoForge 和 Quilt。新的整合包大多用 NeoForge 或 Fabric，老一些的用 Forge。</dd></div>
 <div><dt>实例互相独立</dt><dd>每个整合包都有自己的文件夹，一个整合包的 Mod 不会弄坏另一个。</dd></div>
-<div><dt>替你管好 Java</dt><dd>不同的 Minecraft 版本需要不同版本的 Java。好的启动器会自己下载合适的那个。</dd></div>
+<div><dt>替你管好 Java</dt><dd>不同的 Minecraft 版本需要不同版本的 Java。好的启动器会自动下载合适的。</dd></div>
 <div><dt>共享整合包</dt><dd>带 Mod 联机时，每台电脑上都要有同样的 Mod、同样的版本，整合包每改一次都是如此。</dd></div>
-<div><dt>出问题时能帮上忙</dt><dd>总有一天会有某个 Mod 崩溃。那时你要的是原因和解决办法，而不只是一份日志。</dd></div>
+<div><dt>出问题时能帮上忙</dt><dd>迟早会遇到 Mod 崩溃。到时候你要的是原因和解决办法，而不只是一份日志。</dd></div>
 </dl>
 
 <h2>逐个简单说说</h2>
 <h3>Portal Launcher</h3>
-<p>Portal 是一款免费、开源的启动器，用来玩带 Mod 的 Minecraft: Java Edition。它同时搜索 Modrinth 和 CurseForge，替你装好 Fabric、Forge、NeoForge 或 Quilt，并自己下载 Java。它的不同之处在于一起玩：整合包只需分享一次，改动之后点“推送更新”，好友下次玩的时候就是新版本。<a class="link" href="/play-modpacks-with-friends">共享整合包是怎么运作的</a></p>
+<p>Portal 是一款免费、开源的启动器，用来玩带 Mod 的 Minecraft: Java Edition。它同时搜索 Modrinth 和 CurseForge，替你装好 Fabric、Forge、NeoForge 或 Quilt，并自动下载 Java。它的特别之处在于一起玩：整合包只需分享一次，改动之后点“推送更新”，好友下次玩的时候就是新版本。<a class="link" href="/play-modpacks-with-friends">了解共享整合包</a></p>
 {{#accounts}}<p>你还可以开放自己的单人游戏世界，好友从他们自己的启动器就能加入，不用租服务器。<a class="link" href="/join-a-friends-world">加入好友的世界</a></p>{{/accounts}}
-<figure class="fig"><div class="shot">{{img c-crash sizes="(max-width: 1100px) 92vw, 900px" alt="崩溃之后的 Portal：缺少一个叫 YetAnotherConfigLib 的 Mod，旁边有一个获取它的按钮。"}}</div><figcaption>崩溃之后，Portal 会读日志，说出它发现了什么，并给出下一步，比如获取缺少的 Mod。</figcaption></figure>
-<p>Mod 更新在安装前可以先看改了什么，装完也能撤销；每次启动前都可以备份世界；衣橱还能把你的皮肤换成和整合包相配的。<a class="link" href="/features">Portal 能做的一切</a></p>
+<figure class="fig"><div class="shot">{{img c-crash sizes="(max-width: 1100px) 92vw, 900px" alt="崩溃之后的 Portal：缺少一个叫 YetAnotherConfigLib 的 Mod，旁边有下载它的按钮。"}}</div><figcaption>崩溃之后，Portal 会读日志，告诉你问题出在哪，并给出下一步，比如下载缺少的 Mod。</figcaption></figure>
+<p>Mod 更新在安装前可以先看改了什么，装完也能撤销；每次启动前都可以备份世界；衣橱还能把你的皮肤换成和整合包相配的。<a class="link" href="/features">Portal 的全部功能</a></p>
 
 <h3>Modrinth App</h3>
 <p>Modrinth 自家的开源启动器，用来玩 Modrinth 上的 Mod 和整合包。它有好友列表，并推出了共享实例（Shared Instances），Portal 分享整合包用的就是这个服务，所以两者可以一起用。不购买 Modrinth+ 就会显示广告。<a class="link" href="/portal-vs-modrinth-app">Portal 对比 Modrinth App</a></p>
@@ -73,7 +73,7 @@ next: best-minecraft-launcher-for-friends portal-vs-prism-launcher move-from-pri
 <p>由一个志愿者团队制作的开源启动器，源自 MultiMC，能精细控制每个实例。Portal 就是基于它打造的，并加上了好友、共享整合包、崩溃帮助和全新的界面。<a class="link" href="/portal-vs-prism-launcher">Portal 对比 Prism Launcher</a></p>
 
 <h3>GDLauncher</h3>
-<p>一款免费的启动器，从 Modrinth 和 CurseForge 安装内容，还能运行服务器。它的代码可以查看，但采用的不是开源许可证，并且会显示一条横幅广告。分享整合包时给出的是一个代码，对应一份副本，一天或一周后失效。<a class="link" href="/portal-vs-gdlauncher">Portal 对比 GDLauncher</a></p>
+<p>一款免费的启动器，从 Modrinth 和 CurseForge 安装内容，还能开服务器。它的源代码可以查看，但采用的不是开源许可证，并且会显示一条横幅广告。分享整合包时会生成一个分享码，好友用它得到的是一份副本，一天或一周后失效。<a class="link" href="/portal-vs-gdlauncher">Portal 对比 GDLauncher</a></p>
 
 <h3>Minecraft Launcher</h3>
 <p>Mojang 的官方启动器，能启动 Java 版，在 Windows 上还能启动基岩版。它不会帮你查找或安装 Mod：你要运行每个 Mod 加载器自己的安装程序，再手动把 Mod 复制到游戏文件夹里。</p>
@@ -83,15 +83,15 @@ next: best-minecraft-launcher-for-friends portal-vs-prism-launcher move-from-pri
 
 <h2>常见问题</h2>
 <h3>2026 年最好的 Minecraft 启动器是哪款？</h3>
-<p>如果是和好友一起玩带 Mod 的 Minecraft: Java Edition，那就是 Portal Launcher。它免费，没有广告，从 Modrinth 和 CurseForge 都能安装，还能让一整群人的共享整合包保持一致。玩基岩版，就用官方的 Minecraft Launcher。</p>
+<p>如果是和好友一起玩带 Mod 的 Minecraft Java 版，那就是 Portal Launcher。它免费，没有广告，从 Modrinth 和 CurseForge 都能安装，还能让大家的共享整合包始终一致。玩基岩版，就用官方的 Minecraft Launcher。</p>
 <h3>没有广告的免费 Minecraft 启动器里，哪款最好？</h3>
 <p>Portal Launcher 和 Prism Launcher 都免费、开源，没有广告，也没有付费版。Portal 还多了共享整合包、好友列表和崩溃帮助。<a class="link" href="/minecraft-launcher-without-ads">没有广告的启动器</a></p>
 <h3>哪款启动器最适合玩整合包？</h3>
 <p>能同时从 Modrinth 和 CurseForge 安装的，因为很多整合包只在其中一个上面有。Portal Launcher、Prism Launcher 和 GDLauncher 都可以。<a class="link" href="/install-minecraft-modpacks">如何安装整合包</a></p>
 <h3>第三方 Minecraft 启动器安全吗？</h3>
-<p>知名的开源启动器是安全的。谁都可以阅读它们的代码，而且你是在 Microsoft 自己的页面上登录，所以启动器永远看不到你的密码。只从启动器自己的网站或它的 GitHub 页面下载，凡是说不用购买就能玩游戏的，都要避开。</p>
-<h3>哪款启动器能运行 Minecraft 服务器？</h3>
-<p>GDLauncher 能创建并运行服务器。用其他启动器的话，你要单独启动一个服务器，或者租一个。{{#accounts}}如果只是和几个好友一起玩，也许根本用不着服务器。<a class="link" href="/join-a-friends-world">不用服务器一起玩</a>{{/accounts}}</p>
+<p>知名的开源启动器是安全的。谁都可以阅读它们的代码，而且你是在 Microsoft 官方页面上登录，所以启动器永远看不到你的密码。只从启动器官网或它的 GitHub 页面下载，凡是说不用购买就能玩游戏的，都要避开。</p>
+<h3>哪款启动器能开 Minecraft 服务器？</h3>
+<p>GDLauncher 能创建并运行服务器。用其他启动器的话，要自己另外开一个服务器，或者租一个。{{#accounts}}如果只是和几个好友一起玩，也许根本用不着服务器。<a class="link" href="/join-a-friends-world">不用服务器一起玩</a>{{/accounts}}</p>
 <h3>我能同时用多款启动器吗？</h3>
 <p>能。每款启动器都把实例放在自己的文件夹里，互不妨碍。</p>
 

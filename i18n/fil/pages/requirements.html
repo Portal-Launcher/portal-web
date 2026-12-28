@@ -1,0 +1,63 @@
+source: 07d2050b
+title: Ano ang kailangan
+seo: System Requirements ng Portal Launcher: Windows, Mac, Linux
+keywords: requirements, system requirements, specs, ano ang kailangan, minimum, recommended, ram, memory, ilang gb ram, low end pc, arm, arm64, snapdragon, 32-bit, windows 7, windows 8, mac, macos, apple silicon, ventura, linux, appimage, steam deck, size, gaano kalaki, how big, space sa disk, disk space, internet
+description: Ano ang kailangan ng Portal Launcher: {{#os.windowsOnly}}Windows 10 o 11 sa 64-bit na PC{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}} sa 64-bit na computer{{/os.windowsOnly}}, internet, at account na may Minecraft: Java Edition.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Ano ang kailangan para sa Portal</h1>
+<p class="lead">Gumagana ang Portal Launcher sa {{os.names}}, sa anumang 64-bit na computer na kayang magpatakbo ng Minecraft: Java Edition. Kailangan mo ng internet at ng Microsoft account na may Minecraft. Ang Portal na ang magda-download ng Java para sa iyo.</p>
+</div>
+<div class="wrap"><div class="legal">
+<h2>Ang maikling listahan</h2>
+<div class="table"><table>
+<thead><tr><th>Ano</th><th>Ang kailangan ng Portal</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>Windows 10 o Windows 11.</td></tr>
+{{#release.dmg}}<tr><td>Mac</td><td>macOS 13 Ventura o mas bago, sa Apple silicon o Intel.</td></tr>
+{{/release.dmg}}{{#release.appimage}}<tr><td>Linux</td><td>Karamihan ng mga distribution nitong mga nakaraang taon, bilang AppImage. Pati ang Steam Deck. <a class="link" href="/minecraft-steam-deck-controller">I-set up ito</a></td></tr>
+{{/release.appimage}}<tr><td>Processor</td><td>64-bit, Intel o AMD.{{#release.dmg}} Sa Mac, puwede rin ang Apple silicon.{{/release.dmg}} Walang 32-bit na build at walang ARM na build para sa Windows{{#release.appimage}} o Linux{{/release.appimage}}.</td></tr>
+<tr><td>Download</td><td>{{release.setupSize}} para sa Windows installer{{#release.dmg}}, {{release.dmgSize}} para sa disk image ng Mac{{/release.dmg}}{{#release.appimage}}, {{release.appimageSize}} para sa AppImage ng Linux{{/release.appimage}}.</td></tr>
+<tr><td>Java</td><td>Walang kailangang i-install. Dina-download ng Portal ang tamang Java para sa bawat bersyon ng Minecraft.</td></tr>
+<tr><td>Memory</td><td>Pumipili ang Portal ng panimulang laki para sa laro batay sa mayroon ang PC mo. Higit pa rito sa ibaba.</td></tr>
+<tr><td>Graphics</td><td>Walang dagdag na kailangan ang launcher. Sa Windows, Direct3D 11 na kasama na sa Windows ang gumuguhit sa window nito{{#release.dmg}}, at Metal naman sa Mac{{/release.dmg}}.</td></tr>
+<tr><td>Internet</td><td>Para mag-sign in, at para i-download ang laro, Java at mga mod.</td></tr>
+<tr><td>Account</td><td>Microsoft account na may Minecraft: Java Edition.</td></tr>
+</tbody></table></div>
+
+<h2 id="windows">Windows</h2>
+<p>Ginawa ang Portal para sa Windows 10 at Windows 11 sa mga 64-bit na processor ng Intel at AMD. Hindi suportado ang mas lumang bersyon ng Windows.{{#os.windowsOnly}} Wala pang Portal para sa Mac o Linux: babalik ang dalawa. <a class="link" href="/faq#mac-linux">Ano ang gagamitin habang wala pa</a>{{/os.windowsOnly}}</p>
+<p>Inilalagay ng installer ang Portal sa sarili mong user folder, <code>%LOCALAPPDATA%\Programs\PortalLauncher</code>, kaya hindi kailangan ng administrator para sa Portal mismo. <a class="link" href="/help/install">I-install ang Portal</a></p>
+<p>Kailangan din ng Portal ang Visual C++ runtime ng Microsoft, na ginagamit ng maraming program sa Windows. Dina-download ito ng installer mula sa Microsoft at pinapatakbo, maliban kung aalisin mo ang check ng <strong>Visual Studio Runtime</strong>. Installer mismo ng Microsoft ang bahaging iyon, at baka humingi ito ng administrator. Hindi ito kinukuha ng zip: kung sabihin ng Windows na may kulang na file gaya ng <code>vcruntime140.dll</code> kapag binuksan mo ang Portal mula sa zip, <a class="link" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">kunin ang runtime sa Microsoft</a>.</p>
+
+{{#release.dmg}}<h2 id="mac">Mac</h2>
+<p>Gumagana ang Portal sa macOS 13 Ventura at mas bago. Iisang app lang ito na native sa mga Mac na Apple silicon at sa mga Intel Mac. Hindi pa ito notarized ng Apple, kaya sa unang pagbukas, hihilingin ng macOS na payagan mo ito sa System Settings. <a class="link" href="/help/install#on-a-mac">I-install ang Portal sa Mac</a></p>
+<p>Nasa <code>~/Library/Application Support/PortalLauncher</code> ang mga instance at world mo.</p>
+
+{{/release.dmg}}{{#release.appimage}}<h2 id="linux">Linux</h2>
+<p>AppImage para sa mga 64-bit x86 PC ang Portal para sa Linux. Dala nito ang sarili nitong mga library, kaya gumagana ito sa karamihan ng mga distribution, at sa Steam Deck sa desktop mode. Kailangan nito ng X11 o Wayland na desktop. <a class="link" href="/help/install#on-linux">I-install ang Portal sa Linux</a></p>
+<p>Nasa <code>~/.local/share/PortalLauncher</code> ang mga instance at world mo.</p>
+
+{{/release.appimage}}<h2 id="disk">Space sa disk</h2>
+<p>{{release.setupSize}} ang download ng installer. Dagdag pa rito ang Minecraft, Java at ang mga mod mo, na dina-download kapag unang kinailangan ng isang instance. Sa Windows, nasa <code>%APPDATA%\PortalLauncher</code> ang mga instance at world mo.</p>
+<p>Isang kopya lang ng bawat mod file ang itinatabi ng Portal kahit ilang instance ang gumagamit nito, kaya kahit nasa sampung pack ang isang mod, space ng isa lang ang kinakain nito. <a class="link" href="/help/disk-space">Space sa disk</a></p>
+
+<h2 id="java">Java</h2>
+<p>Hindi mo kailangang mag-install ng Java. Iba-iba ang bersyon ng Java na kailangan ng bawat bersyon ng Minecraft, at dina-download ng Portal ang tama sa unang beses na maglaro ka ng instance na nangangailangan nito. Kung gusto mong ikaw ang bahala sa Java, itatanong ito sa unang pagbukas, at puwede mo itong baguhin sa Mga Setting kahit kailan.</p>
+
+<h2 id="memory">Memory</h2>
+<p>Sa unang pagbukas, tinitingnan ng Portal kung gaano karami ang memory ng PC mo at itinatakda kung gaano karami ang puwedeng gamitin ng laro: 3 GB sa PC na may 8 GB o 16 GB, at 6 GB sa PC na may 32 GB. Hindi ito kailanman pipili nang higit sa tatlong-kapat ng memory ng PC, at ipinapakita nito ang numero para mabago mo. Mas marami ang kailangan ng malalaking pack: itaas ito sa 6 o 8 GB, hanggang mga kalahati ng mayroon ang PC. <a class="link" href="/allocate-more-ram-to-minecraft">Gaano karami ang ibibigay</a></p>
+<p>Hindi magsisimula ang karamihan ng modpack kung wala pang 2 GB ang para sa laro. Baguhin ito sa Mga Setting, o para sa isang instance lang, sa tab na Mga Setting ng instance na iyon. Kung maubusan ng memory ang laro, sasabihin ito ng Portal pagkatapos ng crash at iaalok na dagdagan ang sa instance. <a class="link" href="/help/fix-a-crash">Ayusin ang crash</a></p>
+
+<h2 id="graphics">Graphics</h2>
+<p>Direct3D 11 na kasama na sa Windows 10 at 11 ang gumuguhit sa window ng launcher. Kung hindi kayang iguhit ng PC mo ang bagong window, ang classic window ng Portal ang bubukas.</p>
+<p>Ang Minecraft at ang mga mod na idinadagdag mo ang nagtatakda kung anong graphics card ang kailangan ng laro, hindi ang Portal.</p>
+
+<h2 id="internet">Internet</h2>
+<p>Kailangan mo ng internet para mag-sign in, at para i-download ang laro, Java, mga mod at mga update. Kapag nakapag-sign in ka na at na-download na ang instance, mabubuksan pa rin ito sa offline mode kahit hindi makakonekta sa Microsoft. <a class="link" href="/help/what-is-sent">Ano ang ipinapadala ng Portal, at kanino</a></p>
+
+<h2 id="account">Minecraft account</h2>
+<p>Kailangan mo ng Microsoft account na may Minecraft: Java Edition. Sa mismong page ng Microsoft sa browser mo ka magsa-sign in, at hindi kailanman nakikita ng Portal ang password mo. Hindi nagbebenta ng laro ang Portal, at hindi nito bubuksan ang buong laro para sa account na walang Minecraft. <a class="link" href="/faq#own-minecraft">Higit pa tungkol sa mga account</a></p>
+<p>{{^accounts}}Kailangan lang ang libreng Modrinth account para mag-share ng mga pack at para magamit ang listahan ng mga kaibigan.{{/accounts}}{{#accounts}}Kailangan lang ang libreng Modrinth account para mag-share ng mga pack. Opsyonal din ang Portal account.{{/accounts}} <a class="link" href="/faq#modrinth-account">Kailangan ko ba nito?</a></p>
+</div></div>

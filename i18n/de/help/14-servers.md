@@ -15,11 +15,11 @@ Ein Server, der nicht antwortet, wird als **Offline** markiert. Das kann heißen
 
 ## Einen Server hinzufügen
 
-Drück auf **Server hinzufügen** und gib seine **Adresse** ein. Ein **Name** ist optional. Jede Zeile hat Schaltflächen, um den Server danach zu bearbeiten oder zu entfernen.
+Drücke auf **Server hinzufügen** und gib seine **Adresse** ein. Ein **Name** ist optional. Jede Zeile hat Schaltflächen, um den Server danach zu bearbeiten oder zu entfernen.
 
 ## Beitreten
 
-Drück in der Zeile eines Servers auf **Beitreten**. Das Spiel startet und verbindet sich, ohne beim Titelbildschirm anzuhalten.
+Drücke in der Zeile eines Servers auf **Beitreten**. Das Spiel startet und verbindet sich, ohne beim Titelbildschirm anzuhalten.
 
 **Über Adresse beitreten** tut dasselbe für einen Server, der nicht auf deiner Liste steht, ohne ihn zu speichern.
 
@@ -28,18 +28,18 @@ Drück in der Zeile eines Servers auf **Beitreten**. Das Spiel startet und verbi
 Für eine Instanz, die es für einen einzigen Server gibt:
 
 1. Öffne die Instanz und geh auf ihren Tab **Einstellungen**.
-2. Stell unter **Im Spiel** die Option **Beim Spielstart** auf **Ein Server**.
+2. Stelle unter **Im Spiel** die Option **Beim Spielstart** auf **Ein Server**.
 3. Gib die Adresse des Servers ein.
 
-Ab dann führt **Spielen** direkt dorthin. Der Pfeil neben der Schaltfläche **Spielen** hat außerdem **Beim Start einem Server beitreten**, für ein einzelnes Mal.
+Ab dann führt **Spielen** direkt dorthin. Unter dem Pfeil neben der Schaltfläche **Spielen** findest du außerdem **Beim Start einem Server beitreten**, wenn du es nur einmal willst.
 
 ## Dieselben Mods wie der Server
 
-Ein Server mit Mods verlangt meist, dass du dieselben Mods in denselben Versionen hast. Wenn die Leute, die ihn betreiben, Portal nutzen, hält ein [geteiltes Paket](/help/share-a-pack) alle auf demselben Stand, ohne dass jemand Dateien verschickt.
+Ein Server mit Mods verlangt meist, dass du dieselben Mods in denselben Versionen hast. Wenn die Leute, die ihn betreiben, Portal nutzen, hält ein [geteiltes Pack](/help/share-a-pack) alle auf demselben Stand, ohne dass jemand Dateien verschickt.
 
 ## Dieselbe Liste in jeder Instanz
 
-Das [Synchronisieren](/help/sync-options) kann die Serverliste zwischen Instanzen kopieren, sodass du einen Server nur einmal hinzufügst.
+Die [Synchronisierung](/help/sync-options) kann die Serverliste zwischen Instanzen kopieren, sodass du einen Server nur einmal hinzufügst.
 
 ## Konten
 

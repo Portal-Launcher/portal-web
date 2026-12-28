@@ -40,13 +40,13 @@ next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-dec
 <dl class="points">
 <div><dt>ほどよい量から始める</dt><dd>初めて起動したときに、パソコンのメモリに合わせて控えめな量を設定し、その数字を表示します。大きなパックでは、パソコンのメモリの半分までを目安に増やしてください。</dd></div>
 <div><dt>必要なパックにだけ多く</dt><dd>重いModパック1つにだけ専用の上限を設定し、ほかはそのままにできます。</dd></div>
-<div><dt>クラッシュの後にはボタンを</dt><dd>パックがメモリ不足になったときは、Portalがそう伝え、メモリを増やすか聞きます。</dd></div>
-<div><dt>プレイの前に確認</dt><dd>パソコンにそれだけの空きがないときは、Portalが確認し、少ない量で起動することを提案します。</dd></div>
+<div><dt>クラッシュしたらボタンで対処</dt><dd>メモリ不足でクラッシュしたときは、そのことを知らせ、メモリを増やすか確認します。</dd></div>
+<div><dt>プレイの前に確認</dt><dd>パソコンの空きメモリが足りないときは、そのことを知らせ、少ない量で起動するよう提案します。</dd></div>
 </dl>
 
 <h2>メモリが少なすぎる？ 多すぎる？</h2>
 <p><strong>少なすぎる：</strong>ゲームが<code>java.lang.OutOfMemoryError</code>で止まったり、Javaが空きを作るたびに数秒おきに一瞬固まったりします。</p>
-<p><strong>多すぎる：</strong>パソコン全体が遅くなったり、Javaが「insufficient memory for the Java Runtime Environment」と出して止まったりします。割り当てを減らしてください。どちらかわからないときは、<a class="link" href="/fix-minecraft-modpack-crash#read">ログを貼り付けて確かめられます</a>。</p>
+<p><strong>多すぎる：</strong>パソコン全体が遅くなったり、Javaが「insufficient memory for the Java Runtime Environment」というエラーを出して止まったりします。割り当てを減らしましょう。どちらかわからないときは、<a class="link" href="/fix-minecraft-modpack-crash#read">ログを貼り付けて確かめられます</a>。</p>
 
 <h2>Minecraftのバージョンごとに必要なJava</h2>
 <p>メモリ不足とJavaのバージョン違いは、どちらもパックが起動しなくなるので混同しがちです。</p>
@@ -64,7 +64,7 @@ next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-dec
 
 <h2>よくある質問</h2>
 <h3>メモリを増やすとMinecraftのFPSは上がる？</h3>
-<p>足りていなかった場合だけです。足りていれば、それ以上増やしても変わりません。FPSを上げるには、描画距離を短くし、Sodiumのような軽量化Modを入れます。<a class="link" href="/help/runtime-boost">Portalのランタイムブースト</a></p>
+<p>メモリが足りていなかった場合は上がります。足りているなら、それ以上増やしても変わりません。FPSを上げるには、描画距離を短くし、Sodiumのような軽量化Modを入れます。<a class="link" href="/help/runtime-boost">Portalのランタイムブースト</a></p>
 <h3>Mod入りのMinecraftにメモリ8 GBは足りる？</h3>
 <p>多くのパックでは足ります。ゲームに3～4 GBを割り当て、遊んでいる間はブラウザーを閉じておきましょう。とても大きなパックは厳しいです。</p>
 <h3>-Xmxとは？</h3>

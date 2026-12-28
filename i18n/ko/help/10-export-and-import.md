@@ -1,9 +1,9 @@
 source: 2eb1ed0f
-title: 팩 내보내고 가져오기
-seo: 모드 팩이나 세계를 다른 PC로 옮기기 - Portal Launcher
+title: 팩 내보내기와 가져오기
+seo: 모드팩이나 세계를 다른 PC로 옮기기 - Portal Launcher
 section: 모드와 팩
 description: Minecraft 인스턴스를 세계까지 파일 하나로 저장해 다른 PC로 옮기고, .mrpack, CurseForge zip, 링크, 공유 코드를 Portal에서 여세요.
-keywords: 내보내기, 가져오기, export, import, mrpack, modrinth 팩, curseforge zip, 공유 코드, 팩 파일, 인스턴스 백업, 다른 pc로 옮기기, 새 컴퓨터, 모드 팩 보내기, 모드팩 공유, 링크
+keywords: 내보내기, 가져오기, export, import, mrpack, modrinth 팩, curseforge zip, 공유 코드, 팩 파일, 인스턴스 백업, 다른 pc로 옮기기, 새 컴퓨터, 모드팩 보내기, 모드팩 공유, 링크
 ---
 인스턴스는 파일 하나로 저장할 수 있고, 팩 파일은 다시 인스턴스로 만들 수 있어요. 새 PC로 옮기거나, 사본을 보관하거나, [공유 팩](/help/share-a-pack)에 없는 사람에게 팩을 줄 때 쓰세요.
 
@@ -17,14 +17,14 @@ keywords: 내보내기, 가져오기, export, import, mrpack, modrinth 팩, curs
 | 종류 | 설명 |
 |---|---|
 | **Portal zip** | 인스턴스 전체를 파일 하나에 담은 사본이에요. Portal, Prism Launcher, MultiMC가 가져올 수 있어요. 다른 PC로 옮기거나 백업을 보관할 때 고르세요. |
-| **Modrinth 팩** | Modrinth와 다른 런처에서 열 수 있는 `.mrpack` 파일이에요. Modrinth의 모드는 출처로 적히고, 나머지는 모두 파일 안에 담겨요. |
-| **CurseForge 팩** | CurseForge 팩 형식의 zip이에요. CurseForge의 모드는 출처로 적히고, 나머지는 모두 파일 안에 담겨요. |
+| **Modrinth 팩** | Modrinth와 다른 런처에서 열 수 있는 `.mrpack` 파일이에요. Modrinth에 있는 모드는 받을 위치만 적히고, 나머지는 모두 파일 안에 담겨요. |
+| **CurseForge 팩** | CurseForge 팩 형식의 zip이에요. CurseForge에 있는 모드는 받을 위치만 적히고, 나머지는 모두 파일 안에 담겨요. |
 
 Modrinth 팩이나 CurseForge 팩에는 **팩 이름**, **버전**, **요약**, **제작자**를 적을 수 있어요.
 
-## 들어가는 것
+## 포함되는 것
 
-인스턴스 자체 페이지의 **함께 포함**에는 체크 상자가 세 개 있어요.
+인스턴스 페이지에서 내보내면 **함께 포함**에 체크 상자가 세 개 나와요.
 
 - **세계와 세계 백업**
 - **스크린샷**
@@ -39,7 +39,7 @@ Modrinth 팩이나 CurseForge 팩에는 **팩 이름**, **버전**, **요약**, 
 1. 라이브러리에서 **새 인스턴스**를 누르거나 **Ctrl N**을 누르세요.
 2. **고급**을 여세요.
 3. **시작점**에서 **파일**을 고르세요.
-4. **파일 선택**을 누르고 파일을 고르세요. Portal은 `.mrpack`, CurseForge zip, 내보낸 인스턴스를 받아요.
+4. **파일 선택**을 누르고 파일을 고르세요. `.mrpack`, CurseForge zip, 내보낸 인스턴스를 쓸 수 있어요.
 
 파일을 Portal 창 아무 곳에나 끌어다 놓아도 돼요.
 

@@ -9,31 +9,31 @@ Uma instância é uma cópia separada do jogo: uma versão do Minecraft, um carr
 
 ## Do zero
 
-1. Aperte **Nova instância** na Biblioteca e escolha **Criar do zero**, ou aperte **Ctrl N** em qualquer lugar.
-2. Dê um nome e escolha uma versão do Minecraft. Marque **Mostrar snapshots e versões antigas** para ver mais do que as versões estáveis.
+1. Clique em **Nova instância** na Biblioteca e escolha **Criar do zero**, ou aperte **Ctrl N** em qualquer lugar.
+2. Dê um nome e escolha uma versão do Minecraft. Marque **Mostrar snapshots e versões antigas** para ver mais do que só as versões estáveis.
 3. Escolha um carregador de mods: Fabric, NeoForge, Forge ou Quilt. Deixe em **Vanilla** para o Minecraft puro.
-4. Aperte **Criar**.
+4. Clique em **Criar**.
 
 ![A janela Nova instância, com um nome, uma versão do Minecraft, um grupo, uma fileira de carregadores de mods começando por Vanilla, uma grade de ícones e um botão Criar.](create)
 
-O Portal baixa o jogo, e o Java certo para aquela versão, na primeira vez que você aperta Jogar.
+O Portal baixa o jogo, e o Java certo para aquela versão, na primeira vez que você clica em Jogar.
 
 ## A partir de um modpack
 
-Abra o **Descobrir**, encontre um modpack no Modrinth ou no CurseForge e aperte **Instalar**. O Portal cria a instância e coloca tudo nela. Você pode continuar navegando enquanto ele baixa.
+Abra o **Descobrir**, encontre um modpack no Modrinth ou no CurseForge e clique em **Instalar**. O Portal cria a instância e coloca tudo nela. Você pode continuar navegando enquanto ele baixa.
 
 Se você tem um pack como arquivo ou link, veja [Exportar e importar um pack](/help/export-and-import).
 
 ## Dentro de uma instância
 
-Abra uma instância para ver a página dela. Cada aba é uma coisa:
+Abra uma instância para ver a página dela. Cada aba cuida de uma coisa:
 
 | Aba | O que tem lá |
 |---|---|
 | Visão geral | Jogar, o que aconteceu da última vez e o que precisa da sua atenção. |
 | Conteúdo | Mods, pacotes de recursos, shaders e pacotes de dados. As atualizações e o histórico delas. |
 | Mundos | Os seus mundos, com os backups. |
-| Servidores | A lista de servidores, com quais estão no ar e quantas pessoas estão jogando. |
+| Servidores | A lista de servidores, mostrando quais estão no ar e quantas pessoas estão jogando. |
 | Capturas de tela | Todas as capturas de tela tiradas nesta instância. |
 | Logs | O que o jogo escreveu, para quando algo der errado. |
 | Configurações | Memória, Java e tudo o mais que deve ser diferente nesta instância. |

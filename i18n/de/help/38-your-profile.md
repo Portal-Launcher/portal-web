@@ -5,41 +5,41 @@ description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentar
 keywords: Profil, Profil bearbeiten, Spieler finden, Spieler suchen, Benutzername suchen, seit wann Minecraft, Kontoalter, Erstellungsdatum, Beschreibung, Bio, Spitzname, Pronomen, Ort, Links, Abzeichen, Früher Unterstützer, Portal-Team, insgesamt, gespielte Stunden, gesamte Spielzeit, Spielzeit, AFK, abwesend, Umhänge, alte Skins, Skin-Verlauf, Skin kopieren, Skin tragen, Kommentare, empfehlen, Link zum Profil, frühere Namen, NameMC, folgen, Follower, Statistiken vergleichen, gemeinsame Freunde, privates Profil, Stunden verbergen, blockieren, melden, profile, badge, Discord verbinden, YouTube verbinden, Twitch verbinden, bestätigtes Konto
 needs: accounts
 ---
-Klick unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um dein Profil zu sehen. Klick irgendwo in Portal auf das Gesicht oder den Namen von jemand anderem, um dessen Profil zu sehen.
+Klicke unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um dein Profil zu sehen. Klicke irgendwo in Portal auf das Gesicht oder den Namen von jemand anderem, um dessen Profil zu sehen.
 
 Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Du siehst auch die Namen, Skins und Umhänge von früher, soweit Portal sie kennt. Sobald jemand einen Spieler zum ersten Mal ansieht, prüft Portal diesen Spieler von selbst immer wieder, bis zu zweimal am Tag, und speichert jede Änderung. Alle können sie sehen, aber wer Portal benutzt, kann einzelne eigene Namen und Skins ausblenden. Auf dieser Website findest du dein eigenes Profil auf [deiner Kontoseite](/account).
 
-Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Paketen und **Bewertungen**. Leere Tabs werden nicht angezeigt. Auf dieser Website haben die Stunden einen eigenen Tab: **Statistiken**.
+Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Packs und **Bewertungen**. Leere Tabs werden nicht angezeigt. Auf dieser Website haben die Stunden einen eigenen Tab: **Statistiken**.
 
-Um jemandem dein Profil zu schicken, öffne das Menü neben den Schaltflächen und kopier den Link. Wer ihn öffnet, meldet sich zuerst an und sieht nur, was du ihm zeigst. Auf dieser Website drückst du auf **Teilen**.
+Um jemandem dein Profil zu schicken, öffne das Menü neben den Schaltflächen und kopiere den Link. Wer ihn öffnet, meldet sich zuerst an und sieht nur, was du ihm zeigst. Auf dieser Website drückst du auf **Teilen**.
 
 ## Sag, wer du bist
 
-Drück in Portal oder auf [deiner Kontoseite](/account#edit) auf **Profil bearbeiten**. Du kannst hinzufügen:
+Drücke in Portal oder auf [deiner Kontoseite](/account#edit) auf **Profil bearbeiten**. Du kannst hinzufügen:
 
 - einen Spitznamen und deine Pronomen. Dein Minecraft-Name wird immer darüber angezeigt
 - eine Beschreibung mit bis zu 300 Zeichen
 - deinen Ort: eine Stadt, ein Land oder einen Server
 - Links zu deinen Konten anderswo, etwa bei Discord oder YouTube
-- einen Hintergrund: Artwork aus einem Paket, das du spielst, oder eine von Portals Szenen
+- einen Hintergrund: ein Bild aus einem Pack, das du spielst, oder eine von Portals Szenen
 
 All das ist dir überlassen, und was du leer lässt, steht nicht auf deiner Seite. Andere Leute lesen es, also lass deinen vollen Namen, deine Adresse und deine Schule weg.
 
 ## Deine Konten anderswo
 
-Ein Link in einem Profil ist immer ein Konto, bei dem sich sein Besitzer angemeldet hat. So kann niemand den Kanal eines anderen als seinen ausgeben. Zu tippen gibt es nichts.
+Ein Link in einem Profil ist immer ein Konto, bei dem sich sein Besitzer angemeldet hat. So kann niemand den Kanal eines anderen als seinen ausgeben. Eintippen musst du nichts.
 
-Drück unter **Profil bearbeiten** neben einer Seite auf **Verbinden**. Sie öffnet sich in deinem Browser. Melde dich dort an, sieh nach, ob es das richtige Konto ist, und schon steht es in deinem Profil. Discord kann mehr mitbringen: die Konten bei YouTube, Twitch, TikTok, X und anderen, die du damit verbunden hast und die Discord geprüft hat. Auf dieser Website verbindest du sie in den **Einstellungen** unter **Verbundene Konten**.
+Drücke unter **Profil bearbeiten** neben einer Seite auf **Verbinden**. Sie öffnet sich in deinem Browser. Melde dich dort an, sieh nach, ob es das richtige Konto ist, und schon steht es in deinem Profil. Discord kann mehr mitbringen: die Konten bei YouTube, Twitch, TikTok, X und anderen, die du damit verbunden hast und die Discord geprüft hat. Auf dieser Website verbindest du sie in den **Einstellungen** unter **Verbundene Konten**.
 
 - Zieh die Konten in die Reihenfolge, die du willst, oder nimm die Pfeiltasten.
 - Schalte eines aus, um es verbunden zu lassen, ohne es zu zeigen.
 - Trenne es, und es ist aus deinem Profil verschwunden.
 
-Portal behält den Namen und die Nummer des Kontos, und nichts, womit es sich dort anmelden könnte. Wenn du dort deinen Namen änderst, trenne das Konto hier und verbinde es neu.
+Portal behält den Namen und die Nummer des Kontos, aber nichts, womit es sich dort anmelden könnte. Wenn du dort deinen Namen änderst, trenne das Konto hier und verbinde es neu.
 
 ## Wer es sehen kann
 
-Deine Freunde sehen dein Profil von Anfang an: Alles darin beginnt mit **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und such nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst, und auch die [Abzeichen](/help/badges), die du zeigst, dein Hintergrund, der Tag, an dem du zu Portal gekommen bist, und wie viele Leute dir folgen. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
+Deine Freunde sehen dein Profil von Anfang an: Alles darin steht am Anfang auf **Nur Freunde**. Um das zu ändern, öffne die Einstellungen, in Portal oder [auf dieser Website](/account#visibility), und suche nach **Wer dein Profil sieht**: alle, nur Freunde oder nur du, für alles auf einmal oder für jeden Teil einzeln. Nur was du für alle freigibst, können Leute sehen, die du nicht kennst. Deine früheren Namen, Skins und Umhänge sind immer öffentlich, egal was du dort wählst, und auch die [Abzeichen](/help/badges), die du zeigst, dein Hintergrund, der Tag, an dem du zu Portal gekommen bist, und wie viele Leute dir folgen. Du kannst jeden Namen und jeden Skin ausblenden, aber keinen Umhang.
 
 Was du verbirgst, ist überall verborgen: Ein Freund kann es nicht aus einem Vergleich, einer Zahl oder einer Liste gemeinsamer Freunde herausfinden. Wenn du dein Portal-Konto löschst und später zurückkommst, fragt Portal noch einmal.
 
@@ -62,7 +62,7 @@ Bei einem Controller, den Portal nicht lesen kann, zählt lange Ruhe zu keinem v
 
 ## Abzeichen
 
-Abzeichen zeigen zum Beispiel, dass du früh dabei warst, Mods machst oder einen Bug gefunden hast. Nur Portal kann sie vergeben. Drück auf deiner eigenen Seite auf **Abzeichen**, um die fünf auszuwählen, die zu sehen sind, und um alle anderen anzusehen.
+Abzeichen zeigen zum Beispiel, dass du früh dabei warst, Mods machst oder einen Bug gefunden hast. Nur Portal kann sie vergeben. Drücke auf deiner eigenen Seite auf **Abzeichen**, um die fünf auszuwählen, die zu sehen sind, und um alle anderen anzusehen.
 
 [Alle Abzeichen, und wie du sie bekommst](/help/badges)
 
@@ -70,24 +70,24 @@ Abzeichen zeigen zum Beispiel, dass du früh dabei warst, Mods machst oder einen
 
 ## Skins
 
-Die **Garderobe** in einem Profil zeigt die Skins, in denen jemand gesehen wurde, jeden mit dem Zeitraum. Drück auf einen, um ihn an der Figur zu sehen. Im Profil von jemand anderem kannst du ihn in Portal dann:
+Die **Garderobe** in einem Profil zeigt die Skins, in denen jemand gesehen wurde, jeden mit dem Zeitraum. Drücke auf einen, um ihn an der Figur zu sehen. Im Profil von jemand anderem kannst du ihn in Portal dann:
 
 - **Anziehen**: ändert den Skin in deinem Minecraft-Konto. Der Skin, den du vorher hattest, bleibt in deiner Garderobe
 - **Speichern**: legt eine Kopie in [deine eigene Garderobe](/help/wardrobe)
 
-Portal speichert jeden neuen Skin, den du trägst, daher können Skins aus der Zeit davor fehlen. **Ältere Skins hinzufügen** zeigt dir die, an die sich dein PC erinnert, und du wählst, welche in dein Profil kommen. Alle können sie sehen. Um einen älteren zu verbergen, klick ihn an und wähl **Ausblenden**: Ab dann siehst nur du ihn. **Anzeigen** holt ihn zurück.
+Portal speichert jeden neuen Skin, den du trägst, daher können Skins aus der Zeit davor fehlen. **Ältere Skins hinzufügen** zeigt dir die, an die sich dein PC erinnert, und du wählst, welche in dein Profil kommen. Alle können sie sehen. Um einen älteren zu verbergen, klicke ihn an und wähle **Ausblenden**: Ab dann siehst nur du ihn. **Anzeigen** holt ihn zurück.
 
 ## Umhänge und Namen
 
-Deine Umhänge kommen von Minecraft selbst. Trag einen einmal, während du mit Portal spielst, dann wird er zu deinem Profil hinzugefügt. Bei jedem Umhang steht, wie er heißt und wofür es ihn gab. Bei Spielern, die Portal nicht benutzen, siehst du die Umhänge, die an ihnen gesehen wurden. Klick auf einen Umhang, um zu sehen, bei wie vielen Spielern Portal ihn gesehen hat. Gezählt werden die Spieler, die Portal kennt, nicht alle, die Minecraft spielen.
+Deine Umhänge kommen von Minecraft selbst. Trage einen einmal, während du mit Portal spielst, dann wird er zu deinem Profil hinzugefügt. Bei jedem Umhang steht, wie er heißt und wofür es ihn gab. Bei Spielern, die Portal nicht benutzen, siehst du die Umhänge, die an ihnen gesehen wurden. Klicke auf einen Umhang, um zu sehen, bei wie vielen Spielern Portal ihn gesehen hat. Gezählt werden die Spieler, die Portal kennt, nicht alle, die Minecraft spielen.
 
-Mojang gibt alte Namen nicht mehr weiter, daher führt Portal eine eigene Liste: Es fügt einen Namen hinzu, wenn es sieht, dass ein Spieler ihn ändert. Ältere können fehlen. Bei jedem Namen steht der Tag, an dem der Spieler zu ihm gewechselt ist, soweit Portal ihn kennt. Ein Datum kann auch später sein als der Wechsel. Namen aus der Zeit davor kommen von [Crafty](https://crafty.gg). Um einen eigenen zu verbergen, klick daneben in deiner **Garderobe** auf **Ausblenden**. **Auf NameMC nachsehen** öffnet eine Seite in deinem Browser, und NameMC weiß dann, welchen Spieler du nachgesehen hast. Portal selbst fragt NameMC nichts.
+Mojang gibt alte Namen nicht mehr weiter, daher führt Portal eine eigene Liste: Es fügt einen Namen hinzu, wenn es sieht, dass ein Spieler ihn ändert. Ältere können fehlen. Bei jedem Namen steht der Tag, an dem der Spieler zu ihm gewechselt ist, soweit Portal ihn kennt. Ein Datum kann auch später sein als der Wechsel. Namen aus der Zeit davor kommen von [Crafty](https://crafty.gg). Um einen eigenen zu verbergen, klicke daneben in deiner **Garderobe** auf **Ausblenden**. **Auf NameMC nachsehen** öffnet eine Seite in deinem Browser, und NameMC weiß dann, nach welchem Spieler du geschaut hast. Portal selbst fragt NameMC nichts.
 
 ## Kommentare
 
 Freunde können dein Profil kommentieren: bis zu 200 Zeichen, ohne Links. Selbst schreibst du einen Kommentar in Portal, unten in der **Übersicht** eines Freundes. Die neuesten hundert bleiben.
 
-Du kannst jeden Kommentar in deinem eigenen Profil löschen und jeden, den du geschrieben hast. Wenn eine Freundschaft endet, werden auch die Kommentare gelöscht, die ihr euch gegenseitig ins Profil geschrieben habt. Um Kommentare auszuschalten, stell **Kommentare** in den Einstellungen auf **Nur du**.
+Du kannst jeden Kommentar in deinem eigenen Profil löschen und jeden, den du geschrieben hast. Wenn eine Freundschaft endet, werden auch die Kommentare gelöscht, die ihr euch gegenseitig ins Profil geschrieben habt. Um Kommentare auszuschalten, stelle **Kommentare** in den Einstellungen auf **Nur du**.
 
 ## Seit wann du dabei bist
 
@@ -95,23 +95,23 @@ Dein Profil sagt, an welchem Tag du zu Portal gekommen bist, und das können all
 
 ## Deine Portal-ID
 
-Deine Portal-ID ist die Nummer in der Adresse deines Profils, zum Beispiel `portallauncher.com/18`. Sie ändert sich nie, auch wenn sich dein Name ändert. Auf dieser Website steht sie in den [Einstellungen](/account#visibility) neben deinem Namen, mit einem Knopf zum Kopieren. Um die von jemand anderem zu kopieren, öffne das Menü auf dem Profil.
+Deine Portal-ID ist die Nummer in der Adresse deines Profils, zum Beispiel `portallauncher.com/18`. Sie ändert sich nie, auch wenn sich dein Name ändert. Auf dieser Website steht sie in den [Einstellungen](/account#visibility) neben deinem Namen, mit einer Schaltfläche zum Kopieren. Um die von jemand anderem zu kopieren, öffne das Menü auf dem Profil.
 
 ## Jemandem folgen
 
 **Folgen** ist für Leute, die nicht deine Freunde sind. Du siehst, was sie öffentlich gemacht haben, etwa ihre Bewertungen, und nicht mehr. Du kannst jedem folgen; zeigt jemand nichts, gibt es nichts zu sehen, bis sich das ändert. Jeder kann sehen, wer ihm folgt, und kann jeden davon entfernen.
 
-Jedes Profil zeigt, wie viele Follower jemand hat, auch eines, das du nicht sehen kannst. Wem jemand folgt, steht dort nicht. Drück auf eine Zahl, um zu sehen, wer es ist, wenn der Spieler das erlaubt. **Follower** unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer deine sieht. **Gefolgt** legt fest, ob du bei den Leuten, denen du folgst, in der Follower-Liste stehst. **Freunde** legt fest, wer sieht, wer deine Freunde sind und wie viele du hast. Wer eine Liste privat hält, wird auch in den Listen anderer nicht genannt.
+Jedes Profil zeigt, wie viele Follower jemand hat, auch eines, das du nicht sehen kannst. Wem jemand folgt, steht dort nicht. Drücke auf eine Zahl, um zu sehen, wer es ist, wenn der Spieler das erlaubt. **Follower** unter **Wer dein Profil sieht** in den Einstellungen legt fest, wer deine sieht. **Wem du folgst** legt fest, ob du bei den Leuten, denen du folgst, in der Follower-Liste stehst. **Freunde** legt fest, wer sieht, wer deine Freunde sind und wie viele du hast. Wer eine Liste privat hält, wird auch in den Listen anderer nicht genannt.
 
 ## Vergleichen
 
-Drück im Profil eines Freundes auf **Vergleichen**. Du siehst die Statistiken, die ihr beide zeigt, nebeneinander: Stunden, Blöcke, Strecken, Monster und mehr. Zeig auf eine, um sie größer zu sehen.
+Drücke im Profil eines Freundes auf **Vergleichen**. Du siehst die Statistiken, die ihr beide zeigt, nebeneinander: Stunden, Blöcke, Strecken, Monster und mehr. Zeig auf eine, um sie größer zu sehen.
 
 - **Pro Stunde** macht es fair, wenn einer von euch viel länger gespielt hat. Es richtet sich nach den Stunden in euren eigenen Welten, weil Server ihre Zahlen für sich behalten.
-- Wenn ihr beide dasselbe Paket spielt, wähl es oben aus, um nur dieses Paket zu vergleichen.
+- Wenn ihr beide dasselbe Pack spielt, wähle es oben aus, um nur dieses Pack zu vergleichen.
 - Was einer von euch vor Freunden verbirgt, ist nicht dabei.
 
-Wenn deine Zahlen nicht dabei sein sollen, stell sie in den Einstellungen auf **Nur du**.
+Wenn deine Zahlen nicht dabei sein sollen, stelle sie in den Einstellungen auf **Nur du**.
 
 ## Wenn dich jemand belästigt
 

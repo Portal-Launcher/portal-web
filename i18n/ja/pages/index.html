@@ -1,7 +1,7 @@
 source: b38518af
 title: Portal Launcher：Modパックを遊ぶための無料Minecraftランチャー
 ld: home
-description: 広告なしの無料Minecraftランチャー。ModrinthとCurseForgeのModパックを入れて、フレンドのワールドに参加し、全員のModを同じにそろえられます。
+description: 広告なしの無料Minecraftランチャー。ModrinthとCurseForgeのModパックを入れて、フレンドのワールドに参加し、全員のModをそろえておけます。
 css: home
 js: home
 body: home
@@ -14,13 +14,13 @@ body: home
 </div>
 <canvas class="step__portal" data-portal aria-hidden="true"></canvas>
 <div class="step__copy" data-copy>
-<h1 class="display"><span class="sr">Portal Launcher。</span>一歩、<br>向こうへ。</h1>
-<p class="lead">Portal Launcherは、{{os.names}}向けの無料・オープンソースのMinecraft: Java Editionランチャーです。フレンドとModパックを遊ぶために作られました。ModrinthとCurseForgeからパックをインストールでき、パックを共有した人がアップデートすれば、全員のパックが新しくなります。</p>
+<h1 class="display"><span class="sr">Portal Launcher。</span>ポータルの<br>向こうへ。</h1>
+<p class="lead">Portal Launcherは、フレンドとModパックを遊ぶための、無料・オープンソースのMinecraft: Java Editionランチャーです（{{os.names}}対応）。ModrinthとCurseForgeからパックをインストールでき、パックを共有した人がアップデートすれば、全員のパックが新しくなります。</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows版をダウンロード</span></a><a class="btn btn--lg" href="/download">ほかのダウンロード</a></div>
 <p class="step__meta">無料・オープンソース、Prism Launcherがベースです。<span class="wide">{{#os.windowsOnly}}Windows 10と11に対応、macOSとLinuxは対応を再開予定{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}。バージョン{{release.version}}。<a class="link" href="{{release.setup.url}}" data-download>フルインストーラー</a>、{{release.setupSize}}。</span></p>
 {{^config.signed}}<p class="step__meta step__warn">初めてインストーラーを開くとき、Windowsが警告を出すことがあります。<a class="link" href="/help/check-your-download">その理由と確認方法</a></p>{{/config.signed}}
 </div>
-<p class="step__line display display--m" data-line aria-hidden="true">あなたの世界は<br>すぐそこに。</p>
+<p class="step__line display display--m" data-line aria-hidden="true">ワールドは<br>すぐそこ。</p>
 </div>
 </section>
 
@@ -41,7 +41,7 @@ body: home
 <p data-say="home" hidden><strong>最後に遊んだものがいちばん上に。</strong>「プレイ」を押すか、前回いたワールドやサーバーに直接入れます。</p>
 <p data-say="library"><strong>すべての起動構成を、自分で作ったグループに。</strong>それぞれがMod、ワールド、設定を別々に持つので、ひとつが壊れてもほかには影響しません。</p>
 <p data-say="discover" hidden><strong>ModrinthとCurseForgeを並べて。</strong>Mod、Modパック、リソースパック、シェーダーを、追加先の起動構成に合うものだけに絞り込みます。</p>
-<p data-say="wardrobe" hidden><strong>スキン、マント、コーデ。</strong>試着して、回して、ペイントしてから着られます。</p>
+<p data-say="wardrobe" hidden><strong>スキン、マント、コーデ。</strong>試着して、いろいろな向きから見て、ペイントもしてから着られます。</p>
 <p data-say="friends" hidden><strong>誰が何を遊んでいるか。</strong>共有しているパックなら、ワンクリックで参加できます。</p>
 </div>
 <div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
@@ -64,7 +64,7 @@ body: home
 <dl class="trio">
 <div class="arrive"><dt>Modを今のバージョンにピン留め</dt><dd>問題のあるバージョンだけをスキップすることもできます。以後、そのバージョンは案内されなくなります。</dd></div>
 <div class="arrive i1"><dt>履歴から元に戻す</dt><dd>追加、アップデート、削除はどれも元に戻せます。</dd></div>
-<div class="arrive i2"><dt>ファイルは1つずつだけ</dt><dd>同じModファイルを使うパック同士は、そのファイルを1つだけ共有して持ちます。</dd></div>
+<div class="arrive i2"><dt>同じファイルは1つだけ</dt><dd>同じModを使うパックが複数あっても、保存するファイルは1つだけです。</dd></div>
 </dl>
 </div>
 </section>
@@ -73,7 +73,7 @@ body: home
 <div class="wrap">
 <div class="looks__head">
 <div><h2 class="display display--m arrive">自分好みに</h2>
-<p class="lead arrive i1">7色から選べて、ダークにもライトにもできます。選ぶと、このページもそれに合わせて変わります。</p></div>
+<p class="lead arrive i1">7色から選べて、ダークにもライトにもできます。選ぶと、このページの見た目も変わります。</p></div>
 <div class="looks__tools arrive i2">
 <div class="looks__dots" role="radiogroup" aria-label="アクセントカラー" data-accents></div>
 <div class="seg" role="radiogroup" aria-label="テーマ" data-themes><button type="button" role="radio" data-theme-set="dark">{{icon moon}}ダーク</button><button type="button" role="radio" data-theme-set="light">{{icon sun}}ライト</button></div>
@@ -89,10 +89,10 @@ body: home
 <dl class="rest__list">
 <div><dt>設定の同期</dt><dd>キー割り当てを一度変えれば、すべての起動構成に反映されます。</dd></div>
 <div><dt>ワールドのバックアップ</dt><dd>ワンクリックでワールドをバックアップし、あとで復元できます。</dd></div>
-<div><dt>サーバー一覧</dt><dd>ゲームを起動する前に、どのサーバーが動いていて、どれくらい混んでいるかがわかります。</dd></div>
+<div><dt>サーバーリスト</dt><dd>ゲームを起動する前に、どのサーバーが動いていて、どれくらい混んでいるかがわかります。</dd></div>
 <div><dt>Modリスト</dt><dd>毎回入れるModを保存しておけば、まとめて一度に追加できます。</dd></div>
-<div><dt>ランタイムブースト</dt><dd>起動構成ごとにJavaの設定と速いほうのグラフィックカードを選び、毎回の起動時間を計ります。オンにするまではオフです。</dd></div>
-<div><dt>検索</dt><dd>ひとつの検索で、起動構成、ワールド、サーバー、Mod、設定、そしてPortalでできることすべてを探せます。</dd></div>
+<div><dt>ランタイムブースト</dt><dd>起動構成ごとにJavaの設定と速いほうのグラフィックカードを選び、毎回の起動時間を計ります。初期設定ではオフです。</dd></div>
+<div><dt>検索</dt><dd>起動構成、ワールド、サーバー、Mod、設定から、Portalのあらゆる機能まで、まとめて検索できます。</dd></div>
 <div><dt>Discordのステータス</dt><dd>何をプレイしているかをDiscordのフレンドに表示します。オンにするには、DiscordのアプリケーションIDが必要です。</dd></div>
 <div><dt>まだ迷っていますか？</dt><dd><a class="link" href="/best-minecraft-launcher">2026年のおすすめMinecraftランチャー</a>では6つのランチャーを並べているので、遊び方に合わせて選べます。<a class="link" href="/features">Portalでできることすべて</a>もどうぞ。</dd></div>
 </dl>
@@ -104,13 +104,13 @@ body: home
 <h2 class="display display--s arrive">自分の目で確かめる</h2>
 <dl class="trust__list">
 <div class="arrive"><dt>{{icon code}}オープンソース</dt><dd>ベースになっているPrism Launcherと同じGPL-3.0です。コードは誰でも読むことができ、どのリリースもビルドの過程まで公開されています。</dd><dd><a class="link" href="https://github.com/{{config.repo}}">ソースコード</a></dd></div>
-<div class="arrive i1"><dt>{{icon eye-off}}広告なし、トラッカーなし</dt><dd>有料プランも、買うものもありません。Portalが通信するのは必要なサービスだけで、すべて一覧にしてあります{{#accounts}}。プレイ統計が何を記録するかと、それをオフにするスイッチも載っています{{/accounts}}。</dd><dd><a class="link" href="/help/what-is-sent">Portalが何を誰に送るか</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}広告なし、トラッカーなし</dt><dd>有料プランも課金もありません。Portalが通信するのは必要なサービスだけで、すべて一覧にしてあります{{#accounts}}。プレイ統計が何を記録するかと、それをオフにするスイッチも載っています{{/accounts}}。</dd><dd><a class="link" href="/help/what-is-sent">Portalが送るものと送り先</a></dd></div>
 <div class="arrive i2"><dt>{{icon folder}}ファイルは自分のもの</dt><dd>起動構成はPCの普通のフォルダーです。ワールド、Mod、スクリーンショットは、わかりやすい場所にあります。</dd><dd><a class="link" href="/help/move-in">起動構成を移す</a></dd></div>
-{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Windowsの警告について</dt><dd>インストーラーにはまだコード署名がないため、実行前にWindowsの確認画面が表示されます。どのリリースにも照合用のチェックサムがあります{{#config.signPath}}。署名をどう行うかはコード署名ポリシーに書いてあります{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">ダウンロードを確認</a>{{#config.signPath}} · <a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}署名済みで、確認もできる</dt><dd>{{#config.signPath}}無料のコード署名はSignPath.ioが提供し、証明書はSignPath Foundationが発行しています。{{/config.signPath}}{{^config.signPath}}PortalのWindows用ファイルには署名があります。{{/config.signPath}}どのリリースにも照合用のチェックサムもあります。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">コード署名ポリシー</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">ダウンロードを確認</a></dd></div>{{/config.signed}}
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Windowsの警告について</dt><dd>インストーラーにはまだコード署名がないため、実行前にWindowsの確認画面が表示されます。どのリリースにも照合用のチェックサムがあります{{#config.signPath}}。署名をどう行うかはコード署名ポリシーに書いてあります{{/config.signPath}}。</dd><dd><a class="link" href="/help/check-your-download">ダウンロードを確認する</a>{{#config.signPath}} · <a class="link" href="/code-signing">コード署名ポリシー</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}署名済みで、確認もできる</dt><dd>{{#config.signPath}}無料のコード署名はSignPath.ioが提供し、証明書はSignPath Foundationが発行しています。{{/config.signPath}}{{^config.signPath}}PortalのWindows用ファイルには署名があります。{{/config.signPath}}どのリリースにも照合用のチェックサムもあります。</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">コード署名ポリシー</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">ダウンロードを確認する</a></dd></div>{{/config.signed}}
 </dl>
 <div class="proof arrive">
 {{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong>ダウンロード</span>{{#github.starry}}<span>GitHubのスター<strong data-gh="stars">{{github.starsText}}</strong></span>{{/github.starry}}</p>{{/github}}
-<p class="proof__ask">気に入ったら、GitHubでスターを付けてください。ほかのプレイヤーがPortalを見つけやすくなります。質問、パックの共有、次に作ってほしいものの話はDiscordでどうぞ。</p>
+<p class="proof__ask">気に入ったらGitHubでスターを付けてもらえると、ほかのプレイヤーがPortalを見つけやすくなります。質問、パックの共有、次に作ってほしいものの話はDiscordでどうぞ。</p>
 <div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}GitHubでスター</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Discordに参加</a></div>
 </div>
 </div>
@@ -119,7 +119,7 @@ body: home
 <div class="wrap said__in">
 <h2 class="display display--s arrive" id="said">プレイヤーの声</h2>
 {{said}}
-<p class="said__more arrive">遊んでみたら、<a class="link" href="{{config.discord}}" rel="noopener">Discordで聞かせてください</a></p>
+<p class="said__more arrive">使ってみた感想を<a class="link" href="{{config.discord}}" rel="noopener">Discordで聞かせてください</a></p>
 </div>
 </section>{{/said}}
 
@@ -129,7 +129,7 @@ body: home
 <canvas class="step__portal"></canvas>
 </div>
 <div class="wrap last__in">
-<h2 class="display arrive">扉の向こうで<br>会いましょう</h2>
+<h2 class="display arrive">向こう側で<br>会いましょう</h2>
 <div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows版をダウンロード</span></a><a class="btn btn--lg" href="/help/install">インストール方法</a></div>
 <p class="step__meta arrive i2">バージョン{{release.version}}、{{release.day}}。<a class="link" href="{{release.setup.url}}" data-download>フルインストーラー</a>、{{release.setupSize}}。</p>
 </div>

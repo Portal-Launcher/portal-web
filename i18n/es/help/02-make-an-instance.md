@@ -1,5 +1,5 @@
 source: 5bb529f7
-title: Crea una instancia
+title: Crear una instancia
 seo: Crear una instancia de Minecraft en Portal Launcher
 section: Primeros pasos
 description: Una instancia es una copia de Minecraft con sus propios mods, mundos y ajustes. Así es como se crea una.
@@ -9,24 +9,24 @@ Una instancia es una copia aparte del juego: una versión de Minecraft, un loade
 
 ## Desde cero
 
-1. Pulsa **Nueva instancia** en la Biblioteca y elige **Crear desde cero**, o pulsa **Ctrl N** en cualquier parte.
-2. Ponle un nombre y elige una versión de Minecraft. Marca **Mostrar snapshots y versiones antiguas** para ver algo más que las versiones estables.
+1. Presiona **Nueva instancia** en la Biblioteca y elige **Crear desde cero**, o presiona **Ctrl N** en cualquier parte.
+2. Ponle un nombre y elige una versión de Minecraft. Marca **Mostrar snapshots y versiones antiguas** para ver más que las versiones estables.
 3. Elige un loader de mods: Fabric, NeoForge, Forge o Quilt. Déjalo en **Vanilla** para tener Minecraft sin mods.
-4. Pulsa **Crear**.
+4. Presiona **Crear**.
 
 ![La ventana Nueva instancia, con un nombre, una versión de Minecraft, un grupo, una fila de loaders de mods que empieza por Vanilla, una cuadrícula de iconos y un botón Crear.](create)
 
-Portal descarga el juego, y el Java adecuado para esa versión, la primera vez que pulsas Jugar.
+Portal descarga el juego, y el Java adecuado para esa versión, la primera vez que presionas Jugar.
 
 ## Desde un modpack
 
-Abre **Descubrir**, busca un modpack en Modrinth o CurseForge y pulsa **Instalar**. Portal crea la instancia y la llena. Puedes seguir explorando mientras se descarga.
+Abre **Descubrir**, busca un modpack en Modrinth o CurseForge y presiona **Instalar**. Portal crea la instancia y la llena. Puedes seguir explorando mientras se descarga.
 
-Si en lugar de eso tienes un pack como archivo o como enlace, consulta [Exportar e importar un pack](/help/export-and-import).
+Si lo que tienes es un archivo o un enlace de un pack, consulta [Exportar e importar un pack](/help/export-and-import).
 
 ## Dentro de una instancia
 
-Abre una instancia para ver su página. Cada pestaña es una cosa:
+Abre una instancia para ver su página. Cada pestaña es para una cosa:
 
 | Pestaña | Qué hay |
 |---|---|
@@ -40,6 +40,6 @@ Abre una instancia para ver su página. Cada pestaña es una cosa:
 
 ## Mantenerlas en orden
 
-En la Biblioteca, arrastra las instancias a grupos, fija a un lado las que más juegas y selecciona varias a la vez para moverlas o eliminarlas juntas. [Gestiona tus instancias](/help/manage-instances) tiene el resto: renombrar, copiar, cambiar la versión de Minecraft y eliminar.
+En la Biblioteca, arrastra las instancias a grupos, fija en la barra lateral las que más juegas y selecciona varias a la vez para moverlas o eliminarlas juntas. [Administrar tus instancias](/help/manage-instances) tiene el resto: renombrar, copiar, cambiar la versión de Minecraft y eliminar.
 
 ¿No sabes qué loader de mods elegir? [Cómo instalar mods](/install-minecraft-mods) los compara.

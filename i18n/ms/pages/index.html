@@ -1,0 +1,136 @@
+source: b38518af
+title: Portal Launcher: Launcher Minecraft Percuma untuk Modpack
+ld: home
+description: Launcher Minecraft percuma tanpa iklan. Pasang modpack dari Modrinth dan CurseForge, sertai dunia rakan, dan pastikan semua orang guna mod yang sama.
+css: home
+js: home
+body: home
+---
+<section class="step night" data-step data-bed="tale" aria-label="Portal Launcher">
+<div class="step__stage">
+<div class="step__back">
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Halaman Utama Portal: Cherry Valley SMP sedia untuk dimainkan, dengan pack lain yang baru anda mainkan di bawahnya."}}</div>
+<div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="Kampung Minecraft di hutan sakura ketika matahari terbenam, dengan pokok sakura merah jambu di tepi sungai dan gunung di belakangnya."}}</div>
+</div>
+<canvas class="step__portal" data-portal aria-hidden="true"></canvas>
+<div class="step__copy" data-copy>
+<h1 class="display"><span class="sr">Portal Launcher. </span>Masuk<br>ke portal.</h1>
+<p class="lead">Portal Launcher ialah launcher Minecraft: Java Edition yang percuma dan sumber terbuka untuk {{os.names}}, dibina untuk bermain modpack bersama rakan. Pasang pack dari Modrinth dan CurseForge. Apabila orang yang berkongsi pack mengemas kininya, semua orang turut mendapatnya.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Muat turun untuk Windows</span></a><a class="btn btn--lg" href="/download">Muat turun lain</a></div>
+<p class="step__meta">Percuma dan sumber terbuka, dibina daripada Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 dan 11 (macOS dan Linux akan kembali){{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Versi {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Pemasang penuh</a>, {{release.setupSize}}.</span></p>
+{{^config.signed}}<p class="step__meta step__warn">Windows mungkin memberi amaran tentang pemasang ini pada kali pertama. <a class="link" href="/help/check-your-download">Sebabnya, dan cara menyemaknya</a></p>{{/config.signed}}
+</div>
+<p class="step__line display display--m" data-line aria-hidden="true">Dunia anda<br>di depan mata.</p>
+</div>
+</section>
+
+<section class="tour" id="tour" data-bed="still">
+<div class="wrap">
+<div class="tour__head">
+<h2 class="display display--m arrive">Mari jenguk<br>ke dalam</h2>
+<p class="lead arrive i1">Tekan mana-mana halaman untuk melihatnya.</p>
+</div>
+<div class="tour__tabs" role="tablist" aria-label="Bahagian launcher">
+<button type="button" role="tab" id="t-home" aria-controls="tour-view" aria-selected="false" data-tour="home">{{icon house}}Utama</button>
+<button type="button" role="tab" id="t-library" aria-controls="tour-view" aria-selected="true" data-tour="library">{{icon library}}Pustaka</button>
+<button type="button" role="tab" id="t-discover" aria-controls="tour-view" aria-selected="false" data-tour="discover">{{icon compass}}Terokai</button>
+<button type="button" role="tab" id="t-wardrobe" aria-controls="tour-view" aria-selected="false" data-tour="wardrobe">{{icon shirt}}Almari</button>
+<button type="button" role="tab" id="t-friends" aria-controls="tour-view" aria-selected="false" data-tour="friends">{{icon users}}Rakan</button>
+</div>
+<div class="tour__say" aria-live="polite">
+<p data-say="home" hidden><strong>Yang terakhir dimainkan ada di atas sekali.</strong> Tekan “Main”, atau terus masuk ke dunia atau server yang anda tinggalkan tadi.</p>
+<p data-say="library"><strong>Semua instance, dalam kumpulan yang anda buat sendiri.</strong> Setiap satu ada mod, dunia dan tetapannya sendiri, jadi yang satu tidak akan merosakkan yang lain.</p>
+<p data-say="discover" hidden><strong>Modrinth dan CurseForge di satu tempat.</strong> Mod, modpack, resource pack dan shader, ditapis supaya hanya yang sesuai dengan instance anda dipaparkan.</p>
+<p data-say="wardrobe" hidden><strong>Skin, cape dan gaya pakaian anda.</strong> Cuba dahulu, pusingkan, warnakan, kemudian pakai.</p>
+<p data-say="friends" hidden><strong>Siapa sedang bermain apa.</strong> Kalau anda berdua berkongsi pack itu, sertai dia dengan sekali tekan.</p>
+</div>
+<div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
+<div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Pustaka, dengan instance yang disusun dalam kumpulan Adventures (Pengembaraan) dan Building (Pembinaan)."}}</div>
+<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Halaman Utama, dengan pack yang terakhir dimainkan di bahagian atas."}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Halaman Terokai, dengan modpack dari Modrinth."}}</template>
+<template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Halaman Almari, dengan model pemain dan skin yang disimpan."}}</template>
+<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Halaman Rakan, dengan dua pack yang sedang dimainkan sekarang."}}</template>
+</div>
+</div>
+</section>
+
+<section class="mods" data-bed="still">
+<div class="wrap mods__in">
+<div class="mods__copy">
+<h2 class="display display--m arrive">Kemas kini mod dengan selamat</h2>
+<p class="lead arrive i1">Portal menunjukkan apa yang akan berubah sebelum apa-apa diubah. Kalau versi baharu ada masalah, kembali sahaja kepada yang lama.</p>
+</div>
+<div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Senarai mod dengan lapan kemas kini yang menunggu, serta butang untuk menyemaknya atau mengemas kini semuanya."}}</div>
+<dl class="trio">
+<div class="arrive"><dt>Semat versi mod</dt><dd>Atau langkau satu versi yang bermasalah sahaja. Portal tidak akan bertanya tentangnya lagi.</dd></div>
+<div class="arrive i1"><dt>Buat asal dari sejarah</dt><dd>Mod yang ditambah, dikemas kini atau dibuang, semuanya boleh dibuat asal.</dd></div>
+<div class="arrive i2"><dt>Satu salinan untuk setiap fail</dt><dd>Pack yang menggunakan fail mod yang sama berkongsi satu salinan sahaja.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="looks" data-bed="still">
+<div class="wrap">
+<div class="looks__head">
+<div><h2 class="display display--m arrive">Ikut cita rasa anda</h2>
+<p class="lead arrive i1">Tujuh warna, gelap atau cerah. Pilih satu, dan halaman ini terus bertukar mengikutnya.</p></div>
+<div class="looks__tools arrive i2">
+<div class="looks__dots" role="radiogroup" aria-label="Warna aksen" data-accents></div>
+<div class="seg" role="radiogroup" aria-label="Tema" data-themes><button type="button" role="radio" data-theme-set="dark">{{icon moon}}Gelap</button><button type="button" role="radio" data-theme-set="light">{{icon sun}}Cerah</button></div>
+</div>
+</div>
+<div class="looks__shot shot pan arrive" data-look data-pan="0.27">{{img look-dark-portal sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Halaman Utama Portal dalam warna dan tema yang dipilih."}}</div>
+</div>
+</section>
+
+<section class="rest" data-bed="still">
+<div class="wrap rest__in">
+<h2 class="display display--s arrive">Banyak lagi yang Portal boleh buat</h2>
+<dl class="rest__list">
+<div><dt>Penyegerakan tetapan</dt><dd>Tukar satu kekunci sekali sahaja, dan semua instance ikut berubah.</dd></div>
+<div><dt>Sandaran dunia</dt><dd>Sandarkan dunia dengan sekali tekan, dan pulihkan bila-bila masa anda perlu.</dd></div>
+<div><dt>Senarai server</dt><dd>Lihat server mana yang dalam talian dan berapa ramai pemainnya, sebelum anda membuka permainan.</dd></div>
+<div><dt>Senarai mod</dt><dd>Simpan mod yang selalu anda guna, kemudian tambah semuanya serentak.</dd></div>
+<div><dt>Pecutan prestasi</dt><dd>Memilih tetapan Java dan kad grafik yang lebih laju untuk sesuatu instance, dan mengukur tempoh setiap permulaan. Dimatikan sehingga anda menghidupkannya.</dd></div>
+<div><dt>Carian</dt><dd>Satu carian untuk instance, dunia, server, mod, tetapan dan semua yang Portal boleh buat.</dd></div>
+<div><dt>Status Discord</dt><dd>Tunjukkan kepada rakan di Discord apa yang anda main. Untuk menghidupkannya, anda perlukan ID aplikasi Discord.</dd></div>
+<div><dt>Masih memilih?</dt><dd><a class="link" href="/best-minecraft-launcher">Launcher Minecraft terbaik 2026</a> membandingkan enam launcher, supaya anda boleh memilih mengikut cara anda bermain. Atau lihat <a class="link" href="/features">semua yang Portal boleh buat</a>.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="trust" data-bed="still">
+<div class="wrap trust__in">
+<h2 class="display display--s arrive">Semak sendiri</h2>
+<dl class="trust__list">
+<div class="arrive"><dt>{{icon code}}Sumber terbuka</dt><dd>GPL-3.0, sama seperti Prism Launcher yang menjadi asasnya. Setiap versi dibina secara terbuka daripada kod yang sesiapa pun boleh baca.</dd><dd><a class="link" href="https://github.com/{{config.repo}}">Kod sumber</a></dd></div>
+<div class="arrive i1"><dt>{{icon eye-off}}Tiada iklan, tiada penjejak</dt><dd>Tiada versi berbayar, tiada apa-apa untuk dibeli. Portal hanya berhubung dengan perkhidmatan yang diperlukannya, dan semuanya disenaraikan{{#accounts}}, bersama apa yang disimpan dalam statistik permainan anda dan suis untuk mematikannya{{/accounts}}.</dd><dd><a class="link" href="/help/what-is-sent">Apa yang Portal hantar, dan kepada siapa</a></dd></div>
+<div class="arrive i2"><dt>{{icon folder}}Fail anda tetap milik anda</dt><dd>Instance ialah folder biasa pada PC anda. Dunia, mod dan tangkapan skrin ada di tempat yang anda jangka.</dd><dd><a class="link" href="/help/move-in">Bawa instance anda ke sini</a></dd></div>
+{{^config.signed}}<div class="arrive i3"><dt>{{icon shield}}Amaran Windows</dt><dd>Pemasang ini belum ada tandatangan kod, jadi Windows bertanya dahulu sebelum menjalankannya. Setiap versi disertakan dengan checksum untuk dibandingkan{{#config.signPath}}, dan dasar penandatanganan kod menerangkan cara ia akan ditandatangani nanti{{/config.signPath}}.</dd><dd><a class="link" href="/help/check-your-download">Semak muat turun anda</a>{{#config.signPath}} · <a class="link" href="/code-signing">Dasar penandatanganan kod</a>{{/config.signPath}}</dd></div>{{/config.signed}}{{#config.signed}}<div class="arrive i3"><dt>{{icon shield}}Ditandatangani dan boleh disemak</dt><dd>{{#config.signPath}}Penandatanganan kod percuma disediakan oleh SignPath.io, sijil daripada SignPath Foundation.{{/config.signPath}}{{^config.signPath}}Fail Windows Portal sudah ditandatangani.{{/config.signPath}} Setiap versi juga disertakan dengan checksum untuk dibandingkan.</dd><dd>{{#config.signPath}}<a class="link" href="/code-signing">Dasar penandatanganan kod</a> · {{/config.signPath}}<a class="link" href="/help/check-your-download">Semak muat turun anda</a></dd></div>{{/config.signed}}
+</dl>
+<div class="proof arrive">
+{{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> muat turun</span>{{#github.starry}}<span><strong data-gh="stars">{{github.starsText}}</strong> bintang di GitHub</span>{{/github.starry}}</p>{{/github}}
+<p class="proof__ask">Suka Portal? Bintang di GitHub membantu pemain lain menemuinya, dan Discord ialah tempat untuk bertanya, berkongsi pack dan mencadangkan apa yang patut dibuat seterusnya.</p>
+<div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}Beri bintang di GitHub</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Sertai Discord</a></div>
+</div>
+</div>
+</section>
+{{#said}}<section class="said" data-bed="still" aria-labelledby="said">
+<div class="wrap said__in">
+<h2 class="display display--s arrive" id="said">Kata pemain</h2>
+{{said}}
+<p class="said__more arrive">Sudah mencubanya? <a class="link" href="{{config.discord}}" rel="noopener">Beritahu kami di Discord</a></p>
+</div>
+</section>{{/said}}
+
+<section class="last night" data-bed="night" data-last>
+<div class="world__art last__art" aria-hidden="true">
+<div class="last__valley">{{img valley-night sizes="100vw" alt="Kampung Minecraft di celah pokok sakura pada waktu malam, dengan cahaya di setiap tingkap dan lampu yang terpantul di sungai."}}</div>
+<canvas class="step__portal"></canvas>
+</div>
+<div class="wrap last__in">
+<h2 class="display arrive">Jumpa lagi<br>di sebelah sana</h2>
+<div class="step__go arrive i1"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Muat turun untuk Windows</span></a><a class="btn btn--lg" href="/help/install">Cara memasang</a></div>
+<p class="step__meta arrive i2">Versi {{release.version}}, {{release.day}}. <a class="link" href="{{release.setup.url}}" data-download>Pemasang penuh</a>, {{release.setupSize}}.</p>
+</div>
+</section>

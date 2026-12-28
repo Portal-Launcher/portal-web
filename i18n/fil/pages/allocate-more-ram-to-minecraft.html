@@ -1,0 +1,72 @@
+source: a891a0a1
+title: Paano dagdagan ang RAM ng Minecraft
+seo: Paano Dagdagan ang RAM ng Minecraft (at Gaano Karami)
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: paano dagdagan ang ram ng minecraft, allocate more ram to minecraft, ilang ram ang kailangan ng modded minecraft, how much ram for modded minecraft, minecraft out of memory, minecraft memory, xmx, java arguments, java version ng minecraft, ram para sa modpack, lag minecraft low ram
+description: Paano dagdagan ang RAM ng Minecraft sa opisyal na launcher, Portal, CurseForge, Modrinth at Prism, gaano karami para sa modpack, at aling Java ang kailangan.
+lead: Para madagdagan ang RAM ng Minecraft, taasan ang maximum memory sa mga setting ng launcher mo. Sapat ang 2 hanggang 4 GB sa Minecraft na walang mod, 4 hanggang 6 GB sa karamihan ng modpack, at 6 hanggang 8 GB sa malalaking pack. Huwag lumampas sa kalahati ng RAM ng computer mo: hindi bibilis ang laro kahit sobra sa kailangan nito ang ibigay mo.
+group: fix
+order: 2
+card: Dagdagan ang RAM ng Minecraft
+say: Gaano karami ang kailangan ng modpack, at saan ito itinatakda sa bawat launcher.
+pic: c-memory
+picalt: Ang detalye ng isang pack sa Portal, nakatakda sa 4 GB ang memory.
+go: /help/memory-and-java|Memory sa Portal
+end: O hayaang Portal ang pumili para sa iyo.
+next: fix-minecraft-modpack-crash install-minecraft-modpacks minecraft-steam-deck-controller
+---
+<aside class="gtop__pick gtop__pick--two" aria-label="Gaano karaming memory ang ibibigay sa Minecraft">
+<h2 id="how-much">Gaano karaming RAM ang kailangan ng Minecraft</h2>
+<table><thead><tr><th scope="col">Ano ang nilalaro mo</th><th scope="col">Ibigay sa laro</th><th scope="col">Kung ganito ang RAM ng computer</th></tr></thead><tbody>
+<tr><th scope="row">Minecraft na walang mod, o iilan lang</th><td>2 hanggang 4 GB</td><td>8 GB</td></tr>
+<tr><th scope="row">Karamihan ng modpack</th><td>4 hanggang 6 GB</td><td>12 hanggang 16 GB</td></tr>
+<tr><th scope="row">Malalaking pack, o mataas na render distance</th><td>6 hanggang 8 GB</td><td>16 GB o higit pa</td></tr>
+</tbody></table>
+</aside>
+<div class="gd">
+<h2>Saan ito binabago sa bawat launcher</h2>
+<dl class="picks picks--run">
+<div><dt>Portal Launcher</dt><dd>Mga Setting, Minecraft, <strong>Memory para sa laro.</strong> Para sa isang pack: sa tab nitong Mga Setting, sa ilalim ng Java at memory. Nasa tabi nito ang laki na inirerekomenda ng Portal.</dd></div>
+<div><dt>Minecraft Launcher</dt><dd>Installations, Edit, More options, <strong>JVM arguments.</strong> Palitan ang <code>-Xmx2G</code> ng <code>-Xmx4G</code> para sa 4 GB.</dd></div>
+<div><dt>CurseForge app</dt><dd>Settings, Minecraft, <strong>Allocated memory.</strong> Puwedeng iba ang nakatakda sa sariling options ng isang profile.</dd></div>
+<div><dt>Modrinth App</dt><dd>Settings, Default instance options, <strong>Memory allocated.</strong> O sa sariling settings ng isang instance.</dd></div>
+<div><dt>Prism Launcher</dt><dd>Settings, Java, <strong>Maximum memory allocation.</strong> O sa sariling settings ng isang instance.</dd></div>
+</dl>
+<p class="compare__note">Puwedeng magbago nang kaunti ang mga pangalan sa bawat bersyon. Disyembre 2026.</p>
+
+<h2>Paano inaasikaso ng Portal ang memory</h2>
+<dl class="points">
+<div><dt>Sakto agad sa simula</dt><dd>Sa unang bukas, nagtatakda ang Portal ng ligtas na laki ng memory batay sa RAM ng computer mo, at ipinapakita ito sa iyo. Para sa malaking pack, taasan ito hanggang sa kalahati ng RAM ng computer.</dd></div>
+<div><dt>Mas marami para sa mga pack na nangangailangan</dt><dd>Bigyan ng sariling limit ang isang mabigat na modpack, at huwag nang galawin ang iba.</dd></div>
+<div><dt>May button pagkatapos ng crash</dt><dd>Kung naubusan ng memory ang pack, sasabihin ito ng Portal at mag-aalok na dagdagan.</dd></div>
+<div><dt>Tinitingnan muna bago maglaro</dt><dd>Kung kulang ang libreng memory ng computer, magtatanong ang Portal, at mag-aalok na simulan ang laro nang mas kaunti ang memory.</dd></div>
+</dl>
+
+<h2>Kulang ba ang memory, o sobra?</h2>
+<p><strong>Kulang:</strong> tumitigil ang laro na may <code>java.lang.OutOfMemoryError</code>, o saglit na nagfi-freeze kada ilang segundo habang naglilinis ng memory ang Java.</p>
+<p><strong>Sobra:</strong> bumabagal ang buong computer, o tumitigil ang Java na may “insufficient memory for the Java Runtime Environment”. Bawasan ang memory ng laro. Hindi sigurado kung alin sa dalawa? <a class="link" href="/fix-minecraft-modpack-crash#read">I-paste ang log at tingnan</a>.</p>
+
+<h2>Aling Java ang kailangan ng bawat bersyon ng Minecraft</h2>
+<p>Madaling mapagpalit ang kulang na memory at maling Java, dahil parehong hindi bubukas ang pack.</p>
+<div class="compare" role="region" aria-label="Java para sa bawat bersyon ng Minecraft" tabindex="0"><table>
+<thead><tr><th scope="col">Minecraft: Java Edition</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><th scope="row">26.1 at mas bago</th><td>Java 25</td></tr>
+<tr><th scope="row">1.20.5 hanggang 1.21.11</th><td>Java 21</td></tr>
+<tr><th scope="row">1.18 hanggang 1.20.4</th><td>Java 17</td></tr>
+<tr><th scope="row">1.17 at 1.17.1</th><td>Java 16 o mas bago</td></tr>
+<tr><th scope="row">1.16.5 at mas luma</th><td>Java 8, na inaasahan din ng mga lumang mod</td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Mula sa <a class="link" href="https://minecraft.wiki/w/Tutorial:Update_Java" rel="noopener">Minecraft Wiki</a>, Disyembre 2026. Kusang kinukuha ng Portal ang tamang Java para sa bawat bersyon.</p>
+
+<h2>Mga madalas itanong</h2>
+<h3>Tumataas ba ang FPS ng Minecraft kapag dinagdagan ang RAM?</h3>
+<p>Kung kinakapos lang ito dati. Kapag sapat na, wala nang epekto ang dagdag. Para tumaas ang FPS, babaan ang render distance at magdagdag ng performance mod gaya ng Sodium. <a class="link" href="/help/runtime-boost">Runtime boost sa Portal</a></p>
+<h3>Sapat ba ang 8 GB na RAM para sa modded Minecraft?</h3>
+<p>Para sa maraming pack, oo. Bigyan ang laro ng 3 hanggang 4 GB at isara ang browser mo habang naglalaro. Mahihirapan ito sa napakalalaking pack.</p>
+<h3>Ano ang ibig sabihin ng -Xmx?</h3>
+<p>Ito ang pinakamaraming memory na puwedeng gamitin ng Java. 4 GB ang <code>-Xmx4G</code>, at ganoon din karami ang <code>-Xmx4096M</code>, nakasulat lang sa megabyte.</p>
+</div>

@@ -6,7 +6,7 @@ description: Partagez un monde avec vos amis : celui qui a le temps l’ouvre, 
 keywords: monde partagé, partager un monde, monde entre amis, jouer sans l’hôte, hôte hors ligne, passer un monde, jouer à tour de rôle, monde coop, monde sans serveur, google drive, qui a le monde, sauvegardes précédentes, alternative à realms, shared world
 needs: shared-worlds
 ---
-Un monde appartient normalement au PC sur lequel il a été créé : quand ce joueur n’est pas là, personne ne peut jouer. Un monde partagé peut être hébergé par tous les amis à qui vous le permettez. Les autres rejoignent, et tous ceux qui peuvent l’héberger reçoivent les changements.
+Un monde appartient normalement au PC sur lequel il a été créé : quand ce joueur n’est pas là, personne ne peut jouer. Un monde partagé peut être hébergé par tous les amis à qui vous le permettez. Les autres le rejoignent, et tous ceux qui peuvent l’héberger reçoivent les changements.
 
 Une seule personne à la fois peut l’avoir ouvert : il n’en existe donc jamais deux versions différentes.
 
@@ -14,7 +14,7 @@ Une seule personne à la fois peut l’avoir ouvert : il n’en existe donc jam
 
 1. Ouvrez l’instance et allez dans son onglet **Mondes**.
 2. Ouvrez le menu du monde et choisissez **Partager le monde**.
-3. Choisissez ce que chaque ami peut faire, puis appuyez sur **Partager le monde**.
+3. Choisissez ce que chaque ami peut faire, puis cliquez sur **Partager le monde**.
 
 | Choix | Ce que cela permet |
 |---|---|
@@ -40,30 +40,30 @@ Tout le monde a besoin du même pack. Si le vôtre est différent, Portal vous l
 Les amis qui peuvent héberger peuvent connecter leur propre Google Drive. La dernière sauvegarde y est stockée, et le joueur suivant peut donc la récupérer même si personne d’autre n’est en ligne.
 
 1. Ouvrez **Paramètres** et allez dans **Compte**. C’est là que se trouve **Connexions**.
-2. À côté de **Google Drive**, appuyez sur **Connecter**.
-3. Lisez ce qui est indiqué, appuyez sur **Connecter**, et terminez dans votre navigateur.
+2. À côté de **Google Drive**, cliquez sur **Connecter**.
+3. Lisez ce qui est indiqué, cliquez sur **Connecter**, et terminez dans votre navigateur.
 
 Vous n’avez jamais besoin de Google Drive pour rejoindre un monde.
 
 - **Portal ne voit que ses propres fichiers.** Il reçoit son propre dossier, et le reste de votre Drive lui reste fermé.
-- **Cela prend de votre espace.** Un monde prend toute sa taille une seule fois. Ensuite, chaque sauvegarde ajoute ce qui a changé. Portal laisse toujours 2 Go libres.
+- **Votre espace de stockage est utilisé.** Un monde n’occupe toute sa taille qu’une seule fois. Ensuite, chaque sauvegarde ajoute ce qui a changé. Portal laisse toujours 2 Go libres.
 - **Les mondes sont chiffrés** avant de quitter votre PC. Seuls les amis qui peuvent héberger le monde peuvent les ouvrir. Les serveurs de Portal ne le peuvent pas. Google le pourrait, car la clé se trouve aussi dans votre Drive.
 - **Ce que vos amis peuvent voir.** Ils récupèrent le monde dans votre Drive et peuvent donc voir le nom, la photo et peut-être l’adresse e-mail de votre compte Google.
 
-Si votre Drive est plein ou si la connexion prend fin, vous pouvez continuer à jouer. Vos amis ne peuvent alors recevoir votre dernière sauvegarde que quand votre PC est allumé, et Portal vous le dit.
+Si votre Drive est plein ou si la connexion est coupée, vous pouvez continuer à jouer. Vos amis ne peuvent alors recevoir votre dernière sauvegarde que quand votre PC est allumé, et Portal vous le dit.
 
-Pour arrêter, appuyez sur **Déconnecter** au même endroit. Vous choisissez si les mondes dans votre Drive sont supprimés aussi. Les mondes sur votre PC restent.
+Pour arrêter, cliquez sur **Déconnecter** au même endroit. Vous choisissez si les mondes dans votre Drive sont supprimés aussi. Les mondes sur votre PC restent.
 {{/config.googleDrive}}
 
 ## Si le PC de quelqu’un se déconnecte
 
 Si un PC s’éteint à cause d’une coupure de courant alors que le monde y est ouvert, la dernière sauvegarde est encore sur ce PC. Les autres le voient, et peuvent l’attendre.
 
-Vous pouvez aussi continuer sans elle. Le propriétaire du monde peut le faire au bout de deux minutes, tous les autres au bout de 24 heures. Ce qui a été construit sur l’autre PC n’est pas perdu : cela y devient un monde séparé. Pendant 30 jours, le propriétaire peut aussi la restaurer.
+Vous pouvez aussi continuer sans cette sauvegarde. Le propriétaire du monde peut le faire au bout de deux minutes, tous les autres au bout de 24 heures. Ce qui a été construit sur l’autre PC n’est pas perdu : cela y devient un monde séparé. Pendant 30 jours, le propriétaire peut aussi le restaurer.
 
 ## Revenir à une sauvegarde précédente
 
-Ouvrez les paramètres du monde depuis sa carte. Sous **Sauvegardes précédentes**, appuyez sur **Restaurer** à côté de celle que vous voulez. Le monde revient en arrière pour tout le monde. Les sauvegardes suivantes restent pour l’instant sur le PC où vous faites cela, au cas où vous changeriez d’avis.
+Ouvrez les paramètres du monde depuis sa carte. Sous **Sauvegardes précédentes**, cliquez sur **Restaurer** à côté de celle que vous voulez. Le monde revient en arrière pour tout le monde. Les sauvegardes suivantes restent pour l’instant sur le PC où vous faites cela, au cas où vous changeriez d’avis.
 
 ## Retirer quelqu’un, ou arrêter le partage
 

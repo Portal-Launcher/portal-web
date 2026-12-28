@@ -5,7 +5,7 @@ section: Tu juego
 description: Un interruptor en cada instancia ajusta Java, la elección de tarjeta gráfica y el proceso del juego, y mide cuánto tarda Minecraft en iniciarse.
 keywords: fps, lag, va lento, tirones, rendimiento, optimizar, más rápido, minecraft va lento, sodium, lithium, mods de rendimiento, mods de optimización, tarjeta gráfica, gpu, portátil, laptop, tiempo de inicio, recolector de basura, garbage collector, fotogramas más estables, portal runtime, pocos fps, más fps
 ---
-**Mejora de rendimiento** es un interruptor, desactivado hasta que lo actives. Cuando está activado, Portal prepara algunas cosas cada vez que se inicia el juego, y mide cuánto tarda el inicio. En el registro se llama Portal Runtime.
+**Mejora de rendimiento** es un interruptor que viene desactivado. Cuando está activado, Portal prepara algunas cosas cada vez que se inicia el juego, y mide cuánto tarda el inicio. En el registro se llama Portal Runtime.
 
 Portal no promete ninguna cifra. Cuánto ayuda depende de tu PC y del pack, así que pruébalo en una instancia y juzga por ti mismo.
 
@@ -23,35 +23,35 @@ Con el interruptor activado, cada inicio de esa instancia recibe lo siguiente.
 
 | Qué | En detalle |
 |---|---|
-| Ajustes de Java | Portal elige la memoria y el recolector de basura según cuántos mods tiene la instancia y cuánta memoria tiene el PC. Deja una buena parte de la memoria para Windows. Lo que hayas configurado tú para la instancia, como su memoria o tus propios argumentos de Java para el recolector, no se toca. |
-| La mejor tarjeta gráfica | En un PC con dos tarjetas gráficas, como muchos portátiles, Portal configura la preferencia de Windows que envía Java a la de alto rendimiento. Es el mismo ajuste por aplicación que tiene Windows en Gráficos, escrito solo para tu usuario. |
+| Ajustes de Java | Portal elige la memoria y el recolector de basura según cuántos mods tiene la instancia y cuánta memoria tiene la PC. Deja una buena parte de la memoria para Windows. Lo que configuraste tú para la instancia, como su memoria o tus propios argumentos de Java para el recolector, no se toca. |
+| La mejor tarjeta gráfica | En una PC con dos tarjetas gráficas, como muchas laptops, Portal configura la preferencia de Windows que envía Java a la de alto rendimiento. Es el mismo ajuste por aplicación que tiene Windows en Gráficos, aplicado solo a tu usuario. |
 | El proceso del juego | Minecraft se ejecuta con una prioridad un poco más alta, queda fuera del ahorro de energía de Windows para aplicaciones en segundo plano y prefiere los núcleos más rápidos en los procesadores que tienen dos tipos. |
-| Mods de rendimiento | Portal le pregunta a Modrinth qué mods de una lista corta encajan con la versión de Minecraft y el loader de la instancia, y los descarga. La lista tiene mods conocidos como Sodium, Lithium, FerriteCore, Entity Culling, ImmediatelyFast y ModernFix, y sus equivalentes para Forge y NeoForge. |
-| Tiempo de inicio | Portal mide el inicio. Después de un inicio medido, el Resumen muestra una fila **Arranque**, como "12 s hasta la pantalla de título", y cómo se compara con lo habitual. |
+| Mods de rendimiento | Portal le pregunta a Modrinth qué mods de una lista corta son compatibles con la versión de Minecraft y el loader de la instancia, y los descarga. La lista tiene mods conocidos como Sodium, Lithium, FerriteCore, Entity Culling, ImmediatelyFast y ModernFix, y sus equivalentes para Forge y NeoForge. |
+| Tiempo de inicio | Portal mide el inicio. Después de un inicio medido, el Resumen muestra una fila **Arranque**, como “12 s hasta la pantalla de título”, y cómo se compara con lo habitual. |
 
-## Sobre los mods que añade
+## Sobre los mods que agrega
 
-- Se guardan en la carpeta propia de Portal, no en la carpeta `mods` de la instancia, así que los archivos de la instancia no cambian.
-- Un mod que la instancia ya tiene no se añade dos veces, y un mod que choca con uno que tienes se omite.
-- Una instancia simple sin loader de mods no recibe ninguno.
-- Con un loader o una versión para los que Portal no tiene una forma comprobada de pasar mods desde fuera de la carpeta `mods`, no se añade ninguno, y el registro lo dice.
+- Se guardan en una carpeta de Portal, no en la carpeta `mods` de la instancia, así que los archivos de la instancia no cambian.
+- Un mod que la instancia ya tiene no se agrega dos veces, y un mod que entra en conflicto con uno que tienes se omite.
+- Una instancia sin loader de mods no recibe ninguno.
+- Con un loader o una versión para los que Portal no tiene una forma comprobada de pasar mods desde afuera de la carpeta `mods`, no se agrega ninguno, y el registro lo dice.
 
-La pestaña **Registros** muestra todo lo que hizo la mejora en un inicio, en líneas que empiezan por "Portal Runtime": los argumentos de Java que eligió, el ajuste de la tarjeta gráfica y cada mod que pasó al juego.
+La pestaña **Registros** muestra todo lo que hizo la mejora en un inicio, en líneas que empiezan con “Portal Runtime”: los argumentos de Java que eligió, el ajuste de la tarjeta gráfica y cada mod que pasó al juego.
 
 ## Nada de esto puede impedir que el juego se inicie
 
-Si un paso falla, por ejemplo porque Modrinth no responde, Portal se salta ese paso e inicia el juego igualmente.
+Si un paso falla, por ejemplo porque Modrinth no responde, Portal se salta ese paso e inicia el juego de todos modos.
 
 ## Si algo sale mal
 
-Desactiva el interruptor e inicia el juego otra vez. Si el problema ha desaparecido, la mejora tenía que ver, y el registro del inicio con ella activada dice qué añadió. Esto también es lo primero que hay que probar cuando un mod da problemas en una instancia que tiene la mejora activada.
+Desactiva el interruptor e inicia el juego otra vez. Si el problema desapareció, la mejora tenía algo que ver, y el registro del inicio que hiciste con ella activada dice qué agregó. Esto también es lo primero que hay que probar cuando un mod da problemas en una instancia que tiene la mejora activada.
 
-## Fotogramas más estables
+## FPS más estables
 
-Bajo el mismo encabezado **Rendimiento**, **Fotogramas más estables** configura el recolector de basura de Java para pausas cortas, así el juego da menos tirones mientras ordena la memoria. **Recolector de basura** elige entonces entre dos:
+En el mismo grupo **Rendimiento**, **FPS más estables** configura el recolector de basura de Java para pausas cortas, así el juego da menos tirones mientras ordena la memoria. Y en **Recolector de basura** eliges entre dos:
 
 - **G1**, con ajustes pensados para Minecraft. Funciona con todas las versiones de Java.
-- **Shenandoah**, que hace las pausas más cortas. Necesita Java 11 o más reciente.
+- **Shenandoah**, que logra las pausas más cortas. Necesita Java 11 o posterior.
 
 Mientras la mejora de rendimiento está activada, elige ella misma el recolector, y estos dos ajustes no se usan. También se pueden configurar para todas las instancias a la vez, en **Ajustes**, en **Minecraft**.
 

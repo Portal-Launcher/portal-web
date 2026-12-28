@@ -7,7 +7,7 @@ keywords: 移动实例, 换盘, 另一个硬盘, d 盘, 第二块硬盘, 移动�
 ---
 Portal 保存两类东西：启动器本身，以及你的数据。你的数据包括你的实例（连同里面的世界和 Mod），还有你的设置和账户。
 
-| 什么 | 一开始在哪里 |
+| 内容 | 默认位置 |
 |---|---|
 | 启动器 | `%LOCALAPPDATA%\Programs\PortalLauncher` |
 | 你的数据 | `%APPDATA%\PortalLauncher` |
@@ -21,17 +21,17 @@ Portal 保存两类东西：启动器本身，以及你的数据。你的数据�
 
 ## 把实例放到另一个硬盘上
 
-实例是占空间最大的部分，而 Portal 可以从不止一个地方读取它们。
+实例是占空间最大的部分，Portal 可以从多个位置读取实例。
 
-1. 打开 **设置**，然后打开 **公共文件夹**。
+1. 打开 **设置**，然后打开 **文件夹**。
 2. 在 **实例文件夹** 旁边，点 **添加文件夹**，选一个在另一个硬盘上的文件夹。
 3. 在新文件夹上选 **设为默认**。从现在起，新实例都会放到那里。
 
-你添加的文件夹里已经有的实例，会出现在你的游戏库里。
+添加的文件夹里原有的实例，会出现在你的游戏库里。
 
 ## 移动已有的实例
 
-Portal 没有专门的按钮来做这件事。一个实例就是一个文件夹，里面有一份 Minecraft，所以移动文件夹就行：
+Portal 没有专门的移动按钮。实例就是一个装着 Minecraft 的文件夹，所以移动文件夹就行：
 
 1. 关掉 Portal。
 2. 在文件资源管理器里，把这个实例的文件夹从旧的实例文件夹移到新的实例文件夹里。
@@ -39,11 +39,11 @@ Portal 没有专门的按钮来做这件事。一个实例就是一个文件夹�
 
 两个文件夹都必须在 **实例文件夹** 列表里。如果你不想手动移动文件夹，就把实例[导出](/help/export-and-import)为 **Portal zip**，把新文件夹设为默认后再导入。
 
-> 和其他实例不在同一个硬盘上的实例，会保留各自完整的 Mod 副本而不是共用，所以会占更多空间。放在 OneDrive 里的文件夹也是一样。见[磁盘空间](/help/disk-space)。
+> 和其他实例不在同一个硬盘上的实例，会各自保留完整的 Mod 副本，不会共用，所以占用的空间更大。放在 OneDrive 里的文件夹也是一样。见[磁盘空间](/help/disk-space)。
 
 ## 没插上的硬盘
 
-如果 Portal 访问不到某个实例文件夹，它会在 **设置** 的 **公共文件夹** 下告诉你。插上硬盘，它的实例就回来了。
+如果 Portal 访问不到某个实例文件夹，会在 **设置** 的 **文件夹** 下告诉你。插上硬盘，里面的实例就回来了。
 
 ## 从列表中移除文件夹
 
@@ -64,7 +64,7 @@ Portal 没有专门的按钮来做这件事。一个实例就是一个文件夹�
 
 ## 移动全部数据，或把 Portal 放在移动硬盘上
 
-Portal 每次启动时都会决定数据放在哪里。它采用下面第一条适用的：
+Portal 每次启动时都会重新确定数据放在哪里，按下面的顺序采用第一个符合的：
 
 1. 在命令行中指定的文件夹：`portallauncher.exe --dir D:\PortalData`
 2. 环境变量 `PORTALLAUNCHER_DATA_DIR` 中指定的文件夹。
@@ -72,12 +72,12 @@ Portal 每次启动时都会决定数据放在哪里。它采用下面第一条�
 4. 启动器自己的文件夹，如果 `portallauncher.exe` 旁边有一个名为 `portable.txt` 的文件。
 5. `%APPDATA%\PortalLauncher`{{#release.dmg}}，在 Mac 上是 `~/Library/Application Support/PortalLauncher`{{/release.dmg}}{{#release.appimage}}，在 Linux 上是 `~/.local/share/PortalLauncher`{{/release.appimage}}。
 
-{{#release.dmg}}在 Mac 上只有前两条适用。{{/release.dmg}}{{#release.appimage}}在 Linux 上，AppImage 以同样的方式接受 `--dir` 和环境变量：`PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`。{{/release.appimage}}
+{{#release.dmg}}在 Mac 上只有前两条适用。{{/release.dmg}}{{#release.appimage}}在 Linux 上，AppImage 同样支持 `--dir` 和环境变量：`PortalLauncher-Linux-x86_64.AppImage --dir ~/PortalData`。{{/release.appimage}}
 
 要在移动硬盘上使用 Portal，[下载 zip 版](/download)，解压到移动硬盘上，并在第一次启动之前，在 `portallauncher.exe` 旁边新建一个名为 `portable.txt` 的空文件。之后 Portal 写入的所有内容都会留在那个文件夹里。
 
 要移动已有的数据，先关掉 Portal，把 `%APPDATA%\PortalLauncher` 里的内容复制到新位置，然后用上面的某种方式启动 Portal。在新位置看到你的实例之前，先保留旧文件夹。
 
-## 删除任何东西之前
+## 删除之前
 
-你的世界在你的实例里。[世界和备份](/help/worlds-and-backups)说明了它们在哪里，[更新或卸载 Portal](/help/update-or-remove)说明了卸载后会留下什么。
+你的世界就在实例里。[世界和备份](/help/worlds-and-backups)说明了具体位置，[更新或卸载 Portal](/help/update-or-remove)说明了卸载后会留下什么。

@@ -2,7 +2,7 @@ source: e78daf7f
 title: Encontre qualquer coisa
 seo: Pesquisa e atalhos no Portal Launcher
 section: Comece por aqui
-description: Uma só pesquisa para instâncias, mundos, servidores, mods, configurações e ações, e as outras teclas que vale a pena conhecer.
+description: Uma pesquisa só para instâncias, mundos, servidores, mods, configurações e ações, e outros atalhos que vale a pena conhecer.
 keywords: pesquisar, paleta de comandos, atalhos de teclado, teclas de atalho, ctrl p, navegação, links, janela clássica, interface antiga, command palette, hotkeys
 ---
 Aperte **Ctrl K** em qualquer lugar do Portal e comece a digitar.{{#release.dmg}} No Mac, todos os atalhos desta página usam **Command** onde está escrito **Ctrl**.{{/release.dmg}} **Ctrl P** abre a mesma coisa. Ela pesquisa suas instâncias, mundos, servidores, mods instalados, configurações, amigos e tudo o que o Portal sabe fazer.
@@ -28,14 +28,14 @@ Aperte **Ctrl K** em qualquer lugar do Portal e comece a digitar.{{#release.dmg}
 | Ctrl N | Nova instância |
 | Ctrl F | Pesquisa na página em que você está. No Início, vai para o filtro da Biblioteca. |
 | Ctrl B | Mostrar ou esconder a barra lateral |
-| Alt Esquerda | Voltar |
-| Alt Direita | Avançar |
+| Alt Seta esquerda | Voltar |
+| Alt Seta direita | Avançar |
 
 A lista completa está em **Configurações**, em **Atalhos**.
 
 ## Links
 
-Cole um link `modrinth.com/share` em qualquer lugar do Portal e ele é reconhecido. Um link `portal://` no navegador abre o launcher no pack para o qual ele aponta.
+Cole um link `modrinth.com/share` em qualquer lugar do Portal e ele é reconhecido. Um link `portal://` no navegador abre o launcher já no pack do link.
 
 ## A janela clássica
 

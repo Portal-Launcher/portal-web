@@ -7,17 +7,17 @@ needs: accounts
 ---
 Clique no rosto do seu personagem, na parte de baixo da barra lateral, e depois no seu nome, para ver o seu perfil. Clique no rosto ou no nome de qualquer outra pessoa no Portal para ver o dela.
 
-Para encontrar alguém, abra a pesquisa e digite o nome da pessoa no Minecraft. Dá para encontrar qualquer pessoa com uma conta do Minecraft, mesmo que ela nunca tenha usado o Portal: você vê a skin e a capa dela, e pode pedir amizade ou segui-la. Você também vê os nomes, as skins e as capas que ela já teve, até onde o Portal sabe. Desde a primeira vez que alguém procura um jogador, o Portal o verifica de novo sozinho, até duas vezes por dia, e salva cada mudança. Todos podem ver isso, mas quem usa o Portal pode ocultar qualquer nome ou skin seu. Neste site, o seu próprio perfil fica na [página da sua conta](/account).
+Para encontrar alguém, abra a pesquisa e digite o nome da pessoa no Minecraft. Dá para encontrar qualquer pessoa com uma conta do Minecraft, mesmo que ela nunca tenha usado o Portal: você vê a skin e a capa dela, e pode pedir amizade ou segui-la. Você também vê os nomes, as skins e as capas que ela já teve, até onde o Portal sabe. A partir da primeira vez que alguém procura um jogador, o Portal o verifica de novo por conta própria, até duas vezes por dia, e salva cada mudança. Todos podem ver isso, mas quem usa o Portal pode ocultar qualquer nome ou skin seu. Neste site, o seu próprio perfil fica na [página da sua conta](/account).
 
-Um perfil tem até quatro abas: **Visão geral**, **Guarda-roupa**, com as skins e capas da pessoa, **Jogado**, com os packs dela, e **Avaliações**. Abas vazias não aparecem. Neste site, as horas têm uma aba própria: **Estatísticas**.
+Um perfil tem até quatro abas: **Visão geral**, **Guarda-roupa**, com as skins e capas da pessoa, **Jogados**, com os packs dela, e **Avaliações**. Abas vazias não aparecem. Neste site, as horas têm uma aba própria: **Estatísticas**.
 
-Para mandar o seu perfil a alguém, abra o menu ao lado dos botões dele e copie o link. Quem abrir o link faz login primeiro e vê só o que você mostra a essa pessoa. Neste site, aperte **Compartilhar**.
+Para mandar o seu perfil a alguém, abra o menu ao lado dos botões dele e copie o link. Quem abrir o link faz login primeiro e vê só o que você mostra a essa pessoa. Neste site, clique em **Compartilhar**.
 
 ## Diga quem você é
 
-Aperte **Editar perfil** no Portal ou na [página da sua conta](/account#edit). Você pode acrescentar:
+Clique em **Editar perfil** no Portal ou na [página da sua conta](/account#edit). Você pode acrescentar:
 
-- um apelido e os seus pronomes. O seu nome do Minecraft sempre aparece acima dele
+- um apelido e os seus pronomes. O seu nome do Minecraft sempre aparece acima do apelido
 - uma descrição, com até 300 caracteres
 - a sua localização: uma cidade, um país ou um servidor
 - links para as suas contas em outros lugares, como Discord ou YouTube
@@ -27,9 +27,9 @@ Tudo isso é opcional, e o que você deixa vazio não aparece na sua página. Ou
 
 ## As suas contas em outros lugares
 
-Um link em um perfil é sempre uma conta em que o dono entrou, então ninguém pode fingir que o canal de outra pessoa é seu. Não há nada para digitar.
+Um link em um perfil é sempre de uma conta em que o dono do perfil fez login, então ninguém pode fingir que o canal de outra pessoa é seu. Não há nada para digitar.
 
-Em **Editar perfil**, aperte **Conectar** ao lado de um site. Ele abre no seu navegador. Entre lá, confira se é a conta certa, e ela já está no seu perfil. O Discord pode trazer mais: as contas do YouTube, Twitch, TikTok, X e outras que você conectou a ele e que o Discord verificou. Neste site, você as conecta em **Configurações**, em **Contas conectadas**.
+Em **Editar perfil**, clique em **Conectar** ao lado de um site. Ele abre no seu navegador. Faça login lá, confira se é a conta certa, e ela já aparece no seu perfil. O Discord pode trazer mais: as contas do YouTube, Twitch, TikTok, X e outras que você conectou a ele e que o Discord verificou. Neste site, você as conecta em **Configurações**, em **Contas conectadas**.
 
 - Arraste as contas para colocá-las em ordem, ou use as setas do teclado.
 - Desligue uma para deixá-la conectada sem mostrar.
@@ -39,7 +39,7 @@ O Portal guarda o nome e o número da conta, e nada que permita entrar nela. Se 
 
 ## Quem pode ver
 
-Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil**: todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha, e também as [insígnias](/help/badges) que você mostra, o seu fundo, o dia em que você entrou no Portal e quantas pessoas seguem você. Você pode ocultar qualquer nome ou skin, mas não uma capa.
+Os seus amigos veem o seu perfil desde o começo: tudo nele começa em **Só amigos**. Para mudar, abra as Configurações, no Portal ou [neste site](/account#visibility), e procure **Quem vê seu perfil**: todos, só amigos ou só você, para tudo de uma vez ou para cada parte. Só o que você abre para todos pode ser visto por pessoas que você não conhece. Os seus nomes, skins e capas anteriores são sempre públicos, seja qual for a sua escolha. O mesmo vale para as [insígnias](/help/badges) que você mostra, o seu fundo, o dia em que você entrou no Portal e quantas pessoas seguem você. Você pode ocultar qualquer nome ou skin, mas não uma capa.
 
 O que você esconde fica escondido em todo lugar: um amigo não consegue descobrir por uma comparação, por uma contagem nem por uma lista de amigos em comum. Se você excluir a sua conta do Portal e voltar mais tarde, o Portal pergunta de novo.
 
@@ -47,7 +47,7 @@ Quem não é seu amigo vê os seus números públicos como estavam na última se
 
 ## Suas horas
 
-O número grande é todo o Minecraft que o Portal consegue encontrar: cada sessão que ele contou, o que as suas instâncias já tinham contado antes disso, e os mundos que você trouxe. **De onde vêm estas horas** abre as partes.
+O número grande é todo o Minecraft que o Portal consegue encontrar: cada sessão que ele contou, o que as suas instâncias já tinham contado antes disso, e os mundos que você trouxe. **De onde vêm estas horas** mostra cada parte.
 
 - Uma hora conta uma vez só. Copiar uma instância, restaurá-la ou jogar em dois PCs não faz a hora contar de novo.
 - Excluir uma instância não tira as horas dela.
@@ -58,11 +58,11 @@ Ele não consegue encontrar o que foi jogado em outro PC sem o Portal, nem em mu
 
 **Em atividade** e **Ausente** dizem em quanto desse tempo você estava mesmo ali. Você conta como ausente cinco minutos depois da última tecla, clique ou movimento do controle, ou enquanto outra janela está na frente. Os dois contam como tempo de jogo, e os outros jogadores não conseguem ver a diferença.
 
-Com um controle que o Portal não consegue ler, um longo silêncio não conta nem como uma coisa nem como outra: no Windows, é o caso de um controle que o jogo lê por conta própria, como alguns controles de PlayStation, e no Mac, de qualquer controle. No Linux, o Portal não tem como saber e não mostra nenhum dos dois.
+Com um controle que o Portal não consegue ler, um longo tempo sem nenhum comando não conta nem como uma coisa nem como outra: no Windows, é o caso de um controle que o jogo lê por conta própria, como alguns controles de PlayStation, e no Mac, de qualquer controle. No Linux, o Portal não tem como saber e não mostra nenhum dos dois.
 
 ## Insígnias
 
-As insígnias mostram coisas como ter chegado cedo, fazer mods ou encontrar um bug. Só o Portal pode dá-las. Aperte **Insígnias** na sua própria página para escolher as cinco que aparecem e ver todas as outras.
+As insígnias mostram coisas como ter chegado cedo, fazer mods ou encontrar um bug. Só o Portal pode dá-las. Clique em **Insígnias** na sua própria página para escolher as cinco que aparecem e ver todas as outras.
 
 [Todas as insígnias, e como ganhar cada uma](/help/badges)
 
@@ -70,7 +70,7 @@ As insígnias mostram coisas como ter chegado cedo, fazer mods ou encontrar um b
 
 ## Skins
 
-O **Guarda-roupa** de um perfil mostra as skins que a pessoa já foi vista usando, cada uma com as datas. Aperte uma para vê-la no boneco. No perfil de outra pessoa, no Portal, você também pode:
+O **Guarda-roupa** de um perfil mostra as skins que a pessoa já foi vista usando, cada uma com as datas. Clique em uma para vê-la no boneco. No perfil de outra pessoa, no Portal, você também pode:
 
 - **Usar**, que muda a skin na sua conta do Minecraft. A skin que você tinha fica no seu guarda-roupa
 - **Salvar** uma cópia no [seu próprio guarda-roupa](/help/wardrobe)
@@ -91,7 +91,7 @@ Você pode excluir qualquer comentário no seu próprio perfil e qualquer um que
 
 ## Quando você entrou
 
-O seu perfil diz em que dia você entrou no Portal, e todos podem ver isso. Ele também pode dizer desde quando você joga Minecraft. A Mojang só conta isso ao Portal sobre você mesmo, quando você está com login, então essa data existe para quem usa o Portal e para mais ninguém. Você escolhe quem a vê em **Quem vê seu perfil**, nas Configurações. Dessa data, quem não é seu amigo vê o mês, e não o dia.
+O seu perfil diz em que dia você entrou no Portal, e todos podem ver isso. Ele também pode dizer desde quando você joga Minecraft. A Mojang só informa isso ao Portal sobre você mesmo, quando você faz login, então essa data existe para quem usa o Portal e para mais ninguém. Você escolhe quem a vê em **Quem vê seu perfil**, nas Configurações. Dessa data, quem não é seu amigo vê o mês, e não o dia.
 
 ## O seu ID do Portal
 
@@ -101,13 +101,13 @@ O seu ID do Portal é o número que fica no endereço do seu perfil, como `porta
 
 **Seguir** é para pessoas que não são suas amigas. Você vê o que elas tornaram público, como as avaliações, e nada além disso. Você pode seguir qualquer pessoa; se ela não mostra nada, não há nada para ver até ela mostrar. Ela pode ver quem a segue e pode remover qualquer um.
 
-Todo perfil mostra quantos seguidores a pessoa tem, até um que você não pode ver. Ele não diz quem ela segue. Aperte um número para ver quem são, se aquele jogador permitir. **Seguidores**, em **Quem vê seu perfil** nas Configurações, decide quem vê os seus. **Seguindo** decide se você aparece na lista de seguidores das pessoas que você segue. **Amigos** decide tanto quem vê quais são os seus amigos quanto quem vê quantos você tem. Quem mantém uma lista privada também não aparece nas listas de outras pessoas.
+Todo perfil mostra quantos seguidores a pessoa tem, até um que você não pode ver. Ele não diz quem ela segue. Clique em um número para ver quem são, se aquele jogador permitir. **Seguidores**, em **Quem vê seu perfil** nas Configurações, decide quem vê os seus. **Seguindo** decide se você aparece na lista de seguidores das pessoas que você segue. **Amigos** decide tanto quem vê quais são os seus amigos quanto quem vê quantos você tem. Quem mantém uma lista privada também não aparece nas listas de outras pessoas.
 
 ## Comparar
 
-Aperte **Comparar** no perfil de um amigo. Você vê lado a lado as estatísticas que vocês dois mostram: horas, blocos, distâncias, monstros e mais. Passe o mouse sobre uma delas para vê-la maior.
+Clique em **Comparar** no perfil de um amigo. Você vê lado a lado as estatísticas que vocês dois mostram: horas, blocos, distâncias, monstros e mais. Passe o mouse sobre uma delas para vê-la maior.
 
-- **Por hora** deixa a comparação justa quando um de vocês jogou muito mais tempo. Ela usa as horas nos mundos de cada um, porque os servidores guardam os números deles para si.
+- **Por hora** deixa a comparação justa quando um de vocês jogou muito mais tempo. Ela usa as horas nos mundos de cada um, porque os servidores não compartilham os números deles.
 - Se vocês dois jogam o mesmo pack, escolha-o no alto para comparar só esse pack.
 - O que um de vocês esconde dos amigos não aparece ali.
 
