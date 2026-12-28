@@ -11,7 +11,7 @@ Minecraft tourne sur Java, et on indique à Java combien de mémoire le jeu peut
 
 Au premier démarrage, Portal règle la mémoire selon ce que votre PC possède. Il reste sous les trois quarts de la mémoire du PC et ne descend jamais sous 1 Go.
 
-Plus n’est pas toujours mieux. Le réglage lui-même le dit : les gros packs de mods ont besoin de plus, et donner au jeu bien plus que ce dont il a besoin ne le rend pas plus rapide.
+Plus n’est pas toujours mieux. Le réglage lui-même le dit : les gros modpacks ont besoin de plus, et donner au jeu bien plus que ce dont il a besoin ne le rend pas plus rapide.
 
 ## La changer pour toutes les instances
 
@@ -25,7 +25,7 @@ Ouvrez **Paramètres**, puis **Minecraft**. Le groupe **Mémoire** contient :
 
 ## La changer pour une seule instance
 
-Un pack de mods lourd peut avoir plus que les autres.
+Un modpack lourd peut avoir plus que les autres.
 
 1. Ouvrez l’instance et allez dans son onglet **Paramètres**.
 2. Sous **Java et mémoire**, changez **Mémoire**. Portal affiche une quantité recommandée à côté.
@@ -51,7 +51,7 @@ Les autres choix sont dans **Paramètres**, sous **Minecraft**, dans le groupe *
 | **Utiliser plutôt ce Java** | Choisit un seul Java pour toutes les instances. Portal peut chercher ceux déjà présents sur ce PC, ou vous pouvez en choisir un avec **Parcourir**. |
 | **Obtenir un autre Java** | Télécharge un Java précis dans le dossier de Portal, pour un pack qui demande une version ou un éditeur que Portal ne choisirait pas. Eclipse Temurin et Azul Zulu sont proposés. |
 | **Arguments Java** | Des options en plus pour la commande qui lance le jeu. N’y mettez pas `-Xmx` ni `-Xms` : les réglages de mémoire ci-dessus les écrivent. |
-| **Ignorer la vérification de la version de Java** | Permet de lancer un jeu sur un Java que sa version de Minecraft ne prend pas en charge. En général, il plante. Certains vieux packs de mods en ont besoin. |
+| **Ignorer la vérification de la version de Java** | Permet de lancer un jeu sur un Java que sa version de Minecraft ne prend pas en charge. En général, il plante. Certains vieux modpacks en ont besoin. |
 
 Certaines de ces lignes n’apparaissent que si **Paramètres avancés** est activé, en bas de la liste des paramètres.
 

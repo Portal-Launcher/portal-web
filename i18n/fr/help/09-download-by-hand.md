@@ -5,7 +5,7 @@ section: Mods et packs
 description: Certains mods CurseForge ne peuvent pas être téléchargés par un launcher. Portal vous demande de les récupérer dans votre navigateur et les prend ensuite là où ils sont.
 keywords: curseforge, mods bloqués, téléchargement tiers désactivé, third party downloads disabled, téléchargement manuel, télécharger à la main, navigateur, dossier téléchargements, modpack bloqué, en attente du téléchargement
 ---
-Sur CurseForge, certains auteurs n’autorisent pas les autres launchers à télécharger leurs mods. C’est le choix de l’auteur, et Portal ne peut pas le contourner. Quand un mod ou un pack de mods a besoin de l’un de ces fichiers, Portal ouvre une fenêtre qui affiche **Télécharger 3 fichiers à la main**, avec le nombre qui convient, et attend pendant que vous les récupérez dans votre navigateur.
+Sur CurseForge, certains auteurs n’autorisent pas les autres launchers à télécharger leurs mods. C’est le choix de l’auteur, et Portal ne peut pas le contourner. Quand un mod ou un modpack a besoin de l’un de ces fichiers, Portal ouvre une fenêtre qui affiche **Télécharger 3 fichiers à la main**, avec le nombre qui convient, et attend pendant que vous les récupérez dans votre navigateur.
 
 ## Que faire
 

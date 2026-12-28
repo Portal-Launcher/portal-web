@@ -39,7 +39,7 @@ Beim ersten Mal sagt macOS, dass es Portal Launcher nicht auf Schadsoftware übe
 
 {{/release.dmg}}{{#release.appimage}}## Unter Linux: Das AppImage tut nichts
 
-Stell sicher, dass es als Programm ausgeführt werden darf (`chmod +x`), und starte es dann aus einem Terminal, um zu sehen, was es sagt. Auf manchen älteren Distributionen braucht ein AppImage FUSE: Installier das Paket `fuse` oder `libfuse2`, oder starte es mit `--appimage-extract-and-run`. Siehe [Portal installieren](/help/install#on-linux).
+Stell sicher, dass es als Programm ausgeführt werden darf (`chmod +x`), und starte es dann aus einem Terminal, um zu sehen, was es sagt. Auf manchen älteren Distributionen braucht ein AppImage FUSE: Installier das Pack `fuse` oder `libfuse2`, oder starte es mit `--appimage-extract-and-run`. Siehe [Portal installieren](/help/install#on-linux).
 
 {{/release.appimage}}## Das Fenster ist leer oder sieht falsch aus
 

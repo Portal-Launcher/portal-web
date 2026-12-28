@@ -19,7 +19,7 @@ Jede Instanz hat ihre eigenen Spieloptionen, und so stellst du bei jeder neuen d
 - Einstellungen von Shader- und Leistungsmods
 - Die Serverliste
 
-Du wählst aus, was. Viele synchronisieren Steuerung und Ton überall und lassen die Grafikeinstellungen in Ruhe, weil ein schweres Modpaket niedrigere Einstellungen braucht als Minecraft ohne Mods.
+Du wählst aus, was. Viele synchronisieren Steuerung und Ton überall und lassen die Grafikeinstellungen in Ruhe, weil ein schweres Modpack niedrigere Einstellungen braucht als Minecraft ohne Mods.
 
 ## So funktioniert es
 

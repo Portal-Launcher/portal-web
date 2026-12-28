@@ -14,7 +14,7 @@ Tu sesión de Microsoft y de Minecraft nunca llega a Portal. Se queda entre tu P
 
 Inicias sesión en este sitio web a través del launcher de tu PC, porque el launcher es donde ya tienes iniciada la sesión de Minecraft. Hay dos formas.
 
-**Desde el launcher.** El launcher abre este sitio en tu navegador con un enlace de inicio de sesión. La página pregunta **¿Iniciar sesión en Portal en este navegador?**. Pulsa **Iniciar sesión**. Di que sí solo si hace un momento pulsaste tú mismo el botón en Portal. Si no lo hiciste, pulsa **Ahora no**.
+**Desde el launcher.** El launcher abre este sitio en tu navegador con un enlace de inicio de sesión. La página pregunta **¿Iniciar sesión en Portal en este navegador?**. Presiona **Iniciar sesión**. Di que sí solo si hace un momento presionaste tú mismo el botón en Portal. Si no lo hiciste, presiona **Ahora no**.
 
 **Con un código.** Abre la [página de inicio de sesión](/signin) en cualquier navegador. Muestra un código. Abre Portal Launcher en tu PC y escribe el código cuando el launcher te lo pida. La página inicia la sesión por sí sola cuando el launcher ha respondido.
 
@@ -62,11 +62,11 @@ La lista muestra cada inicio de sesión como **Sitio web** o **Launcher**, con c
 - **Cerrar sesión**, junto a uno, cierra esa sesión.
 - **Cerrar las demás sesiones** las cierra todas menos la de este navegador.
 
-Úsalo cuando iniciaste sesión en un PC que ya no usas.
+Úsalo cuando iniciaste sesión en una PC que ya no usas.
 
 ## Cerrar sesión
 
-Pulsa **Cerrar sesión** arriba de la página de tu cuenta. Eso cierra la sesión de este navegador. El launcher sigue con la sesión iniciada.
+Presiona **Cerrar sesión** arriba de la página de tu cuenta. Eso cierra la sesión de este navegador. El launcher sigue con la sesión iniciada.
 
 ## Qué guarda Portal
 

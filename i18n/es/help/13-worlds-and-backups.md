@@ -11,7 +11,7 @@ Cada instancia tiene sus propios mundos. Están en la pestaña **Mundos** de la 
 
 ## Hacer una copia de seguridad de un mundo
 
-Pulsa **Hacer copia** en la tarjeta del mundo. Portal hace una copia del mundo tal como está ahora y la guarda con la instancia.
+Presiona **Hacer copia** en la tarjeta del mundo. Portal hace una copia del mundo tal como está ahora y la guarda con la instancia.
 
 Una copia de seguridad es un zip normal del mundo, así que se puede importar en cualquier sitio donde se pueda importar un zip de mundo. Si el mundo no ha cambiado desde su última copia de seguridad, no se crea una copia nueva.
 
@@ -29,7 +29,7 @@ Solo se copian los mundos que han cambiado desde su última copia de seguridad. 
 
 1. Abre el menú del mundo en su tarjeta y elige **Restaurar una copia de seguridad**.
 2. Elige el momento al que quieres volver.
-3. Pulsa **Restaurar**.
+3. Presiona **Restaurar**.
 
 Antes, el mundo tal como está ahora se guarda como una copia de seguridad nueva, así que la restauración también se puede deshacer.
 
@@ -41,7 +41,7 @@ Para que una instancia abra siempre el mismo mundo, ve a su pestaña **Ajustes**
 
 ## Traer un mundo
 
-Pulsa **Importar un mundo** y elige un `.zip`, o suelta una carpeta de mundo o un `.zip` en cualquier parte de la pestaña Mundos.
+Presiona **Importar un mundo** y elige un `.zip`, o suelta una carpeta de mundo o un `.zip` en cualquier parte de la pestaña Mundos.
 
 ## Copiar un mundo a otra instancia
 

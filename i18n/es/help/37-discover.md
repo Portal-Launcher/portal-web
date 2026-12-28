@@ -11,14 +11,14 @@ Abre **Descubrir**. La búsqueda y los filtros están arriba y funcionan como si
 
 - **En alza esta semana** es lo que ha crecido mucho más rápido que otros de su tamaño. Un pack pequeño que se ha duplicado está aquí, y uno que siempre fue grande no. Portal lo calcula cada noche a partir de los números que Modrinth muestra a todo el mundo.
 - **Porque juegas a…** parte de un pack de tu biblioteca y muestra otros que comparten los mods que lo hacen ser lo que es. En los mods, es lo que combina con los que ya tienes. Esto se calcula en tu PC.
-- Las **Colecciones** se preparan a mano, por Portal y por curadores, con una línea que dice por qué está ahí cada cosa. Cada lunes llegan otras, elegidas al azar. Pulsa el nombre de quien hizo una para abrir su perfil.
+- Las **Colecciones** se preparan a mano, por Portal y por curadores, con una línea que dice por qué está ahí cada cosa. Cada lunes llegan otras, elegidas al azar. Presiona el nombre de quien hizo una para abrir su perfil.
 - **Nuevos y populares** muestra proyectos nuevos que gustan a la gente. **Joyas ocultas** muestra otros menos conocidos que la mayoría conserva.
 
 Si una parte no tiene nada que merezca la pena mostrar, ese día no aparece. Lo que ya tienes lo dice: **Instalado**, **Actualización pendiente** o **En cola**.
 
 ## Seguir a un creador
 
-Pulsa el nombre de quien hizo un pack o un mod para ver todo su trabajo, y **Seguir** para enterarte de lo próximo que saque. Lo que publica aparece en la portada y en tus notificaciones.
+Presiona el nombre de quien hizo un pack o un mod para ver todo su trabajo, y **Seguir** para enterarte de lo próximo que saque. Lo que publica aparece en la portada y en tus notificaciones.
 
 A nadie se le dice que lo sigues. Para esto no necesitas una cuenta. Con una [cuenta de Portal](/help/portal-account), la lista es la misma en todos tus PC.
 
@@ -26,11 +26,11 @@ A nadie se le dice que lo sigues. Para esto no necesitas una cuenta. Con una [cu
 
 “8 de cada 10 lo recomiendan” significa que, de todos los que lo jugaron en Portal y respondieron, ocho de cada diez lo recomiendan. Aparece cuando han respondido diez jugadores. Antes de eso, Portal dice que todavía son muy pocos y muestra lo que hay para leer.
 
-Para valorar algo, primero juégalo media hora. Hay dos respuestas, **Lo recomiendo** y **No lo recomiendo**, y puedes añadir hasta tres palabras y unas líneas. Puedes cambiar o eliminar tu respuesta cuando quieras. Puedes darla:
+Para valorar algo, primero juégalo media hora. Hay dos respuestas, **Lo recomiendo** y **No lo recomiendo**, y puedes agregar hasta tres palabras y unas líneas. Puedes cambiar o eliminar tu respuesta cuando quieras. Puedes darla:
 
 - en la página del pack o del mod en Descubrir, en **Reseñas**
 - junto a cada mod, en la lista de mods de una instancia
-- para toda una instancia a la vez: abre su lista de mods y pulsa **Valorar mods**
+- para toda una instancia a la vez: abre su lista de mods y presiona **Valorar mods**
 - en el **Resumen** de una instancia: después de jugar, te pregunta por dos cosas que aún no has valorado, como mucho una vez por semana
 
 **Tú decides quién la lee**: todos, tus amigos o nadie. Una respuesta que nadie puede leer cuenta igualmente en la valoración. Cuánto tiempo has jugado aparece al lado solo para quienes pueden ver tus horas en tu perfil.

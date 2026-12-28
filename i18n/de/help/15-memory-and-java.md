@@ -5,13 +5,13 @@ section: Dein Spiel
 description: Gib Minecraft mehr oder weniger Arbeitsspeicher, für alle Instanzen oder für eine, und lass Portal das richtige Java wählen oder wähl dein eigenes.
 keywords: RAM, Arbeitsspeicher, mehr RAM zuweisen, RAM erhöhen, zu wenig Arbeitsspeicher, out of memory, Xmx, Xms, Java, JDK, JRE, Java-Version, falsches Java, Temurin, Zulu, JVM-Argumente, Java-Argumente, Garbage Collector, Lag, ruckelt
 ---
-Minecraft läuft auf Java, und Java wird gesagt, wie viel Arbeitsspeicher das Spiel nutzen darf. Portal stellt beides für dich ein. Ändere es, wenn ein Paket mehr Arbeitsspeicher verlangt oder das Spiel meldet, dass er ausgegangen ist.
+Minecraft läuft auf Java, und Java wird gesagt, wie viel Arbeitsspeicher das Spiel nutzen darf. Portal stellt beides für dich ein. Ändere es, wenn ein Pack mehr Arbeitsspeicher verlangt oder das Spiel meldet, dass er ausgegangen ist.
 
 ## Wie viel Arbeitsspeicher du geben solltest
 
 Beim ersten Start stellt Portal den Arbeitsspeicher danach ein, was dein PC hat. Er bleibt unter drei Vierteln des Arbeitsspeichers des PCs und geht nie unter 1 GB.
 
-Mehr ist nicht immer besser. Die Einstellung selbst rät: Große Modpakete brauchen mehr, aber wenn du dem Spiel weit mehr gibst, als es braucht, wird es dadurch nicht schneller.
+Mehr ist nicht immer besser. Die Einstellung selbst rät: Große Modpacks brauchen mehr, aber wenn du dem Spiel weit mehr gibst, als es braucht, wird es dadurch nicht schneller.
 
 ## Für alle Instanzen ändern
 
@@ -25,7 +25,7 @@ Mehr ist nicht immer besser. Die Einstellung selbst rät: Große Modpakete brauc
 
 ## Für eine Instanz ändern
 
-Ein schweres Modpaket kann mehr bekommen als der Rest.
+Ein schweres Modpack kann mehr bekommen als der Rest.
 
 1. Öffne die Instanz und geh zu ihrem Tab **Einstellungen**.
 2. Ändere unter **Java und Arbeitsspeicher** den Wert **Arbeitsspeicher**. Portal zeigt daneben eine empfohlene Menge.
@@ -49,9 +49,9 @@ Die anderen Möglichkeiten stehen in **Einstellungen** unter **Minecraft** in de
 |---|---|
 | **Java herunterladen, wenn keines passt** | Lässt Portal ein Java holen, wenn keines der Javas auf dem PC zur Minecraft-Version passt. |
 | **Stattdessen dieses Java verwenden** | Wählt ein Java für alle Instanzen. Portal kann nach denen suchen, die schon auf diesem PC sind, oder du wählst über **Durchsuchen** eines aus. |
-| **Weiteres Java holen** | Lädt ein bestimmtes Java in den eigenen Ordner von Portal herunter, für ein Paket, das eine Version oder einen Hersteller verlangt, den Portal nicht wählen würde. Angeboten werden Eclipse Temurin und Azul Zulu. |
+| **Weiteres Java holen** | Lädt ein bestimmtes Java in den eigenen Ordner von Portal herunter, für ein Pack, das eine Version oder einen Hersteller verlangt, den Portal nicht wählen würde. Angeboten werden Eclipse Temurin und Azul Zulu. |
 | **Java-Argumente** | Zusätzliche Optionen für den Befehl, der das Spiel startet. Lass `-Xmx` und `-Xms` weg: Die Arbeitsspeicher-Einstellungen oben schreiben sie. |
-| **Prüfung der Java-Version überspringen** | Lässt ein Spiel auf einem Java starten, das seine Minecraft-Version nicht unterstützt. Meist stürzt es dann ab. Manche alten Modpakete brauchen es. |
+| **Prüfung der Java-Version überspringen** | Lässt ein Spiel auf einem Java starten, das seine Minecraft-Version nicht unterstützt. Meist stürzt es dann ab. Manche alten Modpacks brauchen es. |
 
 Manche dieser Zeilen erscheinen nur, wenn **Erweiterte Einstellungen** eingeschaltet ist, ganz unten in der Liste der Einstellungen.
 
@@ -69,4 +69,4 @@ Die Java-Versionen, die Portal herunterlädt, werden im **Java-Ordner** entpackt
 
 ## Wie viel du geben solltest
 
-Minecraft ohne Mods kommt mit 2 bis 4 GB gut aus, und große Pakete wollen 6 bis 8 GB. [Wie viel RAM Minecraft braucht](/allocate-more-ram-to-minecraft)
+Minecraft ohne Mods kommt mit 2 bis 4 GB gut aus, und große Packs wollen 6 bis 8 GB. [Wie viel RAM Minecraft braucht](/allocate-more-ram-to-minecraft)

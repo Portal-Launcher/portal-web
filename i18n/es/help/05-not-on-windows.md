@@ -32,4 +32,4 @@ Tu cuenta de Microsoft tiene que tener Java Edition. Consulta [Cuentas de Minecr
 
 A Minecraft en sí no le importa qué launcher lo inició. Los amigos de cualquiera de ellos pueden unirse al mismo servidor, cuando usan la misma versión de Minecraft y los mismos mods.
 
-¿Tienes una Steam Deck? [Prepara Minecraft con mods en ella](/minecraft-steam-deck-controller), con mando y desde Steam.
+¿Tienes una Steam Deck? [Prepara Minecraft con mods en ella](/minecraft-steam-deck-controller), con control y desde Steam.

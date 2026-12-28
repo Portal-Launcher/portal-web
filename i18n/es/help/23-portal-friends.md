@@ -2,17 +2,17 @@ source: f6b43c10
 title: Solicitudes de amistad y privacidad
 seo: Solicitudes de amistad, privacidad y bloqueos en Portal
 section: Cuentas y amigos
-description: Añade amigos por su nombre de Minecraft, responde a solicitudes, quita o bloquea a alguien, y qué pueden ver tus amigos de ti.
+description: Agrega amigos por su nombre de Minecraft, responde a solicitudes, quita o bloquea a alguien, y qué pueden ver tus amigos de ti.
 keywords: añadir amigo, agregar amigo, solicitud de amistad, aceptar, rechazar, quitar amigo, eliminar amigo, bloquear, desbloquear, nombre de minecraft, nombre de usuario, estado en línea, unirse a un amigo, mundo de un amigo, dirección ip, acoso
 needs: accounts
 ---
-Los amigos de tu [cuenta de Portal](/help/portal-account) se añaden por su nombre de Minecraft. Puedes verlos y gestionarlos en [la página de tu cuenta](/account), en **Amigos**.
+Los amigos de tu [cuenta de Portal](/help/portal-account) se agregan por su nombre de Minecraft. Puedes verlos y gestionarlos en [la página de tu cuenta](/account), en **Amigos**.
 
-## Añadir un amigo
+## Agregar un amigo
 
 1. Abre [la página de tu cuenta](/account).
 2. En **Amigos**, escribe su nombre de Minecraft. Un nombre tiene hasta 16 letras, números y guiones bajos.
-3. Pulsa **Añadir amigo**.
+3. Presiona **Agregar amigo**.
 
 Portal envía la solicitud. Si esa persona ya te lo había pedido, son amigos al instante.
 
@@ -22,7 +22,7 @@ La solicitud funciona con jugadores que todavía no tienen Portal. Se queda espe
 
 | Encabezado en la página | Qué es |
 |---|---|
-| **Te pide amistad** | Alguien te lo pidió. Pulsa **Aceptar** o **Rechazar**. |
+| **Te pide amistad** | Alguien te lo pidió. Presiona **Aceptar** o **Rechazar**. |
 | **Esperando respuesta** | Tú se lo pediste a alguien. La cruz retira tu solicitud. |
 | **De Modrinth, aún no en Portal** | Amigos de una cuenta de Modrinth que conectaste. Se hacen amigos aquí en cuanto ellos también conectan Modrinth. |
 
@@ -44,7 +44,7 @@ En Portal, **Amigos** muestra lo que hicieron tus amigos últimamente: una skin 
 
 ## Quitar a un amigo
 
-Abre el menú de su fila y elige **Quitar amigo**. Dejan de verse en línea el uno al otro, y se eliminan los comentarios que dejaron en el perfil del otro. Puedes volver a añadirlo más adelante.
+Abre el menú de su fila y elige **Quitar amigo**. Dejan de verse en línea el uno al otro, y se eliminan los comentarios que dejaron en el perfil del otro. Puedes volver a agregarlo más adelante.
 
 ## Bloquear a alguien
 

@@ -14,7 +14,7 @@ body: home
 </div>
 <canvas class="step__portal" data-portal aria-hidden="true"></canvas>
 <div class="step__copy" data-copy>
-<h1 class="display"><span class="sr">Portal Launcher。</span>一歩、<br>向こうへ。</h1>
+<h1 class="display"><span class="sr">Portal Launcher。</span>ポータルの<br>向こうへ。</h1>
 <p class="lead">Portal Launcherは、{{os.names}}向けの無料・オープンソースのMinecraft: Java Editionランチャーです。フレンドとModパックを遊ぶために作られました。ModrinthとCurseForgeからパックをインストールでき、パックを共有した人がアップデートすれば、全員のパックが新しくなります。</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows版をダウンロード</span></a><a class="btn btn--lg" href="/download">ほかのダウンロード</a></div>
 <p class="step__meta">無料・オープンソース、Prism Launcherがベースです。<span class="wide">{{#os.windowsOnly}}Windows 10と11に対応、macOSとLinuxは対応を再開予定{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}。バージョン{{release.version}}。<a class="link" href="{{release.setup.url}}" data-download>フルインストーラー</a>、{{release.setupSize}}。</span></p>

@@ -35,7 +35,7 @@ Die ganze Liste steht in **Einstellungen** unter **Tastenkürzel**.
 
 ## Links
 
-Füg irgendwo in Portal einen Link von `modrinth.com/share` ein, und er wird erkannt. Ein `portal://`-Link in deinem Browser öffnet den Launcher bei dem Paket, auf das er zeigt.
+Füg irgendwo in Portal einen Link von `modrinth.com/share` ein, und er wird erkannt. Ein `portal://`-Link in deinem Browser öffnet den Launcher bei dem Pack, auf das er zeigt.
 
 ## Das klassische Fenster
 

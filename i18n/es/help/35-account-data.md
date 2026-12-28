@@ -14,7 +14,7 @@ La [página de privacidad](/privacy) enumera lo que guarda el servicio de cuenta
 
 ## Descargar tus datos
 
-Pulsa **Descargar mis datos**. Tu navegador guarda un archivo con todo lo que Portal guarda sobre ti.
+Presiona **Descargar mis datos**. Tu navegador guarda un archivo con todo lo que Portal guarda sobre ti.
 
 Hacer esto no cambia nada. Puedes descargarlo tantas veces como quieras.
 
@@ -23,7 +23,7 @@ Hacer esto no cambia nada. Puedes descargarlo tantas veces como quieras.
 Puedes eliminar tus estadísticas sin eliminar tu cuenta.
 
 1. Abre [la página de tu cuenta](/account) y ve a **Tus datos**.
-2. Pulsa **Eliminar mis estadísticas**.
+2. Presiona **Eliminar mis estadísticas**.
 
 Se borran todos los años reunidos hasta ahora, junto con los días en que jugaste y las sumas de las que salieron los totales, y no se puede deshacer. Para que tampoco se registren otros nuevos, desactiva **Estadísticas de juego** en **Privacidad**. Consulta [Estadísticas de juego](/help/play-statistics).{{#release.asksHelp}}
 
@@ -31,9 +31,9 @@ Esto también borra lo que enviaste para ayudar a mejorar Portal. Mientras eso s
 
 ## Eliminar tu cuenta
 
-1. En la página de tu cuenta, en **Eliminar cuenta**, pulsa **Eliminar mi cuenta**.
+1. En la página de tu cuenta, en **Eliminar cuenta**, presiona **Eliminar mi cuenta**.
 2. Lee lo que dice. Escribe tu nombre de Minecraft para confirmar.
-3. Pulsa **Eliminar mi cuenta** una vez más.
+3. Presiona **Eliminar mi cuenta** una vez más.
 
 Esto borra tus amigos, tu perfil, tus reseñas, tus colecciones, tus ajustes sincronizados y tus estadísticas, en todas partes y a la vez. No se puede deshacer.
 
@@ -51,6 +51,6 @@ Puede que no necesites eliminar nada:
 
 - Para que tus amigos dejen de verte, desactiva **Mostrar a mis amigos lo que hago**.
 - Para dejar de recibir solicitudes, desactiva **Solicitudes de amistad**.
-- Para cerrar una sesión en un PC que ya no usas, usa **Dónde tienes la sesión iniciada**.
+- Para cerrar una sesión en una PC que ya no usas, usa **Dónde tienes la sesión iniciada**.
 
 Las tres cosas están en la página de tu cuenta. [Tu cuenta de Portal](/help/portal-account) las describe.

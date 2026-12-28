@@ -9,13 +9,13 @@ body: home
 <section class="step night" data-step data-bed="tale" aria-label="Portal Launcher">
 <div class="step__stage">
 <div class="step__back">
-<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Start, mit dem zuletzt gespielten Paket ganz oben."}}</div>
+<div class="step__shot" data-shot>{{img home sizes="(max-width: 860px) 213vw, min(92vw, 142vh)" alt="Start, mit dem zuletzt gespielten Pack ganz oben."}}</div>
 <div class="step__world" data-world aria-hidden="true">{{img w-cherry sizes="100vw" alt="Ein Minecraft-Dorf im Kirschhain bei Sonnenuntergang, mit rosa Kirschbäumen an einem Fluss und Bergen dahinter."}}</div>
 </div>
 <canvas class="step__portal" data-portal aria-hidden="true"></canvas>
 <div class="step__copy" data-copy>
-<h1 class="display"><span class="sr">Portal Launcher. </span>Tritt<br>hindurch.</h1>
-<p class="lead">Portal Launcher ist ein kostenloser Open-Source-Launcher für Minecraft: Java Edition unter {{os.names}}, gemacht, um Modpakete mit Freunden zu spielen. Installiere Pakete von Modrinth und CurseForge, und wer ein Paket geteilt hat, aktualisiert es für alle.</p>
+<h1 class="display"><span class="sr">Portal Launcher. </span>Geh<br>hindurch.</h1>
+<p class="lead">Portal Launcher ist ein kostenloser Open-Source-Launcher für Minecraft: Java Edition unter {{os.names}}, gemacht, um Modpacks mit Freunden zu spielen. Installiere Packs von Modrinth und CurseForge, und wer ein Pack geteilt hat, aktualisiert es für alle.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Für Windows herunterladen</span></a><a class="btn btn--lg" href="/download">Andere Downloads</a></div>
 <p class="step__meta">Kostenlos und Open Source, aufgebaut auf Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 und 11, macOS und Linux kommen zurück{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Version {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Vollständiger Installer</a>, {{release.setupSize}}.</span></p>
 {{^config.signed}}<p class="step__meta step__warn">Windows warnt beim ersten Mal vielleicht vor dem Installer. <a class="link" href="/help/check-your-download">Warum, und wie du ihn prüfst</a></p>{{/config.signed}}
@@ -40,16 +40,16 @@ body: home
 <div class="tour__say" aria-live="polite">
 <p data-say="home" hidden><strong>Was du zuletzt gespielt hast, steht vorn.</strong> Drück „Spielen“ oder spring direkt in die Welt oder auf den Server, wo du aufgehört hast.</p>
 <p data-say="library"><strong>Jede Instanz, in Gruppen, die du anlegst.</strong> Jede hat ihre eigenen Mods, Welten und Einstellungen, damit keine eine andere kaputtmachen kann.</p>
-<p data-say="discover" hidden><strong>Modrinth und CurseForge nebeneinander.</strong> Mods, Modpakete, Ressourcenpakete und Shader, gefiltert auf das, was zur Instanz passt, die du gerade füllst.</p>
+<p data-say="discover" hidden><strong>Modrinth und CurseForge nebeneinander.</strong> Mods, Modpacks, Ressourcenpakete und Shader, gefiltert auf das, was zur Instanz passt, die du gerade füllst.</p>
 <p data-say="wardrobe" hidden><strong>Deine Skins, Umhänge und Outfits.</strong> Probier einen Skin an, dreh ihn herum, bemal ihn und trag ihn dann.</p>
-<p data-say="friends" hidden><strong>Wer gerade was spielt.</strong> Ist es ein Paket, das ihr teilt, trittst du mit einem Klick bei.</p>
+<p data-say="friends" hidden><strong>Wer gerade was spielt.</strong> Ist es ein Pack, das ihr teilt, trittst du mit einem Klick bei.</p>
 </div>
 <div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
 <div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Die Bibliothek, mit Instanzen in den Gruppen Adventures (Abenteuer) und Building (Bauen)."}}</div>
-<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Start, mit dem zuletzt gespielten Paket ganz oben."}}</template>
-<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Entdecken, mit Modpaketen von Modrinth."}}</template>
+<template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Start, mit dem zuletzt gespielten Pack ganz oben."}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Entdecken, mit Modpacks von Modrinth."}}</template>
 <template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Die Garderobe, mit einem Spielermodell und gespeicherten Skins."}}</template>
-<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Freunde, mit zwei Paketen, die gerade gespielt werden."}}</template>
+<template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Freunde, mit zwei Packs, die gerade gespielt werden."}}</template>
 </div>
 </div>
 </section>
@@ -62,9 +62,9 @@ body: home
 </div>
 <div class="mods__shot shot arrive">{{img p-mods sizes="(max-width: 900px) 190vw, (max-width: 1360px) 92vw, 1216px" alt="Eine Modliste mit acht wartenden Updates und Schaltflächen, um sie zu prüfen oder alle zu aktualisieren."}}</div>
 <dl class="trio">
-<div class="arrive"><dt>Einen Mod an seine Version anheften</dt><dd>Oder nur die eine schlechte Version überspringen. Portal fragt dann nicht mehr danach.</dd></div>
+<div class="arrive"><dt>Eine Mod an seine Version anheften</dt><dd>Oder nur die eine schlechte Version überspringen. Portal fragt dann nicht mehr danach.</dd></div>
 <div class="arrive i1"><dt>Im Verlauf rückgängig machen</dt><dd>Du kannst jedes Hinzufügen, Aktualisieren und Entfernen rückgängig machen.</dd></div>
-<div class="arrive i2"><dt>Jede Datei nur einmal</dt><dd>Pakete, die dieselbe Mod-Datei nutzen, teilen sich eine einzige Kopie davon.</dd></div>
+<div class="arrive i2"><dt>Jede Datei nur einmal</dt><dd>Packs, die dieselbe Mod-Datei nutzen, teilen sich eine einzige Kopie davon.</dd></div>
 </dl>
 </div>
 </section>
@@ -110,7 +110,7 @@ body: home
 </dl>
 <div class="proof arrive">
 {{#github}}<p class="proof__nums"><span><strong data-gh="downloads">{{github.downloadsText}}</strong> Downloads</span>{{#github.starry}}<span><strong data-gh="stars">{{github.starsText}}</strong> Sterne auf GitHub</span>{{/github.starry}}</p>{{/github}}
-<p class="proof__ask">Gefällt dir Portal? Ein Stern auf GitHub hilft anderen Spielern, es zu finden, und im Discord kannst du Fragen stellen, Pakete teilen und sagen, was als Nächstes gebaut werden soll.</p>
+<p class="proof__ask">Gefällt dir Portal? Ein Stern auf GitHub hilft anderen Spielern, es zu finden, und im Discord kannst du Fragen stellen, Packs teilen und sagen, was als Nächstes gebaut werden soll.</p>
 <div class="proof__go"><a class="btn" href="https://github.com/{{config.repo}}" rel="noopener">{{icon star}}Stern auf GitHub vergeben</a><a class="btn" href="{{config.discord}}" rel="noopener">{{icon message-circle}}Dem Discord beitreten</a></div>
 </div>
 </div>

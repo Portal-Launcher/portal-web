@@ -19,7 +19,7 @@ Portal은 [Prism Launcher](https://prismlauncher.org)를 바탕으로 만들었�
 
 {{/os.every}}## Bedrock, 콘솔, 휴대폰
 
-Portal은 Minecraft: Java Edition을 실행해요. 콘솔, 휴대폰, 태블릿에서 쓰는 Minecraft이자 Windows용 Minecraft라고 불리는 Bedrock Edition은 실행하지 않아요. Modrinth와 CurseForge의 모드와 모드 팩은 Java Edition용으로 만들어져요.
+Portal은 Minecraft: Java Edition을 실행해요. 콘솔, 휴대폰, 태블릿에서 쓰는 Minecraft이자 Windows용 Minecraft라고 불리는 Bedrock Edition은 실행하지 않아요. Modrinth와 CurseForge의 모드와 모드팩은 Java Edition용으로 만들어져요.
 
 Microsoft 계정에 Java Edition이 있어야 해요. [Minecraft 계정](/help/minecraft-accounts)을 참고하세요.
 

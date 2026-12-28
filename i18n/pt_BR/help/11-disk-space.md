@@ -13,7 +13,7 @@ Você não precisa fazer nada. O Portal confere a sua biblioteca um pouco depois
 
 ## Nada mais muda
 
-Cada instância continua com o próprio arquivo, com o próprio nome, na própria pasta `mods`. Habilitar ou desabilitar um mod, atualizá-lo ou excluí-lo numa instância não mexe nas outras. Se você atualiza um mod numa instância, ela recebe o arquivo novo e as outras continuam com o antigo.
+Cada instância continua com o próprio arquivo, com o próprio nome, na própria pasta `mods`. Ativar ou desativar um mod, atualizá-lo ou excluí-lo numa instância não mexe nas outras. Se você atualiza um mod numa instância, ela recebe o arquivo novo e as outras continuam com o antigo.
 
 Um arquivo só é trocado por um compartilhado depois que os bytes dele foram comparados, e nada é mexido enquanto o jogo daquela instância está rodando.
 

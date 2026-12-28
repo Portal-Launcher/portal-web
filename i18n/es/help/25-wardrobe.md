@@ -2,7 +2,7 @@ source: fea98699
 title: El armario
 seo: El armario: skins, capas y atuendos - Portal Launcher
 section: Hazlo tuyo
-description: Usa el armario de Portal Launcher: añade skins desde un archivo o un nombre, pruébatelas en 3D con capa o élitros, píntalas y guarda atuendos.
+description: Usa el armario de Portal Launcher: agrega skins desde un archivo o un nombre, pruébatelas en 3D con capa o élitros, píntalas y guarda atuendos.
 keywords: skin, skins, cambiar skin, aspecto, capa, capas, élitros, elytra, delgado, clásico, alex, steve, editor de skins, pintar, atuendo, historial de skins, png
 ---
 El **Armario** es donde viven tus skins. Muestra a tu jugador en 3D: arrástralo para girarlo y elige una pose para ver cómo se mueve la skin.
@@ -13,9 +13,9 @@ El armario necesita que hayas iniciado sesión con una cuenta de Minecraft. Cons
 
 ## Ponerte una skin
 
-Pulsa **Añadir** y trae una skin: desde un archivo `.png`, un nombre de jugador, un enlace, el portapapeles u otro launcher. También puedes guardar la skin que llevas puesta ahora.
+Presiona **Agregar** y trae una skin: desde un archivo `.png`, un nombre de jugador, un enlace, el portapapeles u otro launcher. También puedes guardar la skin que llevas puesta ahora.
 
-Elige brazos **Clásico** o **Delgado** según la skin y luego pulsa **Usar esta skin**. La skin se envía a Mojang, así que se ve en todos los launchers y en todos los servidores.
+Elige brazos **Clásico** o **Delgado** según la skin y luego presiona **Usar esta skin**. La skin se envía a Mojang, así que se ve en todos los launchers y en todos los servidores.
 
 ## Capas y élitros
 
@@ -31,7 +31,7 @@ Un atuendo es una skin y una capa, guardadas con un nombre. Un atuendo también 
 
 ## Historial
 
-A partir de ahora, Portal recuerda cada skin que ve llevar a tus cuentas, así que puedes volver atrás y ponerte otra vez una antigua. **Buscar en este PC** encuentra las más antiguas.
+A partir de ahora, Portal recuerda cada skin que ve llevar a tus cuentas, así que puedes volver atrás y ponerte otra vez una antigua. **Buscar en esta PC** encuentra las más antiguas.
 
 Esta lista se queda en tu PC. Las skins de tu perfil son una lista aparte. Todo el mundo puede verla, excepto las skins que ocultes.
 

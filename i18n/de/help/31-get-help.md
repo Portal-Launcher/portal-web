@@ -28,9 +28,9 @@ Versuch es zuerst mit [Einen Absturz beheben](/help/fix-a-crash). Portal kann di
 
 Siehe [Portal lässt sich nicht installieren oder öffnen](/help/wont-open). Dort steht auch, wo das eigene Log des Launchers liegt.
 
-## Ein Mod verhält sich falsch
+## Eine Mod verhält sich falsch
 
-Wenn das Spiel läuft, aber ein Mod etwas Falsches tut, ist das Sache des Autors des Mods. Seine Seite in „Entdecken“ verlinkt, wo er Meldungen annimmt.
+Wenn das Spiel läuft, aber eine Mod etwas Falsches tut, ist das Sache des Autors des Mods. Seine Seite in „Entdecken“ verlinkt, wo er Meldungen annimmt.
 
 ## Frag nicht bei Prism Launcher
 
@@ -38,7 +38,7 @@ Portal baut auf Prism Launcher auf, ist aber ein eigenständiges Projekt. Wenn i
 
 ## Frag andere Spieler
 
-Der [Portal-Discord]({{config.discord}}) ist der Ort für schnelle Fragen, um Leute zu finden, mit denen du ein Paket spielen kannst, und um zu zeigen, was du gebaut hast. Fehler gehören trotzdem auf GitHub, wo sie nachverfolgt werden.
+Der [Portal-Discord]({{config.discord}}) ist der Ort für schnelle Fragen, um Leute zu finden, mit denen du ein Pack spielen kannst, und um zu zeigen, was du gebaut hast. Fehler gehören trotzdem auf GitHub, wo sie nachverfolgt werden.
 
 ## Etwas Privates
 

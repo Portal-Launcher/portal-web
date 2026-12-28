@@ -18,9 +18,9 @@ Une instance est une copie séparée du jeu : une version de Minecraft, un char
 
 Portal télécharge le jeu, et le bon Java pour cette version, la première fois que vous appuyez sur Jouer.
 
-## À partir d’un pack de mods
+## À partir d’un modpack
 
-Ouvrez **Découvrir**, trouvez un pack de mods sur Modrinth ou CurseForge, et appuyez sur **Installer**. Portal crée l’instance et la remplit. Vous pouvez continuer à parcourir pendant le téléchargement.
+Ouvrez **Découvrir**, trouvez un modpack sur Modrinth ou CurseForge, et appuyez sur **Installer**. Portal crée l’instance et la remplit. Vous pouvez continuer à parcourir pendant le téléchargement.
 
 Si vous avez plutôt un pack sous forme de fichier ou de lien, voir [Exporter et importer un pack](/help/export-and-import).
 

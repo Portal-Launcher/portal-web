@@ -52,7 +52,7 @@ Portal lässt dich erst eins hinzufügen, wenn ein Microsoft-Konto, dem Minecraf
 
 ## Modrinth ist ein anderes Konto
 
-**Einstellungen** hat unter **Konto** auch **Mit Modrinth anmelden**. Das ist optional und hat nichts damit zu tun, ob dir das Spiel gehört. Es ist für [Freunde](/help/friends) und [geteilte Pakete](/help/share-a-pack).
+**Einstellungen** hat unter **Konto** auch **Mit Modrinth anmelden**. Das ist optional und hat nichts damit zu tun, ob dir das Spiel gehört. Es ist für [Freunde](/help/friends) und [geteilte Packs](/help/share-a-pack).
 {{#accounts}}
 
 ## Dein Portal-Konto

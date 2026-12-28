@@ -26,9 +26,9 @@ L’onglet Contenu a un **Historique**. Chaque ajout, mise à jour et suppressio
 
 Après un plantage, l’Aperçu propose aussi les deux annulations dont vous aurez le plus probablement besoin : annuler la dernière mise à jour, et **Revenir aux derniers mods fonctionnels**.
 
-## Les packs de mods
+## Les modpacks
 
-Un pack de mods installé depuis Modrinth ou CurseForge vous prévient quand son auteur publie une nouvelle version, et se met à jour d’un seul bloc.
+Un modpack installé depuis Modrinth ou CurseForge vous prévient quand son auteur publie une nouvelle version, et se met à jour d’un seul bloc.
 
 ## Les packs partagés
 

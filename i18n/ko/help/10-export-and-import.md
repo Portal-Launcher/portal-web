@@ -1,6 +1,6 @@
 source: 2eb1ed0f
 title: 팩 내보내고 가져오기
-seo: 모드 팩이나 세계를 다른 PC로 옮기기 - Portal Launcher
+seo: 모드팩이나 세계를 다른 PC로 옮기기 - Portal Launcher
 section: 모드와 팩
 description: Minecraft 인스턴스를 세계까지 파일 하나로 저장해 다른 PC로 옮기고, .mrpack, CurseForge zip, 링크, 공유 코드를 Portal에서 여세요.
 keywords: 내보내기, 가져오기, export, import, mrpack, modrinth 팩, curseforge zip, 공유 코드, 팩 파일, 인스턴스 백업, 다른 pc로 옮기기, 새 컴퓨터, 모드 팩 보내기, 모드팩 공유, 링크

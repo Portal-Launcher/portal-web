@@ -26,7 +26,7 @@ needs: signpath
 </ul>
 {{^os.windowsOnly}}<p>Mac과 Linux 파일은 여기에 포함되지 않아요. Mac 앱은 인증서가 아니라 빌드 자체로 서명되고 Apple의 공증을 받지 않아서, macOS가 처음 열 때 한 번 물어봐요. Linux AppImage는 서명되지 않아요. 두 경우 모두 릴리스에 있는 빌드 출처 증명(build provenance attestation)과 체크섬으로 어떤 커밋이 빌드했는지 알 수 있어요. <a class="link" href="/help/check-your-download">다운로드 확인하기</a></p>
 {{/os.windowsOnly}}<p>각 파일은 제품 이름이 Portal Launcher이고, 함께 나오는 릴리스와 같은 버전이 적혀 있어요. 빌드는 서명을 요청하기 전에 이 두 가지를 확인하고, 다르게 적힌 파일이 있으면 멈춰요.</p>
-<p>Portal이 만들지 않은 것은 만든 곳의 서명을 그대로 두거나, 서명이 없어요. 런처와 함께 들어 있는 Qt와 그 밖의 라이브러리, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, Portal이 Minecraft 버전마다 다운로드하는 Java, Microsoft가 직접 서명하는 Microsoft Visual C++ 런타임이 그래요. Portal은 모드, 모드 팩, Minecraft에 절대 서명하지 않아요. <a class="link" href="/credits">Portal에 함께 들어 있는 모든 것</a></p>
+<p>Portal이 만들지 않은 것은 만든 곳의 서명을 그대로 두거나, 서명이 없어요. 런처와 함께 들어 있는 Qt와 그 밖의 라이브러리, <a class="link" href="https://github.com/ComunidadAylas/PackSquash">PackSquash</a>, Portal이 Minecraft 버전마다 다운로드하는 Java, Microsoft가 직접 서명하는 Microsoft Visual C++ 런타임이 그래요. Portal은 모드, 모드팩, Minecraft에 절대 서명하지 않아요. <a class="link" href="/credits">Portal에 함께 들어 있는 모든 것</a></p>
 
 <h2 id="how-a-release-is-signed">릴리스는 이렇게 서명해요</h2>
 <ol>

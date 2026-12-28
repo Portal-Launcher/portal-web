@@ -16,9 +16,9 @@ Beim ersten Start sucht Portal nach Launchern, die du schon hast, und listet die
 | CurseForge | Jede Instanz im Instances-Ordner der App, mit ihrem Mod-Loader. |
 | Minecraft Launcher | Aus jedem Profil wird eine Instanz. Welten, Mods, Ressourcenpakete und Optionen werden kopiert. |
 | GDLauncher, ATLauncher, XMCL | Instanzen aus dem Datenordner der jeweiligen App, mit ihrer Minecraft-Version und ihrem Mod-Loader. |
-| Technic | Installierte Pakete. Die Versionsdatei des Pakets richtet den Mod-Loader ein. |
+| Technic | Installierte Packs. Die Versionsdatei des Packs richtet den Mod-Loader ein. |
 
-Mods, Welten, Ressourcenpakete, Shaderpakete, Screenshots und Spieloptionen kommen mit jeder Instanz mit.
+Mods, Welten, Ressourcenpakete, Shaderpacks, Screenshots und Spieloptionen kommen mit jeder Instanz mit.
 
 ## Später
 

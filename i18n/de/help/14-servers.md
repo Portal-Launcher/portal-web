@@ -35,7 +35,7 @@ Ab dann führt **Spielen** direkt dorthin. Der Pfeil neben der Schaltfläche **S
 
 ## Dieselben Mods wie der Server
 
-Ein Server mit Mods verlangt meist, dass du dieselben Mods in denselben Versionen hast. Wenn die Leute, die ihn betreiben, Portal nutzen, hält ein [geteiltes Paket](/help/share-a-pack) alle auf demselben Stand, ohne dass jemand Dateien verschickt.
+Ein Server mit Mods verlangt meist, dass du dieselben Mods in denselben Versionen hast. Wenn die Leute, die ihn betreiben, Portal nutzen, hält ein [geteiltes Pack](/help/share-a-pack) alle auf demselben Stand, ohne dass jemand Dateien verschickt.
 
 ## Dieselbe Liste in jeder Instanz
 

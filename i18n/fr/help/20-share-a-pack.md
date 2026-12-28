@@ -45,4 +45,4 @@ L’onglet **Membres** montre qui a le pack. Ouvrez-y le menu d’un membre et c
 
 Le même lien y fonctionne. Un pack partagé depuis Portal s’ouvre dans la Modrinth App et inversement, parce que c’est le même service en dessous.
 
-Vous découvrez tout ça ? [Jouer à des packs de mods entre amis](/play-modpacks-with-friends) présente toute l’idée sur une seule page.
+Vous découvrez tout ça ? [Jouer à des modpacks entre amis](/play-modpacks-with-friends) présente toute l’idée sur une seule page.

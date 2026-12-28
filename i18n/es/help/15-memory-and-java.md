@@ -9,7 +9,7 @@ Minecraft funciona con Java, y a Java se le dice cuánta memoria puede usar el j
 
 ## Cuánta memoria darle
 
-La primera vez que se abre, Portal ajusta la memoria según la que tiene tu PC. Se queda por debajo de tres cuartas partes de la memoria del PC y nunca baja de 1 GB.
+La primera vez que se abre, Portal ajusta la memoria según la que tiene tu PC. Se queda por debajo de tres cuartas partes de la memoria de la PC y nunca baja de 1 GB.
 
 Más no siempre es mejor. El propio ajuste te aconseja que los modpacks grandes necesitan más, y que darle al juego mucha más de la que necesita no lo hace más rápido.
 
@@ -21,7 +21,7 @@ Abre **Ajustes** y luego **Minecraft**. El grupo **Memoria** tiene:
 |---|---|
 | **Memoria para el juego** | La memoria máxima que puede usar Minecraft. Este es el que hay que cambiar. |
 | **Memoria inicial** | La que toma Java en cuanto empieza el juego, antes de ir creciendo hacia la cantidad de arriba. |
-| **Avisar cuando al PC le falte memoria** | Antes de iniciar, Portal comprueba que el PC tenga libre tanta memoria como la que se le da al juego, y te avisa si no la tiene. |
+| **Avisar cuando a la PC le falte memoria** | Antes de iniciar, Portal comprueba que la PC tenga libre tanta memoria como la que se le da al juego, y te avisa si no la tiene. |
 
 ## Cambiarla para una instancia
 
@@ -37,7 +37,7 @@ Al crear una instancia, **Avanzado**, en la ventana **Nueva instancia**, tiene *
 ## Cuando no alcanza
 
 - Si el juego se cerró inesperadamente porque se quedó sin memoria, el Resumen de la instancia lo dice y te ofrece darle más. Consulta [Solucionar un cierre inesperado](/help/fix-a-crash).
-- Si el PC no tiene libre esa cantidad de memoria cuando pulsas **Jugar**, Portal te pregunta primero y te ofrece empezar con menos.
+- Si la PC no tiene libre esa cantidad de memoria cuando presionas **Jugar**, Portal te pregunta primero y te ofrece empezar con menos.
 
 ## Java
 
@@ -47,8 +47,8 @@ Las demás opciones están en **Ajustes**, en **Minecraft**, en el grupo **Java*
 
 | Ajuste | Qué hace |
 |---|---|
-| **Descargar Java si ninguno es adecuado** | Deja que Portal descargue un Java cuando ninguno de los que hay en el PC sirve para la versión de Minecraft. |
-| **Usar este Java** | Elige un mismo Java para todas las instancias. Portal puede buscar los que ya hay en este PC, o puedes usar **Explorar** para elegir uno. |
+| **Descargar Java si ninguno es adecuado** | Deja que Portal descargue un Java cuando ninguno de los que hay en la PC sirve para la versión de Minecraft. |
+| **Usar este Java** | Elige un mismo Java para todas las instancias. Portal puede buscar los que ya hay en esta PC, o puedes usar **Explorar** para elegir uno. |
 | **Obtener otro Java** | Descarga un Java concreto en la carpeta propia de Portal, para un pack que pide una versión o un fabricante que Portal no elegiría. Se ofrecen Eclipse Temurin y Azul Zulu. |
 | **Argumentos de Java** | Opciones extra para el comando que inicia el juego. No pongas `-Xmx` ni `-Xms`: los ajustes de memoria de arriba ya los escriben. |
 | **Omitir la comprobación de la versión de Java** | Deja que un juego se inicie con un Java que su versión de Minecraft no admite. Normalmente se cierra inesperadamente. Algunos modpacks antiguos lo necesitan. |
@@ -57,7 +57,7 @@ Algunas de estas filas solo aparecen cuando **Ajustes avanzados** está activado
 
 ## Otro Java para una instancia
 
-En la pestaña **Ajustes** de la instancia, en **Java y memoria**, pulsa **Usar otro** junto a **Java**, o usa **Explorar** para elegir uno. A partir de entonces, la instancia siempre se inicia con el Java que elegiste, y Portal no lo actualiza ni lo reemplaza.
+En la pestaña **Ajustes** de la instancia, en **Java y memoria**, presiona **Usar otro** junto a **Java**, o usa **Explorar** para elegir uno. A partir de entonces, la instancia siempre se inicia con el Java que elegiste, y Portal no lo actualiza ni lo reemplaza.
 
 ## Dónde se guarda Java
 

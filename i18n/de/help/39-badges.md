@@ -12,7 +12,7 @@ Abzeichen zeigen, was jemand gemacht hat. Man kann sie nicht kaufen und bekommt 
 | Abzeichen | Name | Wofür es ist | Wie du es bekommst |
 | --- | --- | --- | --- |
 | ![Das Abzeichen „Früher Unterstützer“ umdrehen](badge:early) | Früher Unterstützer | Gehört zu den ersten Spielern auf Portal. | Komm dazu, solange Portal neu ist. Ist diese Zeit vorbei, kann es niemand Neues mehr bekommen, und diese Seite sagt es dann. |
-| ![Das Abzeichen „Ersteller“ umdrehen](badge:creator) | Ersteller | Macht Mods oder Pakete, die andere spielen. | Hab einen Mod oder ein Paket mit mehr als 10.000 Downloads auf Modrinth und verbinde dieses Modrinth-Konto mit Portal. Öffne dann deine Abzeichen und drück auf die Schaltfläche neben „Ersteller“. |
+| ![Das Abzeichen „Ersteller“ umdrehen](badge:creator) | Ersteller | Macht Mods oder Packs, die andere spielen. | Hab eine Mod oder ein Pack mit mehr als 10.000 Downloads auf Modrinth und verbinde dieses Modrinth-Konto mit Portal. Öffne dann deine Abzeichen und drück auf die Schaltfläche neben „Ersteller“. |
 | ![Das Abzeichen „Weihnachten“ umdrehen](badge:christmas) | Weihnachten | Hat Portal am 25. Dezember geöffnet. | Öffne Portal am 25. Dezember nach New Yorker Zeit. Das geht jedes Jahr. |
 
 ## Vom Portal-Team vergeben

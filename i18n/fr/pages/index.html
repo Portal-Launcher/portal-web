@@ -15,7 +15,7 @@ body: home
 <canvas class="step__portal" data-portal aria-hidden="true"></canvas>
 <div class="step__copy" data-copy>
 <h1 class="display"><span class="sr">Portal Launcher. </span>Franchissez<br>le portail.</h1>
-<p class="lead">Portal Launcher est un launcher Minecraft: Java Edition gratuit et open source pour {{os.names}}, fait pour jouer à des packs de mods entre amis. Installez des packs depuis Modrinth et CurseForge : celui qui a partagé un pack le met à jour pour tout le monde.</p>
+<p class="lead">Portal Launcher est un launcher Minecraft: Java Edition gratuit et open source pour {{os.names}}, fait pour jouer à des modpacks entre amis. Installez des packs depuis Modrinth et CurseForge : celui qui a partagé un pack le met à jour pour tout le monde.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Télécharger pour Windows</span></a><a class="btn btn--lg" href="/download">Autres téléchargements</a></div>
 <p class="step__meta">Gratuit et open source, construit sur Prism Launcher.<span class="wide"> {{#os.windowsOnly}}Windows 10 et 11, macOS et Linux reviennent{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. Version {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>Installateur complet</a>, {{release.setupSize}}.</span></p>
 {{^config.signed}}<p class="step__meta step__warn">Windows peut afficher un avertissement la première fois que vous lancez l’installateur. <a class="link" href="/help/check-your-download">Pourquoi, et comment le vérifier</a></p>{{/config.signed}}
@@ -40,14 +40,14 @@ body: home
 <div class="tour__say" aria-live="polite">
 <p data-say="home" hidden><strong>Votre dernière partie passe en premier.</strong> Appuyez sur Jouer, ou retournez directement dans le monde ou sur le serveur que vous avez quitté.</p>
 <p data-say="library"><strong>Toutes vos instances, dans les groupes que vous créez.</strong> Chacune garde ses propres mods, mondes et paramètres : l’une ne peut pas casser l’autre.</p>
-<p data-say="discover" hidden><strong>Modrinth et CurseForge côte à côte.</strong> Mods, packs de mods, packs de ressources et shaders, filtrés selon ce qui convient à l’instance que vous remplissez.</p>
+<p data-say="discover" hidden><strong>Modrinth et CurseForge côte à côte.</strong> Mods, modpacks, packs de ressources et shaders, filtrés selon ce qui convient à l’instance que vous remplissez.</p>
 <p data-say="wardrobe" hidden><strong>Vos skins, capes et tenues.</strong> Essayez un skin, faites-le tourner, peignez dessus, puis portez-le.</p>
 <p data-say="friends" hidden><strong>Qui joue à quoi.</strong> Si c’est un pack que vous partagez, rejoignez la partie en un clic.</p>
 </div>
 <div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
 <div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="La bibliothèque, avec les instances rangées dans Adventures et Building."}}</div>
 <template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="L’accueil, avec le dernier pack joué tout en haut."}}</template>
-<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Découvrir, avec des packs de mods de Modrinth."}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Découvrir, avec des modpacks de Modrinth."}}</template>
 <template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="La garde-robe, avec un modèle de joueur et des skins enregistrés."}}</template>
 <template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="Amis, avec deux packs en cours de jeu."}}</template>
 </div>

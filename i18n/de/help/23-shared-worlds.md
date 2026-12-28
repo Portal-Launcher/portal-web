@@ -32,7 +32,7 @@ Die Karte der Welt zeigt, wer sie gerade spielt, wer zuletzt gespielt hat und ob
 
 Wenn du das Spiel schließt, speichert Portal deine Welt und prüft sie. Deine Freunde bekommen sie dann automatisch, während eure PCs gleichzeitig an sind.{{#config.googleDrive}} Mit verbundenem Google Drive müssen sie das nicht sein: siehe [Spielen, während alle anderen offline sind](#play-while-everybody-else-is-offline).{{/config.googleDrive}}
 
-Alle brauchen dasselbe Paket. Ist deins anders, sagt Portal es dir, bevor die Welt aufgeht.
+Alle brauchen dasselbe Pack. Ist deins anders, sagt Portal es dir, bevor die Welt aufgeht.
 {{#config.googleDrive}}
 
 ## Spielen, während alle anderen offline sind

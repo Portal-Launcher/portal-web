@@ -9,7 +9,7 @@ Esta página trata del launcher en sí. Si Portal se abre pero el juego no, cons
 
 ## Windows bloquea el instalador
 
-Aparece un recuadro azul que dice **Windows protegió su PC**. Pulsa **Más información** y luego **Ejecutar de todas formas**.
+Aparece un recuadro azul que dice **Windows protegió su PC**. Presiona **Más información** y luego **Ejecutar de todas formas**.
 
 Windows muestra esto con todos los archivos que no tienen firma de código, y el instalador de Portal todavía no está firmado. El aviso es por el certificado que falta, no por lo que hay en el archivo.
 
@@ -28,14 +28,14 @@ El propio instalador de Portal no los pide. Una de sus partes, **Visual Studio R
 
 ## Windows dice que falta un archivo
 
-Si al iniciar Portal aparece un mensaje sobre `VCRUNTIME140.dll` o `MSVCP140.dll`, el runtime de Visual C++ no está en el PC. Puedes:
+Si al iniciar Portal aparece un mensaje sobre `VCRUNTIME140.dll` o `MSVCP140.dll`, el runtime de Visual C++ no está en la PC. Puedes:
 
 - volver a ejecutar el instalador de Portal y dejar seleccionado **Visual Studio Runtime**, o
 - instalarlo tú mismo desde Microsoft, con el [instalador de Microsoft](https://aka.ms/vs/17/release/vc_redist.x64.exe). Es el mismo archivo que descarga el instalador de Portal.
 
 {{#release.dmg}}## En un Mac: dice que no se puede abrir
 
-La primera vez, macOS dice que no puede comprobar que Portal Launcher no tenga malware, porque Apple todavía no ha notarizado Portal. Pulsa **Listo**, abre **Ajustes del Sistema** y luego **Privacidad y seguridad**, y pulsa **Abrir igualmente** junto a Portal Launcher. En macOS 13 y 14, haz Control-clic en la app en **Aplicaciones** y elige **Abrir**. Solo tienes que hacerlo una vez. Consulta [Instala Portal](/help/install#on-a-mac).
+La primera vez, macOS dice que no puede comprobar que Portal Launcher no tenga malware, porque Apple todavía no ha notarizado Portal. Presiona **Listo**, abre **Ajustes del Sistema** y luego **Privacidad y seguridad**, y presiona **Abrir igualmente** junto a Portal Launcher. En macOS 13 y 14, haz Control-clic en la app en **Aplicaciones** y elige **Abrir**. Solo tienes que hacerlo una vez. Consulta [Instala Portal](/help/install#on-a-mac).
 
 {{/release.dmg}}{{#release.appimage}}## En Linux: el AppImage no hace nada
 
@@ -45,7 +45,7 @@ Asegúrate de que puede ejecutarse como programa (`chmod +x`) y luego inícialo 
 
 Portal tiene dos ventanas: la que tiene desde la 2.0 y la clásica de antes. Si la ventana nueva no se puede dibujar en tu PC, Portal abre la ventana clásica por sí solo.
 
-Para pedir tú la ventana clásica, pulsa **Windows R**, pega esto y pulsa Intro:
+Para pedir tú la ventana clásica, presiona **Windows R**, pega esto y presiona Intro:
 
 ```
 "%LOCALAPPDATA%\Programs\PortalLauncher\portallauncher.exe" --classic

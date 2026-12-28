@@ -19,7 +19,7 @@ Chaque instance a ses propres options du jeu, ce qui veut dire refaire vos touch
 - Réglages des mods de shaders et de performances
 - La liste des serveurs
 
-C’est vous qui choisissez. Beaucoup de joueurs synchronisent les commandes et le son partout, et laissent les réglages graphiques tranquilles, parce qu’un gros pack de mods demande des réglages plus bas qu’un Minecraft sans mods.
+C’est vous qui choisissez. Beaucoup de joueurs synchronisent les commandes et le son partout, et laissent les réglages graphiques tranquilles, parce qu’un gros modpack demande des réglages plus bas qu’un Minecraft sans mods.
 
 ## Comment ça marche
 

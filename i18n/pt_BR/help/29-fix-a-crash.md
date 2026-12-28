@@ -19,15 +19,15 @@ Quando o Minecraft fechar inesperadamente, abra a instância. A **Visão geral**
 | Um mod está desatualizado | Atualizar o mod. |
 | Funcionava antes da última atualização | Desfazer essa atualização. |
 | Funcionava antes de você mudar várias coisas | Voltar para os últimos mods que funcionaram. |
-| Um mod é citado na falha | Desabilitar esse mod. |
+| Um mod é citado na falha | Desativar esse mod. |
 
 **Outras formas**, ao lado do botão principal, lista tudo o mais que pode se aplicar.
 
 ## Quando o registro não diz
 
-Aperte **Encontrar o mod com problema**. O Portal desabilita metade dos seus mods e pede para você apertar **Jogar**. Normalmente ele percebe sozinho se o jogo fechou. Quando não consegue, você diz: **Fechou inesperadamente** ou **Funcionou**. Aí ele divide pela metade de novo. Um pack de 200 mods chega a um único nome em umas nove tentativas.
+Aperte **Encontrar o mod com problema**. O Portal desativa metade dos seus mods e pede para você apertar **Jogar**. Normalmente ele percebe sozinho se o jogo fechou. Quando não consegue, você diz: **Fechou inesperadamente** ou **Funcionou**. Aí ele divide pela metade de novo. Um pack de 200 mods chega a um único nome em umas nove tentativas.
 
-Quando termina, todos os mods voltam a ficar habilitados, inclusive o que ele encontrou. Você escolhe o que fazer com esse: deixar desabilitado, atualizar se houver uma versão mais nova, ou deixar como está.
+Quando termina, todos os mods voltam a ficar ativados, inclusive o que ele encontrou. Você escolhe o que fazer com esse: deixar desativado, atualizar se houver uma versão mais nova, ou deixar como está.
 
 ## Ainda não resolveu
 

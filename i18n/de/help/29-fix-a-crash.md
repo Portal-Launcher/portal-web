@@ -7,27 +7,27 @@ keywords: Absturz, abgestürzt, stürzt ab, Spiel startet nicht, Minecraft schli
 ---
 Wenn Minecraft abstürzt, öffne die Instanz. Die Übersicht zeigt **Beim letzten Spielen abgestürzt**, dazu in einem Satz, was schiefgelaufen ist, und die Lösung auf einer Schaltfläche.
 
-![Die Übersicht nach einem Absturz. Sie sagt, dass ein benötigter Mod fehlt, und bietet eine Schaltfläche, um diesen Mod zu holen, und ein Menü namens „Andere Wege“.](p-crash)
+![Die Übersicht nach einem Absturz. Sie sagt, dass ein benötigter Mod fehlt, und bietet eine Schaltfläche, um diese Mod zu holen, und ein Menü namens „Andere Wege“.](p-crash)
 
 ## Was sie dir sagen kann
 
 | Was schiefgelaufen ist | Was Portal anbietet |
 |---|---|
-| Ein Mod braucht einen anderen Mod, der fehlt oder zu alt ist | Ihn holen. |
+| Eine Mod braucht einen anderen Mod, der fehlt oder zu alt ist | Ihn holen. |
 | Nicht genug Arbeitsspeicher | Der Instanz mehr geben. |
 | Das falsche Java für dieses Minecraft | Zum richtigen wechseln. |
-| Ein Mod ist veraltet | Ihn aktualisieren. |
+| Eine Mod ist veraltet | Ihn aktualisieren. |
 | Vor dem letzten Update ging es | Dieses Update rückgängig machen. |
 | Bevor du mehreres geändert hast, ging es | Zu den letzten Mods zurückkehren, die funktioniert haben. |
-| Ein Mod wird im Absturz genannt | Diesen Mod ausschalten. |
+| Eine Mod wird im Absturz genannt | Diese Mod ausschalten. |
 
 **Andere Wege** neben der Hauptschaltfläche listet alles andere auf, was infrage kommt.
 
 ## Wenn das Log es nicht verrät
 
-Drück auf **Den schuldigen Mod finden**. Portal schaltet die Hälfte deiner Mods ab und bittet dich, „Spielen“ zu drücken. Meist erkennt es selbst, ob das Spiel abgestürzt ist. Wenn nicht, sagst du es: **Es ist abgestürzt** oder **Es hat funktioniert**. Dann halbiert es wieder. Bei einem Paket mit 200 Mods bleibt nach etwa neun Versuchen ein Name übrig.
+Drück auf **Den schuldigen Mod finden**. Portal schaltet die Hälfte deiner Mods ab und bittet dich, „Spielen“ zu drücken. Meist erkennt es selbst, ob das Spiel abgestürzt ist. Wenn nicht, sagst du es: **Es ist abgestürzt** oder **Es hat funktioniert**. Dann halbiert es wieder. Bei einem Pack mit 200 Mods bleibt nach etwa neun Versuchen ein Name übrig.
 
-Wenn es fertig ist, wird jeder Mod wieder eingeschaltet, auch der gefundene. Du entscheidest, was mit ihm passiert: ihn aus lassen, ihn aktualisieren, falls es eine neuere Version gibt, oder ihn lassen, wie er ist.
+Wenn es fertig ist, wird jede Mod wieder eingeschaltet, auch der gefundene. Du entscheidest, was mit ihm passiert: ihn aus lassen, ihn aktualisieren, falls es eine neuere Version gibt, oder ihn lassen, wie er ist.
 
 ## Immer noch nicht gelöst
 

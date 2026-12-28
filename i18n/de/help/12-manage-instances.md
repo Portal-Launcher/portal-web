@@ -60,6 +60,6 @@ Unter **Einstellungen**, dann **Speicherplatz**, kannst du eine Instanz **archiv
 | Punkt | Was er tut |
 |---|---|
 | **Ordner öffnen** | Öffnet den Ordner der Instanz im Datei-Explorer, im Finder oder in deinem Dateimanager. |
-| **Exportieren** | Speichert die Instanz als eine Datei. Siehe [Ein Paket exportieren und importieren](/help/export-and-import). |
-| **Mit Freunden teilen** | Startet ein geteiltes Paket. Siehe [Ein Paket teilen](/help/share-a-pack). |
+| **Exportieren** | Speichert die Instanz als eine Datei. Siehe [Ein Pack exportieren und importieren](/help/export-and-import). |
+| **Mit Freunden teilen** | Startet ein geteiltes Pack. Siehe [Ein Pack teilen](/help/share-a-pack). |
 | **Alle Spieldateien jetzt herunterladen** | Holt die Dateien von Minecraft jetzt, statt beim ersten Mal, wenn du **Spielen** drückst. |

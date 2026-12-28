@@ -1,6 +1,6 @@
 source: da5cf9ee
 title: 팩 공유하기
-seo: 친구와 모드 팩 공유하기 - Portal Launcher
+seo: 친구와 모드팩 공유하기 - Portal Launcher
 section: 계정과 친구
 description: 인스턴스를 친구와 공유하고 업데이트를 배포해서, 모두가 늘 같은 모드를 갖게 하세요.
 keywords: 공유 인스턴스, shared instances, modrinth, 초대, 초대 링크, 업데이트 배포, 멤버, 같은 모드, 친구랑 모드 맞추기, 함께 플레이, 멀티 모드팩, 친구랑 모드팩, 선택 모드, 설정 파일, 공유 중지
@@ -45,4 +45,4 @@ keywords: 공유 인스턴스, shared instances, modrinth, 초대, 초대 링크
 
 같은 링크가 그곳에서도 작동해요. 바탕에서는 같은 서비스라서, Portal에서 공유한 팩은 Modrinth App에서 열리고 반대로도 마찬가지예요.
 
-처음이라면 [친구와 모드 팩 플레이하기](/play-modpacks-with-friends)에서 전체 내용을 한 페이지로 볼 수 있어요.
+처음이라면 [친구와 모드팩 플레이하기](/play-modpacks-with-friends)에서 전체 내용을 한 페이지로 볼 수 있어요.

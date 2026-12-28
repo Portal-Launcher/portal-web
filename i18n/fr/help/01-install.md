@@ -53,7 +53,7 @@ Portal vous demande quelques petites choses la première fois qu’il s’ouvre�
 - **Les instances que vous avez déjà.** Si un autre launcher est installé, Portal propose de copier ses instances. Voir [Venir d’un autre launcher](/help/move-in).
 - **Son apparence.** Sombre, claire ou comme Windows, et une couleur d’accentuation. Vous pouvez changer les deux plus tard dans les Paramètres.
 - **Les performances.** Portal règle la mémoire et Java selon ce que votre PC a. Changez ce qui vous semble faux.
-- **Votre première instance.** Choisissez Minecraft sans mods ou un pack de mods populaire, ou passez cette étape.
+- **Votre première instance.** Choisissez Minecraft sans mods ou un modpack populaire, ou passez cette étape.
 
 ## Où vont les fichiers
 

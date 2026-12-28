@@ -10,13 +10,13 @@ Portal funciona en Windows 10 y Windows 11{{#release.dmg}}, en macOS 13 o poster
 ## Descargar y ejecutar
 
 1. [Descarga el instalador]({{release.web}}). Es pequeño y descarga el Portal más reciente mientras se instala. Si prefieres tenerlo todo en un solo archivo, descarga el [instalador completo]({{release.setup.url}}) ({{release.setupSize}}).
-2. Abre el archivo.{{^config.signed}} Puede que Windows muestre un recuadro azul que dice **Windows protegió su PC**. Pulsa **Más información** y luego **Ejecutar de todas formas**.{{/config.signed}}
-3. Pulsa **Instalar Portal**, o antes **Opciones**. En Opciones puedes elegir otra carpeta u otra versión{{^release.asksStatistics}} y añadir un acceso directo en el escritorio{{/release.asksStatistics}}{{#release.asksStatistics}}, añadir un acceso directo en el escritorio y desactivar **Estadísticas de juego**, que una cuenta de Portal guarda para tu perfil{{/release.asksStatistics}}. En cualquier caso, el instalador hace que Portal sea la app que abre los enlaces `modrinth://` y `curseforge://`.
+2. Abre el archivo.{{^config.signed}} Puede que Windows muestre un recuadro azul que dice **Windows protegió su PC**. Presiona **Más información** y luego **Ejecutar de todas formas**.{{/config.signed}}
+3. Presiona **Instalar Portal**, o antes **Opciones**. En Opciones puedes elegir otra carpeta u otra versión{{^release.asksStatistics}} y agregar un acceso directo en el escritorio{{/release.asksStatistics}}{{#release.asksStatistics}}, agregar un acceso directo en el escritorio y desactivar **Estadísticas de juego**, que una cuenta de Portal guarda para tu perfil{{/release.asksStatistics}}. En cualquier caso, el instalador hace que Portal sea la app que abre los enlaces `modrinth://` y `curseforge://`.
 4. Cuando termine, tendrás Portal en el menú Inicio.
 
 {{^config.signed}}> **¿Por qué el aviso?** El instalador de Portal todavía no tiene firma de código, y Windows avisa de todos los archivos sin firmar. Si prefieres comprobarlo en vez de fiarte, consulta [Comprueba tu descarga](/help/check-your-download).{{#config.signPath}} Cómo funcionará la firma está en la [Política de firma de código](/code-signing).{{/config.signPath}}
 
-{{/config.signed}}> **El instalador completo pregunta lo mismo, en su página Components.** **Visual Studio Runtime** y **Start Menu Shortcut** ya vienen seleccionados{{#release.asksStatistics}}, y también **Play statistics**{{/release.asksStatistics}}. **Shell Association**, que viene desactivado, añade Portal a **Abrir con** para los archivos de pack. La parte **Visual Studio Runtime** descarga de Microsoft el runtime de Visual C++ y ejecuta el propio instalador de Microsoft, que puede pedir permiso de administrador. Ninguna otra parte del instalador completo lo hace.
+{{/config.signed}}> **El instalador completo pregunta lo mismo, en su página Components.** **Visual Studio Runtime** y **Start Menu Shortcut** ya vienen seleccionados{{#release.asksStatistics}}, y también **Play statistics**{{/release.asksStatistics}}. **Shell Association**, que viene desactivado, agrega Portal a **Abrir con** para los archivos de pack. La parte **Visual Studio Runtime** descarga de Microsoft el runtime de Visual C++ y ejecuta el propio instalador de Microsoft, que puede pedir permiso de administrador. Ninguna otra parte del instalador completo lo hace.
 
 {{#release.dmg}}## En un Mac
 
@@ -24,8 +24,8 @@ Portal funciona en macOS 13 Ventura o posterior, en Mac con Apple silicon y en M
 
 1. [Descarga la imagen de disco]({{release.dmg.url}}) ({{release.dmgSize}}) y ábrela.
 2. Arrastra **Portal Launcher** a **Aplicaciones**.
-3. Abre Portal desde **Aplicaciones**. La primera vez, macOS dice que no puede comprobar que Portal no tenga malware, porque Apple todavía no ha notarizado Portal. Pulsa **Listo**.
-4. Abre **Ajustes del Sistema** y luego **Privacidad y seguridad**. Cerca del final, junto a la línea sobre Portal Launcher, pulsa **Abrir igualmente** y confirma con tu contraseña o con Touch ID. A partir de ahí, Portal se abre como cualquier otra app.
+3. Abre Portal desde **Aplicaciones**. La primera vez, macOS dice que no puede comprobar que Portal no tenga malware, porque Apple todavía no ha notarizado Portal. Presiona **Listo**.
+4. Abre **Ajustes del Sistema** y luego **Privacidad y seguridad**. Cerca del final, junto a la línea sobre Portal Launcher, presiona **Abrir igualmente** y confirma con tu contraseña o con Touch ID. A partir de ahí, Portal se abre como cualquier otra app.
 
 En macOS 13 y 14 hay un camino más corto: haz Control-clic en Portal Launcher en **Aplicaciones**, elige **Abrir** y luego **Abrir** otra vez.
 
@@ -37,7 +37,7 @@ Portal para Linux es un solo AppImage para PC x86 de 64 bits, Steam Deck incluid
 
 1. [Descarga el AppImage]({{release.appimage.url}}) ({{release.appimageSize}}).
 2. Permite que se ejecute como programa: en tu gestor de archivos, abre las **Propiedades** del archivo y activa **Permitir ejecutar el archivo como un programa** (las palabras cambian de un escritorio a otro), o ejecuta `chmod +x {{release.appimage.name}}` en una terminal.
-3. Ábrelo. La primera vez, Portal se añade a tu menú de aplicaciones, con su icono, y pasa a ser la app que abre los enlaces `modrinth://` y `curseforge://`, salvo que otra app ya lo haga. Guarda el archivo donde quieras: la entrada del menú lo sigue si lo mueves, y Portal actualiza este mismo archivo cuando sale una versión nueva.
+3. Ábrelo. La primera vez, Portal se agrega a tu menú de aplicaciones, con su icono, y pasa a ser la app que abre los enlaces `modrinth://` y `curseforge://`, salvo que otra app ya lo haga. Guarda el archivo donde quieras: la entrada del menú lo sigue si lo mueves, y Portal actualiza este mismo archivo cuando sale una versión nueva.
 
 Si usas AppImageLauncher o Gear Lever, son ellos los que crean la entrada del menú, y Portal no toca la suya. Para quitar Portal del menú, elimina `~/.local/share/applications/io.github.portal_launcher.PortalLauncher.desktop`: no se vuelve a crear.
 
@@ -68,7 +68,7 @@ En Windows, pega cualquiera de las dos en la barra de direcciones del Explorador
 
 ## Sin el instalador
 
-[Descarga el zip]({{release.zip.url}}) en su lugar, descomprímelo donde quieras y ejecuta `portallauncher.exe`. No se añade nada al menú Inicio. Tus instancias y ajustes siguen yendo a `%APPDATA%\PortalLauncher`, igual que con el instalador.
+[Descarga el zip]({{release.zip.url}}) en su lugar, descomprímelo donde quieras y ejecuta `portallauncher.exe`. No se agrega nada al menú Inicio. Tus instancias y ajustes siguen yendo a `%APPDATA%\PortalLauncher`, igual que con el instalador.
 
 ## Si vienes de la 2.0.1 o anterior
 

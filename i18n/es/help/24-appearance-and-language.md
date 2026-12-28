@@ -43,7 +43,7 @@ Portal cambia en cuanto eliges uno. La primera pantalla de la configuración tie
 
 Esto cambia solo Portal. Minecraft tiene su propio ajuste de idioma, dentro del juego.
 
-La lista incluye los idiomas a los que Portal está traducido por completo: inglés, alemán, español, francés, japonés, coreano, portugués de Brasil, ruso y chino simplificado. **Igual que este PC** sigue el idioma de tu PC, o usa el inglés si Portal no lo tiene.
+La lista incluye los idiomas a los que Portal está traducido por completo: inglés, alemán, español, francés, japonés, coreano, portugués de Brasil, ruso y chino simplificado. **Igual que esta PC** sigue el idioma de tu PC, o usa el inglés si Portal no lo tiene.
 
 ## Fechas y números
 

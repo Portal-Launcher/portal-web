@@ -18,11 +18,11 @@ Eine Instanz ist eine eigene Kopie des Spiels: eine Minecraft-Version, ein Mod-L
 
 Portal lädt das Spiel und das passende Java für diese Version herunter, wenn du zum ersten Mal „Spielen“ drückst.
 
-## Aus einem Modpaket
+## Aus einem Modpack
 
-Öffne **Entdecken**, such dir ein Modpaket auf Modrinth oder CurseForge und drück **Installieren**. Portal legt die Instanz an und füllt sie. Du kannst weiterstöbern, während es herunterlädt.
+Öffne **Entdecken**, such dir ein Modpack auf Modrinth oder CurseForge und drück **Installieren**. Portal legt die Instanz an und füllt sie. Du kannst weiterstöbern, während es herunterlädt.
 
-Hast du ein Paket stattdessen als Datei oder Link, siehe [Ein Paket exportieren und importieren](/help/export-and-import).
+Hast du ein Pack stattdessen als Datei oder Link, siehe [Ein Pack exportieren und importieren](/help/export-and-import).
 
 ## In einer Instanz
 

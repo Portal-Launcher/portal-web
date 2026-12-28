@@ -1,19 +1,19 @@
 source: 5dc5b1f9
 title: Shaders y paquetes de recursos
-seo: Añadir shaders y paquetes de recursos en Portal Launcher
+seo: Agregar shaders y paquetes de recursos en Portal Launcher
 section: Mods y packs
-description: Añade paquetes de shaders y paquetes de recursos a una instancia, y qué necesita un paquete de shaders para aparecer en el juego.
+description: Agrega paquetes de shaders y paquetes de recursos a una instancia, y qué necesita un paquete de shaders para aparecer en el juego.
 keywords: shaders, paquetes de shaders, shader packs, iris, optifine, texturas, paquetes de texturas, texture packs, paquetes de recursos, resource packs, resourcepacks, shaderpacks, paquetes de datos, data packs, zip, cómo poner shaders en minecraft
 ---
-Los paquetes de recursos y los paquetes de shaders se añaden igual que los mods, en la pestaña **Contenido** de la instancia. La pestaña tiene cuatro listas: **Mods**, **Paquetes de recursos**, **Shaders** y **Paquetes de datos**.
+Los paquetes de recursos y los paquetes de shaders se agregan igual que los mods, en la pestaña **Contenido** de la instancia. La pestaña tiene cuatro listas: **Mods**, **Paquetes de recursos**, **Shaders** y **Paquetes de datos**.
 
-![La pestaña Contenido de una instancia, con Mods, Paquetes de recursos, Shaders y Paquetes de datos arriba y un botón Añadir contenido a la derecha.](content)
+![La pestaña Contenido de una instancia, con Mods, Paquetes de recursos, Shaders y Paquetes de datos arriba y un botón Agregar contenido a la derecha.](content)
 
-## Añadir uno
+## Agregar uno
 
 1. Abre la instancia y ve a **Contenido**.
 2. Elige **Paquetes de recursos** o **Shaders**.
-3. Pulsa **Añadir contenido** para buscar en Modrinth y CurseForge para esta instancia, o arrastra a la lista un `.zip` que ya tengas.
+3. Presiona **Agregar contenido** para buscar en Modrinth y CurseForge para esta instancia, o arrastra a la lista un `.zip` que ya tengas.
 
 **Descubrir** también tiene las pestañas **Paquetes de recursos** y **Shaders**, por si prefieres explorar primero y elegir la instancia después.
 
@@ -21,8 +21,8 @@ Los paquetes de recursos y los paquetes de shaders se añaden igual que los mods
 
 Minecraft no puede mostrar paquetes de shaders por sí solo. Un paquete de shaders necesita Iris u OptiFine instalado como mod en la misma instancia.
 
-- **Iris** está en Modrinth y CurseForge. Añádelo desde la lista **Mods** como cualquier otro mod.
-- **OptiFine** no se publica en Modrinth ni en CurseForge, así que Portal no puede descargarlo por ti. Si lo usas, añade su `.jar` a mano: consulta [Añadir mods](/help/add-mods#a-file-you-already-have).
+- **Iris** está en Modrinth y CurseForge. Agrégelo desde la lista **Mods** como cualquier otro mod.
+- **OptiFine** no se publica en Modrinth ni en CurseForge, así que Portal no puede descargarlo por ti. Si lo usas, agrega su `.jar` a mano: consulta [Agregar mods](/help/add-mods#a-file-you-already-have).
 
 Una instancia sin loader de mods tiene que tener uno primero. Su pestaña Contenido ofrece **Instalar un loader de mods**.
 

@@ -36,7 +36,7 @@ Una copia es una buena forma de probar un cambio arriesgado. Si la copia se estr
 ## Cambiar la versión de Minecraft o el loader de mods
 
 1. Abre la instancia y ve a su pestaña **Ajustes**.
-2. Junto a **Minecraft y loader**, pulsa **Cambiar**.
+2. Junto a **Minecraft y loader**, presiona **Cambiar**.
 3. Elige la versión de Minecraft, el loader de mods y la versión del loader, y luego confirma.
 
 Esto no cambia tus mods. Tras pasar a otra versión, la instancia muestra los mods que ya no encajan, para que puedas actualizarlos o quitarlos.
@@ -62,4 +62,4 @@ En **Ajustes**, luego **Almacenamiento**, puedes **Archivar** una instancia. Se 
 | **Abrir carpeta** | Abre la carpeta de la instancia en el Explorador de archivos, en Finder o en tu gestor de archivos. |
 | **Exportar** | Guarda la instancia como un solo archivo. Consulta [Exportar e importar un pack](/help/export-and-import). |
 | **Compartir con amigos** | Crea un pack compartido. Consulta [Compartir un pack](/help/share-a-pack). |
-| **Descargar ahora todos los archivos del juego** | Descarga ahora los archivos de Minecraft, en lugar de la primera vez que pulses Jugar. |
+| **Descargar ahora todos los archivos del juego** | Descarga ahora los archivos de Minecraft, en lugar de la primera vez que presiones Jugar. |

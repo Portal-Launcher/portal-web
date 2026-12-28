@@ -5,7 +5,7 @@ section: Tu juego
 description: Ten una lista de servidores para cada instancia, mira cuáles están en línea antes de iniciar el juego y únete a uno sin pasar por la pantalla de título.
 keywords: servidor, multijugador, unirse a un servidor, dirección del servidor, ip, ping, servidor sin conexión, servidor caído, lista de servidores, servers.dat, conexión directa, jugadores en línea
 ---
-Cada instancia tiene una pestaña **Servidores**. Es la misma lista que la del menú multijugador del propio juego: un servidor que añades en Portal aparece en el juego, y al revés.
+Cada instancia tiene una pestaña **Servidores**. Es la misma lista que la del menú multijugador del propio juego: un servidor que agregas en Portal aparece en el juego, y al revés.
 
 ## Mira cuáles están en línea
 
@@ -13,13 +13,13 @@ Para cada servidor de la lista, Portal muestra el mensaje del servidor, cuántos
 
 Un servidor que no responde se marca como **Sin conexión**. Puede ser que el servidor esté caído, o que la dirección esté mal.
 
-## Añadir un servidor
+## Agregar un servidor
 
-Pulsa **Añadir servidor** y escribe su **Dirección**. El **Nombre** es opcional. Cada fila tiene botones para editarlo o quitarlo después.
+Presiona **Agregar servidor** y escribe su **Dirección**. El **Nombre** es opcional. Cada fila tiene botones para editarlo o quitarlo después.
 
 ## Unirse
 
-Pulsa **Unirse** en la fila de un servidor. El juego se inicia y se conecta, sin detenerse en la pantalla de título.
+Presiona **Unirse** en la fila de un servidor. El juego se inicia y se conecta, sin detenerse en la pantalla de título.
 
 **Unirse por dirección** hace lo mismo con un servidor que no está en tu lista, sin guardarlo.
 
@@ -39,7 +39,7 @@ Un servidor con mods normalmente te pide tener los mismos mods en las mismas ver
 
 ## La misma lista en todas las instancias
 
-La [sincronización](/help/sync-options) puede copiar la lista de servidores entre instancias, así que añades un servidor una sola vez.
+La [sincronización](/help/sync-options) puede copiar la lista de servidores entre instancias, así que agregas un servidor una sola vez.
 
 ## Cuentas
 

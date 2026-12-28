@@ -2,7 +2,7 @@ source: 89aee778
 title: Portal installieren
 seo: Portal Launcher auf Windows, Mac und Linux installieren
 section: Leg los
-description: Portal Launcher auf Windows, macOS oder Linux installieren: herunterladen, an der ersten Warnung vorbei, bei Minecraft anmelden und das erste Paket starten.
+description: Portal Launcher auf Windows, macOS oder Linux installieren: herunterladen, an der ersten Warnung vorbei, bei Minecraft anmelden und das erste Pack starten.
 keywords: herunterladen, Download, Setup, Installer, installieren, SmartScreen, Der Computer wurde durch Windows geschützt, Trotzdem ausführen, Administrator, Administratorrechte, Zip, erster Start, wo die Dateien liegen, AppData, Spielstatistiken, Optionen, 2.0.1, Mac, macOS, DMG, Dennoch öffnen, Gatekeeper, kann nicht geöffnet werden, Apple konnte nicht überprüfen, Linux, AppImage, chmod, Steam Deck, FUSE
 ---
 Portal läuft unter Windows 10 und Windows 11{{#release.dmg}}, unter macOS 13 oder neuer{{/release.dmg}}{{#release.appimage}}, unter Linux{{/release.appimage}}, und es ist kostenlos. Unter Windows läuft sein Installer als du, ohne Administratorrechte, und legt Portal in deinen eigenen Benutzerordner.{{#release.dmg}} Auf einem Mac siehe [Auf einem Mac](#on-a-mac).{{/release.dmg}}{{#release.appimage}} Unter Linux siehe [Unter Linux](#on-linux).{{/release.appimage}}
@@ -16,7 +16,7 @@ Portal läuft unter Windows 10 und Windows 11{{#release.dmg}}, unter macOS 13 od
 
 {{^config.signed}}> **Warum die Warnung?** Der Installer von Portal ist noch nicht codesigniert, und Windows warnt vor jeder unsignierten Datei. Wenn du lieber prüfst als vertraust, siehe [Deinen Download prüfen](/help/check-your-download).{{#config.signPath}} Wie das Signieren ablaufen wird, steht in der [Richtlinie zur Codesignierung](/code-signing).{{/config.signPath}}
 
-{{/config.signed}}> **Der vollständige Installer fragt dasselbe, auf seiner Seite „Komponenten“.** **Visual Studio Runtime** und **Start Menu Shortcut** sind schon ausgewählt{{#release.asksStatistics}}, und **Play statistics** auch{{/release.asksStatistics}}. **Shell Association**, standardmäßig aus, fügt Portal bei Paketdateien zu **Öffnen mit** hinzu. Der Teil **Visual Studio Runtime** lädt die Visual-C++-Laufzeit von Microsoft herunter und führt den eigenen Installer von Microsoft dafür aus, der vielleicht nach Administratorrechten fragt. Sonst tut das nichts im vollständigen Installer.
+{{/config.signed}}> **Der vollständige Installer fragt dasselbe, auf seiner Seite „Komponenten“.** **Visual Studio Runtime** und **Start Menu Shortcut** sind schon ausgewählt{{#release.asksStatistics}}, und **Play statistics** auch{{/release.asksStatistics}}. **Shell Association**, standardmäßig aus, fügt Portal bei Packdateien zu **Öffnen mit** hinzu. Der Teil **Visual Studio Runtime** lädt die Visual-C++-Laufzeit von Microsoft herunter und führt den eigenen Installer von Microsoft dafür aus, der vielleicht nach Administratorrechten fragt. Sonst tut das nichts im vollständigen Installer.
 
 {{#release.dmg}}## Auf einem Mac
 
@@ -41,11 +41,11 @@ Portal für Linux ist ein AppImage für 64-Bit-x86-PCs, das Steam Deck eingeschl
 
 Wenn du AppImageLauncher oder Gear Lever benutzt, legen diese den Menüeintrag an, und Portal lässt ihren in Ruhe. Um Portal aus dem Menü zu nehmen, lösch `~/.local/share/applications/io.github.portal_launcher.PortalLauncher.desktop`: Die Datei wird nicht wieder angelegt.
 
-Startet es nicht, starte es aus einem Terminal, um zu sehen, warum. Auf manchen älteren Distributionen braucht ein AppImage FUSE: Installier das Paket, das deine Distribution `fuse` oder `libfuse2` nennt, oder führ es mit `--appimage-extract-and-run` aus.
+Startet es nicht, starte es aus einem Terminal, um zu sehen, warum. Auf manchen älteren Distributionen braucht ein AppImage FUSE: Installier das Pack, das deine Distribution `fuse` oder `libfuse2` nennt, oder führ es mit `--appimage-extract-and-run` aus.
 
 {{/release.appimage}}## Der erste Start
 
-![Der erste Bildschirm der Einrichtung, mit einer Sprachauswahl in einer Ecke, „Einrichtung überspringen“ in der anderen und einer Schaltfläche „Tritt hindurch“ in der Mitte.](setup)
+![Der erste Bildschirm der Einrichtung, mit einer Sprachauswahl in einer Ecke, „Einrichtung überspringen“ in der anderen und einer Schaltfläche „Geh hindurch“ in der Mitte.](setup)
 
 Beim ersten Öffnen fragt Portal ein paar Dinge:
 
@@ -53,7 +53,7 @@ Beim ersten Öffnen fragt Portal ein paar Dinge:
 - **Instanzen, die du schon hast.** Ist ein anderer Launcher installiert, bietet Portal an, seine Instanzen herüberzukopieren. Siehe [Aus einem anderen Launcher umziehen](/help/move-in).
 - **Wie es aussehen soll.** Dunkel, hell oder wie Windows, dazu eine Akzentfarbe. Beides kannst du später in den Einstellungen ändern.
 - **Leistung.** Portal stellt Arbeitsspeicher und Java nach dem ein, was dein PC hat. Ändere, was dir falsch vorkommt.
-- **Deine erste Instanz.** Wähl Minecraft ohne Mods oder ein beliebtes Modpaket, oder überspring es.
+- **Deine erste Instanz.** Wähl Minecraft ohne Mods oder ein beliebtes Modpack, oder überspring es.
 
 ## Wo die Dinge landen
 

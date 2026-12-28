@@ -5,7 +5,7 @@ section: Hazlo tuyo
 description: Copia los controles, los ajustes de gráficos y sonido, el orden de los paquetes de recursos y la lista de servidores entre tus instancias.
 keywords: sincronizar, sincronización, teclas, asignación de teclas, controles, options.txt, ajustes de gráficos, sonido, opciones del juego, mismos ajustes, lista de servidores, ajustes de shaders, copiar opciones, keybinds
 ---
-Cada instancia tiene sus propias opciones del juego, lo que significa volver a configurar las teclas cada vez que creas una. **Sincronización**, en **Ajustes**, las copia de una a otra. Pulsa **Activar la sincronización** para empezar.
+Cada instancia tiene sus propias opciones del juego, lo que significa volver a configurar las teclas cada vez que creas una. **Sincronización**, en **Ajustes**, las copia de una a otra. Presiona **Activar la sincronización** para empezar.
 
 ## Qué puede copiar
 
@@ -23,7 +23,7 @@ Tú eliges cuáles. Mucha gente sincroniza los controles y el sonido en todas pa
 
 ## Cómo funciona
 
-Elige la instancia cuyas opciones te gustan y las instancias que deben recibirlas. Portal te muestra primero qué cambiaría en cada una. La primera vez, no se escribe nada hasta que aceptes. Después, Portal copia lo que cambiaste cada vez que cierras el juego. Desactiva **Sincronizar automáticamente** para sincronizar solo cuando pulses **Sincronizar ahora**.
+Elige la instancia cuyas opciones te gustan y las instancias que deben recibirlas. Portal te muestra primero qué cambiaría en cada una. La primera vez, no se escribe nada hasta que aceptes. Después, Portal copia lo que cambiaste cada vez que cierras el juego. Desactiva **Sincronizar automáticamente** para sincronizar solo cuando presiones **Sincronizar ahora**.
 
 Si el resultado no es el que querías, deshazlo. Las opciones vuelven a como estaban.
 

@@ -23,18 +23,18 @@ Con el interruptor activado, cada inicio de esa instancia recibe lo siguiente.
 
 | Qué | En detalle |
 |---|---|
-| Ajustes de Java | Portal elige la memoria y el recolector de basura según cuántos mods tiene la instancia y cuánta memoria tiene el PC. Deja una buena parte de la memoria para Windows. Lo que hayas configurado tú para la instancia, como su memoria o tus propios argumentos de Java para el recolector, no se toca. |
-| La mejor tarjeta gráfica | En un PC con dos tarjetas gráficas, como muchos portátiles, Portal configura la preferencia de Windows que envía Java a la de alto rendimiento. Es el mismo ajuste por aplicación que tiene Windows en Gráficos, escrito solo para tu usuario. |
+| Ajustes de Java | Portal elige la memoria y el recolector de basura según cuántos mods tiene la instancia y cuánta memoria tiene la PC. Deja una buena parte de la memoria para Windows. Lo que hayas configurado tú para la instancia, como su memoria o tus propios argumentos de Java para el recolector, no se toca. |
+| La mejor tarjeta gráfica | En una PC con dos tarjetas gráficas, como muchos portátiles, Portal configura la preferencia de Windows que envía Java a la de alto rendimiento. Es el mismo ajuste por aplicación que tiene Windows en Gráficos, escrito solo para tu usuario. |
 | El proceso del juego | Minecraft se ejecuta con una prioridad un poco más alta, queda fuera del ahorro de energía de Windows para aplicaciones en segundo plano y prefiere los núcleos más rápidos en los procesadores que tienen dos tipos. |
 | Mods de rendimiento | Portal le pregunta a Modrinth qué mods de una lista corta encajan con la versión de Minecraft y el loader de la instancia, y los descarga. La lista tiene mods conocidos como Sodium, Lithium, FerriteCore, Entity Culling, ImmediatelyFast y ModernFix, y sus equivalentes para Forge y NeoForge. |
 | Tiempo de inicio | Portal mide el inicio. Después de un inicio medido, el Resumen muestra una fila **Arranque**, como "12 s hasta la pantalla de título", y cómo se compara con lo habitual. |
 
-## Sobre los mods que añade
+## Sobre los mods que agrega
 
 - Se guardan en la carpeta propia de Portal, no en la carpeta `mods` de la instancia, así que los archivos de la instancia no cambian.
-- Un mod que la instancia ya tiene no se añade dos veces, y un mod que choca con uno que tienes se omite.
+- Un mod que la instancia ya tiene no se agrega dos veces, y un mod que choca con uno que tienes se omite.
 - Una instancia simple sin loader de mods no recibe ninguno.
-- Con un loader o una versión para los que Portal no tiene una forma comprobada de pasar mods desde fuera de la carpeta `mods`, no se añade ninguno, y el registro lo dice.
+- Con un loader o una versión para los que Portal no tiene una forma comprobada de pasar mods desde fuera de la carpeta `mods`, no se agrega ninguno, y el registro lo dice.
 
 La pestaña **Registros** muestra todo lo que hizo la mejora en un inicio, en líneas que empiezan por "Portal Runtime": los argumentos de Java que eligió, el ajuste de la tarjeta gráfica y cada mod que pasó al juego.
 
@@ -44,7 +44,7 @@ Si un paso falla, por ejemplo porque Modrinth no responde, Portal se salta ese p
 
 ## Si algo sale mal
 
-Desactiva el interruptor e inicia el juego otra vez. Si el problema ha desaparecido, la mejora tenía que ver, y el registro del inicio con ella activada dice qué añadió. Esto también es lo primero que hay que probar cuando un mod da problemas en una instancia que tiene la mejora activada.
+Desactiva el interruptor e inicia el juego otra vez. Si el problema ha desaparecido, la mejora tenía que ver, y el registro del inicio con ella activada dice qué agregó. Esto también es lo primero que hay que probar cuando un mod da problemas en una instancia que tiene la mejora activada.
 
 ## Fotogramas más estables
 

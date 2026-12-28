@@ -25,7 +25,7 @@ Cuando Minecraft se cierre inesperadamente, abre la instancia. El Resumen dice *
 
 ## Cuando el registro no lo dice
 
-Pulsa **Buscar el mod problemático**. Portal desactiva la mitad de tus mods y te pide que pulses Jugar. Normalmente ve por sí mismo si el juego se cerró. Cuando no puede, se lo dices tú: **Se cerró inesperadamente** o **Funcionó**. Luego vuelve a dividir por la mitad. En un pack de 200 mods queda un solo nombre en unos nueve intentos.
+Presiona **Buscar el mod problemático**. Portal desactiva la mitad de tus mods y te pide que presiones Jugar. Normalmente ve por sí mismo si el juego se cerró. Cuando no puede, se lo dices tú: **Se cerró inesperadamente** o **Funcionó**. Luego vuelve a dividir por la mitad. En un pack de 200 mods queda un solo nombre en unos nueve intentos.
 
 Cuando termina, todos los mods vuelven a estar activados, incluido el que encontró. Tú eliges qué pasa con ese: dejarlo desactivado, actualizarlo si hay una versión más reciente, o dejarlo como está.
 

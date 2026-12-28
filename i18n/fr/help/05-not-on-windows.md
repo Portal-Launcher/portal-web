@@ -19,7 +19,7 @@ Portal est construit sur [Prism Launcher](https://prismlauncher.org), qui a des 
 
 {{/os.every}}## Bedrock, consoles et téléphones
 
-Portal lance Minecraft: Java Edition. Il ne lance pas la Bedrock Edition, qui est le Minecraft des consoles, des téléphones et des tablettes, et celui appelé Minecraft pour Windows. Les mods et packs de mods de Modrinth et CurseForge sont faits pour la Java Edition.
+Portal lance Minecraft: Java Edition. Il ne lance pas la Bedrock Edition, qui est le Minecraft des consoles, des téléphones et des tablettes, et celui appelé Minecraft pour Windows. Les mods et modpacks de Modrinth et CurseForge sont faits pour la Java Edition.
 
 Votre compte Microsoft doit posséder la Java Edition. Voir [Comptes Minecraft](/help/minecraft-accounts).
 
@@ -28,7 +28,7 @@ Votre compte Microsoft doit posséder la Java Edition. Voir [Comptes Minecraft](
 {{#os.every}}Un ami sur n’importe quel système peut utiliser Portal lui aussi. Un ami qui utilise un autre launcher peut quand même avoir votre pack, du moment qu’il joue à la Java Edition.{{/os.every}}{{^os.every}}Un ami sur Mac ou sous Linux peut quand même avoir votre pack, du moment qu’il joue à la Java Edition.{{/os.every}}
 
 - **Partagez-le.** Un pack que vous partagez depuis Portal utilise le service Shared Instances de Modrinth, et le même lien d’invitation s’ouvre dans la Modrinth App. Voir [Partager un pack](/help/share-a-pack).
-- **Envoyez un fichier.** Exportez l’instance en **Pack de mods de Modrinth**, un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir, ou en **Zip Portal**, que Prism Launcher et MultiMC peuvent importer. Voir [Exporter et importer un pack](/help/export-and-import).
+- **Envoyez un fichier.** Exportez l’instance en **Modpack de Modrinth**, un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir, ou en **Zip Portal**, que Prism Launcher et MultiMC peuvent importer. Voir [Exporter et importer un pack](/help/export-and-import).
 
 Minecraft lui-même se moque de savoir quel launcher l’a lancé. Des amis sur n’importe lequel d’entre eux peuvent rejoindre le même serveur, du moment qu’ils ont la même version de Minecraft et les mêmes mods.
 

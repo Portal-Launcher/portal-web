@@ -55,7 +55,7 @@ Auf derselben Seite legst du fest, wo ein paar weitere Dinge hinkommen:
 
 | Ordner | Was darin liegt |
 |---|---|
-| **Mod-Ordner** | Ein gemeinsamer Ort für Mod-Dateien. Portal schaut hier nach, wenn ein Mod [von Hand geholt werden muss](/help/download-by-hand). |
+| **Mod-Ordner** | Ein gemeinsamer Ort für Mod-Dateien. Portal schaut hier nach, wenn eine Mod [von Hand geholt werden muss](/help/download-by-hand). |
 | **Symbolordner** | Instanzsymbole, die du selbst hinzufügst. |
 | **Java-Ordner** | Die Java-Versionen, die Portal herunterlädt. |
 | **Skins-Ordner** | Die Skins in deiner Garderobe. |

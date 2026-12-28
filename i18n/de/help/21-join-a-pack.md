@@ -1,5 +1,5 @@
 source: b31a382a
-title: Einem Paket beitreten
+title: Einem Pack beitreten
 seo: Einem geteilten Modpack beitreten in Portal Launcher
 section: Konten und Freunde
 description: Öffne in Portal Launcher eine Einladung zu einem geteilten Modpack, sieh vor dem Installieren, was drin ist, und bekomm die Updates des Besitzers.
@@ -7,9 +7,9 @@ keywords: Einladung, Einladungslink, modrinth.com/share, Portal-Link, annehmen, 
 ---
 ## Über einen Link
 
-Jemand hat dir einen Link `modrinth.com/share` geschickt. Kopier ihn und füg ihn irgendwo in Portal ein. Portal zeigt das Paket und wer es geteilt hat und fragt, ob du beitreten willst.
+Jemand hat dir einen Link `modrinth.com/share` geschickt. Kopier ihn und füg ihn irgendwo in Portal ein. Portal zeigt das Pack und wer es geteilt hat und fragt, ob du beitreten willst.
 
-Ein Link `portal://` funktioniert genauso: Ein Klick darauf in deinem Browser öffnet Portal beim Paket.
+Ein Link `portal://` funktioniert genauso: Ein Klick darauf in deinem Browser öffnet Portal beim Pack.
 
 ## Über eine Einladung
 
@@ -19,11 +19,11 @@ Für beides musst du bei Modrinth angemeldet sein. Auch das geht auf der Seite �
 
 ## Danach
 
-Jedes Mal, wenn du „Spielen“ drückst, prüft Portal das Paket. Wenn der Besitzer ein Update veröffentlicht hat, wird es vor dem Spielstart übernommen, und eine Meldung sagt dir, dass das Paket auf dem Stand des Besitzers ist.
+Jedes Mal, wenn du „Spielen“ drückst, prüft Portal das Pack. Wenn der Besitzer ein Update veröffentlicht hat, wird es vor dem Spielstart übernommen, und eine Meldung sagt dir, dass das Pack auf dem Stand des Besitzers ist.
 
-Um es dir anzusehen, bevor du es übernimmst, öffne das Paket auf der Seite „Freunde“ oder drück bei der Instanz auf **Update holen**. Du siehst, welche Mods neu sind, welche aktualisiert und welche herausgenommen wurden, mit der Notiz des Besitzers, falls er eine geschrieben hat.
+Um es dir anzusehen, bevor du es übernimmst, öffne das Pack auf der Seite „Freunde“ oder drück bei der Instanz auf **Update holen**. Du siehst, welche Mods neu sind, welche aktualisiert und welche herausgenommen wurden, mit der Notiz des Besitzers, falls er eine geschrieben hat.
 
-![Das Fenster für ein Paket-Update. Es sagt, wer welche Version veröffentlicht hat, listet zwei hinzugefügte und zwei aktualisierte Mods und hat die Schaltflächen „Nicht jetzt“ und „Jetzt aktualisieren“.](p-update)
+![Das Fenster für ein Pack-Update. Es sagt, wer welche Version veröffentlicht hat, listet zwei hinzugefügte und zwei aktualisierte Mods und hat die Schaltflächen „Nicht jetzt“ und „Jetzt aktualisieren“.](p-update)
 
 - **Jetzt aktualisieren** übernimmt es.
 - **Nicht jetzt** schließt das Fenster. Das Update kommt beim nächsten Spielen.
@@ -36,4 +36,4 @@ Wenn der Besitzer manche Mods als optional markiert hat, kannst du sie im Tab �
 
 ## Verlassen
 
-Öffne die Instanz, drück auf **Geteilt**, dann auf **Paket verlassen**. Die Instanz bleibt als ganz normale Instanz in deiner Bibliothek und wird nicht mehr aktualisiert.
+Öffne die Instanz, drück auf **Geteilt**, dann auf **Pack verlassen**. Die Instanz bleibt als ganz normale Instanz in deiner Bibliothek und wird nicht mehr aktualisiert.

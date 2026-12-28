@@ -7,7 +7,7 @@ keywords: FPS, Lag, ruckelt, langsam, Ruckler, Leistung, Performance, optimieren
 ---
 Der **Laufzeit-Boost** ist ein Schalter, der aus ist, bis du ihn einschaltest. Ist er an, richtet Portal bei jedem Start des Spiels ein paar Dinge ein und misst, wie lange der Start dauert. Im Log heißt er Portal Runtime.
 
-Portal verspricht keine Zahl. Wie viel er bringt, hängt von deinem PC und vom Paket ab, also probier ihn an einer Instanz aus und urteile selbst.
+Portal verspricht keine Zahl. Wie viel er bringt, hängt von deinem PC und vom Pack ab, also probier ihn an einer Instanz aus und urteile selbst.
 
 ## Einschalten
 
@@ -32,11 +32,11 @@ Ist der Schalter an, bekommt jeder Start dieser Instanz Folgendes.
 ## Zu den Mods, die er hinzufügt
 
 - Sie liegen in Portals eigenem Ordner, nicht im Ordner `mods` der Instanz, also werden die eigenen Dateien der Instanz nicht verändert.
-- Ein Mod, den die Instanz schon hat, wird nicht doppelt hinzugefügt, und ein Mod, der sich mit einem deiner Mods beißt, wird übersprungen.
+- Eine Mod, den die Instanz schon hat, wird nicht doppelt hinzugefügt, und eine Mod, der sich mit einem deiner Mods beißt, wird übersprungen.
 - Eine einfache Instanz ohne Mod-Loader bekommt keine.
 - Für einen Loader oder eine Version, bei denen Portal keinen geprüften Weg hat, Mods von außerhalb des Ordners `mods` zu übergeben, werden keine hinzugefügt, und das Log sagt das.
 
-Der Tab **Logs** listet alles, was der Boost bei einem Start getan hat, in Zeilen, die mit „Portal Runtime“ beginnen: die Java-Argumente, die er gewählt hat, die Einstellung der Grafikkarte und jeden Mod, den er übergeben hat.
+Der Tab **Logs** listet alles, was der Boost bei einem Start getan hat, in Zeilen, die mit „Portal Runtime“ beginnen: die Java-Argumente, die er gewählt hat, die Einstellung der Grafikkarte und jede Mod, den er übergeben hat.
 
 ## Nichts davon kann das Spiel aufhalten
 
@@ -44,7 +44,7 @@ Schlägt ein Schritt fehl, etwa weil Modrinth nicht antwortet, überspringt Port
 
 ## Wenn etwas schiefgeht
 
-Schalte den Schalter aus und starte das Spiel noch einmal. Ist das Problem weg, war der Boost ein Teil davon, und das Log des Starts mit eingeschaltetem Boost sagt, was er hinzugefügt hat. Das ist auch das Erste, was du versuchen solltest, wenn ein Mod in einer Instanz mit eingeschaltetem Boost Ärger macht.
+Schalte den Schalter aus und starte das Spiel noch einmal. Ist das Problem weg, war der Boost ein Teil davon, und das Log des Starts mit eingeschaltetem Boost sagt, was er hinzugefügt hat. Das ist auch das Erste, was du versuchen solltest, wenn eine Mod in einer Instanz mit eingeschaltetem Boost Ärger macht.
 
 ## Gleichmäßigere Bildrate
 
@@ -57,4 +57,4 @@ Solange der Laufzeit-Boost an ist, wählt er den Collector selbst, und diese bei
 
 ## Mehr Arbeitsspeicher
 
-Der Arbeitsspeicher ist eine eigene Einstellung und bei einem großen Paket oft die wichtigste. Siehe [Arbeitsspeicher und Java](/help/memory-and-java).
+Der Arbeitsspeicher ist eine eigene Einstellung und bei einem großen Pack oft die wichtigste. Siehe [Arbeitsspeicher und Java](/help/memory-and-java).

@@ -55,7 +55,7 @@ Windows показывает это для каждого файла без по
 
 ## Пишет, что не удалось создать папку данных
 
-Portal хранит ваши экземпляры и настройки в `%APPDATA%\PortalLauncher` и не может продолжить, если не может создать эту папку. В сообщении названа папка, которую он пытался создать. Убедитесь, что вашей учётной записи пользователя разрешено туда записывать.{{#release.dmg}} На Mac эта папка — `~/Library/Application Support/PortalLauncher`.{{/release.dmg}}{{#release.appimage}} На Linux — `~/.local/share/PortalLauncher`.{{/release.appimage}}
+Portal хранит ваши экземпляры и настройки в `%APPDATA%\PortalLauncher` и не может продолжить, если не может создать эту папку. В сообщении названа папка, которую он пытался создать. Убедитесь, что вашего аккаунта пользователя разрешено туда записывать.{{#release.dmg}} На Mac эта папка — `~/Library/Application Support/PortalLauncher`.{{/release.dmg}}{{#release.appimage}} На Linux — `~/.local/share/PortalLauncher`.{{/release.appimage}}
 
 ## У вас 2.0.1 или более ранняя версия, и обновление не проходит
 

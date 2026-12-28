@@ -17,17 +17,17 @@ Portal guarda dos tipos de cosas: el propio launcher y tus datos. Tus datos son 
 | En Linux: tus datos | `~/.local/share/PortalLauncher` |
 {{/release.appimage}}| Tus instancias | La carpeta `instances`, dentro de tus datos |
 
-En Windows, pega una ruta en la barra de direcciones del Explorador de archivos para abrirla.{{#release.dmg}} En un Mac, pulsa **Mayúsculas Comando G** en el Finder y pégala.{{/release.dmg}} **Abrir carpeta**, en el menú de una instancia, te lleva directamente a esa instancia.
+En Windows, pega una ruta en la barra de direcciones del Explorador de archivos para abrirla.{{#release.dmg}} En un Mac, presiona **Mayúsculas Comando G** en el Finder y pégala.{{/release.dmg}} **Abrir carpeta**, en el menú de una instancia, te lleva directamente a esa instancia.
 
 ## Guardar instancias en otra unidad
 
 Las instancias son lo que más ocupa, y Portal puede leerlas desde más de un sitio.
 
 1. Abre **Ajustes** y luego **Carpetas**.
-2. Junto a **Carpetas de instancias**, pulsa **Añadir carpeta** y elige una carpeta en la otra unidad.
+2. Junto a **Carpetas de instancias**, presiona **Agregar carpeta** y elige una carpeta en la otra unidad.
 3. En la carpeta nueva, elige **Hacer predeterminada**. A partir de ahora, las instancias nuevas van ahí.
 
-Las instancias que ya estén en una carpeta que añadas aparecen en tu biblioteca.
+Las instancias que ya estén en una carpeta que agregues aparecen en tu biblioteca.
 
 ## Mover una instancia que ya tienes
 
@@ -56,7 +56,7 @@ La misma página decide dónde van algunas cosas más:
 | Carpeta | Qué hay dentro |
 |---|---|
 | **Carpeta de mods** | Un lugar compartido para archivos de mods. Portal busca aquí cuando un mod [hay que descargarlo a mano](/help/download-by-hand). |
-| **Carpeta de iconos** | Los iconos de instancia que añades tú. |
+| **Carpeta de iconos** | Los iconos de instancia que agregas tú. |
 | **Carpeta de Java** | Las versiones de Java que descarga Portal. |
 | **Carpeta de skins** | Las skins de tu armario. |
 

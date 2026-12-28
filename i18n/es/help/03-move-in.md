@@ -22,11 +22,11 @@ Los mods, mundos, paquetes de recursos, paquetes de shaders, capturas de pantall
 
 ## Más adelante
 
-Puedes volver a importar cuando quieras. Pulsa **Ctrl K**, escribe **importar** y elige **Importar desde otro launcher**. La misma opción está en **Nueva instancia**, en la Biblioteca.
+Puedes volver a importar cuando quieras. Presiona **Ctrl K**, escribe **importar** y elige **Importar desde otro launcher**. La misma opción está en **Nueva instancia**, en la Biblioteca.
 
 ## Si Portal no encuentra tu launcher
 
-Por ejemplo, un MultiMC portátil en otra unidad. En la pantalla de importación, pulsa **Buscar en otra carpeta** y dile a Portal dónde está. Averigua si elegiste la carpeta de datos del launcher, su carpeta de instancias o una sola instancia.
+Por ejemplo, un MultiMC portátil en otra unidad. En la pantalla de importación, presiona **Buscar en otra carpeta** y dile a Portal dónde está. Averigua si elegiste la carpeta de datos del launcher, su carpeta de instancias o una sola instancia.
 
 ## Cuentas de Prism Launcher
 

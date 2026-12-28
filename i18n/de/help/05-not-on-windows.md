@@ -19,16 +19,16 @@ Portal ist aufgebaut auf [Prism Launcher](https://prismlauncher.org), den es fü
 
 {{/os.every}}## Bedrock, Konsolen und Handys
 
-Portal startet Minecraft: Java Edition. Die Bedrock Edition startet es nicht, also das Minecraft auf Konsolen, Handys und Tablets und das, das Minecraft für Windows heißt. Mods und Modpakete von Modrinth und CurseForge sind für die Java Edition gemacht.
+Portal startet Minecraft: Java Edition. Die Bedrock Edition startet es nicht, also das Minecraft auf Konsolen, Handys und Tablets und das, das Minecraft für Windows heißt. Mods und Modpacks von Modrinth und CurseForge sind für die Java Edition gemacht.
 
 Deinem Microsoft-Konto muss die Java Edition gehören. Siehe [Minecraft-Konten](/help/minecraft-accounts).
 
 ## Mit Freunden in anderen Launchern spielen
 
-{{#os.every}}Ein Freund auf jedem System kann auch Portal nutzen. Ein Freund, der einen anderen Launcher nutzt, kann trotzdem dein Paket haben, solange er die Java Edition spielt.{{/os.every}}{{^os.every}}Ein Freund auf einem Mac oder unter Linux kann trotzdem dein Paket haben, solange er die Java Edition spielt.{{/os.every}}
+{{#os.every}}Ein Freund auf jedem System kann auch Portal nutzen. Ein Freund, der einen anderen Launcher nutzt, kann trotzdem dein Pack haben, solange er die Java Edition spielt.{{/os.every}}{{^os.every}}Ein Freund auf einem Mac oder unter Linux kann trotzdem dein Pack haben, solange er die Java Edition spielt.{{/os.every}}
 
-- **Teil es.** Ein Paket, das du aus Portal teilst, nutzt den Dienst Shared Instances von Modrinth, und derselbe Einladungslink öffnet sich in der Modrinth App. Siehe [Ein Paket teilen](/help/share-a-pack).
-- **Schick eine Datei.** Exportier die Instanz als **Modrinth Paket**, eine `.mrpack`-Datei, die Modrinth und andere Launcher öffnen können, oder als **Portal-ZIP**, das Prism Launcher und MultiMC importieren können. Siehe [Ein Paket exportieren und importieren](/help/export-and-import).
+- **Teil es.** Ein Pack, das du aus Portal teilst, nutzt den Dienst Shared Instances von Modrinth, und derselbe Einladungslink öffnet sich in der Modrinth App. Siehe [Ein Pack teilen](/help/share-a-pack).
+- **Schick eine Datei.** Exportier die Instanz als **Modrinth Pack**, eine `.mrpack`-Datei, die Modrinth und andere Launcher öffnen können, oder als **Portal-ZIP**, das Prism Launcher und MultiMC importieren können. Siehe [Ein Pack exportieren und importieren](/help/export-and-import).
 
 Minecraft selbst ist es egal, welcher Launcher es gestartet hat. Freunde in jedem davon können demselben Server beitreten, wenn sie dieselbe Minecraft-Version und dieselben Mods haben.
 

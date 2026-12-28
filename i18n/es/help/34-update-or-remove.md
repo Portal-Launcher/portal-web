@@ -9,7 +9,7 @@ keywords: actualizar, actualización, nueva versión, buscar actualizaciones, ac
 
 Portal busca una versión nueva una vez al día, y te avisa cuando hay una. No se instala nada sin preguntarte. Actualizar reemplaza el launcher y deja tranquilas tus instancias, tus ajustes y tus cuentas.
 
-Para comprobarlo a mano, pulsa **Ctrl K**, escribe **versión más nueva** y elige **Buscar una versión más nueva de Portal**. Se abren los Ajustes, donde pulsas **Comprobar ahora**.
+Para comprobarlo a mano, presiona **Ctrl K**, escribe **versión más nueva** y elige **Buscar una versión más nueva de Portal**. Se abren los Ajustes, donde presionas **Comprobar ahora**.
 
 Cada cuánto busca Portal, y si recibe versiones terminadas o anticipadas, está en **Ajustes**, en **General**. Consulta [Recibir las versiones nuevas antes](/help/beta-channel).
 

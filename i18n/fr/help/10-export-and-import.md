@@ -17,8 +17,8 @@ Une instance peut être enregistrée en un seul fichier, et un fichier de pack p
 | Type | Ce que c’est |
 |---|---|
 | **Zip Portal** | Une copie de toute l’instance en un seul fichier. Portal, Prism Launcher et MultiMC peuvent l’importer. Choisissez-le pour passer à un autre PC ou pour garder une sauvegarde. |
-| **Pack de mods de Modrinth** | Un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir. Les mods de Modrinth sont listés selon leur provenance, et tout le reste est inclus dans le fichier. |
-| **Pack de mods de CurseForge** | Un zip au format de pack de CurseForge. Les mods de CurseForge sont listés selon leur provenance, et tout le reste est inclus dans le fichier. |
+| **Modpack de Modrinth** | Un fichier `.mrpack` que Modrinth et d’autres launchers peuvent ouvrir. Les mods de Modrinth sont listés selon leur provenance, et tout le reste est inclus dans le fichier. |
+| **Modpack de CurseForge** | Un zip au format de pack de CurseForge. Les mods de CurseForge sont listés selon leur provenance, et tout le reste est inclus dans le fichier. |
 
 Pour un pack Modrinth ou CurseForge, vous pouvez remplir un **Nom du pack**, une **Version**, un **Résumé** et un **Auteur**.
 

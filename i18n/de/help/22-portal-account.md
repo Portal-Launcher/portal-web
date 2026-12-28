@@ -51,7 +51,7 @@ Wenn ein Link abgelaufen ist, bietet die Seite stattdessen **Neuen Code holen** 
 
 ## Modrinth
 
-Portal funktioniert ohne Modrinth. Verbinde es im Launcher, wenn du Pakete über Modrinth teilen oder deine Modrinth-Freunde mitbringen willst.
+Portal funktioniert ohne Modrinth. Verbinde es im Launcher, wenn du Packs über Modrinth teilen oder deine Modrinth-Freunde mitbringen willst.
 
 Wenn eins verbunden ist, zeigt die Kontoseite seinen Namen und hat eine Schaltfläche, um die Verbindung zu trennen. Beim Trennen vergisst Portal deine Modrinth-ID und deinen Namen und leert die Liste der Modrinth-Freunde, die noch nicht auf Portal sind. Deine Freunde hier bleiben, und auf Modrinth selbst ändert sich nichts.
 

@@ -11,7 +11,7 @@ Cuando hay actualizaciones esperando, la instancia dice cuántas, en su Resumen 
 
 ## Mira primero
 
-Pulsa **Revisar**. Portal enumera cada actualización con la versión que tienes, la versión que tendrías y lo que su autor dice que cambió. Desmarca lo que todavía no quieras y actualiza el resto. O pulsa **Actualizar todo** para instalarlo todo.
+Presiona **Revisar**. Portal enumera cada actualización con la versión que tienes, la versión que tendrías y lo que su autor dice que cambió. Desmarca lo que todavía no quieras y actualiza el resto. O presiona **Actualizar todo** para instalarlo todo.
 
 ## Fijar u omitir
 
@@ -22,7 +22,7 @@ Las dos están en el menú del mod, en su fila de la pestaña Contenido, como **
 
 ## Deshacer
 
-La pestaña Contenido tiene un **Historial**. Cada mod que se añade, se actualiza o se quita queda escrito ahí. Elige uno y deshazlo: el mod vuelve al archivo que tenía antes.
+La pestaña Contenido tiene un **Historial**. Cada mod que se agrega, se actualiza o se quita queda escrito ahí. Elige uno y deshazlo: el mod vuelve al archivo que tenía antes.
 
 Después de un cierre inesperado, el Resumen también te ofrece las dos formas de deshacer que más probablemente quieras: deshacer la última actualización, y **Volver a los últimos mods que funcionaban**.
 

@@ -13,22 +13,22 @@ Un enlace `portal://` funciona igual: al hacer clic en él en tu navegador, Port
 
 ## Desde una invitación
 
-Si el propietario invitó a tu cuenta de Modrinth, la invitación te espera en la página **Amigos**. Pulsa **Aceptar e instalar**.
+Si el propietario invitó a tu cuenta de Modrinth, la invitación te espera en la página **Amigos**. Presiona **Aceptar e instalar**.
 
 Para cualquiera de las dos cosas tienes que haber iniciado sesión en Modrinth. Eso también está en la página Amigos.
 
 ## Después
 
-Cada vez que pulsas Jugar, Portal comprueba el pack. Si el propietario publicó una actualización, se aplica antes de que empiece el juego, y un mensaje te dice que el pack está al día con el del propietario.
+Cada vez que presionas Jugar, Portal comprueba el pack. Si el propietario publicó una actualización, se aplica antes de que empiece el juego, y un mensaje te dice que el pack está al día con el del propietario.
 
-Para mirarla antes de aceptarla, abre el pack desde la página Amigos, o pulsa **Obtener actualización** en la instancia. Verás qué mods son nuevos, cuáles se actualizaron y cuáles se quitaron, con la nota del propietario si escribió una.
+Para mirarla antes de aceptarla, abre el pack desde la página Amigos, o presiona **Obtener actualización** en la instancia. Verás qué mods son nuevos, cuáles se actualizaron y cuáles se quitaron, con la nota del propietario si escribió una.
 
-![La ventana de una actualización de pack. Dice quién publicó qué versión, enumera dos mods añadidos y dos actualizados, y tiene los botones Ahora no y Actualizar ahora.](p-update)
+![La ventana de una actualización de pack. Dice quién publicó qué versión, enumera dos mods agregados y dos actualizados, y tiene los botones Ahora no y Actualizar ahora.](p-update)
 
 - **Actualizar ahora** la aplica.
 - **Ahora no** cierra la ventana. La actualización llega la próxima vez que juegues.
 
-Si una actualización trae archivos que no vienen de Modrinth, Portal te pregunta antes de añadirlos, porque nadie más los ha revisado. En su lugar, puedes jugar sin la actualización.
+Si una actualización trae archivos que no vienen de Modrinth, Portal te pregunta antes de agregarlos, porque nadie más los ha revisado. En su lugar, puedes jugar sin la actualización.
 
 ## Mods opcionales
 
@@ -36,4 +36,4 @@ Si el propietario marcó algunos mods como opcionales, puedes desactivarlos en l
 
 ## Salir
 
-Abre la instancia, pulsa **Compartido** y luego **Salir del pack**. La instancia se queda en tu biblioteca como una instancia normal, y deja de actualizarse.
+Abre la instancia, presiona **Compartido** y luego **Salir del pack**. La instancia se queda en tu biblioteca como una instancia normal, y deja de actualizarse.

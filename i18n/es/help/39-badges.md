@@ -12,7 +12,7 @@ Las insignias muestran lo que alguien ha hecho. No se pueden comprar ni consegui
 | Insignia | Nombre | Para qué es | Cómo conseguirla |
 | --- | --- | --- | --- |
 | ![Girar la insignia Apoyo desde el principio](badge:early) | Apoyo desde el principio | Está entre los primeros jugadores de Portal. | Únete mientras Portal es nuevo. Cuando termine ese periodo, nadie más podrá conseguirla, y esta página lo dirá. |
-| ![Girar la insignia Creación](badge:creator) | Creación | Hace mods o packs que juegan otras personas. | Ten en Modrinth un mod o un pack con más de 10 000 descargas, y conecta esa cuenta de Modrinth a Portal. Después abre tus insignias y pulsa el botón que hay junto a Creación. |
+| ![Girar la insignia Creación](badge:creator) | Creación | Hace mods o packs que juegan otras personas. | Ten en Modrinth un mod o un pack con más de 10 000 descargas, y conecta esa cuenta de Modrinth a Portal. Después abre tus insignias y presiona el botón que hay junto a Creación. |
 | ![Girar la insignia Navidad](badge:christmas) | Navidad | Abrió Portal el día de Navidad. | Abre Portal el 25 de diciembre, según la hora de Nueva York. Se puede conseguir cada año. |
 
 ## Las da el equipo de Portal
@@ -38,7 +38,7 @@ Si alguien dice que es de Portal y no tiene la insignia del equipo, no le creas.
 
 ## Elegir cuáles se muestran
 
-Abre tu perfil y pulsa **Insignias**. Puedes mostrar cinco, en el orden que quieras, y arrastrarlas para cambiarlo. La insignia del equipo va aparte de esas cinco.
+Abre tu perfil y presiona **Insignias**. Puedes mostrar cinco, en el orden que quieras, y arrastrarlas para cambiarlo. La insignia del equipo va aparte de esas cinco.
 
 La misma ventana enumera todas las insignias que hay, con cómo conseguir cada una. Cuando te dan una nueva, Portal te lo dice a ti y a nadie más. Aparece en tu perfil cuando tú la pones ahí.
 

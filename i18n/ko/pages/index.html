@@ -1,7 +1,7 @@
 source: b38518af
-title: Portal Launcher: 모드 팩을 위한 무료 Minecraft 런처
+title: Portal Launcher: 모드팩을 위한 무료 Minecraft 런처
 ld: home
-description: 광고 없는 무료 Minecraft 런처. Modrinth와 CurseForge에서 모드 팩을 설치하고, 친구 세계에 참가하고, 모두 같은 모드로 플레이하세요.
+description: 광고 없는 무료 Minecraft 런처. Modrinth와 CurseForge에서 모드팩을 설치하고, 친구 세계에 참가하고, 모두 같은 모드로 플레이하세요.
 css: home
 js: home
 body: home
@@ -14,8 +14,8 @@ body: home
 </div>
 <canvas class="step__portal" data-portal aria-hidden="true"></canvas>
 <div class="step__copy" data-copy>
-<h1 class="display"><span class="sr">Portal Launcher. </span>한 걸음,<br>저 너머로.</h1>
-<p class="lead">Portal Launcher는 {{os.names}}용 무료 오픈 소스 Minecraft: Java Edition 런처로, 친구와 모드 팩을 플레이하려고 만들었어요. Modrinth와 CurseForge에서 팩을 설치하세요. 팩을 공유한 사람이 업데이트하면 모두의 팩이 업데이트돼요.</p>
+<h1 class="display"><span class="sr">Portal Launcher. </span>포털<br>속으로.</h1>
+<p class="lead">Portal Launcher는 {{os.names}}용 무료 오픈 소스 Minecraft: Java Edition 런처로, 친구와 모드팩을 플레이하려고 만들었어요. Modrinth와 CurseForge에서 팩을 설치하세요. 팩을 공유한 사람이 업데이트하면 모두의 팩이 업데이트돼요.</p>
 <div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}" data-download{{#release.dmg}} data-mac{{/release.dmg}}{{#release.appimage}} data-linux{{/release.appimage}}>{{icon download}}<span data-label>Windows용 다운로드</span></a><a class="btn btn--lg" href="/download">다른 다운로드</a></div>
 <p class="step__meta">무료 오픈 소스이고, Prism Launcher를 바탕으로 만들었어요.<span class="wide"> {{#os.windowsOnly}}Windows 10과 11, macOS와 Linux는 다시 나올 예정{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}}. 버전 {{release.version}}. <a class="link" href="{{release.setup.url}}" data-download>전체 설치 파일</a>, {{release.setupSize}}.</span></p>
 {{^config.signed}}<p class="step__meta step__warn">처음에는 Windows가 설치 파일에 대해 경고할 수 있어요. <a class="link" href="/help/check-your-download">이유와 확인하는 방법</a></p>{{/config.signed}}
@@ -40,14 +40,14 @@ body: home
 <div class="tour__say" aria-live="polite">
 <p data-say="home" hidden><strong>마지막으로 플레이한 게 맨 앞에 있어요.</strong> 플레이를 누르거나, 하던 세계나 서버로 바로 들어가세요.</p>
 <p data-say="library"><strong>모든 인스턴스를 직접 만든 그룹으로.</strong> 인스턴스마다 모드, 세계, 설정을 따로 가지고 있어서 서로 망가뜨릴 일이 없어요.</p>
-<p data-say="discover" hidden><strong>Modrinth와 CurseForge를 나란히.</strong> 모드, 모드 팩, 리소스 팩, 셰이더를 지금 채우고 있는 인스턴스에 맞는 것만 골라 보여 줘요.</p>
+<p data-say="discover" hidden><strong>Modrinth와 CurseForge를 나란히.</strong> 모드, 모드팩, 리소스 팩, 셰이더를 지금 채우고 있는 인스턴스에 맞는 것만 골라 보여 줘요.</p>
 <p data-say="wardrobe" hidden><strong>내 스킨, 망토, 의상.</strong> 입어 보고, 돌려 보고, 그 위에 그려 본 다음 착용하세요.</p>
 <p data-say="friends" hidden><strong>누가 무엇을 플레이 중인지.</strong> 함께 공유하는 팩이라면 한 번만 눌러 참가하세요.</p>
 </div>
 <div class="tour__view shot arrive" id="tour-view" role="tabpanel" aria-labelledby="t-library">
 <div data-view="library" class="is-on">{{img library sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="라이브러리. 인스턴스가 Adventures와 Building 그룹으로 나뉘어 있어요."}}</div>
 <template data-view="home">{{img home sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="홈. 마지막으로 플레이한 팩이 맨 위에 크게 있어요."}}</template>
-<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="탐색. Modrinth의 모드 팩이 보여요."}}</template>
+<template data-view="discover">{{img discover sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="탐색. Modrinth의 모드팩이 보여요."}}</template>
 <template data-view="wardrobe">{{img wardrobe sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="옷장. 플레이어 모델과 저장된 스킨이 있어요."}}</template>
 <template data-view="friends">{{img friends sizes="(max-width: 700px) 213vw, (max-width: 1360px) 92vw, (max-width: 1799px) 1216px, 1416px" alt="친구. 지금 두 팩을 플레이하고 있어요."}}</template>
 </div>

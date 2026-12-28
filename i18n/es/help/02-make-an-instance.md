@@ -9,18 +9,18 @@ Una instancia es una copia aparte del juego: una versión de Minecraft, un loade
 
 ## Desde cero
 
-1. Pulsa **Nueva instancia** en la Biblioteca y elige **Crear desde cero**, o pulsa **Ctrl N** en cualquier parte.
+1. Presiona **Nueva instancia** en la Biblioteca y elige **Crear desde cero**, o presiona **Ctrl N** en cualquier parte.
 2. Ponle un nombre y elige una versión de Minecraft. Marca **Mostrar snapshots y versiones antiguas** para ver algo más que las versiones estables.
 3. Elige un loader de mods: Fabric, NeoForge, Forge o Quilt. Déjalo en **Vanilla** para tener Minecraft sin mods.
-4. Pulsa **Crear**.
+4. Presiona **Crear**.
 
 ![La ventana Nueva instancia, con un nombre, una versión de Minecraft, un grupo, una fila de loaders de mods que empieza por Vanilla, una cuadrícula de iconos y un botón Crear.](create)
 
-Portal descarga el juego, y el Java adecuado para esa versión, la primera vez que pulsas Jugar.
+Portal descarga el juego, y el Java adecuado para esa versión, la primera vez que presionas Jugar.
 
 ## Desde un modpack
 
-Abre **Descubrir**, busca un modpack en Modrinth o CurseForge y pulsa **Instalar**. Portal crea la instancia y la llena. Puedes seguir explorando mientras se descarga.
+Abre **Descubrir**, busca un modpack en Modrinth o CurseForge y presiona **Instalar**. Portal crea la instancia y la llena. Puedes seguir explorando mientras se descarga.
 
 Si en lugar de eso tienes un pack como archivo o como enlace, consulta [Exportar e importar un pack](/help/export-and-import).
 

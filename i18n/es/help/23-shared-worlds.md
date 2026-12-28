@@ -6,7 +6,7 @@ description: Comparte un mundo con tus amigos para que lo abra quien tenga tiemp
 keywords: mundo compartido, compartir mundo, jugar sin el anfitrión, anfitrión desconectado, pasar el mundo, turnarse, mundo cooperativo, jugar con amigos sin servidor, mundo sin servidor, google drive, quién tiene el mundo, guardados anteriores, alternativa a realms
 needs: shared-worlds
 ---
-Normalmente, un mundo pertenece al PC en el que se creó: si ese jugador no está, nadie puede jugar. De un mundo compartido puede ser anfitrión cualquier amigo al que se lo permitas. Los demás se unen, y todos los que pueden ser anfitriones reciben los cambios.
+Normalmente, un mundo pertenece a la PC en el que se creó: si ese jugador no está, nadie puede jugar. De un mundo compartido puede ser anfitrión cualquier amigo al que se lo permitas. Los demás se unen, y todos los que pueden ser anfitriones reciben los cambios.
 
 Solo uno de ustedes puede tenerlo abierto a la vez, así que nunca hay dos versiones distintas.
 
@@ -14,7 +14,7 @@ Solo uno de ustedes puede tenerlo abierto a la vez, así que nunca hay dos versi
 
 1. Abre la instancia y ve a su pestaña **Mundos**.
 2. Abre el menú del mundo y elige **Compartir mundo**.
-3. Elige qué puede hacer cada amigo y pulsa **Compartir mundo**.
+3. Elige qué puede hacer cada amigo y presiona **Compartir mundo**.
 
 | Opción | Qué puede hacer |
 |---|---|
@@ -40,30 +40,30 @@ Todos necesitan el mismo pack. Si el tuyo es distinto, Portal lo dice antes de q
 Los amigos que pueden ser anfitriones pueden conectar su propio Google Drive. El último guardado se queda allí, así que el siguiente jugador puede obtenerlo aunque no haya nadie más en línea.
 
 1. Abre **Ajustes** y ve a **Cuenta**. Allí está **Conexiones**.
-2. Junto a **Google Drive**, pulsa **Conectar**.
-3. Lee lo que dice, pulsa **Conectar** y termina en tu navegador.
+2. Junto a **Google Drive**, presiona **Conectar**.
+3. Lee lo que dice, presiona **Conectar** y termina en tu navegador.
 
 Nunca necesitas Google Drive para unirte a un mundo.
 
 - **Portal solo ve sus propios archivos.** Tiene su propia carpeta, y no puede ver nada más de tu Drive.
-- **Usa tu almacenamiento.** Un mundo ocupa su tamaño una vez. Después, cada guardado añade lo que cambió. Portal siempre deja 2 GB libres.
+- **Usa tu almacenamiento.** Un mundo ocupa su tamaño una vez. Después, cada guardado agrega lo que cambió. Portal siempre deja 2 GB libres.
 - **Los mundos se cifran** antes de salir de tu PC. Solo pueden abrirlos los amigos que pueden ser anfitriones del mundo. Los servidores de Portal no pueden. Google sí podría, porque la clave también está en tu Drive.
 - **Qué pueden ver tus amigos.** Descargan el mundo de tu Drive, así que pueden ver el nombre, la foto y quizá el correo electrónico de tu cuenta de Google.
 
 Si tu Drive está lleno o la conexión se corta, puedes seguir jugando. En ese caso, tus amigos solo pueden recibir tu último guardado con tu PC encendido, y Portal te avisa.
 
-Para dejar de usarlo, pulsa **Desconectar** en el mismo sitio. Tú eliges si también se eliminan los mundos de tu Drive. Los mundos de tu PC se quedan.
+Para dejar de usarlo, presiona **Desconectar** en el mismo sitio. Tú eliges si también se eliminan los mundos de tu Drive. Los mundos de tu PC se quedan.
 {{/config.googleDrive}}
 
-## Si el PC de alguien se desconecta
+## Si la PC de alguien se desconecta
 
-Si un PC se queda sin luz mientras el mundo está abierto en él, el último guardado sigue en ese PC. Los demás lo ven y pueden esperarlo.
+Si una PC se queda sin luz mientras el mundo está abierto en él, el último guardado sigue en esa PC. Los demás lo ven y pueden esperarlo.
 
-También pueden continuar sin él. El propietario del mundo puede hacerlo a los dos minutos, y todos los demás a las 24 horas. Lo que se construyó en el otro PC no se pierde: allí se convierte en un mundo aparte. Durante 30 días, el propietario también puede restaurarlo.
+También pueden continuar sin él. El propietario del mundo puede hacerlo a los dos minutos, y todos los demás a las 24 horas. Lo que se construyó en la otra PC no se pierde: allí se convierte en un mundo aparte. Durante 30 días, el propietario también puede restaurarlo.
 
 ## Volver a un guardado anterior
 
-Abre los ajustes del mundo desde su tarjeta. En **Guardados anteriores**, pulsa **Restaurar** junto al que quieras. El mundo vuelve atrás para todos. Los guardados posteriores se quedan por ahora en el PC donde hagas esto, por si cambias de idea.
+Abre los ajustes del mundo desde su tarjeta. En **Guardados anteriores**, presiona **Restaurar** junto al que quieras. El mundo vuelve atrás para todos. Los guardados posteriores se quedan por ahora en la PC donde hagas esto, por si cambias de idea.
 
 ## Quitar a alguien, o dejar de compartir
 
@@ -71,6 +71,6 @@ Abre los ajustes del mundo desde su tarjeta. En **Guardados anteriores**, pulsa 
 - **Dejar de compartir** se aplica a todos. El mundo se queda contigo como un mundo tuyo.
 - **Salir de este mundo** te saca del mundo de otra persona.
 
-Una copia que ya está en el PC de un amigo se queda allí. Portal no puede eliminarla.
+Una copia que ya está en la PC de un amigo se queda allí. Portal no puede eliminarla.
 
 Lo que Portal guarda sobre un mundo compartido está en la [página de privacidad](/privacy#shared-worlds). El mundo en sí nunca se envía a Portal.

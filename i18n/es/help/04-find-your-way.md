@@ -5,7 +5,7 @@ section: Primeros pasos
 description: Una sola búsqueda para instancias, mundos, servidores, mods, ajustes y acciones, y las demás teclas que vale la pena conocer.
 keywords: buscar, búsqueda, paleta de comandos, atajos de teclado, teclas rápidas, hotkeys, teclas, ctrl p, ctrl k, navegación, enlaces, ventana clásica, interfaz antigua
 ---
-Pulsa **Ctrl K** en cualquier parte de Portal y empieza a escribir.{{#release.dmg}} En un Mac, todos los atajos de esta página usan **Comando** donde dice **Ctrl**.{{/release.dmg}} **Ctrl P** abre lo mismo. Busca en tus instancias, mundos, servidores, mods instalados, ajustes, amigos y en todo lo que Portal puede hacer.
+Presiona **Ctrl K** en cualquier parte de Portal y empieza a escribir.{{#release.dmg}} En un Mac, todos los atajos de esta página usan **Comando** donde dice **Ctrl**.{{/release.dmg}} **Ctrl P** abre lo mismo. Busca en tus instancias, mundos, servidores, mods instalados, ajustes, amigos y en todo lo que Portal puede hacer.
 
 ![La ventana de búsqueda, con las instancias recientes, luego las páginas, y luego acciones como Nueva instancia.](p-palette)
 

@@ -33,7 +33,7 @@ Wenn **Freunden zeigen, was ich mache** eingeschaltet ist, sieht ein Freund eins
 - dass du offline bist,
 - dass der Launcher offen ist,
 - dass du spielst, und seit wann, mit dem Namen der Instanz, ihrer Minecraft-Version, ihrem Mod-Loader und der Version des Loaders,
-- wo sich das Paket herunterladen lässt, wenn es von einer Paket-Website wie Modrinth stammt, damit ein Freund dasselbe bekommen kann,
+- wo sich das Pack herunterladen lässt, wenn es von einer Pack-Website wie Modrinth stammt, damit ein Freund dasselbe bekommen kann,
 - ob du eine Welt für Freunde geöffnet hast und ob sie zuerst fragt.
 
 Schalte den Schalter auf deiner Kontoseite unter **Datenschutz** aus, dann sehen Freunde das nicht.

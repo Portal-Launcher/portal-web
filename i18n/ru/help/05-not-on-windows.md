@@ -21,7 +21,7 @@ Portal основан на [Prism Launcher](https://prismlauncher.org), у ко�
 
 Portal запускает Minecraft: Java Edition. Он не запускает Bedrock Edition — это Minecraft на консолях, телефонах и планшетах, а также тот, что называется Minecraft для Windows. Моды и сборки из Modrinth и CurseForge сделаны для Java Edition.
 
-На вашей учётной записи Microsoft должна быть куплена Java Edition. См. [Учётные записи Minecraft](/help/minecraft-accounts).
+На вашем аккаунте Microsoft должна быть куплена Java Edition. См. [Аккаунты Minecraft](/help/minecraft-accounts).
 
 ## Игра с друзьями из других лаунчеров
 

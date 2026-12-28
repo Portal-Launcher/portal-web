@@ -92,7 +92,7 @@
   "home.version": "versión %1",
   "home.updating": "actualizando",
   "home.saidPlay": "Cherry Valley SMP está en marcha. Tu luz está encendida.",
-  "home.saidPush": "La versión 15 ya está publicada. Tus amigos la reciben la próxima vez que pulsen Jugar.",
+  "home.saidPush": "La versión 15 ya está publicada. Tus amigos la reciben la próxima vez que presionen Jugar.",
   "home.saidFix": "YetAnotherConfigLib ya está instalado. El juego vuelve a iniciarse y tu luz se enciende de nuevo.",
   "pal.home": "Inicio",
   "pal.homeAbout": "Qué es Portal",
@@ -134,7 +134,7 @@
   "ld.feature.7": "Actualizaciones de mods que puedes revisar, fijar, omitir y deshacer",
   "ld.feature.8": "Copias de seguridad de los mundos antes de cada inicio, y una lista de servidores con ping",
   "ld.feature.9": "Un armario en 3D para skins, capas y atuendos",
-  "ld.feature.10": "Funciona con mando, en Steam Deck y desde Steam Big Picture",
+  "ld.feature.10": "Funciona con control, en Steam Deck y desde Steam Big Picture",
   "ld.feature.11": "Importa instancias de Prism Launcher, MultiMC, la Modrinth App, CurseForge, GDLauncher, ATLauncher y más",
   "ld.feature.12": "Sin anuncios ni versión de pago",
   "ld.keywords": "launcher de Minecraft, Minecraft launcher, Minecraft: Java Edition, modpacks, jugar modpacks con amigos, modpacks compartidos, Modrinth, CurseForge, Fabric, Forge, NeoForge, Quilt, Prism Launcher"

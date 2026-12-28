@@ -1,11 +1,11 @@
 source: 2eb1ed0f
-title: Ein Paket exportieren und importieren
+title: Ein Pack exportieren und importieren
 seo: Modpack oder Welt auf anderen PC umziehen - Portal Launcher
-section: Mods und Pakete
+section: Mods und Packs
 description: Eine Minecraft-Instanz samt Welten als eine Datei speichern, auf einen anderen PC umziehen und .mrpack, CurseForge-ZIP, Link oder Freigabecode öffnen.
 keywords: exportieren, importieren, mrpack, Modrinth-Paket, Modrinth Pack, CurseForge ZIP, Freigabecode, Share Code, Paketdatei, Instanz sichern, auf anderen PC umziehen, neuer Computer, Modpack verschicken, Modpaket schicken, Link, export, import
 ---
-Eine Instanz lässt sich als einzelne Datei speichern, und aus einer Paketdatei lässt sich wieder eine Instanz machen. Nutz das, um auf einen neuen PC umzuziehen, eine Kopie aufzubewahren oder ein Paket jemandem zu geben, der nicht in deinem [geteilten Paket](/help/share-a-pack) ist.
+Eine Instanz lässt sich als einzelne Datei speichern, und aus einer Packdatei lässt sich wieder eine Instanz machen. Nutz das, um auf einen neuen PC umzuziehen, eine Kopie aufzubewahren oder ein Pack jemandem zu geben, der nicht in deinem [geteilten Pack](/help/share-a-pack) ist.
 
 ## Eine Instanz exportieren
 
@@ -17,10 +17,10 @@ Eine Instanz lässt sich als einzelne Datei speichern, und aus einer Paketdatei 
 | Art | Was es ist |
 |---|---|
 | **Portal-ZIP** | Eine Kopie der ganzen Instanz in einer Datei. Portal, Prism Launcher und MultiMC können sie importieren. Nimm das, um auf einen anderen PC umzuziehen oder eine Sicherung aufzubewahren. |
-| **Modrinth Paket** | Eine `.mrpack`-Datei, die Modrinth und andere Launcher öffnen können. Mods von Modrinth werden mit ihrer Herkunft aufgelistet, und alles andere wird mit eingepackt. |
-| **CurseForge Paket** | Ein ZIP im Paketformat von CurseForge. Mods von CurseForge werden mit ihrer Herkunft aufgelistet, und alles andere wird mit eingepackt. |
+| **Modrinth Pack** | Eine `.mrpack`-Datei, die Modrinth und andere Launcher öffnen können. Mods von Modrinth werden mit ihrer Herkunft aufgelistet, und alles andere wird mit eingepackt. |
+| **CurseForge Pack** | Ein ZIP im Packformat von CurseForge. Mods von CurseForge werden mit ihrer Herkunft aufgelistet, und alles andere wird mit eingepackt. |
 
-Für ein Modrinth- oder CurseForge-Paket kannst du **Paketname**, **Version**, **Zusammenfassung** und **Autor** ausfüllen.
+Für ein Modrinth- oder CurseForge-Pack kannst du **Packname**, **Version**, **Zusammenfassung** und **Autor** ausfüllen.
 
 ## Was hineinkommt
 
@@ -32,9 +32,9 @@ Auf der eigenen Seite der Instanz hat **Außerdem einschließen** drei Kästchen
 
 Logs, Absturzberichte und Caches werden immer weggelassen.
 
-> Eine Paketdatei mit deinen Welten darin kann groß sein, und jeder, dem du sie schickst, bekommt auch deine Welten. Lass **Welten und ihre Sicherungen** leer, wenn du nur die Mods weitergeben willst.
+> Eine Packdatei mit deinen Welten darin kann groß sein, und jeder, dem du sie schickst, bekommt auch deine Welten. Lass **Welten und ihre Sicherungen** leer, wenn du nur die Mods weitergeben willst.
 
-## Eine Paketdatei importieren
+## Eine Packdatei importieren
 
 1. Drück in der Bibliothek auf **Neue Instanz** oder auf **Strg N**.
 2. Öffne **Erweitert**.
@@ -48,7 +48,7 @@ Du kannst die Datei auch irgendwo auf das Fenster von Portal ziehen.
 An derselben Stelle steht im Feld unter der Dateischaltfläche **Oder füge einen Link oder einen CurseForge-Freigabecode ein**. Es nimmt:
 
 - einen Link zu einer `.mrpack`- oder `.zip`-Datei,
-- die Adresse der Seite eines Pakets auf Modrinth oder CurseForge,
+- die Adresse der Seite eines Packs auf Modrinth oder CurseForge,
 - einen Freigabecode aus der CurseForge-App.
 
 Eins davon irgendwo in Portal einzufügen, funktioniert genauso.
