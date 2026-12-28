@@ -5,16 +5,16 @@ section: Mods et packs
 description: Certains mods CurseForge ne peuvent pas être téléchargés par un launcher. Portal vous demande de les récupérer dans votre navigateur et les prend ensuite là où ils sont.
 keywords: curseforge, mods bloqués, téléchargement tiers désactivé, third party downloads disabled, téléchargement manuel, télécharger à la main, navigateur, dossier téléchargements, modpack bloqué, en attente du téléchargement
 ---
-Sur CurseForge, certains auteurs n’autorisent pas les autres launchers à télécharger leurs mods. C’est le choix de l’auteur, et Portal ne peut pas le contourner. Quand un mod ou un pack de mods a besoin de l’un de ces fichiers, Portal ouvre une fenêtre qui affiche **Télécharger 3 fichiers à la main**, avec le nombre qui convient, et attend pendant que vous les récupérez dans votre navigateur.
+Sur CurseForge, certains auteurs n’autorisent pas les autres launchers à télécharger leurs mods. C’est le choix de l’auteur, et Portal ne peut pas le contourner. Quand un mod ou un modpack a besoin de l’un de ces fichiers, Portal ouvre une fenêtre qui affiche **Télécharger 3 fichiers à la main**, avec le nombre qui convient, et attend pendant que vous les récupérez dans votre navigateur.
 
 ## Que faire
 
-1. Pour chaque fichier de la liste, appuyez sur **Ouvrir la page de téléchargement**. La page du mod s’ouvre dans votre navigateur.
+1. Pour chaque fichier de la liste, cliquez sur **Ouvrir la page de téléchargement**. La page du mod s’ouvre dans votre navigateur.
 2. Téléchargez-y le fichier. Laissez-le là où votre navigateur le met.
 3. Revenez dans Portal. L’étiquette du fichier passe de **En attente du téléchargement** à **Trouvé dans Téléchargements**.
 4. Quand tous les fichiers requis sont trouvés, l’installation continue automatiquement.
 
-Portal surveille votre dossier Téléchargements tout du long : vous n’avez rien à déplacer ni à renommer. Si un fichier n’apparaît pas, appuyez sur **Vérifier maintenant**.
+Portal surveille votre dossier Téléchargements tout du long : vous n’avez rien à déplacer ni à renommer. Si un fichier n’apparaît pas, cliquez sur **Vérifier maintenant**.
 
 ## Requis et optionnels
 

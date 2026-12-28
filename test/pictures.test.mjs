@@ -1,5 +1,6 @@
 // The pictures of the launcher: every language has its own, at the sizes src/images.json says, and a page shows the
 // ones in its language. `npm run pictures` takes them all again.
+// A new language shows the English ones until its own are taken: it waits in WAITING, and comes out of it once it has them.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -16,9 +17,17 @@ const root = fileURLToPath(new URL("..", import.meta.url)),
   at = (l) => (l.path ? l.code + "/" : ""),
   built = existsSync(join(dist, "index.html"));
 
+const WAITING = ["ms", "fil"],
+  shows = (l) => (WAITING.includes(l.code) ? "" : at(l));
+
 test("every language has every picture of the launcher (npm run pictures -- <code> takes them)", () => {
   for (const l of langs) {
     const missing = NAMES.filter((n) => !sizes[at(l) + n]);
+    if (WAITING.includes(l.code)) {
+      // all of them or none: a page never mixes two languages, and a language that has its own is not left waiting
+      assert.equal(missing.length, NAMES.length, `${l.code} has pictures now: take it out of WAITING in this test`);
+      continue;
+    }
     assert.deepEqual(missing, [], `${l.code} has no ${missing.slice(0, 5).join(", ")}`);
   }
 });
@@ -37,7 +46,7 @@ test("every size in images.json is a file, as wide as it says, and no file is le
     }
     files.add(name + ".webp");
   }
-  for (const folder of ["", ...langs.filter((l) => l.path).map(at)])
+  for (const folder of ["", ...langs.filter((l) => l.path && existsSync(join(img, l.code))).map(at)])
     for (const f of readdirSync(join(img, folder)))
       if (!statSync(join(img, folder, f)).isDirectory() && !f.startsWith("valley-first"))
         assert.ok(files.has(folder + f), `${folder + f} is in no list`);
@@ -60,7 +69,7 @@ test("a page shows the pictures in its own language", { skip: built ? false : "n
     for (const [, file] of html.matchAll(/\/img\/([\w/-]+)\.(?:avif|webp)/g)) {
       const [, folder, its] = file.match(/^(\w+\/)?(.+?)(?:-\d+)?$/);
       if (!names.has(its)) continue;
-      assert.equal(folder ?? "", at(l), `${name} shows ${file}`);
+      assert.equal(folder ?? "", shows(l), `${name} shows ${file}`);
       assert.ok(
         ["avif", "webp"].some((e) => existsSync(join(dist, "img", `${file}.${e}`))),
         `${name}: ${file} was not copied`,

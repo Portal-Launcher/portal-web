@@ -1,5 +1,5 @@
 source: 8e32085d
-title: {{#os.every}}Mac, Linux e outros sistemas{{/os.every}}{{^os.every}}Sem Windows{{/os.every}}
+title: {{#os.every}}Mac, Linux e outros sistemas{{/os.every}}{{^os.every}}Fora do Windows{{/os.every}}
 seo: Portal Launcher no Mac, no Linux, no Bedrock e em consoles
 section: Comece por aqui
 description: Em quais computadores o Portal roda, o que isso significa para o Bedrock, consoles e celulares, e como jogar com amigos que usam outros launchers.
@@ -25,11 +25,11 @@ Sua conta Microsoft precisa ter a Java Edition. Veja [Contas do Minecraft](/help
 
 ## Jogar com amigos que usam outros launchers
 
-{{#os.every}}Um amigo em qualquer sistema também pode usar o Portal. Um amigo que usa outro launcher ainda pode ter o seu pack, desde que jogue a Java Edition.{{/os.every}}{{^os.every}}Um amigo num Mac ou no Linux ainda pode ter o seu pack, desde que jogue a Java Edition.{{/os.every}}
+{{#os.every}}Seus amigos podem usar o Portal em qualquer um desses sistemas. E quem usa outro launcher também consegue receber o seu pack, desde que jogue a Java Edition.{{/os.every}}{{^os.every}}Um amigo que usa Mac ou Linux também consegue receber o seu pack, desde que jogue a Java Edition.{{/os.every}}
 
 - **Compartilhe.** Um pack que você compartilha pelo Portal usa o serviço Shared Instances do Modrinth, e o mesmo link de convite abre no Modrinth App. Veja [Compartilhar um pack](/help/share-a-pack).
-- **Mande um arquivo.** Exporte a instância como **Pacote do Modrinth**, um arquivo `.mrpack` que o Modrinth e outros launchers conseguem abrir, ou como **Zip do Portal**, que o Prism Launcher e o MultiMC conseguem importar. Veja [Exportar e importar um pack](/help/export-and-import).
+- **Mande um arquivo.** Exporte a instância como **Pack do Modrinth**, um arquivo `.mrpack` que o Modrinth e outros launchers conseguem abrir, ou como **Zip do Portal**, que o Prism Launcher e o MultiMC conseguem importar. Veja [Exportar e importar um pack](/help/export-and-import).
 
-O Minecraft em si não liga para qual launcher o abriu. Amigos em qualquer um deles podem entrar no mesmo servidor, quando rodam a mesma versão do Minecraft e os mesmos mods.
+Para o Minecraft, tanto faz qual launcher abriu o jogo. Amigos em launchers diferentes podem entrar no mesmo servidor, desde que usem a mesma versão do Minecraft e os mesmos mods.
 
 Tem um Steam Deck? [Prepare o Minecraft com mods nele](/minecraft-steam-deck-controller), com controle e pela Steam.

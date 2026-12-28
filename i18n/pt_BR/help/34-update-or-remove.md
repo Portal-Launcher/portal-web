@@ -9,15 +9,15 @@ keywords: atualizar, atualização, nova versão, verificar atualizações, atua
 
 O Portal verifica se há uma versão nova uma vez por dia, e avisa quando há. Nada é instalado sem perguntar a você. Atualizar substitui o launcher e não mexe nas suas instâncias, configurações e contas.
 
-Para verificar à mão, aperte **Ctrl K**, digite **verificar** e escolha **Verificar se há um Portal mais novo**. Isso abre as Configurações, onde você aperta **Verificar agora**.
+Para verificar manualmente, aperte **Ctrl K**, digite **verificar** e escolha **Verificar se há uma versão mais nova do Portal**. Isso abre as Configurações, onde você clica em **Verificar agora**.
 
-Com que frequência o Portal procura, e se ele recebe versões finalizadas ou antecipadas, fica em **Configurações**, em **Geral**. Veja [Receber as versões novas antes](/help/beta-channel).
+Com que frequência o Portal procura, e se ele recebe versões estáveis ou antecipadas, você escolhe em **Configurações**, em **Geral**. Veja [Receber as versões novas antes](/help/beta-channel).
 
 {{#release.dmg}}**No Mac,** o Portal avisa quando sai uma versão nova, e **Verificar atualizações**, em **Configurações**, em **Geral**, baixa a imagem de disco dela. Abra e arraste o Portal Launcher para **Aplicativos** de novo, e escolha **Substituir**. Suas instâncias ficam onde estão.
 
 {{/release.dmg}}{{#release.appimage}}**No Linux,** o AppImage se atualiza sozinho: o Portal baixa só as partes da versão nova que mudaram, para dentro do mesmo arquivo.
 
-{{/release.appimage}}> **A partir da 2.0.1 ou anterior,** o atualizador embutido não consegue instalar a 2.0.2 ou mais nova. [Baixe o instalador]({{release.setup.url}}) e execute uma vez. Veja [Instalar o Portal](/help/install).
+{{/release.appimage}}> **Na 2.0.1 ou anterior,** o atualizador embutido não consegue instalar a 2.0.2 ou mais nova. [Baixe o instalador]({{release.setup.url}}) e execute uma vez. Veja [Instalar o Portal](/help/install).
 
 ## Remover
 

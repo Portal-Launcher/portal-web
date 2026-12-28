@@ -12,8 +12,8 @@ css: pages
 </div>
 <div class="wrap letters"><div class="legal letter">
 <h2>Warum es ihn gibt</h2>
-<p>Ein Modpaket mit Freunden zu spielen hieß früher, ZIP-Dateien herumzuschicken, oder dass alle von Hand aktualisieren und hoffen, dass die Versionen passen. Der halbe Abend ging dafür drauf, in dieselbe Welt zu kommen.</p>
-<p>Damit hat Portal angefangen. Eine Person ändert das Paket, und alle anderen haben die Änderung, wenn sie das nächste Mal „Spielen“ drücken. <a class="link" href="/play-modpacks-with-friends">So funktionieren geteilte Pakete</a></p>
+<p>Wer ein Modpack mit Freunden spielen wollte, musste früher ZIP-Dateien herumschicken, oder alle aktualisierten von Hand und hofften, dass die Versionen passten. Der halbe Abend ging dafür drauf, in dieselbe Welt zu kommen.</p>
+<p>Damit hat Portal angefangen. Eine Person ändert das Pack, und alle anderen haben die Änderung, wenn sie das nächste Mal „Spielen“ drücken. <a class="link" href="/play-modpacks-with-friends">So funktionieren geteilte Packs</a></p>
 <p>Der Rest ist aus derselben Idee entstanden: Der Launcher soll den mühsamen Teil übernehmen. {{#accounts}}Deine Freunde können ohne Server deiner Welt beitreten. {{/accounts}}Stürzt das Spiel ab, bekommst du einen Grund und eine Schaltfläche. Geht ein Mod-Update schief, kannst du es rückgängig machen. <a class="link" href="/features">Alles, was Portal kann</a></p>
 
 <h2>Wer ihn macht</h2>
@@ -21,7 +21,7 @@ css: pages
 <p>Portal ist ein persönliches Projekt. Es hat keine Werbung, keine Bezahlversion und nichts zu kaufen. Der Code ist öffentlich unter GPL-3.0, du kannst also selbst nachsehen, was es tut. <a class="link" href="https://github.com/{{config.repo}}">Lies den Quellcode</a></p>
 
 <h2>Worauf er aufbaut</h2>
-<p>Portal baut auf <a class="link" href="https://prismlauncher.org">Prism Launcher</a> auf, der von PolyMC und MultiMC abstammt. Unter allem hier stecken Jahre sorgfältiger Arbeit dieser Projekte. Portal ist von ihnen unabhängig und wird vom Projekt Prism Launcher weder unterstützt noch ist es mit ihm verbunden. <a class="link" href="/credits">Mitwirkende und Lizenzen</a></p>
+<p>Portal baut auf <a class="link" href="https://prismlauncher.org">Prism Launcher</a> auf, der von PolyMC und MultiMC abstammt. Unter allem hier stecken Jahre sorgfältiger Arbeit dieser Projekte. Portal ist von ihnen unabhängig: Es gehört nicht zum Prism-Launcher-Projekt und wird von ihm weder unterstützt noch empfohlen. <a class="link" href="/credits">Mitwirkende und Lizenzen</a></p>
 
 <h2 id="contact">Wie du mich erreichst</h2>
 <ul>
@@ -34,8 +34,8 @@ css: pages
 
 <h2 id="signing">Codesignierung</h2>
 {{#config.signPath}}<p>Kostenlose Codesignierung bereitgestellt von <a class="link" href="https://about.signpath.io">SignPath.io</a>, Zertifikat von der <a class="link" href="https://signpath.org">SignPath Foundation</a>. Welche Dateien signiert sind, wie eine Version gebaut wird und wie ich jede genehmige, steht in der <a class="link" href="/code-signing">Richtlinie zur Codesignierung</a>.</p>{{/config.signPath}}
-{{^config.signed}}<p>Die Versionen sind noch nicht signiert, deshalb fragt Windows SmartScreen nach, bevor es den Installer ausführt. Was du heute schon prüfen kannst, sagt mehr als ein Name: Jede Version seit 1.0.6 wird öffentlich von GitHub Actions aus einem Commit gebaut, den du lesen kannst, und jeder vollständige Download trägt einen signierten Nachweis darüber, eine sogenannte Build-Provenance-Attestierung. Für den kleinen Installer steht stattdessen eine Prüfsumme auf der <a class="link" href="/download">Download-Seite</a>. <a class="link" href="/help/check-your-download">Deinen Download prüfen</a></p>{{/config.signed}}
-{{#config.signed}}<p>Jede Version seit 1.0.6 wird außerdem öffentlich von GitHub Actions aus einem Commit gebaut, den du lesen kannst, und jeder vollständige Download trägt einen signierten Nachweis darüber, eine sogenannte Build-Provenance-Attestierung. Für den kleinen Installer steht stattdessen eine Prüfsumme auf der <a class="link" href="/download">Download-Seite</a>. <a class="link" href="/help/check-your-download">Deinen Download prüfen</a></p>{{/config.signed}}
+{{^config.signed}}<p>Die Versionen sind noch nicht signiert, deshalb fragt Windows SmartScreen nach, bevor es den Installer ausführt. Was du heute schon prüfen kannst, sagt mehr als ein Name: Jede Version seit 1.0.6 wird öffentlich von GitHub Actions aus einem Commit gebaut, den du lesen kannst, und jeder vollständige Download trägt einen signierten Nachweis darüber, eine sogenannte Build-Provenance-Attestierung. Für den kleinen Installer steht stattdessen eine Prüfsumme auf der <a class="link" href="/download">Downloadseite</a>. <a class="link" href="/help/check-your-download">Deinen Download prüfen</a></p>{{/config.signed}}
+{{#config.signed}}<p>Jede Version seit 1.0.6 wird außerdem öffentlich von GitHub Actions aus einem Commit gebaut, den du lesen kannst, und jeder vollständige Download trägt einen signierten Nachweis darüber, eine sogenannte Build-Provenance-Attestierung. Für den kleinen Installer steht stattdessen eine Prüfsumme auf der <a class="link" href="/download">Downloadseite</a>. <a class="link" href="/help/check-your-download">Deinen Download prüfen</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="Portal in Kürze">
 <dl>

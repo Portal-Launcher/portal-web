@@ -5,7 +5,7 @@ section: С чего начать
 description: На каких компьютерах работает Portal, что это значит для Bedrock, консолей и телефонов и как играть с друзьями, у которых другие лаунчеры.
 keywords: mac, macos, apple, linux, steam deck, chromebook, хромбук, android, ios, телефон, bedrock, бедрок, консоль, xbox, playstation, switch, windows 10 edition, другие платформы, майнкрафт на mac, майнкрафт на linux
 ---
-{{#os.every}}Portal Launcher работает на Windows 10 и 11, на macOS 13 и новее (Mac с Apple silicon и Intel) и на Linux — в виде AppImage для 64-битных компьютеров x86 и Steam Deck. На всех трёх системах это один и тот же лаунчер. [Скачайте его](/download) или посмотрите статью [Установка Portal](/help/install) для каждой системы.
+{{#os.every}}Portal Launcher работает на Windows 10 и 11, на macOS 13 и новее (Mac с Apple silicon и Intel) и на Linux — в виде AppImage для 64-битных компьютеров x86 и Steam Deck. На всех трёх системах это один и тот же лаунчер. [Скачайте его](/download) или посмотрите статью [Установить Portal](/help/install) для каждой системы.
 
 ## Хромбуки и ARM
 
@@ -19,15 +19,15 @@ Portal основан на [Prism Launcher](https://prismlauncher.org), у ко�
 
 {{/os.every}}## Bedrock, консоли и телефоны
 
-Portal запускает Minecraft: Java Edition. Он не запускает Bedrock Edition — это Minecraft на консолях, телефонах и планшетах, а также тот, что называется Minecraft для Windows. Моды и сборки из Modrinth и CurseForge сделаны для Java Edition.
+Portal запускает Minecraft: Java Edition. Он не запускает Bedrock Edition — это Minecraft на консолях, телефонах и планшетах, а также тот, что называется Minecraft для Windows. Моды и сборки с Modrinth и CurseForge сделаны для Java Edition.
 
-На вашей учётной записи Microsoft должна быть куплена Java Edition. См. [Учётные записи Minecraft](/help/minecraft-accounts).
+На вашем аккаунте Microsoft должна быть куплена Java Edition. См. [Аккаунты Minecraft](/help/minecraft-accounts).
 
 ## Игра с друзьями из других лаунчеров
 
 {{#os.every}}Друг на любой системе тоже может пользоваться Portal. А друг с другим лаунчером всё равно может получить вашу сборку, если он играет в Java Edition.{{/os.every}}{{^os.every}}Друг на Mac или Linux всё равно может получить вашу сборку, если он играет в Java Edition.{{/os.every}}
 
-- **Поделитесь ею.** Сборка, которой вы делитесь из Portal, использует сервис общих экземпляров Modrinth (Shared Instances), и та же ссылка-приглашение открывается в Modrinth App. См. [Поделиться сборкой](/help/share-a-pack).
+- **Поделитесь сборкой.** Сборки из Portal раздаются через сервис общих экземпляров Modrinth (Shared Instances), и та же ссылка-приглашение открывается в Modrinth App. См. [Поделиться сборкой](/help/share-a-pack).
 - **Отправьте файл.** Экспортируйте экземпляр как **Сборка Modrinth** — файл `.mrpack`, который открывают Modrinth и другие лаунчеры, — или как **Архив Portal**, который могут импортировать Prism Launcher и MultiMC. См. [Экспорт и импорт сборки](/help/export-and-import).
 
 Самому Minecraft всё равно, какой лаунчер его запустил. Друзья из любого из них могут зайти на один и тот же сервер, если у них одна и та же версия Minecraft и одни и те же моды.

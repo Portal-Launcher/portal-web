@@ -9,8 +9,8 @@ description: CurseForgeアプリなしでCurseForgeのModパックをインス�
 lead: CurseForgeのModパックは、CurseForgeアプリがなくてもインストールして遊べます。Portal Launcherは、CurseForgeとModrinthからインストールできる、広告のない無料・オープンソースのランチャーです。今あるプロファイルも、ワールドごとコピーできます。
 group: switch
 order: 1
-card: CurseForgeアプリなしでCurseForgeのパックを
-say: パックとワールドはそのまま、広告をなくして、Modrinthも加えます。
+card: CurseForgeアプリなしでCurseForgeのパックを遊ぶ
+say: パックとワールドはそのまま、広告なしで、Modrinthも使えます。
 pic: c-install
 picalt: Portalの「探す」ページのModパック。それぞれに「インストール」ボタンがあります。
 shot: c-install
@@ -26,8 +26,8 @@ next: install-minecraft-modpacks minecraft-launcher-without-ads best-minecraft-l
 <tbody>
 <tr><th scope="row">広告</th><td>なし</td><td>あり（Premiumに課金しない場合）</td></tr>
 <tr><th scope="row">インストール元</th><td>CurseForgeとModrinth</td><td>CurseForge</td></tr>
-<tr><th scope="row">フレンドと遊ぶ</th><td>共有パックが全員で同じに保たれる</td><td>コードかファイルでコピーを送る</td></tr>
-<tr><th scope="row">クラッシュの後</th><td>理由と、直すためのボタン</td><td>公式サイトに説明なし</td></tr>
+<tr><th scope="row">フレンドと遊ぶ</th><td>共有パックの内容が全員いつも同じ</td><td>コードかファイルでコピーを送る</td></tr>
+<tr><th scope="row">クラッシュの後</th><td>原因と、直すためのボタンを表示</td><td>公式サイトに説明なし</td></tr>
 <tr><th scope="row">ソースコード</th><td>公開、GPL-3.0</td><td>非公開</td></tr>
 <tr><th scope="row">ほかのゲーム</th><td>非対応、Minecraft: Java Editionのみ</td><td>対応</td></tr>
 <tr><th scope="row">対応OS</th><td>{{os.names}}</td><td>Windows、macOS、Linux</td></tr>
@@ -38,23 +38,23 @@ next: install-minecraft-modpacks minecraft-launcher-without-ads best-minecraft-l
 <h2 id="move">CurseForgeのプロファイルを移す</h2>
 <ol class="steps">
 <li><strong>Portalをダウンロードして開く</strong>初めて起動したとき、CurseForgeアプリを含むほかのランチャーを探します。</li>
-<li><strong>プロファイルを選ぶ</strong>それぞれがModローダーと一緒に一覧に並びます。</li>
-<li><strong>「インポート」を押す</strong>Mod、ワールド、リソースパック、スクリーンショット、ゲームの設定がコピーされます。CurseForgeアプリのものはそのまま残るので、気が変わっても何も失いません。</li>
+<li><strong>プロファイルを選ぶ</strong>それぞれのModローダーと一緒に一覧に並びます。</li>
+<li><strong>「インポート」を押す</strong>Mod、ワールド、リソースパック、スクリーンショット、ゲームの設定がコピーされます。CurseForgeアプリのものはそのまま残るので、気が変わっても元に戻れます。</li>
 </ol>
-<figure class="fig"><div class="shot">{{img c-move sizes="(max-width: 1100px) 92vw, 900px" alt="Portalのインポート画面。ほかのランチャーで見つかった12個の起動構成が、すべて選ばれています。"}}</div><figcaption>Portalがこのパソコンで見つけたものすべて。あとはコピーするだけです。</figcaption></figure>
+<figure class="fig"><div class="shot">{{img c-move sizes="(max-width: 1100px) 92vw, 900px" alt="Portalのインポート画面。ほかのランチャーで見つかった12個の起動構成が、すべて選ばれています。"}}</div><figcaption>このパソコンで見つかった起動構成の一覧。あとはコピーするだけです。</figcaption></figure>
 <p>CurseForgeのフォルダーを別の場所に移してある場合は、<strong>別のフォルダーを探す</strong>を押します。<a class="link" href="/help/move-in">引っ越しについて詳しく</a></p>
 
 <h2>PortalでCurseForgeのModパックをインストールする</h2>
-<p>「探す」を開き、パックを見つけて「インストール」を押します。Forge、NeoForge、Fabric、Quiltと、合ったJavaはPortalが用意します。作者が新しいバージョンを公開すると、Portalが知らせ、パックをひとまとめにアップデートします。CurseForgeアプリの共有コードも使えます。Portalのどこにでも貼り付けてください。</p>
+<p>「探す」を開き、パックを見つけて「インストール」を押します。Forge、NeoForge、Fabric、Quiltと、合ったJavaはPortalが用意します。作者が新しいバージョンを公開すると、Portalが知らせ、パックをひとまとめにアップデートします。CurseForgeアプリの共有コードも、Portalのどの画面でも貼り付けるだけで使えます。</p>
 
 <h2>CurseForgeのModは全部使える？</h2>
-<p>はい。ただし、いくつかはひと手間かかります。作者によっては、CurseForge自体からのダウンロードしか許可していません。その場合、Portalはファイルのページを開き、ブラウザーでダウンロードするのを待って、そこからファイルを拾い上げます。<a class="link" href="/help/download-by-hand">そのしくみ</a></p>
+<p>はい。ただし、一部のModはひと手間かかります。作者によっては、CurseForgeからの直接ダウンロードしか許可していないためです。その場合はPortalがファイルのページを開くので、ブラウザーでダウンロードすれば、あとは自動で取り込まれます。<a class="link" href="/help/download-by-hand">手動でダウンロードするとき</a></p>
 
 <h2>よくある質問</h2>
 <h3>Overwolfも広告もないCurseForge用のランチャーはある？</h3>
-<p>Portal LauncherとPrism Launcherは、どちらもOverwolfなし、広告なしでCurseForgeのパックをインストールできます。Portalはさらに、パックをフレンドと同じに保てます。<a class="link" href="/minecraft-launcher-without-ads">広告のないランチャー</a></p>
+<p>Portal LauncherとPrism Launcherは、どちらもOverwolfなし、広告なしでCurseForgeのパックをインストールできます。Portalならさらに、パックの内容をフレンドとそろえておけます。<a class="link" href="/minecraft-launcher-without-ads">広告のないランチャー</a></p>
 <h3>ワールドは消えない？</h3>
-<p>消えません。Portalはプロファイルをワールドごとコピーし、元のものはその場所に残します。</p>
+<p>消えません。プロファイルはワールドごとコピーされ、元のものもそのまま残ります。</p>
 <h3>CurseForgeアプリを使うフレンドと一緒に遊べる？</h3>
 <p>はい、Modがそろっていれば、同じサーバーで遊べます。PortalからパックをCurseForgeのzipとしてエクスポートすれば、フレンドがそれをインポートできます。<a class="link" href="/help/export-and-import">パックをエクスポートする</a></p>
 <h3>CurseForgeアプリを残したほうがいいのはどんなとき？</h3>

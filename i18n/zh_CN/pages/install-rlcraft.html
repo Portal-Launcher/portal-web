@@ -1,0 +1,50 @@
+source: 8b013fdb
+title: 如何安装 RLCraft
+seo: 如何安装 RLCraft，以及它需要的设置
+crumb: guides
+published: 2026-12-28
+ld: faq app
+keywords: rlcraft, rlcraft 整合包, rlcraft 怎么安装, rlcraft 下载, rlcraft 内存, rlcraft 黑屏, rlcraft optifine, rlcraft 高清修复, rlcraft 1.12.2, rlcraft 服务端, rlcraft 联机, 真实生存整合包, 我的世界硬核生存整合包, install rlcraft
+description: 安装 RLCraft，Minecraft 1.12.2、Forge 的硬核生存整合包。需要多少内存，OptiFine 怎么设置才不会黑屏，以及其他要注意的地方。
+lead: RLCraft 是 Minecraft 1.12.2、Forge 上的高难度生存整合包，有口渴和体温，有升级后解锁的技能，还有专门制作的生物和地牢。它用的 Minecraft 版本很老，所以需要旧版 Java，也需要比游戏默认更多的内存。用一款能把这两样都设好的启动器，点几下就能装好。
+group: packs
+order: 6
+card: RLCraft
+say: 硬核生存，Forge 1.12.2，以及它需要的设置。
+go: #settings|需要的设置
+end: 在“发现”里找到 RLCraft，点“安装”。
+next: install-dawncraft fix-minecraft-modpack-crash allocate-more-ram-to-minecraft
+---
+<div class="gd">
+<h2>在 Portal Launcher 里安装 RLCraft</h2>
+<ol class="steps">
+<li><strong>准备好 Portal Launcher</strong><a class="link" href="/download">下载</a>后打开，用拥有 Minecraft: Java Edition 的 Microsoft 账户登录。</li>
+<li><strong>搜索整合包</strong>打开“发现”，输入 RLCraft，选 CurseForge 上 Shivaxi 发布的那个。</li>
+<li><strong>点“安装”</strong>Portal 会装好 Minecraft 1.12.2 和整合包指定的 Forge 版本。开着“让 Portal 管理 Java”时，它还会自动下载 1.12.2 需要的旧版 Java。</li>
+<li><strong>先给它 4 GB，再点“开始游戏”</strong>打开这个实例的“设置”标签页，在“Java 和内存”下面调整“内存”，具体见下一节。</li>
+</ol>
+<p>有些 CurseForge 作者不允许其他启动器下载他们的文件。如果整合包里有这样的文件，Portal 会打开一个窗口，列出它需要的文件，每个文件旁边都有一个按钮，点一下就能打开它的页面。在浏览器里下载好，Portal 会自动从下载文件夹里导入，然后继续安装。<a class="link" href="/help/download-by-hand">详细了解</a></p>
+
+<h2>RLCraft 需要多少内存</h2>
+<p>RLCraft 的页面说 1 GB 不够，要求 3 到 4 GB。在这个实例的“设置”标签页里，把“内存”设为 4 GB。这只会改这一个实例，其他整合包各用各的设置。<a class="link" href="/allocate-more-ram-to-minecraft">Minecraft 需要多少内存</a></p>
+
+<h2 id="settings">RLCraft 需要的设置</h2>
+<p>这些都来自整合包自己的页面，大部分和 OptiFine 有关，而 RLCraft 并不自带 OptiFine。不装 OptiFine，和它有关的几条就都不用管。</p>
+<dl class="points">
+<div><dt>用 1.12.2 最新的 OptiFine</dt><dd>页面提醒，较旧的 E3 版会崩溃。</dd></div>
+<div><dt>关掉“快速渲染”（Fast Render）</dt><dd>在 OptiFine 的设置里。开着它就会黑屏。</dd></div>
+<div><dt>要用光影，就保留内置光影</dt><dd>光影至少选“内置”（internal），不要选“关”。</dd></div>
+<div><dt>不要加 VanillaFix 或 BetterFPS</dt><dd>页面说这两个都不能和 RLCraft 一起用。</dd></div>
+</dl>
+
+<h2>和好友一起玩 RLCraft</h2>
+<p>RLCraft 的页面上有服务端，并说明服务器的设置里需要 <code>enable-command-block=true</code>。整合包的最新版本是 2023 年 6 月的 v2.9.3，版本很少变动，所以好友今天安装，拿到的也都是同一个版本。如果你会改动里面的内容，又想让大家的整合包始终一致，就从 Portal 分享这个实例。<a class="link" href="/play-modpacks-with-friends">如何和好友一起玩整合包</a></p>
+
+<h2>常见问题</h2>
+<h3>RLCraft 为什么只有黑屏？</h3>
+<p>整合包的页面说，原因是 OptiFine 的“快速渲染”，把它关掉就行。如果你没用 OptiFine，就把日志粘贴到<a class="link" href="/fix-minecraft-modpack-crash#read">崩溃日志阅读器</a>里，看看是什么问题。</p>
+<h3>RLCraft 需要哪个 Java？</h3>
+<p>Minecraft 1.12.2 用的是 Java 8。Portal 会为这个实例下载它，和较新的整合包用的 Java 分开存放，你不用自己安装任何东西。</p>
+<h3>RLCraft 还在更新吗？</h3>
+<p>它在 CurseForge 上的最新版本是 2023 年 6 月的 v2.9.3。现在安装和运行都和当时一样。</p>
+</div>

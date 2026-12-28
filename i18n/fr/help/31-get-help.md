@@ -22,7 +22,7 @@ La [page d’état de Portal](/status) dit si le service de comptes de Portal, l
 
 ## Le jeu a planté
 
-Essayez d’abord [Résoudre un plantage](/help/fix-a-crash). Portal peut souvent nommer la cause lui-même.
+Essayez d’abord [Résoudre un plantage](/help/fix-a-crash). Portal peut souvent trouver la cause lui-même.
 
 ## Portal lui-même ne s’ouvre pas
 
@@ -30,15 +30,15 @@ Voir [Portal ne s’installe pas ou ne s’ouvre pas](/help/wont-open). Cet arti
 
 ## Un mod se comporte mal
 
-Si le jeu tourne mais qu’un mod fait ce qu’il ne devrait pas, c’est l’affaire de l’auteur du mod. Sa page dans Découvrir renvoie vers l’endroit où il reçoit les signalements.
+Si le jeu tourne mais qu’un mod fait ce qu’il ne devrait pas, adressez-vous à l’auteur du mod. Sa page dans Découvrir renvoie vers l’endroit où il reçoit les signalements.
 
 ## Merci de ne pas demander à Prism Launcher
 
-Portal est construit sur Prism Launcher, mais c’est un projet distinct. Si quelque chose ne marche pas dans Portal, c’est la faute de Portal et pas la leur, et ils ne peuvent pas le corriger.
+Portal est basé sur Prism Launcher, mais c’est un projet distinct. Si quelque chose ne marche pas dans Portal, c’est la faute de Portal, pas celle de l’équipe de Prism Launcher, qui ne peut pas le corriger.
 
 ## Demander à d’autres joueurs
 
-Le [Discord de Portal]({{config.discord}}) est l’endroit pour les questions rapides, pour trouver des gens avec qui jouer à un pack, et pour montrer ce que vous avez construit. Les bugs restent à signaler sur GitHub, où ils sont suivis.
+Le [Discord de Portal]({{config.discord}}) est l’endroit où poser des questions rapides, trouver des gens avec qui jouer à un pack et montrer ce que vous avez construit. Les bugs restent à signaler sur GitHub, où ils sont suivis.
 
 ## Quelque chose de privé
 

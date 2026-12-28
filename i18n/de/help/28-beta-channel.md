@@ -5,7 +5,7 @@ section: Mach es zu deinem
 description: Wie Tester frühe Versionen von Portal auswählen, was du davor tun solltest und wie du zu fertigen Versionen zurückkommst.
 keywords: Beta, Betatester, Tester, Update-Kanal, stabil, Vorschau, Vorabversion, Early Access, frühe Versionen, Testversion, automatische Updates, wie oft, Updates ausschalten, beta channel
 ---
-Manche Versionen von Portal werden ausprobiert, bevor alle sie bekommen. Portal bietet sie Spielern mit dem Abzeichen **Tester** an, und nur die, die sie auswählen. Alle anderen bekommen fertige Versionen.
+Manche Versionen von Portal werden ausprobiert, bevor alle sie bekommen. Portal bietet sie Spielern mit dem Abzeichen **Tester** an, und nur die, die sie sich aussuchen. Alle anderen bekommen fertige Versionen.
 
 ## Auswählen, was früher kommt
 
@@ -31,12 +31,12 @@ Wenn du ein Problem findest, [sag Bescheid](/help/get-help) und gib die Version 
 
 ## Zurückgehen
 
-Schalte unter **Frühe Versionen** alles aus. Du behältst deine Version, bis eine neuere fertige da ist, und bekommst dann diese. Um sie sofort zu verlassen, öffne unter **Updates** **Andere Version wählen** und nimm eine fertige.
+Schalte unter **Frühe Versionen** alles aus. Du behältst deine Version, bis eine neuere fertige da ist, und bekommst dann diese. Um sie sofort zu verlassen, öffne **Andere Version wählen** unter **Updates** und nimm eine fertige.
 
 Wenn ein Test vorbei ist, kommt seine fertige Version von selbst zu dir.
 
 ## Wie oft Portal nachsieht
 
-Portal sucht bei jedem Start nach einer neuen Version und danach immer wieder, solange es offen ist. **Jetzt prüfen** sieht sofort nach. Ist **Automatisch aktualisieren** an, wird eine neue Version eingesetzt, wenn du Portal schließt. Ist es aus, sagt Portal dir Bescheid und wartet.
+Portal sucht bei jedem Start nach einer neuen Version und danach immer wieder, solange es offen ist. **Jetzt prüfen** sieht sofort nach. Ist **Automatisch aktualisieren** an, wird eine neue Version installiert, wenn du Portal schließt. Ist es aus, sagt Portal dir Bescheid und wartet.
 
 Den Rest findest du in [Portal aktualisieren oder entfernen](/help/update-or-remove).

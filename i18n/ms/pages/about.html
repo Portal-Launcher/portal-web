@@ -1,0 +1,56 @@
+source: ca459fd2
+title: Perihal Portal
+seo: Perihal Portal Launcher dan orang di sebaliknya
+keywords: siapa buat portal launcher, pembangun, pencipta, zambied, hubungi, e-mel, sumber terbuka, percuma, derma, syarikat, discord, developer, creator, maker, contact, open source
+ld: person
+description: Siapa yang membuat Portal Launcher, sebab ia wujud, cara menghubungi projek ini, dan di mana kod serta lesennya.
+css: pages
+---
+<div class="wrap page-head">
+<h1 class="display display--m">Perihal Portal</h1>
+<p class="lead">Portal Launcher ialah launcher Minecraft yang percuma dan sumber terbuka untuk {{os.names}}. Saya Tinsley Devers, dan saya yang membuatnya.</p>
+</div>
+<div class="wrap letters"><div class="legal letter">
+<h2>Kenapa Portal wujud</h2>
+<p>Dahulu, bermain modpack bersama rakan bermaksud menghantar fail zip ke sana ke mari, atau semua orang mengemas kini sendiri sambil berharap versinya sama. Separuh malam habis hanya untuk masuk ke dunia yang sama.</p>
+<p>Portal bermula daripada masalah itu. Seorang mengubah pack, dan semua orang lain mendapat perubahannya apabila mereka menekan “Main” nanti. <a class="link" href="/play-modpacks-with-friends">Cara pack dikongsi berfungsi</a></p>
+<p>Yang lain lahir daripada idea yang sama: launcher patut menguruskan bahagian yang leceh. {{#accounts}}Rakan anda boleh menyertai dunia anda tanpa server. {{/accounts}}Apabila permainan ranap, anda diberi sebabnya dan satu butang. Apabila kemas kini mod tidak menjadi, anda boleh membuat asal. <a class="link" href="/features">Semua yang Portal boleh buat</a></p>
+
+<h2>Siapa yang membuatnya</h2>
+<p>Dalam talian, saya dikenali sebagai ZambieD. Saya juga membuat mod Minecraft, yang ada di <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> dan <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
+<p>Portal ialah projek peribadi. Tiada iklan, tiada versi berbayar dan tiada apa-apa untuk dibeli. Kodnya terbuka di bawah GPL-3.0, jadi anda boleh lihat sendiri apa yang dibuatnya. <a class="link" href="https://github.com/{{config.repo}}">Baca kod sumbernya</a></p>
+
+<h2>Asas pembinaannya</h2>
+<p>Portal dibina daripada <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, yang berasal daripada PolyMC dan MultiMC. Semua yang ada di sini berdiri di atas kerja teliti projek-projek itu selama bertahun-tahun. Portal berasingan daripada mereka, dan tidak disokong oleh atau dikaitkan dengan projek Prism Launcher. <a class="link" href="/credits">Penghargaan dan lesen</a></p>
+
+<h2 id="contact">Cara menghubungi saya</h2>
+<ul>
+<li><strong>Berbual dengan pemain lain.</strong> Sertai <a class="link" href="{{config.discord}}" rel="noopener">Discord Portal</a>.</li>
+<li><strong>Soalan, pepijat dan idea.</strong> Buka <a class="link" href="https://github.com/{{config.repo}}/issues">isu di GitHub</a>. Isu boleh dilihat oleh semua orang, jadi jangan masukkan maklumat peribadi. <a class="link" href="/help/get-help">Apa yang perlu dihantar</a></li>
+<li><strong>Perkara peribadi.</strong> Tulis kepada <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>: soalan tentang data anda, masalah dengan akaun anda, atau apa-apa yang anda tidak mahu tulis dalam isu terbuka.</li>
+<li><strong>Masalah keselamatan.</strong> Laporkan secara tertutup melalui halaman <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">Report a vulnerability</a> di GitHub, atau tulis ke alamat di atas. Jangan tulis tentangnya dalam isu terbuka.</li>
+</ul>
+<p>Bawa masalah Portal kepada Portal, bukan kepada komuniti Prism Launcher. Mereka tidak dapat membaikinya.</p>
+
+<h2 id="signing">Penandatanganan kod</h2>
+{{#config.signPath}}<p>Penandatanganan kod percuma disediakan oleh <a class="link" href="https://about.signpath.io">SignPath.io</a>, sijil daripada <a class="link" href="https://signpath.org">SignPath Foundation</a>. Fail yang ditandatangani, cara sesuatu versi dibina, dan cara saya meluluskan setiap satu diterangkan dalam <a class="link" href="/code-signing">Dasar penandatanganan kod</a>.</p>{{/config.signPath}}
+{{^config.signed}}<p>Versi Portal belum ditandatangani, jadi Windows SmartScreen bertanya dahulu sebelum menjalankan pemasang. Yang boleh anda semak hari ini lebih kukuh daripada sekadar nama: setiap versi sejak 1.0.6 dibina secara terbuka oleh GitHub Actions daripada commit yang boleh anda baca, dan setiap muat turun penuh membawa rekod bertandatangan tentangnya, yang dipanggil build provenance attestation. Pemasang kecil pula ada checksum di <a class="link" href="/download">halaman muat turun</a>. <a class="link" href="/help/check-your-download">Semak muat turun anda</a></p>{{/config.signed}}
+{{#config.signed}}<p>Setiap versi sejak 1.0.6 juga dibina secara terbuka oleh GitHub Actions daripada commit yang boleh anda baca, dan setiap muat turun penuh membawa rekod bertandatangan tentangnya, yang dipanggil build provenance attestation. Pemasang kecil pula ada checksum di <a class="link" href="/download">halaman muat turun</a>. <a class="link" href="/help/check-your-download">Semak muat turun anda</a></p>{{/config.signed}}
+</div>
+<aside class="facts" aria-label="Portal secara ringkas">
+<dl>
+<div><dt>Versi</dt><dd><a class="link" href="/changelog">{{release.version}}</a>, {{release.day}}</dd></div>
+<div><dt>Harga</dt><dd>Percuma, tanpa iklan</dd></div>
+<div><dt>Lesen</dt><dd><a class="link" href="https://github.com/{{config.repo}}">GPL-3.0, sumber terbuka</a></dd></div>
+<div><dt>Tersedia untuk</dt><dd>{{os.names}}</dd></div>
+</dl>
+<ul>
+<li><a class="link" href="/download">Muat turun</a></li>
+<li><a class="link" href="/press">Kit media dan logo</a></li>
+<li><a class="link" href="/credits">Penghargaan dan lesen</a></li>
+<li><a class="link" href="/privacy">Privasi</a></li>
+{{#config.signPath}}<li><a class="link" href="/code-signing">Dasar penandatanganan kod</a></li>
+{{/config.signPath}}{{#accounts}}<li><a class="link" href="/rules">Peraturan akaun</a></li>
+{{/accounts}}<li><a class="link" href="https://github.com/{{config.repo}}/releases">Semua versi</a></li>
+</ul>
+</aside></div>

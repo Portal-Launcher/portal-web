@@ -14,7 +14,7 @@ Só um de vocês pode estar com ele aberto de cada vez, então nunca existem dua
 
 1. Abra a instância e vá até a aba **Mundos** dela.
 2. Abra o menu do mundo e escolha **Compartilhar mundo**.
-3. Escolha o que cada amigo pode fazer e aperte **Compartilhar mundo**.
+3. Escolha o que cada amigo pode fazer e clique em **Compartilhar mundo**.
 
 | Opção | O que a pessoa pode fazer |
 |---|---|
@@ -22,11 +22,11 @@ Só um de vocês pode estar com ele aberto de cada vez, então nunca existem dua
 | **Pode entrar** | Pode entrar enquanto alguém estiver com ele aberto. Nada é salvo no PC da pessoa. |
 | **Pode hospedar** | Recebe uma cópia e pode abrir o mundo sem você. |
 
-Você só pode compartilhar com amigos da sua [conta do Portal](/help/portal-friends). O Portal pergunta a cada um antes, e a pessoa pode dizer não.
+Você só pode compartilhar com amigos da sua [conta do Portal](/help/portal-friends). O Portal pergunta a cada um antes, e a pessoa pode recusar.
 
 Os amigos que podem hospedar têm uma cópia do mundo no PC deles, e poderiam ficar com ela. Só permita isso a pessoas em quem você confia.
 
-## Jogar nele
+## Jogar no mundo
 
 O cartão do mundo mostra quem está jogando, quem jogou por último e se o seu PC tem o save mais recente. **Jogar** abre o mundo quando ele está livre. **Entrar** leva você até quem estiver com ele aberto.
 
@@ -40,19 +40,19 @@ Todos precisam do mesmo pack. Se o seu for diferente, o Portal avisa antes de o 
 Os amigos que podem hospedar podem conectar o próprio Google Drive. O save mais recente fica guardado lá, então o próximo jogador pode baixá-lo mesmo que não haja mais ninguém online.
 
 1. Abra **Configurações** e vá para **Conta**. É lá que fica **Conexões**.
-2. Ao lado de **Google Drive**, aperte **Conectar**.
-3. Leia o que aparece, aperte **Conectar** e termine no navegador.
+2. Ao lado de **Google Drive**, clique em **Conectar**.
+3. Leia o que aparece, clique em **Conectar** e termine no navegador.
 
 Você nunca precisa do Google Drive para entrar num mundo.
 
 - **O Portal só vê os próprios arquivos.** Ele ganha uma pasta própria, e o resto do seu Drive continua fechado para ele.
-- **Ele usa o seu espaço.** Um mundo ocupa o tamanho dele uma vez. Depois disso, cada save acrescenta o que mudou. O Portal sempre deixa 2 GB livres.
+- **Usa o seu armazenamento.** Um mundo ocupa o tamanho dele uma vez. Depois disso, cada save acrescenta o que mudou. O Portal sempre deixa 2 GB livres.
 - **Os mundos são criptografados** antes de sair do seu PC. Só amigos que podem hospedar o mundo conseguem abri-los. Os servidores do Portal não conseguem. O Google conseguiria, porque a chave também fica no seu Drive.
 - **O que os amigos podem ver.** Eles buscam o mundo no seu Drive, então podem ver o nome, a foto e talvez o e-mail da sua conta do Google.
 
-Se o seu Drive ficar cheio ou a conexão acabar, você pode continuar jogando. Nesse caso, os seus amigos só conseguem receber o seu save mais recente enquanto o seu PC estiver ligado, e o Portal avisa você.
+Se o seu Drive ficar cheio ou for desconectado, você pode continuar jogando. Nesse caso, os seus amigos só conseguem receber o seu save mais recente enquanto o seu PC estiver ligado, e o Portal avisa você.
 
-Para parar, aperte **Desconectar** no mesmo lugar. Você escolhe se os mundos no seu Drive também são excluídos. Os mundos no seu PC ficam.
+Para parar, clique em **Desconectar** no mesmo lugar. Você escolhe se os mundos no seu Drive também são excluídos. Os mundos no seu PC ficam.
 {{/config.googleDrive}}
 
 ## Se o PC de alguém se desconectar
@@ -63,11 +63,11 @@ Vocês também podem continuar sem ele. O dono do mundo pode fazer isso depois d
 
 ## Voltar para um save anterior
 
-Abra as configurações do mundo pelo cartão dele. Em **Saves anteriores**, aperte **Restaurar** ao lado do que você quer. O mundo volta a esse ponto para todos. Os saves mais novos ficam por enquanto no PC em que você fizer isso, para o caso de você mudar de ideia.
+Abra as configurações do mundo pelo cartão dele. Em **Saves anteriores**, clique em **Restaurar** ao lado do que você quer. O mundo volta a esse ponto para todos. Os saves mais novos ficam por enquanto no PC em que você fizer isso, para o caso de você mudar de ideia.
 
 ## Remover alguém ou parar de compartilhar
 
-- Para remover alguém, mude a pessoa para **Sem acesso**. Vale na hora, mesmo enquanto ela está jogando. Remover um amigo ou bloquear a pessoa faz o mesmo.
+- Para remover alguém, mude o acesso da pessoa para **Sem acesso**. Vale na hora, mesmo que ela esteja jogando. Remover um amigo ou bloquear a pessoa faz o mesmo.
 - **Parar de compartilhar** vale para todos. O mundo fica com você como um mundo só seu.
 - **Sair deste mundo** remove você do mundo de outra pessoa.
 

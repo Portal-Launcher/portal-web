@@ -11,21 +11,21 @@ Chaque instance a un onglet **Serveurs**. C’est la même liste que celle du me
 
 Pour chaque serveur de la liste, Portal affiche le message du serveur, le nombre de joueurs connectés et le ping en millisecondes. Il interroge chaque serveur de la même façon que le jeu.
 
-Un serveur qui ne répond pas est marqué **Hors-ligne**. Cela peut vouloir dire que le serveur est arrêté, ou que l’adresse est fausse.
+Un serveur qui ne répond pas est marqué **Hors ligne**. Cela peut vouloir dire que le serveur est arrêté, ou que l’adresse est fausse.
 
 ## Ajouter un serveur
 
-Appuyez sur **Ajouter le serveur** et saisissez son **Adresse**. Un **Nom** est facultatif. Chaque ligne a ensuite des boutons pour le modifier ou le supprimer.
+Cliquez sur **Ajouter le serveur** et saisissez son **Adresse**. Le **Nom** est facultatif. Chaque ligne a ensuite des boutons pour le modifier ou le supprimer.
 
 ## Rejoindre
 
-Appuyez sur **Rejoindre** sur la ligne d’un serveur. Le jeu démarre et se connecte, sans s’arrêter à l’écran titre.
+Cliquez sur **Rejoindre** sur la ligne d’un serveur. Le jeu démarre et se connecte, sans s’arrêter à l’écran titre.
 
 **Rejoindre par adresse** fait la même chose pour un serveur qui n’est pas dans votre liste, sans l’enregistrer.
 
 ## Toujours rejoindre le même serveur
 
-Pour une instance qui existe pour un seul serveur :
+Pour une instance réservée à un seul serveur :
 
 1. Ouvrez l’instance et allez dans son onglet **Paramètres**.
 2. Sous **En jeu**, réglez **Au démarrage du jeu** sur **Un serveur**.
@@ -35,7 +35,7 @@ Pour une instance qui existe pour un seul serveur :
 
 ## Les mêmes mods que le serveur
 
-Un serveur moddé demande en général que vous ayez les mêmes mods dans les mêmes versions. Si les personnes qui le gèrent utilisent Portal, un [pack partagé](/help/share-a-pack) garde tout le monde identique sans que personne n’envoie de fichiers.
+Un serveur moddé demande en général que vous ayez les mêmes mods dans les mêmes versions. Si les personnes qui le gèrent utilisent Portal, un [pack partagé](/help/share-a-pack) donne à tout le monde les mêmes mods, sans que personne ait à envoyer de fichiers.
 
 ## La même liste dans toutes les instances
 

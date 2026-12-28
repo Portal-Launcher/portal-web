@@ -2,7 +2,7 @@ source: 266989f7
 title: Deine Kontodaten herunterladen oder löschen
 seo: Deine Portal-Launcher-Daten herunterladen oder löschen
 section: Hilfe und Sicherheit
-description: Hol dir alles, was Portal über dein Konto speichert, in einer Datei, lösch nur deine Statistiken oder lösch das ganze Konto.
+description: Hol dir alles, was Portal über dein Konto speichert, in einer Datei, lösche nur deine Statistiken oder lösche das ganze Konto.
 keywords: Konto löschen, Account löschen, Konto schließen, meine Daten löschen, Daten entfernen, meine Daten herunterladen, Daten exportieren, Datenauskunft, DSGVO, Recht auf Vergessenwerden, Statistiken löschen, was wird gespeichert, gdpr
 needs: accounts
 ---
@@ -10,11 +10,11 @@ Alles hier findest du auf [deiner Kontoseite](/account#data) unter **Deine Daten
 
 ## Sehen, was gespeichert ist
 
-Die [Datenschutzseite](/privacy) listet, was der Kontodienst speichert, und [Was Portal sendet, und an wen](/help/what-is-sent#the-portal-account-service) hat dieselbe Liste neben allem anderen, womit der Launcher spricht.
+Die [Datenschutzseite](/privacy) listet auf, was der Kontodienst speichert, und unter [Was Portal sendet, und an wen](/help/what-is-sent#the-portal-account-service) steht dieselbe Liste neben allem anderen, womit der Launcher spricht.
 
 ## Deine Daten herunterladen
 
-Drück auf **Meine Daten herunterladen**. Dein Browser speichert eine Datei mit allem, was Portal über dich speichert.
+Drücke auf **Meine Daten herunterladen**. Dein Browser speichert eine Datei mit allem, was Portal über dich speichert.
 
 Dadurch ändert sich nichts. Du kannst sie so oft herunterladen, wie du willst.
 
@@ -23,7 +23,7 @@ Dadurch ändert sich nichts. Du kannst sie so oft herunterladen, wie du willst.
 Du kannst deine Statistiken löschen, ohne dein Konto zu löschen.
 
 1. Öffne [deine Kontoseite](/account) und geh zu **Deine Daten**.
-2. Drück auf **Meine Statistiken löschen**.
+2. Drücke auf **Meine Statistiken löschen**.
 
 Jedes bisher gesammelte Jahr wird entfernt, samt den Tagen, an denen du gespielt hast, und den Summen, aus denen die Gesamtzahlen berechnet wurden, und das lässt sich nicht rückgängig machen. Damit auch keine neuen mehr aufgezeichnet werden, schalte **Spielstatistiken** unter **Datenschutz** aus. Siehe [Spielstatistiken](/help/play-statistics).{{#release.asksHelp}}
 
@@ -31,9 +31,9 @@ Das Löschen entfernt auch, was du gesendet hast, um Portal besser zu machen. So
 
 ## Dein Konto löschen
 
-1. Drück auf deiner Kontoseite unter **Konto löschen** auf **Mein Konto löschen**.
+1. Drücke auf deiner Kontoseite unter **Konto löschen** auf **Mein Konto löschen**.
 2. Lies, was dort steht. Gib zur Bestätigung deinen Minecraft-Namen ein.
-3. Drück noch einmal auf **Mein Konto löschen**.
+3. Drücke noch einmal auf **Mein Konto löschen**.
 
 Das entfernt deine Freunde, dein Profil, deine Bewertungen, deine Sammlungen, deine synchronisierten Einstellungen und deine Statistiken, überall und sofort. Es lässt sich nicht rückgängig machen.
 
@@ -42,8 +42,8 @@ Das entfernt deine Freunde, dein Profil, deine Bewertungen, deine Sammlungen, de
 - **Dein Minecraft-Konto.** Es gehört Microsoft und Mojang, und Portal kann es nicht ändern.
 - **Deine Instanzen und Welten.** Sie sind Dateien auf deinem PC. Siehe [Portal aktualisieren oder entfernen](/help/update-or-remove), wenn die auch weg sollen.
 {{#config.sharedWorlds}}- **Kopien von Welten, die du geteilt hast.** Freunde, die eine Welt hosten durften, behalten die Kopie auf ihrem PC.
-{{/config.sharedWorlds}}{{#config.googleDrive}}- **Welten in deinem Google Drive.** Sie bleiben dort, bis du sie löschst. Trenn Google Drive, bevor du das Konto löschst, im Launcher mit **Löschen und trennen**, auf jedem PC, den du verbunden hast. Oder lösch den Ordner „Portal shared worlds“ in Google Drive selbst, das geht auch danach noch.
-{{/config.googleDrive}}- **Dein Modrinth-Konto.** Freunde und geteilte Pakete auf Modrinth speichert Modrinth. Wenn du Modrinth auf deiner Kontoseite trennst, vergisst Portal deine Modrinth-ID und deinen Namen, und auf Modrinth selbst ändert sich nichts.
+{{/config.sharedWorlds}}{{#config.googleDrive}}- **Welten in deinem Google Drive.** Sie bleiben dort, bis du sie löschst. Trenne Google Drive, bevor du das Konto löschst, im Launcher mit **Löschen und trennen**, auf jedem PC, den du verbunden hast. Oder lösche den Ordner „Portal shared worlds“ in Google Drive selbst, das geht auch danach noch.
+{{/config.googleDrive}}- **Dein Modrinth-Konto.** Freunde und geteilte Packs auf Modrinth speichert Modrinth. Wenn du Modrinth auf deiner Kontoseite trennst, vergisst Portal deine Modrinth-ID und deinen Namen, und auf Modrinth selbst ändert sich nichts.
 
 ## Kleinere Schritte
 
@@ -53,4 +53,4 @@ Vielleicht musst du gar nichts löschen:
 - Damit keine Anfragen mehr kommen, schalte **Freundschaftsanfragen** aus.
 - Um eine Anmeldung auf einem PC zu beenden, den du nicht mehr nutzt, nimm **Wo du angemeldet bist**.
 
-Alle drei sind auf deiner Kontoseite. [Dein Portal-Konto](/help/portal-account) beschreibt sie.
+Alle drei findest du auf deiner Kontoseite. [Dein Portal-Konto](/help/portal-account) beschreibt sie.

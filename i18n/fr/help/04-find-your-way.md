@@ -2,7 +2,7 @@ source: e78daf7f
 title: Tout trouver
 seo: Recherche et raccourcis dans Portal Launcher
 section: Pour commencer
-description: Une seule recherche pour les instances, mondes, serveurs, mods, paramètres et actions, et les autres touches bonnes à connaître.
+description: Une seule recherche pour les instances, mondes, serveurs, mods, paramètres et actions, et les autres raccourcis utiles.
 keywords: recherche, rechercher, palette de commandes, raccourcis clavier, raccourcis, touches, ctrl k, ctrl p, navigation, liens, fenêtre classique, ancienne interface
 ---
 Appuyez sur **Ctrl K** n’importe où dans Portal et commencez à taper.{{#release.dmg}} Sur Mac, chaque raccourci de cette page utilise **Commande** là où il est écrit **Ctrl**.{{/release.dmg}} **Ctrl P** ouvre la même chose. La recherche couvre vos instances, mondes, serveurs, mods installés, paramètres, amis, et tout ce que Portal sait faire.
@@ -29,7 +29,7 @@ Appuyez sur **Ctrl K** n’importe où dans Portal et commencez à taper.{{#rele
 | Ctrl F | Rechercher dans la page où vous êtes. Depuis l’Accueil, renvoie au filtre de la Bibliothèque. |
 | Ctrl B | Masquer ou afficher la barre latérale |
 | Alt Flèche gauche | Revenir en arrière |
-| Alt Flèche droite | Aller en avant |
+| Alt Flèche droite | Avancer |
 
 La liste complète est dans **Paramètres**, sous **Raccourcis**.
 

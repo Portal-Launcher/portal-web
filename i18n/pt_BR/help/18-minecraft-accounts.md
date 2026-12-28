@@ -5,22 +5,22 @@ section: Contas e amigos
 description: Faça login com a conta Microsoft que tem o Minecraft, adicione uma segunda conta, jogue offline, e veja o que o Portal consegue e não consegue fazer sem uma.
 keywords: login, fazer login, entrar, sair da conta, conta microsoft, mojang, senha, código, trocar de conta, várias contas, conta alt, offline, conta offline, pirata, cracked, grátis, demo, lan, sem internet, comprar minecraft
 ---
-Para jogar, o Portal precisa de uma conta Microsoft que tenha o Minecraft: Java Edition. Sem uma, você ainda pode criar instâncias, instalar mods e mudar todas as configurações. Só o jogo e o guarda-roupa esperam por ela.
+Para jogar, o Portal precisa de uma conta Microsoft que tenha o Minecraft: Java Edition. Sem uma, você ainda pode criar instâncias, instalar mods e mudar todas as configurações. Só jogar e usar o guarda-roupa dependem dela.
 
-O botão **Jogar** não abre o jogo sem uma conta que o tenha, e não oferece a demo do Minecraft.
+O botão **Jogar** não abre o jogo se a sua conta não tiver o Minecraft, e não oferece a demo do Minecraft.
 
 ## Fazer login
 
-1. Abra **Configurações**, depois **Conta**, e aperte **Adicionar conta**. A primeira abertura oferece a mesma coisa como **Login com a Microsoft**.
+1. Abra **Configurações**, depois **Conta**, e clique em **Adicionar conta**. Na primeira vez que o Portal abre, a mesma opção aparece como **Fazer login com a Microsoft**.
 2. O Portal mostra um código curto e abre a própria página da Microsoft no seu navegador.
 3. Digite o código lá e faça login na sua conta Microsoft.
 4. Volte ao Portal. Sua conta está lá, com o nome do seu jogador.
 
 Sua senha vai para a Microsoft e nunca passa pelo Portal. Se o navegador não abriu, **Abrir a página de novo** abre a página, e **Copiar código** copia o código.
 
-O botão de conta no pé da barra lateral mostra quem está logado. Quando não há ninguém, ele diz **Fazer login**.
+O botão de conta, na parte de baixo da barra lateral, mostra quem está logado. Quando não há ninguém, ele diz **Fazer login**.
 
-## Por que o Jogar diz outra coisa
+## Quando o botão Jogar diz outra coisa
 
 | O botão Jogar diz | O que significa |
 |---|---|
@@ -33,16 +33,16 @@ O botão de conta no pé da barra lateral mostra quem está logado. Quando não 
 Adicione cada uma do mesmo jeito. Depois, em **Configurações**, em **Conta**:
 
 - **Definir como padrão** escolhe a conta com que todas as instâncias abrem.
-- **Perguntar quem vai jogar a cada início** faz o Portal perguntar toda vez.
-- **Sair da conta** esquece uma conta neste PC. Não faz nada com a conta em si.
+- **Perguntar quem vai jogar a cada inicialização** faz o Portal perguntar toda vez.
+- **Sair da conta** tira uma conta deste PC. Nada acontece com a conta em si.
 
 Uma instância pode usar sempre uma conta específica. Abra a aba **Configurações** dela e escolha a conta em **Jogando**, ao lado de **Conta**. Para uma vez só, abra a seta ao lado do botão **Jogar** e escolha **Jogar com outra conta**.
 
 ## Jogar offline
 
-Abra a seta ao lado do botão **Jogar** e escolha **Jogar offline**. O jogo abre sem conferir com a Microsoft, para jogar sozinho quando você está sem internet. Você ainda precisa de uma conta que tenha o jogo e que já tenha feito login neste PC antes.
+Abra a seta ao lado do botão **Jogar** e escolha **Jogar offline**. O jogo abre sem se conectar à Microsoft, para jogar sozinho quando você está sem internet. Você ainda precisa de uma conta que tenha o jogo e que já tenha feito login neste PC antes.
 
-Se não der para falar com a Microsoft quando você apertar **Jogar**, o jogo abre offline sozinho.
+Se a Microsoft não responder quando você clicar em **Jogar**, o jogo abre em modo offline automaticamente.
 
 ## Contas offline
 
@@ -57,7 +57,7 @@ O Portal só deixa você adicionar uma depois que uma conta Microsoft que tem o 
 
 ## Sua conta do Portal
 
-Sua conta do Portal não é uma terceira coisa para criar. Ela é a sua conta do Minecraft, usada para guardar seus amigos e configurações. Veja [Sua conta do Portal](/help/portal-account).
+Sua conta do Portal não é mais um cadastro para fazer. Ela é a sua conta do Minecraft, usada para guardar seus amigos e configurações. Veja [Sua conta do Portal](/help/portal-account).
 {{/accounts}}
 
 ## Onde o login fica guardado

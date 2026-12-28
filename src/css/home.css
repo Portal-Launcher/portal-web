@@ -226,10 +226,12 @@ html:not([lang="en"]) .last h2 { hyphens: none; overflow-wrap: normal; }
 :root:lang(pt) { --fit: .88; --fit-push: .94; }
 :root:lang(fr) { --fit: .73; --fit-push: .79; --fit-last: .88; }
 :root:lang(de) { --fit: .91; --fit-push: .78; --fit-last: .79; }
-:root:lang(ru) { --fit: .79; --fit-push: .68; --fit-last: .88; }
+:root:lang(ru) { --fit: .79; --fit-push: .68; }
 :root:lang(ja) { --fit: .93; --fit-push: .8; }
 :root:lang(zh), :root:lang(ko) { --fit: .92; }
+:root:lang(ms) { --fit: .87; --fit-push: .78; }
+:root:lang(fil) { --fit: .86; --fit-push: .79; }
 @media (max-width: 860px) {
-  :root:lang(es) { --fit: .9; } :root:lang(pt), :root:lang(fr), :root:lang(de), :root:lang(ru), :root:lang(ja), :root:lang(zh), :root:lang(ko) { --fit: 1; }
+  :root:lang(es) { --fit: .9; } :root:lang(pt), :root:lang(fr), :root:lang(de), :root:lang(ru), :root:lang(ja), :root:lang(zh), :root:lang(ko), :root:lang(ms), :root:lang(fil) { --fit: 1; }
   /* here every scene's line is one size, so the longest is set by itself */
 }

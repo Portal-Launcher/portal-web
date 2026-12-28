@@ -11,25 +11,25 @@ keywords: Mac, macOS, Apple, Linux, Steam Deck, Chromebook, Android, iOS, Handy,
 
 Für ChromeOS gibt es kein Portal und auch keins für Windows oder Linux auf ARM-Prozessoren. Auf einem Mac läuft die eine App sowohl mit Apple Silicon als auch mit Intel.
 
-{{/os.every}}{{^os.every}}Seit Version 2.0 erscheint Portal Launcher nur für Windows 10 und Windows 11. Versionen für macOS und Linux kommen zurück, sind aber noch nicht da. Die alten Versionen 1.0 für Mac und Linux bekommen keine Updates, und die [Downloadseite](/download) bietet sie nicht an.
+{{/os.every}}{{^os.every}}Seit Version 2.0 erscheint Portal Launcher nur für Windows 10 und Windows 11. Versionen für macOS und Linux kommen zurück, sind aber noch nicht da. Die alten 1.0-Versionen für Mac und Linux bekommen keine Updates, und die [Downloadseite](/download) bietet sie nicht an.
 
 ## Mac und Linux, bis dahin
 
-Portal ist aufgebaut auf [Prism Launcher](https://prismlauncher.org), den es für Mac und Linux gibt. Er ist ein eigenes Projekt mit eigener Hilfe und kann eine Instanz öffnen, die du aus Portal exportierst.
+Portal baut auf [Prism Launcher](https://prismlauncher.org) auf, den es auch für Mac und Linux gibt. Er ist ein eigenes Projekt mit eigener Hilfe und kann eine Instanz öffnen, die du aus Portal exportierst.
 
 {{/os.every}}## Bedrock, Konsolen und Handys
 
-Portal startet Minecraft: Java Edition. Die Bedrock Edition startet es nicht, also das Minecraft auf Konsolen, Handys und Tablets und das, das Minecraft für Windows heißt. Mods und Modpakete von Modrinth und CurseForge sind für die Java Edition gemacht.
+Portal startet Minecraft: Java Edition. Die Bedrock Edition startet es nicht, also das Minecraft auf Konsolen, Handys und Tablets und das, was „Minecraft für Windows“ heißt. Mods und Modpacks von Modrinth und CurseForge sind für die Java Edition gemacht.
 
 Deinem Microsoft-Konto muss die Java Edition gehören. Siehe [Minecraft-Konten](/help/minecraft-accounts).
 
 ## Mit Freunden in anderen Launchern spielen
 
-{{#os.every}}Ein Freund auf jedem System kann auch Portal nutzen. Ein Freund, der einen anderen Launcher nutzt, kann trotzdem dein Paket haben, solange er die Java Edition spielt.{{/os.every}}{{^os.every}}Ein Freund auf einem Mac oder unter Linux kann trotzdem dein Paket haben, solange er die Java Edition spielt.{{/os.every}}
+{{#os.every}}Portal läuft auch bei deinen Freunden, egal auf welchem dieser Systeme. Wer einen anderen Launcher nutzt, kann dein Pack trotzdem haben, solange er die Java Edition spielt.{{/os.every}}{{^os.every}}Ein Freund auf einem Mac oder unter Linux kann trotzdem dein Pack haben, solange er die Java Edition spielt.{{/os.every}}
 
-- **Teil es.** Ein Paket, das du aus Portal teilst, nutzt den Dienst Shared Instances von Modrinth, und derselbe Einladungslink öffnet sich in der Modrinth App. Siehe [Ein Paket teilen](/help/share-a-pack).
-- **Schick eine Datei.** Exportier die Instanz als **Modrinth Paket**, eine `.mrpack`-Datei, die Modrinth und andere Launcher öffnen können, oder als **Portal-ZIP**, das Prism Launcher und MultiMC importieren können. Siehe [Ein Paket exportieren und importieren](/help/export-and-import).
+- **Teile es.** Ein Pack, das du aus Portal teilst, nutzt den Dienst Shared Instances von Modrinth, und derselbe Einladungslink öffnet sich in der Modrinth App. Siehe [Ein Pack teilen](/help/share-a-pack).
+- **Schick eine Datei.** Exportiere die Instanz als **Modrinth-Pack**, eine `.mrpack`-Datei, die Modrinth und andere Launcher öffnen können, oder als **Portal-ZIP**, das Prism Launcher und MultiMC importieren können. Siehe [Ein Pack exportieren und importieren](/help/export-and-import).
 
-Minecraft selbst ist es egal, welcher Launcher es gestartet hat. Freunde in jedem davon können demselben Server beitreten, wenn sie dieselbe Minecraft-Version und dieselben Mods haben.
+Minecraft selbst ist es egal, welcher Launcher es gestartet hat. Freunde können aus jedem davon demselben Server beitreten, wenn sie dieselbe Minecraft-Version und dieselben Mods haben.
 
 Du spielst auf einem Steam Deck? [Richte Minecraft mit Mods darauf ein](/minecraft-steam-deck-controller), mit Controller und aus Steam heraus.

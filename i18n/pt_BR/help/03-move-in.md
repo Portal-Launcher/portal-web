@@ -5,7 +5,7 @@ section: Comece por aqui
 description: Copie instâncias com mods, mundos e configurações para o Portal a partir do Prism, CurseForge, Modrinth App, GDLauncher e mais seis launchers.
 keywords: importar, migrar, trocar de launcher, transferir, prism launcher, multimc, polymc, modrinth app, curseforge app, minecraft launcher, launcher oficial, gdlauncher, atlauncher, xmcl, technic, importar instâncias
 ---
-Na primeira vez que abre, o Portal procura os launchers que você já tem e lista as instâncias que encontrou. Escolha as que você quer, e o Portal as copia. O outro launcher continua com a cópia dele, intacta, então você pode voltar.
+Na primeira vez que abre, o Portal procura os launchers que você já tem e lista as instâncias que encontrou. Escolha as que você quer, e o Portal as copia. O outro launcher continua com a cópia dele, intacta, então dá para voltar atrás.
 
 ## O que vem junto
 
@@ -26,7 +26,7 @@ Você pode importar de novo quando quiser. Aperte **Ctrl K**, digite **importar*
 
 ## Se o Portal não encontrar o seu launcher
 
-Um MultiMC portátil em outro disco, por exemplo. Na tela de importação, aperte **Procurar em outra pasta** e mostre ao Portal onde ele está. Ele descobre se você escolheu a pasta de dados do launcher, a pasta de instâncias ou uma instância só.
+Um MultiMC portátil em outro disco, por exemplo. Na tela de importação, clique em **Procurar em outra pasta** e mostre ao Portal onde ele está. Ele descobre se você escolheu a pasta de dados do launcher, a pasta de instâncias ou uma instância só.
 
 ## Contas do Prism Launcher
 

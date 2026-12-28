@@ -27,13 +27,13 @@ css: pages
 <p class="dl__meta">¿Tienes preguntas o buscas amigos con quienes jugar? <a class="link" href="{{config.discord}}" rel="noopener">Únete al Discord de Portal</a></p>
 </div>
 <ol class="dl__steps">
-<li class="on-win"><strong>Abre el archivo.</strong> Portal se instala solo para tu usuario. Si a tu PC le falta el entorno de ejecución Visual C++ de Microsoft, el instalador lo descarga, y esa parte puede pedir permisos de administrador.</li>
-{{^config.signed}}<li class="on-win"><strong>Puede que Windows te avise.</strong> Pulsa <em>Más información</em> y luego <em>Ejecutar de todas formas</em>. Es porque el instalador aún no tiene firma de código. <a class="link" href="/help/check-your-download">Compruébalo tú mismo</a></li>{{/config.signed}}
+<li class="on-win"><strong>Abre el archivo.</strong> Portal se instala únicamente para tu usuario. Si a tu PC le falta el runtime de Visual C++ de Microsoft, el instalador lo descarga, y esa parte puede pedir permisos de administrador.</li>
+{{^config.signed}}<li class="on-win"><strong>Puede que Windows te avise.</strong> Presiona <em>Más información</em> y luego <em>Ejecutar de todas formas</em>. Es porque el instalador aún no tiene firma de código. <a class="link" href="/help/check-your-download">Compruébalo tú mismo</a></li>{{/config.signed}}
 {{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Estadísticas de juego.</strong> Con una cuenta de Portal, el launcher guarda estadísticas de juego para tu perfil. El instalador te lo dice, y en Opciones está el interruptor para desactivarlas. <a class="link" href="/privacy#statistics">Qué se guarda</a></li>{{/release.asksStatistics}}{{/accounts}}
 {{#release.dmg}}<li class="on-mac"><strong>Abre la imagen de disco.</strong> Arrastra <em>Portal Launcher</em> a <em>Aplicaciones</em>.</li>
-<li class="on-mac"><strong>macOS pregunta la primera vez.</strong> Portal aún no está notarizado por Apple, así que macOS dice que no puede comprobarlo. Pulsa <em>Listo</em>, abre <em>Ajustes del Sistema</em>, luego <em>Privacidad y seguridad</em>, y pulsa <em>Abrir igualmente</em> junto a Portal Launcher. En macOS 13 y 14, haz Control-clic en la app y elige <em>Abrir</em>. <a class="link" href="/help/install#on-a-mac">Paso a paso</a></li>{{/release.dmg}}
-{{#release.appimage}}<li class="on-linux"><strong>Deja que se ejecute.</strong> En tu gestor de archivos, abre las <em>Propiedades</em> del archivo y permite ejecutarlo como programa, o ejecuta <code>chmod +x {{release.appimage.name}}</code>.</li>
-<li class="on-linux"><strong>Ábrelo.</strong> No hay nada que instalar: Portal se añade al menú de aplicaciones y se mantiene al día en el mismo archivo. <a class="link" href="/help/install#on-linux">Paso a paso</a></li>{{/release.appimage}}
+<li class="on-mac"><strong>macOS pregunta la primera vez.</strong> Portal aún no está notarizado por Apple, así que macOS dice que no puede comprobarlo. Presiona <em>Listo</em>, abre <em>Configuración del Sistema</em>, luego <em>Privacidad y seguridad</em>, y presiona <em>Abrir de todos modos</em> junto a Portal Launcher. En macOS 13 y 14, haz Control-clic en la app y elige <em>Abrir</em>. <a class="link" href="/help/install#on-a-mac">Paso a paso</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="on-linux"><strong>Deja que se ejecute.</strong> En tu administrador de archivos, abre las <em>Propiedades</em> del archivo y permite ejecutarlo como programa, o ejecuta <code>chmod +x {{release.appimage.name}}</code>.</li>
+<li class="on-linux"><strong>Ábrelo.</strong> No hay nada que instalar: Portal se agrega al menú de aplicaciones y se mantiene al día en el mismo archivo. <a class="link" href="/help/install#on-linux">Paso a paso</a></li>{{/release.appimage}}
 <li><strong>Inicia sesión en Minecraft.</strong> En la propia página de Microsoft. Después, Portal te ofrece traer tus instancias de otros launchers.</li>
 <li><strong>Únete al Discord.</strong> En el <a class="link" href="{{config.discord}}" rel="noopener">Discord de Portal</a> puedes hacer preguntas y encontrar gente con quien jugar.</li>
 </ol>
@@ -43,7 +43,7 @@ css: pages
 <section class="panel dl__card">
 <h2>Otras formas de conseguirlo</h2>
 <ul class="dl__files">
-<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Instalador completo</strong><span>Todo en un solo archivo, así que se instala sin tener que descargar Portal por el camino. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
+<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Instalador completo</strong><span>Todo en un solo archivo, así que no descarga Portal durante la instalación. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
 {{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Archivo zip</strong><span>Descomprímelo donde quieras y ejecuta portallauncher.exe. Tus instancias siguen guardándose en tu carpeta de usuario. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
 <li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Para Windows</strong><span>El instalador, para Windows 10 y 11. Descarga el Portal más reciente mientras se instala.</span></span>{{icon download}}</a></li>
 {{#release.dmg}}<li class="not-mac"><a href="{{release.dmg.url}}">{{icon apple}}<span><strong>Para Mac</strong><span>Una imagen de disco para macOS 13 o posterior, Apple silicon e Intel. {{release.dmgSize}}.</span></span>{{icon download}}</a></li>{{/release.dmg}}

@@ -1,11 +1,11 @@
-source: 7852f2b9
+source: 443cdd1d
 title: Apariencia e idioma
 seo: Temas, colores e idiomas en Portal Launcher
 section: Hazlo tuyo
-description: Cambia entre oscuro y claro, elige un color de énfasis, haz todo más grande o más pequeño, y cambia el idioma en el que habla Portal.
+description: Cambia entre oscuro y claro, elige un color de énfasis, agranda o achica el texto y los controles, y cambia el idioma de Portal.
 keywords: tema, modo oscuro, modo claro, colores, color de énfasis, tamaño de fuente, tamaño del texto, zoom, escala, se ve muy pequeño, barra de título, animaciones, reducir movimiento, idioma, traducción, español, cambiar idioma, cuadrícula, vista de lista, barra lateral, traducir, traducciones, otros idiomas
 ---
-Cómo se ve Portal está en **Ajustes**, en **Apariencia**. Todo lo de ahí cambia en cuanto haces clic, así que prueba cosas.
+Cómo se ve Portal está en **Ajustes**, en **Apariencia**. Todo cambia en cuanto haces clic, así que puedes probar sin problema.
 
 ![La página Apariencia de Ajustes, con los temas Oscuro, Claro y Según el sistema, una fila de colores de énfasis y un control deslizante de Tamaño de la interfaz.](settings)
 
@@ -13,13 +13,13 @@ Cómo se ve Portal está en **Ajustes**, en **Apariencia**. Todo lo de ahí camb
 
 **Tema** tiene tres opciones:
 
-- **Oscuro**, que es como empieza Portal.
+- **Oscuro**, que es como viene Portal.
 - **Claro**.
-- **Según el sistema**, que sigue a Windows cuando cambia entre el día y la noche.
+- **Según el sistema**, que sigue a Windows cuando cambia entre claro y oscuro.
 
 ## Color de énfasis
 
-**Color de énfasis** es el color del botón principal, de lo que está seleccionado y del anillo de foco. Hay siete para elegir: Violeta Portal, Cerezo, Cobre, Piedra luminosa, Prismarina, Diamante y Lapislázuli. El botón del final de la fila acepta un color tuyo.
+**Color de énfasis** es el color del botón principal, de lo que está seleccionado y del anillo de foco. Hay siete para elegir: Violeta Portal, Cerezo, Cobre, Piedra luminosa, Prismarina, Diamante y Lapislázuli. Con el botón del final de la fila eliges un color propio.
 
 ## Tamaño
 
@@ -30,20 +30,20 @@ Cómo se ve Portal está en **Ajustes**, en **Apariencia**. Todo lo de ahí camb
 | Ajuste | Qué hace |
 |---|---|
 | **Usar la barra de título de Windows** | Desactivado, la barra superior de Portal es la barra de título y tiene sus propios botones de ventana. Activado, Windows dibuja encima su barra de título habitual, que algunas herramientas de ventanas y algunos temas esperan. |
-| **Reducir movimiento** | Las cosas aparecen en su sitio en lugar de deslizarse y desvanecerse. Más descansado para la vista, y para los chips gráficos lentos. |
+| **Reducir movimiento** | Las cosas aparecen directamente, sin deslizarse ni desvanecerse. Cansa menos la vista y exige menos a los chips gráficos lentos. |
 | **Mostrar instancias como** | **Cuadrícula** muestra tarjetas con portada, **Compacto** hace que una biblioteca grande quepa en una pantalla, y **Lista** tiene una columna para cada dato. |
 | **Empezar con la barra lateral contraída** | La barra lateral solo muestra iconos hasta que la abres. **Ctrl B** la pliega en cualquier momento. |
 
 ## Idioma
 
 1. Abre **Ajustes** y luego **General**.
-2. En **Idioma y región**, elige un **Idioma**. En la lista se puede buscar.
+2. En **Idioma y región**, elige un **Idioma**. Puedes buscar en la lista.
 
 Portal cambia en cuanto eliges uno. La primera pantalla de la configuración tiene el mismo selector en su esquina.
 
 Esto cambia solo Portal. Minecraft tiene su propio ajuste de idioma, dentro del juego.
 
-La lista incluye los idiomas a los que Portal está traducido por completo: inglés, alemán, español, francés, japonés, coreano, portugués de Brasil, ruso y chino simplificado. **Igual que este PC** sigue el idioma de tu PC, o usa el inglés si Portal no lo tiene.
+La lista incluye los idiomas a los que Portal está traducido por completo: inglés, alemán, español, francés, japonés, coreano, portugués de Brasil, ruso, chino simplificado, malayo y filipino. **Igual que esta PC** sigue el idioma de tu PC, o usa el inglés si Portal no está en ese idioma.
 
 ## Fechas y números
 
@@ -51,4 +51,4 @@ La lista incluye los idiomas a los que Portal está traducido por completo: ingl
 
 ## El aspecto de tu jugador
 
-Las skins y las capas están en otro sitio: consulta [El armario](/help/wardrobe).
+Las skins y las capas están en otro lugar: consulta [El armario](/help/wardrobe).

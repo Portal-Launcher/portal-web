@@ -5,34 +5,34 @@ description: Portal 上的所有徽章：每一枚代表什么、哪些可以自
 keywords: 徽章, 徽章指南, 徽章列表, 勋章, 获得徽章, 解锁, 怎么拿徽章, 早期支持者, 工作人员, 创作者, 贡献者, 译者, 翻译, bug 猎人, 锁匠, 测试员, 展示徽章, 隐藏徽章, 选择徽章, badge, 鉴赏家
 needs: accounts
 ---
-徽章展示一个人做过的事。它们不能购买，也不能靠游戏时长获得。每个徽章都会显示获得它的日期。
+徽章代表一个人做过的事，不能购买，也不能靠游戏时长获得。每枚徽章都会显示获得的日期。
 
 ## 这些你可以自己获得
 
 | 徽章 | 名称 | 代表什么 | 怎样获得 |
 | --- | --- | --- | --- |
-| ![转动“早期支持者”徽章](badge:early) | 早期支持者 | 最早使用 Portal 的玩家之一。 | 在 Portal 还很新的时候加入。这段时间结束后，就没有新的人能获得它了，这个页面也会说明。 |
-| ![转动“创作者”徽章](badge:creator) | 创作者 | 制作其他人也在玩的 Mod 或整合包。 | 在 Modrinth 上有一个下载量超过 10,000 次的 Mod 或整合包，并把那个 Modrinth 账户连接到 Portal。然后打开你的徽章，点“创作者”旁边的按钮。 |
+| ![转动“早期支持者”徽章](badge:early) | 早期支持者 | 最早使用 Portal 的玩家之一。 | 在 Portal 刚起步的时候加入。这段时间过后就不能再获得了，到时这个页面会说明。 |
+| ![转动“创作者”徽章](badge:creator) | 创作者 | 制作的 Mod 或整合包有其他人在玩。 | 在 Modrinth 上有一个下载量超过 10,000 次的 Mod 或整合包，并把那个 Modrinth 账户连接到 Portal。然后打开你的徽章，点“创作者”旁边的按钮。 |
 | ![转动“圣诞节”徽章](badge:christmas) | 圣诞节 | 在圣诞节当天打开过 Portal。 | 在纽约时间 12 月 25 日打开 Portal。每年都有机会获得。 |
 
 ## 由 Portal 团队颁发
 
-这些都不需要申请。它们由 Portal 团队颁发。
+这些徽章不用申请，由 Portal 团队主动颁发。
 
 | 徽章 | 名称 | 代表什么 | 怎样获得 |
 | --- | --- | --- | --- |
-| ![转动“贡献者”徽章](badge:maker) | 贡献者 | 为 Portal 贡献了代码、美术或文字。 | 做出一件成为 Portal 一部分的东西。它的代码[对所有人开放](https://github.com/Portal-Launcher/PortalLauncher)。 |
-| ![转动“Bug 猎人”徽章](badge:bugs) | Bug 猎人 | 发现了 Bug，并帮助修复了它。 | 报告 Bug 并帮助修复它。[报告一个](https://github.com/Portal-Launcher/PortalLauncher/issues) |
+| ![转动“贡献者”徽章](badge:maker) | 贡献者 | 为 Portal 贡献了代码、美术或文字。 | 做出被 Portal 采用的内容。Portal 的代码[对所有人开放](https://github.com/Portal-Launcher/PortalLauncher)。 |
+| ![转动“Bug 猎人”徽章](badge:bugs) | Bug 猎人 | 发现了 Bug，并协助修复。 | 报告 Bug 并协助修复。[报告一个](https://github.com/Portal-Launcher/PortalLauncher/issues) |
 | ![转动“测试员”徽章](badge:tester) | 测试员 | 测试 Portal 的抢先版本。 | 帮忙测试 Portal。有了这枚徽章，你可以在设置里选择[抢先版本](/help/beta-channel)。 |
 | ![转动“鉴赏家”徽章](badge:guide) | 鉴赏家 | 为“发现”制作合集。 | 由 Portal 团队决定颁给谁。有了这枚徽章，你可以[制作合集](/help/discover#make-collections)。 |
-| ![转动“译者”徽章](badge:words) | 译者 | 帮助翻译了 Portal。 | 翻译 Portal，或改进已有的翻译。 |
+| ![转动“译者”徽章](badge:words) | 译者 | 参与了 Portal 的翻译。 | 翻译 Portal，或改进已有的翻译。 |
 | ![转动“锁匠”徽章](badge:lock) | 锁匠 | 发现了安全问题并私下报告。 | 发现 Portal 的安全问题，并且[只报告给 Portal 团队](https://github.com/Portal-Launcher/PortalLauncher/security/advisories/new)。 |
 
 ## 只属于 Portal 团队
 
 | 徽章 | 名称 | 代表什么 | 怎样获得 |
 | --- | --- | --- | --- |
-| ![转动“Portal 工作人员”徽章](badge:staff) | Portal 工作人员 | 参与制作 Portal。 | 它无法申请。所有人都能在个人资料上看到它，拥有它的人也不能隐藏它，所以你可以核实。 |
+| ![转动“Portal 工作人员”徽章](badge:staff) | Portal 工作人员 | 参与制作 Portal。 | 不能申请。所有人都能在个人资料上看到它，持有者也不能隐藏，所以你可以核实。 |
 
 如果有人说自己是 Portal 的人，却没有工作人员徽章，不要相信。Portal 的人永远不会向你要密码或代码。
 
@@ -40,9 +40,9 @@ needs: accounts
 
 打开你的个人资料，点 **徽章**。你可以展示五枚，按你喜欢的顺序排列，拖动就能调整。工作人员徽章不占这五枚的名额。
 
-同一个窗口里列出了现有的每一枚徽章，以及怎样获得。你获得新徽章时，Portal 会告诉你，不会告诉别人。你把它放上去之后，它才会显示在你的个人资料上。
+同一个窗口里列出了现有的每一枚徽章，以及怎样获得。你获得新徽章时，Portal 会告诉你，不会告诉别人。你把它放上去之后，才会显示在你的个人资料上。
 
-你选择显示的徽章，所有人都能看到，即使你的个人资料其余部分没有公开。不想让人看到某个徽章，就把它从个人资料上取下来。
+你选择显示的徽章，所有人都能看到，即使你的个人资料其余部分没有公开。不想让人看到某枚徽章，就把它从个人资料上取下来。
 
 ## 失去徽章
 

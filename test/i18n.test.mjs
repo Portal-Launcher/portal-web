@@ -48,7 +48,7 @@ test("every web language has its own address, a tag the browser knows, and a sty
   for (const key of ["code", "bcp47", "path", "name"]) assert.equal(new Set(LANGS.map((L) => L[key])).size, LANGS.length, key);
   for (const L of LANGS) {
     assert.doesNotThrow(() => new Intl.Locale(L.bcp47), L.code);
-    if (!L.source) assert.match(L.path, /^[a-z]{2}(-[a-z]+)?$/, L.code);
+    if (!L.source) assert.match(L.path, /^[a-z]{2,3}(-[a-z]+)?$/, L.code);
     assert.ok(existsSync(here(`../src/css/${L.sheet}.css`)), `${L.code}: src/css/${L.sheet}.css`);
   }
 });
@@ -257,6 +257,7 @@ test("a browser's first language picks the page's language, and only the first",
     ["DE-at", ["de"]],
     ["es-MX,es;q=0.9", ["es"]],
     ["es-419", ["es"]],
+    ["es-AR,es;q=0.9", ["es"]],
     ["pt-PT", ["pt_BR"]],
     ["pt", ["pt_BR"]],
     ["pt-BR,pt;q=0.9", ["pt_BR"]],
@@ -264,6 +265,8 @@ test("a browser's first language picks the page's language, and only the first",
     ["ru-RU,ru;q=0.9", ["ru"]],
     ["zh-CN,zh;q=0.9", ["zh_CN"]],
     ["zh-SG", ["zh_CN"]],
+    ["zh-MY", ["zh_CN"]],
+    ["zh-Hans-SG", ["zh_CN"]],
     ["zh-Hans", ["zh_CN"]],
     ["zh-Hans-CN", ["zh_CN"]],
     ["zh", ["zh_CN"]],
@@ -273,6 +276,16 @@ test("a browser's first language picks the page's language, and only the first",
     ["zh-Hant-TW", []],
     ["ja,en-US;q=0.9", ["ja"]],
     ["ko-KR", ["ko"]],
+    ["ms-MY,ms;q=0.9,en;q=0.8", ["ms"]],
+    ["ms-SG", ["ms"]],
+    ["ms", ["ms"]],
+    ["ms-Arab", []],
+    ["fil-PH,fil;q=0.9", ["fil"]],
+    ["fil", ["fil"]],
+    // what older browsers and phones call Filipino
+    ["tl-PH", ["fil"]],
+    ["en-PH,fil;q=0.9", []],
+    ["en-SG,ms;q=0.8", []],
     ["en-US,de;q=0.9", []],
     ["en", []],
     ["deu", []],

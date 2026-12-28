@@ -13,15 +13,15 @@ css: pages
 <div class="wrap letters"><div class="legal letter">
 <h2>Por que ele existe</h2>
 <p>Jogar um modpack com os amigos costumava significar mandar zips de um lado para o outro, ou todo mundo atualizando à mão e torcendo para as versões baterem. Metade da noite ia embora até todos entrarem no mesmo mundo.</p>
-<p>O Portal começou por aí. Uma pessoa muda o pack, e todos os outros têm a mudança na próxima vez que apertarem Jogar. <a class="link" href="/play-modpacks-with-friends">Como funcionam os packs compartilhados</a></p>
+<p>O Portal começou por aí. Uma pessoa muda o pack, e todos os outros recebem a mudança na próxima vez que clicarem em Jogar. <a class="link" href="/play-modpacks-with-friends">Como funcionam os packs compartilhados</a></p>
 <p>O resto cresceu da mesma ideia: a parte chata deve ficar com o launcher. {{#accounts}}Seus amigos podem entrar no seu mundo sem servidor. {{/accounts}}Quando o jogo fecha inesperadamente, você recebe um motivo e um botão. Quando a atualização de um mod dá errado, você pode desfazê-la. <a class="link" href="/features">Tudo o que o Portal faz</a></p>
 
 <h2>Quem faz</h2>
 <p>Na internet, uso o nome ZambieD. Eu também faço mods de Minecraft, que estão no <a class="link" href="https://modrinth.com/user/ZambieD" rel="noopener me">Modrinth</a> e no <a class="link" href="https://www.curseforge.com/members/zambied/projects" rel="noopener me">CurseForge</a>.</p>
 <p>O Portal é um projeto pessoal. Não tem anúncios, nem versão paga, nem nada para comprar. O código é público, sob a GPL-3.0, então você mesmo pode ver o que ele faz. <a class="link" href="https://github.com/{{config.repo}}">Leia o código-fonte</a></p>
 
-<h2>Do que ele é feito</h2>
-<p>O Portal é feito a partir do <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, que vem do PolyMC e do MultiMC. Anos de trabalho cuidadoso desses projetos estão por baixo de tudo aqui. O Portal é separado deles, e não é endossado pelo projeto Prism Launcher nem afiliado a ele. <a class="link" href="/credits">Créditos e licenças</a></p>
+<h2>Em que ele se baseia</h2>
+<p>O Portal é baseado no <a class="link" href="https://prismlauncher.org">Prism Launcher</a>, que vem do PolyMC e do MultiMC. Anos de trabalho cuidadoso desses projetos estão por baixo de tudo aqui. O Portal é separado deles, e não é endossado pelo projeto Prism Launcher nem afiliado a ele. <a class="link" href="/credits">Créditos e licenças</a></p>
 
 <h2 id="contact">Como falar comigo</h2>
 <ul>
@@ -33,9 +33,9 @@ css: pages
 <p>Traga os problemas do Portal para o Portal, não para a comunidade do Prism Launcher. Eles não têm como consertar.</p>
 
 <h2 id="signing">Assinatura de código</h2>
-{{#config.signPath}}<p>Assinatura de código gratuita fornecida pela <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado da <a class="link" href="https://signpath.org">SignPath Foundation</a>. Quais arquivos são assinados, como uma versão é gerada e como eu aprovo cada uma estão na <a class="link" href="/code-signing">Política de assinatura de código</a>.</p>{{/config.signPath}}
-{{^config.signed}}<p>As versões ainda não são assinadas, então o SmartScreen do Windows pergunta antes de abrir o instalador. O que você já pode conferir hoje vale mais do que um nome: todas as versões desde a 1.0.6 são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada download completo leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation). O instalador pequeno tem, em vez disso, uma soma de verificação na <a class="link" href="/download">página de download</a>. <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
-{{#config.signed}}<p>Todas as versões desde a 1.0.6 também são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada download completo leva um registro assinado disso, chamado atestado de procedência do build (build provenance attestation). O instalador pequeno tem, em vez disso, uma soma de verificação na <a class="link" href="/download">página de download</a>. <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
+{{#config.signPath}}<p>Assinatura de código gratuita fornecida pela <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificado da <a class="link" href="https://signpath.org">SignPath Foundation</a>. Quais arquivos são assinados, como uma versão é gerada e como eu aprovo cada uma: está tudo na <a class="link" href="/code-signing">Política de assinatura de código</a>.</p>{{/config.signPath}}
+{{^config.signed}}<p>As versões ainda não são assinadas, então o SmartScreen do Windows pergunta antes de abrir o instalador. O que você já pode conferir hoje vale mais do que um nome: todas as versões desde a 1.0.6 são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada download completo traz um registro assinado disso, chamado atestado de procedência da build (build provenance attestation). O instalador pequeno tem, em vez disso, um checksum na <a class="link" href="/download">página de download</a>. <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
+{{#config.signed}}<p>Todas as versões desde a 1.0.6 também são geradas em público pelo GitHub Actions a partir de um commit que você pode ler, e cada download completo traz um registro assinado disso, chamado atestado de procedência da build (build provenance attestation). O instalador pequeno tem, em vez disso, um checksum na <a class="link" href="/download">página de download</a>. <a class="link" href="/help/check-your-download">Confira seu download</a></p>{{/config.signed}}
 </div>
 <aside class="facts" aria-label="O Portal em resumo">
 <dl>

@@ -1,0 +1,71 @@
+source: 8069193f
+title: Cara memasang mod dalam Minecraft Java
+seo: Cara Pasang Mod dalam Minecraft Java Edition
+crumb: guides
+published: 2026-12-22
+ld: faq app
+keywords: cara pasang mod minecraft, cara install mod minecraft java, tambah mod minecraft, pasang mod fabric, pasang mod forge, neoforge, quilt, folder mods minecraft, di mana folder mods minecraft, mod loader, install fabric, install forge, how to install minecraft mods, minecraft mods folder
+description: Cara memasang mod dalam Minecraft: Java Edition dengan launcher atau secara manual: pilih mod loader, padankan versi Minecraft, dan tambah mod yang diperlukan.
+lead: Untuk memasang mod dalam Minecraft: Java Edition, anda memerlukan mod loader seperti Fabric atau NeoForge, dan mod yang dibuat untuk loader itu dan versi Minecraft anda. Launcher seperti Portal menyediakan loader dan menambah apa yang diperlukan oleh setiap mod. Secara manual, anda menjalankan pemasang loader dan menyalin fail ke dalam folder mods.
+group: mods
+order: 2
+card: Pasang mod dalam Minecraft Java
+say: Pilih loader, padankan versi, tambah mod. Cara cepat dan cara manual.
+pic: c-library
+picalt: Enam instance Minecraft dalam pustaka Portal, setiap satu dengan versi Minecraft dan mod loadernya.
+shot: c-create
+shotalt: Tetingkap Instance baharu dalam Portal, dengan nama, versi Minecraft dan sebaris mod loader untuk dipilih.
+go: #by-hand|Buat secara manual
+end: Dunia pertama anda dengan mod hanya beberapa minit lagi.
+next: install-minecraft-modpacks update-minecraft-mods fix-minecraft-modpack-crash
+---
+<div class="gd">
+<h2>Pasang mod dengan launcher</h2>
+<ol class="steps">
+<li><strong>Buat instance</strong>Dalam <a class="link" href="/download">Portal Launcher</a>, tekan “Instance baharu”. Pilih versi Minecraft dan mod loader. Itu salinan permainan yang berasingan, jadi dunia anda yang lain selamat.</li>
+<li><strong>Tambah mod</strong>Buka tab Kandungan dan tekan “Tambah kandungan”. Carian ini meliputi Modrinth dan CurseForge, dan hanya menunjukkan mod yang serasi dengan versi dan loader anda.</li>
+<li><strong>Tekan “Main”</strong>Apa-apa yang diperlukan oleh mod, seperti Fabric API, sudah ditambah sekali. Java yang betul pun sudah dimuat turun.</li>
+</ol>
+
+<h2>Fabric, Forge, NeoForge atau Quilt?</h2>
+<p>Setiap mod dibuat untuk loader tertentu, jadi mod yang anda mahu menentukan pilihannya. Halaman setiap mod menyatakan loader yang disokong.</p>
+<dl class="points">
+<div><dt>Fabric</dt><dd>Ringan, dan cepat menyokong versi Minecraft baharu. Banyak mod prestasi ada di sini, seperti Sodium.</dd></div>
+<div><dt>NeoForge</dt><dd>Kebanyakan mod besar yang menambah kandungan untuk versi Minecraft lebih baharu ada di sini.</dd></div>
+<div><dt>Forge</dt><dd>Digunakan oleh pack dan mod yang lebih lama.</dd></div>
+<div><dt>Quilt</dt><dd>Berkait rapat dengan Fabric, dan boleh menjalankan banyak mod Fabric.</dd></div>
+</dl>
+
+<h2 id="by-hand">Pasang mod secara manual</h2>
+<p>Cara ini untuk Minecraft Launcher yang rasmi.</p>
+<ol class="steps">
+<li><strong>Pasang loader</strong>Muat turun pemasangnya dari laman loader itu sendiri, jalankan untuk versi Minecraft anda, dan satu profil akan ditambah dalam Minecraft Launcher.</li>
+<li><strong>Mulakan profil itu sekali</strong>Folder mods akan dibuat. Kemudian tutup permainan.</li>
+<li><strong>Muat turun mod</strong>Dari halamannya di Modrinth atau CurseForge. Pastikan versi Minecraft dan loadernya sepadan.</li>
+<li><strong>Dapatkan apa yang diperlukannya</strong>Halaman itu menyenaraikan mod lain yang diperlukan. Untuk Fabric, hampir selalu Fabric API.</li>
+<li><strong>Salin fail .jar ke dalam folder mods</strong>Jangan ekstrak fail itu. Mulakan profil loader sekali lagi.</li>
+</ol>
+
+<h2>Di mana folder mods Minecraft</h2>
+<div class="compare" role="region" aria-label="Lokasi folder mods" tabindex="0"><table>
+<thead><tr><th scope="col">Sistem</th><th scope="col">Launcher rasmi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td><code>%APPDATA%\.minecraft\mods</code></td></tr>
+<tr><th scope="row">macOS</th><td><code>~/Library/Application Support/minecraft/mods</code></td></tr>
+<tr><th scope="row">Linux</th><td><code>~/.minecraft/mods</code></td></tr>
+</tbody>
+</table></div>
+<p class="compare__note">Dalam Portal dan launcher lain yang menggunakan instance, setiap instance ada folder mods sendiri. Dalam Portal, anda tidak perlu membukanya langsung: seret fail <code>.jar</code> ke senarai Mod.</p>
+
+<h2>Soalan lazim</h2>
+<h3>Kenapa mod saya tidak muncul dalam permainan?</h3>
+<p>Kemungkinan besar anda memulakan Minecraft biasa, bukan profil loader, atau mod itu untuk loader atau versi lain. Dalam Forge dan NeoForge, skrin utama ada butang Mods yang menyenaraikan apa yang dimuatkan.</p>
+<h3>Bolehkah mod Fabric dan Forge digunakan bersama?</h3>
+<p>Biasanya tidak. Pilih satu loader untuk setiap instance. Banyak mod ada versi untuk kedua-duanya.</p>
+<h3>Adakah mod Minecraft selamat?</h3>
+<p>Mod ialah program, jadi tempat anda mendapatkannya penting. Guna Modrinth, CurseForge atau halaman pembuatnya sendiri, dan elakkan laman yang memuat naik semula mod orang lain.</p>
+<h3>Bagaimana cara membuang mod?</h3>
+<p>Dalam Portal, matikan atau buang mod itu dalam tab Kandungan, dan buat asal dari Sejarah kalau anda berubah fikiran. Secara manual, keluarkan fail jarnya dari folder mods. Blok dan item daripada mod itu akan hilang dari dunia anda, jadi sandarkan dunia dahulu.</p>
+<h3>Bolehkah saya menambah shader dengan cara yang sama?</h3>
+<p>Hampir sama. Shader pack juga memerlukan mod shader, seperti Iris. <a class="link" href="/help/shaders-and-resource-packs">Shader dan resource pack</a></p>
+</div>

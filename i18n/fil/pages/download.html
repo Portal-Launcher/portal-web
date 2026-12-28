@@ -1,0 +1,83 @@
+source: 5e4d10cd
+title: Download
+seo: I-download ang Portal Launcher: Libreng Minecraft Launcher
+ld: app
+keywords: installer, setup, exe, zip, portable, mac, macos, dmg, apple silicon, linux, appimage, steam deck, laki, gaano kalaki, ilang mb, size, checksum, sha256, lumang bersyon, pinakabagong bersyon, older versions, latest version, minecraft launcher download, libre, free, paano mag-download, pc, laptop
+description: I-download ang Portal Launcher, ang libreng Minecraft launcher na walang ads, para sa {{os.names}}. Mga pack mula sa CurseForge at Modrinth, shared sa mga kaibigan.
+css: pages
+---
+<div class="wrap page-head dl{{#release.dmg}} has-mac{{/release.dmg}}{{#release.appimage}} has-linux{{/release.appimage}}">
+<div class="dl__main">
+<h1 class="display display--m">I-download ang Portal Launcher</h1>
+<div class="on-win">
+<p class="lead">Ini-install ng Portal Launcher ang Minecraft: Java Edition kasama ang mga mod at modpack mula sa Modrinth at CurseForge, at sinisiguro nitong pareho ang pack ninyong magkakaibigan. Libre ito at walang ads. <span class="for-win">Para sa Windows 10 at Windows 11, 64-bit. Para makapaglaro, kailangan mo ng Microsoft account na may Minecraft: Java Edition.</span><span class="for-phone">Para sa {{#os.windowsOnly}}mga Windows PC ang Portal{{/os.windowsOnly}}{{^os.windowsOnly}}computer ang Portal: {{os.names}}{{/os.windowsOnly}}. Buksan ang page na ito sa computer mo para makuha ito, o i-download dito at kopyahin papunta roon.</span><span class="for-other">Para sa {{#os.windowsOnly}}Windows 10 at Windows 11{{/os.windowsOnly}}{{^os.windowsOnly}}{{os.names}}{{/os.windowsOnly}} ang Portal. Ito ang download para sa Windows{{^os.windowsOnly}}, at nasa ibaba ang iba pa{{/os.windowsOnly}}.</span><span class="for-oldwin">Kailangan ng Portal ang Windows 10 o Windows 11, 64-bit, kaya hindi gagana ang installer na ito sa Windows 7 o 8. Para makapaglaro, kailangan mo ng Microsoft account na may Minecraft: Java Edition.</span><span class="for-arm">Gumagana ang Portal sa mga PC na may 64-bit na processor ng Intel at AMD{{#release.dmg}} at sa mga Mac{{/release.dmg}}, kaya hindi pa ito gagana sa ARM na computer gaya ng Raspberry Pi. Kung ilalagay mo ang Portal sa ibang computer, nandito{{^os.windowsOnly}} o nasa ibaba{{/os.windowsOnly}} ang download nito.</span></p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.web}}">{{icon download}}I-download ang installer</a></div>
+<p class="dl__meta">Bersyon {{release.version}} · {{release.day}} · <a class="link" href="{{release.setup.url}}">Buong installer</a>, {{release.setupSize}} · <a class="link" href="/changelog">Ano ang bago</a>{{#github}} · <span data-gh="downloads">{{github.downloadsText}}</span> download na{{/github}}</p>
+</div>
+{{#release.dmg}}<div class="on-mac">
+<p class="lead">Ini-install ng Portal Launcher ang Minecraft: Java Edition kasama ang mga mod at modpack mula sa Modrinth at CurseForge, at sinisiguro nitong pareho ang pack ninyong magkakaibigan. Libre ito at walang ads. Para sa macOS 13 Ventura o mas bago, sa mga Mac na Apple silicon at Intel. Para makapaglaro, kailangan mo ng Microsoft account na may Minecraft: Java Edition.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.dmg.url}}">{{icon download}}I-download para sa Mac</a></div>
+<p class="dl__meta">Bersyon {{release.version}} · {{release.day}} · Disk image, {{release.dmgSize}}, iisang app para sa Apple silicon at Intel · <a class="link" href="/changelog">Ano ang bago</a></p>
+</div>{{/release.dmg}}
+{{#release.appimage}}<div class="on-linux">
+<p class="lead">Ini-install ng Portal Launcher ang Minecraft: Java Edition kasama ang mga mod at modpack mula sa Modrinth at CurseForge, at sinisiguro nitong pareho ang pack ninyong magkakaibigan. Libre ito at walang ads. Iisang AppImage para sa mga 64-bit x86 PC, kasama ang Steam Deck, na gumagana sa karamihan ng mga distribution. Para makapaglaro, kailangan mo ng Microsoft account na may Minecraft: Java Edition.</p>
+<div class="step__go"><a class="btn btn--primary btn--lg" href="{{release.appimage.url}}">{{icon download}}I-download para sa Linux</a></div>
+<p class="dl__meta">Bersyon {{release.version}} · {{release.day}} · AppImage, {{release.appimageSize}} · <a class="link" href="/changelog">Ano ang bago</a></p>
+</div>{{/release.appimage}}
+<p class="dl__meta">May tanong, o naghahanap ng kalaro? <a class="link" href="{{config.discord}}" rel="noopener">Sumali sa Discord ng Portal</a></p>
+</div>
+<ol class="dl__steps">
+<li class="on-win"><strong>Buksan ang file.</strong> Para sa user mo lang ini-install ang Portal. Kung wala sa PC mo ang Visual C++ runtime ng Microsoft, kukunin ito ng installer, at baka humingi ng administrator ang bahaging iyon.</li>
+{{^config.signed}}<li class="on-win"><strong>Baka magbabala ang Windows.</strong> Pindutin ang <em>More info</em>, tapos <em>Run anyway</em>. Lumalabas ito dahil hindi pa code signed ang installer. <a class="link" href="/help/check-your-download">Ikaw mismo ang mag-check</a></li>{{/config.signed}}
+{{#accounts}}{{#release.asksStatistics}}<li class="on-win"><strong>Mga play statistic.</strong> Kapag may Portal account ka, nagse-save ang launcher ng mga play statistic para sa profile mo. Sinasabi ito ng installer, at nasa Mga opsyon ang switch para i-off ang mga ito. <a class="link" href="/privacy#statistics">Ano ang sine-save</a></li>{{/release.asksStatistics}}{{/accounts}}
+{{#release.dmg}}<li class="on-mac"><strong>Buksan ang disk image.</strong> I-drag ang <em>Portal Launcher</em> papunta sa <em>Applications</em>.</li>
+<li class="on-mac"><strong>Magtatanong ang macOS sa unang beses.</strong> Hindi pa notarized ng Apple ang Portal, kaya sasabihin ng macOS na hindi nito ma-check ang app. Pindutin ang <em>Done</em>, buksan ang <em>System Settings</em>, tapos ang <em>Privacy &amp; Security</em>, at pindutin ang <em>Open Anyway</em> sa tabi ng Portal Launcher. Sa macOS 13 at 14, mag-Control-click sa app at piliin ang <em>Open</em>. <a class="link" href="/help/install#on-a-mac">Ang bawat hakbang</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="on-linux"><strong>Payagan itong tumakbo.</strong> Sa file manager mo, buksan ang <em>Properties</em> ng file at payagan itong patakbuhin bilang program, o patakbuhin ang <code>chmod +x {{release.appimage.name}}</code>.</li>
+<li class="on-linux"><strong>Buksan ito.</strong> Walang kailangang i-install: kusang nagdadagdag ang Portal ng sarili nito sa menu ng mga application, at nag-a-update ito sa loob ng parehong file. <a class="link" href="/help/install#on-linux">Ang bawat hakbang</a></li>{{/release.appimage}}
+<li><strong>Mag-sign in sa Minecraft.</strong> Sa mismong page ito ng Microsoft. Pagkatapos, iaalok ng Portal na dalhin dito ang mga instance mo mula sa ibang launcher.</li>
+<li><strong>Sumali sa Discord.</strong> Sa <a class="link" href="{{config.discord}}" rel="noopener">Discord ng Portal</a> ka puwedeng magtanong at maghanap ng makakalaro.</li>
+</ol>
+</div>
+<div class="wrap dl__shot"><div class="shot dl__close">{{img c-play sizes="92vw" alt="Ang Cherry Valley SMP sa Portal, handa nang laruin."}}</div><div class="shot dl__wide">{{img home sizes="(max-width: 1300px) 92vw, 1234px" alt="Ang Home ng Portal Launcher: handa nang laruin ang Cherry Valley SMP, at may iba pang pack sa ilalim nito."}}</div></div>
+<div class="wrap dl__rest">
+<section class="panel dl__card">
+<h2>Iba pang paraan para makuha ito</h2>
+<ul class="dl__files">
+<li><a href="{{release.setup.url}}">{{icon hard-drive}}<span><strong>Buong installer</strong><span>Nasa isang file na ang lahat, kaya hindi na kailangang i-download ang Portal habang nag-i-install. {{release.setupSize}}.</span></span>{{icon download}}</a></li>
+{{#release.zip}}<li><a href="{{release.zip.url}}">{{icon package}}<span><strong>Zip file</strong><span>I-unzip kahit saan at patakbuhin ang portallauncher.exe. Nasa user folder mo pa rin ang mga instance mo. {{release.zipSize}}.</span></span>{{icon download}}</a></li>{{/release.zip}}
+<li class="not-win"><a href="{{release.web}}">{{icon monitor}}<span><strong>Para sa Windows</strong><span>Ang installer, para sa Windows 10 at 11. Kinukuha nito ang pinakabagong Portal habang nag-i-install.</span></span>{{icon download}}</a></li>
+{{#release.dmg}}<li class="not-mac"><a href="{{release.dmg.url}}">{{icon apple}}<span><strong>Para sa Mac</strong><span>Disk image para sa macOS 13 o mas bago, Apple silicon at Intel. {{release.dmgSize}}.</span></span>{{icon download}}</a></li>{{/release.dmg}}
+{{#release.appimage}}<li class="not-linux"><a href="{{release.appimage.url}}">{{icon terminal}}<span><strong>Para sa Linux</strong><span>AppImage para sa mga 64-bit x86 PC at sa Steam Deck. {{release.appimageSize}}.</span></span>{{icon download}}</a></li>{{/release.appimage}}
+<li><a href="https://github.com/{{config.repo}}/releases">{{icon clock}}<span><strong>Mga lumang bersyon</strong><span>Bawat release, kasama ang notes nito.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="https://github.com/{{config.repo}}">{{icon github}}<span><strong>Source code</strong><span>GPL-3.0. Ikaw mismo ang mag-build nito, o i-star ito para mahanap ng iba ang Portal.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="{{config.discord}}" rel="noopener">{{icon message-circle}}<span><strong>Discord</strong><span>Magtanong, mag-share ng mga pack at makipagkilala sa ibang player.</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>
+<div class="dl__stack"><section class="panel dl__card">
+<h2>I-check ang file</h2>
+<p class="muted">Bina-build sa publiko ang bawat release, mula sa code na puwede mong basahin. <a class="link" href="/help/check-your-download">Paano i-check ang download mo</a></p>
+<details class="dl__sums"><summary>Mga SHA-256 sum{{icon chevron-down}}</summary>
+<p><code>{{config.installer.name}}</code></p><p class="dl__hash"><code>{{release.webSum}}</code></p>
+<p><code>{{release.setup.name}}</code></p><p class="dl__hash"><code>{{release.sum}}</code></p>
+{{#release.dmg}}<p><code>{{release.dmg.name}}</code></p><p class="dl__hash"><code>{{release.dmgSum}}</code></p>
+{{/release.dmg}}{{#release.appimage}}<p><code>{{release.appimage.name}}</code></p><p class="dl__hash"><code>{{release.appimageSum}}</code></p>
+{{/release.appimage}}</details>
+{{#config.signPath}}<p class="muted">Libreng code signing mula sa <a class="link" href="https://about.signpath.io">SignPath.io</a>, certificate mula sa <a class="link" href="https://signpath.org">SignPath Foundation</a>. Nasa <a class="link" href="/code-signing">Policy sa code signing</a> kung aling mga file ang signed at kung sino ang nag-aapruba sa bawat release.</p>{{/config.signPath}}
+</section>
+{{#os.every}}<section class="panel dl__card">
+<h2>Windows, Mac at Linux</h2>
+<p class="muted">Pare-pareho ang Portal sa tatlong ito, at puwedeng mag-share ng pack at sumali sa laro ng isa’t isa ang magkakaibigan kahit alin ang gamit nila. Nananatili ang mga instance mo sa computer kung nasaan ang mga ito: para dalhin ang isa, i-export ito at buksan sa kabilang computer.</p>
+<ul class="dl__files dl__files--after">
+<li><a href="/features">{{icon star}}<span><strong>Ano ang kaya ng Portal</strong><span>Lahat ng feature sa isang page, may mga larawan.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>Ano ang kailangan</strong><span>Ang bawat system, Java at kung gaano kalaking space.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/help/update-or-remove">{{icon refresh-cw}}<span><strong>Mga update</strong><span>Paano nag-a-update ang Portal sa bawat system.</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>{{/os.every}}{{^os.every}}<section class="panel dl__card">
+<h2>Mac at Linux</h2>
+<p class="muted">{{#os.windowsOnly}}Windows lang muna ang Portal sa ngayon, at babalik ang macOS at Linux.{{/os.windowsOnly}}{{#os.mac}}May Portal na para sa Windows at macOS, at babalik ang Linux.{{/os.mac}}{{#os.linux}}May Portal na para sa Windows at Linux, at babalik ang macOS.{{/os.linux}} Hanggang doon, gumagana sa dalawa ang <a class="link" href="https://prismlauncher.org">Prism Launcher</a> na pinagbatayan ng Portal, at nabubuksan sa <a class="link" href="https://modrinth.com/app">Modrinth App</a> ang mga pack na galing sa Portal, kaya makakasali pa rin sa iyo ang mga kaibigan mong nasa ibang system.</p>
+<ul class="dl__files dl__files--after">
+<li><a href="/help/not-on-windows">{{icon laptop}}<span><strong>Kung hindi Windows ang gamit mo</strong><span>Ano ang gumagana ngayon, at paano maglaro nang magkasama.</span></span>{{icon arrow-right}}</a></li>
+<li><a href="/requirements">{{icon hard-drive}}<span><strong>Ano ang kailangan</strong><span>Windows, Java at kung gaano kalaking space.</span></span>{{icon arrow-right}}</a></li>
+</ul>
+</section>{{/os.every}}
+</div></div>

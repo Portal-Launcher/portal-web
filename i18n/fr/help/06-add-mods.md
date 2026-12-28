@@ -7,23 +7,23 @@ keywords: installer des mods, ajouter des mods, modrinth, curseforge, découvrir
 ---
 ## Depuis une instance
 
-Ouvrez l’instance, allez dans **Contenu**, et appuyez sur **Ajouter du contenu**. La recherche ne montre que ce qui convient : la bonne version de Minecraft et le bon chargeur de mods. Tout ce dont un mod a besoin pour fonctionner est ajouté avec lui.
+Ouvrez l’instance, allez dans **Contenu**, et cliquez sur **Ajouter du contenu**. La recherche ne montre que ce qui convient : la bonne version de Minecraft et le bon chargeur de mods. Tout ce dont un mod a besoin pour fonctionner est ajouté avec lui.
 
 Une instance sans chargeur de mods ne peut pas recevoir de mods. Son onglet Contenu propose d’abord **Installer un chargeur de mods**.
 
 ## Depuis Découvrir
 
-**Découvrir** affiche Modrinth et CurseForge côte à côte, pour les packs de mods, les mods, les packs de ressources, les shaders et les packs de données. Chaque projet a une page complète : description, images, versions, journal des modifications, et pour un pack de mods, ce qu’il contient.
+**Découvrir** affiche Modrinth et CurseForge côte à côte, pour les modpacks, les mods, les packs de ressources, les shaders et les packs de données. Chaque projet a une page complète : description, images, versions, journal des modifications, et pour un modpack, ce qu’il contient.
 
-![La page Découvrir sur son onglet Packs de mods, avec des onglets pour les mods, les packs de ressources, les shaders, les packs de données et les favoris, un bouton Filtres, et un pack en grand avec son bouton Installer.](discover)
+![La page Découvrir sur son onglet Modpacks, avec des onglets pour les mods, les packs de ressources, les shaders, les packs de données et les favoris, un bouton Filtres, et un pack en grand avec son bouton Installer.](discover)
 
-Appuyez sur **Ajouter à l’instance** et choisissez l’instance. Pour un pack de mods, le bouton dit **Installer**, et crée une nouvelle instance. Les téléchargements passent dans une file d’attente : vous pouvez donc continuer à parcourir pendant ce temps.
+Cliquez sur **Ajouter à l’instance** et choisissez l’instance. Pour un modpack, le bouton dit **Installer**, et crée une nouvelle instance. Les téléchargements passent dans une file d’attente : vous pouvez donc continuer à parcourir pendant ce temps.
 
 Certains mods CurseForge doivent être récupérés dans votre navigateur. Portal vous guide : voir [Les mods à télécharger à la main](/help/download-by-hand).
 
 ## Favoris et listes
 
-Mettez une étoile sur n’importe quoi pour le garder. Rangez vos favoris dans des listes, comme « Dans tous mes packs », et ajoutez une liste entière à une instance d’un seul coup.
+Mettez une étoile à tout ce que vous voulez garder. Rangez vos favoris dans des listes, comme « Dans tous mes packs », et ajoutez une liste entière à une instance d’un seul coup.
 
 Une liste peut être enregistrée dans un fichier et ouverte sur un autre PC, ou envoyée à un ami.
 

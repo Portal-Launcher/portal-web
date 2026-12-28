@@ -9,13 +9,13 @@ O **Guarda-roupa** é onde ficam as suas skins. Ele mostra o seu jogador em 3D: 
 
 ![O Guarda-roupa, com o modelo do jogador à esquerda e, à direita, as escolhas de braço e de capa acima de uma grade de skins salvas.](wardrobe)
 
-O guarda-roupa precisa de uma conta do Minecraft com login feito. Veja [Contas do Minecraft](/help/minecraft-accounts).
+Para usar o guarda-roupa, você precisa ter feito login com uma conta do Minecraft. Veja [Contas do Minecraft](/help/minecraft-accounts).
 
 ## Usar uma skin
 
-Aperte **Adicionar** e traga uma skin: de um arquivo `.png`, de um nome de jogador, de um link, da área de transferência ou de outro launcher. Você também pode salvar a skin que está usando agora.
+Clique em **Adicionar** e traga uma skin: de um arquivo `.png`, de um nome de jogador, de um link, da área de transferência ou de outro launcher. Você também pode salvar a skin que está usando agora.
 
-Escolha o tipo de braço **Clássico** ou **Fino** que combina com a skin e aperte **Usar esta skin**. A skin é enviada para a Mojang, então ela aparece em todos os launchers e em todos os servidores.
+Escolha o tipo de braço **Clássico** ou **Fino** que combina com a skin e clique em **Usar esta skin**. A skin é enviada para a Mojang, então ela aparece em todos os launchers e em todos os servidores.
 
 ## Capas e élitros
 
@@ -27,11 +27,11 @@ O pintor edita uma skin pixel por pixel, no próprio modelo. Use para consertar 
 
 ## Visuais
 
-Um visual é uma skin e uma capa, salvas com um nome. Um visual também pode ficar ligado a uma instância, para ser colocado sozinho quando essa instância inicia: armadura para o pack de aventura, macacão para a fazenda.
+Um visual é uma skin e uma capa, salvas com um nome. Um visual também pode ficar ligado a uma instância, para ser usado automaticamente quando essa instância inicia: armadura para o pack de aventura, macacão para a fazenda.
 
 ## Histórico
 
-O Portal lembra, daqui para a frente, cada skin que ele vê as suas contas usarem, então você pode voltar na lista e usar uma antiga de novo. **Procurar neste PC** encontra as mais antigas.
+A partir de agora, o Portal guarda cada skin que vê nas suas contas, então você pode voltar na lista e usar uma antiga de novo. **Procurar neste PC** encontra as mais antigas.
 
 Esta lista fica no seu PC. As skins do seu perfil são uma lista à parte. Todos podem vê-la, menos as skins que você ocultar.
 
