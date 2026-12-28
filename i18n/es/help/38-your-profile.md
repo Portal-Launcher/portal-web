@@ -1,4 +1,4 @@
-source: f1685693
+source: 012db70e
 title: Tu perfil, tus skins y tus horas totales
 section: Cuentas y amigos
 description: Qué hay en tu perfil, las skins y las capas que muestra, los comentarios, quién puede ver cada parte, cómo se cuentan tus horas totales y cómo comparar, bloquear o denunciar.
@@ -9,7 +9,7 @@ Haz clic en tu cara, abajo en la barra lateral, y luego en tu nombre para ver tu
 
 Para buscar a alguien, abre la búsqueda y escribe su nombre de Minecraft. Se puede encontrar a cualquiera que tenga una cuenta de Minecraft, aunque nunca haya usado Portal: verás su skin y su capa, y puedes enviarle una solicitud de amistad o seguirlo. También ves los nombres, las skins y las capas que tuvo antes, hasta donde Portal los conoce. Desde la primera vez que alguien busca a un jugador, Portal vuelve a consultar sus datos automáticamente, hasta dos veces al día, y guarda cada cambio. Todo el mundo puede verlos, pero quienes usan Portal pueden ocultar cualquiera de sus nombres o skins. En este sitio web, tu propio perfil está en [la página de tu cuenta](/account).
 
-Un perfil tiene hasta cuatro pestañas: **Resumen**, **Armario**, con sus skins y capas, **Jugado**, con sus packs y sus primeras veces, y **Reseñas**. Las pestañas vacías no se muestran. En este sitio, las horas y las primeras veces tienen su propia pestaña: **Estadísticas**.
+Un perfil tiene hasta cuatro pestañas: **Resumen**, **Armario**, con sus skins y capas, **Jugado**, con sus packs, y **Reseñas**. Las pestañas vacías no se muestran. En este sitio, las horas tienen su propia pestaña: **Estadísticas**.
 
 Para enviarle tu perfil a alguien, abre el menú que hay junto a sus botones y copia el enlace. Quien lo abra inicia sesión primero y ve solo lo que tú le muestras. En este sitio, presiona **Compartir**.
 
@@ -105,7 +105,7 @@ Todos los perfiles muestran cuántos seguidores tiene alguien, incluso los que n
 
 ## Comparar
 
-Presiona **Comparar** en el perfil de un amigo. Ves lado a lado las estadísticas que los dos muestran: horas, bloques, distancias, monstruos, primeras veces y más. Pasa el mouse sobre una para verla más grande.
+Presiona **Comparar** en el perfil de un amigo. Ves lado a lado las estadísticas que los dos muestran: horas, bloques, distancias, monstruos y más. Pasa el mouse sobre una para verla más grande.
 
 - **Por cada hora** lo hace justo cuando uno de los dos jugó mucho más tiempo. Se basa en las horas en sus propios mundos, porque los servidores no comparten sus números.
 - Si los dos juegan el mismo pack, elígelo arriba para comparar solo ese pack.

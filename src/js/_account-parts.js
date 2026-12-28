@@ -12,7 +12,7 @@ import { bust } from "./_figure.js";
 import { badge } from "./_badges.js";
 import { packs as lookUp, pic } from "./_packs.js";
 import { VALLEY } from "./_scenes.js";
-import { FIRSTS, countsOf, dayOf, hoursIn, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
+import { countsOf, dayOf, hoursIn, hoursLong, hoursOf, linksOf, monthOf, split, trait } from "./_life.js";
 
 export const away = { target: "_blank", rel: "noopener noreferrer", referrerpolicy: "no-referrer" };
 export const part = (title, ...kids) => h("section", { class: "part" }, h("h2", {}, title), ...kids);
@@ -106,11 +106,9 @@ export const faces = (people) =>
   );
 
 // ---- hours ----
-const firstsOf = (p) => (p.firsts ?? []).filter((f) => Object.hasOwn(FIRSTS, f.key));
-const yearOf = (f) => new Date(f.at).getUTCFullYear();
-export const hasStats = (p) => !!(p.hours || firstsOf(p).length || p.best?.length || (p.stats && countsOf(p.stats).length));
-/** The years as bars. The one that is looked at says its hours, or else the longest: `lit(year)` hears which. */
-function years(p, lit) {
+export const hasStats = (p) => !!(p.hours || p.best?.length || (p.stats && countsOf(p.stats).length));
+/** The years as bars. The one that is looked at says its hours, or else the longest. */
+export function life(p) {
   const byYear = p.hours?.years ?? {},
     all = Object.keys(byYear).map(Number);
   if (all.length < 2) return null;
@@ -118,13 +116,10 @@ function years(p, lit) {
     to = Math.max(...all),
     most = Math.max(...Object.values(byYear)),
     best = all.find((y) => byYear[y] === most),
-    span = Array.from({ length: to - from + 1 }, (_, i) => from + i),
-    first = (y) => firstsOf(p).filter((f) => yearOf(f) === y),
-    what = (y) => [byYear[y] ? hoursLong(byYear[y]) : t("acc.c.nothing"), ...first(y).map((f) => FIRSTS[f.key])];
-  const light = (y, pointed = true) => {
+    span = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const light = (y) => {
     list.querySelector(".is-lit")?.classList.remove("is-lit");
     list.children[y - from]?.classList.add("is-lit");
-    lit?.(pointed ? y : 0);
   };
   const bars = span.map((y) => {
     const s = byYear[y] ?? 0,
@@ -134,7 +129,7 @@ function years(p, lit) {
           type: "button",
           tabindex: y === best ? 0 : -1,
           style: `--k:${s ? Math.max(0.02, s / most) : 0}`,
-          "aria-label": t("acc.c.labelled", y, facts(what(y))),
+          "aria-label": t("acc.c.labelled", y, s ? hoursLong(s) : t("acc.c.nothing")),
         },
         h("span", { class: "years__bar" }, h("span", { class: "years__n" }, s ? hoursLong(s) : t("acc.c.nothing")), h("i", {})),
         h("span", { class: "years__y" }, h("b", {}, String(y).slice(0, 2)), String(y).slice(2)),
@@ -147,7 +142,7 @@ function years(p, lit) {
     { class: `years${span.length > 9 ? " is-many" : ""}`, "aria-label": t("acc.pro.hoursByYear") },
     bars.map((b) => h("li", {}, b)),
   );
-  list.addEventListener("pointerleave", () => list.contains(document.activeElement) || light(best, false));
+  list.addEventListener("pointerleave", () => list.contains(document.activeElement) || light(best));
   // one stop for the keyboard, and the arrows from year to year
   list.addEventListener("keydown", (e) => {
     const i = bars.indexOf(document.activeElement),
@@ -158,26 +153,8 @@ function years(p, lit) {
     bars[next].tabIndex = 0;
     bars[next].focus();
   });
-  light(best, false);
-  return { el: list, light: (y) => (y ? light(y) : light(best, false)) };
-}
-/** The years, and beside them the first times. Pointing at one of either lights up what belongs to it. */
-export function life(p) {
-  const all = firstsOf(p),
-    marks = all.map((f) => {
-      const li = h("li", {}, h("strong", {}, FIRSTS[f.key]), h("span", {}, p.relation === "none" ? monthOf(f.at) : dayOf(f.at)));
-      li.addEventListener("pointerenter", () => chart?.light(yearOf(f)));
-      li.addEventListener("pointerleave", () => chart?.light(0));
-      return li;
-    }),
-    chart = years(p, (y) => marks.forEach((li, i) => li.classList.toggle("is-lit", yearOf(all[i]) === y)));
-  if (!chart && !marks.length) return null;
-  return h(
-    "div",
-    { class: `living${chart && marks.length ? "" : " is-one"}` },
-    chart?.el,
-    marks.length ? h("section", { class: "firsts" }, h("h2", { class: "sr" }, t("acc.pro.firsts")), h("ul", {}, marks)) : null,
-  );
+  light(best);
+  return h("div", { class: "living" }, list);
 }
 /** How long in all, and since when; and where not all of it was timed by Portal, how much was. */
 export function total(p, self) {

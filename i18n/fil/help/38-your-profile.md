@@ -1,4 +1,4 @@
-source: f1685693
+source: 012db70e
 title: Ang profile mo, mga skin at kabuuang oras
 section: Mga account at kaibigan
 description: Ano ang nasa profile mo, ang mga skin at cape doon, mga comment, sino ang nakakakita ng bawat bahagi, paano binibilang ang kabuuang oras mo, at paano magkumpara, mag-block o mag-report.
@@ -9,7 +9,7 @@ Para makita ang profile mo, i-click ang mukha mo sa ibaba ng sidebar, tapos ang 
 
 Para maghanap ng player, buksan ang paghahanap at i-type ang Minecraft username niya. Mahahanap ang lahat ng may Minecraft account, kahit hindi pa sila gumagamit ng Portal: makikita mo ang skin at cape nila, at puwede mo silang padalhan ng friend request o i-follow. Makikita mo rin ang mga dati nilang pangalan, skin at cape, kung alam ito ng Portal. Mula sa unang beses na may naghanap sa isang player, kusa nang binabalikan ng Portal ang player na iyon, hanggang dalawang beses sa isang araw, at sine-save ang bawat pagbabago. Nakikita ng lahat ang mga ito, pero puwedeng itago ng mga nasa Portal ang alinman sa sarili nilang pangalan at skin. Sa website na ito, nasa [account page mo](/account) ang sarili mong profile.
 
-Hanggang apat ang tab ng isang profile: **Overview**, **Wardrobe** na may mga skin at cape, **Nilaro** na may mga pack at mga unang beses, at **Mga review**. Hindi ipinapakita ang mga tab na walang laman. Sa website na ito, may sariling tab ang mga oras at unang beses, ang **Stats**.
+Hanggang apat ang tab ng isang profile: **Overview**, **Wardrobe** na may mga skin at cape, **Nilaro** na may mga pack, at **Mga review**. Hindi ipinapakita ang mga tab na walang laman. Sa website na ito, may sariling tab ang mga oras, ang **Stats**.
 
 Para ipadala sa iba ang profile mo, buksan ang menu sa tabi ng mga button nito at kopyahin ang link. Kailangan munang mag-sign in ng magbubukas nito, at makikita lang niya ang ipinapakita mo sa kanya. Sa website na ito, pindutin ang **I-share**.
 
@@ -105,7 +105,7 @@ Ipinapakita ng bawat profile kung ilan ang follower ng player, kahit ang profile
 
 ## Magkumpara
 
-Pindutin ang **Ikumpara** sa profile ng kaibigan. Magkatabi mong makikita ang mga statistic na pareho ninyong ipinapakita: mga oras, block, distansya, monster, mga unang beses at iba pa. Itapat ang mouse sa isa para makita ito nang mas malaki.
+Pindutin ang **Ikumpara** sa profile ng kaibigan. Magkatabi mong makikita ang mga statistic na pareho ninyong ipinapakita: mga oras, block, distansya, monster at iba pa. Itapat ang mouse sa isa para makita ito nang mas malaki.
 
 - **Kada oras**: patas ito kapag mas matagal nang naglalaro ang isa sa inyo. Nakabatay ito sa mga oras sa sarili ninyong mga world, dahil hindi ibinibigay ng mga server ang mga numero nila.
 - Kung pareho ninyong nilalaro ang isang pack, piliin ito sa itaas para iyon lang ang ikumpara.

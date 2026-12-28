@@ -1,0 +1,50 @@
+source: 8b013fdb
+title: RLCraft installieren
+seo: RLCraft installieren und richtig einstellen
+crumb: guides
+published: 2026-12-28
+ld: faq app
+keywords: RLCraft, RLCraft installieren, RLCraft Modpack, RLCraft Download, RLCraft RAM, RLCraft OptiFine, RLCraft schwarzer Bildschirm, RLCraft black screen, RLCraft 1.12.2, RLCraft Server, RLCraft Java
+description: RLCraft installieren, das Hardcore-Survival-Pack für Minecraft 1.12.2 mit Forge: wie viel RAM es braucht und welche OptiFine-Einstellung den schwarzen Bildschirm verhindert.
+lead: RLCraft ist ein sehr schweres Survival-Pack für Minecraft 1.12.2 mit Forge, mit Durst, Temperatur, Fähigkeiten, die du beim Leveln freischaltest, und eigenen Mobs und Dungeons. Es läuft auf einem alten Minecraft und braucht deshalb ein älteres Java, dazu mehr Arbeitsspeicher, als das Spiel von Haus aus bekommt. Mit einem Launcher, der sich um beides kümmert, ist es in ein paar Klicks installiert.
+group: packs
+order: 6
+card: RLCraft
+say: Hardcore-Survival mit Forge für 1.12.2, und die Einstellungen, die es braucht.
+go: #settings|Nötige Einstellungen
+end: Suche RLCraft in „Entdecken“ und drücke „Installieren“.
+next: install-dawncraft fix-minecraft-modpack-crash allocate-more-ram-to-minecraft
+---
+<div class="gd">
+<h2>RLCraft in Portal Launcher installieren</h2>
+<ol class="steps">
+<li><strong>Hol dir Portal Launcher</strong><a class="link" href="/download">Lade ihn herunter</a>, öffne ihn und melde dich mit dem Microsoft-Konto an, das Minecraft: Java Edition besitzt.</li>
+<li><strong>Suche das Pack</strong>Öffne „Entdecken“ und gib „RLCraft“ ein. Das richtige ist das von Shivaxi auf CurseForge.</li>
+<li><strong>Drücke „Installieren“</strong>Portal richtet Minecraft 1.12.2 und die Forge-Version ein, mit der das Pack kommt. Ist „Java von Portal verwalten lassen“ eingeschaltet, holt es das ältere Java, das 1.12.2 braucht, von selbst.</li>
+<li><strong>Gib ihm 4 GB, dann drücke „Spielen“</strong>Öffne den Tab „Einstellungen“ der Instanz und stelle die Menge unter „Java und Arbeitsspeicher“ ein, wie im nächsten Abschnitt beschrieben.</li>
+</ol>
+<p>Manche Autoren auf CurseForge erlauben anderen Launchern nicht, ihre Dateien herunterzuladen. Sind solche Dateien im Pack, öffnet Portal ein Fenster, das sie auflistet, mit einer Schaltfläche zur Seite jeder Datei. Lade sie in deinem Browser herunter, und Portal holt sie aus deinem Download-Ordner und macht weiter. <a class="link" href="/help/download-by-hand">Mehr dazu</a></p>
+
+<h2>Wie viel Arbeitsspeicher RLCraft braucht</h2>
+<p>Laut der Seite von RLCraft reicht 1 GB nicht, sie verlangt 3 bis 4 GB. Gib ihm im Tab „Einstellungen“ der Instanz 4 GB. Das gilt nur für diese Instanz, deine anderen Packs behalten ihre eigene Menge. <a class="link" href="/allocate-more-ram-to-minecraft">Wie viel RAM Minecraft braucht</a></p>
+
+<h2 id="settings">Einstellungen, die RLCraft braucht</h2>
+<p>Sie stehen auf der Seite des Packs, und die meisten betreffen OptiFine, das in RLCraft nicht enthalten ist. Lässt du OptiFine weg, brauchst du sie nicht.</p>
+<dl class="points">
+<div><dt>Nimm das neueste OptiFine für 1.12.2</dt><dd>Die Seite warnt, dass der ältere Build E3 abstürzt.</dd></div>
+<div><dt>Schalte „Schnelles Rendern“ aus</dt><dd>In den Einstellungen von OptiFine, auf Englisch „Fast Render“. Bleibt es an, siehst du nur einen schwarzen Bildschirm.</dd></div>
+<div><dt>Lass bei Shadern die internen an</dt><dd>Wähle bei den Shadern mindestens „(Interner Shader)“, nicht „Aus“.</dd></div>
+<div><dt>Füge weder VanillaFix noch BetterFPS hinzu</dt><dd>Laut der Seite funktioniert keine der beiden Mods mit RLCraft.</dd></div>
+</dl>
+
+<h2>RLCraft mit Freunden spielen</h2>
+<p>Auf der Seite von RLCraft gibt es ein Serverpack, und dort steht, dass ein Server <code>enable-command-block=true</code> in seinen Einstellungen braucht. Die neueste Version ist v2.9.3 vom Juni 2023. Es ändert sich also selten etwas, und Freunde, die das Pack heute installieren, bekommen alle dieselbe Version. Damit eine Gruppe auf demselben Stand bleibt, wenn du etwas änderst, teile die Instanz in Portal. <a class="link" href="/play-modpacks-with-friends">Modpacks mit Freunden spielen</a></p>
+
+<h2>Häufige Fragen</h2>
+<h3>Warum zeigt RLCraft nur einen schwarzen Bildschirm?</h3>
+<p>Die Seite des Packs nennt „Schnelles Rendern“ in OptiFine als Ursache. Schalte es aus. Benutzt du kein OptiFine, füge das Log in <a class="link" href="/fix-minecraft-modpack-crash#read">den Absturzleser</a> ein, um zu sehen, woran es liegt.</p>
+<h3>Welches Java braucht RLCraft?</h3>
+<p>Minecraft 1.12.2 läuft mit Java 8. Portal lädt es für diese Instanz herunter, getrennt von dem Java deiner neueren Packs. Du musst also nichts selbst installieren.</p>
+<h3>Wird RLCraft noch aktualisiert?</h3>
+<p>Die neueste Version auf CurseForge ist v2.9.3 vom Juni 2023. Sie lässt sich heute noch genauso installieren und spielen wie damals.</p>
+</div>

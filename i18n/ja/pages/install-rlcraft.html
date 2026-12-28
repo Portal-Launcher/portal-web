@@ -1,0 +1,50 @@
+source: 8b013fdb
+title: RLCraftの入れ方
+seo: RLCraftの入れ方と必要な設定
+crumb: guides
+published: 2026-12-28
+ld: faq app
+keywords: rlcraft, rlcraft 入れ方, rlcraft 導入, rlcraft Modパック, rlcraft メモリ, rlcraft optifine, rlcraft 画面 真っ暗, rlcraft 起動しない, rlcraft クラッシュ, rlcraft 1.12.2, rlcraft サーバー, rlcraft マルチ, 高難易度 Modパック, マイクラ サバイバル Modパック, install rlcraft
+description: Minecraft 1.12.2とForgeで動く高難易度サバイバルパック、RLCraftの入れ方。必要なメモリや、画面が真っ暗になるのを防ぐOptiFineの設定などを説明します。
+lead: RLCraftは、Minecraft 1.12.2とForgeで動く、とても難しいサバイバルのModパックです。喉の渇きと体温の管理、レベルを上げて解放するスキル、独自のMobとダンジョンがあります。古いMinecraftで動くので、古いJavaと、ゲームのデフォルトより多いメモリが必要です。両方を用意してくれるランチャーなら、数クリックで入れられます。
+group: packs
+order: 6
+card: RLCraft
+say: 高難易度のサバイバル。Forge 1.12.2用、必要な設定も。
+go: #settings|必要な設定
+end: 「探す」でRLCraftを見つけて「インストール」。
+next: install-dawncraft fix-minecraft-modpack-crash allocate-more-ram-to-minecraft
+---
+<div class="gd">
+<h2>Portal LauncherでRLCraftを入れる</h2>
+<ol class="steps">
+<li><strong>Portal Launcherを用意する</strong><a class="link" href="/download">ダウンロード</a>して開き、Minecraft: Java Editionを持っているMicrosoftアカウントでサインインします。</li>
+<li><strong>パックを検索する</strong>「探す」を開き、「RLCraft」と入力します。CurseForgeにある、Shivaxi作のパックです。</li>
+<li><strong>「インストール」を押す</strong>PortalがMinecraft 1.12.2と、パックで指定されたバージョンのForgeをそろえます。「PortalにJavaを管理させる」がオンなら、1.12.2に必要な古いJavaも自動で取得します。</li>
+<li><strong>メモリを4 GBにしてから「プレイ」を押す</strong>起動構成の「設定」タブを開き、「Javaとメモリ」の「メモリ」を設定します。くわしくは次の項目で説明します。</li>
+</ol>
+<p>CurseForgeの作者の中には、ほかのランチャーからのファイルの取得を許可していない人もいます。パックにそうしたファイルがあると、必要なファイルの一覧と、それぞれのページを開くボタンのあるウィンドウが出ます。ブラウザーでダウンロードすれば、Portalがダウンロードフォルダーから取り込んで続きを進めます。<a class="link" href="/help/download-by-hand">くわしく見る</a></p>
+
+<h2>RLCraftに必要なメモリ</h2>
+<p>RLCraftのページには、1 GBでは足りず、3～4 GBが必要だと書かれています。起動構成の「設定」タブで、「メモリ」を4 GBにします。変わるのはこの起動構成だけで、ほかのパックの設定はそのままです。<a class="link" href="/allocate-more-ram-to-minecraft">Minecraftに必要なメモリの量</a></p>
+
+<h2 id="settings">RLCraftに必要な設定</h2>
+<p>どれもパックのページに書かれているもので、ほとんどはOptiFineについてです。OptiFineはRLCraftに含まれていないので、自分で入れないなら、OptiFineの項目は気にしなくて大丈夫です。</p>
+<dl class="points">
+<div><dt>1.12.2用の最新のOptiFineを使う</dt><dd>古いE3ビルドではクラッシュすると、ページに注意書きがあります。</dd></div>
+<div><dt>「描画の最適化」（Fast Render）をオフにする</dt><dd>OptiFineの設定にあります。オンのままだと、画面が真っ暗になります。</dd></div>
+<div><dt>シェーダーを使うなら「内部シェーダー」に</dt><dd>シェーダーの選択は「なし」にせず、少なくとも「(内部シェーダー)」にします。</dd></div>
+<div><dt>VanillaFixとBetterFPSは入れない</dt><dd>どちらもRLCraftでは動かないと、ページに書かれています。</dd></div>
+</dl>
+
+<h2>RLCraftをフレンドと遊ぶ</h2>
+<p>RLCraftのページにはサーバーパックがあり、サーバーの設定に<code>enable-command-block=true</code>が必要だと書かれています。最新版は2023年6月のv2.9.3で、バージョンはめったに変わらないため、今日インストールしたフレンドは全員同じものになります。何かを変えてもグループ全員の内容をそろえておくには、Portalから起動構成を共有します。<a class="link" href="/play-modpacks-with-friends">フレンドとModパックを遊ぶ方法</a></p>
+
+<h2>よくある質問</h2>
+<h3>RLCraftの画面が真っ暗なのはなぜ？</h3>
+<p>パックのページでは、OptiFineの「描画の最適化」（Fast Render）が原因とされています。オフにしてください。OptiFineを使っていない場合は、<a class="link" href="/fix-minecraft-modpack-crash#read">ログ診断</a>にログを貼り付けると、何が原因かがわかります。</p>
+<h3>RLCraftに必要なJavaは？</h3>
+<p>Minecraft 1.12.2はJava 8で動きます。Portalがこの起動構成用にダウンロードし、新しいパックで使うJavaとは別に管理するので、自分でインストールするものはありません。</p>
+<h3>RLCraftは今もアップデートされている？</h3>
+<p>CurseForgeの最新版は、2023年6月のv2.9.3です。今でも当時と同じように入れて遊べます。</p>
+</div>

@@ -337,7 +337,7 @@ export function person({ call, box, title, meet, known, mine, changed, log, badg
   async function wears(u, out, badged, here) {
     const all = await badges.book().catch(() => null);
     if (!all || !here()) return;
-    badged.replaceChildren(marks(badges.of(all, u)) ?? "");
+    badged.replaceChildren(marks(badges.shown(all, u)) ?? "");
     const line = (one) => {
       const is = badges.standing(all, one.id, u),
         b = h("button", { class: "btn btn--sm", type: "button" }, is.has ? t("adm.remove") : t("adm.badge.give")),

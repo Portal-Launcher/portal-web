@@ -1,4 +1,4 @@
-source: f1685693
+source: 012db70e
 title: Profil, skin dan jumlah jam bermain anda
 section: Akaun dan rakan
 description: Apa yang ada pada profil anda, skin dan cape di situ, komen, siapa yang boleh melihat setiap bahagian, cara jumlah jam bermain dikira, dan cara membandingkan, menyekat atau melaporkan.
@@ -9,7 +9,7 @@ Klik muka anda di bahagian bawah bar sisi, kemudian klik nama anda, untuk meliha
 
 Untuk mencari seseorang, buka carian dan taip nama Minecraftnya. Semua orang yang ada akaun Minecraft boleh dijumpai, walaupun tidak pernah menggunakan Portal: anda nampak skin dan capenya, dan boleh menghantar permintaan rakan atau mengikutinya. Anda juga nampak nama, skin dan cape yang pernah digunakannya, setakat yang Portal tahu. Sejak kali pertama seseorang mencari pemain itu, Portal menyemaknya semula secara automatik, hingga dua kali sehari, dan menyimpan setiap perubahan. Semua orang boleh melihatnya, tetapi mereka yang ada di Portal boleh menyembunyikan mana-mana nama atau skin mereka sendiri. Di laman web ini, profil anda ada di [halaman akaun anda](/account).
 
-Sesuatu profil ada hingga empat tab: **Ringkasan**, **Almari** dengan skin dan cape, **Dimainkan** dengan pack dan detik pertama, dan **Ulasan**. Tab yang kosong tidak dipaparkan. Di laman web ini, jam bermain dan detik pertama ada tabnya sendiri, **Statistik**.
+Sesuatu profil ada hingga empat tab: **Ringkasan**, **Almari** dengan skin dan cape, **Dimainkan** dengan pack, dan **Ulasan**. Tab yang kosong tidak dipaparkan. Di laman web ini, jam bermain ada tabnya sendiri, **Statistik**.
 
 Untuk menghantar profil anda kepada seseorang, buka menu di sebelah butangnya dan salin pautan itu. Sesiapa yang membukanya perlu log masuk dahulu, dan hanya nampak apa yang anda tunjukkan kepadanya. Di laman web ini, tekan **Kongsi**.
 
@@ -105,7 +105,7 @@ Setiap profil menunjukkan bilangan pengikut, termasuk profil yang tidak boleh an
 
 ## Bandingkan
 
-Tekan **Bandingkan** pada profil rakan. Statistik yang anda berdua paparkan ditunjukkan sebelah-menyebelah: jam bermain, blok, jarak, raksasa, detik pertama dan banyak lagi. Tuding pada satu untuk melihatnya lebih besar.
+Tekan **Bandingkan** pada profil rakan. Statistik yang anda berdua paparkan ditunjukkan sebelah-menyebelah: jam bermain, blok, jarak, raksasa dan banyak lagi. Tuding pada satu untuk melihatnya lebih besar.
 
 - **Bagi setiap jam** menjadikannya adil apabila seorang daripada anda sudah bermain jauh lebih lama. Kiraannya mengikut jam dalam dunia anda sendiri, kerana server tidak berkongsi angkanya.
 - Kalau anda berdua bermain pack yang sama, pilih pack itu di bahagian atas untuk membandingkan pack itu sahaja.

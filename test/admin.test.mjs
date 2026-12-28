@@ -11,6 +11,7 @@ const { losing, newcomers, release, standing } = await import("../src/js/_admin-
 const { aside, crowdIs, movedShare, share } = await import("../src/js/_admin-kit.js");
 const { figures } = await import("../src/js/_admin-figures.js");
 const { helping } = await import("../src/js/_admin-person.js");
+const { badges } = await import("../src/js/_admin-badges.js");
 
 const row = (key, people, starts, rate, seconds = 20) => ({
   key,
@@ -163,4 +164,29 @@ test("the team is counted only where somebody asks for it, whatever Statistics w
   asked.length = 0;
   await f.span(7, f.everyone());
   assert.ok(asked.length && asked.every((path) => path.includes("team=1")));
+});
+
+test("beside a name stand the badges somebody chose, not all they have", () => {
+  const { shown, standing } = badges({ call: async () => null, changed() {}, known: new Map() }),
+    ids = (list) => list.map((b) => b.id),
+    book = {
+      badges: [
+        { id: "early", how: "rule" },
+        { id: "christmas", how: "day" },
+        { id: "bugs", how: "hand" },
+      ],
+      given: ["christmas", "bugs"].map((badge) => ({ id: "a", badge, at: 5, taken: 0 })),
+      rules: [{ badge: "early", before: 10 }],
+    },
+    u = { id: "a", created: 1 };
+  // in the order they chose
+  assert.deepEqual(ids(shown(book, { ...u, badges: [{ id: "bugs" }, { id: "early" }] })), ["bugs", "early"]);
+  // somebody who took every one off shows none, and still has them
+  assert.deepEqual(shown(book, { ...u, badges: [] }), []);
+  assert.ok(book.badges.every((b) => standing(book, b.id, u).has));
+  // the lists don't wait for who has which
+  assert.deepEqual(ids(shown(null, { ...u, badges: [{ id: "early" }] })), ["early"]);
+  // a service that doesn't say what they chose
+  assert.deepEqual(ids(shown(book, u)), ["early", "christmas", "bugs"]);
+  assert.deepEqual(shown(null, u), []);
 });
