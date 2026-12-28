@@ -83,7 +83,7 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
               row(u, {
                 size: "s",
                 tags: [u.suspended && SUSPENDED, u.muted && MUTED],
-                has: badges.of(book, u),
+                has: badges.shown(book, u),
                 more: t("adm.joined", dayOnly(u.created)),
                 side: online.has(u.id) ? h("b", {}, t("adm.crowd.label")) : t("adm.people.opened", lastDay(u.seen)),
               }),
@@ -142,7 +142,7 @@ export function people({ call, box, swap, title, meet, badge, badges }) {
           ? h(
               "ul",
               { class: "prows prows--all" },
-              got.online.map((p) => hereRow(p, badges.of(book, p))),
+              got.online.map((p) => hereRow(p, badges.shown(book, p))),
             )
           : empty(t("adm.people.offline")),
         got.total > got.online.length && h("p", { class: "bit__about" }, t("adm.people.first", count(got.online.length), count(got.total))),
