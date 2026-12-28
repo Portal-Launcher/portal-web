@@ -1,4 +1,4 @@
-// How a life in Minecraft is said: hours, what somebody is known for in sizes a person can picture, first times, badges.
+// How a life in Minecraft is said: hours, what somebody is known for in sizes a person can picture, badges.
 // The launcher says the same things in the same words (launcher/qml/Portal/people/PeopleWords.js): change them there first.
 import { dated, plural, region, t } from "./_say.js";
 import mined from "../icons/pickaxe.svg";
@@ -179,17 +179,6 @@ export function countsOf(stats) {
   })).filter((group) => group.counts.length);
 }
 
-export const FIRSTS = {
-  world: t("acc.c.first.world"),
-  diamonds: t("acc.c.first.diamonds"),
-  nether: t("acc.c.first.nether"),
-  end: t("acc.c.first.end"),
-  dragon: t("acc.c.first.dragon"),
-  elytra: t("acc.c.first.elytra"),
-  wither: t("acc.c.first.wither"),
-  beacon: t("acc.c.first.beacon"),
-  netherite: t("acc.c.first.netherite"),
-};
 // Badges by the name the service gives them, in its order. Years is not given at the moment, and waits here with its model. One this page does not know yet still shows, by a plain mark.
 // The launcher says the same (launcher/qml/Portal/people/PeopleWords.js), and /help/badges has what each is for.
 const since = (when) => t("acc.c.badge.unlocked", when);

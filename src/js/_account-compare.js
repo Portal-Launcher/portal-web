@@ -1,11 +1,11 @@
-// Two people side by side: who has more of what, and who was there first. Only what both let their friends see.
+// Two people side by side: who has more of what. Only what both let their friends see.
 import { count, h } from "./_dom.js";
 import { plural, region, t } from "./_say.js";
 import { face } from "./_face.js";
 import { before, nameOf } from "./_account-parts.js";
 import { packs as lookUp } from "./_packs.js";
 import { behind } from "./_scenes.js";
-import { FIRSTS, dayOf, hoursLong, hoursOf, monthOf, split, trait } from "./_life.js";
+import { hoursLong, hoursOf, monthOf, split, trait } from "./_life.js";
 
 const FAR = new Set(["walked", "flown", "sailed", "ridden", "swum"]);
 // how many times as much: you or them, and whether it is hours, a distance or a number of things
@@ -19,18 +19,6 @@ const TIMES = {
     far: (n, s, who) => plural("acc.vs.theyFar", n, s, who),
     long: (n, s, who) => plural("acc.vs.theyLong", n, s, who),
     many: (n, s, who) => plural("acc.vs.theyMany", n, s, who),
-  },
-};
-const EARLIER = {
-  you: {
-    day: (n) => plural("acc.vs.youDays", n),
-    month: (n) => plural("acc.vs.youMonths", n),
-    year: (n) => plural("acc.vs.youYears", n),
-  },
-  them: {
-    day: (n, who) => plural("acc.vs.theyDays", n, count(n), who),
-    month: (n, who) => plural("acc.vs.theyMonths", n, count(n), who),
-    year: (n, who) => plural("acc.vs.theyYears", n, count(n), who),
   },
 };
 const even = (a, b) => Math.max(a, b) < Math.min(a, b) * 1.05;
@@ -47,13 +35,6 @@ function ahead(a, b, key, them) {
   const n = r < 10 ? Math.round(r * 10) / 10 : Math.round(r);
   return TIMES[you ? "you" : "them"][FAR.has(key) ? "far" : key === "hours" ? "long" : "many"](n, n.toLocaleString(region()), them);
 }
-/** Who was there first, and by how long. `ms` is above nothing where it was you. */
-function sooner(ms, same, them) {
-  if (same) return t("acc.vs.sameDay");
-  const days = Math.max(1, Math.round(Math.abs(ms) / 864e5)),
-    [n, what] = days < 60 ? [days, "day"] : days < 730 ? [Math.round(days / 30.4), "month"] : [Math.round(days / 365.25), "year"];
-  return EARLIER[ms > 0 ? "you" : "them"][what](n, them);
-}
 function tiles({ me, them }, pack) {
   const of = (side) => (pack ? { ...side.packs?.find((k) => k.key === pack) } : { seconds: side.hours?.total, stats: side.stats }),
     [a, b] = [of(me), of(them)],
@@ -66,39 +47,27 @@ function tiles({ me, them }, pack) {
       label = trait(key, 1)?.label;
     if (label && a.stats && b.stats && (x || y)) rows.push([key, label[0].toLocaleUpperCase(LANG) + label.slice(1), x, y, say(x), say(y)]);
   }
-  // the first times are only known for all of Minecraft, not for a pack
-  if (!pack)
-    for (const { key, at } of me.firsts ?? []) {
-      const other = them.firsts?.find((f) => f.key === key)?.at;
-      if (other && Object.hasOwn(FIRSTS, key)) rows.push([key, FIRSTS[key], other, at, dayOf(at), dayOf(other), true]);
-    }
   // nobody is ahead in how often they died, and a hair's breadth is nobody's either
-  const open = rows.filter((r) => r[0] !== "deaths" && (r[6] ? r[4] !== r[5] : !even(r[2], r[3])));
+  const open = rows.filter((r) => r[0] !== "deaths" && !even(r[2], r[3]));
   return { rows, mine: open.filter((r) => r[2] > r[3]).length, theirs: open.filter((r) => r[3] > r[2]).length };
 }
 const tile =
   ({ me, them }) =>
-  ([key, label, a, b, sayA, sayB, first]) =>
+  ([key, label, a, b, sayA, sayB]) =>
     h(
       "li",
-      { class: `vs${key === "hours" ? " vs--lead" : first ? " vs--first" : ""}` },
+      { class: `vs${key === "hours" ? " vs--lead" : ""}` },
       h("h3", {}, label),
       h(
         "p",
-        { class: a >= b || key === "deaths" || (!first && even(a, b)) ? "is-more" : null },
+        { class: a >= b || key === "deaths" || even(a, b) ? "is-more" : null },
         face(me, "s"),
         before(t("acc.c.you")),
         h("b", {}, sayA),
       ),
-      h(
-        "p",
-        { class: b >= a || key === "deaths" || (!first && even(a, b)) ? "is-more" : null },
-        face(them, "s"),
-        before(them.name),
-        h("b", {}, sayB),
-      ),
-      first ? null : h("i", { style: `--a:${a / (a + b)}`, "aria-hidden": "true" }),
-      h("small", {}, first ? sooner(a - b, sayA === sayB, them.name) : ahead(a, b, key, them.name)),
+      h("p", { class: b >= a || key === "deaths" || even(a, b) ? "is-more" : null }, face(them, "s"), before(them.name), h("b", {}, sayB)),
+      h("i", { style: `--a:${a / (a + b)}`, "aria-hidden": "true" }),
+      h("small", {}, ahead(a, b, key, them.name)),
     );
 
 /**

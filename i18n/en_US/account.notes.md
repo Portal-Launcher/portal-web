@@ -53,7 +53,6 @@ For whoever translates the words of the account, sign-in and connect pages. Most
 | Key | |
 | --- | --- |
 | `acc.c.did.*` | Stands under a large number, "48,211 / blocks mined", and in a comparison as a heading of its own, where its first letter becomes a capital. No verb that needs a subject |
-| `acc.c.first.*` | A title over a date: the first time the player did it |
 | `acc.c.road.*`, `acc.c.like.*` | A distance or a number, compared with something known. Small text under it |
 | `acc.c.kinds.*`, `acc.c.kind.*`, `acc.c.n.*` | Several of a kind, one of it, and counted. As Modrinth's own site says them in your language |
 | `acc.c.part.words`, `acc.c.badge.words` | The text players write about themselves, and the badge for translators |
@@ -77,4 +76,4 @@ For whoever translates the words of the account, sign-in and connect pages. Most
 - `acc.see.friendsOnly`, `acc.see.onlyYou`, `acc.c.everyone`: a list to choose from beside its name. About 16 letters on a phone.
 - `acc.friends.accept` and `acc.friends.decline`, `acc.c.cancel` and `acc.c.save`: two buttons side by side on a phone. About 14 letters each.
 - `acc.friends.field`: grey text in a field beside a button. About 16 letters.
-- `acc.c.first.*`, `acc.pro.overview` to `acc.pro.played`: about 18 letters.
+- `acc.pro.overview` to `acc.pro.played`: about 18 letters.

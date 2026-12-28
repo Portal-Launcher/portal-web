@@ -1,4 +1,4 @@
-source: f1685693
+source: 012db70e
 title: Votre profil, vos skins et toutes vos heures de jeu
 section: Comptes et amis
 description: Ce qu’il y a sur votre profil, ses skins et ses capes, les commentaires, qui peut voir chaque partie, comment vos heures de jeu sont comptées, et comment comparer, bloquer ou signaler.
@@ -9,7 +9,7 @@ Cliquez sur votre visage en bas de la barre latérale, puis sur votre nom, pour 
 
 Pour trouver quelqu’un, ouvrez la recherche et tapez son nom Minecraft. Toute personne qui a un compte Minecraft peut être trouvée, même si elle n’a jamais utilisé Portal : vous voyez son skin et sa cape, et pouvez la demander en ami ou la suivre. Vous voyez aussi les noms, les skins et les capes qu’elle avait avant, pour autant que Portal les connaisse. Dès la première fois que quelqu’un recherche un joueur, Portal le vérifie de lui-même, jusqu’à deux fois par jour, et enregistre chaque changement. Tout le monde peut les voir, mais les membres de Portal peuvent masquer n’importe lequel de leurs noms ou skins. Sur ce site, votre profil se trouve sur [la page de votre compte](/account).
 
-Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs et les premières fois, et **Avis**. Les onglets vides ne sont pas affichés. Sur ce site, les heures et les premières fois ont leur propre onglet : **Statistiques**.
+Un profil a jusqu’à quatre onglets : **Aperçu**, **Garde-robe** avec les skins et les capes, **Parties** avec les packs, et **Avis**. Les onglets vides ne sont pas affichés. Sur ce site, les heures ont leur propre onglet : **Statistiques**.
 
 Pour envoyer votre profil à quelqu’un, ouvrez le menu à côté de ses boutons et copiez le lien. Pour l’ouvrir, il faut d’abord se connecter, et on n’y voit que ce que vous montrez. Sur ce site, appuyez sur **Partager**.
 
@@ -105,7 +105,7 @@ Chaque profil montre combien d’abonnés a la personne, même un profil que vou
 
 ## Comparer
 
-Appuyez sur **Comparer** sur le profil d’un ami. Vous voyez côte à côte les statistiques que vous montrez tous les deux : heures, blocs, distances, monstres, premières fois et plus encore. Pointez-en une pour la voir en plus grand.
+Appuyez sur **Comparer** sur le profil d’un ami. Vous voyez côte à côte les statistiques que vous montrez tous les deux : heures, blocs, distances, monstres et plus encore. Pointez-en une pour la voir en plus grand.
 
 - **Par heure** rend la comparaison juste quand l’un de vous a joué bien plus longtemps. Le calcul se base sur les heures dans vos propres mondes, car les serveurs gardent leurs chiffres pour eux.
 - Si vous jouez tous les deux au même pack, choisissez-le en haut pour ne comparer que ce pack.

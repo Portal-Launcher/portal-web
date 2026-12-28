@@ -1,4 +1,4 @@
-source: f1685693
+source: 012db70e
 title: Dein Profil, deine Skins und deine Stunden insgesamt
 section: Konten und Freunde
 description: Was in deinem Profil steht, die Skins und Umhänge darin, Kommentare, wer welchen Teil sehen kann, wie deine Stunden insgesamt gezählt werden und wie du dich vergleichst, jemanden blockierst oder meldest.
@@ -9,7 +9,7 @@ Klick unten in der Seitenleiste auf dein Gesicht und dann auf deinen Namen, um d
 
 Um jemanden zu finden, öffne die Suche und gib den Minecraft-Namen ein. Jeder mit einem Minecraft-Konto lässt sich finden, auch wer Portal nie benutzt hat: Du siehst Skin und Umhang und kannst eine Freundschaftsanfrage schicken oder der Person folgen. Du siehst auch die Namen, Skins und Umhänge von früher, soweit Portal sie kennt. Sobald jemand einen Spieler zum ersten Mal ansieht, prüft Portal diesen Spieler von selbst immer wieder, bis zu zweimal am Tag, und speichert jede Änderung. Alle können sie sehen, aber wer Portal benutzt, kann einzelne eigene Namen und Skins ausblenden. Auf dieser Website findest du dein eigenes Profil auf [deiner Kontoseite](/account).
 
-Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Paketen und Premieren und **Bewertungen**. Leere Tabs werden nicht angezeigt. Auf dieser Website haben Stunden und Premieren einen eigenen Tab: **Statistiken**.
+Ein Profil hat bis zu vier Tabs: **Übersicht**, **Garderobe** mit den Skins und Umhängen, **Gespielt** mit den Paketen und **Bewertungen**. Leere Tabs werden nicht angezeigt. Auf dieser Website haben die Stunden einen eigenen Tab: **Statistiken**.
 
 Um jemandem dein Profil zu schicken, öffne das Menü neben den Schaltflächen und kopier den Link. Wer ihn öffnet, meldet sich zuerst an und sieht nur, was du ihm zeigst. Auf dieser Website drückst du auf **Teilen**.
 
@@ -105,7 +105,7 @@ Jedes Profil zeigt, wie viele Follower jemand hat, auch eines, das du nicht sehe
 
 ## Vergleichen
 
-Drück im Profil eines Freundes auf **Vergleichen**. Du siehst die Statistiken, die ihr beide zeigt, nebeneinander: Stunden, Blöcke, Strecken, Monster, Premieren und mehr. Zeig auf eine, um sie größer zu sehen.
+Drück im Profil eines Freundes auf **Vergleichen**. Du siehst die Statistiken, die ihr beide zeigt, nebeneinander: Stunden, Blöcke, Strecken, Monster und mehr. Zeig auf eine, um sie größer zu sehen.
 
 - **Pro Stunde** macht es fair, wenn einer von euch viel länger gespielt hat. Es richtet sich nach den Stunden in euren eigenen Welten, weil Server ihre Zahlen für sich behalten.
 - Wenn ihr beide dasselbe Paket spielt, wähl es oben aus, um nur dieses Paket zu vergleichen.
