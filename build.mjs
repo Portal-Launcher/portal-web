@@ -305,22 +305,45 @@ function testimonials() {
     : "";
 }
 
-// The day each page's source last changed, from git, in one call. A file git has no commit for (a shallow
-// clone, or one not committed yet) gets no date rather than a wrong one.
+// The day each page's source last changed, from git, in one call, for the sitemap's lastmod and a guide's "updated".
+// Vercel builds from a shallow clone: there the oldest commit it has seems to add every file, which would date every
+// page to that commit. So a build first asks for the rest of the history, and a file it still only sees in that
+// first commit keeps the day a full build saved for it (changed.json), or gets none rather than a wrong one.
 function lastChanged() {
-  const seen = {};
-  try {
-    let day;
-    for (const l of execFileSync("git", ["log", "--format=@%cs", "--name-only", "--", "src/pages", "src/help", "i18n"], {
+  const git = (...args) =>
+    execFileSync("git", args, {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
       maxBuffer: 64e6,
-    }).split("\n"))
-      if (l.startsWith("@")) day = l.slice(1);
-      else if (l.trim()) seen[l.trim()] ??= day;
+      timeout: 60e3,
+      env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+    });
+  let edge = new Set();
+  try {
+    if (git("rev-parse", "--is-shallow-repository").trim() === "true") {
+      try {
+        git("fetch", "--quiet", "--unshallow", "origin");
+      } catch {}
+      if (git("rev-parse", "--is-shallow-repository").trim() === "true")
+        edge = new Set(
+          readFileSync(join(root, git("rev-parse", "--git-dir").trim(), "shallow"), "utf8")
+            .split(/\s+/)
+            .filter(Boolean),
+        );
+    }
   } catch {}
-  return seen;
+  const seen = {};
+  try {
+    let day, cut;
+    for (const l of git("log", "--format=@%cs %H", "--name-only", "--", "src/pages", "src/help", "i18n").split("\n"))
+      if (l.startsWith("@")) [day, cut] = [l.slice(1, 11), edge.has(l.slice(12))];
+      else if (l.trim() && !cut) seen[l.trim()] ??= day;
+  } catch {}
+  // a build with the whole history saves what it found, for a build that could only see part of it
+  const saved = existsSync(join(src, "changed.json")) ? JSON.parse(read("changed.json")) : {};
+  if (!edge.size && Object.keys(seen).length) keep("changed.json", Object.fromEntries(Object.entries(seen).sort()));
+  return edge.size ? { ...saved, ...seen } : Object.keys(seen).length ? seen : saved;
 }
 // The saved copies of what GitHub said, which a build falls back on when GitHub cannot be reached.
 // They live with the source on purpose, and are only written when what they say has changed.
@@ -1114,9 +1137,9 @@ export async function run() {
     if (meta.index !== "no") {
       urls.push(data.canonical);
       (alternates[p] ??= []).push([L, data.canonical]);
-      // the newest of: what the page says, the release it shows, and its source's last commit (a translation not
-      // committed yet goes by its English)
-      const day = [meta.changed, extra.changed, dates[extra.source] ?? dates[extra.english]].filter(Boolean).sort().at(-1);
+      // the newest of: what the page says (the day it was published or changed), the release it shows, and its source's
+      // last commit (a translation not committed yet goes by its English)
+      const day = [meta.published, meta.changed, extra.changed, dates[extra.source] ?? dates[extra.english]].filter(Boolean).sort().at(-1);
       if (day) changed[data.canonical] = day;
     }
     return data.content;
