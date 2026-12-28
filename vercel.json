@@ -487,7 +487,7 @@
         {
           "type": "header",
           "key": "accept-language",
-          "value": "^\\s*(?:[zZ][hH]-[cC][nN]|[zZ][hH]-[hH][aA][nN][sS](?:-[A-Za-z0-9]{1,8})*|[zZ][hH]|[zZ][hH]-[sS][gG])\\s*(?:[;,].*)?$"
+          "value": "^\\s*(?:[zZ][hH]-[cC][nN]|[zZ][hH]-[hH][aA][nN][sS](?:-[A-Za-z0-9]{1,8})*|[zZ][hH]|[zZ][hH]-[sS][gG]|[zZ][hH]-[mM][yY])\\s*(?:[;,].*)?$"
         }
       ],
       "missing": [
@@ -509,7 +509,7 @@
         {
           "type": "header",
           "key": "accept-language",
-          "value": "^\\s*(?:[zZ][hH]-[cC][nN]|[zZ][hH]-[hH][aA][nN][sS](?:-[A-Za-z0-9]{1,8})*|[zZ][hH]|[zZ][hH]-[sS][gG])\\s*(?:[;,].*)?$"
+          "value": "^\\s*(?:[zZ][hH]-[cC][nN]|[zZ][hH]-[hH][aA][nN][sS](?:-[A-Za-z0-9]{1,8})*|[zZ][hH]|[zZ][hH]-[sS][gG]|[zZ][hH]-[mM][yY])\\s*(?:[;,].*)?$"
         }
       ],
       "missing": [
@@ -733,6 +733,176 @@
     },
     {
       "source": "/ko/:page(fix-minecraft-modpack-crash|status)",
+      "destination": "/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*(?:[mM][sS]|[mM][sS]-[mM][yY]|[mM][sS]-[sS][gG]|[mM][sS]-[bB][nN])\\s*(?:[;,].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lang"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/ms",
+      "permanent": false
+    },
+    {
+      "source": "/:page(about|account|admin|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|connect|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|signin|update-minecraft-mods)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*(?:[mM][sS]|[mM][sS]-[mM][yY]|[mM][sS]-[sS][gG]|[mM][sS]-[bB][nN])\\s*(?:[;,].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lang"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/ms/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "^ms$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/ms",
+      "permanent": false
+    },
+    {
+      "source": "/:page(about|account|admin|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|connect|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|signin|update-minecraft-mods)",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "^ms$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/ms/:page",
+      "permanent": false
+    },
+    {
+      "source": "/ms/:page(fix-minecraft-modpack-crash|status)",
+      "destination": "/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*(?:[fF][iI][lL](?:-[A-Za-z0-9]{1,8})*|[tT][lL](?:-[A-Za-z0-9]{1,8})*)\\s*(?:[;,].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lang"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/fil",
+      "permanent": false
+    },
+    {
+      "source": "/:page(about|account|admin|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|connect|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|signin|update-minecraft-mods)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^\\s*(?:[fF][iI][lL](?:-[A-Za-z0-9]{1,8})*|[tT][lL](?:-[A-Za-z0-9]{1,8})*)\\s*(?:[;,].*)?$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lang"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/fil/:page",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "^fil$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/fil",
+      "permanent": false
+    },
+    {
+      "source": "/:page(about|account|admin|allocate-more-ram-to-minecraft|best-minecraft-launcher|best-minecraft-launcher-for-friends|changelog|compare|connect|credits|curseforge-app-alternative|download|faq|features|guides|help|help/add-mods|help/appearance-and-language|help/beta-channel|help/check-your-download|help/disk-space|help/download-by-hand|help/export-and-import|help/find-your-way|help/fix-a-crash|help/folders|help/friends|help/get-help|help/install|help/join-a-pack|help/make-an-instance|help/manage-instances|help/memory-and-java|help/minecraft-accounts|help/move-in|help/not-on-windows|help/runtime-boost|help/servers|help/shaders-and-resource-packs|help/share-a-pack|help/sign-in-trouble|help/sync-options|help/update-mods|help/update-or-remove|help/wardrobe|help/what-is-sent|help/wont-open|help/worlds-and-backups|install-minecraft-modpacks|install-minecraft-mods|minecraft-launcher-without-ads|minecraft-skins-and-capes|minecraft-steam-deck-controller|modrinth-shared-instances|move-from-prism-launcher|play-modpacks-with-friends|portal-vs-gdlauncher|portal-vs-modrinth-app|portal-vs-prism-launcher|press|privacy|requirements|signin|update-minecraft-mods)",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "^fil$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/fil/:page",
+      "permanent": false
+    },
+    {
+      "source": "/fil/:page(fix-minecraft-modpack-crash|status)",
       "destination": "/:page",
       "permanent": false
     }
@@ -1018,6 +1188,38 @@
         {
           "key": "Set-Cookie",
           "value": "lang=ko; Path=/; Max-Age=31536000; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "^ms$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "lang=ms; Path=/; Max-Age=31536000; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "^fil$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "lang=fil; Path=/; Max-Age=31536000; SameSite=Lax; Secure"
         }
       ]
     }
