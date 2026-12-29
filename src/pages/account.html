@@ -1,6 +1,6 @@
 title: {{t.foot.account}}
 description: {{t.acc.about}}
-css: app account collections
+css: app account collections chat
 js: account
 index: no
 needs: accounts
@@ -16,13 +16,14 @@ needs: accounts
 <form class="add" data-add><input class="field" name="name" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="{{t.acc.friends.field}}" aria-label="{{t.acc.friends.fieldSay}}" required><button class="btn btn--primary">{{icon user-plus}}{{t.acc.friends.add}}</button></form></header>
 <p class="note-line" data-add-note role="status"></p>
 <nav class="places" aria-label="{{t.acc.c.part.friends}}" data-fr-nav>
-<a href="#friends" data-view="">{{t.acc.c.part.friends}}<small></small></a><a href="#friends" data-view="following">{{t.acc.friends.youFollow}}<small></small></a><a href="#friends" data-view="followers">{{t.acc.friends.followYou}}<small></small></a><a href="#friends" data-view="waiting">{{t.acc.friends.waitingTab}}<small></small></a><a href="#friends" data-view="blocked">{{t.acc.friends.blocked}}<small></small></a>
+<a href="#friends" data-view="">{{t.acc.c.part.friends}}<small></small></a><a href="#friends" data-view="messages" data-chat-tab hidden>{{t.acc.chat.title}}<small></small></a><a href="#friends" data-view="following">{{t.acc.friends.youFollow}}<small></small></a><a href="#friends" data-view="followers">{{t.acc.friends.followYou}}<small></small></a><a href="#friends" data-view="waiting">{{t.acc.friends.waitingTab}}<small></small></a><a href="#friends" data-view="blocked">{{t.acc.friends.blocked}}<small></small></a>
 </nav>
 <div data-fr="">
 <div data-requests></div>
 <div class="fr__tools" data-tools hidden><label class="look-for">{{icon search}}<input class="field" type="search" maxlength="24" autocomplete="off" spellcheck="false" placeholder="{{t.acc.friends.search}}" aria-label="{{t.acc.friends.search}}" data-search></label><select class="field" aria-label="{{t.acc.friends.sort}}" data-sort><option value="here">{{t.acc.friends.sortHere}}</option><option value="name">{{t.acc.friends.sortName}}</option><option value="since">{{t.acc.friends.sortSince}}</option></select></div>
 <div data-friends></div>
 </div>
+<div data-fr="messages" data-messages id="messages" hidden></div>
 <div data-fr="following" data-following hidden></div>
 <div data-fr="followers" data-followers hidden></div>
 <div data-fr="waiting" hidden><div data-outgoing></div><div data-imported></div></div>
@@ -46,6 +47,7 @@ needs: accounts
 <div>
 <div class="opt"><div><strong id="o-requests">{{t.acc.set.requests}}</strong><span>{{t.acc.set.requestsBody}}</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-requests" data-pref="requests" data-on="everyone" data-off="nobody"></button></div>
 <div class="opt"><div><strong id="o-presence">{{t.acc.set.presence}}</strong><span>{{t.acc.set.presenceBody}}</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-presence" data-pref="presence" data-on="friends" data-off="nobody"></button></div>
+<div class="opt" data-chat-pref hidden><div><strong id="o-chat">{{t.acc.chat.title}}</strong><span>{{t.acc.set.chatBody}}</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-chat" data-pref="chat" data-on="friends" data-off="nobody"></button></div>
 <div class="opt"><div><strong id="o-stats">{{t.acc.set.stats}}</strong><span>{{t.acc.set.statsBody}}{{#year}} <a class="link" href="/stats">{{t.acc.pro.seeYear}}</a>{{/year}}</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-stats" data-pref="stats"></button></div>
 <div class="opt" data-help hidden><div><strong id="o-help">{{t.acc.set.help}}</strong><span>{{^release.helpsFromStart}}{{t.acc.set.helpBody}}{{/release.helpsFromStart}}{{#release.helpsFromStart}}{{t.acc.set.helpBodyOn}}{{/release.helpsFromStart}}</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-help" data-pref="help"></button></div>
 <div class="opt" data-names hidden><div><strong id="o-names">{{t.acc.set.names}}</strong><span>{{t.acc.set.namesBody}}</span></div><button class="switch" type="button" role="switch" aria-labelledby="o-names" data-pref="names"></button></div>

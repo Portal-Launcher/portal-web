@@ -38,6 +38,15 @@ export function settings(who, lists) {
       if (!s.dataset.busy) s.setAttribute("aria-checked", who.prefs[s.dataset.pref] === (s.dataset.on ?? true));
   };
   showPrefs();
+  /** Who may write to you, as the line says it: "friends", "nobody", "muted", or "" while there are no messages. */
+  let chat = "";
+  function messages(now) {
+    if (chat === now) return;
+    chat = now;
+    $("[data-chat-pref]").hidden = !now;
+    if (now === "friends" || now === "nobody") who.prefs.chat = now;
+    showPrefs();
+  }
   for (const s of $$("[data-pref]")) {
     const key = s.dataset.pref,
       on = s.dataset.on ?? true,
@@ -238,6 +247,10 @@ export function settings(who, lists) {
           some(social.turnedDown?.length, (n) => plural("acc.held.turnedDown", n)),
         ),
       ],
+      // with messages switched off there may still be some that wait
+      ...(chat || social.messagesWaiting
+        ? [[t("acc.held.messages"), some(social.messagesWaiting, (n) => plural("acc.held.nMessages", n))]]
+        : []),
       [t("acc.held.signIns"), some(devices.length, (n) => plural("acc.held.devices", n))],
       ["Modrinth", facts(who.links.map((l) => t("acc.held.modrinth", l.name)))],
       [
@@ -323,6 +336,7 @@ export function settings(who, lists) {
             h("li", {}, t("acc.set.deletes1")),
             h("li", {}, t("acc.set.deletes2")),
             h("li", {}, t("acc.set.deletes3")),
+            chat ? h("li", {}, t("acc.set.deletes5")) : null,
             h("li", {}, t("acc.set.deletes4")),
           ),
           h("p", {}, ...mixed(t("acc.set.deleteStays"), h("strong", {}, t("acc.set.noUndo")))),
@@ -340,5 +354,5 @@ export function settings(who, lists) {
       }),
     ),
   );
-  return { open: sessions };
+  return { open: sessions, messages };
 }

@@ -1,4 +1,4 @@
-source: f6b43c10
+source: 6e3ca1e4
 title: Demandes d’ami et confidentialité
 seo: Demandes d’ami, confidentialité et blocage - Portal
 section: Comptes et amis
@@ -40,7 +40,19 @@ Désactivez l’interrupteur sur la page de votre compte, sous **Confidentialit�
 
 ## Ce que vos amis ont fait dernièrement
 
-Dans Portal, **Amis** montre ce que vos amis ont fait dernièrement : un nouveau skin, quelque chose qu’ils recommandent, ou un commentaire sur votre profil. Vous n’y voyez que ce qu’ils montrent à leurs amis.
+Dans Portal, **Amis** montre ce que vos amis ont fait dernièrement : un nouveau skin, quelque chose qu’ils recommandent, ou un commentaire sur votre profil. Vous n’y voyez que ce qu’ils montrent à leurs amis.{{#config.messages}}
+
+## Les messages
+
+Vous pouvez écrire à un ami une fois que vous vous êtes ajoutés tous les deux dans le launcher. Cliquez sur le bouton de message à côté de son nom, dans Portal ou sur [la page de votre compte](/account#messages).
+
+- S’il est sur Portal, il le reçoit tout de suite. Sinon, le message l’attend jusqu’à 30 jours.
+- **Envoyé** signifie que Portal a votre message. **Distribué** signifie que son launcher l’a reçu.
+- Vos messages sont gardés sur votre PC et sur celui de votre ami. Pour voir les plus anciens sur le site, Portal doit être ouvert sur votre PC.
+- **Mettre en sourdine** arrête les notifications quand cet ami vous écrit. **Signaler des messages** envoie à l’équipe de Portal ceux que vous choisissez, et rien d’autre.
+- Si vous ne voulez pas de messages, désactivez **Messages** sous **Confidentialité**.
+
+N’envoyez jamais de mot de passe ni de code de connexion à qui que ce soit, même à vos amis. Personne chez Portal ne vous en demandera jamais.{{/config.messages}}
 
 ## Retirer un ami
 

@@ -1,6 +1,6 @@
-source: 5b9d853a
+source: 3396b005
 title: Mga patakaran sa account
-changed: 2026-12-18
+changed: 2026-12-28
 keywords: patakaran, mga rule, rules, terms, terms of service, tos, code of conduct, ban, na-ban, banned, suspension, na-suspend, suspended, mag-report ng player, report a player, apela, appeal, harassment
 description: Ang maiikling patakaran sa mga Portal account: kung ano ang account, paano makitungo sa iba, at ano ang mangyayari kapag may lumabag.
 css: pages
@@ -9,7 +9,7 @@ needs: accounts
 <div class="wrap page-head">
 <h1 class="display display--m">Mga patakaran sa account</h1>
 <p class="lead">Opsyonal ang Portal account, at maikli lang ang mga patakaran nito.</p>
-<p class="legal__date">Huling binago noong Disyembre 18, 2026.</p>
+<p class="legal__date">Huling binago noong Disyembre 28, 2026.</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>Ano ang account</h2>
@@ -21,11 +21,13 @@ needs: accounts
 <ul>
 <li>Nakikita ng mga kaibigan mo ang Minecraft username mo at ang pangalan ng pack na nilalaro mo. Bigyan ang mga pack ng pangalang okay basahin ng iba.</li>
 <li>Huwag gamitin ang mga friend request o imbitasyon para mang-harass. Kapag may tumanggi, huwag nang mangulit.</li>
+{{#config.messages}}<li>Para sa pakikipag-usap sa mga kaibigan ang mga message. Bawal ang pagbabanta, anumang seksuwal, at pangha-harass. Huwag kailanman humingi ng password o sign-in code kahit kanino.</li>{{/config.messages}}
 <li>Huwag i-flood, atakihin o kalkalin ang serbisyo, o subukang pasukin ang account ng iba. Kung may makita kang problema sa seguridad, <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">i-report ito nang pribado</a>.</li>
 </ul>
 
 <h2>Kung may nanggugulo sa iyo</h2>
 <p>I-block siya sa <a class="link" href="/account">account mo</a>. Maaalis sa listahan mo ng mga kaibigan ang naka-block na player. Hindi na makakarating sa iyo ang mga request niya, hindi ka na niya maiimbitahan, at hindi na siya makakasali sa world mo. Hindi ito sinasabi sa kanya. Puwede mo ring i-off ang mga friend request.</p>
+{{#config.messages}}<p>Kung tungkol ito sa message, piliin ang <strong>I-report ang mga message</strong> sa menu ng usapan at piliin ang mga tinutukoy mo. Ang mga iyon lang ang makikita ko, wala nang iba sa mga isinulat ninyo. Puwede kong pigilan ang isang tao na mag-message sa mga kaibigan at mag-post nang pampubliko.</p>{{/config.messages}}
 <p>Kung hindi sapat ang pag-block, sumulat sa <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Sabihin kung sino siya at ano ang nangyari, kasama ang Minecraft username niya. Binabasa ko ang bawat report, at puwede akong mag-suspend ng account.</p>
 
 <h2>Suspension</h2>

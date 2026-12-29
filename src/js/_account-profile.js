@@ -758,7 +758,7 @@ export function profiles(box, use) {
       // without an account there is nobody who could have closed it
       const why = p.rest ? null : t("acc.pro.noneBody");
       top.show(p, why && hasWardrobe(p) ? h("p", { class: "front__sub" }, why) : null, about(p, { shut: true }), wrong);
-      top.ways(p.rest ? [asking, following(true), menu(one, friend, null)] : [menu(one, friend, null)]);
+      top.ways(p.rest ? [asking, friend ? use.write(id) : null, following(true), menu(one, friend, null)] : [menu(one, friend, null)]);
       return places(
         top,
         { ...p, name: one.name, relation: "none" },
@@ -790,6 +790,7 @@ export function profiles(box, use) {
     );
     top.ways([
       asking,
+      friend ? use.write(id) : null,
       p.comparing === "on" ? h("a", { class: "btn", href: `#compare/${id}` }, icon(scale), h("span", {}, t("acc.pro.compare"))) : null,
       following(p.mayFollow),
       menu(one, friend, p),

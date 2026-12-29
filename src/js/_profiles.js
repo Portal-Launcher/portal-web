@@ -129,14 +129,18 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
     meet([...open, ...over].flatMap((one) => [one.about, one.page, ...one.reports.map((r) => r.by)]).filter((p) => p?.id && p.name));
     swap(
       list,
-      open.length ? h("p", { class: "bit__about" }, t("adm.social.about")) : null,
+      open.some((one) => one.kind !== "chat") ? h("p", { class: "bit__about" }, t("adm.social.about")) : null,
+      open.some((one) => one.kind === "chat") ? h("p", { class: "bit__about" }, t("adm.social.messages")) : null,
       open.length
         ? table(
             open,
             (one) => ({
               who: one.about,
               ...{ name: one.about.name, none: GONE, at: newest(one.reports) },
-              words: commas([one.kind === "skin" ? t("adm.social.aSkin") : t("adm.social.aComment"), why(one.reports)]),
+              words: commas([
+                one.kind === "skin" ? t("adm.social.aSkin") : one.kind === "chat" ? t("adm.social.aMessage") : t("adm.social.aComment"),
+                why(one.reports),
+              ]),
             }),
             (one) => item(one, false),
           )
@@ -151,8 +155,39 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
         : null,
     );
   }
+  /** Messages somebody reported, in the order they were written, each under who wrote it. The one it is about is marked. */
+  function said(one, from) {
+    let all = [];
+    try {
+      all = JSON.parse(one.words);
+    } catch {
+      // nothing that can be shown
+    }
+    if (!Array.isArray(all) || !all.length) return empty(t("adm.social.message.unread"));
+    return h(
+      "ol",
+      { class: "rep__said" },
+      all.map((m) =>
+        h(
+          "li",
+          { class: m.this ? "is-it" : null },
+          h(
+            "small",
+            {},
+            h("strong", { class: "as-written" }, m.mine ? from : one.about.name || GONE),
+            clock(m.at),
+            m.this ? h("em", { class: "is-bad" }, t("adm.social.message.this")) : null,
+          ),
+          h("p", { class: "as-written", dir: "auto" }, m.text),
+        ),
+      ),
+    );
+  }
   function item(one, decided) {
     const skin = one.kind === "skin",
+      chat = one.kind === "chat",
+      // the newest report is the one whose messages came along
+      from = one.reports[0]?.by.name || GONE,
       by = one.about.name || GONE,
       wrong = wrongLine();
     const decide = (what, sure) => async () => {
@@ -192,12 +227,14 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
             {},
             skin
               ? t("adm.social.skin")
-              : flow(
-                  one.page.name ? t("adm.social.comment", one.page.name) : t("adm.social.comment.left"),
-                  one.gone && t("adm.social.gone"),
-                ),
+              : chat
+                ? t("adm.social.message", from)
+                : flow(
+                    one.page.name ? t("adm.social.comment", one.page.name) : t("adm.social.comment.left"),
+                    one.gone && t("adm.social.gone"),
+                  ),
           ),
-          skin ? null : h("blockquote", { class: "as-written" }, one.words),
+          skin ? null : chat ? said(one, from) : h("blockquote", { class: "as-written" }, one.words),
           h(
             "ul",
             {},
@@ -218,7 +255,9 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
           decided && !(skin && one.state)
             ? null
             : [
-                !decided || one.state === "barred" ? press(decided ? t("adm.social.again") : KEEP, decide("keep")) : null,
+                !decided || one.state === "barred"
+                  ? press(decided ? t("adm.social.again") : chat ? t("adm.social.message.keep") : KEEP, decide("keep"))
+                  : null,
                 skin
                   ? one.state === "barred"
                     ? null
@@ -230,7 +269,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
                           yes: t("adm.remove"),
                         }),
                       )
-                  : one.gone
+                  : one.gone || chat
                     ? null
                     : press(
                         DELETE,
@@ -246,7 +285,7 @@ export function profiles({ call, box, swap, title, meet, badge: mark, waits, cha
                       POSTING,
                       decide("mute", {
                         title: t("adm.social.mute.title", by),
-                        body: written(t("adm.social.mute.body")),
+                        body: written(chat ? t("adm.social.mute.chat") : t("adm.social.mute.body")),
                         yes: POSTING,
                       }),
                       "btn btn--sm btn--quiet",

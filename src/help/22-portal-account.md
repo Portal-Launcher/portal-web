@@ -31,7 +31,8 @@ If a link ran out, the page offers **Get a new code** instead.
 | Part | What is there |
 |---|---|
 | **Friends** | Your friends, requests waiting for you, and requests you sent. See [Friend requests and privacy](/help/portal-friends). |
-| **Privacy** | The switches described below. |
+{{#config.messages}}| **Messages** | What you and your friends write to each other. See [Friend requests and privacy](/help/portal-friends#messages). |
+{{/config.messages}}| **Privacy** | The switches described below. |
 | **Connected accounts** | Accounts on your profile, such as Discord or YouTube, and your Modrinth account. |
 | **Where you're signed in** | Every launcher and browser signed in to your account. |
 | **Your data** | Download everything Portal stores about you. To delete the account, use **Delete account** below it. See [Download or delete your account data](/help/account-data). |
@@ -42,7 +43,8 @@ If a link ran out, the page offers **Get a new code** instead.
 |---|---|---|
 | **Friend requests** | Anybody who knows your name can ask to be your friend. | Requests are hidden, and the sender isn't told. You'll see them if you turn this back on. |
 | **Show friends what I'm doing** | Friends see when you are online and what you are playing. | Friends do not see that. |
-| **Play statistics** | Portal keeps a record of when and what you play. The hours and numbers on your profile come from it. This is how a new account starts. | Nothing is recorded. |
+{{#config.messages}}| **Messages** | Friends can write to you, in Portal and on the website. | Nobody can write to you, and you can't write to anybody. |
+{{/config.messages}}| **Play statistics** | Portal keeps a record of when and what you play. The hours and numbers on your profile come from it. This is how a new account starts. | Nothing is recorded. |
 {{#release.asksHelp}}| **Help make Portal better** | Portal sends which features you use, what kind of PC you have, and how games start and crash.{{#release.helpsFromStart}} This is on unless you turn it off, during setup or later.{{/release.helpsFromStart}} | None of that is sent, and what was sent before is deleted.{{^release.helpsFromStart}} This is how it stays until you say yes.{{/release.helpsFromStart}} |
 | **Name my processor and graphics card** | Your PC's details include those names, such as AMD Ryzen 7 5800X. | The names are not sent, and those sent before are deleted. |
 {{/release.asksHelp}}

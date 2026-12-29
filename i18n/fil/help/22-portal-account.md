@@ -1,4 +1,4 @@
-source: 8f2fff36
+source: bb14418d
 title: Ang Portal account mo
 seo: Ang Portal Launcher Account Mo: Privacy at mga Device
 section: Mga account at kaibigan
@@ -32,7 +32,8 @@ Nasa [account mo](/account) ang lahat.
 | Bahagi | Ano ang nandoon |
 |---|---|
 | **Mga kaibigan** | Ang mga kaibigan mo, ang mga request na naghihintay sa iyo at ang mga ipinadala mo. Tingnan ang [Mga friend request at privacy](/help/portal-friends). |
-| **Privacy** | Ang mga switch na nakalista sa ibaba. |
+{{#config.messages}}| **Mga message** | Ang mga isinusulat ninyo ng mga kaibigan mo sa isa’t isa. Tingnan ang [Mga friend request at privacy](/help/portal-friends#messages). |
+{{/config.messages}}| **Privacy** | Ang mga switch na nakalista sa ibaba. |
 | **Mga naka-connect na account** | Ang mga account na nasa profile mo, gaya ng Discord o YouTube, at ang Modrinth account mo. |
 | **Kung saan ka naka-sign in** | Bawat launcher at browser na naka-sign in sa account mo. |
 | **Ang data mo** | I-download ang lahat ng naka-store sa Portal tungkol sa iyo. Para i-delete ang account, gamitin ang **I-delete ang account** sa ilalim nito. Tingnan ang [I-download o i-delete ang data ng account mo](/help/account-data). |
@@ -43,7 +44,8 @@ Nasa [account mo](/account) ang lahat.
 |---|---|---|
 | **Mga friend request** | Puwede kang padalhan ng friend request ng sinumang may alam ng pangalan mo. | Nakatago ang mga request, at hindi ito ipinapaalam sa nagpadala. Makikita mo ang mga ito kapag in-on mo ulit. |
 | **Ipakita sa mga kaibigan ang ginagawa ko** | Nakikita ng mga kaibigan mo kung kailan ka online at kung ano ang nilalaro mo. | Hindi nila ito nakikita. |
-| **Mga play statistic** | Itinatala ng Portal kung kailan at ano ang nilalaro mo. Dito galing ang mga oras at numero sa profile mo. Naka-on ito sa bagong account. | Walang itinatala. |
+{{#config.messages}}| **Mga message** | Puwede kang i-message ng mga kaibigan mo, sa Portal at sa website. | Walang makakapag-message sa iyo, at hindi ka rin makakapag-message kahit kanino. |
+{{/config.messages}}| **Mga play statistic** | Itinatala ng Portal kung kailan at ano ang nilalaro mo. Dito galing ang mga oras at numero sa profile mo. Naka-on ito sa bagong account. | Walang itinatala. |
 {{#release.asksHelp}}| **Tumulong na pagandahin ang Portal** | Ipinapadala ng Portal kung aling mga feature ang ginagamit mo, anong klaseng PC ang mayroon ka, at kung paano nagsisimula at nagka-crash ang mga laro.{{#release.helpsFromStart}} Naka-on ito maliban kung i-off mo, sa setup man o pagkatapos.{{/release.helpsFromStart}} | Walang ipinapadala sa mga iyon, at dine-delete ang mga naipadala na.{{^release.helpsFromStart}} Ganito ito hangga’t hindi ka pumapayag.{{/release.helpsFromStart}} |
 | **Isama ang pangalan ng processor at graphics card ko** | Kasama sa detalye ng PC mo ang mga pangalang iyon, gaya ng AMD Ryzen 7 5800X. | Hindi ipinapadala ang mga pangalan, at dine-delete ang mga naipadala na. |
 {{/release.asksHelp}}

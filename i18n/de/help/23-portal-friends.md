@@ -1,4 +1,4 @@
-source: f6b43c10
+source: 6e3ca1e4
 title: Freundschaftsanfragen und Datenschutz
 seo: Freundschaftsanfragen und Blockieren - Portal Launcher
 section: Konten und Freunde
@@ -40,7 +40,19 @@ Wenn du das auf deiner Kontoseite unter **Datenschutz** ausschaltest, sehen Freu
 
 ## Was Freunde zuletzt gemacht haben
 
-**Freunde** in Portal zeigt, was deine Freunde zuletzt gemacht haben: einen neuen Skin, etwas, das sie empfehlen, oder einen Kommentar in deinem Profil. Dort steht nur, was sie Freunden zeigen.
+**Freunde** in Portal zeigt, was deine Freunde zuletzt gemacht haben: einen neuen Skin, etwas, das sie empfehlen, oder einen Kommentar in deinem Profil. Dort steht nur, was sie Freunden zeigen.{{#config.messages}}
+
+## Nachrichten
+
+Du kannst einem Freund schreiben, sobald ihr euch beide im Launcher hinzugefügt habt. Drücke auf die Nachrichten-Schaltfläche neben dem Namen, in Portal oder auf [deiner Kontoseite](/account#messages).
+
+- Ist dein Freund bei Portal online, kommt die Nachricht sofort an. Wenn nicht, wartet sie bis zu 30 Tage.
+- **Gesendet** heißt, dass Portal deine Nachricht hat. **Zugestellt** heißt, dass der Launcher deines Freundes sie hat.
+- Deine Nachrichten liegen auf deinem PC und auf dem deines Freundes. Um ältere auf der Website zu sehen, muss Portal auf deinem PC geöffnet sein.
+- **Stummschalten** stellt die Benachrichtigungen ab, wenn dieser Freund schreibt. **Nachrichten melden** schickt dem Portal-Team die Nachrichten, die du auswählst, und sonst nichts.
+- Wenn du keine Nachrichten möchtest, schalte **Nachrichten** unter **Datenschutz** aus.
+
+Schick niemandem ein Passwort oder einen Anmeldecode, auch keinem Freund. Niemand von Portal fragt je danach.{{/config.messages}}
 
 ## Einen Freund entfernen
 

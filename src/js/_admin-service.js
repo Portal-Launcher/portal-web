@@ -97,11 +97,13 @@ export function service({ call, box, title, changed, person, log, waiting, figur
   async function health(mine) {
     // each part on its own: the switches are needed most when something else can't be read
     const quiet = (p) => p.catch(() => null),
-      [o, trouble, relay, agent, s] = await Promise.all([
+      [o, trouble, relay, agent, chat, s] = await Promise.all([
         quiet(call("/admin/overview")),
         quiet(call("/admin/trouble").then((r) => shaped(r, "trouble:list"))),
         quiet(call("/admin/relay")),
         quiet(call("/admin/stats-agent")),
+        // a service from before messages has no switch for them
+        quiet(call("/admin/chat", { quiet: [404] })),
         quiet(figures.stats(7)),
       ]);
     if (mine !== turn) return;
@@ -111,7 +113,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
       // what is running out comes before everything else
       full ? allowance(o.pace) : "",
       trouble ? failed(trouble) : lost(t("adm.fails.title")),
-      switches(relay, agent, o),
+      switches(relay, agent, o, chat),
       full ? "" : o ? allowance(o.pace) : lost(t("adm.limits.title")),
       inGame(agent, s),
       o ? kept(o.storage) : lost(t("adm.storage")),
@@ -212,7 +214,7 @@ export function service({ call, box, title, changed, person, log, waiting, figur
     draw();
     return part(t("adm.fails.title"), t("adm.fails.about"), out, more);
   }
-  function switches(relay, agent, o) {
+  function switches(relay, agent, o, chat) {
     const line = (name, about, on, state, path, title, off) => {
       const b = h("button", { class: "switch", type: "button", role: "switch", "aria-checked": String(on), "aria-label": name }),
         said = h("small", {}, state);
@@ -280,6 +282,16 @@ export function service({ call, box, title, changed, person, log, waiting, figur
               t("adm.switch.counting.ask"),
               t("adm.switch.counting.warn"),
             ),
+      chat &&
+        line(
+          t("adm.switch.chat"),
+          t("adm.switch.chat.about"),
+          chat.on,
+          chat.on ? t("adm.switch.chat.on", count(chat.waiting ?? 0)) : OFF,
+          "/admin/chat",
+          t("adm.switch.chat.ask"),
+          t("adm.switch.chat.warn"),
+        ),
       h(
         "div",
         { class: "opt" },

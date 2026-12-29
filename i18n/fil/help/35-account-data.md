@@ -1,4 +1,4 @@
-source: 266989f7
+source: 6ef89cb1
 title: I-download o i-delete ang data ng account mo
 seo: I-download o I-delete ang Data Mo sa Portal Launcher
 section: Tulong at kaligtasan
@@ -41,7 +41,8 @@ Aalisin nito ang mga kaibigan mo, ang profile mo, ang mga review mo, ang mga col
 
 - **Ang Minecraft account mo.** Sa Microsoft at Mojang iyon, at hindi iyon mababago ng Portal.
 - **Ang mga instance at world mo.** Mga file ang mga iyon sa PC mo. Tingnan ang [I-update o alisin ang Portal](/help/update-or-remove) kung gusto mo ring mawala ang mga iyon.
-{{#config.sharedWorlds}}- **Mga kopya ng mga world na na-share mo.** Mananatili sa PC ng mga kaibigang puwedeng mag-host ang kopya nila ng world.
+{{#config.messages}}- **Ang mga message sa PC mo at sa PC ng mga kaibigan mo.** Wala sa Portal ang mga iyon. Puwede mong i-delete ang sa iyo sa launcher. Dine-delete ang mga message na naghihintay pang matanggap.
+{{/config.messages}}{{#config.sharedWorlds}}- **Mga kopya ng mga world na na-share mo.** Mananatili sa PC ng mga kaibigang puwedeng mag-host ang kopya nila ng world.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Mga world sa Google Drive mo.** Mananatili ang mga iyon doon hanggang i-delete mo. Bago mo i-delete ang account, i-disconnect ang Google Drive sa launcher gamit ang **I-delete at i-disconnect**, sa bawat PC na naka-connect. O i-delete mo mismo ang folder na “Portal shared worlds” sa Google Drive. Puwede mo iyong gawin kahit pagkatapos.
 {{/config.googleDrive}}- **Ang Modrinth account mo.** Nasa Modrinth ang mga kaibigan at shared na pack mo sa Modrinth. Kapag na-disconnect mo ang Modrinth sa account page mo, buburahin ng Portal ang Modrinth ID at pangalan mo, at walang magbabago sa Modrinth mismo.
 

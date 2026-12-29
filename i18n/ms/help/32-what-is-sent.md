@@ -1,4 +1,4 @@
-source: 47809777
+source: 32f98984
 title: Apa yang Portal hantar, dan kepada siapa
 seo: Apa yang Portal Launcher Hantar, dan kepada Siapa
 section: Bantuan dan keselamatan
@@ -103,7 +103,8 @@ Log masuknya juga dibuat dalam pelayar anda. Tokennya disimpan dalam `portallaun
 | Rekod sepanjang masa anda | Selagi statistik permainan hidup, walaupun anda tidak menyegerakkan apa-apa: jam bermain anda untuk setiap bulan dan setiap instance, jam bermain dan kiraan setiap dunia, detik pertama anda, dan dua jumlah untuk setiap PC: berapa lama anda di depan papan kekunci dan berapa lama anda tiada. Rekod ini memastikan jam bermain anda tepat antara PC. Pemain lain tidak melihatnya, dan ia hilang apabila anda memadam statistik anda. |
 | Skin pada profil anda | Skin apa yang anda pakai dan sejak bila, serta skin lama yang anda tambah. Semua orang boleh melihatnya, kecuali yang anda sembunyikan. Portal menyimpan nama yang diberikan oleh Mojang kepada gambar itu, bukan gambarnya. |
 | Komen | Komen yang anda tulis dan komen pada profil anda, bersama tarikhnya dan siapa yang menulisnya. |
-| Pemain | Siapa yang anda ikuti dan siapa yang mengikuti anda. |
+{{#config.messages}}| Mesej kepada rakan | Hanya selagi mesej itu menunggu rakan yang tiada, paling lama 30 hari, atau PC anda sendiri jika anda menulisnya di laman web. Perbualan itu ada pada PC anda dan PC rakan anda. Jika anda melaporkan mesej: mesej yang anda pilih. |
+{{/config.messages}}| Pemain | Siapa yang anda ikuti dan siapa yang mengikuti anda. |
 | Pemain yang anda cari | Apabila anda membuka profil mana-mana pemain Minecraft semasa log masuk, Portal mendapatkan nama, skin dan cape pemain itu seperti yang ditandatangani oleh Mojang, untuk menyimpan sejarah perubahannya. Siapa yang melihat tidak disimpan. Sejarah anda sendiri ialah sebahagian daripada profil anda. Semua orang boleh melihatnya, kecuali nama dan skin yang anda sembunyikan. |
 | Laporan | Kalau anda melaporkan sesuatu yang ditulis orang atau sesuatu skin: apa yang dilaporkan, sebabnya, dan bahawa anda yang melaporkannya. Orang itu tidak diberitahu. |
 {{^release.asksHelp}}| Statistik permainan | Hidup untuk akaun baharu sehingga anda mematikannya: setiap sesi, bila dan berapa lama, pack dan modnya, bagaimana ia tamat, server awam yang anda sertai dan rakan yang bermain dengan anda, kiraan Minecraft sendiri daripada dunia dan server anda, ciri Portal yang anda guna dan jenis PC anda. Juga berapa lama permainan mengambil masa untuk bermula, berapa banyak memori dan Java mana yang diberikan kepadanya, berapa banyak tangkapan skrin yang anda ambil dan berapa ramai orang lain ada dalam sesi itu. Untuk setiap instance: versi Minecraft, loader, mod, bilangan resource pack dan shader pack, dan shader yang dihidupkan. Untuk setiap kali permainan ranap: kod keluarnya, mod yang dinamakan sebagai punca dalam laporan ranap dan sama ada “Baiki” berjaya. Nama dunia, seed, koordinat dan chat tidak pernah disimpan. Lihat [Statistik permainan](/help/play-statistics). |

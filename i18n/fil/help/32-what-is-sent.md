@@ -1,4 +1,4 @@
-source: 47809777
+source: 32f98984
 title: Ano ang ipinapadala ng Portal, at kanino
 seo: Ano ang Ipinapadala ng Portal Launcher, at Kanino
 section: Tulong at kaligtasan
@@ -103,7 +103,8 @@ Nasa sariling service ng Portal, sa `api.portallauncher.com`, ang [Portal accoun
 | Ang kabuuang record mo | Habang naka-on ang mga play statistic, kahit wala kang sini-sync: ang mga oras mo sa bawat buwan at bawat instance, ang mga oras at bilang ng bawat world, ang mga unang beses mo, at dalawang kabuuan para sa bawat PC: gaano ka katagal na nasa keyboard at gaano katagal na AFK. Dahil dito, tama ang kabuuang oras mo kahit ilang PC ang gamit mo. Walang ibang player na nakakakita nito, at nawawala ito kapag dinelete mo ang mga statistic mo. |
 | Mga skin sa profile mo | Kung aling skin ang suot mo mula sa anong araw, at mga mas lumang idinagdag mo. Nakikita ng lahat ang mga ito, maliban sa mga itinago mo. Ang pangalang ibinigay ng Mojang sa larawan ang itinatabi ng Portal, hindi kailanman ang larawan mismo. |
 | Mga comment | Ang mga comment na isinulat mo at ang mga nasa profile mo, kasama ang araw at kung sino ang sumulat. |
-| Mga tao | Kung sino ang fina-follow mo at kung sino ang nagfa-follow sa iyo. |
+{{#config.messages}}| Mga message sa mga kaibigan | Habang naghihintay lang ang isang message sa kaibigang wala, 30 araw ang pinakamatagal, o sa sarili mong PC kung isinulat mo ito sa website. Nasa PC mo at sa PC ng kaibigan mo ang usapan. Kung nag-report ka ng mga message: ang mga pinili mo. |
+{{/config.messages}}| Mga tao | Kung sino ang fina-follow mo at kung sino ang nagfa-follow sa iyo. |
 | Mga player na hinanap mo | Kapag binuksan mo ang profile ng sinumang Minecraft player habang naka-sign in ka, kinukuha ng Portal ang pangalan, skin at cape ng player na iyon ayon sa pagkaka-sign ng Mojang, para magtabi ng history ng mga nagbago. Hindi itinatabi kung sino ang tumingin. Bahagi ng profile mo ang sarili mong history. Nakikita ito ng lahat, maliban sa mga pangalan at skin na itinago mo. |
 | Mga report | Kung nag-report ka ng isinulat ng iba o ng skin: kung ano iyon, bakit, at na ikaw ang nag-report. Hindi ito ipinapaalam sa taong iyon. |
 {{^release.asksHelp}}| Mga play statistic | Naka-on sa bagong account hanggang i-off mo: bawat session, kailan at gaano katagal, ang pack at mga mod nito, paano ito natapos, ang mga public server na sinalihan mo at ang mga kaibigang nakalaro mo, ang sariling bilang ng Minecraft mula sa mga world at server mo, aling mga feature ng Portal ang ginagamit mo at anong klaseng PC ang mayroon ka. Pati kung gaano katagal bago bumukas ang laro, gaano karaming memory at aling Java ang ibinigay rito, ilang screenshot ang kinuha mo at ilan pang tao ang nasa session. Para sa bawat instance: ang bersyon ng Minecraft, loader, mga mod, ilan ang resource pack at shader pack nito, at ang shader na naka-on. Para sa crash: ang exit code, ang mod na sinisi ng crash report at kung gumana ang “Ayusin”. Hindi kailanman ang mga pangalan ng world, seed, coordinates o chat. Tingnan ang [Mga play statistic](/help/play-statistics). |

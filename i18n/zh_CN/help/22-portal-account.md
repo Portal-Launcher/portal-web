@@ -1,4 +1,4 @@
-source: 8f2fff36
+source: bb14418d
 title: 你的 Portal 账户
 seo: 你的 Portal Launcher 账户：隐私和设备
 section: 账户与好友
@@ -32,7 +32,8 @@ needs: accounts
 | 部分 | 里面有什么 |
 |---|---|
 | **好友** | 你的好友、等你处理的好友请求，以及你发出的请求。见[好友请求与隐私](/help/portal-friends)。 |
-| **隐私** | 下面介绍的各个开关。 |
+{{#config.messages}}| **消息** | 你和好友互相发的消息。见[好友请求与隐私](/help/portal-friends#messages)。 |
+{{/config.messages}}| **隐私** | 下面介绍的各个开关。 |
 | **已连接的账户** | 个人资料上的账户，例如 Discord 或 YouTube，以及你的 Modrinth 账户。 |
 | **已登录的设备** | 每一个登录了你账户的启动器和浏览器。 |
 | **你的数据** | 下载 Portal 保存的所有关于你的数据。要删除账户，用下方的 **删除账户**。见[下载或删除你的账户数据](/help/account-data)。 |
@@ -43,7 +44,8 @@ needs: accounts
 |---|---|---|
 | **好友请求** | 任何知道你名字的人都可以请求加你为好友。 | 请求会被隐藏，发送者不会收到通知。你重新打开这个开关后，就能看到它们。 |
 | **向好友显示我在做什么** | 好友能看到你什么时候在线、在玩什么。 | 好友看不到这些。 |
-| **游戏统计** | Portal 会记录你什么时候玩、玩了什么。你个人资料上的时长和数字就来自这里。新账户默认是这样。 | 什么都不记录。 |
+{{#config.messages}}| **消息** | 好友可以在 Portal 和网站上给你发消息。 | 没有人能给你发消息，你也不能给别人发。 |
+{{/config.messages}}| **游戏统计** | Portal 会记录你什么时候玩、玩了什么。你个人资料上的时长和数字就来自这里。新账户默认是这样。 | 什么都不记录。 |
 {{#release.asksHelp}}| **帮助改进 Portal** | Portal 会发送你用了哪些功能、你的电脑配置，以及游戏启动和崩溃的情况。{{#release.helpsFromStart}}这一项默认开启，你可以在首次设置时或以后关掉。{{/release.helpsFromStart}} | 这些都不会发送，以前发送过的也会删除。{{^release.helpsFromStart}}在你同意之前，一直是这样。{{/release.helpsFromStart}} |
 | **注明我的处理器和显卡型号** | 电脑配置信息里会包含这些型号，比如 AMD Ryzen 7 5800X。 | 不发送这些型号，以前发送过的也会删除。 |
 {{/release.asksHelp}}

@@ -1,4 +1,4 @@
-source: 266989f7
+source: 6ef89cb1
 title: Télécharger ou supprimer les données de votre compte
 seo: Télécharger ou supprimer vos données Portal Launcher
 section: Aide et sécurité
@@ -41,7 +41,8 @@ Cela supprime vos amis, votre profil, vos avis, vos collections, vos paramètres
 
 - **Votre compte Minecraft.** Il appartient à Microsoft et à Mojang, et Portal ne peut pas le modifier.
 - **Vos instances et vos mondes.** Ce sont des fichiers sur votre PC. Voir [Mettre à jour ou désinstaller Portal](/help/update-or-remove) si vous voulez les faire disparaître aussi.
-{{#config.sharedWorlds}}- **Les copies des mondes que vous avez partagés.** Les amis qui pouvaient héberger un monde gardent la copie sur leur PC.
+{{#config.messages}}- **Les messages sur votre PC et sur ceux de vos amis.** Portal ne les a pas. Vous pouvez supprimer les vôtres dans le launcher. Les messages qui attendent encore quelqu’un sont supprimés.
+{{/config.messages}}{{#config.sharedWorlds}}- **Les copies des mondes que vous avez partagés.** Les amis qui pouvaient héberger un monde gardent la copie sur leur PC.
 {{/config.sharedWorlds}}{{#config.googleDrive}}- **Les mondes dans votre Google Drive.** Ils y restent jusqu’à ce que vous les supprimiez. Avant de supprimer le compte, déconnectez Google Drive dans le launcher avec **Les supprimer et déconnecter**, sur chaque PC que vous avez connecté. Ou supprimez vous-même le dossier « Portal shared worlds » dans Google Drive, ce qui reste possible après.
 {{/config.googleDrive}}- **Votre compte Modrinth.** Les amis et les packs partagés sur Modrinth sont gardés par Modrinth. Dissocier Modrinth sur la page de votre compte fait oublier à Portal votre ID et votre pseudo Modrinth, et ne change rien sur Modrinth lui-même.
 

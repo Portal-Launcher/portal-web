@@ -1,4 +1,4 @@
-source: 47809777
+source: 32f98984
 title: Was Portal sendet, und an wen
 seo: Was Portal Launcher sendet, und an wen
 section: Hilfe und Sicherheit
@@ -103,7 +103,8 @@ Dein [Portal-Konto](/help/portal-account) liegt auf einem eigenen Dienst von Por
 | Deine Gesamtbilanz | Solange Spielstatistiken an sind, auch wenn du nichts synchronisierst: deine Stunden für jeden Monat und jede Instanz, die Stunden und Zähler jeder Welt, deine Meilensteine und zwei Summen für jeden PC: wie lange du an der Tastatur warst und wie lange abwesend. Damit stimmen deine Stunden insgesamt auch über mehrere PCs. Kein anderer Spieler sieht sie, und sie verschwindet, wenn du deine Statistiken löschst. |
 | Skins in deinem Profil | Welchen Skin du ab welchem Tag getragen hast, und ältere, die du hinzugefügt hast. Alle können sie sehen, außer denen, die du ausblendest. Portal speichert den Namen, den Mojang dem Bild gegeben hat, nie das Bild selbst. |
 | Kommentare | Die Kommentare, die du geschrieben hast, und die in deinem Profil, mit dem Tag und wer sie geschrieben hat. |
-| Personen | Wem du folgst und wer dir folgt. |
+{{#config.messages}}| Nachrichten an Freunde | Nur solange eine auf einen Freund wartet, der nicht da ist, höchstens 30 Tage, oder auf deinen eigenen PC, wenn du sie auf der Website geschrieben hast. Die Unterhaltung liegt auf deinem PC und auf dem deines Freundes. Wenn du Nachrichten meldest: die, die du ausgewählt hast. |
+{{/config.messages}}| Personen | Wem du folgst und wer dir folgt. |
 | Spieler, die du ansiehst | Wenn du angemeldet das Profil eines Minecraft-Spielers öffnest, holt Portal den Namen, den Skin und den Umhang dieses Spielers, so wie Mojang sie signiert hat, um einen Verlauf der Änderungen zu speichern. Wer nachgesehen hat, wird nicht gespeichert. Dein eigener Verlauf gehört zu deinem Profil. Alle können ihn sehen, außer den Namen und Skins, die du ausblendest. |
 | Meldungen | Wenn du einen Skin meldest oder was jemand geschrieben hat: was es war, der Grund und dass die Meldung von dir kam. Die Person erfährt es nicht. |
 {{^release.asksHelp}}| Spielstatistiken | Bei einem neuen Konto an, bis du sie ausschaltest: jede Sitzung, wann und wie lange, das Pack und seine Mods, wie sie geendet hat, die öffentlichen Server, denen du beigetreten bist, und die Freunde, mit denen du gespielt hast, die eigenen Zählungen von Minecraft aus deinen Welten und von Servern, welche Funktionen von Portal du nutzt und was für einen PC du hast. Außerdem, wie lange das Spiel zum Starten gebraucht hat, wie viel Arbeitsspeicher und welches Java es bekommen hat, wie viele Screenshots du gemacht hast und wie viele andere Leute in einer Sitzung waren. Für jede Instanz: ihre Minecraft-Version, ihr Loader, ihre Mods, wie viele Ressourcen- und Shaderpacks sie hat und welcher Shader an ist. Für einen Absturz: sein Exit-Code, die Mod, der der Absturzbericht die Schuld gab, und ob die angebotene Lösung geholfen hat. Nie Weltnamen, Seeds, Koordinaten oder Chat. Siehe [Spielstatistiken](/help/play-statistics). |

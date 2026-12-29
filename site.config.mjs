@@ -26,6 +26,10 @@ export default {
   // Worlds friends keep going together: their guide, and what /privacy says about them. The build turns this on by
   // itself once a release after 2.2.0 is out. PORTAL_SHARED_WORLDS=1 shows it earlier, 0 hides it.
   sharedWorlds: process.env.PORTAL_SHARED_WORLDS === "1",
+  // What /privacy, the rules and the help say about messages between friends. The build turns this on by itself once a
+  // release after 2.3.2 is out. PORTAL_MESSAGES=1 shows it earlier, 0 hides it. The messages themselves need no flag:
+  // the account page shows them as soon as the service has them on (the switch on the admin page).
+  messages: process.env.PORTAL_MESSAGES === "1",
   // Their second part, a world waiting in somebody's own Google Drive. PORTAL_GOOGLE_DRIVE=1 once a released launcher
   // offers it. Google reads /privacy before that, so it may be on a little earlier. It needs the line above.
   googleDrive: process.env.PORTAL_SHARED_WORLDS === "1" && process.env.PORTAL_GOOGLE_DRIVE === "1",

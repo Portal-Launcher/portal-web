@@ -1,4 +1,4 @@
-source: f6b43c10
+source: 6e3ca1e4
 title: Solicitações de amizade e privacidade
 seo: Solicitações, privacidade e bloqueio - Portal Launcher
 section: Contas e amigos
@@ -40,7 +40,19 @@ Desligue essa opção na página da sua conta, em **Privacidade**, e os amigos d
 
 ## O que os amigos fizeram ultimamente
 
-No Portal, **Amigos** mostra o que os seus amigos fizeram ultimamente: uma skin nova, algo que recomendam ou um comentário no seu perfil. Só aparece o que eles deixam os amigos verem.
+No Portal, **Amigos** mostra o que os seus amigos fizeram ultimamente: uma skin nova, algo que recomendam ou um comentário no seu perfil. Só aparece o que eles deixam os amigos verem.{{#config.messages}}
+
+## Mensagens
+
+Você pode escrever para um amigo depois que os dois tiverem se adicionado no launcher. Clique no botão de mensagem ao lado do nome, no Portal ou na [página da sua conta](/account#messages).
+
+- Se seu amigo estiver no Portal, a mensagem chega na hora. Se não, ela espera por até 30 dias.
+- **Enviada** quer dizer que o Portal está com a sua mensagem. **Entregue** quer dizer que ela chegou ao launcher do seu amigo.
+- Suas mensagens ficam no seu PC e no do seu amigo. Para ver as mais antigas no site, o Portal precisa estar aberto no seu PC.
+- **Silenciar** para os avisos quando esse amigo escreve. **Denunciar mensagens** manda à equipe do Portal as que você escolher, e nada mais.
+- Se não quiser mensagens, desligue **Mensagens** em **Privacidade**.
+
+Nunca mande uma senha ou um código de login para ninguém, nem para amigos. Ninguém do Portal nunca pede um.{{/config.messages}}
 
 ## Remover um amigo
 

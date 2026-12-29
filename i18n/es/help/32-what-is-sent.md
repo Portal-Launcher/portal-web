@@ -1,4 +1,4 @@
-source: 47809777
+source: 32f98984
 title: Qué envía Portal, y a quién
 seo: Qué envía Portal Launcher, y a quién
 section: Ayuda y seguridad
@@ -103,7 +103,8 @@ Tu [cuenta de Portal](/help/portal-account) está en un servicio propio de Porta
 | Tu registro acumulado | Mientras las estadísticas de juego están activadas, también si no sincronizas nada: tus horas de cada mes y de cada instancia, las horas y los contadores de cada mundo, tus primeras veces y dos totales por cada PC: cuánto tiempo estuviste frente al teclado y cuánto ausente. Sirve para que tus horas totales sean correctas en todas tus PC. Ningún otro jugador lo ve, y desaparece cuando eliminas tus estadísticas. |
 | Skins de tu perfil | Qué skin usaste y desde qué día, y las más antiguas que agregaste. Todo el mundo puede verlas, excepto las que ocultes. Portal guarda el nombre que Mojang le dio a la imagen, nunca la imagen en sí. |
 | Comentarios | Los comentarios que escribiste y los que hay en tu perfil, con el día y quién los escribió. |
-| Personas | A quién sigues y quién te sigue. |
+{{#config.messages}}| Mensajes a tus amigos | Solo mientras uno espera a un amigo que no está, 30 días como máximo, o a tu propia PC si lo escribiste en el sitio web. La conversación está en tu PC y en la de tu amigo. Si denuncias mensajes: los que elegiste. |
+{{/config.messages}}| Personas | A quién sigues y quién te sigue. |
 | Jugadores que buscas | Cuando abres el perfil de cualquier jugador de Minecraft con la sesión iniciada, Portal obtiene el nombre, la skin y la capa de ese jugador tal como los firmó Mojang, para llevar un historial de lo que cambió. No se guarda quién lo buscó. Tu propio historial forma parte de tu perfil. Todo el mundo puede verlo, excepto los nombres y las skins que ocultes. |
 | Denuncias | Si denuncias lo que alguien escribió o una skin: qué era, por qué, y que fuiste tú. A esa persona no se le dice. |
 {{^release.asksHelp}}| Estadísticas de juego | Activadas en una cuenta nueva hasta que las desactives: cada sesión, cuándo y cuánto duró, el pack y sus mods, cómo terminó, los servidores públicos a los que te uniste y los amigos con los que jugaste, los contadores propios de Minecraft de tus mundos y servidores, qué funciones de Portal usas y qué tipo de PC tienes. También cuánto tardó el juego en iniciarse, cuánta memoria y qué Java se le dio, cuántas capturas de pantalla tomaste y cuántas personas más había en una sesión. De cada instancia: su versión de Minecraft, su loader, sus mods, cuántos paquetes de recursos y de shaders tiene, y el shader que está activado. De un cierre inesperado: su código de salida, el mod que señaló el informe de error y si el arreglo de Portal funcionó. Nunca nombres de mundos, semillas, coordenadas ni el chat. Consulta [Estadísticas de juego](/help/play-statistics). |

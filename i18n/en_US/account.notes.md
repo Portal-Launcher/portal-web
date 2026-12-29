@@ -41,6 +41,10 @@ For whoever translates the words of the account, sign-in and connect pages. Most
 | `acc.see.askBody` | `%1` is what is about to be shown: `acc.see.whole` or one of `acc.c.part.…` |
 | `acc.see.viewAs` | `%1` and `%2` are the links `acc.see.asFriend` and `acc.see.asEveryone` |
 | `acc.set.deleteStays` | `%1` is `acc.set.noUndo`, bold, a sentence of its own |
+| `acc.chat.away` | Once under the field, for a friend who is not on Portal. `%1` is the days a message waits, today always 30, and chooses the form. `%2` is the friend, and may be said twice |
+| `acc.chat.you` | The last message in the list of conversations when it was yours: "You: see you at 8" |
+| `acc.chat.linkBody` | `%1` is the address of the website alone, bold: "example.com" |
+| `acc.chat.keptBack` | "Show my messages on the website" is a switch in the launcher's settings: the same words as there |
 | `acc.held.foot` | `%1` is the link `acc.held.privacyPage` |
 | `acc.held.*` | A list of what Portal has stored. The left side names it, the right side counts it. All that begin with a small letter stand after each other with commas between |
 | `acc.held.settings` to `acc.held.hosting` | The names of the lists the launcher syncs, in the middle of a list |
@@ -61,6 +65,11 @@ For whoever translates the words of the account, sign-in and connect pages. Most
 | `acc.friends.followYou`, `acc.friends.youFollow` | Headings over people: those who follow you, and those you follow |
 | `acc.friends.forget` | A button beside a Modrinth friend who is not on Portal: takes them off the list |
 | `acc.rev.like`, `acc.rev.dislike` | A thumb up and a thumb down, said to screen readers |
+| `acc.chat.message` | A button: write a message to this friend |
+| `acc.chat.sending`, `.sent`, `.delivered`, `.failed` | How your newest message stands, in small text under it. Sent: Portal has it. Delivered: the friend's launcher has it, whether they read it or not, so never "seen" or "read" |
+| `acc.chat.mute`, `.unmute`, `.isMuted` | About the notices for one conversation. Not `acc.err.muted`, which is the staff stopping somebody from writing |
+| `acc.chat.others` | A heading over friends with whom there are no messages yet |
+| `acc.chat.secret` | Asked before something is sent that looks like a sign-in code or a key |
 | `acc.rev.doYes`, `acc.rev.yes`, `acc.rev.recommends` | What you do ("Recommend"), what a review says ("Recommended"), and the heading over what a player recommends |
 | `acc.c.badge.guide` | A curator chooses what Discover shows. Not "guide" |
 | `acc.c.badge.years` | The badge has a candle for each year |

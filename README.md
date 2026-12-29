@@ -37,7 +37,7 @@ The site is then at http://localhost:3000, and it rebuilds when you save a file.
 | `npm test` | Checks contrast for every accent in both themes, the site search, and the built pages |
 | `npm run i18n` | Says how far each language has got, and what in it is out of date |
 | `npm run format` | Lays out the scripts the way the rest of them are |
-| `npm run demo` | The site with accounts on, against a copy of the accounts service on your own PC |
+| `npm run demo` | The site with accounts on, against a copy of the accounts service on your own PC, its live line and messages included |
 
 ## Where things are
 

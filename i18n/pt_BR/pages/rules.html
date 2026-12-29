@@ -1,6 +1,6 @@
-source: 5b9d853a
+source: 3396b005
 title: Regras da conta
-changed: 2026-12-18
+changed: 2026-12-28
 keywords: termos, termos de uso, termos de serviço, código de conduta, banimento, banido, suspensão, suspenso, denunciar jogador, recurso, assédio, terms of service
 description: As regras curtas das contas do Portal: o que é uma conta, como tratar as outras pessoas e o que acontece quando as regras são quebradas.
 css: pages
@@ -9,7 +9,7 @@ needs: accounts
 <div class="wrap page-head">
 <h1 class="display display--m">Regras da conta</h1>
 <p class="lead">Uma conta do Portal é opcional, e as regras dela são curtas.</p>
-<p class="legal__date">Alterado pela última vez em 18 de dezembro de 2026.</p>
+<p class="legal__date">Alterado pela última vez em 28 de dezembro de 2026.</p>
 </div>
 <div class="wrap"><div class="legal">
 <h2>O que é uma conta</h2>
@@ -21,11 +21,13 @@ needs: accounts
 <ul>
 <li>Seus amigos veem seu nome no Minecraft e o nome do pack que você está jogando. Dê aos packs nomes que outras pessoas possam ler.</li>
 <li>Não use solicitações de amizade nem convites para assediar ninguém. Se alguém recusar, não insista.</li>
+{{#config.messages}}<li>As mensagens são para conversar com amigos. Nada de ameaças, nada sexual, nada de assédio. Nunca peça a ninguém uma senha ou um código de login.</li>{{/config.messages}}
 <li>Não sobrecarregue, ataque nem sonde o serviço, e não tente entrar na conta de outras pessoas. Se encontrar um problema de segurança, <a class="link" href="https://github.com/{{config.repo}}/security/advisories/new">avise em particular</a>.</li>
 </ul>
 
 <h2>Se alguém incomodar você</h2>
 <p>Bloqueie a pessoa na <a class="link" href="/account">sua conta</a>. Um jogador bloqueado sai da sua lista de amigos. As solicitações dele deixam de chegar a você, e ele não pode convidar você nem entrar no seu mundo. Ele não fica sabendo. Você também pode desligar as solicitações de amizade.</p>
+{{#config.messages}}<p>Se foi uma mensagem, escolha <strong>Denunciar mensagens</strong> no menu da conversa e marque as que quer denunciar. Eu vejo essas e nada mais do que vocês escreveram. Posso impedir alguém de escrever para amigos e em público.</p>{{/config.messages}}
 <p>Se bloquear não bastar, escreva para <a class="link" href="mailto:{{config.contact}}">{{config.contact}}</a>. Diga quem foi e o que aconteceu, com o nome da pessoa no Minecraft. Eu leio todas as denúncias, e posso suspender uma conta.</p>
 
 <h2>Suspensão</h2>
